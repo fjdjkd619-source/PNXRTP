@@ -1,0 +1,6 @@
+name: ReadOnlyWarmupResumeProbe
+version: '0.1.0'
+main: org.powernukkitx.terra.validation.ReadOnlyWarmupResumeProbe
+api: 3.0.0
+load: POSTWORLD
+depend: [PNX-Terra]
