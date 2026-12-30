@@ -69,6 +69,14 @@ jobs:
           expected=json.loads(pathlib.Path('pass30raw/pass30-source-paths.json').read_text())
           got={p.relative_to('raw30').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path('raw30').rglob('*') if p.is_file()}
           assert got==expected
+          # Reconstruct the two omitted deterministic reports with the exact
+          # frozen compose_initial_author_overlay.py serialization expressions.
+          proof=pathlib.Path('pass30raw/raw-proof30')
+          m=json.loads((proof/'manifest.json').read_text()); records=m['records']
+          assert m['output_tree']=='304fd9d09414988bfa56cd6904bdbc586d13d6f4883f810562ea7f030f623daf' and len(records)==151
+          (proof/"profiles.tsv").write_text("".join(alias+"\t"+"\t".join(map(str,r["bounds_all_writes"]))+"\t"+str(r["metrics"]["explicit_cells"])+"\n" for alias,r in records.items()),encoding="utf-8")
+          (proof/"bounds.tsv").write_text("alias\tmode\twrite_min_x\twrite_min_y\twrite_min_z\twrite_max_x\twrite_max_y\twrite_max_z\tread_min_x\tread_min_y\tread_min_z\tread_max_x\tread_max_y\tread_max_z\n"+
+              "".join(a+"\t"+r["mode"]+"\t"+"\t".join(map(str,r["bounds_all_writes"]+r["guard"]["bounds"]))+"\n" for a,r in records.items()),encoding="utf-8")
           PY2
           P=candidate/PNX-Terra-stages1-36-unified-candidate/validation
           python "$P/compose_canonical_material_alias_overlay.py" raw30 pass30raw/raw-proof30 pack30 proof30 --archive Fantasy-R16-Pass30-CANONICAL.zip --expected-base-tree 304fd9d09414988bfa56cd6904bdbc586d13d6f4883f810562ea7f030f623daf
@@ -104,6 +112,8 @@ jobs:
             pass30-native/registry/native.log
             pass30-native/registry/native-routes.tsv
             proof30/manifest.json
+            proof30/bounds.tsv
+            proof30/profiles.tsv
             proof30/alias-delta.json
             proof30/*.tsv.gz
             Fantasy-R16-Pass30-CANONICAL.zip
