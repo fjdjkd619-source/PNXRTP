@@ -1,4 +1,4 @@
-name: Exact pass65 canonicalization and finite bounds proposals
+name: Exact pass65 native compatibility
 on:
   push:
     branches: [work/r16-native-pass65-check-20261230]
@@ -6,60 +6,99 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: pass65-native
+  group: pass65-native-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  compose:
+  native:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           path: candidate
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 53b8134425c4baed460bee09a5ffbc3e7c887fb7
+          path: author
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18246685527
-          run-id: 52762513432
+          artifact-ids: 18214374392
+          run-id: 52683993338
           github-token: ${{ github.token }}
-          path: raw65
+          path: baseline
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: 18245300372
-          run-id: 52757401147
+          artifact-ids: 18244569913
+          run-id: 52763556782
           github-token: ${{ github.token }}
-          path: previous
+          path: pass65raw
           merge-multiple: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify raw source and exact finite canonical bounds proposals
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify canonical source and complete exact proof
         run: |
           set -euo pipefail
-          python -m pip install pyyaml==6.0.3 numpy==2.3.5
+          python -m pip install numpy==2.3.5 pyyaml==6.0.3 pillow==13.0.0
+          test "$(git -C author rev-parse HEAD)" = 53b8134425c4baed460bee09a5ffbc3e7c887fb7
+          test "$(git -C author rev-parse 'HEAD:recovery-r16/art/compose_quality_pass65_ceremonial_waters.py')" = c2a089b95f8d4f350f8a48cb35bc518878227b85
+          test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
           python - <<'PY2'
-          from pathlib import Path,PurePosixPath
-          import zipfile,hashlib,stat,json
-          raw=Path('raw65/Fantasy-R16-Pass65-RAW.zip')
+          import pathlib,hashlib,zipfile,json,stat,shutil
+          root=pathlib.Path('baseline')
+          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+              h,n=line.split(maxsplit=1);assert hashlib.sha256((root/n.lstrip('*').removeprefix('./')).read_bytes()).hexdigest()==h,n
+          raw=pathlib.Path('pass65raw/Fantasy-R16-Pass65-CANONICAL.zip')
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='1dd751d9a53b34f1e86965f8158ccacb24a61c779fa38e0c0a07309552f9c145'
           with zipfile.ZipFile(raw) as z:
-              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              assert z.testzip() is None and len(z.namelist())==1893 and len(set(z.namelist()))==1893
               for i in z.infolist():
-                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
-              z.extractall('raw-pack')
-          expected=json.loads(Path('raw65/pass65-source-paths.json').read_text())
-          got={p.relative_to('raw-pack').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('raw-pack').rglob('*') if p.is_file()}
-          assert got==expected
+                  n=pathlib.PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('pack65')
+          shutil.copyfile(raw,'Fantasy-R16-Pass65-CANONICAL.zip');shutil.copytree('pass65raw/proof65','proof65')
+          m=json.loads(pathlib.Path('proof65/manifest.json').read_text());assert m['output_tree']=='293b53fbdc941c923f95e3d66be77c87cb801ebae6b4a5950b602a20de9e3bf6' and m['output_files']==1893 and len(list(pathlib.Path('proof65').glob('*.tsv.gz')))==151
           PY2
-          P=candidate/PNX-Terra-stages1-36-unified-candidate
-          python "$P/validation/compose_canonical_material_alias_overlay.py" raw-pack raw65/raw-proof65 pack65 proof65 --archive Fantasy-R16-Pass65-CANONICAL.zip --expected-base-tree aba479fd64c3570279995befe52b9fa29834f67c67d53222d26013e22be9f593
-          TREE="$(python -c 'import json;print(json.load(open("proof65/manifest.json"))["output_tree"])')"
-          python "$P/validation/generate-author-revision-pins.py" "$P/tools" previous/Fantasy-R16-Pass50-CANONICAL.zip Fantasy-R16-Pass65-CANONICAL.zip proof65/manifest.json pass65-pins.json --expected-prior-tree e1a1fd40dc406d0e5b75150c77d2dcab657402d3aefdd40944ffaa59f735a0bb --expected-candidate-tree "$TREE"
-      - uses: actions/upload-artifact@v4
+      - name: Full native compiler/catalog/geometry/loot/biome and natural candidate panel
+        run: |
+          set -euo pipefail
+          P=candidate/PNX-Terra-stages1-36-unified-candidate/validation
+          python "$P/run-author-expanded-staging.py" baseline/pnx/powernukkitx.jar baseline/author-expanded/PNX-Terra-1.0.0.jar pack65 proof65 author pnx "$JAVA_HOME" pass65-native \
+            --expected-tree 293b53fbdc941c923f95e3d66be77c87cb801ebae6b4a5950b602a20de9e3bf6 \
+            --expected-count 151 --expected-natural 58 --expected-tables 654 --expected-entries 1970 \
+            --expected-core edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4 \
+            --expected-adapter 6c4d6ab43643360ab7150352a100613d3749dce65980b87eb5f9dc662f85c24f --native-site-panel
+      - name: Archive result and native preview (no live server)
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: r16-pass65-canonical-proposal
+          name: r16-pass65-native-verification
           path: |
+            pass65-native/result.json
+            pass65-native/*.log
+            pass65-native/*.tsv
+            pass65-native/*.json
+            pass65-native/PNX-Terra-1.0.0.jar
+            pass65-native/OrigenBoundsCatalog.java
+            pass65-native/PNXRTP-author-native-previews.zip
+            pass65-native/loot/native-loot.tsv
+            pass65-native/registry/result.json
+            pass65-native/registry/native.log
+            pass65-native/registry/native-routes.tsv
+            proof65/manifest.json
+            proof65/bounds.tsv
+            proof65/profiles.tsv
+            proof65/alias-delta.json
+            proof65/*.tsv.gz
             Fantasy-R16-Pass65-CANONICAL.zip
-            pass65-pins.json
-            proof65/
