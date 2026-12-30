@@ -1,0 +1,2 @@
+NATIVE_MINESHAFT_ACTOR_SELECTION_PASS cases=3780 uniqueSection=true stableNewPlan=true
+NATIVE_STATELESS_START_CACHE_PASS weighted bound, oversize intact, concurrent single planning, legacy isolated

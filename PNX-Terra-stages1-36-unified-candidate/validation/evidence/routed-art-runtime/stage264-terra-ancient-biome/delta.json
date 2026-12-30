@@ -1,0 +1,8 @@
+{
+  "base": "c96c9ec0773692cec8a31e938ba6038d72760e8386e0920ab9be5f5729a08390",
+  "candidate": "ceb0ab5f8984dae07682ed8c8e9a82c32ba1996913ef9c726eeb7422908b8a0c",
+  "changed": [
+    "org/powernukkitx/level/generator/populator/normal/AncientCityPopulator$1.class",
+    "org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.class"
+  ]
+}
