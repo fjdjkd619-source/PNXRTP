@@ -2,7 +2,7 @@ name: PNXRTP R16 morning initial test server ZIP (exact pack manifest)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
-    paths: ['.github/workflows/p121-morning-kit.yml']
+    paths: ['.github/workflows/p121-morning-kit.yml','recovery-r16/candidates/stage292-operator-kit/package.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -78,6 +78,18 @@ jobs:
           (cd verify && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
           test ! -e verify/engine && test ! -e verify/worlds/world/db && test ! -e verify/plugins/PNX-Terra/journal
           test -s verify/plugins/PNXRTP-1.2.0-P121.jar && test "$(find verify/resource_packs -name '*.mcpack' | wc -l)" = 1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('verify/pnx.yml').read_text()
+          assert p.endswith('network-settings:\n  enableQuery: false\n  nethernet:\n    signalingPort: 27052\n    udpPort: 27052\n')
+          for name in ('network-settings','enableQuery','nethernet','signalingPort','udpPort'):
+              assert sum(l.strip().split(':',1)[0]==name for l in p.splitlines())==1, name
+          assert '  xboxAuth: true\n' in p and '  allowList: true\n' in p
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['networkDefaults']=={'enableQuery':False,'signalingPort':27052,'udpPort':27052}
+          assert not any(l.endswith('  pnx.yml') for l in Path('verify/ENGINE_SHA256SUMS').read_text().splitlines())
+          print('NEXUZ_NETWORK_DEFAULTS_PASS Query=false TCP=27052 UDP=27052; editable config and auth preserved')
+          PY
       - name: Upload one ready-to-extract archive (initial testing only)
         uses: actions/upload-artifact@v4
         with:
