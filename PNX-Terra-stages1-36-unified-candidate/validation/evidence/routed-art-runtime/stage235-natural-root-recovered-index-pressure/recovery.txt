@@ -1,0 +1,1 @@
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=199,057,269 events=450,028 placements=446,920 startedAnchors=1,555 completedAnchors=1,553 appliedChunks=0 lastSequence=450,028 recoveryMillis=125,921 recoveredTailBytes=0

@@ -1,0 +1,6 @@
+[36m13:50:30[m [[33mmain[m] [[m[34mINFO[m[m] Opening server on 127.0.0.1:50423
+[36m13:50:30[m [[33mmain[m] [[m[34mINFO[m[m] Done (5.694s)! For help, type "help" or "?"
+[36m13:50:33[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture[/127.0.0.1:48595] logged in with entity uniqueId -9223372036854775807 at (world, 2.6424, 49.0, 1.428)
+[36m13:50:39[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture joined the game
+[36m13:50:41[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture[/127.0.0.1:48595] logged out due to Session closed
+[36m13:50:41[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture left the game

@@ -1,0 +1,9 @@
+{
+  "base": "5f5fcc0941bfcfef7f8a72a97d3832f4ec50a70d21ccba2743b0189c053a65ab",
+  "candidate": "8f69e106ce938591367834e97421cb72bf4aa448e7413425529411f4afebf043",
+  "exactChangedClasses": [
+    "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class"
+  ],
+  "packTree": "c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9",
+  "scope": "Pass40 natural site diagnostic clean source plus exact catalog class only"
+}

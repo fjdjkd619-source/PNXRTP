@@ -1,0 +1,6 @@
+NATURAL_WAL_SCAN frames=450028 ids=446920 started=1555 completed=1553 ack=0 otherMatchingRoots=0
+NATURAL_ROOT_COMMITTED identity=fea61caa7790d4a1f39d24d2a4250a5c98670ef5fc52b1b57d09756467111e5c rotation=0 writes=174680 actors=3 targetChunks=34 origin=-507,71,3647
+NATURAL_ROOT_FOOTPRINT_ACK 0/34 sourceComplete=true
+Exception in thread "main" java.lang.AssertionError: root footprint lacks durable target acknowledgements
+	at org.powernukkitx.terra.crosschunk.journal.VerifySilversongNaturalRoot.must(VerifySilversongNaturalRoot.java:20)
+	at org.powernukkitx.terra.crosschunk.journal.VerifySilversongNaturalRoot.main(VerifySilversongNaturalRoot.java:83)

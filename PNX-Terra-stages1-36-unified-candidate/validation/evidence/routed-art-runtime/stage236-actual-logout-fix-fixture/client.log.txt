@@ -1,0 +1,24 @@
+Picked up JAVA_TOOL_OPTIONS: -Dlog4j.configurationFile=/home/runner/work/PNXRTP/PNXRTP/diagnostic-log4j2.xml
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/fixed-core.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T13:50:31.864276762Z main WARN Advanced terminal features are not available in this environment
+NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true
+NETHERNET_REQUEST_NETWORK_SETTINGS_SENT
+NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1
+LOCAL_OFFLINE_LOGIN_SENT
+LOCAL_PLAY_STATUS LOGIN_SUCCESS
+LOCAL_OFFLINE_LOGIN_RESOURCE_PACK_INFO_PASS count=0 required=false
+LOCAL_START_GAME
+LOCAL_ITEM_REGISTRY count=2078
+LOCAL_LEVEL_CHUNK unique=1 totalPayload=55291
+LOCAL_LEVEL_CHUNK unique=25 totalPayload=1414971
+LOCAL_LEVEL_CHUNK unique=50 totalPayload=2836875
+LOCAL_PLAY_STATUS PLAYER_SPAWN
+LOCAL_INITIALIZED_SENT
+LOCAL_NORMAL_SPAWN_PACKET_PASS distinctChunks=53
+LOCAL_LEVEL_CHUNK unique=75 totalPayload=4268989
+LOCAL_LEVEL_CHUNK unique=100 totalPayload=5718502
+LOCAL_CLIENT_DECODE_GATE_PASS

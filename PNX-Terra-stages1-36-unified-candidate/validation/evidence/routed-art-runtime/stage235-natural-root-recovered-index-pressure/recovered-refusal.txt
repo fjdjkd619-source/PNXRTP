@@ -1,0 +1,1 @@
+Caused by: org.powernukkitx.terra.crosschunk.journal.JournalCapacityException: Journal shard index replacement peak quota exceeded during preflight
