@@ -50,24 +50,35 @@ public final class NativeAuthorNaturalSitePanel {
             }
         }
         System.out.printf("NATIVE_AUTHOR_PROVIDER_PANEL desired=%d missing=%s additionalQueries=%d%n",sought.size(),missing,providerQueries);
+        // Save exact native-observed input witnesses so repeated art revisions
+        // can revalidate them rather than redo a broad provider scan. No claim
+        // about natural placement from the column biome ID alone.
+        Path result=Path.of(args[4]);
+        try(var witnesses=Files.newBufferedWriter(result.resolveSibling(result.getFileName()+".provider-sites.tsv"),StandardOpenOption.CREATE_NEW)){
+            witnesses.write("biome\tcategory\tseed\tx\ty\tz\n");
+            for(var id:sought){var site=sites.get(id);if(site!=null){
+                must(provider.getBiome(site.x(),site.y(),site.z(),site.seed()).getID().equals(id),"provider witness drift");
+                witnesses.write(String.join("\t",id,"route-witness",""+site.seed(),""+site.x(),""+site.y(),""+site.z())+"\n");
+            }}
+        }
         int roots=0,passed=0,eligible=0,attempted=0,generated=0;
         try(var out=Files.newBufferedWriter(Path.of(args[4]),StandardOpenOption.CREATE_NEW)){
-            out.write("root\tbiome\tseed\tx\ty\tz\tactualSurfaceBiome\tresult\treads\twrites\tactors\tlastBaseMaterial\n");
-            for(var row:routeRows){var f=row.split("\\t",-1);if(!f[2].equals("dry_natural"))continue;roots++;must(f.length==6,"exact configured surface range required");var root=f[0];var biome=f[3];int min=Integer.parseInt(f[4]),max=Integer.parseInt(f[5]);var ref=sites.get(biome);if(ref==null){out.write(root+"\t"+biome+"\t-\t-\t-\t-\t-\tprovider-not-observed\t0\t0\t0\t-\n");out.flush();continue;}var exp=Objects.requireNonNull(expected.get(root),root);var profile=OrigenBoundsCatalog.requireVerified(root);var script=pack.getRegistry(Structure.class).getByID(root).orElseThrow();var terrain=new Terrain(ref.seed(),generator,provider,air);boolean success=false;
+            out.write("root\tbiome\tseed\tx\ty\tz\tactualSurfaceBiome\tresult\treads\twrites\tactors\tlastBaseMaterial\tlastReadDX\tlastReadDY\tlastReadDZ\n");
+            for(var row:routeRows){var f=row.split("\\t",-1);if(!f[2].equals("dry_natural"))continue;roots++;must(f.length==6,"exact configured surface range required");var root=f[0];var biome=f[3];int min=Integer.parseInt(f[4]),max=Integer.parseInt(f[5]);var ref=sites.get(biome);if(ref==null){out.write(root+"\t"+biome+"\t-\t-\t-\t-\t-\tprovider-not-observed\t0\t0\t0\t-\t-\t-\t-\n");out.flush();continue;}var exp=Objects.requireNonNull(expected.get(root),root);var profile=OrigenBoundsCatalog.requireVerified(root);var script=pack.getRegistry(Structure.class).getByID(root).orElseThrow();var terrain=new Terrain(ref.seed(),generator,provider,air);boolean success=false;
                 // The center and eight signed offsets are fixed, independent of geometry result.
-                for(int[] off:new int[][]{{0,0},{-32,-32},{-32,0},{-32,32},{0,-32},{0,32},{32,-32},{32,0},{32,32}}){int x=ref.x()+off[0],z=ref.z()+off[1],y=terrain.surface(x,z);attempted++;String actual=y==Integer.MIN_VALUE?"wet-or-empty":provider.getBiome(x,y,z,ref.seed()).getID();String verdict;int[] count={0,0,0};String[] last={"-"};
+                for(int[] off:new int[][]{{0,0},{-32,-32},{-32,0},{-32,32},{0,-32},{0,32},{32,-32},{32,0},{32,32}}){int x=ref.x()+off[0],z=ref.z()+off[1],y=terrain.surface(x,z);attempted++;String actual=y==Integer.MIN_VALUE?"wet-or-empty":provider.getBiome(x,y,z,ref.seed()).getID();String verdict;int[] count={0,0,0};String[] last={"-","-","-","-"};
                     if(y==Integer.MIN_VALUE||!actual.equals(biome)||y<min||y>max){verdict="not-surface-candidate";}
                     else {eligible++;var guard=new PlacementRuntimeGuard(profile,x,y,z,Bounds3i.QuarterTurn.NONE);var world=(WritableWorld)Proxy.newProxyInstance(NativeAuthorNaturalSitePanel.class.getClassLoader(),new Class<?>[]{WritableWorld.class},(o,m,a)->{
                         if(m.isDefault())return InvocationHandler.invokeDefault(o,m,a);
                         return switch(m.getName()){
                             case "getSeed"->ref.seed();case "getPack"->pack;case "getBiomeProvider"->provider;
-                            case "getBlockState"->{int bx=(int)a[0],by=(int)a[1],bz=(int)a[2];guard.beforeRead(bx,by,bz,true);count[0]++;var b=terrain.at(bx,by,bz);last[0]=NativeTidalTerrain.id(b);yield b;}
+                            case "getBlockState"->{int bx=(int)a[0],by=(int)a[1],bz=(int)a[2];guard.beforeRead(bx,by,bz,true);count[0]++;var b=terrain.at(bx,by,bz);last[0]=NativeTidalTerrain.id(b);last[1]=""+(bx-x);last[2]=""+(by-y);last[3]=""+(bz-z);yield b;}
                             case "setBlockState"->{int bx=(int)a[0],by=(int)a[1],bz=(int)a[2];guard.beforeWrite(bx,by,bz);guard.beforeImplicitWriteRead(bx,by,bz,true);must(!(boolean)a[4],"unexpected physics");count[1]++;if(a[3] instanceof PNXBlockEntityState){guard.beforeBlockEntityIntent(bx,by,bz);count[2]++;}yield null;}
                             default->throw new AssertionError("unexpected "+m.getName());};});
                         boolean ok=script.generate(Vector3Int.of(x,y,z),world,new Random(ref.seed()),Rotation.NONE);
                         if(ok){guard.complete();must(count[1]==exp.writes()&&count[2]==exp.actors(),root+" geometry drift");verdict="guard-accepted-exact-synthetic-sink";success=true;}else{must(count[1]==0&&count[2]==0,root+" partial write on unsuitable site");verdict="guard-refused-no-writes";}
                     }
-                    out.write(String.join("\t",root,biome,""+ref.seed(),""+x,""+y,""+z,actual,verdict,""+count[0],""+count[1],""+count[2],last[0])+"\n");out.flush();
+                    out.write(String.join("\t",root,biome,""+ref.seed(),""+x,""+y,""+z,actual,verdict,""+count[0],""+count[1],""+count[2],last[0],last[1],last[2],last[3])+"\n");out.flush();
                     if(success)break;
                 }
                 generated+=terrain.generated;if(success)passed++;System.out.printf("NATIVE_NATURAL_PANEL root=%s biome=%s accepted=%s baseChunks=%d%n",root,biome,success,terrain.generated);

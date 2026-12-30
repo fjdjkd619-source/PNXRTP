@@ -1,0 +1,16 @@
+{
+  "scope": "actual packaged ordinary resume, isolated cloud heap-only, read-only clientless probe",
+  "verdict": "PASS",
+  "state": "COMPLETE",
+  "seconds": 150.66,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "walSHA256": "5808868638bc5efb0d937bf3ca1f7cf23810fbbcb67338a84feb214ac7326304",
+  "receiptSHA256": "21d6d05ad17b37f539efc4e9b3af1a27037db9fd881b3e8cdfc0de33cc509bc5",
+  "strictBeforeAfter": true,
+  "matchingTerrainFingerprints": true
+}

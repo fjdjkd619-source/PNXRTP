@@ -1,0 +1,36 @@
+  03:11:39 [main] [INFO] Resource pack loaded successfully: "00-PastelCuteWorld.mcpack"
+>   03:11:39 [main] [INFO] Resource pack loaded successfully: "10-PNXRTP-Luminara-Atelier.mcpack"
+>   03:11:39 [main] [INFO] Resource pack loaded successfully: "20-PNXRTP-Hearthglass.mcpack"
+  03:11:48 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261228|dimension=0 pack=aea2b0fbba260ba40b44a5194c1679d79203570ebe33e91f7182b716196e3dbb engine=ba52ccec1ab9bda59de5260b50dac9bb2ee9dc5883233434a5f02376d95ab7bf
+> > > > > > > > > > > > > > > > > > > >   03:11:48 [main] [INFO] R16 structures: 151 matches; page 1/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 2/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 3/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 4/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 5/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 6/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 7/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 8/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 9/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 10/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 11/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 12/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 13/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 14/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 15/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 16/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 17/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 18/19.
+>   03:11:48 [main] [INFO] R16 structures: 151 matches; page 19/19.
+>   03:11:49 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5376
+>   03:11:49 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=3653
+>   03:11:49 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=2346
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+  03:16:08 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+  03:16:21 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+  03:16:22 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=0] cells=1639 sha256=a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94
+  03:16:22 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+  03:16:22 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]

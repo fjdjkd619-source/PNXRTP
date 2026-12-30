@@ -1,0 +1,6 @@
+>   03:17:06 [main] [INFO] Resource pack loaded successfully: "00-PastelCuteWorld.mcpack"
+>   03:17:06 [main] [INFO] Resource pack loaded successfully: "10-PNXRTP-Luminara-Atelier.mcpack"
+>   03:17:06 [main] [INFO] Resource pack loaded successfully: "20-PNXRTP-Hearthglass.mcpack"
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=137,699,893 events=328,145 placements=325,410 startedAnchors=1,365 completedAnchors=1,365 appliedChunks=5 lastSequence=328,145 recoveryMillis=125,522 recoveredTailBytes=0
+  03:19:29 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261228|dimension=0 pack=aea2b0fbba260ba40b44a5194c1679d79203570ebe33e91f7182b716196e3dbb engine=ba52ccec1ab9bda59de5260b50dac9bb2ee9dc5883233434a5f02376d95ab7bf
+>   03:19:31 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5
