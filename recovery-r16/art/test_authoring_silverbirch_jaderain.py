@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'silver_birch_seven_cupola_monastery':('silver_birch_seven_cupola_monastery',[87,81,77],99911,62715,16,0,'701044dbcd9d579fce6d75c877eab8c221abaeac','92949fd7797faceaefda313c1bb95e9bdac6d29804befe520210fc4e19f14830'),
-    'jade_rain_pyramid_city':('jade_rain_pyramid_city',[105,80,97],184156,161140,18,0,'08f58d79601b0ce317db247363c47b262cf0d366','921023a8d6e4339cadd556154e8f7169a062ee0bf6287de1a851f31a21158366'),
+    'jade_rain_pyramid_city':('jade_rain_pyramid_city',[105,80,97],188800,165106,21,0,'52a573fbae0dc3a1119baaa5cdee10459a0ba171','27231d55ec86bf4ed72dcf5cffd0c1c10d1cf120e27cf51192fb3d3e18f0563e'),
 }
 
 def generate(key,module):
