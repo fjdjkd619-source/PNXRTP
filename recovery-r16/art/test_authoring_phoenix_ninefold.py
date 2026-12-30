@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'golden_phoenix_ascension_citadel':('golden_phoenix_ascension_citadel',[127,112,76],161785,93208,13,196,'560714be7fa849a2d4ad495e2d05bdb2ecfa3f7e','12c9823aee41ecdcb2dfdc4876fafbb931504c63dbe8dd7829f94523fb193856'),
-    'ivory_ninefold_bridge_city':('ivory_ninefold_bridge_city',[99,91,89],140583,83326,26,1145,'6e227c5c90d6e9ee82df974986ae6fa710815fa3','81fae1c0762f554400bcb98efef3609f28271dc87453ad7cdd496881cf5f01b4'),
+    'ivory_ninefold_bridge_city':('ivory_ninefold_bridge_city',[99,91,89],142933,85299,29,1145,'dac5279ebbba2659b59bf968abd55d5c68145e00','72d2cfa4214b66476acdcfc36852ab0deecf1562023731d87252f012dd8afbf6'),
 }
 
 def generate(key,module):
