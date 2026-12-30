@@ -13,6 +13,7 @@ on:
       - 'PROJECT_COMPLETION_ROADMAP.md'
       - 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage25*/**'
       - 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage26*/**'
+      - 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage27*/**'
   workflow_dispatch:
 
 permissions:
@@ -288,6 +289,9 @@ jobs:
           "$JDK/bin/java" -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK:$CORE" org.powernukkitx.level.generator.object.structures.utils.NativeBoundsCacheContracts
           python3 "$CANDIDATE/validation/run-native-trial-projection-contract.py" "$CORE" "$JDK" "$WORK/native-trial"
           python3 "$CANDIDATE/validation/run-native-ancient-projection-contract.py" "$CORE" "$JDK" "$WORK/native-ancient"
+          "$JDK/bin/javac" --release 21 -proc:none -cp "$CORE" -d "$WORK" "$CANDIDATE/validation/NativeReservationMaskContracts.java"
+          "$JDK/bin/java" -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK:$CORE" org.powernukkitx.level.generator.object.structures.utils.NativeReservationMaskContracts
+          python3 "$CANDIDATE/validation/run-native-reservation-mask-contract.py" "$CORE" "$JDK" "$WORK/native-mask"
 
       - name: Verify native disk quota and permanent journal failure contracts
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'

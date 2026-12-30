@@ -1,0 +1,15 @@
+> NATIVE_MASK_TARGET -42,-66 boxes=2 cells=125064 hits=8532
+NATIVE_MASK_TARGET -46,-65 boxes=3 cells=125064 hits=1950
+NATIVE_MASK_TARGET -41,-66 boxes=3 cells=125064 hits=6292
+NATIVE_MASK_TARGET -45,-65 boxes=2 cells=125064 hits=4665
+NATIVE_MASK_TARGET -47,-65 boxes=2 cells=125064 hits=4080
+> NATIVE_MASK_TARGET -65,-116 boxes=2 cells=125064 hits=9666
+> NATIVE_MASK_TARGET 8,148 boxes=3 cells=125064 hits=8667
+NATIVE_MASK_TARGET 11,134 boxes=2 cells=125064 hits=9666
+NATIVE_MASK_TARGET 26,151 boxes=2 cells=125064 hits=9666
+> NATIVE_MASK_TARGET -31,218 boxes=4 cells=125064 hits=5795
+NATIVE_MASK_TARGET -30,223 boxes=14 cells=125064 hits=2352
+NATIVE_MASK_TARGET -240,198 boxes=8 cells=125064 hits=1161
+NATIVE_MASK_TARGET -78,143 boxes=0 cells=125064 hits=0
+NATIVE_TERRA_GENERATOR=org.powernukkitx.terra.TerraGenerator BIOME_PICKER=org.powernukkitx.terra.TerraGenerator$2
+NATIVE_TERRA_MASK_DEEP_DARK_PASS cells=1625832 types=[minecraft:ancient_city, minecraft:mineshaft, minecraft:trial_chambers]

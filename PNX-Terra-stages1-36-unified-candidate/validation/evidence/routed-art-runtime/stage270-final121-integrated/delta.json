@@ -1,0 +1,18 @@
+{
+  "core": {
+    "base": "ceb0ab5f8984dae07682ed8c8e9a82c32ba1996913ef9c726eeb7422908b8a0c",
+    "candidate": "0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f",
+    "changed": [
+      "org/powernukkitx/level/generator/ScopedViewReadinessPriority$Snapshot.class",
+      "org/powernukkitx/level/generator/ScopedViewReadinessPriority.class"
+    ]
+  },
+  "adapter": {
+    "base": "a385aee0020eb86023509182aea1ac07691ebeeb0649aecddcec2947c677a3d6",
+    "candidate": "55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361",
+    "changed": [
+      "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class"
+    ]
+  },
+  "packTree": "08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed"
+}

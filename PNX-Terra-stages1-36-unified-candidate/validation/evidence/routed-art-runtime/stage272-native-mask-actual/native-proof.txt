@@ -1,0 +1,14 @@
+> NATIVE_MASK_TARGET -31,218 boxes=4 cells=125064 hits=5795
+NATIVE_MASK_TARGET -30,223 boxes=14 cells=125064 hits=2352
+NATIVE_MASK_TARGET -282,225 boxes=4 cells=125064 hits=8266
+NATIVE_MASK_TARGET -240,198 boxes=8 cells=125064 hits=1161
+NATIVE_MASK_TARGET -78,143 boxes=9 cells=125064 hits=1785
+NATIVE_MASK_TARGET -189,264 boxes=1 cells=125064 hits=828
+NATIVE_MASK_TARGET -280,226 boxes=2 cells=125064 hits=8532
+NATIVE_MASK_TARGET -33,218 boxes=10 cells=125064 hits=1350
+NATIVE_MASK_TARGET -79,143 boxes=10 cells=125064 hits=2419
+NATIVE_MASK_TARGET -240,200 boxes=9 cells=125064 hits=841
+NATIVE_MASK_TARGET -283,225 boxes=4 cells=125064 hits=5028
+NATIVE_MASK_TARGET -188,265 boxes=1 cells=125064 hits=7452
+NATIVE_MASK_TARGET -500,-500 boxes=3 cells=125064 hits=3700
+NATIVE_ACTUAL_MASK_ALL_TYPES_PASS cells=1625832 types=[minecraft:ancient_city, minecraft:mineshaft, minecraft:monument, minecraft:stronghold, minecraft:trial_chambers]
