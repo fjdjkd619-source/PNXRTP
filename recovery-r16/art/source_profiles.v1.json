@@ -810,7 +810,7 @@
     {
       "profileId": "rimepass_cliff_town",
       "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py",
-      "gitBlobSha1": "0b82b49d9f759ae76bbb6bf40b1d69c47b070cf4",
+      "gitBlobSha1": "b4c38d29d2568e7d52efdb4bab9cdc188ed3675c",
       "featureRootId": "fantasy_rimepass_cliff_town",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rimepass_cliff_town.v1.authoring.json",
@@ -821,11 +821,10 @@
           "connected_components_6=1",
           "water_cells=207; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=722",
-          "route_goals=27/27 walkable and reachable",
-          "dimensions=128x69x81; explicit_cells=222169; occupied_nonair=182259",
-          "two exact repeated row SHA256 dcfc9c1a56cd4ff2152942543ad549d27a58256d197a6f6c4f17099931915d34",
-          "negative disconnected and water breach rejected",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=28/28 walkable and reachable",
+          "dimensions=128x69x81; explicit_cells=222169; occupied_nonair=182167",
+          "two exact repeated row SHA256 e515c6e44308ace0ed7af809d62e6220b7185aba4572588923ef4a061e0db4a0",
+          "Negative disconnected and deliberate stream breach rejected. Existing Rimepass town/bridge/stream and five original chest identities preserved; added an accessible upper west civic records loft with furnished workspace."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2842,6 +2841,60 @@
           "two exact repeated row SHA256 8b9501a666257f575d62772c397e5f05353de988684a4fc34ac1b1854d9fe45b",
           "negative disconnected rejected",
           "Long northern mead palace shaped like upturned timber longship with bowed shingle hull roof, carved prow and stern, shielded timber fenestration, large communal feast hall, separate provision and shipwright rooms, elevated saga gallery and hidden oath cellar. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "rosewood_root_maze_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_rosewood_root_maze_sanctuary.py",
+      "gitBlobSha1": "b6e526e98a850e2ddad0a0e17a7ca8508f8d295c",
+      "featureRootId": "fantasy_rosewood_root_maze_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/rosewood_root_maze_sanctuary.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=87x81x87; explicit_cells=104103; occupied_nonair=79166",
+          "occupied_bounds=[-43,-9,-43,43,71,43]",
+          "two exact repeated row SHA256 21ab6e2b835b46c98d789a8f4f8ccb776a6dcb10345c2b48df807b6bff0c4573",
+          "negative disconnected rejected",
+          "Ancient inhabited tree, many large branching layered organic canopies and lower root corridors, carved bark windows, two distinct occupied root huts, upper accessible root sanctuary and hidden underground archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "duskglass_star_compass_citadel",
+      "sourcePath": "recovery-r16/art/flagship_duskglass_star_compass_citadel.py",
+      "gitBlobSha1": "f0fe55716b44f41a71d6565db95c061a7f118482",
+      "featureRootId": "fantasy_duskglass_star_compass_citadel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/duskglass_star_compass_citadel.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=160",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=85x59x94; explicit_cells=94832; occupied_nonair=52203",
+          "occupied_bounds=[-42,-9,-42,42,49,51]",
+          "two exact repeated row SHA256 821510a28b00fc9b3b55630a0bf2102f0c905dca766233d118bb2a3474c56db5",
+          "negative disconnected rejected",
+          "Eight-point star fortress plan, eight exterior spires around the real inhabited compass rotunda, enormous sculptural radial gold compass rays, carved entrance, two distinct occupied navigation workshops, accessible upper gallery and concealed meridian chamber. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
