@@ -1,0 +1,47 @@
+name: Exact clean core native resource pack download
+on:
+  push:
+    branches: [work/r16-clean-pack-protocol-20261230]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r16-full-staging-artifacts
+          path: clean
+          run-id: 52761770605
+          github-token: ${{ github.token }}
+      - name: Native three synthetic resource pack transfers and spawn
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '5c0ac9cf66a955a516c1da882509e75e9895afc7947cf4f5485332096b7c2172  clean/pnx/powernukkitx.jar' | sha256sum -c
+          python 'PNX-Terra-stages1-36-unified-candidate/validation/run-resource-pack-spawn.py' clean/pnx/powernukkitx.jar "$JAVA_HOME" exact-packs | tee fixture-hashes.txt
+          test "$(grep -c LOCAL_PACK_BYTES_EXACT exact-packs/client.log)" = 3
+          grep -q LOCAL_STACK3_EXACT exact-packs/client.log
+          grep -q LOCAL_PACK_SPAWN_PACKET_PASS exact-packs/client.log
+          grep -q LOCAL_CLIENT_DECODE_GATE_PASS exact-packs/client.log
+          grep -q 'left the game' exact-packs/server.log
+          if grep -Eq 'Error ticking player|Failed to save player data' exact-packs/server.log; then exit 1; fi
+      - name: Preserve scoped evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cp fixture-hashes.txt exact-packs/client.log exact-packs/server.exit exact-packs/client.exit evidence/ || true
+          grep -Ei 'resource pack|joined the game|left the game|Error ticking player|Failed to save player data|Done \(' exact-packs/server.log > evidence/server-summary.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-clean-synthetic-pack-transfer
+          path: evidence
