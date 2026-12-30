@@ -1195,3 +1195,6 @@ Frozen151 actual 58/58 route provider IDs observed, 513 native terrain probes/32
 
 ## 2026-12-30 — Stage158
 Scoped-only native ordinary strict420 red0/30, 25/30 reached NEEDS_LIGHTING by380s, cloud disk reserve refused before deadline, controlled600 timeout child0 leases returned. Stopped CRC exact 1334/1334 common complete histories, all five central source envelopes1089/1089 vs baseline909–975, no ACK. Read-only footing feasibility63 hypothetical over21 roots/326 previous guard-refused, bounded depth8 and exact alias; no writes/admission. Optional actual request readiness priority second candidate compiled+contracts passed, actual validation pending.
+
+## 2026-12-30 — Stage159
+Exact quality20 source native full PASS:151 distinct authored shapes/14991217 exact native writes/708 typed actors/31007968 reads,151 hostile failclosed,654 variable tables/1970 entries/41856 native draws,60/60 actual provider+base30+30, all151 native NBT preview. 58 dry candidate real-detached site panel513 attempts326 eligible,3 guarded synthetic sinks; real native grid50 candidate positions/8 locators/0 accepts;93 lab only. Ordinary quality20 private initial kit provisional built exact f60c3ec1… actual own fresh/cold underway. Separate verified Stage155 operator network adaptation tested 1964 input files four negative controls, no server started.

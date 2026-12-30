@@ -1,0 +1,15 @@
+{
+  "scope": "native registry, compiler, synthetic voxel geometry/actor intents, loot oracle, 60 native base samples and NBT previews; not final natural site/art/client/host acceptance",
+  "tree": "94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9",
+  "files": 1893,
+  "authorCount": 151,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93,
+  "nativeLootTables": 654,
+  "nativeLootEntries": 1970,
+  "coreSHA256": "d1825fcd43caec68da618cbff020eb790287b89b3bfb9af339aacc42ae610256",
+  "baseAdapterSHA256": "38dea8ba9889790ecf5ca8124cbcdafcde95d9d857ceed790a39b6ff3cd04794",
+  "catalogAdapterSHA256": "c0a1cf11b8aface0a15262dd2ca58f4e3ef8469eafc6ae1ab22f0c825ffc03b3",
+  "previewSHA256": "9a8cfb6893e1402665a86a3363dc69dbdb77dd80052321256c2e2e11f7ee4536",
+  "nativeSitePanelRequested": true
+}

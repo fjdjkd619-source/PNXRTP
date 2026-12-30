@@ -1,0 +1,20 @@
+AuthorGuardCompactorContracts:
+AUTHOR_GUARD_COMPACTOR_CONTRACT_PASS scripts=151 exactGuards=153542 originalChars=366642341 compactChars=103548108 nativeCases=12 refused=5
+AuthorCuboidCompactorContracts:
+AUTHOR_CUBOID_COMPACTOR_CONTRACT_PASS scripts=151 exactCuboids=834839 exactCells=14990509 actorLinesUnchanged=2688 inputChars=103548108 outputChars=37651553 nativeCases=8 refused=5
+AuthorNativePreflightContracts:
+AUTHOR_NATIVE_PREFLIGHT_CONTRACT_PASS scripts=151 exactGuardCuboids=318044 exactReads=16016751 inputChars=37651553 outputChars=1713335 nativeCases=28 refused=5
+geometry:
+NATIVE_AUTHORED_GEOMETRY_PASS roots=151 exactReads=31007968 exactWrites=14991217 exactActorIntents=708 rejectedSites=151
+sixty-base:
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+preview:
+NATIVE_AUTHOR_PREVIEW_PASS roots=151 exactWrites=14991217 actors=708 secondaryWater=0 rawBytes=369790992 no world/client mutation
+loot:
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=151 tables=654 entries=1970 instances=41856 variableTables=654 stacks=67662 exact20SwordEntries=16 exact20SwordSelections=226
+distinctness:
+AUTHOR_D4_DISTINCTNESS roots 151 unique 151 reviewPairs 0
+natural-site-panel:
+NATIVE_AUTHOR_SITE_PANEL_COMPLETE roots=58 accepted=3 eligible=326 attempted=513 baseChunks=1817 no distributor/world/client
+distributor-panel:
+NATIVE_GRID_PANEL_COMPLETE candidates=50 routesSelected=21 distinctRoutes=12 locatorCandidates=8 accepted=0 terrainChunks=94 no actual population/world/client
