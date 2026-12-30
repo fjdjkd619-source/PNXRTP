@@ -1141,3 +1141,6 @@ Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 gener
 
 ### Stage139 — exact preflight compiler and actual expanded95 fresh/cold
 All95 reverse 235301 guard cuboids11157992 ordered reads; parser input1.018MB after full compaction,28 native rotated early-fail/write/physics cases. Actual marked full-reach expanded95 fresh1365/325410, five targets173s,20s settle,0 diagnostics, runner0/child0, physical6567 exact and5 ACK. Cold54s ordinary COMPLETE5, byte-identical WAL/receipt, strict 6567 cells and five full terrain hashes equal, no repeat. Production/client/Nexuz not claimed.
+
+### Stage140 — independent actual native authored geometry
+95/95 fully registered structures actual native positive synthetic admissible, 21,610,210 reads,10,452,218 exact rotated voxel writes,452 block-entity intents,95 first-read unsuitable terrain refusals with zero writes. Source unchanged. Natural terrain and art/client not accepted yet.

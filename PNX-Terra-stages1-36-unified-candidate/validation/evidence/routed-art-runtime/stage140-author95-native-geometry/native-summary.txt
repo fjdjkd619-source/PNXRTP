@@ -1,0 +1,1 @@
+NATIVE_AUTHORED_GEOMETRY_PASS roots=95 exactReads=21610210 exactWrites=10452218 exactActorIntents=452 rejectedSites=95

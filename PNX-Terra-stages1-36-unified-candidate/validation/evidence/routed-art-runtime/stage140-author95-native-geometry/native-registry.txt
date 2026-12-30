@@ -1,0 +1,2 @@
+01:11:20 [main] [INFO] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 9298.517116ms.
+ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=95 naturalRoutes=43 labOnly=52 historicalRouted=169 previousBiomeWitnesses=30+30 reach=256 stages=13 no placement/client

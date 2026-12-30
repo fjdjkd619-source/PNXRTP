@@ -1,0 +1,1 @@
+Exception in thread "main" java.lang.IllegalArgumentException: Terra block identifier has no registered PNX block: minecraft:red_nether_bricks (mapped to minecraft:red_nether_bricks)
