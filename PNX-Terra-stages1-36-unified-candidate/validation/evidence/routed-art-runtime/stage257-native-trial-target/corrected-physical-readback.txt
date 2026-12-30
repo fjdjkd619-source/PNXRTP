@@ -1,0 +1,3 @@
+NATIVE_VAULT_CELL stage257-native-trial-target/payload/worlds/world/db block=minecraft:vault actorsInChunk=6 vaultActor=true
+NATIVE_VAULT_CELL stage250-native-reservations/payload/worlds/world/db block=minecraft:deepslate actorsInChunk=0 vaultActor=false
+NATIVE_VAULT_CELL stage243-native-structure-collision-v2/db-copy block=minecraft:vault actorsInChunk=6 vaultActor=true

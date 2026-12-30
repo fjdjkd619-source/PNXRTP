@@ -409,6 +409,9 @@ for arg in "${args[@]}"; do
   # Stage257 exact tested native geometry reservation/cache and target-local trial persistence.
   git -C "$PNX" apply --check "$ROOT/patches/257-core-native-trial-target-durable.patch"
   git -C "$PNX" apply "$ROOT/patches/257-core-native-trial-target-durable.patch"
+  # Stage264 actual custom Terra biome selection and target-local ancient city Beardifier recovery.
+  git -C "$PNX" apply --check "$ROOT/patches/264-core-ancient-target-terra-biome.patch"
+  git -C "$PNX" apply "$ROOT/patches/264-core-ancient-target-terra-biome.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

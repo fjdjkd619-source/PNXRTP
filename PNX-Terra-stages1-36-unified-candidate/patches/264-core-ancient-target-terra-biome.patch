@@ -1,0 +1,279 @@
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure.java
+@@ -47,17 +47,17 @@
+      * Places the structure and returns its ordered world-space piece bounding boxes.
+      */
+     public final List<BoundingBox> placeWithBounds(StructureHelper manager, RandomSourceProvider randomSourceProvider) {
+-        return assemble(manager, randomSourceProvider, true, null);
++        return assemble(manager, randomSourceProvider, true, null, null);
+     }
+ 
+     /**
+      * Builds the structure layout without generating or applying world chunks and returns its ordered world-space piece bounds.
+      */
+     public final List<BoundingBox> collectPieceBounds(StructureHelper manager, RandomSourceProvider randomSourceProvider) {
+-        return assemble(manager, randomSourceProvider, false, null);
+-    }
+-
+-    private List<BoundingBox> assemble(StructureHelper manager, RandomSourceProvider randomSourceProvider, boolean applyToWorld, List<PreparedPiece> prepared) {
++        return assemble(manager, randomSourceProvider, false, null, null);
++    }
++
++    private List<BoundingBox> assemble(StructureHelper manager, RandomSourceProvider randomSourceProvider, boolean applyToWorld, List<PreparedPiece> prepared, List<PreparedAdaptation> adaptation) {
+         Map<String, String> poolAliases = createPoolAliases(randomSourceProvider);
+         String entryPool = normalizeResourceKey(getEntryPool());
+         StructurePool startPool = getStructurePoolCollection().get(entryPool);
+@@ -175,6 +175,12 @@
+         }
+ 
+         BlockVector3 origin = manager.getOrigin();
++        if (adaptation != null) {
++            for (var piece:terrainAdaptationPieces) {
++                BoundingBox b=piece.boundingBox().moved(origin.getX(),origin.getY(),origin.getZ());
++                adaptation.add(new PreparedAdaptation(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,origin.getY()+piece.groundY()));
++            }
++        }
+         List<BoundingBox> worldBoxes = new ArrayList<>(occupiedBoxes.size());
+         for (BoundingBox box : occupiedBoxes) {
+             worldBoxes.add(box.moved(origin.getX(), origin.getY(), origin.getZ()));
+@@ -186,11 +192,31 @@
+      * Never retain a world, mutable BlockManager, live hooks or chunks in a cached plan. */
+     public static final class PreparedPlan {
+         private final List<PreparedPiece> pieces;
+-        private PreparedPlan(List<PreparedPiece> pieces) { this.pieces = List.copyOf(pieces); }
++        private final List<PreparedAdaptation> adaptation;
++        private PreparedPlan(List<PreparedPiece> pieces,List<PreparedAdaptation> adaptation) {
++            this.pieces=List.copyOf(pieces);
++            this.adaptation=List.copyOf(adaptation);
++        }
++        public boolean touchesTarget(int cx,int cz,int adaptationMargin) {
++            long x=(long)cx*16,z=(long)cz*16;
++            return pieces.stream().anyMatch(p->p.intersectsChunk(cx,cz))
++                || adaptation.stream().anyMatch(a->(long)a.x0-adaptationMargin<=x+15 && (long)a.x1+adaptationMargin>=x
++                    && (long)a.z0-adaptationMargin<=z+15 && (long)a.z1+adaptationMargin>=z);
++        }
+         public int pieceCount() { return pieces.size(); }
+         public List<BoundingBox> bounds() {
+             return pieces.stream().map(PreparedPiece::box).toList();
+         }
++    }
++
++    private record PreparedAdaptation(int x0,int y0,int z0,int x1,int y1,int z1,int groundY) {
++        Beardifier.TerrainAdaptationPiece copy() {
++            return new Beardifier.TerrainAdaptationPiece(new BoundingBox(x0,y0,z0,x1,y1,z1),groundY);
++        }
++    }
++
++    protected final List<Beardifier.TerrainAdaptationPiece> preparedTerrainAdaptation(PreparedPlan plan) {
++        return plan.adaptation.stream().map(PreparedAdaptation::copy).toList();
+     }
+ 
+     private record PreparedPiece(String structureName, PNXStructure template, Rotation rotation,
+@@ -212,8 +238,9 @@
+ 
+     public final PreparedPlan prepareDetachedPlan(StructureHelper manager, RandomSourceProvider random) {
+         List<PreparedPiece> pieces=new ArrayList<>();
+-        assemble(manager,random,false,pieces);
+-        return new PreparedPlan(pieces);
++        List<PreparedAdaptation> adaptation=new ArrayList<>();
++        assemble(manager,random,false,pieces,adaptation);
++        return new PreparedPlan(pieces,adaptation);
+     }
+ 
+     /**
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/Beardifier.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/Beardifier.java
+@@ -53,7 +53,7 @@
+      */
+     public static void apply(StructureHelper helper, List<TerrainAdaptationPiece> pieces,
+                              ColumnProcessor processor) {
+-        apply(helper, pieces, processor, false);
++        apply(helper, pieces, processor, false, Long.MIN_VALUE, Long.MAX_VALUE, Long.MIN_VALUE, Long.MAX_VALUE);
+     }
+ 
+     /**
+@@ -61,11 +61,18 @@
+      */
+     public static void applyBeardBox(StructureHelper helper, List<TerrainAdaptationPiece> pieces,
+                                      ColumnProcessor processor) {
+-        apply(helper, pieces, processor, true);
++        apply(helper, pieces, processor, true, Long.MIN_VALUE, Long.MAX_VALUE, Long.MIN_VALUE, Long.MAX_VALUE);
++    }
++
++    /** Clip the existing BEARD_BOX loop to one generated target before any world read. */
++    public static void applyBeardBoxTarget(StructureHelper helper,List<TerrainAdaptationPiece> pieces,
++                                           ColumnProcessor processor,int cx,int cz) {
++        long x=(long)cx*16,z=(long)cz*16;
++        apply(helper,pieces,processor,true,x,x+15,z,z+15);
+     }
+ 
+     private static void apply(StructureHelper helper, List<TerrainAdaptationPiece> pieces,
+-                              ColumnProcessor processor, boolean beardBox) {
++                              ColumnProcessor processor, boolean beardBox,long x0,long x1,long z0,long z1) {
+         BlockVector3 origin = helper.getOrigin();
+         int minHeight = helper.getMinHeight();
+         int maxHeight = helper.getMaxHeight() - 1;
+@@ -76,8 +83,12 @@
+             int minY = Math.max(minHeight, groundY - KERNEL_RADIUS);
+             int maxY = Math.min(maxHeight, (beardBox ? box.y1 : groundY) + KERNEL_RADIUS);
+ 
+-            for (int x = box.x0 - KERNEL_RADIUS; x <= box.x1 + KERNEL_RADIUS; x++) {
+-                for (int z = box.z0 - KERNEL_RADIUS; z <= box.z1 + KERNEL_RADIUS; z++) {
++            long startX=Math.max(x0,(long)box.x0-KERNEL_RADIUS),endX=Math.min(x1,(long)box.x1+KERNEL_RADIUS);
++            long startZ=Math.max(z0,(long)box.z0-KERNEL_RADIUS),endZ=Math.min(z1,(long)box.z1+KERNEL_RADIUS);
++            for (long xx=startX;xx<=endX;xx++) {
++                int x=Math.toIntExact(xx);
++                for (long zz=startZ;zz<=endZ;zz++) {
++                    int z=Math.toIntExact(zz);
+                     int dx = distanceToRange(x, box.x0, box.x1);
+                     int dz = distanceToRange(z, box.z0, box.z1);
+                     if (dx >= KERNEL_RADIUS || dz >= KERNEL_RADIUS) {
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/ancientcity/AncientCityStructure.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/ancientcity/AncientCityStructure.java
+@@ -195,6 +195,13 @@
+     protected void postProcessStructure(StructureHelper helper, List<Beardifier.TerrainAdaptationPiece> terrainAdaptationPieces) {
+         Beardifier.applyBeardBox(helper, terrainAdaptationPieces, Beardifier.carveAndFill(BlockAir.STATE, BEARD_CARVE_THRESHOLD, DEEPSLATE, BEARD_FILL_THRESHOLD));
+         helper.applySubChunkUpdate();
++    }
++
++    public StructureHelper prepareAncientTarget(Level level, PreparedPlan plan, int cx,int cz) {
++        StructureHelper target=prepareTargetBlocks(level,plan,cx,cz);
++        Beardifier.applyBeardBoxTarget(target,preparedTerrainAdaptation(plan),
++                Beardifier.carveAndFill(BlockAir.STATE,BEARD_CARVE_THRESHOLD,DEEPSLATE,BEARD_FILL_THRESHOLD),cx,cz);
++        return target;
+     }
+ 
+     protected RandomSourceProvider createRandom(Level level, BlockVector3 pos) {
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.java
+@@ -1,6 +1,11 @@
+ package org.powernukkitx.level.generator.populator.normal;
+ 
+ import org.powernukkitx.level.Level;
++import com.github.benmanes.caffeine.cache.Cache;
++import com.github.benmanes.caffeine.cache.Caffeine;
++import org.powernukkitx.level.generator.object.structures.jigsaw.JigsawStructure.PreparedPlan;
++import org.powernukkitx.level.generator.object.structures.jigsaw.Beardifier;
++import org.powernukkitx.level.format.ChunkFinalizationState;
+ import org.powernukkitx.level.biome.BiomeID;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
+@@ -40,8 +45,13 @@
+                     .build(), StructureRandomSpreadPlacement.SpreadType.TRIANGULAR) {
+         @Override
+         protected boolean isValidBiome(BiomePicker<?> biomePicker, int chunkX, int chunkZ) {
+-            return biomePicker instanceof OverworldBiomePicker overworldBiomePicker
+-                    && isDeepDarkPlacementBiome(overworldBiomePicker, chunkX, chunkZ);
++            if (biomePicker instanceof OverworldBiomePicker overworldBiomePicker)
++                return isDeepDarkPlacementBiome(overworldBiomePicker,chunkX,chunkZ);
++            // Terra and other custom generators present their actual vertical
++            // provider through BiomePicker, not the vanilla implementation.
++            // Preserve the exact native vanilla path; for a custom provider ask
++            // the same world location and deep-dark ID, never pretend vanilla terrain.
++            return biomePicker!=null&&biomePicker.pick((chunkX<<4)+7,PLACEMENT_BIOME_Y,(chunkZ<<4)+7).getBiomeId()==BiomeID.DEEP_DARK;
+         }
+     };
+ 
+@@ -55,6 +65,21 @@
+     }
+ 
+     protected static final AncientCityStructure ANCIENT_CITY = new AncientCityStructure();
++
++    private static final Cache<Generator,Cache<Long,PreparedPlan>> PLANS=Caffeine.newBuilder()
++            .weakKeys().maximumSize(8).executor(Runnable::run).build();
++
++    private static PreparedPlan createPlan(Level level,int cx,int cz) {
++        var random=PLACEMENT.createPostSpreadRandom(level.getSeed(),cx,cz);
++        return ANCIENT_CITY.prepareDetachedPlan(new StructureHelper(level,new BlockVector3(cx<<4,GENERATION_Y,cz<<4)),random);
++    }
++
++    public static PreparedPlan preparedPlan(Level level,Generator generator,int cx,int cz) {
++        if(level.getGenerator()!=generator) throw new IllegalArgumentException("native ancient plan generator/world mismatch");
++        var byOrigin=PLANS.get(generator,unused->Caffeine.newBuilder().maximumWeight(32768)
++                .weigher((Long key,PreparedPlan value)->8+2*value.pieceCount()).executor(Runnable::run).build());
++        return byOrigin.get(Level.chunkHash(cx,cz),unused->createPlan(level,cx,cz));
++    }
+ 
+     @Override
+     public void apply(ChunkGenerateContext context) {
+@@ -70,27 +95,35 @@
+         Level level = chunk.getLevel();
+         long seed = level.getSeed();
+         List<StructureAabbVolumes.DynamicStructure> aabbStructures = new ArrayList<>();
+-
+-        for (int startChunkX = chunkX - START_SEARCH_RADIUS; startChunkX <= chunkX + START_SEARCH_RADIUS; startChunkX++) {
+-            for (int startChunkZ = chunkZ - START_SEARCH_RADIUS; startChunkZ <= chunkZ + START_SEARCH_RADIUS; startChunkZ++) {
++        // The clipped terrain kernel reaches at most one more chunk beyond any
++        // origin considered by the native piece search.
++        int radius=START_SEARCH_RADIUS+(context.getGenerator().usesScopedPlayerViewStages()?1:0);
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,radius);
++        for (int startChunkX = chunkX - radius; startChunkX <= chunkX + radius; startChunkX++) {
++            for (int startChunkZ = chunkZ - radius; startChunkZ <= chunkZ + radius; startChunkZ++) {
+                 if (!PLACEMENT.canGenerate(seed, random, startChunkX, startChunkZ, level.getBiomePicker())) {
+                     continue;
+                 }
+ 
+                 final int originChunkX = startChunkX;
+                 final int originChunkZ = startChunkZ;
+-                List<BoundingBox> pieceBounds = context.getGenerator().getStructureBoundsCache().getOrCreate(
+-                        AncientCityStructure.class,
+-                        originChunkX,
+-                        originChunkZ,
+-                        () -> createPieceBounds(level, originChunkX, originChunkZ)
+-                );
++                PreparedPlan plan=context.getGenerator().usesScopedPlayerViewStages()
++                        ? preparedPlan(level,context.getGenerator(),originChunkX,originChunkZ):null;
++                List<BoundingBox> pieceBounds = plan!=null?plan.bounds():context.getGenerator().getStructureBoundsCache().getOrCreate(
++                        AncientCityStructure.class, originChunkX, originChunkZ,
++                        () -> createPieceBounds(level, originChunkX, originChunkZ));
+                 if (pieceBounds.size() > 0) {
+                     aabbStructures.add(StructureAabbVolumes.DynamicStructure.fromPieces(pieceBounds));
+                 }
+ 
+-                if (originChunkX == chunkX && originChunkZ == chunkZ) {
+-                    placeStructure(level, originChunkX, originChunkZ);
++                if (plan!=null) {
++                    if (plan.touchesTarget(chunkX,chunkZ,Beardifier.KERNEL_RADIUS)) {
++                        if (chunk.getFinalizationState()!=ChunkFinalizationState.NEEDS_POPULATION)
++                            throw new IllegalStateException("ancient city target must have generated terrain");
++                        ANCIENT_CITY.prepareAncientTarget(level,plan,chunkX,chunkZ).applySubChunkUpdate();
++                    }
++                } else if (originChunkX==chunkX && originChunkZ==chunkZ) {
++                    placeStructure(level,originChunkX,originChunkZ);
+                 }
+             }
+         }
+@@ -100,14 +133,15 @@
+ 
+     /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
+     public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
+-        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        int radius=START_SEARCH_RADIUS+(generator.usesScopedPlayerViewStages()?1:0);
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,radius);
+         long seed=level.getSeed();var random=new Xoroshiro128(seed);
+         var result=new ArrayList<BoundingBox>();
+-        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
+-            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++        for(int sx=chunkX-radius;sx<=chunkX+radius;sx++){
++            for(int sz=chunkZ-radius;sz<=chunkZ+radius;sz++){
+                 if(!(PLACEMENT.canGenerate(seed, random, sx, sz, level.getBiomePicker())))continue;
+                 final int ox=sx,oz=sz;
+-                var pieces=generator.getStructureBoundsCache().getOrCreate(AncientCityStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
++                var pieces=generator.usesScopedPlayerViewStages()?preparedPlan(level,generator,ox,oz).bounds():generator.getStructureBoundsCache().getOrCreate(AncientCityStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
+                 NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
+             }
+         }
+--- a/src/main/java/org/powernukkitx/level/generator/stages/PopulatorStage.java
++++ b/src/main/java/org/powernukkitx/level/generator/stages/PopulatorStage.java
+@@ -22,8 +22,9 @@
+                 populator.apply(context);
+             } catch (Exception e) {
+                 if (context.getGenerator().usesScopedPlayerViewStages()
+-                        && name.equals(org.powernukkitx.level.generator.populator.normal.TrialChambersPopulator.NAME)) {
+-                    throw new IllegalStateException("Target-local trial chamber failed",e);
++                        && (name.equals(org.powernukkitx.level.generator.populator.normal.TrialChambersPopulator.NAME)
++                        || name.equals(org.powernukkitx.level.generator.populator.normal.AncientCityPopulator.NAME))) {
++                    throw new IllegalStateException("Target-local native jigsaw failed",e);
+                 }
+                 log.error("Error while applying populator {}", name, e);
+             }

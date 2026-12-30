@@ -1,0 +1,14 @@
+{
+  "scope": "Final P121 authored source freeze, exact whole-pack native test passed; natural/client/host/visual acceptance OPEN",
+  "contentHead": "0956bed5bf86fc81ff4428841c7cd5f8a1118bd7",
+  "composer": "compose_quality_pass121_civic_care.py",
+  "composerSHA256": "fae2bcde01bcd3e504fd8e77312f4d178e222e65c65d1de6ad77a75ba1b01624",
+  "baseTree": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "packTree": "378e26d33d86a3e8cb11252dad0a8808f085cb77e5ed3963d2bb6442544e4c63",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93
+}

@@ -1,0 +1,9 @@
+{
+  "state": "COMPLETE",
+  "mode": "resume",
+  "childExit": 0,
+  "seconds": 493.67,
+  "commandSeconds": 468.94,
+  "anchors": 1224,
+  "durable": 1
+}

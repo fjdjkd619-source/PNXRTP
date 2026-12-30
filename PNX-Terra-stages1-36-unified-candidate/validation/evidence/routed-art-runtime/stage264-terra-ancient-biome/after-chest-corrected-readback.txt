@@ -1,0 +1,1 @@
+NATIVE_ANCIENT_CHEST_CELL block=minecraft:chest actorsInChunk=2 chestActor=true lootItems=8 actorSHA=980ad5d5c41de8824959d9f448f7fa121bb9447b89540c79d5ce5cda1bee8b89

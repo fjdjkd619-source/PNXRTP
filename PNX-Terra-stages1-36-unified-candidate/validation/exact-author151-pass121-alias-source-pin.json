@@ -1,0 +1,15 @@
+{
+  "scope": "Exact native-verified final P121 canonical author staging; not natural release or host/client acceptance",
+  "contentHead": "0956bed5bf86fc81ff4428841c7cd5f8a1118bd7",
+  "baseQualityPin": "exact-author151-pass121-source-pin.json",
+  "baseQualityTree": "378e26d33d86a3e8cb11252dad0a8808f085cb77e5ed3963d2bb6442544e4c63",
+  "packTree": "08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93,
+  "aliasPhysicalIdentity": "PNX minecraft:dirt_with_roots == Terra minecraft:rooted_dirt",
+  "guardOccurrences": 167984
+}

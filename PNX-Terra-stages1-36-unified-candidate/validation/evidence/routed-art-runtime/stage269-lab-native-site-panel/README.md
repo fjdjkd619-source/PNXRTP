@@ -1,0 +1,2 @@
+# Stage269 — detached candidate lab site panel
+89 remaining lab-only roots after four true airborne candidates. Uses actual loaded Terra feature distribution, biome provider, native terrain and exact source guard; exact write/actor count on acceptance or zero writes on refusal. Source and route rows are preserved here; native scan underway, results pending. No new default natural routes or live placement claims.

@@ -1,0 +1,5 @@
+root	seed	x	y	z	biome	verdict	reads	writes	actors	nativeChunks
+fantasy_r16_author_aurewind_skyport	20261228	-9205	253	-11509	CLOUD_FOREST	exact-airborne-guard-accepted	109529	52388	5	21
+fantasy_r16_author_nimbus_hollow_flying_district	20261228	-8951	248	-11511	CLOUD_FOREST	exact-airborne-guard-accepted	304180	133813	6	49
+fantasy_r16_author_zephyrglass_sky_cloister	20261227	-10980	244	7704	CLOUD_FOREST	exact-airborne-guard-accepted	69136	33691	4	15
+fantasy_r16_author_starvine_hanging_vineyard	314159265	-7159	261	-13293	CLOUD_FOREST	exact-airborne-guard-accepted	109099	47903	5	21
