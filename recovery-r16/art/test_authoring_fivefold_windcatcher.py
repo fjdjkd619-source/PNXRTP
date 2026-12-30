@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'fivefold_hand_sanctuary':('fivefold_hand_sanctuary',[87,83,76],63749,55738,10,0,'9f562d9445fa96d67c4778bb2e8e773f7f89dc2d','1e24273a6b0a5ee4c5866a14a2495fb71059acd3b8e714298027922071e1cc66'),
-    'saffron_windcatcher_palace':('saffron_windcatcher_palace',[89,62,80],83794,53813,10,36,'43d9a4412794857e5fec77e31d97b386dac26e5e','852dc6eb2de868cb6e68588162cccb4f1b26bb8ff7a8264945924e29fb5f5108'),
+    'saffron_windcatcher_palace':('saffron_windcatcher_palace',[89,62,80],84612,56176,13,36,'d671bd3ef30486df51572ab695bee96331e7fe9f','b44e8369e44e21dee5dc1bc27ba8e51ab0fe55e82a6981a852ff86e168fdbb31'),
 }
 
 def generate(key,module):
