@@ -2271,7 +2271,7 @@
     {
       "profileId": "ochre_falcon_stair_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_ochre_falcon_stair_sanctuary.py",
-      "gitBlobSha1": "6bd0fee58bb7f9228d7c22285fe4b74d8c7cf5eb",
+      "gitBlobSha1": "d763a7d16ab233f547f4399f2d155d463ab11b6a",
       "featureRootId": "fantasy_ochre_falcon_stair_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ochre_falcon_stair_sanctuary.v1.authoring.json",
@@ -2280,14 +2280,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=138",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=97x57x82; explicit_cells=143716; occupied_nonair=135420",
-          "occupied_bounds=[-48,-8,-54,48,48,27]",
-          "two exact repeated row SHA256 9ad442c69db50eaa4f038120a3d5d2e26af496b88c90c0af9767c84b9b95c68b",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=156",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=96x57x82; explicit_cells=136506; occupied_nonair=125183",
+          "occupied_bounds=[-48,-8,-54,47,48,27]",
+          "two exact repeated row SHA256 1534547a3263a56233db747a296aaaea0724f3206c4d424d7b4b459a05beb4d1",
           "negative disconnected rejected",
-          "Massive desert rock-cut sanctuary with stylised sculptural falcon head, spread raised feather reliefs of pale stone, turquoise and bronze, deep colonnade, actual stair to central carved chamber, two pilgrim/archival workshops and concealed lower archive. Actual exterior/cut viewed."
+          "Two furnished elevated cliff sanctuaries and a connected subsidiary tablet chamber, actual stairs, multi-depth carved wing collar, separate alcoves, tile work, and scalloped eroded mesa geometry.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=amethyst_block; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2514,7 +2516,7 @@
     {
       "profileId": "ivory_codex_hall",
       "sourcePath": "recovery-r16/art/flagship_ivory_codex_hall.py",
-      "gitBlobSha1": "45eb2d34ca1c5eb167ebf292a4f5c9ccf63ddbfc",
+      "gitBlobSha1": "464af25bc0fa9693c37b3e91bdee3cc3db1b2fc0",
       "featureRootId": "fantasy_ivory_codex_hall",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_codex_hall.v1.authoring.json",
@@ -2523,14 +2525,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=103x56x62; explicit_cells=119876; occupied_nonair=51416",
-          "occupied_bounds=[-51,-9,-26,51,46,35]",
-          "two exact repeated row SHA256 efbdd433a3ac93ca75f64c7661addc3bd6d37ec054008901e319f84bf8b7e109",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=103x56x63; explicit_cells=123748; occupied_nonair=57290",
+          "occupied_bounds=[-51,-9,-27,51,46,35]",
+          "two exact repeated row SHA256 1e039a772c1d254d053d1353cb93f42423ec43b658b6ea6ae082c09b060f3271",
           "negative disconnected rejected",
-          "Monumental open-book silhouette, curved ivory page ridges and abstract purple geometric writing, gold spine, quill finials, multi-depth binding detail and entrance, two distinct occupied reading wings, upper reading bridge and hidden vault. Exterior and section inspected."
+          "Two inhabited raised book wing galleries with shelves and reading seats, connected central bridge landing, detailed external tracery on all four book cover faces.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern,stripped_dark_oak_log; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3115,7 +3119,7 @@
     {
       "profileId": "ochre_amphitheatre_forum",
       "sourcePath": "recovery-r16/art/flagship_ochre_amphitheatre_forum.py",
-      "gitBlobSha1": "cf0e39db9ff27f50c186a8e7a25991d8372f7d08",
+      "gitBlobSha1": "8eefb0d8b8b8406f5f7325612152f29b0a3b8011",
       "featureRootId": "fantasy_ochre_amphitheatre_forum",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ochre_amphitheatre_forum.v1.authoring.json",
@@ -3124,14 +3128,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=310",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=95x55x79; explicit_cells=75596; occupied_nonair=59101",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=397",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=95x55x79; explicit_cells=77561; occupied_nonair=60975",
           "occupied_bounds=[-47,-9,-40,47,45,38]",
-          "two exact repeated row SHA256 e180719875d845ae04541b0d294544bad088a57b23fca471cae5bd8d613a4076",
+          "two exact repeated row SHA256 206580c8b3e943f22df1e6ccc300d36dc737a97500d31971f72d31052f70397b",
           "negative disconnected rejected",
-          "Curved cliff-cut amphitheatre forum, shaded trade arcades, three open stalls, tessellated public plaza, layered masonry seats and stage, relief piers and four towers, accessible council balcony and buried legal archive. Exterior and section inspected."
+          "Independent spice salon/pottery display lofts, two raised council chambers cut into the radial wall, furniture and supported carved audience benches; exact original routes retained.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
