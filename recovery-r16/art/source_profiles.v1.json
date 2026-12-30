@@ -130,7 +130,7 @@
     {
       "profileId": "everbloom_city",
       "sourcePath": "recovery-r16/art/flagship_everbloom_city.py",
-      "gitBlobSha1": "cbac000a4b49c0eae0e7f79292d11dec4a5317fe",
+      "gitBlobSha1": "e3edc232490f87172aea233e0032c9da7968bb9d",
       "featureRootId": "fantasy_canopy_walk",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
@@ -139,12 +139,15 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=918",
-          "route_goals=44/44 walkable and reachable (43+1)",
-          "dimensions=175x168x156; explicit_cells=322401; occupied_nonair=268744",
-          "new western horticultural ward with reachable herb house, structurally attached living terrace, ornamental benches and planters; four asymmetric organic crown forks and lower sculpted bark ribbons; all prior chest coords and paths preserved",
-          "exact source visually inspected with native-material approximate palette for dark oak bark and oak/azalea leaves; no native/client/final artistic acceptance"
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=1083",
+          "route_goals=50/50 walkable and reachable",
+          "dimensions=175x168x156; explicit_cells=333150; occupied_nonair=277498",
+          "occupied_bounds=[-86,-9,-80,88,158,75]",
+          "two exact repeated row SHA256 ea9d15ddacdb0a7b06c5076e8193aa717816ac80ce7842e61865f344c68c8d8f",
+          "negative disconnected rejected",
+          "Two newly inhabited vertically separated bough neighborhoods: western pottery yard and half-timber house, eastern upper workshop and market gallery; six new supported walkable goals; existing 44 preserved.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -176,7 +179,7 @@
     {
       "profileId": "astral_sky_citadel",
       "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py",
-      "gitBlobSha1": "e287e0bf89e0ae92812ff3500f494b7ac44ad5bb",
+      "gitBlobSha1": "aaf64ff499bb3957bb553d812d039d6387d3ce5b",
       "featureRootId": "fantasy_astral_gate",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
@@ -185,11 +188,15 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
-          "terrain_clearance_applied=true; failed=[]; added=109",
-          "route_goals=21/21 walkable and reachable",
-          "occupied_nonair=282221",
-          "distinct guardian memorial and star-chart workroom; layered ascent portal shoulder masonry"
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=245",
+          "route_goals=25/25 walkable and reachable",
+          "dimensions=195x181x125; explicit_cells=324525; occupied_nonair=288664",
+          "occupied_bounds=[-97,-1,-69,97,179,55]",
+          "two exact repeated row SHA256 674b455ca3bb3ca4e8e6cc98e881c34b216c25687639b8ca9b5e2f67fe25a55e",
+          "negative disconnected rejected",
+          "North orbital archive, south orrery balcony, west scriptorium and eastern star market on lower islands; four new walkable goals; original trial/vault/spawner/chest coordinates and identities preserved.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -321,7 +328,7 @@
     {
       "profileId": "dawnwater_capital",
       "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py",
-      "gitBlobSha1": "5ba592ad7c28eb0b2e3f2230f6b85b55d9015da4",
+      "gitBlobSha1": "7a1c78d17a6f9bb481b45b3a735b0476d8a30337",
       "featureRootId": "fantasy_ancient_city",
       "customNameTransform": "ascii-apostrophe-to-curly",
       "lootCompanionPath": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
@@ -330,14 +337,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=174",
-          "exposed_below_or_horizontal_water_faces=0",
-          "route_goals=39/39 walkable and reachable",
-          "three-depth projecting cathedral portal with open 12-wide nave axis",
-          "one furnished asymmetrical side chapel; high-consul stair envelope preserved",
-          "terrain_clearance_applied=true; failed=[]; added=2068",
-          "distinct street elevations and usable interiors for merchant exchange, hostel and academy scriptorium",
-          "geometry occupied_nonair=229449"
+          "water_cells=174; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=2340",
+          "route_goals=43/43 walkable and reachable",
+          "dimensions=199x121x182; explicit_cells=298668; occupied_nonair=240117",
+          "occupied_bounds=[-99,-4,-94,99,116,87]",
+          "two exact repeated row SHA256 ceb4a8a7843d12b3f4bd9df425a3379d9f38731ca60b66e37993f2dbb13851f5",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Two new connected dense urban quarters, north-east scriptorium and customs arcade, west harbor house and elevated guild balcony, layered roofs and masonry windows; four goals added.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
