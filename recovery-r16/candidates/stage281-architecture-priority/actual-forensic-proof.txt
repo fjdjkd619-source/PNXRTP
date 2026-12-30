@@ -1,0 +1,6 @@
+ACTUAL_CYPRESS_CHEST_PROJECTION x=-10988 y=61 z=-11258 old=minecraft:chest new=minecraft:chest originalIntent=true
+ACTUAL_CYPRESS_CHEST_PROJECTION x=-11007 y=69 z=-11252 old=minecraft:big_dripleaf new=minecraft:chest originalIntent=true
+ACTUAL_CYPRESS_CHEST_PROJECTION x=-10977 y=69 z=-11252 old=minecraft:chest new=minecraft:chest originalIntent=true
+ACTUAL_CYPRESS_CHEST_PROJECTION x=-10992 y=85 z=-11241 old=minecraft:chest new=minecraft:chest originalIntent=true
+ACTUAL_CYPRESS_CHEST_PROJECTION x=-10992 y=93 z=-11249 old=minecraft:chest new=minecraft:chest originalIntent=true
+ACTUAL_CYPRESS_PRIORITY_FORENSIC_PASS records=911 events=828803 all5actors=5 restored=1 authorityUnchanged=true noLiveWorldWrite=true

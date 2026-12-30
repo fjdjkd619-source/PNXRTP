@@ -1,0 +1,3 @@
+REVIEWED_EXACT_LEGACY_DELTA 38 Counter({'predicate-only': 19, 'bounded vertical descent and reject only': 16, 'air predicate + exact distance expression and read caching; writes unchanged': 2, 'air predicate + chest material literal only': 1})
+STATIC 427 99 ['fantasy_r16_author_dawnwater_capital']
+LEGACY_DYNAMIC 113 62 candidate max 108 plus chunk margin16 gives128

@@ -1,0 +1,1 @@
+ARCHITECTURE_PRIORITY_CONTRACT_PASS actor/base paired, old digest order, exact registry, legacy/tie stable, duplicate and corruption checks

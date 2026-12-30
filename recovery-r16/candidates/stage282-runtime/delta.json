@@ -1,0 +1,24 @@
+{
+  "core": {
+    "base": "0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f",
+    "candidate": "9544fc285240826e97f1c8e39295f377b4045f04efd8b052eaafedf87832cdf3",
+    "changed": [
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations$Piece.class",
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations$Target.class",
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.class",
+      "org/powernukkitx/level/generator/populator/normal/PillagerOutpostPopulator$ChestPopulator.class",
+      "org/powernukkitx/level/generator/populator/normal/PillagerOutpostPopulator.class"
+    ]
+  },
+  "adapter": {
+    "base": "55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361",
+    "candidate": "73e7d190b711e478b4de99bfda7462abd9159620acb9c6814ec75e78c58fbef9",
+    "changed": [
+      "org/powernukkitx/terra/crosschunk/journal/ArchitectureProjectionPriority.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementProjection$EntityWinner.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementProjection$Position.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementProjection$Winner.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementProjection.class"
+    ]
+  }
+}

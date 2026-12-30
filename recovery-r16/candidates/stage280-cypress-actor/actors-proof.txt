@@ -1,0 +1,17 @@
+NATURAL_ROOT_COMMITTED identity=ab1e3bcde28e311e3f20d3ed6a8e464f4156a12855db5f6bc368cc0dad52721c rotation=0 writes=81345 actors=5 targetChunks=19 origin=-10992,68,-11245
+NATURAL_ROOT_FOOTPRINT_ACK 19/19 sourceComplete=true
+ROOT_INTENT x=-10988 y=61 z=-11258 type=Chest block=minecraft:chest expectedItems=0 intent=b7671485e8555e27e2fe23494b72e51cda34169cda470130d18c4810d87f9824
+ACTOR_ACTUAL type=Chest items=0 sameIntent=true sameItems=true
+ACTOR_STATUS found=true tilesInChunk=3 chunk=ChunkPos[x=-687, z=-704]
+ROOT_INTENT x=-11007 y=69 z=-11252 type=Chest block=minecraft:big_dripleaf expectedItems=2 intent=bc311de86587719643432e5251ddcb4ae3183cca35ccc5ebd401d6a0abf8489d
+ACTOR_STATUS found=false tilesInChunk=0 chunk=ChunkPos[x=-688, z=-704]
+ROOT_INTENT x=-10977 y=69 z=-11252 type=Chest block=minecraft:chest expectedItems=0 intent=3079a1445ee306b6d0de288104663d9bb96ba6acf364e3f407957d9ae49d9f79
+ACTOR_ACTUAL type=Chest items=0 sameIntent=true sameItems=true
+ACTOR_STATUS found=true tilesInChunk=3 chunk=ChunkPos[x=-687, z=-704]
+ROOT_INTENT x=-10992 y=85 z=-11241 type=Chest block=minecraft:chest expectedItems=2 intent=c5f288bd2327bff6be139531017e959f5509c7481872705e8493725107fa545f
+ACTOR_ACTUAL type=Chest items=2 sameIntent=true sameItems=true
+ACTOR_STATUS found=true tilesInChunk=1 chunk=ChunkPos[x=-687, z=-703]
+ROOT_INTENT x=-10992 y=93 z=-11249 type=Chest block=minecraft:chest expectedItems=1 intent=2d18bf6321f5220057f5d7e3103aab9ea3e87b060605820f2a0252f2a713bef2
+ACTOR_ACTUAL type=Chest items=1 sameIntent=true sameItems=true
+ACTOR_STATUS found=true tilesInChunk=3 chunk=ChunkPos[x=-687, z=-704]
+NATURAL_ROOT_ACTOR_INSPECTION_COMPLETE no pass asserted
