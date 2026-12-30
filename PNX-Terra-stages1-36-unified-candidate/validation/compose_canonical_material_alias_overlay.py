@@ -19,10 +19,11 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('source','source_proof','output','proof'):p.add_argument(name,type=Path)
  p.add_argument('--archive',type=Path,help='fresh exact ZIP of the output source tree')
+ p.add_argument('--expected-base-tree',choices=('94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9','2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da'),default='94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9')
  a=p.parse_args();source,baseProof,out,proof=(getattr(a,n).resolve() for n in ('source','source_proof','output','proof'))
  assert not out.exists() and not proof.exists() and source not in out.parents and baseProof not in proof.parents
  old=mapping(source);m=json.loads((baseProof/'manifest.json').read_text())
- assert tree(old)==m['output_tree']=='94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9' and len(old)==1893 and len(m['records'])==151
+ assert tree(old)==m['output_tree']==a.expected_base_tree and len(old)==1893 and len(m['records'])==151
  shutil.copytree(source,out,copy_function=os.link);proof.mkdir()
  for p in sorted(baseProof.iterdir()):
   if p.name!='manifest.json':

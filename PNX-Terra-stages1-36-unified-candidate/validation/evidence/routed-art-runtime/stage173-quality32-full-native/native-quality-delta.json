@@ -1,0 +1,25 @@
+{
+  "exactChangedNativeGeometryRoots": [
+    "fantasy_r16_author_gilded_artificer_vault_labyrinth",
+    "fantasy_r16_author_heliodor_lantern_citadel",
+    "fantasy_r16_author_mariners_gable_canal_exchange",
+    "fantasy_r16_author_morrowveil_labyrinth_castle",
+    "fantasy_r16_author_mycelial_alchemy_undercity",
+    "fantasy_r16_author_obsidian_scorpion_bastion",
+    "fantasy_r16_author_rosewood_root_maze_sanctuary",
+    "fantasy_r16_author_sablefire_caldera_fortress",
+    "fantasy_r16_author_seven_sluices_hydraulic_citadel",
+    "fantasy_r16_author_silver_crescent_moon_palace",
+    "fantasy_r16_author_staghorn_crown_monastery",
+    "fantasy_r16_author_violet_geode_mountain_academy"
+  ],
+  "unchangedGeometryRows": 139,
+  "addedAuthoredWrites": 61897,
+  "allActorCountsIdentical": true,
+  "identicalNativeEvidence": {
+    "sixty-base.tsv": true,
+    "loot/native-loot.tsv": true,
+    "natural-site-panel.tsv": true,
+    "distributor-panel.tsv": true
+  }
+}

@@ -436,6 +436,21 @@ AUTHOR_REV9_PINS={
     'fantasy_r16_author_zephyra_singing_arch': '6a7e3ec41cd70acd6bed6cb96023e9542a9ce2c6363efd5f5f3c0a6b0676bbb6',
     'fantasy_r16_author_zephyrglass_sky_cloister': '74932805c377943821de8e5d71fb0b10957f9029b776abd6129c33fa67a599ab',
 }
+# Exact next frozen art canonical alias, source 82f2e2839cd3dcadbdeb19f998795c0621273e6a tree 137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b
+AUTHOR_REV10_PINS={
+    'fantasy_r16_author_gilded_artificer_vault_labyrinth': '05c46d265da1968f6deb04c1d9d5d05cc0b8d0547781ced501ca9819499fbf7b',
+    'fantasy_r16_author_heliodor_lantern_citadel': '13bbb2ee6e73cfdbb039013939be58eba2647f0b053667dbaa8fb539141fcd8c',
+    'fantasy_r16_author_mariners_gable_canal_exchange': 'ba8ef399a8366b58cfa51c53ae4cecf093bb567e6cd790ce36d5cd15e7cfb888',
+    'fantasy_r16_author_morrowveil_labyrinth_castle': '3f96e1fe9cf76ca850f7aed1a1e581cf99330ddf3b25e3f2ee683dcb7683b76e',
+    'fantasy_r16_author_mycelial_alchemy_undercity': 'df80a80ae46077ec0b9170a1eb208ff1559ae0a2ad0efbff3c1372e13f6103bb',
+    'fantasy_r16_author_obsidian_scorpion_bastion': 'e5301946601ad4fd00b9dc81ed90580bad44d0b23759a2fb2b3aa418fc520c20',
+    'fantasy_r16_author_rosewood_root_maze_sanctuary': '741e63bb373a40f6d95f659c6d2d02620c25278c76c18fbe386f1bedf8c17e0c',
+    'fantasy_r16_author_sablefire_caldera_fortress': 'a4f7022daec8148ce23a3b336898077c17d22189c8496199951237c397a7eb15',
+    'fantasy_r16_author_seven_sluices_hydraulic_citadel': '0f22064e8aad72faf7076e1e6037f033890b87d2a189505976cc273d79cffaf6',
+    'fantasy_r16_author_silver_crescent_moon_palace': 'a485644aaee328b0b094e7aca1fd5edf1ff9db3fd81fef0f718637453874357d',
+    'fantasy_r16_author_staghorn_crown_monastery': 'e2ee470452618d81d89019df085ced7f1aeecca3be5f77189e7be2f961d450c4',
+    'fantasy_r16_author_violet_geode_mountain_academy': 'dd34d294c6a682534947596f15a05dd83956597f766d508d772145f600be7969',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -457,7 +472,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid),AUTHOR_REV10_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

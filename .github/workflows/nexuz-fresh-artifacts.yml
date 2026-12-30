@@ -481,8 +481,8 @@ jobs:
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          BASE_PIN="$CANDIDATE/validation/exact-author151-quality-source-pin.json"
-          PIN="$CANDIDATE/validation/exact-author151-canonical-alias-source-pin.json"
+          BASE_PIN="$CANDIDATE/validation/exact-author151-quality32-source-pin.json"
+          PIN="$CANDIDATE/validation/exact-author151-quality32-alias-source-pin.json"
           python3 -c 'import json,sys; b,p=map(lambda x:json.load(open(x)),sys.argv[1:]); assert b["contentHead"]==p["contentHead"] and b["packTree"]==p["baseQualityTree"]' "$BASE_PIN" "$PIN"
           source "$RUNNER_TEMP/pnx-python/bin/activate"
           AUTHOR_HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["contentHead"])' "$PIN")"
@@ -492,7 +492,7 @@ jobs:
           AUTHOR="$RUNNER_TEMP/author-expanded-source"
           python3 "$CANDIDATE/validation/compose-pinned-author-source.py" "$GITHUB_WORKSPACE/candidate" "$PNX_R16_STAGING_PACK_DIR" "$BASE_PIN" "$BASE_AUTHOR"
           mkdir "$AUTHOR"
-          python3 "$CANDIDATE/validation/compose_canonical_material_alias_overlay.py" "$BASE_AUTHOR/pack" "$BASE_AUTHOR/proof" "$AUTHOR/pack" "$AUTHOR/proof" --archive "$AUTHOR/Fantasy-R16-author-expanded.zip"
+          python3 "$CANDIDATE/validation/compose_canonical_material_alias_overlay.py" "$BASE_AUTHOR/pack" "$BASE_AUTHOR/proof" "$AUTHOR/pack" "$AUTHOR/proof" --archive "$AUTHOR/Fantasy-R16-author-expanded.zip" --expected-base-tree "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["packTree"])' "$BASE_PIN")"
           python3 -c 'import json,sys; p,m=map(lambda x:json.load(open(x)),sys.argv[1:]); assert p["packTree"]==m["output_tree"] and p["packFiles"]==m["output_files"] and p["guardOccurrences"]==m["canonicalAliasOverlay"]["guardOccurrences"]' "$PIN" "$AUTHOR/proof/manifest.json"
           CORE="$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar"
           ADAPTER="$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar"

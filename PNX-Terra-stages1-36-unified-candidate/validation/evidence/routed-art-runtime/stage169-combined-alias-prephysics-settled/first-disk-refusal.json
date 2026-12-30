@@ -1,0 +1,17 @@
+{
+  "verdict": "FAIL",
+  "state": "GENERATION_REFUSED",
+  "seconds": 16.58,
+  "fiveTargetsSeconds": null,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 0,
+  "authorAliasesListed": 151,
+  "placementWalsCreated": 1,
+  "phaseToFiveTargetsSeconds": null,
+  "scope": "actual immutable-new-world starter, explicit bound policy with explicit cloud heap-only and five-target smoke harness only; no diagnostic backend, no real client or host"
+}

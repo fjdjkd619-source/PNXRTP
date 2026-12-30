@@ -1,0 +1,15 @@
+{
+  "scope": "native ordinary view cold of 30 previously strict durable visible targets; no real client or host",
+  "verdict": "PASS",
+  "state": "COMPLETE",
+  "seconds": 190.66,
+  "childExit": 0,
+  "walSHA256Before": "3ced1eb21e63c0aa4381510e4ae2e4561a48245d458cc5bb535924f83ed84562",
+  "walSHA256After": "3ced1eb21e63c0aa4381510e4ae2e4561a48245d458cc5bb535924f83ed84562",
+  "receiptSHA256Before": "c480a8d0735b2f2f61f481682b2da3987c7083a0fea22c1073bb0402ac5f4ad0",
+  "receiptSHA256After": "c480a8d0735b2f2f61f481682b2da3987c7083a0fea22c1073bb0402ac5f4ad0",
+  "newAnchorCompletions": 0,
+  "resumedTargets": 30,
+  "strictPhysicalBeforeAfter": true,
+  "matchingAllPhysicalCellsAnd120Meta": true
+}

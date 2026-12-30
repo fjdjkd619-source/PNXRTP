@@ -1,0 +1,15 @@
+{
+  "scope": "Initial-test-only exact author acquisition and native-proven single physical alias; 32 art revisions, no full acceptance",
+  "contentHead": "82f2e2839cd3dcadbdeb19f998795c0621273e6a",
+  "baseQualityPin": "exact-author151-quality32-source-pin.json",
+  "baseQualityTree": "2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da",
+  "packTree": "137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93,
+  "aliasPhysicalIdentity": "PNX minecraft:dirt_with_roots == Terra minecraft:rooted_dirt",
+  "guardOccurrences": 145964
+}

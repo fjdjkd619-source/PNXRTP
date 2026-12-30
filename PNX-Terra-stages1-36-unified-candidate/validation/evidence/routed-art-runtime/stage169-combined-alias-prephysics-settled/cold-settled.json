@@ -1,0 +1,19 @@
+{
+  "scope": "actual packaged ordinary resume, isolated cloud heap-only, read-only clientless probe",
+  "verdict": "FORENSIC_POSTPHYSICS_STABLE",
+  "state": "COMPLETE",
+  "seconds": 146.64,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "walSHA256": "7b81596f7a9e50cfdcdfafefa4ad9a841e8e2f2232d49ec40ec152d2a4a3222a",
+  "receiptSHA256": "354c33f121897e1c21461753ef467c79ec087385f914c12af191446de1ec1fe2",
+  "strictBeforeAfter": false,
+  "strictSame20MismatchBeforeAfter": true,
+  "matchingTerrainFingerprints": true,
+  "matchingAll983040CellsAnd20Metadata": true,
+  "sameRunSourceTrace": false
+}

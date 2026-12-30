@@ -1,0 +1,28 @@
+{
+  "tree": "c782806b19d278dbf43c57df15d5ba074872e4ed5a0190b4de870c9ffed938a9",
+  "baseFrozenAdapter": "cae4f4c66e05cadc5bf3b76be293f56e09789ee7e1fb3d0262299df695bbd76b",
+  "verifiedCandidate3Adapter": "81d921a02ea47f871ce2ff525d2405ccd7edc27a53945e31861da98da9ffe34f",
+  "verifiedContentCatalogAdapter": "229313296677cd92f133c4bd348796c0ada1de566e08ab6228303e18b0425f91",
+  "combinedAdapter": "f06599c817612c43ea1d6d57279ebdc3bf611e3335fcda75a0024ba51621f9b2",
+  "catalogOnlyChangeFromCandidate": "org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.class",
+  "candidateClassesFromVerifiedCandidate": [
+    "org/powernukkitx/terra/TerraGenerator$1.class",
+    "org/powernukkitx/terra/TerraGenerator$2.class",
+    "org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class",
+    "org/powernukkitx/terra/TerraGenerator$PopulateStage.class",
+    "org/powernukkitx/terra/TerraGenerator$StructureStage.class",
+    "org/powernukkitx/terra/TerraGenerator$TerraBiomeResult.class",
+    "org/powernukkitx/terra/TerraGenerator$TerrainStage.class",
+    "org/powernukkitx/terra/TerraGenerator.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$AnchorEnvelope$1.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$AnchorEnvelope.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$AnchorRequester.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$AnchorSession.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalCommitException.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalFailureException.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$PlacementTicket.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$TargetBarrier.class",
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.class"
+  ],
+  "scope": "incremental exact member combination, clean CI pending; own packaged fresh/cold must still pass"
+}

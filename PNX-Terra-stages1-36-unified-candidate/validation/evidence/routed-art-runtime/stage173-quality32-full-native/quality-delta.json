@@ -1,0 +1,35 @@
+{
+  "priorTree": "94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9",
+  "candidateTree": "2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da",
+  "changedScripts": [
+    "structures/fantasy/fantasy_r16_author_gilded_artificer_vault_labyrinth.tesf",
+    "structures/fantasy/fantasy_r16_author_heliodor_lantern_citadel.tesf",
+    "structures/fantasy/fantasy_r16_author_mariners_gable_canal_exchange.tesf",
+    "structures/fantasy/fantasy_r16_author_morrowveil_labyrinth_castle.tesf",
+    "structures/fantasy/fantasy_r16_author_mycelial_alchemy_undercity.tesf",
+    "structures/fantasy/fantasy_r16_author_obsidian_scorpion_bastion.tesf",
+    "structures/fantasy/fantasy_r16_author_rosewood_root_maze_sanctuary.tesf",
+    "structures/fantasy/fantasy_r16_author_sablefire_caldera_fortress.tesf",
+    "structures/fantasy/fantasy_r16_author_seven_sluices_hydraulic_citadel.tesf",
+    "structures/fantasy/fantasy_r16_author_silver_crescent_moon_palace.tesf",
+    "structures/fantasy/fantasy_r16_author_staghorn_crown_monastery.tesf",
+    "structures/fantasy/fantasy_r16_author_violet_geode_mountain_academy.tesf"
+  ],
+  "changedFiles": [
+    "structures/fantasy/fantasy_r16_author_gilded_artificer_vault_labyrinth.tesf",
+    "structures/fantasy/fantasy_r16_author_heliodor_lantern_citadel.tesf",
+    "structures/fantasy/fantasy_r16_author_mariners_gable_canal_exchange.tesf",
+    "structures/fantasy/fantasy_r16_author_morrowveil_labyrinth_castle.tesf",
+    "structures/fantasy/fantasy_r16_author_mycelial_alchemy_undercity.tesf",
+    "structures/fantasy/fantasy_r16_author_obsidian_scorpion_bastion.tesf",
+    "structures/fantasy/fantasy_r16_author_rosewood_root_maze_sanctuary.tesf",
+    "structures/fantasy/fantasy_r16_author_sablefire_caldera_fortress.tesf",
+    "structures/fantasy/fantasy_r16_author_seven_sluices_hydraulic_citadel.tesf",
+    "structures/fantasy/fantasy_r16_author_silver_crescent_moon_palace.tesf",
+    "structures/fantasy/fantasy_r16_author_staghorn_crown_monastery.tesf",
+    "structures/fantasy/fantasy_r16_author_violet_geode_mountain_academy.tesf"
+  ],
+  "everyBasePathRetained": true,
+  "exactSourceHead": "82f2e2839cd3dcadbdeb19f998795c0621273e6a",
+  "composerGitBlob": "d12c23505659c86f651a5409db0725a2e54111b9"
+}
