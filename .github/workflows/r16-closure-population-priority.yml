@@ -1,0 +1,52 @@
+name: Exact closure population priority candidate
+on:
+  push:
+    branches: [work/r16-closure-population-priority-20261230]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML
+      - uses: actions/download-artifact@v4
+        with:
+          name: r16-full-staging-artifacts
+          path: clean
+          run-id: 52761770605
+          github-token: ${{ github.token }}
+      - name: Measure actual native pending generation and send readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          P='PNX-Terra-stages1-36-unified-candidate/validation'
+          mkdir classes
+          javac -proc:none -d classes "$P/ScopedViewReadinessPriority.java" "$P/ClosurePopulationPriorityContracts.java"
+          java -cp classes org.powernukkitx.level.generator.ClosurePopulationPriorityContracts | tee contracts.txt
+          export R16_EXACT_CANDIDATE_CORE_SHA=$(python "$P/make-closure-priority-derivative.py" clean/pnx/powernukkitx.jar priority-core.jar classes "$JAVA_HOME")
+          printf '%s\n' "$R16_EXACT_CANDIDATE_CORE_SHA" > derivative.sha256
+          python 'PNX-Terra-stages1-36-unified-candidate/validation/run-terra-offline-spawn.py' priority-core.jar clean/author-expanded/PNX-Terra-1.0.0.jar clean/author-expanded/Fantasy-R16-author-expanded.zip "$JAVA_HOME" exact-terra
+      - name: Preserve scoped readiness and protocol evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p evidence
+          cp contracts.txt derivative.sha256 evidence/ || true
+          cp exact-terra/client.log exact-terra/server.exit exact-terra/client.exit exact-terra/result.json evidence/ || true
+          grep -E 'R16_NETWORK_READINESS|R16_NETWORK_DIAGNOSTIC_FAILURE|SCOPED_NETWORK_REQUEST_PRIORITY|IMMUTABLE_BASE_V1_RUNTIME_OPEN|joined the game|left the game|Error ticking player|Failed to save player data|Done \(|ERROR|DURABLE_PREPHYSICS_PROJECTION_PASS|Cross-chunk barrier pending|Cross-chunk apply ready|Cross-chunk target persisted' exact-terra/server.log > evidence/readiness.log || true
+          tail -150 exact-terra/server.log > evidence/server-tail.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-closure-population-metrics
+          path: evidence
