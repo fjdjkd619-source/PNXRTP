@@ -1,0 +1,15 @@
+{
+  "inputArchive": "PNXRTP-Fantasy-R16-151-QUALITY32-WIDE-EARLY-FENCE-INITIAL-TEST.zip",
+  "sha256": "3a7faf2b70ae9fb0c2f27abb7954966d2e1d84b29d9e51b3018c811d4d5a924a",
+  "inputMembers": 1975,
+  "changed": [
+    "pnx.yml",
+    "server.properties",
+    "SHA256SUMS"
+  ],
+  "added": [
+    "NETWORK-OPERATOR-CHANGE.json"
+  ],
+  "result": "SEPARATE_TEST_NETWORK_PREPARED 0.0.0.0 19142 auth+allow-list unchanged; no world started",
+  "noServerStarted": true
+}

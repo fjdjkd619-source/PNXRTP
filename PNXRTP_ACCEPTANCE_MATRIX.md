@@ -253,3 +253,5 @@ Actual Quality32 initial test exact fresh5/5 durable286.63s phase,6567/6567 phys
 
 ### Stage181 additional critical blocker (OPEN)
 The earlier five-target Quality32 initial test remains limited. The 25-target actual operator diagnostic failed before an ACK of target(1,1). Forty stopped physical disagreements are consistent with gravity occurring before publication; proposed ordinary durable-generator early fence is source-compiled and26 real Chunk contracts pass, broader exact runtime and cold acceptance pending. Not equivalent to previous postphysics-only red. No production or real-client acceptance.
+
+Stage181b: earlier pre-ACK error reproduced and corrected on exact 25-target isolated scenario; 25/25 before-physics physical proofs (34425 cells), lighting readiness386.8s; own cold176.65s exact4915200/100, identical WAL/receipt. Strict settled-vs-WAL RED60 remains, same known gravel signatures, full contemporaneous trace pending. Therefore wider prephysics/cold subgate proved; overall persistence/production/natural/client/art remains OPEN.

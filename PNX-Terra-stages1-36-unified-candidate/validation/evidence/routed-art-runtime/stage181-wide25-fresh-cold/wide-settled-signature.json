@@ -1,0 +1,208 @@
+{
+  "scope": "independent stopped pre/post signature analysis, not a contemporaneous trace of the new wide run",
+  "strictRaw": "RED_60",
+  "samePreviouslyTraceExplained20": 20,
+  "samePriorUnackTarget40NowAfterOwn2349PrephysicsPass": 40,
+  "sameUnion": true,
+  "gravelSourceDisplacements": 30,
+  "conservedVerticalColumns": 17,
+  "allEqualCountsAndDownward": true,
+  "columns": [
+    {
+      "x": 16,
+      "z": 17,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        15
+      ]
+    },
+    {
+      "x": 17,
+      "z": 15,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        14
+      ]
+    },
+    {
+      "x": 17,
+      "z": 16,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        14
+      ]
+    },
+    {
+      "x": 17,
+      "z": 17,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        14
+      ]
+    },
+    {
+      "x": 17,
+      "z": 18,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        15
+      ]
+    },
+    {
+      "x": 18,
+      "z": 15,
+      "sourceY": [
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 18,
+      "z": 16,
+      "sourceY": [
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 18,
+      "z": 17,
+      "sourceY": [
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 18,
+      "z": 18,
+      "sourceY": [
+        18
+      ],
+      "landingY": [
+        15
+      ]
+    },
+    {
+      "x": 19,
+      "z": 14,
+      "sourceY": [
+        17,
+        18
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 19,
+      "z": 15,
+      "sourceY": [
+        17,
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "x": 19,
+      "z": 16,
+      "sourceY": [
+        17,
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "x": 19,
+      "z": 17,
+      "sourceY": [
+        17,
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "x": 19,
+      "z": 18,
+      "sourceY": [
+        17,
+        18
+      ],
+      "landingY": [
+        15,
+        16
+      ]
+    },
+    {
+      "x": 20,
+      "z": 15,
+      "sourceY": [
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 20,
+      "z": 16,
+      "sourceY": [
+        18,
+        19
+      ],
+      "landingY": [
+        14,
+        15
+      ]
+    },
+    {
+      "x": 20,
+      "z": 17,
+      "sourceY": [
+        19
+      ],
+      "landingY": [
+        15
+      ]
+    }
+  ]
+}

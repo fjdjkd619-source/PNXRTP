@@ -1,0 +1,16 @@
+{
+  "scope": "native actual operator warmup 25 cold after explicit request, no real player or host",
+  "state": "COMPLETE",
+  "seconds": 176.65,
+  "childExit": 0,
+  "verdict": "FORENSIC_SETTLED_STABLE_RAW_RED",
+  "walSHA256Before": "9448c0ee6d87f3bd4a83fb98a5a01c14d0013287d3410e1dbe1a8a5e0d424ef1",
+  "walSHA256After": "9448c0ee6d87f3bd4a83fb98a5a01c14d0013287d3410e1dbe1a8a5e0d424ef1",
+  "receiptSHA256Before": "b4a5114f2c77f3c424a0ad619097764fd04d1b1b47d402a9e6471a93ff55c25a",
+  "receiptSHA256After": "b4a5114f2c77f3c424a0ad619097764fd04d1b1b47d402a9e6471a93ff55c25a",
+  "resumedTargets": 25,
+  "strictRawBeforeAfter": false,
+  "matchingStrictMismatchSignature": true,
+  "matchingAll4915200CellsAnd100Meta": true,
+  "noNewAnchors": true
+}
