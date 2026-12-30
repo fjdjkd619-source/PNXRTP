@@ -1033,7 +1033,7 @@
     {
       "profileId": "blackthorn_cathedral",
       "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py",
-      "gitBlobSha1": "bd0b56bb408358a95bfade5c9b80bb39741e2a35",
+      "gitBlobSha1": "bcd50818d5618bafaf7b3aed25b9a741a805d767",
       "featureRootId": "fantasy_blackthorn_cathedral",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
@@ -1044,11 +1044,12 @@
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=121",
-          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=87x91x80; explicit_cells=139702; occupied_nonair=89324",
-          "two exact repeated row SHA256 7e69bf700f87acfedb103878d5789c126f442b63ad8c8bfc457e092f884649f5",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=87x91x80; explicit_cells=139702; occupied_nonair=89562",
+          "occupied_bounds=[-43,-11,-38,43,79,41]",
+          "two exact repeated row SHA256 27dcd891aa8ecbd9dca40ec801c1d1ea60097c511d4a8a68eaa10e18183433ed",
           "negative disconnected rejected",
-          "visual revision: individually founded Gothic cruciform cathedral with natural stepped cemetery terrain, accessible polygonal apsidal prayer chapel, two small burial canopies, pointed layered tower tracery and nave choir stalls; old crypt and bell routes intact; actual exterior and section inspected; earlier version preserved at c0294baa7833d55d6ffa7f826ac7fd7ac9532af1"
+          "New actual reachable raised cantor reading balcony in north transept, carved music stalls and lit shelves, 4 unchanged chest identities. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3587,6 +3588,60 @@
           "two exact repeated row SHA256 dd0bc4ab3b4e0e361bfcc512283ff2f433a8633a089c815d4749f22d106945b7",
           "negative disconnected rejected",
           "Colossal carved standing fossil spiral/limestone ribs with raised orange and copper ornament, two lecture/restoration halls with projecting carved facade relief, reachable upper archive, two independent connected subterranean excavation/research strata and hidden pearl treasury. Static central shell sculpture, not a hollow passage; excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "pine_barrens_sawyer_guild",
+      "sourcePath": "recovery-r16/art/flagship_pine_barrens_sawyer_guild.py",
+      "gitBlobSha1": "24c5d91491c3993255f76857d627bcd5e2c9ca17",
+      "featureRootId": "fantasy_pine_barrens_sawyer_guild",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/pine_barrens_sawyer_guild.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=0",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=49x43x28; explicit_cells=16446; occupied_nonair=8805",
+          "occupied_bounds=[-24,0,-12,24,42,15]",
+          "two exact repeated row SHA256 26cd25e209c1679cf6790d25feaab930dd25e049222b4db031525cbbc36fac6b",
+          "negative disconnected rejected",
+          "Sparse pier-supported carved woodland guild, massive static saw-blade heraldic crest, carved end gables, three differing roof dormers and two projecting workshops, separate timber survey loft and hidden pattern locker. Dry PINE_BARRENS: 96 bearings y=-1, 154 shell, 16696 exact union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "jade_lotus_water_sanctuary",
+      "sourcePath": "recovery-r16/art/flagship_jade_lotus_water_sanctuary.py",
+      "gitBlobSha1": "cf5e51f2fe36db4628785911fe16c2073458bb1a",
+      "featureRootId": "fantasy_jade_lotus_water_sanctuary",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/jade_lotus_water_sanctuary.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=553; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=143",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=65x71x65; explicit_cells=56696; occupied_nonair=35112",
+          "occupied_bounds=[-32,-25,-32,32,45,32]",
+          "two exact repeated row SHA256 2e411d857e65d243d7bd6ab83304898f2783b783244a72050ffb2fbb42e2413d",
+          "negative disconnected rejected",
+          "Eight asymmetric curved jade/pink glass monumental petals, eight scalloped lily basins with 553 contained water cells and garden piers, two deeply ornamented keeper pavilions, actual upper inner-bloom shrine, two connected lower seed/pearl vault strata. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
