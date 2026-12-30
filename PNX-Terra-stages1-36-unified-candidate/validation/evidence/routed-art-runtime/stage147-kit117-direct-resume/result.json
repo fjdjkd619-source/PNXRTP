@@ -1,0 +1,11 @@
+{
+  "verdict": "PASS",
+  "state": "COMPLETE",
+  "seconds": 48.54,
+  "childExit": 0,
+  "scope": "explicit same-directory isolated native resume plus read-only target probe, no real host/client",
+  "walSHA256": "c6a05420f0c54f1d9edcba0e6a171fe1a250bb517a85689909b20f5f6cd954f2",
+  "receiptSHA256": "19046fa483717285d6323319af46e303578539569be8fd9785e3b4e2954f23cb",
+  "strictBeforeAfter": true,
+  "matchingTerrainFingerprints": true
+}

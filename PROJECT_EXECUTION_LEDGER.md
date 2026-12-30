@@ -1159,3 +1159,6 @@ All43 current dry biome IDs observed; 380 bounded natural terrain attempts, only
 
 ### Stage146 — verified standalone117 same-byte retry and two actual preview command/restarts
 Same exact standalone archive actual second run five durable204.36s plus three packs/117 aliases, strict independent6567 physical exact, prior failed first run remains separate. Final private initial kit exact runtime bytes confirmed. Two preview structures loaded using actual native command into ordinary-generated COMPLETE flat chunks, actual 45479/45479 physical states/7 actor/13 stacks both write and restart; unloaded far-chunk scenario deferred and not accepted. No actual natural feature frequency/client/production/Nexuz.
+
+### Stage147 — actual packaged explicit diagnostic cold resume
+Same exact passing native117 kit directory resumes via packaged starter and read-only five-target probe, 48.54s, child0, exact WAL/policy, 6567 physical before/after and 5 raw terrain fingerprints equal, no anchor repeat. Ordinary unmarked full117 diagnostic launched separately, pending. No target host/client claims.
