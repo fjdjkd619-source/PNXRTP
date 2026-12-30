@@ -1,0 +1,13 @@
+BOUND_ADDON_FIXTURE_PREPARED root=35 bootstrap=2 config=1
+Verified plugin=PNX-Terra main=org.powernukkitx.terra.TerraPlugin api=3.0.0 load=STARTUP pack=overworld
+Terra generator configured for overworld: /workspace/scratch/b80cb01a06ab/morning-expanded-native-test-kit-v12-final/payload/worlds/world/config.json
+Existing seed, dimension settings, and Nether/End generators were preserved.
+NOTE: Existing chunks are not regenerated. For a fully Terra-generated world, create a NEW world name before first startup.
+{
+  "archive": "/workspace/scratch/b80cb01a06ab/morning-expanded-native-test-kit-v12-final/PNXRTP-Fantasy-R16-PRIVATE-INITIAL-TEST.zip",
+  "sha256": "0333c273ba10c801137a39c04a613a6be02baace3afbdebbb38fb193586c22fd",
+  "sizeBytes": 124915671,
+  "members": 1856,
+  "status": "initial-test-only",
+  "fileHashesVerified": true
+}

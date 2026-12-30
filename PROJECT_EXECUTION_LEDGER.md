@@ -1144,3 +1144,6 @@ All95 reverse 235301 guard cuboids11157992 ordered reads; parser input1.018MB af
 
 ### Stage140 — independent actual native authored geometry
 95/95 fully registered structures actual native positive synthetic admissible, 21,610,210 reads,10,452,218 exact rotated voxel writes,452 block-entity intents,95 first-read unsuitable terrain refusals with zero writes. Source unchanged. Natural terrain and art/client not accepted yet.
+
+### Stage141 — verified private initial diagnostic kit
+Actual independent complete95 kit fresh with all3 packs, loopback, native alias registry95/12 pages, five durable targets198.41s, stopped raw6567 exact,20s settle child0; actual same engine cold54s separately. Final archive124915671B1856 paths SHA0333c273… matches every tested runtime input, private status initial-test-only. No production/real host/client acceptance.

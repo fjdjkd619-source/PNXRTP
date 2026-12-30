@@ -1,0 +1,18 @@
+{
+  "verdict": "PASS",
+  "state": "FRESH_COMPLETE",
+  "seconds": 219.15,
+  "fiveTargetsSeconds": 198.41,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 12,
+  "authorAliasesListed": 95,
+  "placementWalsCreated": 1,
+  "scope": "explicit isolated native diagnostic full pack, server pack stack and five durable targets; no real client or host",
+  "offlineStrictPhysicalPass": true,
+  "walSHA256": "891163633f620ab9bb03088d09912574b7fc165f2aec81cdcaec6ed4bdf933f2"
+}
