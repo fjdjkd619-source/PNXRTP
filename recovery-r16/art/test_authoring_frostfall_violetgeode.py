@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'frostfall_terrace_abbey':('frostfall_terrace_abbey',[94,76,78],97240,64604,9,292,'26be801766cfd69baa73043ec3afaae809a06636','8efe99377debe99e68f267cf3844535eabb56d5f1d90894fdf9cb23449d649e8'),
-    'violet_geode_mountain_academy':('violet_geode_mountain_academy',[91,86,73],131266,86396,9,0,'29df99989e0dd012ddcbaa3e2cc8683533b89baf','7c429da38507bd8ced76414a838b2bfcbddb95917e5b3ecafe0ed66578187c64'),
+    'violet_geode_mountain_academy':('violet_geode_mountain_academy',[91,86,73],132547,79401,12,0,'fee324c832b96b261e18d62b45a42103d6a53925','356799d7a1c8f67ceb6452ad898dfd05f6f80f83eb985137d6a462a66053548d'),
 }
 
 def generate(key,module):
