@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 147,
-  "expectedChestCount": 629,
-  "expectedEntryCount": 1895,
+  "expectedFileCount": 149,
+  "expectedChestCount": 640,
+  "expectedEntryCount": 1928,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1182,6 +1182,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_starvine_hanging_vineyard.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/bamboo_rainleaf_tea_academy.v1.authoring.json",
+      "structureId": "fantasy_bamboo_rainleaf_tea_academy",
+      "name": "Bamboo Rainleaf Tea Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_bamboo_rainleaf_tea_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_seven_gate_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_amber_seven_gate_labyrinth",
+      "name": "Amber Seven Gate Labyrinth",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_amber_seven_gate_labyrinth.py"
     }
   ]
 }
