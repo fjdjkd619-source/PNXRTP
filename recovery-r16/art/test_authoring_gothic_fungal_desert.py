@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'blackthorn_cathedral':('blackthorn_cathedral',[87,91,80],139702,89562,17,0,'bcd50818d5618bafaf7b3aed25b9a741a805d767','27dcd891aa8ecbd9dca40ec801c1d1ea60097c511d4a8a68eaa10e18183433ed'),
     'fablecap_canopy_hamlet':('fablecap_hamlet',[61,43,58],26773,24771,16,0,'5e8ea9e4477243d65ee4d9ba23f7fcc677d196d0','4b1b4ec0bf008a5eaa5bf0d76d95f40321da21ad912a578a8ac2cf7522d35dda'),
-    'saffron_sandglass_works':('saffron_sandglass',[67,48,55],34244,28476,15,29,'ddebb8542d04be3a124675b0f96c7375047951eb','90211cb7d18927bb5300a7edfbab0f09cab77b41520a7695386604deeb668c9d'),
+    'saffron_sandglass_works':('saffron_sandglass',[67,48,55],34463,28502,16,29,'89d2b4a45b201ecd2ef4ba6b43acf4bb1fb7f4ef','3c10b02099a16f86ca8fa9f4802538731922e711b2c5143a164e3d5dd7e117f3'),
 }
 
 def generate(key,module):
