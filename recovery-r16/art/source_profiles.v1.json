@@ -1510,7 +1510,7 @@
     {
       "profileId": "siltreed_canal_gateworks",
       "sourcePath": "recovery-r16/art/flagship_siltreed_canal_gateworks.py",
-      "gitBlobSha1": "965e6587bd8a05c4f191eebccfeb6152f74d9bc8",
+      "gitBlobSha1": "84303e5e239204294b1bcd5dd0abcaf9e26215a1",
       "featureRootId": "fantasy_siltreed_canal_gateworks",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/siltreed_canal_gateworks.v1.authoring.json",
@@ -1524,12 +1524,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=832; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=135",
-          "route_goals=18/18 walkable and reachable; four chest identities and coordinates matched companion",
-          "dimensions=75x43x82; explicit_cells=58298; occupied_nonair=52807",
-          "two exact repeated row SHA256 20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743",
-          "negative disconnected and water breach rejected",
-          "visual revision: new distinctive terraced canal lockworks: 3 separately contained water basins, two sculpted lock gates and 3 traversable arched pedestrian bridges, dual graded towpaths, dockmaster lodge, upper lockkeeper hall and mooring kiosk, exposed open-spoke counterweight wheel and reachable loft, dry subterranean sealed maintenance vault; static water/gates, no real lock operation; actual exterior and section inspected; new independent author design, not an installed root"
+          "terrain_clearance_applied=true; failed=[]; added=162",
+          "route_goals=19/19 walkable and reachable",
+          "dimensions=75x43x82; explicit_cells=58437; occupied_nonair=52825",
+          "occupied_bounds=[-36,-8,-36,38,34,45]",
+          "two exact repeated row SHA256 16f523a2def3ef3e28727699dfc6534fd13d2e17e64e1a8711edf7b1989c0220",
+          "negative disconnected rejected",
+          "New actual reachable raised lower dock cargo-inspection loft with supported stair, lit chart shelves; 4 unchanged chest identities and all 832 contained water unchanged. Exterior and section inspected."
         ]
       }
     },
@@ -3917,6 +3918,60 @@
           "two exact repeated row SHA256 59af5cd7306e4657ebcfc20d9e13389f239d9b10206b4b3fd438ab9ee74b7a0b",
           "negative disconnected rejected",
           "Three concentric octagonal stone maze walls with seven separately cut gate penetrations, layered amber niches, white stone buttress/rib relief and pinnacles, four differing inhabited gate neighborhoods and two sheltered shrine structures, contained 115 water, central tower archive and two connected buried map/heart vaults. Excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "golden_phoenix_ascension_citadel",
+      "sourcePath": "recovery-r16/art/flagship_golden_phoenix_ascension_citadel.py",
+      "gitBlobSha1": "560714be7fa849a2d4ad495e2d05bdb2ecfa3f7e",
+      "featureRootId": "fantasy_golden_phoenix_ascension_citadel",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/golden_phoenix_ascension_citadel.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=196; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=162",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=127x112x76; explicit_cells=161785; occupied_nonair=93208",
+          "occupied_bounds=[-63,-25,-36,63,86,39]",
+          "two exact repeated row SHA256 12c9823aee41ecdcb2dfdc4876fafbb931504c63dbe8dd7829f94523fb193856",
+          "negative disconnected rejected",
+          "Colossal gold-and-red firebird with 22 sculpted splayed feathers and nine rear tail ribbons, articulated neck/head/crest, actual two richly carved different wing galleries, deep nested central rose portal, two reachable high council/flame levels plus two buried censer/ash vault strata, decorative garden and 196 contained water. Static sculptural phoenix, excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ivory_ninefold_bridge_city",
+      "sourcePath": "recovery-r16/art/flagship_ivory_ninefold_bridge_city.py",
+      "gitBlobSha1": "6e227c5c90d6e9ee82df974986ae6fa710815fa3",
+      "featureRootId": "fantasy_ivory_ninefold_bridge_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_ninefold_bridge_city.v1.authoring.json",
+      "expectedChestCount": 8,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=1145; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=676",
+          "route_goals=26/26 walkable and reachable",
+          "dimensions=99x91x89; explicit_cells=140583; occupied_nonair=83326",
+          "occupied_bounds=[-49,-25,-44,49,65,44]",
+          "two exact repeated row SHA256 81fae1c0762f554400bcb98efef3609f28271dc87453ad7cdd496881cf5f01b4",
+          "negative disconnected rejected",
+          "Four inhabited contrasting white/blue canal neighborhoods around central rose-window civic keep with two unequal spires and four separate corner lantern towers, deep buttresses and recessed bays, nine genuinely reachable raised canal bridges individually route-checked, 1145 contained water, actual upper mapmaker/council rooms and two dry subterranean survey/treasury levels. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
