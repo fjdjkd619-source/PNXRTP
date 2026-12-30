@@ -6,6 +6,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
@@ -57,6 +58,11 @@ final class JournalShardedIndex implements AutoCloseable {
     // True ONLY for an isolated, newly created, unpublished directory. No caller
     // can get this instance from a normally opened journal.
     private final boolean unpublishedRecovery;
+    // Live derived cache owned by an exclusive authoritative WAL. Every new
+    // PlacementJournal clears and rebuilds this entire directory before reads.
+    // Atomic CRC-checked publication is needed for live consistency; forcing
+    // each derived replacement is redundant with the authoritative WAL force.
+    private final boolean rebuildableWalLive;
     // One bounded scratch area per index, shared only under lock. No cached shard
     // contents: every lookup rereads the file and verifies lengths, order and CRC.
     private static final int BUFFER_LIMIT = 32 * 1024;
@@ -68,14 +74,26 @@ final class JournalShardedIndex implements AutoCloseable {
         return scratch.clear();
     }
 
-    JournalShardedIndex(Path root) throws IOException { this(root,false); }
+    JournalShardedIndex(Path root) throws IOException { this(root,false,false); }
 
     static JournalShardedIndex createUnpublished(Path ownedIndexDirectory) throws IOException {
         Path staging = Files.createDirectory(ownedIndexDirectory.resolve(".unpublished"));
-        return new JournalShardedIndex(staging,true);
+        return new JournalShardedIndex(staging,true,false);
     }
-    private JournalShardedIndex(Path root, boolean unpublishedRecovery) throws IOException {
+
+    /** Only the WAL owner may select this mode after clearing its derived files.
+     * Never trust a previous instance's index; standalone and recovered-tree
+     * publication behavior stays durable and unchanged. */
+    static JournalShardedIndex openRebuildableWalLive(Path ownedIndexDirectory,FileLock authority)throws IOException{
+        Objects.requireNonNull(authority,"exclusive authoritative WAL lock");
+        if(!authority.isValid()||authority.isShared())throw new IOException("Rebuildable index requires valid exclusive WAL ownership");
+        if(!Files.isDirectory(ownedIndexDirectory,LinkOption.NOFOLLOW_LINKS))throw new IOException("Rebuildable owned index directory missing");
+        try(var entries=Files.list(ownedIndexDirectory)){if(entries.findAny().isPresent())throw new IOException("Rebuildable index requires cleared owned directory");}
+        return new JournalShardedIndex(ownedIndexDirectory,false,true);
+    }
+    private JournalShardedIndex(Path root, boolean unpublishedRecovery,boolean rebuildableWalLive) throws IOException {
         this.unpublishedRecovery=unpublishedRecovery;
+        this.rebuildableWalLive=rebuildableWalLive;
         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
         FileStore expectedStore = prepareOwnedRoot(this.root);
         removeAbandonedTemporaryFiles(this.root, expectedStore);
@@ -341,6 +359,16 @@ final class JournalShardedIndex implements AutoCloseable {
         RecoveryBarrierObserver NONE = (barrier,path) -> {};
     }
     JournalShardedIndex publishRecoveredTree(RecoveryBarrierObserver observer) throws IOException {
+        return publishRecoveredTree(observer,false);
+    }
+    /** Recovery publication still forces every shard and directory; the returned
+     * live WAL-owned view can avoid redundant per-mutation derived durability. */
+    JournalShardedIndex publishRecoveredWalLive(RecoveryBarrierObserver observer,FileLock authority)throws IOException{
+        Objects.requireNonNull(authority,"exclusive authoritative WAL lock");
+        if(!authority.isValid()||authority.isShared())throw new IOException("Rebuildable index requires valid exclusive WAL ownership");
+        return publishRecoveredTree(observer,true);
+    }
+    private JournalShardedIndex publishRecoveredTree(RecoveryBarrierObserver observer,boolean rebuildableLive) throws IOException {
         lock.lock();
         try {
             ensureOpen();
@@ -382,7 +410,7 @@ final class JournalShardedIndex implements AutoCloseable {
             closed=true;scratch=null;
             // Do not leak the special publication mode into any live WAL append.
             observer.before("ready-open",ready);
-            return new JournalShardedIndex(ready);
+            return new JournalShardedIndex(ready,false,rebuildableLive);
         } finally {lock.unlock();}
     }
 
@@ -457,7 +485,7 @@ final class JournalShardedIndex implements AutoCloseable {
                 }
                 if (output.size() != newSize)
                     throw new IOException("Journal shard encoded size changed during publication");
-                if (!unpublishedRecovery) output.force(true);
+                if (!unpublishedRecovery && !rebuildableWalLive) output.force(true);
             }
             try {
                 Files.move(temporary, destination, StandardCopyOption.ATOMIC_MOVE,
@@ -467,7 +495,7 @@ final class JournalShardedIndex implements AutoCloseable {
             }
             published = true;
             totalBytes += newSize - oldSize;
-            if (!unpublishedRecovery) forceDirectory(parent);
+            if (!unpublishedRecovery && !rebuildableWalLive) forceDirectory(parent);
             JournalCommittedDiskUsage.adjustCommitted(destination, newSize - oldSize);
         } catch (IOException | RuntimeException | Error failure) {
             primaryFailure = failure;

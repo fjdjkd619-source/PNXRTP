@@ -1,0 +1,2 @@
+WAL_REBUILDABLE_LIVE_INDEX_PASS SIGKILL durable placements=64 anchors=1 ACK=1 corrupt+deleted derived shards reconstructed; exact WAL unchanged; standalone sync/nonempty refused
+POLICY_BOUND_JOURNAL_PASS exact receipt + exclusive lock + world hash on live, WAL and checkpoint recovery; legacy/mismatch/foreign refuse without WAL mutation

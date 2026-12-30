@@ -1,0 +1,20 @@
+=== JournalShardedIndexTest
+JournalShardedIndexTest: PASS
+=== JournalShardedIndexPublicationCleanupTest
+JournalShardedIndexPublicationCleanupTest: PASS
+=== JournalShardedIndexStartupSafetyTest
+JournalShardedIndexStartupSafetyTest: PASS
+=== PlacementJournalPoisonedFailClosedTest
+PlacementJournalPoisonedFailClosedTest: PASS
+=== PlacementJournalShardQuotaPreflightTest
+PlacementJournalShardQuotaPreflightTest: PASS
+=== GroupedRecoveryPublicationTest
+GroupedRecoveryPublicationTest: PASS checkpoint+WAL, post-publication compaction, public stale derived rebuild, legacy reopen, malformed unpublished tree
+=== JournalCheckpointTest
+JournalCheckpointTest: PASS
+=== PlacementJournalCompactionTest
+PlacementJournalCompactionTest: PASS
+=== PolicyBoundJournalTest
+POLICY_BOUND_JOURNAL_PASS exact receipt + exclusive lock + world hash on live, WAL and checkpoint recovery; legacy/mismatch/foreign refuse without WAL mutation
+=== PlacementJournalTargetIndexPublicationTest
+PlacementJournalTargetIndexPublicationTest: PASS

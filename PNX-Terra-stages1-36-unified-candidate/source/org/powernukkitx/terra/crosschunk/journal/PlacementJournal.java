@@ -74,8 +74,9 @@ public final class PlacementJournal implements AutoCloseable {
     private boolean poisoned;
 
     /** Rebuilds nonempty derived indexes privately from authoritative WAL/checkpoint,
-     * forces each final shard and directory before atomic publication, then resumes
-     * ordinary per-mutation durability. Never trusts a previously published index. */
+     * forces each final shard and directory before atomic publication, then keeps
+     * WAL-first live derived consistency; the authoritative WAL remains forced
+     * before every return. Never trusts a previously published index. */
     public PlacementJournal(Path path) throws IOException { this(path,true); }
 
     /** Package-private comparison path retains the conservative per-mutation replay. */
@@ -162,6 +163,7 @@ public final class PlacementJournal implements AutoCloseable {
             JournalCommittedDiskUsage.reconcileRoot();
             boolean group = groupedDerivedRecovery && !empty;
             placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
+                                   : boundPolicy==null ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
                                    : new JournalShardedIndex(indexDirectory);
             targetIndex = new JournalTargetIndex(placementStore);
             history = createHistorySpool();
@@ -182,7 +184,8 @@ public final class PlacementJournal implements AutoCloseable {
                 recover();
             }
             if(group) {
-                placementStore=placementStore.publishRecoveredTree(recoveryObserver);
+                placementStore=boundPolicy==null ? placementStore.publishRecoveredWalLive(recoveryObserver,processLock)
+                        : placementStore.publishRecoveredTree(recoveryObserver);
                 targetIndex = new JournalTargetIndex(placementStore);
             }
             channel.position(channel.size());

@@ -1162,3 +1162,6 @@ Same exact standalone archive actual second run five durable204.36s plus three p
 
 ### Stage147 — actual packaged explicit diagnostic cold resume
 Same exact passing native117 kit directory resumes via packaged starter and read-only five-target probe, 48.54s, child0, exact WAL/policy, 6567 physical before/after and 5 raw terrain fingerprints equal, no anchor repeat. Ordinary unmarked full117 diagnostic launched separately, pending. No target host/client claims.
+
+### Stage148 — ordinary 117 actual baseline and redundant derived fsync removal candidate
+Unmarked ordinary baseline 0/5 at 420s (581 anchors; 585 graceful, independently CRC valid WAL). Rebuildable live WAL-derived index atomic CRC publication without redundant shard fsync under exclusive WAL lock, authoritative force and recovery barrier retained. Actual SIGKILL and corrupted/deleted derived reconstruction64/64+ACK unchanged WAL; ten existing contracts passed, final two controls repeated. Matched new ordinary full runtime pending; no invented performance gain.
