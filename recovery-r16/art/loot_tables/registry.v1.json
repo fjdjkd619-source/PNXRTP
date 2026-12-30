@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 121,
-  "expectedChestCount": 508,
-  "expectedEntryCount": 1532,
+  "expectedFileCount": 123,
+  "expectedChestCount": 518,
+  "expectedEntryCount": 1562,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -974,6 +974,22 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_mariners_gable_canal_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/silver_birch_seven_cupola_monastery.v1.authoring.json",
+      "structureId": "fantasy_silver_birch_seven_cupola_monastery",
+      "name": "Silver Birch Seven-Cupola Monastery",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_silver_birch_seven_cupola_monastery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jade_rain_pyramid_city.v1.authoring.json",
+      "structureId": "fantasy_jade_rain_pyramid_city",
+      "name": "Jade Rain Pyramid City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_jade_rain_pyramid_city.py"
     }
   ]
 }
