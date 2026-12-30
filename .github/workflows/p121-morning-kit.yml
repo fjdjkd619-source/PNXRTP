@@ -1,4 +1,4 @@
-name: PNXRTP R16 morning initial test server ZIP
+name: PNXRTP R16 morning initial test server ZIP (exact pack manifest)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]

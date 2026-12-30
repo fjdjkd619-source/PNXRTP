@@ -1,4 +1,4 @@
-name: P121 sparse closure and ocean ruin real native client diagnostic
+name: P121 sparse fast-path membership native client diagnostic
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -35,6 +35,7 @@ jobs:
           git apply "$P/stage289-recovery-batching/recovery-batch.patch"
           git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
           git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
+          git apply "$P/stage293-fast-membership/fast-membership.patch"
           mkdir -p build-candidate/core build-candidate/adapter
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
           cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar

@@ -14,10 +14,15 @@ m.update(core=sha(p/'powernukkitx.jar'),adapter=sha(p/'plugins/PNX-Terra-1.0.0.j
  pregenPlugin=sha(p/'plugins/PNXRTP-1.2.0-P121.jar'),texturePack=sha(next((p/'resource_packs').glob('*.mcpack'))),
  status='initial-test-only',productionAcceptance=False,privateOwnerOnly=False,includesExistingWorlds=False,testOnlyEngineFlagsEnabled=False,
  technicalHead=os.environ.get('GITHUB_SHA','operator-candidate'),networkBinding='0.0.0.0:27052')
+pack=next((p/'resource_packs').glob('*.mcpack'))
+with zipfile.ZipFile(pack) as spec:
+ header=json.loads(spec.read('manifest.json'))['header']
+m['resourcePacks']={pack.name:{'sha256':sha(pack),'uuid':header['uuid'],'version':header['version']}}
+m['pregenPluginVersion']='1.2.0'
 m['testEvidence']={'sourceCandidateFresh':'Stage291 phase 24.02s all five durable prephysics projections exact; raw stopped physics RED20, not final',
  'sourceCandidateCold':'Stage291 983040 layer cells and20 metadata exact, authority unchanged',
  'nativeCollision':'Stage286 shipwreck and Stage290 ocean ruin exact reproduced/fixed/stopped/cold',
- 'nativeClient':'See separate native workflow for exact status; authentication fixture not shipped',
+ 'nativeClient':'Stage291 hosted CI 52827504729: functional native fixture spawn103.56s,149 distinct chunks,2 teleports,0 reported errors; 20s speed target RED; authentication fixture not shipped',
  'operatorKit':'Fresh initial test candidate; no final Nexuz or artistic acceptance claim'}
 (p/'MANIFEST.json').write_text(json.dumps(m,indent=2)+'\n')
 # User's allocated Nexuz port, preserve Xbox Authentication and allowlist.

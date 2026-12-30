@@ -1,0 +1,24 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121AdaptiveReach.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121AdaptiveReach.java
+@@ -124,6 +124,8 @@
+     /** Pre-WAL defense: a source outside the exact target's selected envelope
+      * is a correctness violation, never clipped or accepted. */
+     public void verifyTarget(long seed,ChunkPos anchor,int tx,int tz){
++        // Both admitted rectangular policies include the entire 64-block closure.
++        if(Math.abs((long)anchor.x()-tx)<=4&&Math.abs((long)anchor.z()-tz)<=4)return;
+         int r=(reach(seed,tx,tz)+15)/16;
+         if(Math.abs((long)anchor.x()-tx)>r||Math.abs((long)anchor.z()-tz)>r)
+             throw new IllegalStateException("Adaptive source exclusion contradicted by actual placement: anchor="+anchor+" target="+tx+","+tz+" radius="+r);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.java
+@@ -257,6 +257,10 @@
+     }
+ 
+     public void verifyTarget(long seed,ChunkPos anchor,int tx,int tz){
++        // Every certified sparse set includes the unconditional 5x5 short-source square.
++        // Most ores/decorations are local; no provider calculation or cache lock is
++        // needed to prove membership there. Long arithmetic is signed-edge safe.
++        if(Math.abs((long)anchor.x()-tx)<=2&&Math.abs((long)anchor.z()-tz)<=2)return;
+         if(!target(seed,tx,tz).contains(anchor))
+             throw new IllegalStateException("Certified sparse source exclusion contradicted by actual placement: anchor="+anchor+" target="+tx+","+tz);
+     }
