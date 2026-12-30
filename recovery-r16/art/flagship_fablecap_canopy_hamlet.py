@@ -2,6 +2,7 @@
 No custom mushroom AI or block behaviour; all supported routes are authored.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT="fantasy_fablecap_canopy_hamlet"
 STEM='mushroom_stem'; REDCAP='red_mushroom_block'; BROWNCAP='brown_mushroom_block'
 CHESTS={
@@ -246,6 +247,14 @@ def fablecap_hamlet():
     v.disk(8,-20,9,9,2,REDCAP);v.set(8,10,-20,WHITE)
     v.box(4,0,-23,10,0,-18,WOOD)
     v.box(4,1,-22,5,1,-19,WOOD);v.set(5,2,-20,LANTERN)
+    # Basket house gains a true upper loft with carved woven bay, additional storage and chart bench.
+    v.box(21,16,10,25,16,15,WOOD);v.box(21,17,10,25,18,14,AIR)
+    v.box(24,17,12,25,17,14,BOOK);v.set(24,18,14,LANTERN)
+    v.box(21,17,15,25,18,15,STEM);v.box(22,17,15,24,17,16,GLASS)
+    v.box(21,19,14,25,19,16,BROWNCAP)
+    supported_stair(v,21,12,25,12,12,16,1,WOOD)
+    v.box(25,16,10,25,16,12,WOOD);v.box(25,17,10,25,19,12,AIR)
+    v.goal('Upper basket drying loft',23,17,13)
     v.goal('West stipe home',-10,11,5)
     v.goal('East basket chamber',23,13,10)
     v.goal('North drying gallery',7,9,-12)
