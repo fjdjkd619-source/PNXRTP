@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'snowy_badlands_icebound_rampart':('snowy_badlands_icebound_rampart',[51,54,36],23845,13581,9,0,'577298c1c962a720c223c11b9ebc0ac38613b40f','8d276d68e3d66798d0659c477fd71fd91209bf55c681e26d5a00dc485fd917ec'),
-    'blackrose_lantern_city':('blackrose_lantern_city',[99,94,79],134610,74970,16,196,'e1e0ce3e2759d38ded5189576038d44325da1390','18d3814ecde1f3f8a58d3e4b1062cd3fcfe4076be544d2438d6dd22bb2e9e1ae'),
+    'blackrose_lantern_city':('blackrose_lantern_city',[105,94,79],142410,80074,20,196,'03ddaf7d51c47decea13d521f6bb63777d1b18a5','f5a270e90a32ccd3d295a018d1765541e2bf87e01baf82f0319a7eb72b5e0353'),
 }
 
 def generate(key,module):
