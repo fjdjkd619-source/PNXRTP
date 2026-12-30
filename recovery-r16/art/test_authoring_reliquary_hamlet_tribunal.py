@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'aureate_reliquary':('aureate_reliquary',[88,85,86],93926,68885,16,1,'6301f65e49c30089121da64ec9be3e0e68a52e3b','651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112'),
     'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],27651,25407,14,1371,'80169e1104d86f7a756e22e8c5aad97461c243c1','0928f23dbe502a61f735c6187d561e56c70d8f9702f1fe8b7cb078bf6a2b08de'),
-    'oathglass_tribunal':('oathglass_tribunal',[73,37,60],31250,28192,15,0,'74343d68a051c433168e9b9d5f0f7b938ff4f36b','15850ada5917d792e6ff85d6d680e259501751e6e8b3e0b66d6a14ce445afcc7'),
+    'oathglass_tribunal':('oathglass_tribunal',[73,37,60],31318,28195,16,0,'186b044bf62920c179f495be954efed548c4d561','7f368d3112f23aa2f4e62b43ef8222ccd8299dd7e1bbe8448948f889c1e4f086'),
 }
 
 def generate(key,module):
