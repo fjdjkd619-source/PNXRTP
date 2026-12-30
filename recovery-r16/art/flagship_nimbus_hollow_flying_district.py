@@ -178,8 +178,62 @@ def nimbus_hollow_flying_district():
     supported_stair(v,0,18,0,27,10,4,3,IVORY)
     v.box(-2,4,27,2,4,30,CUT);v.box(-2,5,27,2,7,30,AIR)
     v.column(2,27,5,8,COLUMN);v.set(2,9,27,LIGHT)
+    # Uneven layered strata on each floating cliff, not a smooth cone:
+    # buttressed ledges merge with the existing geology and trail roots.
+    for cx,cz,top,rad,phase in ((-55,1,0,21,.7),(0,-5,10,25,2.1),(55,2,20,21,4)):
+        for i in range(7):
+            a=phase+i*math.tau/7;dy=3+(i%3)*3
+            x=cx+round((rad-dy//2)*math.cos(a));z=cz+round((rad-dy//2)*math.sin(a))
+            u=cx+round((rad-8)*math.cos(a));w=cz+round((rad-8)*math.sin(a))
+            v.line((u,top-dy-5,w),(x,top-dy,z),ROCK,2)
+            v.box(x-2,top-dy,z-2,x+2,top-dy+1,z+2,ANDESITE)
+            v.set(x,top-dy+2,z,MOSS)
+            for k in range(1,5):
+                v.column(x,z,top-dy-k,top-dy-k,LOG if k<3 else LEAF)
+    # Workable lower harbor terrace built into an irregular projected cliff
+    # edge, with sailmaker's upper loft and open dockmaster loggia.
+    v.box(-70,-2,18,-50,0,23,ROCK);v.box(-69,0,18,-51,0,23,CUT)
+    v.box(-70,1,20,-62,8,27,WOOD2);v.box(-69,1,21,-63,7,26,AIR)
+    v.box(-66,1,20,-64,4,20,AIR)
+    for x in (-70,-62):
+        for z in (20,27):pillar(v,x,z,1,9,LOG,IVORY)
+    for z in (22,25):
+        v.box(-70,3,z-1,-70,5,z+1,ICE);v.box(-71,2,z-1,-70,2,z+1,COP)
+    for x in range(-71,-60):
+        yy=10+round(5*(1-abs(x+66)/5))
+        v.box(x,yy-2,19,x,yy,28,IRIS)
+    v.box(-68,1,24,-64,1,25,WOOD);v.set(-66,2,25,BOOK)
+    v.box(-70,8,23,-62,8,28,CUT);v.box(-69,9,24,-63,11,27,AIR)
+    v.box(-69,9,27,-63,9,27,WOOD2);v.set(-66,10,27,LANTERN)
+    # The upper terrace is supported by stone arch brackets reaching the
+    # main island body, not another floating roof on a box.
+    for x in (-70,-62):
+        v.line((x,-4,18),(x,0,27),ROCK,2)
+        v.box(x-1,0,24,x+1,0,28,CUT)
+    v.box(-70,-1,22,-62,0,28,CUT);v.box(-70,1,24,-70,8,28,PALE)
+    supported_stair(v,-61,18,-61,26,0,8,1,CUT)
+    v.box(-63,8,25,-61,8,27,CUT);v.box(-63,9,25,-61,11,27,AIR)
+    supported_stair(v,-61,18,-61,26,0,8,1,CUT)
+    # Upper island: projecting civic observatory balcony and raised
+    # communal map room, with a different lantern tower crown.
+    v.box(39,20,11,49,20,20,CUT);v.box(39,19,11,49,19,20,ROCK)
+    v.box(39,21,13,47,26,20,PALE);v.box(40,21,14,46,25,19,AIR)
+    v.box(43,21,13,45,24,13,AIR)
+    for x in (39,47):
+        for z in (13,20):pillar(v,x,z,21,27,COLUMN,COP)
+    for z in (15,18):v.box(39,23,z-1,39,25,z+1,ICE)
+    v.box(40,21,18,42,21,19,WOOD);v.set(41,22,18,AMETHYST)
+    v.box(38,27,12,48,27,21,CUT)
+    for y in range(28,38):
+        rr=max(1,5-(y-28)//2);v.octagon(43,16,y-1,y,rr,COP,max(0,rr-2))
+    finial(v,43,16,38,GOLD)
+    v.box(42,20,6,46,20,14,IVORY);v.box(42,21,6,46,24,14,AIR)
+    v.box(48,20,15,54,20,20,IVORY);v.box(48,21,15,54,23,20,AIR)
     for label,x,y,z in [('Lower merchant road',-58,1,2),('Merchant house',-50,1,13),('Lower ferry office',-51,1,-8),('First bridge',-41,1,8),('Central landing',-11,11,8),('Council hall',0,11,-12),('Skygarden path',5,11,17),('Garden satellite pavilion',0,5,34),('Second bridge',16,11,-7),('Upper landing',44,21,-7),('Upper guild',54,21,4),('Watchtower',66,21,-7),('Hidden root treasury',0,3,-18)]:
         v.goal(label,x,y,z)
+    v.goal('Lower sailmaker loft',-66,9,25)
+    v.goal('Lower sailmaker workshop',-66,1,22)
+    v.goal('Upper civic map room',43,21,17)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
