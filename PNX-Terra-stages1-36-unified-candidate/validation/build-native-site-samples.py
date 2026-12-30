@@ -25,7 +25,7 @@ def line_guard(line):
         line = line[:-len(loops)]
     if m := SUPPORT.fullmatch(line):
         material = tuple(sorted(set(MATERIAL.findall(m[4]))))
-        kind = 'bearing'
+        kind = 'allowed-set'
     elif m := AIR.fullmatch(line):
         material = ('minecraft:air',)
         kind = 'clearance'
@@ -47,7 +47,7 @@ def root_samples(raw):
                      '// Full exact preflight: all checks precede any physical or actor write.',
                      'str material="minecraft:air";bool allowed=false;']:
         raise ValueError('unrecognized guard prologue')
-    guards = {'bearing': [], 'clearance': []}
+    guards = {'allowed-set': [], 'clearance': []}
     for line in lines[3:]:
         if 'block(' in line:
             break

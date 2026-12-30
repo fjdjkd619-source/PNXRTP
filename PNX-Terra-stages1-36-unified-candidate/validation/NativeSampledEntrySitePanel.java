@@ -79,12 +79,12 @@ public final class NativeSampledEntrySitePanel {
         must(sampleRows.getFirst().equals("root\tsha256\tkind\tdx\tdy\tdz\tallowed"),"sample header");
         for(var row:sampleRows.subList(1,sampleRows.size())){
             var f=row.split("\\t",-1);
-            must(f.length==7&&f[1].matches("[0-9a-f]{64}")&&(f[2].equals("bearing")||f[2].equals("clearance")),"sample predicate");
+            must(f.length==7&&f[1].matches("[0-9a-f]{64}")&&(f[2].equals("allowed-set")||f[2].equals("clearance")),"sample predicate");
             var old=sourceHashes.putIfAbsent(f[0],f[1]);must(old==null||old.equals(f[1]),"source pin drift");
             var xyz=new int[]{Integer.parseInt(f[3]),Integer.parseInt(f[4]),Integer.parseInt(f[5])};
             for(var p:xyz)must(p>=-256&&p<=256,"sample extent");
             var allowed=Set.of(f[6].split(","));
-            must(f[2].equals("clearance")?allowed.equals(Set.of("minecraft:air")):!allowed.contains("minecraft:air"),"guard material family");
+            must(f[2].equals("clearance")?allowed.equals(Set.of("minecraft:air")):!allowed.isEmpty()&&allowed.stream().allMatch(id->id.matches("minecraft:[a-z0-9_]+")),"guard material family");
             var list=samples.computeIfAbsent(f[0],k->new ArrayList<>());
             list.add(new Sample(xyz[0],xyz[1],xyz[2],allowed));must(list.size()<=48,"sample bound");
         }
