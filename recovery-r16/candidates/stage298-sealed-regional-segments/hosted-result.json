@@ -1,0 +1,41 @@
+{
+  "stage": 298,
+  "run": 52852433465,
+  "job": 163613165442,
+  "artifact": 18281454994,
+  "regional": {
+    "verdict": "PASS on stopped v4 copy only",
+    "frames": 127914,
+    "placements": 126572,
+    "crossRegionPlacements": 291,
+    "actorUUIDRefs": 0,
+    "bytes": 56020488,
+    "regions": 4,
+    "segments": 7,
+    "checkedRegions": 4,
+    "selectedSegmentOpens": 27,
+    "copyMs": 928,
+    "catalogOpenMs": 0,
+    "originalSHA": "a4076087e5df82af35890ea6d46c12b7406440b623566252206e44fe3287eb4f",
+    "manifestSHA": "9cbb328725a2514e09926b2bb3c77adf5c5d9115ab4e60ba7f2c2768e5f52484",
+    "synthetic": {
+      "frames": 10000,
+      "segments": 3,
+      "selected": 1,
+      "negative": "corrupt, torn, gap, unpublished, other world, untrusted root, truncated all refused"
+    }
+  },
+  "startupElapsedSeconds": 17.01,
+  "prewarmSeconds": 291.08,
+  "prewarmNativeComplete": 96,
+  "prewarmDurableRows": 98,
+  "spawnElapsedSeconds": 2.5,
+  "totalToSpawnSeconds": 310.59,
+  "receivedCoords": 159,
+  "durableRows": 166,
+  "completedAnchors": 588,
+  "clientExit": 0,
+  "serverExit": 0,
+  "strictFunctionalGate": "RED due to one chunk task exception near shutdown at (-7,6); root cause not yet read",
+  "scope": "Native offline fixture, not production or real host. Warm login actual 2.5s after 291s prewarm; no no-prewarm speed claim. Regional catalog open rounded 0ms from known manifest binding, not full production recovery."
+}
