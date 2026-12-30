@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_staghorn_crown_monastery",
+    "name": "Staghorn Crown Alpine Monastery",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "staghorn_crown_monastery:herbal",
+      "version": 1,
+      "chest": {
+        "name": "Staghorn herbal keeper",
+        "pos": [
+          -22,
+          1,
+          8
+        ]
+      },
+      "entries": [
+        {
+          "id": "staghorn_crown_monastery-herbal-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-herbal-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-herbal-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Alpine Herbal Lore",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "staghorn_crown_monastery:herbal:v1",
+        "Entries": [
+          {
+            "Id": "staghorn_crown_monastery-herbal-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-herbal-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-herbal-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Alpine Herbal Lore"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "staghorn_crown_monastery:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "Staghorn pilgrims reliquary",
+        "pos": [
+          22,
+          1,
+          8
+        ]
+      },
+      "entries": [
+        {
+          "id": "staghorn_crown_monastery-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7000,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-pilgrim-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-pilgrim-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Staghorn Pilgrim",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "staghorn_crown_monastery:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "staghorn_crown_monastery-pilgrim-gold_ingot",
+            "Slot": 4,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-pilgrim-emerald",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-pilgrim-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Staghorn Pilgrim"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "staghorn_crown_monastery:observatory",
+      "version": 1,
+      "chest": {
+        "name": "Staghorn crown observatory",
+        "pos": [
+          0,
+          20,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "staghorn_crown_monastery-observatory-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-observatory-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-observatory-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "staghorn_crown_monastery:observatory:v1",
+        "Entries": [
+          {
+            "Id": "staghorn_crown_monastery-observatory-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-observatory-paper",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-observatory-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "staghorn_crown_monastery:scriptorium",
+      "version": 1,
+      "chest": {
+        "name": "Staghorn ancestral scriptorium",
+        "pos": [
+          0,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "staghorn_crown_monastery-scriptorium-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6000,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-scriptorium-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "staghorn_crown_monastery-scriptorium-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Ancestral Antlers",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "staghorn_crown_monastery:scriptorium:v1",
+        "Entries": [
+          {
+            "Id": "staghorn_crown_monastery-scriptorium-echo_shard",
+            "Slot": 4,
+            "Chance": 6000,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-scriptorium-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "staghorn_crown_monastery-scriptorium-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Ancestral Antlers"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
