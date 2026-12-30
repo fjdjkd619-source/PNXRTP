@@ -10,7 +10,7 @@ PALETTE.update({'blue_terracotta':(74,76,108)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'crown_of_asteria':('crown_of_asteria',[117,72,115],178929,133748,24,131,'a54bab022ade6f6908f2aebb025ec3dd9031b1b0','8ea231acb8287fbde43b12f91aee285dabe893dc05dc8853f178b23f6d08edc0'),
+    'crown_of_asteria':('crown_of_asteria',[117,72,115],178929,133754,25,131,'7c8cb50250a90c345b81b07c6558f6745b728c7c','da940865f88df7f4eac1b2f85920b3d4326ed289c8ce76f4a174e4ef6ab49ba3'),
 }
 
 def generate(key,module):
