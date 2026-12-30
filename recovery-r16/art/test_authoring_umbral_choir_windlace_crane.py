@@ -12,7 +12,7 @@ PALETTE.update({'spruce_planks':(115,77,43),'light_blue_stained_glass':(134,191,
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'umbral_choir_labyrinth':('umbral_choir_labyrinth',[62,50,64],80506,66118,19,25,'5b9e1c6613700a21a88a2297b1985d47c537864c','3b694821237a357562092d19fbbecee2b951a15431d9aad6044686ee2c884635'),
+    'umbral_choir_labyrinth':('umbral_choir_labyrinth',[62,50,64],80905,65559,22,25,'00a7a67d41175ed14c177d03508ae0efd02b4cc9','12a42ac5445cecd32a452b4fe235af5971695c3042fc107dbd99667026f58935'),
     'windlace_crane_court':('windlace_crane_court',[68,44,59],32916,26810,15,274,'fcd0a7e222a78199383d77bd8df534ba16929103','e58b50e99d5994b842fc1a329d5adfb2d2d2846b3e9bcc81a4283f2e6f284b08'),
 }
 
