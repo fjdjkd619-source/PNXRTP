@@ -1,0 +1,7 @@
+SPARSE_PANEL seed=20261228 min=30 max=43 mean=37.72 union=96 samples=4767 hits=64996 comparisons=69763 seconds=0.981
+SPARSE_PANEL seed=20261227 min=49 max=57 mean=53.76 union=121 samples=9357 hits=127971 comparisons=137328 seconds=1.724
+SPARSE_PANEL seed=0 min=37 max=42 mean=39.04 union=108 samples=14025 hits=191399 comparisons=205424 seconds=2.921
+SPARSE_PANEL seed=-1 min=34 max=42 mean=37.72 union=93 samples=18781 hits=255283 comparisons=274064 seconds=5.532
+SPARSE_PANEL seed=-9223372036854775808 min=36 max=43 mean=38.84 union=107 samples=23446 hits=318698 comparisons=342144 seconds=16.041
+SPARSE_PANEL seed=9223372036854775807 min=34 max=41 mean=37.60 union=92 samples=28202 hits=382590 comparisons=410792 seconds=25.179
+SPARSE_REMOTE seed=20261228 target=12,1 sources=[9:-3, 9:0, 9:3, 9:4, 10:-1, 10:0, 10:1, 10:2, 10:3, 11:-3, 11:-1, 11:0, 11:1, 11:2, 11:3, 11:5, 12:-1, 12:0, 12:1, 12:2, 12:3, 13:-2, 13:-1, 13:0, 13:1, 13:2, 13:3, 13:4, 14:-1, 14:0, 14:1, 14:2, 14:3, 14:4, 15:5, 16:-2, 16:0, 16:3]

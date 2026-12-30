@@ -1,0 +1,6 @@
+{
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 48.56,
+  "scope": "read-only actual loaded registry diagnostics; no dependency reduction beyond isolated128"
+}

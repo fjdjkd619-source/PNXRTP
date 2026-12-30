@@ -1,0 +1,189 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -59,6 +59,8 @@
+     private JournalShardedIndex placementStore;
+     private JournalTargetIndex targetIndex;
+     private RecoveryTargetBatch recoveryTargetBatch;
++    private RecoveryPlacementBatch recoveryPlacementBatch;
++    private long replayedEvents, lastRecoveryProgressNanos;
+     private int placementCount;
+     private int retainedEntityOwnerCount;
+     private int startedAnchorCount;
+@@ -192,15 +194,22 @@
+                 // Keep publication callbacks and live writes outside the scope.
+                 try (var recoveryScope = maintenanceLease.borrowForRecovery()) {
+                     if (useRebuildableWalLive) {
+-                        try (var batch = new RecoveryTargetBatch(placementStore)) {
++                        try (var batch = new RecoveryTargetBatch(placementStore);
++                             var placements = spoolLocations() ? new RecoveryPlacementBatch(placementStore) : null) {
+                             recoveryTargetBatch = batch;
++                            recoveryPlacementBatch = placements;
++                            lastRecoveryProgressNanos = System.nanoTime();
++                            System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
++                                    "Placement journal recovering: WAL bytes={0}, checkpoint present={1}",
++                                    channel.size(), JournalFileSystem.exists(checkpointPath));
+                             loadCheckpoint();
+                             finishInterruptedCompaction();
+                             recover();
++                            if (placements != null) placements.flush();
+                             batch.flush();
+                             System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
+                                     "Recovery target projection rows planned={0} written={1}", batch.planned(), batch.written());
+-                        } finally { recoveryTargetBatch = null; }
++                        } finally { recoveryTargetBatch = null; recoveryPlacementBatch = null; }
+                     } else {
+                         loadCheckpoint();
+                         finishInterruptedCompaction();
+@@ -1067,7 +1076,8 @@
+     private boolean spoolLocations(){return boundPolicy!=null&&useRebuildableWalLive;}
+ 
+     private byte[] readPlacementBytes(String id)throws IOException {
+-        byte[] value=placementStore.get("placements",id);
++        byte[] value=recoveryPlacementBatch == null ? placementStore.get("placements",id)
++                : recoveryPlacementBatch.get(id);
+         if(value==null||!spoolLocations())return value;
+         return history.readIndexedCurrentPlacement(JournalEventSpool.PlacementLocation.decode(value));
+     }
+@@ -2050,7 +2060,8 @@
+                     storedValue=history.appendIndexedCurrentPlacement(encoded).encode();
+                     indexedHistoryAppended=true;
+                 }
+-                placementStore.put("placements", id, storedValue);
++                if (recoveryPlacementBatch != null) recoveryPlacementBatch.put(id, storedValue);
++                else placementStore.put("placements", id, storedValue);
+                 placementCount++;
+                 publishEntitySpawnOwners(id, p.record());
+                 indexPlacement(id, targets);
+@@ -2104,6 +2115,15 @@
+             }
+         }
+         if(!indexedHistoryAppended)history.append(event);
++        if (recoveryPlacementBatch != null && (++replayedEvents & 4095L) == 0) {
++            long now = System.nanoTime();
++            if (now - lastRecoveryProgressNanos >= 10_000_000_000L) {
++                lastRecoveryProgressNanos = now;
++                System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
++                        "Placement journal recovering: replayed events={0}, placements={1}, completed anchors={2}",
++                        replayedEvents, placementCount, completedAnchorCount);
++            }
++        }
+     }
+ 
+     // Shared with the offline smoke verifier. Does not open a journal or rebuild derived files.
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -276,6 +276,37 @@
+         boolean onlyIfAbsent() { return onlyIfAbsent; }
+     }
+ 
++    /** Bounded coalescing for exclusively owned, unpublished derived recovery.
++     * Each shard retains normal size, CRC, memory and disk admission. A failed
++     * batch cannot be published; the authoritative WAL/checkpoint is unchanged.
++     */
++    void putPrivateRecoveryBatch(List<Mutation> rows) throws IOException {
++        requirePrivateRecoveryIndex();
++        Map<Path, List<Mutation>> groups = new TreeMap<>();
++        for (Mutation m : rows) {
++            validateIdentity(m.family, m.key);
++            validateValue(m.value);
++            if (m.onlyIfAbsent) throw new IOException("Unexpected conditional recovery mutation");
++            Path path = shardPath(m.family, shardId(m.family, m.key));
++            groups.computeIfAbsent(path, ignored -> new ArrayList<>()).add(m);
++        }
++        for (var group : groups.entrySet()) {
++            Path path = group.getKey();
++            long incoming = 0;
++            for (Mutation m : group.getValue())
++                incoming = Math.addExact(incoming, 8L + m.key.getBytes(StandardCharsets.UTF_8).length + m.value.length);
++            try (var shardLease = JournalShardGate.acquire(path, incoming)) {
++                lock.lock();
++                try {
++                    ensureOpen();
++                    TreeMap<String, byte[]> shard = readShard(path);
++                    for (Mutation m : group.getValue()) shard.put(m.key, m.value);
++                    publishShard(path, shard);
++                } finally { lock.unlock(); }
++            }
++        }
++    }
++
+     void put(String family, String key, byte[] value) throws IOException {
+         validateIdentity(family, key);
+         validateValue(value);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/RecoveryTargetBatch.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/RecoveryTargetBatch.java
+@@ -71,10 +71,11 @@
+         if (closed) throw new IOException("Closed recovery target batch");
+         // Private unpublished index: no reader outside this planner; all writes
+         // still run the normal CRC/size/entry/physical/committed quota admission.
+-        for (var row : rows.entrySet()) {
+-            store.put(row.getKey().family,row.getKey().key,row.getValue().value);
+-            written++;
+-        }
++        var mutations = new java.util.ArrayList<JournalShardedIndex.Mutation>(rows.size());
++        for (var row : rows.entrySet())
++            mutations.add(new JournalShardedIndex.Mutation(row.getKey().family,row.getKey().key,row.getValue().value,false));
++        store.putPrivateRecoveryBatch(mutations);
++        written += mutations.size();
+         rows.clear();
+         bytes = 0;
+     }
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/RecoveryPlacementBatch.java
+@@ -0,0 +1,56 @@
++package org.powernukkitx.terra.crosschunk.journal;
++
++import java.io.IOException;
++import java.util.ArrayList;
++import java.util.BitSet;
++import java.util.LinkedHashMap;
++import java.util.Map;
++
++/** Private startup replay only. A negative in the monotonic Bloom filter is
++ * definitive because the destination starts empty and every insertion is
++ * recorded before the next event. Positives always consult exact state.
++ * Bounded pending pointers are flushed before exposing the recovered index.
++ */
++final class RecoveryPlacementBatch implements AutoCloseable {
++    private static final int MAX_ROWS = 65_536;
++    private static final int FILTER_BITS = 1 << 24;
++    private final JournalShardedIndex store;
++    private final JournalHeapBudget.Lease lease;
++    private final Map<String, byte[]> rows = new LinkedHashMap<>();
++    private final BitSet seen;
++    private boolean closed;
++    RecoveryPlacementBatch(JournalShardedIndex store) throws IOException {
++        store.requirePrivateRecoveryIndex();
++        this.store = store;
++        lease = JournalHeapBudget.reserve(96L * 1024 * 1024);
++        try { seen = new BitSet(FILTER_BITS); }
++        catch (RuntimeException | Error failure) { lease.close(); throw failure; }
++    }
++    private static int bit(String id, int start) {
++        // stableId is the canonical lowercase SHA256 hex string.
++        return Integer.parseUnsignedInt(id, start, start + 6, 16);
++    }
++    byte[] get(String id) throws IOException {
++        if (closed) throw new IOException("Closed recovery placement batch");
++        byte[] value = rows.get(id);
++        if (value != null) return value.clone();
++        if (!seen.get(bit(id,0)) || !seen.get(bit(id,6)) || !seen.get(bit(id,12))) return null;
++        return store.get("placements",id);
++    }
++    void put(String id, byte[] value) throws IOException {
++        if (closed || value.length != 32 || id.length() != 64) throw new IOException("Invalid recovery placement pointer");
++        if (rows.size() >= MAX_ROWS) flush();
++        seen.set(bit(id,0)); seen.set(bit(id,6)); seen.set(bit(id,12));
++        rows.put(id,value.clone());
++    }
++    void flush() throws IOException {
++        if (closed) throw new IOException("Closed recovery placement batch");
++        var mutations = new ArrayList<JournalShardedIndex.Mutation>(rows.size());
++        rows.forEach((id,value) -> mutations.add(new JournalShardedIndex.Mutation("placements",id,value,false)));
++        store.putPrivateRecoveryBatch(mutations);
++        rows.clear();
++    }
++    @Override public void close() {
++        closed = true; rows.clear(); seen.clear(); lease.close();
++    }
++}
