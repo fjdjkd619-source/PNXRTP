@@ -13,7 +13,7 @@ from validate_source_profiles import git_blob_sha1
 CASES={
     'rimepass_cliff_town':('rimepass_cliff_town',[128,69,81],222169,182167,28,207,'b4c38d29d2568e7d52efdb4bab9cdc188ed3675c','e515c6e44308ace0ed7af809d62e6220b7185aba4572588923ef4a061e0db4a0'),
     'wyrmjaw_ossuary':('wyrmjaw_ossuary',[65,66,60],69867,57120,16,18,'c02f0f7b1a0404f27e29a5637c991ee0cbca2c61','13549407b3a08c2e8043696ee11770ebc365efe868d17a4044b19de4bdda49d0'),
-    'sunring_trials':('sunring_trials',[75,56,76],80143,71628,18,0,'01a8b7afff11647031863d95c3eddb385e099758','b0b93a3b8bb5d4d478e1f55c4009cd8c1e6d2a668f567641d565794f8e738688'),
+    'sunring_trials':('sunring_trials',[75,56,76],80150,71670,20,0,'28ad399672d43bf30a6177058ce2802583cc8a2c','b62ae421d2bb798e2874863da4f26d5af92f0c49ede6090e20ca336fd91e9cef'),
 }
 
 def generate(key,module):
