@@ -40,7 +40,7 @@ jobs:
           git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
           git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
           mkdir -p build-candidate/core build-candidate/adapter build-candidate/transform
-          if [ "${{ matrix.candidate }}" = current-player ]; then git apply "$P/stage295-certified-priority/adapter-priority.patch"; fi build-candidate/transform
+          if [ "${{ matrix.candidate }}" = current-player ]; then git apply "$P/stage295-certified-priority/adapter-priority.patch"; fi
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
           if [ "${{ matrix.candidate }}" = current-player ]; then
             Q="$P/stage295-certified-priority"
