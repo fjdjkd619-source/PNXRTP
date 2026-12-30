@@ -1,0 +1,87 @@
+name: Exact pass121 authored source composition
+on:
+  push:
+    branches: [work/r16-native-final121-raw-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pass121-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0956bed5bf86fc81ff4428841c7cd5f8a1118bd7
+          path: author
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18214374392
+          run-id: 52683993338
+          github-token: ${{ github.token }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify source pins and compose exact pass121 geometry
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 pyyaml==6.0.3 pillow==13.0.0
+          python - <<'PY'
+          import pathlib,hashlib
+          root=pathlib.Path('baseline'); checks={}
+          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+              h,n=line.split(maxsplit=1);checks[n.lstrip('*').removeprefix('./')]=h
+          for n,h in checks.items():assert hashlib.sha256((root/n).read_bytes()).hexdigest()==h,n
+          print('ORIGINAL_CLEAN_ARTIFACT_VERIFIED',len(checks))
+          PY
+          test "$(git -C author rev-parse HEAD)" = 0956bed5bf86fc81ff4428841c7cd5f8a1118bd7
+          test "$(git -C author rev-parse 'HEAD^{tree}')" = 06bfa56477a071eb0779a1bf4d84a1c298a53000
+          test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
+          test "$(git -C author rev-parse 'HEAD:recovery-r16/art/compose_quality_pass121_civic_care.py')" = d06a4b995e95e4c3ffb62872687ed5c0ef80fb68
+          test "$(git -C author rev-parse 'HEAD:recovery-r16/art/quality_pass121_civic_care.py')" = 28b3c6365e644cd0713ea7256d35db896c9ed85c
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('author/recovery-r16/art').resolve()))
+          import compose_quality_pass121_civic_care as frozen
+          frozen.compose(Path('baseline/content-pack/terra-overworld-fantasy'),Path('raw121'),Path('raw-proof121'),Path('Fantasy-R16-Pass121-RAW.zip'))
+          PY
+          python - <<'PY'
+          import json, pathlib, hashlib, zipfile
+          root=pathlib.Path('raw121'); m=json.loads(pathlib.Path('raw-proof121/manifest.json').read_text())
+          paths={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert len(paths)==1893 and len(list(pathlib.Path('raw-proof121').glob('*.tsv.gz')))==151
+          with zipfile.ZipFile('Fantasy-R16-Pass121-RAW.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==1893 and set(z.namelist())==set(paths)
+              assert all(hashlib.sha256(z.read(n)).hexdigest()==h for n,h in paths.items())
+          print('EXACT_RAW_PASS121_COMPOSED',m.get('output_tree'),len(paths))
+          pathlib.Path('pass121-source-paths.json').write_text(json.dumps(paths,sort_keys=True,indent=2))
+          PY
+      - name: Archive independently checked raw source and geometry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-pass121-raw-exact
+          path: |
+            Fantasy-R16-Pass121-RAW.zip
+            pass121-source-paths.json
+            raw-proof121/
