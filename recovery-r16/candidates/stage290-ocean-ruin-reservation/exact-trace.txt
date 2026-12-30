@@ -1,0 +1,36 @@
+R16_SHIP_CHEST_CREATED_AT_EXACT_WITNESS
+java.lang.Exception: native actor origin diagnostic only
+	at org.powernukkitx.blockentity.BlockEntityChest.<init>(BlockEntityChest.java:30)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.powernukkitx.blockentity.BlockEntity.createBlockEntity(BlockEntity.java:72)
+	at org.powernukkitx.block.BlockEntityHolder.createBlockEntity(BlockEntityHolder.java:56)
+	at org.powernukkitx.block.BlockEntityHolder.createBlockEntity(BlockEntityHolder.java:42)
+	at org.powernukkitx.block.BlockEntityHolder.getOrCreateBlockEntity(BlockEntityHolder.java:82)
+	at org.powernukkitx.level.generator.populator.normal.OceanRuinPopulator.lambda$apply$0(OceanRuinPopulator.java:194)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+	at it.unimi.dsi.fastutil.objects.ObjectOpenHashSet$SetSpliterator.forEachRemaining(ObjectOpenHashSet.java:715)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+	at java.base/java.util.stream.ForEachOps$ForEachTask.compute(ForEachOps.java:293)
+	at java.base/java.util.concurrent.CountedCompleter.exec(CountedCompleter.java:759)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.helpComplete(ForkJoinPool.java:1537)
+	at java.base/java.util.concurrent.ForkJoinPool.helpComplete(ForkJoinPool.java:2332)
+	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:497)
+	at java.base/java.util.concurrent.ForkJoinTask.join(ForkJoinTask.java:669)
+	at java.base/java.util.concurrent.ForkJoinTask.invoke(ForkJoinTask.java:684)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateParallel(ForEachOps.java:162)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateParallel(ForEachOps.java:176)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:264)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:806)
+	at org.powernukkitx.level.generator.object.BlockManager.applyHooks(BlockManager.java:115)
+	at org.powernukkitx.level.generator.object.BlockManager.applySubChunkUpdate(BlockManager.java:723)
+Caused by: java.io.IOException: Existing tile incompatible with winning base at 133,60,61; refusing mutation/ack existingTileClass=org.powernukkitx.blockentity.BlockEntityChest existingTileType=Chest existingIntentHash= winningBase=minecraft:seagrass currentBase=minecraft:chest winningPlacementId=51ff9df31fe397a4a02e47d1ab03076bfea1c7544ab169343a81e4cbee4c9bd1
+{
+  "state": "FAIL",
+  "childExit": 0,
+  "seconds": 63.66,
+  "scope": "isolated ocean terrain actor trace, no existing world"
+}

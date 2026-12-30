@@ -1,4 +1,4 @@
-name: P121 adaptive shipwreck real native client diagnostic
+name: P121 sparse closure and ocean ruin real native client diagnostic
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -32,14 +32,24 @@ jobs:
           mkdir -p "$C/object/structures/utils"
           cp "$V/evidence/routed-art-runtime/stage248-five-native-reservation-geometry/NativeStructureReservations.java" "$C/object/structures/utils/"
           git apply "$P/stage286-shipwreck-height/shipwreck-target-local.patch"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
+          git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
           mkdir -p build-candidate/core build-candidate/adapter
-          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
           cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
           jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java"
-          cp ready/plugins/PNX-Terra-1.0.0.jar build-candidate/production-candidate-adapter.jar
-          jar uf build-candidate/production-candidate-adapter.jar -C build-candidate/adapter .
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
           sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
       - name: Prepare disposable loopback-only self-signed fixture
         shell: bash

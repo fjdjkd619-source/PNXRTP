@@ -1,0 +1,174 @@
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/OceanRuinPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/OceanRuinPopulator.java
+@@ -135,6 +135,9 @@
+     @Override
+     public void apply(ChunkGenerateContext context) {
+         if(!shouldGenerateStructures(context)) return;
++        if(context.getGenerator().usesScopedPlayerViewStages() && context.getGenerator() instanceof org.powernukkitx.level.generator.NativeTerrainAccess access){
++            applyTargetLocal(context,access);return;
++        }
+ 
+         IChunk chunk = context.getChunk();
+         int chunkX = chunk.getX();
+@@ -209,6 +212,131 @@
+         }
+     }
+ 
++    /** One deterministic piece contained in its own target chunk. The same
++     * detached plan is consumed by generation and the pre-WAL reservation.
++     * Native loot and damage use private RNGs independent of task order. */
++    private record RuinPiece(int ox,int oz,int cx,int cz,int x,int y,int z,int seed,
++                             boolean large,int index,PNXStructure template) {
++        BoundingBox bounds(){return new BoundingBox(x,y,z,x+template.getSizeX()-1,
++                y+template.getSizeY()-1,z+template.getSizeZ()-1);}
++    }
++    private static final com.github.benmanes.caffeine.cache.Cache<org.powernukkitx.level.generator.Generator,
++            com.github.benmanes.caffeine.cache.Cache<Long,List<RuinPiece>>> RUIN_PLANS=
++            com.github.benmanes.caffeine.cache.Caffeine.newBuilder().weakKeys().maximumSize(8).executor(Runnable::run).build();
++
++    private static List<RuinPiece> plan(Level level,org.powernukkitx.level.generator.Generator generator,
++            org.powernukkitx.level.generator.NativeTerrainAccess access,int ox,int oz){
++        if(!((StructureRandomSpreadPlacement)PLACEMENT).isCandidateChunk(level.getSeed(),ox,oz))return List.of();
++        var per=RUIN_PLANS.get(generator,k->com.github.benmanes.caffeine.cache.Caffeine.newBuilder()
++                .maximumSize(128).executor(Runnable::run).build());
++        return per.get(Level.chunkHash(ox,oz),k->createPlan(level,access,ox,oz));
++    }
++
++    private static List<RuinPiece> createPlan(Level level,org.powernukkitx.level.generator.NativeTerrainAccess access,int ox,int oz){
++        var terrain=access.nativeTerrainForPlacement(ox,oz);
++        int height=terrain.height(7,7);
++        if(height<=terrain.minY())return List.of();
++        int biome=terrain.biome(7,Math.min(terrain.maxY(),height),7);
++        long seed=level.getSeed();
++        var rng=new org.powernukkitx.utils.random.Xoroshiro128(seed^Level.chunkHash(ox,oz));
++        if(!PLACEMENT.canGenerate(seed,rng,ox,oz,biome))return List.of();
++        rng.setSeed(seed^Level.chunkHash(ox,oz));
++        boolean warm=Registries.BIOME.getTags(biome).contains(BiomeTags.WARM);
++        boolean large=rng.nextBoundedInt(100)<=30;
++        int index=-1;
++        PNXStructure template;
++        if(warm){var choices=large?BIG_WARM_RUINS:WARM_RUINS;template=choices[rng.nextBoundedInt(choices.length-1)];}
++        else {var choices=large?BIG_RUINS_BRICK:RUINS_BRICK;index=rng.nextBoundedInt(choices.length-1);template=choices[index];}
++        var pieces=new ArrayList<RuinPiece>();
++        addPiece(pieces,access,ox,oz,ox,oz,template,rng.nextInt(),large,index);
++        if(large&&rng.nextBoundedInt(100)<=90){
++            var adjacent=new ArrayList<>(ADJACENT_CHUNKS);
++            for(int i=0;i<rng.nextInt(4,8);i++){
++                var pos=adjacent.remove(rng.nextBoundedInt(adjacent.size()-1));
++                int ix=-1;PNXStructure t;
++                if(warm)t=WARM_RUINS[rng.nextBoundedInt(WARM_RUINS.length-1)];
++                else{ix=rng.nextBoundedInt(RUINS_BRICK.length-1);t=RUINS_BRICK[rng.nextBoundedInt(RUINS_BRICK.length-1)];}
++                addPiece(pieces,access,ox,oz,ox+pos.x,oz+pos.z,t,rng.nextInt(),false,ix);
++            }
++        }
++        return List.copyOf(pieces);
++    }
++
++    private static void addPiece(List<RuinPiece> result,org.powernukkitx.level.generator.NativeTerrainAccess access,
++            int ox,int oz,int cx,int cz,PNXStructure template,int seed,boolean large,int index){
++        if(template==null)return;
++        int sx=template.getSizeX(),sz=template.getSizeZ();
++        if(sx<=0||sz<=0||sx>16||sz>16)throw new IllegalStateException("Ruin template not contained in one chunk");
++        var random=new NukkitRandom(seed);
++        int x=random.nextBoundedInt(16-sx),z=random.nextBoundedInt(16-sz);
++        var terrain=access.nativeTerrainForPlacement(cx,cz);
++        int y=Integer.MAX_VALUE,lo=terrain.minY(),hi=terrain.maxY();
++        for(int bx=x;bx<x+sx;bx++)for(int bz=z;bz<z+sz;bz++){
++            int h=Math.min(hi,terrain.height(bx,bz));
++            for(;h>lo;h--){
++                var state=terrain.get(bx,h,bz,0);
++                boolean replace=BlockID.SNOW_LAYER.equals(state.getIdentifier())
++                        ?state.getPropertyValue(HEIGHT)<HEIGHT.getMax()&&terrain.get(bx,h,bz,1).equals(BlockAir.STATE)
++                        :state.toBlock().canBeReplaced();
++                if(!replace)break;
++            }
++            if(h<=lo||terrain.get(bx,h,bz,0).equals(BlockAir.STATE))return;
++            y=Math.min(y,h);
++        }
++        if(y<=lo||(long)y+template.getSizeY()-1>hi)return;
++        result.add(new RuinPiece(ox,oz,cx,cz,(cx<<4)+x,y,(cz<<4)+z,seed,large,index,template));
++    }
++
++    private static List<RuinPiece> targetPieces(Level level,org.powernukkitx.level.generator.Generator generator,
++            org.powernukkitx.level.generator.NativeTerrainAccess access,int cx,int cz){
++        org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry.requireSafeChunk(cx,cz,1);
++        var result=new ArrayList<RuinPiece>();
++        for(int ox=cx-1;ox<=cx+1;ox++)for(int oz=cz-1;oz<=cz+1;oz++)
++            for(var p:plan(level,generator,access,ox,oz))if(p.cx==cx&&p.cz==cz)result.add(p);
++        return result;
++    }
++
++    public static List<BoundingBox> protectedPieceBounds(Level level,org.powernukkitx.level.generator.Generator generator,int cx,int cz){
++        if(!generator.usesScopedPlayerViewStages()||!(generator instanceof org.powernukkitx.level.generator.NativeTerrainAccess access))return List.of();
++        return targetPieces(level,generator,access,cx,cz).stream().map(RuinPiece::bounds).toList();
++    }
++
++    private void applyTargetLocal(ChunkGenerateContext context,org.powernukkitx.level.generator.NativeTerrainAccess access){
++        var chunk=context.getChunk();var level=context.getLevel();var generator=context.getGenerator();
++        for(var p:targetPieces(level,generator,access,chunk.getX(),chunk.getZ())){
++            var blocks=new BlockManager(level);
++            // Preserve template degradation RNG position after x/z selection.
++            var random=new NukkitRandom(p.seed);
++            random.nextBoundedInt(16-p.template.getSizeX());
++            random.nextBoundedInt(16-p.template.getSizeZ());
++            renderRuin(p.template,new Position(p.x,p.y,p.z,level),p.large,p.index,random,blocks);
++            var target=new BlockManager(level);
++            for(var block:blocks.getBlocks()){
++                int x=block.getFloorX(),y=block.getFloorY(),z=block.getFloorZ();
++                if(block.getChunkX()!=chunk.getX()||block.getChunkZ()!=chunk.getZ())
++                    throw new IllegalStateException("Detached ocean ruin escaped target");
++                if(block instanceof BlockAir)continue;
++                boolean chest=block instanceof BlockStructureBlock;
++                var state=chest?BlockChest.PROPERTIES.getDefaultState():block.getBlockState();
++                target.setBlockStateAt(x,y,z,state);
++                if(y<SEA_LEVEL)target.setBlockStateAt(x,y,z,1,state.toBlock().getWaterloggingLevel()>0
++                        ?BlockWater.PROPERTIES.getDefaultState():BlockAir.STATE);
++                if(chest){
++                    long lootSeed=level.getSeed()^Level.chunkHash(p.ox,p.oz)
++                            ^ (long)x*0x9e3779b97f4a7c15L ^ (long)y*0xbf58476d1ce4e5b9L ^ (long)z*0x94d049bb133111ebL;
++                    target.addHook(()->{
++                        if(!(level.getBlock(x,y,z) instanceof BlockChest c)||c.getBlockEntity()!=null)return;
++                        (p.large?LARGE_CHEST_POPULATOR:SMALL_CHEST_POPULATOR).create(c.getOrCreateBlockEntity().getInventory(),
++                                new org.powernukkitx.utils.random.Xoroshiro128(lootSeed));
++                    });
++                }
++                if(block instanceof BlockMagma)target.queueTickAfterApply(x,y,z,1);
++            }
++            StructureAabbVolumes.addDynamic(chunk,"minecraft:ocean_ruin",List.of(p.bounds()));
++            queueObject(chunk,target);
++        }
++    }
++
+     protected void placeAdjacentRuin(IChunk chunk, RandomSourceProvider random, boolean isWarm, BlockManager manager) {
+         this.placeAdjacentRuinWithBounds(chunk, random, isWarm, manager);
+     }
+@@ -261,6 +389,11 @@
+         int worldX = (chunk.getX() << 4) + x;
+         int worldZ = (chunk.getZ() << 4) + z;
+         Position vec = new Position(worldX, y, worldZ);
++        renderRuin(template,vec,isLarge,index,random,manager);
++        return new BoundingBox(worldX, y, worldZ, worldX + size.getX() - 1, y + size.getY() - 1, worldZ + size.getZ() - 1);
++    }
++
++    private static void renderRuin(PNXStructure template,Position vec,boolean isLarge,int index,NukkitRandom random,BlockManager manager){
+         BlockManager manager1 = new BlockManager(manager.getLevel());
+         template.preparePlace(vec, manager1);
+         for (Block block : manager1.getBlocks()) {
+@@ -296,7 +429,6 @@
+             manager.merge(manager3);
+         }
+ 
+-        return new BoundingBox(worldX, y, worldZ, worldX + size.getX() - 1, y + size.getY() - 1, worldZ + size.getZ() - 1);
+     }
+ 
+     private static boolean isReplaceableSurface(IChunk chunk, int x, int y, int z, BlockState state) {
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.java
+@@ -37,6 +37,7 @@
+         collect(p,"minecraft:stronghold",StrongholdPopulator.protectedPieceBounds(level,generator,cx,cz));
+         collect(p,"minecraft:monument",OceanMonumentPopulator.protectedPieceBounds(level,generator,cx,cz));
+         collect(p,"minecraft:shipwreck",ShipwreckPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:ocean_ruin",OceanRuinPopulator.protectedPieceBounds(level,generator,cx,cz));
+         return new Target(p);
+     }
+     public static Target forChunk(Level level,Generator generator,int cx,int cz){

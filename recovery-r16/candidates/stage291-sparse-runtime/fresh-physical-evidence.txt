@@ -1,0 +1,57 @@
+SPARSE_INVENTORY long=191 grid=187 nongrid=4 active=105
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=0] expected=37 completed=2 acceptedInFlight=33 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-1] expected=36 completed=2 acceptedInFlight=32 retryableMissing=0 activeSessions=2 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=0] expected=40 completed=4 acceptedInFlight=35 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=0] expected=39 completed=6 acceptedInFlight=33 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=1] expected=37 completed=22 acceptedInFlight=15 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-2] expected=41 completed=31 acceptedInFlight=10 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=-2] expected=36 completed=30 acceptedInFlight=6 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-2] expected=40 completed=27 acceptedInFlight=12 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=-1] expected=41 completed=37 acceptedInFlight=3 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=1] expected=38 completed=34 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=-1] expected=40 completed=34 acceptedInFlight=5 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=1] expected=39 completed=37 acceptedInFlight=2 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=2] expected=34 completed=30 acceptedInFlight=3 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=0, z=2] expected=35 completed=31 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-1, z=2] expected=37 completed=33 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=1] expected=41 completed=36 acceptedInFlight=5 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=0] expected=43 completed=38 acceptedInFlight=5 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-2, z=-1] expected=42 completed=38 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=0] expected=34 completed=30 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=-1] expected=36 completed=29 acceptedInFlight=7 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=2, z=1] expected=33 completed=29 acceptedInFlight=4 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=0] cells=1639 sha256=a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+target ChunkPos[x=-1, z=0] placements=144 digest=4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1 acknowledged=true
+target ChunkPos[x=0, z=-1] placements=211 digest=dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4 acknowledged=true
+target ChunkPos[x=0, z=0] placements=121 digest=23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98 acknowledged=true
+target ChunkPos[x=0, z=1] placements=365 digest=dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268 acknowledged=true
+target ChunkPos[x=1, z=0] placements=289 digest=646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f acknowledged=true
+Physical WAL/LevelDB ChunkPos[x=-1, z=0] cells=1176 layer0=1176 layer1=0 differences=0
+Physical WAL/LevelDB ChunkPos[x=0, z=-1] cells=1623 layer0=1623 layer1=0 differences=0
+Physical WAL/LevelDB ChunkPos[x=0, z=0] cells=972 layer0=972 layer1=0 differences=0
+Physical WAL/LevelDB ChunkPos[x=0, z=1] cells=1157 layer0=1157 layer1=0 differences=0
+PHYSICAL_MISMATCH x=17 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=17 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=14 z=14 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=6 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=15 z=14 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=16 z=15 layer=0 expected=minecraft:air actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=1 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=17 z=14 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=17 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=18 z=14 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=4 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=3 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+Physical WAL/LevelDB ChunkPos[x=1, z=0] cells=1639 layer0=1639 layer1=0 differences=20
