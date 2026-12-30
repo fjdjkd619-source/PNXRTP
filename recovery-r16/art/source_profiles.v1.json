@@ -658,7 +658,7 @@
     {
       "profileId": "cinderwake_thermal_baths",
       "sourcePath": "recovery-r16/art/flagship_cinderwake_thermal_baths.py",
-      "gitBlobSha1": "a160ab30f9688b6c86ab2f2b02373fbae475063d",
+      "gitBlobSha1": "e2e9f80bd44e392c91191cdb6917546079e0b1d0",
       "featureRootId": "fantasy_cinderwake_thermal_baths",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/cinderwake_thermal_baths.v1.authoring.json",
@@ -669,11 +669,10 @@
           "connected_components_6=1",
           "water_cells=289; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=290",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=79x50x67; explicit_cells=62981; occupied_nonair=57058",
-          "two exact repeated row SHA256 beefd4878f7186ce0e11ab99a4b1db43adbb85b1d1087c1ab46918e2932b5ebb",
-          "negative disconnected rejected; water breach control applicable on Cinderwake",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=79x50x67; explicit_cells=62981; occupied_nonair=57059",
+          "two exact repeated row SHA256 2169e622d81566829779530ba111af2c3536afc91cc1a0370c0bd4bef6b00468",
+          "Negative disconnected and water breach rejected. New upper mineral study/reception records with shelves and sample display; three original chest identities retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2948,6 +2947,60 @@
           "two exact repeated row SHA256 852dc6eb2de868cb6e68588162cccb4f1b26bb8ff7a8264945924e29fb5f5108",
           "negative disconnected rejected",
           "Four staggered ventilation towers with real openings and carved exterior panels, cross courtyard with four planted basins, inward-facing arcades, scent merchants and scholars, tiled royal iwan, dome and subterranean records archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ivory_elephant_palace",
+      "sourcePath": "recovery-r16/art/flagship_ivory_elephant_palace.py",
+      "gitBlobSha1": "a898f509507d2909c07fc14f209d29a1c4dbf9dc",
+      "featureRootId": "fantasy_ivory_elephant_palace",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_elephant_palace.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=230",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=87x86x82; explicit_cells=82227; occupied_nonair=70848",
+          "occupied_bounds=[-43,-9,-42,43,76,39]",
+          "two exact repeated row SHA256 514344ca90125f011c18a6effeb228b47b00edc7884ba324e23d73ac350d4853",
+          "negative disconnected rejected",
+          "Monumental carved stone elephant, flared ear relief, curved trunk and tusks, patterned saddle, inhabited belly, graded access to ceremonial saddle pavilion, two flank workshops, burial archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "black_opal_resonance_cathedral",
+      "sourcePath": "recovery-r16/art/flagship_black_opal_resonance_cathedral.py",
+      "gitBlobSha1": "cf5d8aa34b33176943a5ba44f282ef2b9fa2c89a",
+      "featureRootId": "fantasy_black_opal_resonance_cathedral",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/black_opal_resonance_cathedral.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=24",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=79x78x87; explicit_cells=126327; occupied_nonair=77925",
+          "occupied_bounds=[-39,-9,-43,39,68,43]",
+          "two exact repeated row SHA256 83c9ce2c278ec78048bad2a41b97b4da3970432471b4ea999fb10bcb57fd4eca",
+          "negative disconnected rejected",
+          "Dark Gothic cathedral with huge static sculptural bronze pipe organ, different towers, stained rose aperture, deep flying buttresses, actual nave, organwright workshop, vestry, elevated choir and hidden burial records. No acoustic or live gameplay claim. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
