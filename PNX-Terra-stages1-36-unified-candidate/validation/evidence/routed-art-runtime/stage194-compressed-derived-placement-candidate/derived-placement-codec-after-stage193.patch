@@ -1,0 +1,240 @@
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalPlacementValueCodec.java
+@@ -0,0 +1,79 @@
++package org.powernukkitx.terra.crosschunk.journal;
++
++import java.io.IOException;
++import java.nio.ByteBuffer;
++import java.util.Objects;
++import java.util.zip.CRC32C;
++import java.util.zip.DataFormatException;
++import java.util.zip.Deflater;
++import java.util.zip.Inflater;
++
++/** Private rebuildable bound-immutable placement index encoding, not WAL or checkpoint format.
++ * Small current-format event values may be stored as a bounded compressed record. Raw
++ * authoritative bytes from the WAL remain unchanged. Caller owns the shard lock. */
++final class JournalPlacementValueCodec implements AutoCloseable {
++    private static final int MARKER = 0x58; // impossible valid WAL event version (1..4)
++    private static final int HEADER = 1 + Integer.BYTES * 2;
++    static final int MIN_RAW = 128;
++    static final int MAX_RAW = 64 * 1024;
++    private Deflater deflater;
++    private Inflater inflater;
++    private byte[] scratch;
++    private boolean closed;
++
++    private static void validateRaw(byte[] raw) throws IOException {
++        if (raw.length < 10 || raw[0] < 1 || raw[0] > 4 || raw[1] != 1)
++            throw new IOException("Derived placement index requires a valid placement event envelope");
++    }
++
++    byte[] encode(byte[] raw) throws IOException {
++        Objects.requireNonNull(raw, "raw");ensureOpen();validateRaw(raw);
++        if (raw.length < MIN_RAW || raw.length > MAX_RAW) return raw.clone();
++        if (deflater == null) { deflater = new Deflater(Deflater.BEST_SPEED); scratch = new byte[MAX_RAW]; }
++        deflater.reset();deflater.setInput(raw);deflater.finish();
++        int length = deflater.deflate(scratch);
++        // Incompressible values stay byte-exact, and stored values never grow.
++        if (!deflater.finished() || length + HEADER >= raw.length) return raw.clone();
++        CRC32C crc = new CRC32C();crc.update(raw);
++        return ByteBuffer.allocate(HEADER + length).put((byte) MARKER).putInt(raw.length)
++                .putInt((int) crc.getValue()).put(scratch, 0, length).array();
++    }
++
++    byte[] decode(byte[] stored) throws IOException {
++        Objects.requireNonNull(stored, "stored");ensureOpen();
++        if (stored.length == 0) throw new IOException("Empty derived placement index value");
++        if (Byte.toUnsignedInt(stored[0]) != MARKER) { validateRaw(stored); return stored.clone(); }
++        if (stored.length <= HEADER) throw new IOException("Truncated derived placement compression envelope");
++        ByteBuffer fields = ByteBuffer.wrap(stored);fields.get();int rawLength = fields.getInt(), expected = fields.getInt();
++        if (rawLength < MIN_RAW || rawLength > MAX_RAW || stored.length >= rawLength)
++            throw new IOException("Invalid bounded derived placement compression length");
++        byte[] raw = new byte[rawLength];
++        if (inflater == null) inflater = new Inflater();
++        inflater.reset();inflater.setInput(stored, HEADER, stored.length - HEADER);
++        int offset = 0;
++        try {
++            while (offset < raw.length && !inflater.finished()) {
++                int count = inflater.inflate(raw, offset, raw.length-offset);
++                if (count == 0) throw new IOException("Incomplete or stalled derived placement stream");
++                offset += count;
++            }
++            // Some streams consume the zlib trailer only on a final read. Do not allow
++            // even one additional logical byte, a dictionary, or concatenated input.
++            if (!inflater.finished()) {
++                byte[] extra = new byte[1];
++                if (inflater.inflate(extra) != 0) throw new IOException("Derived placement expansion exceeded declared length");
++            }
++            if (offset != raw.length || !inflater.finished() || inflater.needsDictionary() || inflater.getRemaining() != 0)
++                throw new IOException("Derived placement stream length or trailing data mismatch");
++        } catch (DataFormatException malformed) { throw new IOException("Invalid derived placement compression", malformed); }
++        CRC32C crc = new CRC32C();crc.update(raw);
++        if ((int) crc.getValue() != expected) throw new IOException("Derived placement logical checksum mismatch");
++        validateRaw(raw);return raw;
++    }
++
++    private void ensureOpen() throws IOException { if (closed) throw new IOException("Derived placement codec closed"); }
++    @Override public void close() {
++        if (closed) return;closed = true;
++        if (deflater != null) deflater.end();if (inflater != null) inflater.end();scratch = null;
++    }
++}
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -63,6 +63,26 @@
+     // Atomic CRC-checked publication is needed for live consistency; forcing
+     // each derived replacement is redundant with the authoritative WAL force.
+     private final boolean rebuildableWalLive;
++    // Selected only by the explicit receipt-bound immutable WAL owner.
++    private final boolean compressedPlacementValues;
++    private JournalPlacementValueCodec placementCodec;
++    private JournalPlacementValueCodec placementCodec() {
++        if (!lock.isHeldByCurrentThread()) throw new IllegalStateException("Shard lock required");
++        if (placementCodec == null) placementCodec = new JournalPlacementValueCodec();
++        return placementCodec;
++    }
++    private byte[] storedValue(String family, byte[] raw) throws IOException {
++        return compressedPlacementValues && family.equals("placements") ? placementCodec().encode(raw) : raw.clone();
++    }
++    private byte[] preflightValue(Mutation mutation) throws IOException {
++        return compressedPlacementValues && mutation.family.equals("placements")
++                ? placementCodec().encode(mutation.value) : mutation.value;
++    }
++    private byte[] logicalValue(String family, byte[] stored) throws IOException {
++        return compressedPlacementValues && family.equals("placements") ? placementCodec().decode(stored) : stored.clone();
++    }
++    private void closePlacementCodec() { if (placementCodec != null) { placementCodec.close();placementCodec=null; } }
++
+     // One bounded scratch area per index, shared only under lock. No cached shard
+     // contents: every lookup rereads the file and verifies lengths, order and CRC.
+     // Actual wide25 placement family: 3,773/4,096 shards exceed 32 KiB;
+@@ -78,26 +98,37 @@
+         return scratch.clear();
+     }
+ 
+-    JournalShardedIndex(Path root) throws IOException { this(root,false,false); }
++    JournalShardedIndex(Path root) throws IOException { this(root,false,false,false); }
+ 
+     static JournalShardedIndex createUnpublished(Path ownedIndexDirectory) throws IOException {
+         Path staging = Files.createDirectory(ownedIndexDirectory.resolve(".unpublished"));
+-        return new JournalShardedIndex(staging,true,false);
++        return new JournalShardedIndex(staging,true,false,false);
++    }
++
++    static JournalShardedIndex createUnpublishedCompressedPlacements(Path ownedIndexDirectory, FileLock authority) throws IOException {
++        Objects.requireNonNull(authority,"exclusive authoritative WAL lock");
++        if(!authority.isValid()||authority.isShared())throw new IOException("Compressed derived index requires valid exclusive WAL ownership");
++        Path staging = Files.createDirectory(ownedIndexDirectory.resolve(".unpublished"));
++        return new JournalShardedIndex(staging,true,false,true);
+     }
+ 
+     /** Only the WAL owner may select this mode after clearing its derived files.
+      * Never trust a previous instance's index; standalone and recovered-tree
+      * publication behavior stays durable and unchanged. */
+     static JournalShardedIndex openRebuildableWalLive(Path ownedIndexDirectory,FileLock authority)throws IOException{
++        return openRebuildableWalLive(ownedIndexDirectory,authority,false);
++    }
++    static JournalShardedIndex openRebuildableWalLive(Path ownedIndexDirectory,FileLock authority,boolean compressedPlacements)throws IOException{
+         Objects.requireNonNull(authority,"exclusive authoritative WAL lock");
+         if(!authority.isValid()||authority.isShared())throw new IOException("Rebuildable index requires valid exclusive WAL ownership");
+         if(!Files.isDirectory(ownedIndexDirectory,LinkOption.NOFOLLOW_LINKS))throw new IOException("Rebuildable owned index directory missing");
+         try(var entries=Files.list(ownedIndexDirectory)){if(entries.findAny().isPresent())throw new IOException("Rebuildable index requires cleared owned directory");}
+-        return new JournalShardedIndex(ownedIndexDirectory,false,true);
++        return new JournalShardedIndex(ownedIndexDirectory,false,true,compressedPlacements);
+     }
+-    private JournalShardedIndex(Path root, boolean unpublishedRecovery,boolean rebuildableWalLive) throws IOException {
++    private JournalShardedIndex(Path root, boolean unpublishedRecovery,boolean rebuildableWalLive, boolean compressedPlacementValues) throws IOException {
+         this.unpublishedRecovery=unpublishedRecovery;
+         this.rebuildableWalLive=rebuildableWalLive;
++        this.compressedPlacementValues=compressedPlacementValues;
+         this.root = Objects.requireNonNull(root, "root").toAbsolutePath().normalize();
+         FileStore expectedStore = prepareOwnedRoot(this.root);
+         removeAbandonedTemporaryFiles(this.root, expectedStore);
+@@ -115,7 +146,7 @@
+             try {
+                 ensureOpen();
+                 byte[] value = readShard(path).get(key);
+-                return value == null ? null : value.clone();
++                return value == null ? null : logicalValue(family,value);
+             } finally {
+                 lock.unlock();
+             }
+@@ -140,7 +171,7 @@
+                 ensureOpen();
+                 TreeMap<String, byte[]> shard = readShard(path);
+                 if (shard.containsKey(key)) return false;
+-                shard.put(key, value.clone());
++                shard.put(key, storedValue(family,value));
+                 publishShard(path, shard);
+                 return true;
+             } finally {
+@@ -192,8 +223,9 @@
+                     initialShardSizes.put(path, oldSize);
+                     List<Long> sizes = new ArrayList<>(group.getValue().size());
+                     for (Mutation mutation : group.getValue()) {
+-                        if (mutation.onlyIfAbsent) shard.putIfAbsent(mutation.key, mutation.value);
+-                        else shard.put(mutation.key, mutation.value);
++                        if (mutation.onlyIfAbsent) {
++                            if (!shard.containsKey(mutation.key)) shard.put(mutation.key, preflightValue(mutation));
++                        } else shard.put(mutation.key, preflightValue(mutation));
+                         if (shard.size() > MAX_SHARD_ENTRIES)
+                             throw new JournalCapacityException("Journal shard entry quota exceeded during preflight");
+                         long newSize = HEADER_BYTES + encodedPayloadLength(shard) + TRAILER_BYTES;
+@@ -278,7 +310,7 @@
+             try {
+                 ensureOpen();
+                 TreeMap<String, byte[]> shard = readShard(path);
+-                shard.put(key, value.clone());
++                shard.put(key, storedValue(family,value));
+                 publishShard(path, shard);
+             } finally {
+                 lock.unlock();
+@@ -323,7 +355,7 @@
+                     Path path = shardPath(family, shard);
+                     if (!JournalFileSystem.exists(path)) continue;
+                     for (Map.Entry<String, byte[]> entry : readShard(path).entrySet())
+-                        consumer.accept(entry.getKey(), entry.getValue().clone());
++                        consumer.accept(entry.getKey(), logicalValue(family,entry.getValue()));
+                 }
+             } finally {
+                 lock.unlock();
+@@ -411,10 +443,10 @@
+             Files.move(root,ready,StandardCopyOption.ATOMIC_MOVE);
+             observer.before("index-container-force",container);forceDirectory(container);
+             observer.before("journal-parent-force",container.getParent());forceDirectory(container.getParent());
+-            closed=true;scratch=null;
++            closed=true;scratch=null;closePlacementCodec();
+             // Do not leak the special publication mode into any live WAL append.
+             observer.before("ready-open",ready);
+-            return new JournalShardedIndex(ready,false,rebuildableLive);
++            return new JournalShardedIndex(ready,false,rebuildableLive,compressedPlacementValues);
+         } finally {lock.unlock();}
+     }
+ 
+@@ -893,7 +925,7 @@
+     @Override
+     public void close() {
+         lock.lock();
+-        try { closed = true; scratch = null; }
++        try { closed = true; scratch = null; closePlacementCodec(); }
+         finally { lock.unlock(); }
+     }
+ 
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -172,9 +172,11 @@
+             // every unopened sibling WAL while excluding this world's active scratch tree.
+             JournalCommittedDiskUsage.reconcileRoot();
+             boolean group = groupedDerivedRecovery && !empty;
+-            placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
+-                                   : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
+-                                   : new JournalShardedIndex(indexDirectory);
++            placementStore = group ? (useRebuildableWalLive
++                        ? JournalShardedIndex.createUnpublishedCompressedPlacements(indexDirectory,processLock)
++                        : JournalShardedIndex.createUnpublished(indexDirectory))
++                        : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock,true)
++                        : new JournalShardedIndex(indexDirectory);
+             targetIndex = new JournalTargetIndex(placementStore);
+             history = createHistorySpool();
+             if (blockOnly) {
