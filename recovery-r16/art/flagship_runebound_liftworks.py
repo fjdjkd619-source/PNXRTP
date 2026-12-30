@@ -226,6 +226,11 @@ def runebound_liftworks():
     for label,x,y,z in [('Gate road',0,1,-20),('Lower lift court',0,1,-5),('Work hall',-18,1,8),('Toll ramp bottom',9,1,-10),('Upper toll balcony',11,13,15),('Upper street',0,13,16),('Secret descent',0,1,21),('Lift core',0,-5,10)]:
         v.goal(label,x,y,z)
     v.goal('Upper mechanic gallery',-11,13,14)
+    # Accessible instrument calibration alcove in the open upper maintenance hall.
+    v.box(-14,13,16,-12,13,17,WOOD);v.set(-13,14,17,LIGHT)
+    v.box(-8,13,16,-8,15,17,BOOK)
+    v.box(-13,12,13,-10,12,15,CUT);v.box(-13,13,13,-10,15,15,AIR)
+    v.goal('upper calibration alcove',-12,13,15)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
