@@ -1,0 +1,48 @@
+{
+  "noDiagnosticProjectionFlag": true,
+  "fresh": {
+    "verdict": "FAIL",
+    "state": "FRESH_COMPLETE",
+    "seconds": 317.31,
+    "fiveTargetsSeconds": 296.52,
+    "childExit": 0,
+    "resourcePackServerOrder": [
+      "00-PastelCuteWorld.mcpack",
+      "10-PNXRTP-Luminara-Atelier.mcpack",
+      "20-PNXRTP-Hearthglass.mcpack"
+    ],
+    "authorPages": 19,
+    "authorAliasesListed": 151,
+    "placementWalsCreated": 1,
+    "phaseToFiveTargetsSeconds": 280.52,
+    "scope": "actual immutable-new-world starter, explicit bound policy with explicit cloud heap-only and five-target smoke harness only; no diagnostic backend, no real client or host",
+    "offlineVerifierExit": 1,
+    "physicalMismatchRows": 20,
+    "walSHA256": "d20e865ee802f1017faf7ec0e373ca4fc2c30a23606b8f6df2dadbcab4df604f",
+    "offlineStrictPhysicalPass": false,
+    "offlineError": "Strict stopped WAL/LevelDB physical verification did not pass; no complete kit acceptance"
+  },
+  "cold": {
+    "scope": "actual packaged ordinary resume, isolated cloud heap-only, read-only clientless probe",
+    "verdict": "FORENSIC_POSTPHYSICS_STABLE",
+    "state": "COMPLETE",
+    "seconds": 144.59,
+    "childExit": 0,
+    "resourcePackServerOrder": [
+      "00-PastelCuteWorld.mcpack",
+      "10-PNXRTP-Luminara-Atelier.mcpack",
+      "20-PNXRTP-Hearthglass.mcpack"
+    ],
+    "walSHA256": "d20e865ee802f1017faf7ec0e373ca4fc2c30a23606b8f6df2dadbcab4df604f",
+    "receiptSHA256": "94ec807179181b73ad91b4d19672b4436d3044df1694b2ca35f88da59c4a0058",
+    "strictBeforeAfter": false,
+    "strictSame20MismatchBeforeAfter": true,
+    "matchingTerrainFingerprints": true,
+    "matchingAll983040CellsAnd20Metadata": true,
+    "sameRunSourceTrace": false
+  },
+  "fivePrephysicsCells": 6567,
+  "fiveExactMatchWideReceipts": true,
+  "strictStoppedRawRed20": true,
+  "onlyDefaultBoundPolicyEnablesProof": true
+}
