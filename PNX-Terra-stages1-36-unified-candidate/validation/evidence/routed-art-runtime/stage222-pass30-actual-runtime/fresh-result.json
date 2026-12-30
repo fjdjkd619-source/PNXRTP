@@ -1,0 +1,19 @@
+{
+  "scope": "actual clean CI core+isolated Stage214 engine + frozen Pass30 content default bound prephysics gate, explicit console 25 target no diagnostic flag, isolated cloud only",
+  "core": "edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4",
+  "adapter": "56d94eff71a38976f0a135fbe0c15fbea9079d72852cf50033622dea10d14e40",
+  "packTree": "20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33",
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 514.08,
+  "commandElapsedSeconds": 473.21,
+  "duplicateStartRejected": true,
+  "prephysics25": true,
+  "cells": 34425,
+  "strict420": false,
+  "verdict": "PREPHYSICS_25_PASS_RAW_RED",
+  "strictRaw": false,
+  "physicalMismatchRows": 60,
+  "walSHA256": "7dccdd70cc0567f4902e167f47a9770f5e458cf9b639c46fa67a3b57389fdb2e",
+  "receiptSHA256": "fba7903e3e74f2994dbfdee145f0cf003826f691d3081a323a49f0846f4099ac"
+}
