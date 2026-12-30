@@ -314,7 +314,7 @@ jobs:
           WORK="$(mktemp -d "$RUNNER_TEMP/checkpoint-v2-contract.XXXXXXXX")"
           mkdir "$WORK/classes" "$WORK/tmp" "$WORK/crash" "$WORK/residue"
           TESTS="$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal"
-          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/TinyV2JournalContracts.java" "$TESTS/V2PayloadContracts.java" "$TESTS/V2CrashContracts.java" "$TESTS/V2RotationResidueContracts.java" "$TESTS/V2DiskQuotaContracts.java" "$TESTS/JournalCheckpointTest.java" "$TESTS/JournalShardedIndexTest.java"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/TinyV2JournalContracts.java" "$TESTS/V2PayloadContracts.java" "$TESTS/V2CrashContracts.java" "$TESTS/V2RotationResidueContracts.java" "$TESTS/V2DiskQuotaContracts.java" "$TESTS/JournalCheckpointTest.java" "$TESTS/JournalShardedIndexTest.java" "$TESTS/RecoveryTargetBatchContracts.java" "$TESTS/RecoveryTargetBatchFaultContracts.java"
           C=org.powernukkitx.terra.crosschunk.journal
           J=(java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP")
           java -Xmx224m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" "$C.V2PayloadContracts" "$WORK/payload"
@@ -336,6 +336,8 @@ jobs:
           "${J[@]}" "$C.V2DiskQuotaContracts" "$WORK/quota"
           "${J[@]}" "$C.JournalCheckpointTest"
           "${J[@]}" "$C.JournalShardedIndexTest"
+          "${J[@]}" "$C.RecoveryTargetBatchContracts" "$WORK/recovery-target-batch"
+          "${J[@]}" "$C.RecoveryTargetBatchFaultContracts" "$WORK/recovery-target-fault"
 
       - name: Verify native gravel physics and durable prephysics readback
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'

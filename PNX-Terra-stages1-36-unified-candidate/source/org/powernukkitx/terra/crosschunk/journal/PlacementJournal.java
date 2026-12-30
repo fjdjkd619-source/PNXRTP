@@ -58,6 +58,7 @@ public final class PlacementJournal implements AutoCloseable {
     private JournalEventSpool history;
     private JournalShardedIndex placementStore;
     private JournalTargetIndex targetIndex;
+    private RecoveryTargetBatch recoveryTargetBatch;
     private int placementCount;
     private int retainedEntityOwnerCount;
     private int startedAnchorCount;
@@ -184,9 +185,21 @@ public final class PlacementJournal implements AutoCloseable {
                 // maintenance parent already covers these temporary allocations.
                 // Keep publication callbacks and live writes outside the scope.
                 try (var recoveryScope = maintenanceLease.borrowForRecovery()) {
-                    loadCheckpoint();
-                    finishInterruptedCompaction();
-                    recover();
+                    if (useRebuildableWalLive) {
+                        try (var batch = new RecoveryTargetBatch(placementStore)) {
+                            recoveryTargetBatch = batch;
+                            loadCheckpoint();
+                            finishInterruptedCompaction();
+                            recover();
+                            batch.flush();
+                            System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
+                                    "Recovery target projection rows planned={0} written={1}", batch.planned(), batch.written());
+                        } finally { recoveryTargetBatch = null; }
+                    } else {
+                        loadCheckpoint();
+                        finishInterruptedCompaction();
+                        recover();
+                    }
                 }
             } else {
                 loadCheckpoint();
@@ -1071,6 +1084,10 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private void indexPlacement(String placementId, Set<ChunkPos> targets) throws IOException {
+        if (recoveryTargetBatch != null) {
+            retainedTargetIndexEntries = Math.addExact(retainedTargetIndexEntries, recoveryTargetBatch.index(placementId,targets));
+            return;
+        }
         JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(
                 JournalTargetIndex.MAX_MUTATION_BYTES, 3L, 64L * 1024L));
         try {

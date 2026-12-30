@@ -106,6 +106,15 @@ final class JournalShardedIndex implements AutoCloseable {
             throw new JournalCapacityException("Journal shard index exceeds total disk quota");
     }
 
+    void requirePrivateRecoveryIndex() throws IOException {
+        lock.lock();
+        try {
+            ensureOpen();
+            if (!unpublishedRecovery || !root.getFileName().toString().equals(".unpublished"))
+                throw new IOException("Target replay batch requires unpublished recovery index");
+        } finally { lock.unlock(); }
+    }
+
     byte[] get(String family, String key) throws IOException {
         validateIdentity(family, key);
         Path path = shardPath(family, shardId(family, key));
