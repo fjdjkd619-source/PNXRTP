@@ -24,8 +24,8 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'ivory_elephant_palace':('ivory_elephant_palace',[87,86,82],82227,70848,10,0,'a898f509507d2909c07fc14f209d29a1c4dbf9dc','514344ca90125f011c18a6effeb228b47b00edc7884ba324e23d73ac350d4853'),
-    'black_opal_resonance_cathedral':('black_opal_resonance_cathedral',[79,78,87],126327,77925,10,0,'cf5d8aa34b33176943a5ba44f282ef2b9fa2c89a','83c9ce2c278ec78048bad2a41b97b4da3970432471b4ea999fb10bcb57fd4eca'),
+    'ivory_elephant_palace':('ivory_elephant_palace',[87,86,82],87160,74455,13,0,'2ad1a7b0b1faf3042cccc08d2178cbd3246769fa','d5a090e08113840ca00f70dcd24610292a1b996b56fdb1c6ba0227a4049bdb1d'),
+    'black_opal_resonance_cathedral':('black_opal_resonance_cathedral',[79,78,87],127111,79599,13,0,'47835bdfbfd7c309af39aec1751398a784ce8810','85b46d453b24435ad482248be5ebe3ac7697efd2a5b5aa2882b9be305a18e6f1'),
 }
 
 def generate(key,module):
