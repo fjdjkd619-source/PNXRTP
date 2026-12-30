@@ -1396,7 +1396,7 @@
     {
       "profileId": "gilded_heron_viaduct",
       "sourcePath": "recovery-r16/art/flagship_gilded_heron_viaduct.py",
-      "gitBlobSha1": "f219dfcea27d79111a0e4a825432892464804441",
+      "gitBlobSha1": "56864439a0ec05be814a94d9f3c736bfdeed574d",
       "featureRootId": "fantasy_gilded_heron_viaduct",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gilded_heron_viaduct.v1.authoring.json",
@@ -1405,14 +1405,15 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=262",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=107x58x23; explicit_cells=31372; occupied_nonair=27233",
-          "occupied_bounds=[-53,-26,-11,53,31,11]",
-          "two exact repeated row SHA256 bf1e34cb7eea580708da586d40045e3edd460a914bfa5b7025fe3d3e95c4c38f",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=107x63x24; explicit_cells=34043; occupied_nonair=29177",
+          "occupied_bounds=[-53,-26,-11,53,36,12]",
+          "two exact repeated row SHA256 0bd19382d0ab0b833780aec203873f30583cf33bb8bd31736d83410d6bd77175",
           "negative disconnected rejected",
-          "New actual east upper customs survey gallery with separate accessible staircase, map cabinet and seating; all 3 existing chest identities preserved. Exterior and section inspected."
+          "Distinct western clock tower, accessible upper customs room, actual lower arch maintenance landing, repeated arch spandrel reliefs and preserved main deck lane.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1423,7 +1424,7 @@
     {
       "profileId": "moonmoth_hatchery",
       "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py",
-      "gitBlobSha1": "89c94b1097ae9bb32f5a259aae6c001ea932c6d4",
+      "gitBlobSha1": "d612cf2cda12fe30d3f167f6c8f1116552ac6a63",
       "featureRootId": "fantasy_moonmoth_hatchery",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonmoth_hatchery.v1.authoring.json",
@@ -1432,14 +1433,15 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=101",
-          "route_goals=11/11 walkable and reachable",
-          "dimensions=55x45x53; explicit_cells=37793; occupied_nonair=25586",
-          "occupied_bounds=[-27,-10,-26,27,34,26]",
-          "two exact repeated row SHA256 16dd6386917ec53dfd57f2a4f69449dd8123e25751da9f80001f4b648d2c27c9",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=263",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=70x45x53; explicit_cells=40074; occupied_nonair=27151",
+          "occupied_bounds=[-35,-10,-26,34,34,26]",
+          "two exact repeated row SHA256 eb280741ebe9c70ae9693463fd9f30fb3fbf777fe404d7f457cafc67f40a21c5",
           "negative disconnected rejected",
-          "Reachable elevated keeper silk-chart gallery with shelves, new connected supported stair, original glass pods, gardens, 4 chest identities and one spider-spawner holder preserved. Exterior and section inspected."
+          "Asymmetric open petal herbarium, walkable upper cocoon keeper gallery, naturally stepped rooted garden pockets with real plants/trellis and cutwork canopy. Existing spider and all chest identities preserved.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
