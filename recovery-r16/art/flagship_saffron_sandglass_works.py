@@ -3,6 +3,7 @@ Static kilns and glassmaking props; no custom recipes or fire logic.
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_saffron_sandglass_works"
 AMBER="orange_stained_glass"; REDSAND="red_sandstone"
 CHESTS={
@@ -248,6 +249,15 @@ def saffron_sandglass():
         v.box(x-2,h+4,z-2,x+2,h+4,z+2,SLATE)
         v.box(x-1,h+5,z-1,x+1,h+5,z+1,COPPER)
     v.box(-14,1,11,-10,5,14,AIR)
+    # Reachable raised glass inspection mezzanine with amber projecting window and ledger desk.
+    v.box(-31,7,0,-25,7,7,CUT);v.box(-31,8,0,-25,10,7,AIR)
+    v.box(-29,8,4,-28,8,6,WOOD);v.set(-29,9,6,LANTERN)
+    v.box(-26,8,4,-26,10,6,BOOK)
+    v.box(-32,8,4,-32,10,6,REDSAND);v.box(-33,8,5,-33,9,5,AMBER)
+    v.box(-33,10,4,-32,10,6,COPPER)
+    supported_stair(v,-31,-6,-31,1,0,7,1,CUT)
+    v.box(-31,7,1,-29,7,2,CUT);v.box(-31,8,1,-29,10,2,AIR)
+    v.goal('Upper glass inspection gallery',-29,8,3)
     v.goal('West glass service corridor',-27,1,4)
     v.goal('Windtower upper landing',ex,13,ez)
     v.goal('Windtower observation gallery',15,13,14)
