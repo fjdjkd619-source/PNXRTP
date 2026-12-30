@@ -1,0 +1,1 @@
+package org.jetbrains.annotations; import java.lang.annotation.*; @Target({ElementType.METHOD,ElementType.PARAMETER,ElementType.TYPE_USE}) @Retention(RetentionPolicy.CLASS) public @interface NotNull{}

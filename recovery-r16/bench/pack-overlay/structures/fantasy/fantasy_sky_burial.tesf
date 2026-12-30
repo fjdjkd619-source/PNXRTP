@@ -1,0 +1,16 @@
+// R16 redesign: highland memorial sanctuary with stepped viewing terraces,
+// a central stone hall, four marker towers and a broad processional stair.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num tier=0; tier < 4; tier=tier+1) {
+  num r=13-tier*3;
+  num y=1+tier*3;
+  for (num x=-13; x <= 13; x=x+1) { for (num z=-13; z <= 13; z=z+1) { if ((x >= (0-r)) && (x <= r) && (z >= (0-r)) && (z <= r)) { block(x,y,z,"minecraft:polished_andesite",true); } } }
+  for (num n=-13; n <= 13; n=n+1) { if ((n >= (0-r)) && (n <= r)) { block(n,y+1,-r,"minecraft:stone_bricks",true); block(n,y+1,r,"minecraft:stone_bricks",true); block(-r,y+1,n,"minecraft:stone_bricks",true); block(r,y+1,n,"minecraft:stone_bricks",true); } }
+}
+for (num x=-6; x <= 6; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,10,z,"minecraft:stone_bricks",true); } }
+for (num y=11; y <= 18; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:stone_bricks",true); block(x,y,6,"minecraft:stone_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:stone_bricks",true); block(6,y,z,"minecraft:stone_bricks",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 16; y=y+1) { block(sx*10,y,sz*10,"minecraft:chiseled_stone_bricks",true); } block(sx*10,17,sz*10,"minecraft:sea_lantern",true); } }
+for (num i=0; i <= 7; i=i+1) { for (num x=-3; x <= 3; x=x+1) { block(x,1+i,10+i,"minecraft:stone_brick_stairs",true); } }

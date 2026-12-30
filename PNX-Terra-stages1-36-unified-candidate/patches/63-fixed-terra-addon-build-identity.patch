@@ -1,0 +1,53 @@
+diff --git a/buildSrc/src/main/kotlin/CompilationConfig.kt b/buildSrc/src/main/kotlin/CompilationConfig.kt
+index f0d1e78..7055b59 100644
+--- a/buildSrc/src/main/kotlin/CompilationConfig.kt
++++ b/buildSrc/src/main/kotlin/CompilationConfig.kt
+@@ -48,6 +48,7 @@ fun Project.configureCompilation() {
+     
+     afterEvaluate {
+         tasks.withType<ProcessResources> {
++            inputs.property("terraAddonVersion", version.toString())
+             include("**/*.*")
+             filter<ReplaceTokens>(
+                 "tokens" to mapOf(
+diff --git a/buildSrc/src/main/kotlin/DistributionConfig.kt b/buildSrc/src/main/kotlin/DistributionConfig.kt
+index 65d295a..93fe1fa 100644
+--- a/buildSrc/src/main/kotlin/DistributionConfig.kt
++++ b/buildSrc/src/main/kotlin/DistributionConfig.kt
+@@ -31,11 +31,10 @@ private fun Project.installAddonsInto(dest: Path) {
+             val boot = if (extra.has("bootstrap") && extra.get("bootstrap") as Boolean) "bootstrap/" else ""
+             val addonPath = fs.getPath("/addons/$boot${jar.archiveFileName.get()}")
+             
+-            if (!addonPath.exists()) {
+-                addonPath.parent.createDirectories()
+-                addonPath.createFile()
+-                jar.archiveFile.get().asFile.toPath().copyTo(addonPath, overwrite = true)
+-            }
++            // The finalizer also runs after an up-to-date shadowJar. Never keep a stale
++            // embedded addon solely because its archive path is unchanged between builds.
++            addonPath.parent.createDirectories()
++            jar.archiveFile.get().asFile.toPath().copyTo(addonPath, overwrite = true)
+             
+         }
+     }
+diff --git a/buildSrc/src/main/kotlin/Utils.kt b/buildSrc/src/main/kotlin/Utils.kt
+index 6797867..e1253a2 100644
+--- a/buildSrc/src/main/kotlin/Utils.kt
++++ b/buildSrc/src/main/kotlin/Utils.kt
+@@ -9,10 +9,14 @@ var isPrerelease = false
+ fun Project.getGitHash(): String {
+     val stdout = ByteArrayOutputStream()
+     exec {
+-        commandLine = mutableListOf("git", "rev-parse", "--short", "HEAD")
++        commandLine = mutableListOf("git", "rev-parse", "HEAD")
+         standardOutput = stdout
+     }
+-    return stdout.toString().trim()
++    // ConfigPack and adapter reference this fixed nine-character build suffix. Git's
++    // default --short changes with clone history size and can silently break packaged addons.
++    val full = stdout.toString().trim()
++    require(full.matches(Regex("[0-9a-f]{40}"))) { "Expected a complete Terra Git revision" }
++    return full.take(9)
+ }
+ 
+ fun Project.gitClone(name: String) {

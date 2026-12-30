@@ -1,0 +1,15 @@
+{
+  "scope": "separate suspended forge dry foundation/overlap guard, no production activation",
+  "base": "e099a7c292e7e85d073537e40080e92079a82016ea5e060b34e0dd2d262c2461",
+  "candidate": "7e361fd5f2295ca06f58e6ff4c39f1c6643af2946e6f75d35665f50bb71ef218",
+  "files": 1591,
+  "authored_cells": 179569,
+  "base_columns": 977,
+  "foot_rectangles": 39,
+  "upper_read_cells": 172912,
+  "lower_read_cells": 6657,
+  "upper_cuboids": 5046,
+  "lower_cuboids": 181,
+  "max_added_support": 7816,
+  "script_sha256": "fb4076573695c39d5a1f7121868229dbaa536f47d48bbdd1f9a315c7edfb199b"
+}

@@ -1,0 +1,91 @@
+{
+  "scope": "Two separate freshly generated worlds at identical seed and immutable detached reads, matching cold binary and private input; this is not target-host or global determinism acceptance. There were no user worlds.",
+  "packTree": "efeb3ca48dc62d84fd2c36fd9787cc70fbb02156fabf9e17975873c6cdafd170",
+  "coreSha256": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "adapterSha256": "dc3d14043db538bf1df7ed77d6fdb431a36a7ccc1b8f62040d967d23689b65a4",
+  "seed": 20261227,
+  "workers": 2,
+  "activeProcessors": 3,
+  "jvmHeapMiB": 2560,
+  "strictDeadlineSeconds": 420,
+  "samples": [
+    {
+      "reach": 112,
+      "startUTC": "06:19:11Z",
+      "firstFiveObservedUTC": "06:26:12Z",
+      "observedSeconds": 421,
+      "strictVerdict": "DIAGNOSTIC_ONLY_MISSED_DEADLINE",
+      "observedBeforeDeadline": 4,
+      "runnerExit": 1,
+      "serverExit": 0,
+      "RSSPreStopHighWaterKiB": 1809992,
+      "walBytes": 45637115,
+      "walSha256": "06b96f9715de0ab716f4cc4f09fbddcd63769781c338c3b7f391b32f51b726ab",
+      "committedTransactions": 140472,
+      "targetsDurablyVerified": 5,
+      "physicalStatesVerified": 7078,
+      "physicalMismatches": 0
+    },
+    {
+      "reach": 256,
+      "startUTC": "06:30:35Z",
+      "firstFiveObservedUTC": "06:52:39Z",
+      "observedSeconds": 1324,
+      "strictVerdict": "DIAGNOSTIC_ONLY_MISSED_DEADLINE",
+      "observedBeforeDeadline": 0,
+      "runnerExit": 1,
+      "serverExit": 0,
+      "RSSPreStopHighWaterKiB": 1817992,
+      "walBytes": 148037669,
+      "walSha256": "76cada38493d4144d4dfe608ef712270fb45498efeceaf433c59e149b8611556",
+      "committedTransactions": 400367,
+      "targetsDurablyVerified": 5,
+      "physicalStatesVerified": 7078,
+      "physicalMismatches": 0
+    }
+  ],
+  "comparison": {
+    "scope": "stopped v4 semantic test; CRC/LevelDB separately required",
+    "old_frames": {
+      "3": 357,
+      "1": 140472,
+      "2": 357,
+      "4": 5
+    },
+    "new_frames": {
+      "3": 1365,
+      "1": 400367,
+      "2": 1365,
+      "4": 5
+    },
+    "unfinished": [
+      0,
+      0
+    ],
+    "common_completed_anchors": 357,
+    "matching_anchor_content": 357,
+    "differing_anchor_content": 0,
+    "different_placement_multisets_ignoring_ordinal": 0,
+    "different_last_per_anchor_block_maps": 0,
+    "per_anchor_cell_delta": {},
+    "distinct_changed_cell_positions": 0,
+    "affected_structure_payloads": [],
+    "complete_lighting_projection_targets": 21,
+    "physical_winner_differences_by_target": {},
+    "five_target_receipts_match": true,
+    "five_target_winners_match": true,
+    "full_repeat_match": false
+  },
+  "completeComparableProjectionCells": 25328,
+  "fullSetEqualityNotExpected": "357 completed sources in the first world vs 1365 in the second.",
+  "operatorRoundTrip": {
+    "source": "stopped disposable 112 world storage plus journal data, not a live server installation",
+    "entries": 5285,
+    "inputFileBytes": 104565807,
+    "zipBytes": 27407529,
+    "zipSHA256": "02251ad255408260d353e2ff303d838c20b04cbb065d9e966ca7267462c36520",
+    "closedVerifierOriginalAndRestoredByteEqual": true,
+    "physicalWinningCellsVerified": 7078,
+    "ownerOnlyDataNotPublished": true
+  }
+}

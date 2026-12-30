@@ -1,0 +1,217 @@
+diff --git a/common/implementation/base/src/main/java/com/dfsek/terra/registry/OpenRegistryImpl.java b/common/implementation/base/src/main/java/com/dfsek/terra/registry/OpenRegistryImpl.java
+--- a/common/implementation/base/src/main/java/com/dfsek/terra/registry/OpenRegistryImpl.java
++++ b/common/implementation/base/src/main/java/com/dfsek/terra/registry/OpenRegistryImpl.java
+@@ -20,18 +20,17 @@
+ import com.dfsek.tectonic.api.depth.DepthTracker;
+ import com.dfsek.tectonic.api.exception.LoadException;
+ import com.dfsek.tectonic.api.loader.ConfigLoader;
+-import com.google.common.collect.ListMultimap;
+-import com.google.common.collect.Multimaps;
+ import org.jetbrains.annotations.NotNull;
+
+ import java.lang.reflect.AnnotatedType;
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.HashMap;
++import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
+ import java.util.Set;
+-import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.function.BiConsumer;
+ import java.util.function.Consumer;
+ import java.util.stream.Collectors;
+@@ -39,7 +38,6 @@
+ import com.dfsek.terra.api.registry.OpenRegistry;
+ import com.dfsek.terra.api.registry.exception.DuplicateEntryException;
+ import com.dfsek.terra.api.registry.key.RegistryKey;
+-import com.dfsek.terra.api.util.generic.pair.Pair;
+ import com.dfsek.terra.api.util.reflection.TypeKey;
+
+
+@@ -49,9 +47,8 @@
+  * @param <T>
+  */
+ public class OpenRegistryImpl<T> implements OpenRegistry<T> {
+-    private static final Entry<?> NULL = new Entry<>(null);
+     private final Map<RegistryKey, Entry<T>> objects;
+-    private final ListMultimap<String, Pair<RegistryKey, Entry<T>>> objectIDs = Multimaps.newListMultimap(new HashMap<>(), ArrayList::new);
++    private final Map<String, List<RegistryKey>> objectIDs = new HashMap<>();
+     private final TypeKey<T> typeKey;
+
+     public OpenRegistryImpl(TypeKey<T> typeKey) {
+@@ -60,6 +57,7 @@
+
+     protected OpenRegistryImpl(Map<RegistryKey, Entry<T>> init, TypeKey<T> typeKey) {
+         this.objects = init;
++        init.keySet().forEach(this::index);
+         this.typeKey = typeKey;
+     }
+
+@@ -80,7 +78,7 @@
+             .stream()
+             .map(RegistryKey::toString)
+             .sorted()
+-            .reduce("", (a, b) -> a + "\n - " + b);
++            .collect(Collectors.joining("\n - ", "\n - ", ""));
+     }
+
+     @Override
+@@ -102,16 +100,29 @@
+     }
+
+     private boolean register(RegistryKey identifier, Entry<T> value) {
+-        boolean exists = objects.containsKey(identifier);
+-        objects.put(identifier, value);
+-        objectIDs.put(identifier.getID(), Pair.of(identifier, value));
+-        return exists;
++        // The ID index holds keys only. A replacement starts unused and does not retain its predecessor.
++        if(objects.put(identifier, value) != null) return true;
++        index(identifier);
++        return false;
+     }
+
+-    @SuppressWarnings("unchecked")
++    private void index(RegistryKey identifier) {
++        objectIDs.computeIfAbsent(identifier.getID(), ignored -> new ArrayList<>(1)).add(identifier);
++    }
++
+     @Override
+     public Optional<T> get(@NotNull RegistryKey key) {
+-        return Optional.ofNullable(objects.getOrDefault(key, (Entry<T>) NULL).getValue());
++        Entry<T> entry = objects.get(key);
++        return entry == null ? Optional.empty() : Optional.ofNullable(entry.getValue());
++    }
++
++    @Override
++    public Optional<T> getByID(String id) {
++        if(id.indexOf(':') >= 0) return get(RegistryKey.parse(id));
++        List<RegistryKey> matches = objectIDs.get(id);
++        if(matches == null) return Optional.empty();
++        if(matches.size() == 1) return get(matches.getFirst());
++        return OpenRegistry.super.getByID(id);
+     }
+
+     @Override
+@@ -136,7 +147,7 @@
+
+     @Override
+     public @NotNull Set<RegistryKey> keys() {
+-        return objects.keySet();
++        return Collections.unmodifiableSet(objects.keySet());
+     }
+
+     @Override
+@@ -146,10 +157,12 @@
+
+     @Override
+     public Map<RegistryKey, T> getMatches(String id) {
+-        return objectIDs
+-            .get(id)
+-            .stream()
+-            .collect(HashMap::new, (map, pair) -> map.put(pair.getLeft(), pair.getRight().getValue()), Map::putAll);
++        Map<RegistryKey, T> result = new HashMap<>();
++        List<RegistryKey> keys = objectIDs.get(id);
++        if(keys != null) {
++            for(RegistryKey key : keys) result.put(key, objects.get(key).getValue());
++        }
++        return result;
+     }
+
+     public Map<RegistryKey, T> getDeadEntries() {
+@@ -163,18 +176,18 @@
+
+     private static final class Entry<T> {
+         private final T value;
+-        private final AtomicInteger access = new AtomicInteger(0);
++        private volatile boolean accessed;
+
+         public Entry(T value) {
+             this.value = value;
+         }
+
+         public boolean dead() {
+-            return access.get() == 0;
++            return !accessed;
+         }
+
+         public T getValue() {
+-            access.incrementAndGet();
++            if(!accessed) accessed = true;
+             return value;
+         }
+
+diff --git a/common/implementation/base/src/main/java/com/dfsek/terra/registry/LockedRegistryImpl.java b/common/implementation/base/src/main/java/com/dfsek/terra/registry/LockedRegistryImpl.java
+--- a/common/implementation/base/src/main/java/com/dfsek/terra/registry/LockedRegistryImpl.java
++++ b/common/implementation/base/src/main/java/com/dfsek/terra/registry/LockedRegistryImpl.java
+@@ -24,6 +24,7 @@
+
+ import java.lang.reflect.AnnotatedType;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.Map;
+ import java.util.Optional;
+ import java.util.Set;
+@@ -53,6 +54,11 @@
+     }
+
+     @Override
++    public Optional<T> getByID(String id) {
++        return registry.getByID(id);
++    }
++
++    @Override
+     public boolean contains(@NotNull RegistryKey key) {
+         return registry.contains(key);
+     }
+@@ -74,7 +80,7 @@
+
+     @Override
+     public @NotNull Set<RegistryKey> keys() {
+-        return registry.keys();
++        return Collections.unmodifiableSet(registry.keys());
+     }
+
+     @Override
+diff --git a/common/implementation/base/src/main/java/com/dfsek/terra/registry/CheckedRegistryImpl.java b/common/implementation/base/src/main/java/com/dfsek/terra/registry/CheckedRegistryImpl.java
+--- a/common/implementation/base/src/main/java/com/dfsek/terra/registry/CheckedRegistryImpl.java
++++ b/common/implementation/base/src/main/java/com/dfsek/terra/registry/CheckedRegistryImpl.java
+@@ -66,6 +66,11 @@
+     }
+
+     @Override
++    public Optional<T> getByID(String id) {
++        return registry.getByID(id);
++    }
++
++    @Override
+     public boolean contains(@NotNull RegistryKey key) {
+         return registry.contains(key);
+     }
+diff --git a/common/api/src/main/java/com/dfsek/terra/api/registry/Registry.java b/common/api/src/main/java/com/dfsek/terra/api/registry/Registry.java
+--- a/common/api/src/main/java/com/dfsek/terra/api/registry/Registry.java
++++ b/common/api/src/main/java/com/dfsek/terra/api/registry/Registry.java
+@@ -18,6 +18,7 @@
+ import java.util.function.BiConsumer;
+ import java.util.function.Consumer;
+ import java.util.function.Function;
++import java.util.stream.Collectors;
+
+ import com.dfsek.terra.api.registry.key.RegistryKey;
+ import com.dfsek.terra.api.util.reflection.TypeKey;
+@@ -86,12 +87,12 @@
+         return getByID(id, map -> {
+             if(map.isEmpty()) return Optional.empty();
+             if(map.size() == 1) {
+-                return map.values().stream().findFirst(); // only one value.
++                return Optional.of(map.values().iterator().next()); // only one value.
+             }
+             throw new IllegalArgumentException("ID \"" + id + "\" is ambiguous; matches: " + map
+                 .keySet()
+                 .stream()
+                 .map(RegistryKey::toString)
+-                .reduce("", (a, b) -> a + "\n - " + b));
++                .collect(Collectors.joining("\n - ", "\n - ", "")));
+         });
+     }

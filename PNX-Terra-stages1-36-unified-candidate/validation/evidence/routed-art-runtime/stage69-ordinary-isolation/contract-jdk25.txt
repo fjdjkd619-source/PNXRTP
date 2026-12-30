@@ -1,0 +1,5 @@
+LevelLifecycleHooksTest: PASS
+PnxLevelExecutorLifecycleTest: PASS
+PnxGenerationJournalRuntimeLifecycleTest: PASS
+POLICY_BOUND_JOURNAL_PASS exact receipt + exclusive lock + world hash on live, WAL and checkpoint recovery; legacy/mismatch/foreign refuse without WAL mutation
+PnxGenerationJournalRuntime Java 21 contract compile: PASS (Level.isChunkGenerating API)

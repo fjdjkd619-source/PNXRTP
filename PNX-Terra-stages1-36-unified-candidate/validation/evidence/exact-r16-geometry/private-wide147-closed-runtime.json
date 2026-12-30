@@ -1,0 +1,35 @@
+{
+  "scope": "Private rich147 input before original hospice replacement, no private source bytes. Fresh generated world; diagnostic heap-only, not Nexuz, no players/client, no natural placement witness of any specific rich root. Five dry sampled state-winner sets also match phone, which is not a content acceptance.",
+  "rawRuntimeVerdict": "DIAGNOSTIC_ONLY_MISSED_DEADLINE",
+  "sourceTree": "982d48a86c653c073d89dff6a94877920034f778273d8c7894f6a2f0f67a281a",
+  "core": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "adapter": "96e271c41e6d56481c898c7763d33900906fcc00d8e585b1db631862d4bf64df",
+  "sources": {
+    "reach": 256,
+    "anchorsCompleted": 1365,
+    "anchorsStarted": 1365,
+    "placementTransactions": 410980,
+    "frames": 413715,
+    "targetReceipts": 5,
+    "checkedPhysicalWinnerStates": 7441,
+    "layer1Sampled": 0
+  },
+  "strict420": "FAIL (0 of 5 observed by deadline)",
+  "diagnosticDelayFromInitialRequestToFifthPersistSeconds": 1258,
+  "requestedTime": "05:46:58",
+  "persistedTimes": [
+    "06:07:47",
+    "06:07:47",
+    "06:07:55",
+    "06:07:55",
+    "06:07:56"
+  ],
+  "serverExit": 0,
+  "runnerExit": 1,
+  "wal": {
+    "bytes": 153001917,
+    "sha256": "a4cc56913628bf937dd701fb7ab8d771cbcc4b971f51f43aeb2eb653cf0adb50"
+  },
+  "processVmHWMKiB": 1811608,
+  "limitations": "No real cgroup or client or true host acceptance. Native Bedrock/client and all-content placement remain open."
+}

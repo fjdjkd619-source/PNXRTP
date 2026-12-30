@@ -1,0 +1,300 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_vesper_loom_archive",
+    "name": "Vesper Loom Archive",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "vesper_loom_archive:vellum",
+      "version": 1,
+      "chest": {
+        "name": "The vellum merchant",
+        "pos": [
+          -19,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "vesper_loom_archive-vellum-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-vellum-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-vellum-paper",
+          "item": "minecraft:paper",
+          "slot": 22,
+          "chance": 9000,
+          "count": [
+            3,
+            12
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "vesper_loom_archive:vellum:v1",
+        "Entries": [
+          {
+            "Id": "vesper_loom_archive-vellum-book",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-vellum-emerald",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-vellum-paper",
+            "Slot": 22,
+            "Chance": 9000,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vesper_loom_archive:catalogue",
+      "version": 1,
+      "chest": {
+        "name": "Loom of the night catalogue",
+        "pos": [
+          18,
+          11,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "vesper_loom_archive-catalogue-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Night Catalogue",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-catalogue-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-catalogue-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 22,
+          "chance": 8000,
+          "count": [
+            2,
+            8
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "vesper_loom_archive:catalogue:v1",
+        "Entries": [
+          {
+            "Id": "vesper_loom_archive-catalogue-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Night Catalogue"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-catalogue-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-catalogue-lapis_lazuli",
+            "Slot": 22,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 8,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vesper_loom_archive:index",
+      "version": 1,
+      "chest": {
+        "name": "The erased index",
+        "pos": [
+          0,
+          -9,
+          -16
+        ]
+      },
+      "entries": [
+        {
+          "id": "vesper_loom_archive-index-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-index-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "vesper_loom_archive-index-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "vesper_loom_archive:index:v1",
+        "Entries": [
+          {
+            "Id": "vesper_loom_archive-index-spyglass",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-index-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "vesper_loom_archive-index-gold_ingot",
+            "Slot": 22,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

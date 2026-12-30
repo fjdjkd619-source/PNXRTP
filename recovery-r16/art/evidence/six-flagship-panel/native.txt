@@ -1,0 +1,11 @@
+PANEL_FEATURE_ROOT FANTASY_LEVIATHAN_CAGES fantasy_leviathan_cage
+PANEL_FEATURE_ROOT FANTASY_WORLDHEART_SUSPENDED_FORGES fantasy_worldheart_suspended_forge
+PANEL_FEATURE_ROOT FANTASY_ANCIENT_CITIES fantasy_ancient_city
+PANEL_FEATURE_ROOT FANTASY_OBSIDIAN_CROWN_STEPPE fantasy_dark_citadel
+PANEL_FEATURE_ROOT FANTASY_SKY_BURIALS fantasy_sky_burial
+PANEL_FEATURE_ROOT FANTASY_CANOPY_WALKS fantasy_canopy_walk
+SIX_FLAGSHIP_PANEL_LOAD_PASS mode=panel roots=6 native_fantasy_features=171 biomes=282 stages=13 reach=256
+3666/3666 five-panel route rows byte identical, SHA256 28ab8cc9676162ffae67dddbc85091dce8d3dd59cf8a08f9518946a15bc9d7ca
+REGISTERED_EVERBLOOM_SEARCH seed=20261227 grid=1717 exactLocatorSites=5 accepted=1
+REGISTERED_EVERBLOOM_SEARCH seed=20261228 grid=72 exactLocatorSites=2 accepted=1
+Seven registered native site result rows byte identical to separate Everbloom guard

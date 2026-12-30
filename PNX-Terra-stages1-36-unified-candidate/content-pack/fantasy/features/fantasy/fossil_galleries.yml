@@ -1,0 +1,39 @@
+id: FANTASY_FOSSIL_GALLERIES
+type: FEATURE
+distributor:
+  type: PADDED_GRID
+  width: 640
+  padding: 128
+  salt: 48408
+locator:
+  type: AND
+  locators:
+  - type: PATTERN
+    range: &id001
+      min: ${meta.yml:bottom-y} + 8
+      max: ${meta.yml:ocean-level} - 12
+    pattern:
+      type: AND
+      patterns:
+      - type: MATCH_SOLID
+        offset: -1
+      - type: MATCH_AIR
+        offset: 0
+      - type: MATCH_AIR
+        offset: 1
+      - type: MATCH_AIR
+        offset: 2
+      - type: MATCH_AIR
+        offset: 3
+      - type: MATCH_AIR
+        offset: 4
+  - type: ADJACENT_PATTERN
+    range: *id001
+    pattern:
+      type: MATCH_SOLID
+      offset: -1
+    match-all: true
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_fossil_gallery

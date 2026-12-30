@@ -1,0 +1,3 @@
+RIFT_NATIVE_LOOT_WRITE_PASS chests=6 stacks=18 spawners=2 namedRelics=6 enchantedRelics=3
+RIFT_NATIVE_LOOT_RESTART_PASS chests=6 stacks=18 spawners=2 namedRelics=6 enchantedRelics=3
+FLAGSHIP_NATIVE_LOOT_FIXTURE_PASS exact_actor_wal=66e1135b961fef44d016e4e3ea4474fa1bf983aea1ef5b637fb0ea05177e608f

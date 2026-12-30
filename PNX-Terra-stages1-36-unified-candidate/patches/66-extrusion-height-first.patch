@@ -1,0 +1,14 @@
+diff --git a/common/addons/biome-provider-extrusion/src/main/java/com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.java b/common/addons/biome-provider-extrusion/src/main/java/com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.java
+--- a/common/addons/biome-provider-extrusion/src/main/java/com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.java
++++ b/common/addons/biome-provider-extrusion/src/main/java/com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.java
+@@ -34,7 +34,9 @@ public class ReplaceExtrusion implements Extrusion {
+ 
+     @Override
+     public Biome extrude(Biome original, int x, int y, int z, long seed) {
+-        if(hasTag.test(original) && range.isInRange(y)) {
++        // Most columns miss a given extrusion's vertical band. Check the cheap
++        // pure range predicate before consulting the pack's biome tag context.
++        if(range.isInRange(y) && hasTag.test(original)) {
+             return biomes.get(sampler, x, y, z, seed).get(original);
+         }
+         return original;

@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_thistlewick_crooked_apothecary",
+    "name": "Thistlewick Crooked Apothecary",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "thistlewick_crooked_apothecary:supplier",
+      "version": 1,
+      "chest": {
+        "name": "Thistlewick herb supplier",
+        "pos": [
+          -14,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "thistlewick_crooked_apothecary-supplier-wheat_seeds",
+          "item": "minecraft:wheat_seeds",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-supplier-apple",
+          "item": "minecraft:apple",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-supplier-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Herbalist Almanac",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "thistlewick_crooked_apothecary:supplier:v1",
+        "Entries": [
+          {
+            "Id": "thistlewick_crooked_apothecary-supplier-wheat_seeds",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:wheat_seeds",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-supplier-apple",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-supplier-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Herbalist Almanac"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thistlewick_crooked_apothecary:draught",
+      "version": 1,
+      "chest": {
+        "name": "The crooked witch draught shelf",
+        "pos": [
+          13,
+          1,
+          -10
+        ]
+      },
+      "entries": [
+        {
+          "id": "thistlewick_crooked_apothecary-draught-glass_bottle",
+          "item": "minecraft:glass_bottle",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-draught-redstone",
+          "item": "minecraft:redstone",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-draught-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "thistlewick_crooked_apothecary:draught:v1",
+        "Entries": [
+          {
+            "Id": "thistlewick_crooked_apothecary-draught-glass_bottle",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:glass_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-draught-redstone",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:redstone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-draught-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thistlewick_crooked_apothecary:herbarium",
+      "version": 1,
+      "chest": {
+        "name": "The moon herbarium",
+        "pos": [
+          4,
+          10,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "thistlewick_crooked_apothecary-herbarium-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-herbarium-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-herbarium-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Moon Herbarium",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "thistlewick_crooked_apothecary:herbarium:v1",
+        "Entries": [
+          {
+            "Id": "thistlewick_crooked_apothecary-herbarium-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-herbarium-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-herbarium-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Moon Herbarium"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thistlewick_crooked_apothecary:mandrake",
+      "version": 1,
+      "chest": {
+        "name": "The hidden mandrake notes",
+        "pos": [
+          -5,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "thistlewick_crooked_apothecary-mandrake-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-mandrake-bone",
+          "item": "minecraft:bone",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "thistlewick_crooked_apothecary-mandrake-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Mandrake Chronicle",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "thistlewick_crooked_apothecary:mandrake:v1",
+        "Entries": [
+          {
+            "Id": "thistlewick_crooked_apothecary-mandrake-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-mandrake-bone",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "thistlewick_crooked_apothecary-mandrake-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Mandrake Chronicle"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

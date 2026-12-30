@@ -1,0 +1,16 @@
+// R16 redesign: monumental mountain viaduct with a 35-block elevated road,
+// repeated stone piers, parapets, twin gate towers and broad approach ramps.
+for (num x=-18; x <= 18; x=x+1) { for (num z=-8; z <= 8; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num x=-18; x <= 18; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(x,12,z,"minecraft:polished_andesite",true); } }
+for (num x=-18; x <= 18; x=x+4) {
+  for (num y=1; y <= 11; y=y+1) { for (num z=-4; z <= 4; z=z+1) { block(x,y,z,"minecraft:stone_bricks",true); } }
+}
+for (num x=-18; x <= 18; x=x+1) { block(x,13,-4,"minecraft:stone_brick_wall",true); block(x,13,4,"minecraft:stone_brick_wall",true); }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(12+x),1,z,"minecraft:stone_bricks",true); } }
+  for (num y=2; y <= 18; y=y+1) {
+    for (num x=0; x <= 5; x=x+1) { block(sx*(12+x),y,-5,"minecraft:stone_bricks",true); block(sx*(12+x),y,5,"minecraft:stone_bricks",true); }
+    for (num z=-4; z <= 4; z=z+1) { block(sx*12,y,z,"minecraft:stone_bricks",true); block(sx*17,y,z,"minecraft:stone_bricks",true); }
+  }
+}
+for (num i=0; i <= 8; i=i+1) { for (num z=-3; z <= 3; z=z+1) { block(-18+i,1+i,z,"minecraft:stone_brick_stairs",true); block(18-i,1+i,z,"minecraft:stone_brick_stairs",true); } }

@@ -1,0 +1,46 @@
+id: SKYFALL_MEADOW
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+- EQ_ELEVATED_LANDSCAPES
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:SKYFALL_MEADOW
+vanilla: minecraft:meadow
+tags:
+- LAND_CAVES
+- USE_RIVER
+palette:
+- GRASS_MOSSY_PALE: $meta.yml:top-y
+- MOSS_STONE: ${meta.yml:top-y} - 1
+- << meta.yml:palette-underwater
+- << meta.yml:palette-bottom
+attributes:
+  minecraft:visual/fog_color: '#8ca9b9'
+  terra:biome/water_color: '#6d9db3'
+  minecraft:visual/water_fog_color: '#6d9db3'
+  minecraft:visual/sky_color: '#a9c5d0'
+  terra:biome/grass_color: '#92b58a'
+  terra:biome/foliage_color: '#7caa8b'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.45
+  terra:biome/downfall: 0.7
+features:
+  landforms:
+  - FANTASY_FLOATING_ISLANDS
+  - FANTASY_FLOATING_ISLANDS_SMALL
+  - FANTASY_FLOATING_ISLANDS_GIANT
+  - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+  - TALL_GRASS
+  - WILDFLOWERS
+  - WHITE_FLOWER_COVER
+  trees:
+  - SPARSE_OAK_TREES
+  - FANTASY_ELDER_TREE
+  structures:
+  - FANTASY_STAR_DOMES
+  - FANTASY_ASTRAL_GATES
+  - FANTASY_WIND_HARPS
+  - FANTASY_ROPE_BRIDGES
+  - FANTASY_ANCIENT_SANCTUARIES

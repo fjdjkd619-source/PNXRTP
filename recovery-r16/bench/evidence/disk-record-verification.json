@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "chunks": [
+    {
+      "x": -1,
+      "z": -1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": -1,
+      "z": 0,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": -1,
+      "z": 1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 0,
+      "z": -1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 0,
+      "z": 1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 1,
+      "z": -1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 1,
+      "z": 0,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "records": 13,
+      "subchunks": 10,
+      "finalization_storage_value": 2,
+      "byte_identical": true,
+      "changed_keys": []
+    }
+  ],
+  "compared_tags_hex": [
+    "2b",
+    "2c",
+    "2f",
+    "36",
+    "76"
+  ],
+  "method": "Exact stored block subchunks, height+3D biome data, version and persisted finalization; two cleanly closed databases, no regenerated chunks.",
+  "exclusions": "Entities, lighting, scheduled ticks, other extra-data tags. Table/log checksums are not revalidated by this lightweight reader."
+}

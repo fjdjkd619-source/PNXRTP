@@ -1,0 +1,9 @@
+root	seed	x	y	z	biome	quarter	occupied_overlap	authored_air_solid_overlap	foundation_columns	unsupported_columns	maxGap	goal_pass	goal_total	reachable_cells	failed_goals	base_chunks
+fantasy_tidal_clock	20261227	-200	73	-10217	SAPPHIRE_TIDAL_REACH	0	222	84	4306	1549	14	7	7	4943		28
+fantasy_tidal_clock	20261227	-200	73	-10217	SAPPHIRE_TIDAL_REACH	1	286	281	4306	1428	14	7	7	5311		33
+fantasy_tidal_clock	20261227	-200	73	-10217	SAPPHIRE_TIDAL_REACH	2	330	252	4306	1428	14	7	7	5103		37
+fantasy_tidal_clock	20261227	-200	73	-10217	SAPPHIRE_TIDAL_REACH	3	222	89	4306	1549	14	7	7	4601		38
+fantasy_tidal_clock	20261228	-8861	75	11966	SAPPHIRE_TIDAL_REACH	0	297	477	4306	18	3	7	7	5771		30
+fantasy_tidal_clock	20261228	-8861	75	11966	SAPPHIRE_TIDAL_REACH	1	270	366	4306	18	3	7	7	5714		36
+fantasy_tidal_clock	20261228	-8861	75	11966	SAPPHIRE_TIDAL_REACH	2	242	215	4306	18	3	7	7	5667		36
+fantasy_tidal_clock	20261228	-8861	75	11966	SAPPHIRE_TIDAL_REACH	3	241	249	4306	18	3	7	7	5649		42

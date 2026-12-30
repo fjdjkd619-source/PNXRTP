@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_violet_geode_mountain_academy",
+    "name": "Violet Geode Mountain Academy",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "violet_geode_mountain_academy:lapidary",
+      "version": 1,
+      "chest": {
+        "name": "The geode lapidary stock",
+        "pos": [
+          -26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "violet_geode_mountain_academy-lapidary-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-lapidary-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-lapidary-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Geode Lapidary Ledger",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "violet_geode_mountain_academy:lapidary:v1",
+        "Entries": [
+          {
+            "Id": "violet_geode_mountain_academy-lapidary-amethyst_shard",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-lapidary-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-lapidary-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Geode Lapidary Ledger"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "violet_geode_mountain_academy:cartography",
+      "version": 1,
+      "chest": {
+        "name": "The crystal cartographer notes",
+        "pos": [
+          26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "violet_geode_mountain_academy-cartography-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-cartography-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-cartography-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "violet_geode_mountain_academy:cartography:v1",
+        "Entries": [
+          {
+            "Id": "violet_geode_mountain_academy-cartography-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-cartography-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-cartography-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "violet_geode_mountain_academy:faculty",
+      "version": 1,
+      "chest": {
+        "name": "The high geode faculty seal",
+        "pos": [
+          0,
+          15,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "violet_geode_mountain_academy-faculty-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-faculty-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-faculty-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Geode Faculty Seal",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "violet_geode_mountain_academy:faculty:v1",
+        "Entries": [
+          {
+            "Id": "violet_geode_mountain_academy-faculty-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-faculty-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-faculty-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Geode Faculty Seal"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "violet_geode_mountain_academy:geode",
+      "version": 1,
+      "chest": {
+        "name": "The hidden arcane geode",
+        "pos": [
+          5,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "violet_geode_mountain_academy-geode-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-geode-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "violet_geode_mountain_academy-geode-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Hidden Arcane Geode",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "violet_geode_mountain_academy:geode:v1",
+        "Entries": [
+          {
+            "Id": "violet_geode_mountain_academy-geode-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-geode-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "violet_geode_mountain_academy-geode-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Hidden Arcane Geode"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

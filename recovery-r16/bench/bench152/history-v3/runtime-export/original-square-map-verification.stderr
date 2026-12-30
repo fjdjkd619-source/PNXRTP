@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/bench152/verify152.py", line 87, in <module>
+    assert (root / "surface-before.png").read_bytes() == (root / "surface-after.png").read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,49 @@
+{
+  "scope_source": "https://gitlab.com/aleksei.gm.min/fantasy-pack/-/tree/44acd2934ee3543b63805b70124fcc678bbf3204",
+  "adapter_sha256": "644d0dceeed0e219180bf9e7b052fa73b68b210c9305080cd6195c496c053a7b",
+  "core_sha256": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "pack_tree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+  "declared_target_ordinary": 30,
+  "declared_target_rare": 30,
+  "provider_distinct_declared_ids": 282,
+  "method": "40x40 deterministic stratified XZ sample in a 32768x32768 region; 8 fixed Y values; live pack biome provider, not terrain or Bedrock rendering. Sampling misses cannot prove impossibility or rarity.",
+  "samples_by_seed": {
+    "20261227": {
+      "ordinary": 23,
+      "rare": 16,
+      "queries": 12800
+    },
+    "20261228": {
+      "ordinary": 25,
+      "rare": 15,
+      "queries": 12800
+    }
+  },
+  "union": {
+    "ordinary": {
+      "observed": 26,
+      "not_observed_in_panel": [
+        "ARCHIPELAGO",
+        "ARID_PALE_GARDEN_COAST",
+        "BADLANDS_RIVER",
+        "DIKSAM_PLATEAU"
+      ]
+    },
+    "rare": {
+      "observed": 19,
+      "not_observed_in_panel": [
+        "ANCIENT_HIGHLANDS_MEDITERRANEAN",
+        "AZURE_MIST_FEN",
+        "CRYSTAL_HIGHLANDS_MEDITERRANEAN",
+        "FANTASY_CANYONLANDS",
+        "FANTASY_WHISPERING_PLAINS",
+        "FROSTFIRE_CALDERA",
+        "MESQUITE_RIFTS",
+        "MOONLIT_CYPRESS_MARSH",
+        "SKYFALL_MEADOW",
+        "TIDAL_GROTTO_CLIFFS",
+        "WRAITHBONE_STEPPE"
+      ]
+    }
+  }
+}

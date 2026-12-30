@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_roseglass_herbal_cloister",
+    "name": "Roseglass Herbal Cloister",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "roseglass_herbal_cloister:apothecary",
+      "version": 1,
+      "chest": {
+        "name": "Roseglass Apothecary",
+        "pos": [
+          -23,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "roseglass_herbal_cloister-apothecary-apple",
+          "item": "minecraft:apple",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-apothecary-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-apothecary-book",
+          "item": "minecraft:book",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "roseglass_herbal_cloister:apothecary:v1",
+        "Entries": [
+          {
+            "Id": "roseglass_herbal_cloister-apothecary-apple",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-apothecary-paper",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-apothecary-book",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "roseglass_herbal_cloister:guest",
+      "version": 1,
+      "chest": {
+        "name": "Roseglass Guest Steward",
+        "pos": [
+          23,
+          1,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "roseglass_herbal_cloister-guest-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-guest-apple",
+          "item": "minecraft:apple",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-guest-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "roseglass_herbal_cloister:guest:v1",
+        "Entries": [
+          {
+            "Id": "roseglass_herbal_cloister-guest-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-guest-apple",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-guest-emerald",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "roseglass_herbal_cloister:herbarium",
+      "version": 1,
+      "chest": {
+        "name": "Roseglass Herbarium",
+        "pos": [
+          0,
+          10,
+          -10
+        ]
+      },
+      "entries": [
+        {
+          "id": "roseglass_herbal_cloister-herbarium-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-herbarium-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-herbarium-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Roseglass Herbal Lore",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "roseglass_herbal_cloister:herbarium:v1",
+        "Entries": [
+          {
+            "Id": "roseglass_herbal_cloister-herbarium-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-herbarium-book",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-herbarium-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Roseglass Herbal Lore"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "roseglass_herbal_cloister:ledger",
+      "version": 1,
+      "chest": {
+        "name": "Roseglass Hidden Seed Ledger",
+        "pos": [
+          0,
+          -5,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "roseglass_herbal_cloister-ledger-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-ledger-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "roseglass_herbal_cloister-ledger-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "roseglass_herbal_cloister:ledger:v1",
+        "Entries": [
+          {
+            "Id": "roseglass_herbal_cloister-ledger-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-ledger-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "roseglass_herbal_cloister-ledger-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

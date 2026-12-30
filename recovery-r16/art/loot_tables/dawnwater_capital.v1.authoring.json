@@ -1,0 +1,621 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_ancient_city",
+    "name": "Dawnwater Capital",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "dawnwater_capital:cache-1",
+      "version": 1,
+      "chest": {
+        "name": "Founder’s Treasury",
+        "pos": [
+          -4,
+          9,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-1-iron-sword",
+          "item": "minecraft:iron_sword",
+          "slot": 4,
+          "chance": 2500,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Founder's Oath",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                3,
+                3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dawnwater_capital-1-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 6000,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "dawnwater_capital-1-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 22,
+          "chance": 5000,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-1:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-1-iron-sword",
+            "Slot": 4,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:iron_sword",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Founder's Oath"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "dawnwater_capital-1-emerald",
+            "Slot": 13,
+            "Chance": 6000,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-1-echo-shard",
+            "Slot": 22,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawnwater_capital:cache-2",
+      "version": 1,
+      "chest": {
+        "name": "Dawnwater Royal Reliquary",
+        "pos": [
+          14,
+          21,
+          -61
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-2-trident",
+          "item": "minecraft:trident",
+          "slot": 3,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Dawnwater Tidebinder",
+          "enchantments": [
+            {
+              "id": 29,
+              "level": [
+                3,
+                3
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dawnwater_capital-2-amethyst-shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 11,
+          "chance": 6500,
+          "count": [
+            3,
+            10
+          ]
+        },
+        {
+          "id": "dawnwater_capital-2-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 6000,
+          "count": [
+            2,
+            9
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-2:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-2-trident",
+            "Slot": 3,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:trident",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Dawnwater Tidebinder"
+                },
+                "ench": [
+                  {
+                    "id": "29s",
+                    "lvl": "3s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "dawnwater_capital-2-amethyst-shard",
+            "Slot": 11,
+            "Chance": 6500,
+            "Min": 3,
+            "Max": 10,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-2-gold-ingot",
+            "Slot": 22,
+            "Chance": 6000,
+            "Min": 2,
+            "Max": 9,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawnwater_capital:cache-3",
+      "version": 1,
+      "chest": {
+        "name": "Merchant Guild Reserve",
+        "pos": [
+          82,
+          31,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-3-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "dawnwater_capital-3-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "dawnwater_capital-3-experience-bottle",
+          "item": "minecraft:experience_bottle",
+          "slot": 22,
+          "chance": 4500,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-3:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-3-emerald",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-3-paper",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-3-experience-bottle",
+            "Slot": 22,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:experience_bottle",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawnwater_capital:cache-4",
+      "version": 1,
+      "chest": {
+        "name": "Scholars’ Astral Cabinet",
+        "pos": [
+          -76,
+          31,
+          10
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-4-book",
+          "item": "minecraft:book",
+          "slot": 3,
+          "chance": 7500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "dawnwater_capital-4-lapis-lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            4,
+            14
+          ]
+        },
+        {
+          "id": "dawnwater_capital-4-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 21,
+          "chance": 5000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-4:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-4-book",
+            "Slot": 3,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-4-lapis-lazuli",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 4,
+            "Max": 14,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-4-spyglass",
+            "Slot": 21,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawnwater_capital:cache-5",
+      "version": 1,
+      "chest": {
+        "name": "Harbour Ward’s Offering",
+        "pos": [
+          8,
+          31,
+          65
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-5-prismarine-shard",
+          "item": "minecraft:prismarine_shard",
+          "slot": 4,
+          "chance": 7200,
+          "count": [
+            3,
+            12
+          ]
+        },
+        {
+          "id": "dawnwater_capital-5-gold-ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            7
+          ]
+        },
+        {
+          "id": "dawnwater_capital-5-bread",
+          "item": "minecraft:bread",
+          "slot": 22,
+          "chance": 6500,
+          "count": [
+            2,
+            7
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-5:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-5-prismarine-shard",
+            "Slot": 4,
+            "Chance": 7200,
+            "Min": 3,
+            "Max": 12,
+            "Item": {
+              "Name": "minecraft:prismarine_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-5-gold-ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-5-bread",
+            "Slot": 22,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawnwater_capital:cache-6",
+      "version": 1,
+      "chest": {
+        "name": "High Consul’s Vault",
+        "pos": [
+          18,
+          64,
+          -68
+        ]
+      },
+      "entries": [
+        {
+          "id": "dawnwater_capital-6-golden-helmet",
+          "item": "minecraft:golden_helmet",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Crown of the High Consul",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                4,
+                4
+              ]
+            },
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dawnwater_capital-6-ender-pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "dawnwater_capital-6-echo-shard",
+          "item": "minecraft:echo_shard",
+          "slot": 22,
+          "chance": 5800,
+          "count": [
+            1,
+            6
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "dawnwater_capital:cache-6:v1",
+        "Entries": [
+          {
+            "Id": "dawnwater_capital-6-golden-helmet",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:golden_helmet",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Crown of the High Consul"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "4s"
+                  },
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "dawnwater_capital-6-ender-pearl",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:ender_pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "dawnwater_capital-6-echo-shard",
+            "Slot": 22,
+            "Chance": 5800,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "rare named enchanted gear uses an independent 20% roll; no without-replacement coupling",
+    "same world seed/structure root/origin/rotation/chest/table version/entry identity yields stable roll and NBT",
+    "select once before native chest NBT is journaled; restart/WAL replay never rerolls",
+    "validate item IDs, enchantment NBT, exact chest coordinates and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

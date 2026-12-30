@@ -1,0 +1,2 @@
+seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read	outer_approach_lanes	engineered_end	engineered_architecture_cells
+20261228	-32414	65	58650	SUNFLOWER_PRAIRIE	REFUSED	0	0	1264	0	0	22	Pos[x=65, y=5, z=-25]:minecraft:dirt	0	-	0

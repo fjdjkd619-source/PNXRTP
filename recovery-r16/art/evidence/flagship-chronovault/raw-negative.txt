@@ -1,0 +1,2 @@
+/tmp/hourglass-raw-mutate-enchant-recheck.log:Exception in thread "main" java.io.IOException: raw loot enchantment differs Cell[x=-20, y=121, z=57] slot=4
+/tmp/hourglass-raw-mutate-trial-recheck.log:Exception in thread "main" java.io.IOException: raw trial config mismatch Cell[x=-3, y=83, z=0]

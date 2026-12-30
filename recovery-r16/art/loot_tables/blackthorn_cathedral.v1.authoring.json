@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_blackthorn_cathedral",
+    "name": "Blackthorn Cathedral",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "blackthorn_cathedral:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "Blackthorn Pilgrim's Reliquary",
+        "pos": [
+          -18,
+          1,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackthorn_cathedral-pilgrim-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-pilgrim-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackthorn_cathedral:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "blackthorn_cathedral-pilgrim-book",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-pilgrim-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-pilgrim-gold_ingot",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackthorn_cathedral:scriptorium",
+      "version": 1,
+      "chest": {
+        "name": "Blackthorn Scriptorium Chest",
+        "pos": [
+          20,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackthorn_cathedral-scriptorium-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            6
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-scriptorium-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-scriptorium-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 22,
+          "chance": 4500,
+          "count": [
+            1,
+            5
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackthorn_cathedral:scriptorium:v1",
+        "Entries": [
+          {
+            "Id": "blackthorn_cathedral-scriptorium-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-scriptorium-book",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-scriptorium-lapis_lazuli",
+            "Slot": 22,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackthorn_cathedral:bellkeeper",
+      "version": 1,
+      "chest": {
+        "name": "Blackthorn Bellkeeper's Offering",
+        "pos": [
+          -26,
+          25,
+          -20
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackthorn_cathedral-bellkeeper-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 3000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-bellkeeper-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-bellkeeper-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackthorn_cathedral:bellkeeper:v1",
+        "Entries": [
+          {
+            "Id": "blackthorn_cathedral-bellkeeper-spyglass",
+            "Slot": 4,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-bellkeeper-gold_ingot",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-bellkeeper-emerald",
+            "Slot": 22,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackthorn_cathedral:crown",
+      "version": 1,
+      "chest": {
+        "name": "Blackthorn Sepulchral Crown",
+        "pos": [
+          0,
+          -7,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackthorn_cathedral-crown-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Blackthorn Crown",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-crown-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackthorn_cathedral-crown-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackthorn_cathedral:crown:v1",
+        "Entries": [
+          {
+            "Id": "blackthorn_cathedral-crown-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Blackthorn Crown"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-crown-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackthorn_cathedral-crown-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

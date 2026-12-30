@@ -1,0 +1,36 @@
+// R16 redesign: fortified maritime necropolis with a gate, burial rows,
+// family mausoleums and a monumental anchor memorial.
+for (num x=-18; x <= 18; x=x+1) { for (num z=-18; z <= 18; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+// Perimeter wall with regular buttresses and a southern entrance.
+for (num y=1; y <= 5; y=y+1) {
+  for (num x=-18; x <= 18; x=x+1) { block(x,y,-18,"minecraft:mossy_stone_bricks",true); block(x,y,18,"minecraft:mossy_stone_bricks",true); }
+  for (num z=-17; z <= 17; z=z+1) { block(-18,y,z,"minecraft:mossy_stone_bricks",true); block(18,y,z,"minecraft:mossy_stone_bricks",true); }
+}
+for (num y=1; y <= 4; y=y+1) { for (num x=-2; x <= 2; x=x+1) { block(x,y,18,"minecraft:air",true); } }
+for (num x=-18; x <= 18; x=x+6) { for (num y=1; y <= 7; y=y+1) { block(x,y,-18,"minecraft:stone_bricks",true); block(x,y,18,"minecraft:stone_bricks",true); } }
+for (num z=-18; z <= 18; z=z+6) { for (num y=1; y <= 7; y=y+1) { block(-18,y,z,"minecraft:stone_bricks",true); block(18,y,z,"minecraft:stone_bricks",true); } }
+// Central processional path.
+for (num z=-17; z <= 17; z=z+1) { for (num x=-2; x <= 2; x=x+1) { block(x,1,z,"minecraft:polished_blackstone",true); } }
+// Sixteen family graves in four orderly rows.
+for (num row=-1; row <= 2; row=row+1) { for (num col=-2; col <= 1; col=col+1) {
+  num x=col*6-3;
+  num z=row*7-10;
+  for (num dx=-2; dx <= 2; dx=dx+1) { block(x+dx,1,z,"minecraft:stone_bricks",true); }
+  for (num y=2; y <= 3; y=y+1) { block(x,y,z,"minecraft:chiseled_stone_bricks",true); }
+  block(x,4,z,"minecraft:stone_brick_wall",true);
+} }
+// Two family mausoleums at the northern end.
+for (num side=-1; side <= 1; side=side+2) {
+  for (num x=-5; x <= 5; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(side*10+x,1,z-12,"minecraft:polished_andesite",true); } }
+  for (num y=2; y <= 7; y=y+1) {
+    for (num x=-5; x <= 5; x=x+1) { block(side*10+x,y,-16,"minecraft:stone_bricks",true); block(side*10+x,y,-8,"minecraft:stone_bricks",true); }
+    for (num z=-15; z <= -9; z=z+1) { block(side*10-5,y,z,"minecraft:stone_bricks",true); block(side*10+5,y,z,"minecraft:stone_bricks",true); }
+  }
+  for (num x=-5; x <= 5; x=x+1) { block(side*10+x,8,-16,"minecraft:dark_oak_planks",true); block(side*10+x,8,-8,"minecraft:dark_oak_planks",true); }
+}
+// Monumental anchor memorial at the centre.
+for (num y=2; y <= 12; y=y+1) { block(0,y,0,"minecraft:polished_blackstone",true); }
+for (num x=-6; x <= 6; x=x+1) { block(x,8,0,"minecraft:iron_chain",true); }
+for (num z=-5; z <= 5; z=z+1) { block(0,8,z,"minecraft:iron_chain",true); }
+for (num y=4; y <= 10; y=y+1) { block(-4,y,0,"minecraft:iron_bars",true); block(4,y,0,"minecraft:iron_bars",true); }
+block(0,13,0,"minecraft:sea_lantern",true);

@@ -1,0 +1,733 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_blackrose_lantern_city",
+    "name": "Blackrose Lantern City",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "blackrose_lantern_city:west",
+      "version": 1,
+      "chest": {
+        "name": "West Lantern Guild Chest",
+        "pos": [
+          -30,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-west-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-west-glass",
+          "item": "minecraft:glass",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-west-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Blackrose Lantern Guild",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:west:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-west-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-west-glass",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:glass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-west-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blackrose Lantern Guild"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:east",
+      "version": 1,
+      "chest": {
+        "name": "East Rose Apothecary Chest",
+        "pos": [
+          30,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-east-glass_bottle",
+          "item": "minecraft:glass_bottle",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-east-bone_meal",
+          "item": "minecraft:bone_meal",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-east-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:east:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-east-glass_bottle",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:glass_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-east-bone_meal",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:bone_meal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-east-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:coin",
+      "version": 1,
+      "chest": {
+        "name": "Market Coin Exchange Chest",
+        "pos": [
+          -30,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-coin-emerald",
+          "item": "minecraft:emerald",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-coin-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-coin-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Coin Exchange",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:coin:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-coin-emerald",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-coin-gold_ingot",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-coin-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Coin Exchange"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:artisan",
+      "version": 1,
+      "chest": {
+        "name": "Gothic Artisan Chest",
+        "pos": [
+          30,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-artisan-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-artisan-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-artisan-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Gothic Artisan",
+          "enchantments": [
+            {
+              "id": 15,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:artisan:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-artisan-iron_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-artisan-copper_ingot",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-artisan-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Gothic Artisan"
+                },
+                "ench": [
+                  {
+                    "id": "15s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:council",
+      "version": 1,
+      "chest": {
+        "name": "High Rose Council Chest",
+        "pos": [
+          0,
+          17,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-council-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-council-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "High Rose Council",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:council:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-council-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-council-book",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-council-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "High Rose Council"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:crypt",
+      "version": 1,
+      "chest": {
+        "name": "Secret Lantern Crypt Chest",
+        "pos": [
+          0,
+          -11,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-crypt-bone",
+          "item": "minecraft:bone",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-crypt-coal",
+          "item": "minecraft:coal",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-crypt-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Secret Lantern Crypt",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:crypt:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-crypt-bone",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-crypt-coal",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-crypt-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Secret Lantern Crypt"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackrose_lantern_city:treasury",
+      "version": 1,
+      "chest": {
+        "name": "Blackrose Treasury",
+        "pos": [
+          0,
+          -23,
+          14
+        ]
+      },
+      "entries": [
+        {
+          "id": "blackrose_lantern_city-treasury-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-treasury-ender_pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "blackrose_lantern_city-treasury-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Blackrose Treasury",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "blackrose_lantern_city:treasury:v1",
+        "Entries": [
+          {
+            "Id": "blackrose_lantern_city-treasury-amethyst_shard",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-treasury-ender_pearl",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:ender_pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "blackrose_lantern_city-treasury-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Blackrose Treasury"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "4s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

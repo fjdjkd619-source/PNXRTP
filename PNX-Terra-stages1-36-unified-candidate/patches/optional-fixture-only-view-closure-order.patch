@@ -1,0 +1,62 @@
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -1028,6 +1028,23 @@
+         }
+ 
+         candidates.sort(Candidate.COMPARATOR);
++        // Optional laboratory scheduler comparison. Reorders already-runnable requests only,
++        // never creates a target, permits a blocked stage, changes light/placement or widens a view.
++        if (Boolean.getBoolean("pnxterra.testOnly.ordinaryViewClosureOrder")
++                && diagnosticViewScoringConfirmed && boundedDemand && viewSources.size()==2) {
++            if (!Boolean.getBoolean("pnxterra.testOnly.exactR16WriteReach")) throw new IllegalStateException("unknown diagnostic footprint");
++            var preferred=new ArrayList<>(candidates);
++            preferred.sort(Comparator.comparingLong((Candidate c)->fixtureClosureScore(c.request(),viewSources))
++                    .thenComparing(Candidate.COMPARATOR).thenComparingLong(c->c.request().createdNanos));
++            var oldest=new ArrayList<>(candidates);
++            oldest.sort(Comparator.comparingLong((Candidate c)->c.request().createdNanos).thenComparing(Candidate.COMPARATOR));
++            int slots=Math.min(dispatchAllowance,candidates.size());
++            var ordered=fixtureInterleave(preferred,oldest,diagnosticDispatchOpportunities,slots);
++            diagnosticDispatchOpportunities+=slots; // count opportunities, not completions, across small refills
++            candidates.clear();candidates.addAll(ordered);
++            if(!diagnosticClosureAnnounced && slots>0){diagnosticClosureAnnounced=true;
++                log.info("TEST-ONLY NORMAL VIEW CLOSURE ORDER known radius 5 source + 1 light + 2 view; every eighth opportunity oldest eligible");}
++        }
+ 
+         int index = 0;
+         while (index < candidates.size() && dispatchAllowance > 0) {
+@@ -1406,6 +1423,35 @@
+ 
+     // Test build only. This patch is NOT applied by any release assembly. No fake Player,
+     // authentication, login, RegionSource, forced chunk target or network source is created.
++    private long diagnosticDispatchOpportunities; // single runScheduler consumer
++    private boolean diagnosticClosureAnnounced;
++    static long fixtureBandScore(int state,int x,int z,int cx,int cz){
++        // Diagnostic pair only: certified held pack reach 80 blocks = 5 chunks. No writes or reads are clipped.
++        long dist=Math.max(Math.abs((long)x-cx),Math.abs((long)z-cz));
++        if(state>=4 && dist<=3)return dist; // actual view targets and their 1-chunk light support
++        if(state<=2 && dist<=8)return 16+dist; // complete every required source direction, not just camera-forward
++        return Long.MAX_VALUE; // unchanged native distance/direction ordering within the rest
++    }
++    private long fixtureClosureScore(GenerationRequest request,List<ViewSource> sources){
++        long score=Long.MAX_VALUE;
++        for(var source:sources)score=Math.min(score,fixtureBandScore(request.state.getNativeId(),request.chunkX,request.chunkZ,source.chunkX(),source.chunkZ()));
++        return score;
++    }
++    static <T> List<T> fixtureInterleave(List<T> preferred,List<T> oldest,long opportunities,int slots){
++        if(preferred.size()!=oldest.size()||slots<0||slots>preferred.size())throw new IllegalArgumentException("invalid diagnostic queues");
++        var seen=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<T,Boolean>());
++        var ret=new ArrayList<T>(preferred.size());int a=0,b=0;
++        for(int i=0;i<slots;i++){
++            T next;
++            if(((opportunities+i)&7L)==7L){while(seen.contains(oldest.get(b)))b++;next=oldest.get(b++);}
++            else{while(seen.contains(preferred.get(a)))a++;next=preferred.get(a++);}
++            if(!seen.add(next))throw new IllegalStateException("duplicate dispatch");ret.add(next);
++        }
++        // Keep all generation requests. Non-selected entries remain scheduled, age is not reset.
++        for(T e:preferred)if(seen.add(e))ret.add(e);
++        if(ret.size()!=preferred.size())throw new IllegalArgumentException("non-unique diagnostic queue");
++        return ret;
++    }
+     private volatile boolean diagnosticViewScoringConfirmed;
+     private static final String DIAGNOSTIC_SCORING="pnxterra.testOnly.ordinaryViewPriority";
+     private synchronized void confirmOrdinaryPriorityFixture() {

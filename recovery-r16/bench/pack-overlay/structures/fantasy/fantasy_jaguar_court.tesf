@@ -1,0 +1,15 @@
+// R16 redesign: ceremonial jungle court with a 31x31 precinct,
+// stepped plaza, central sanctuary, four tall corner pillars and covered galleries.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:mossy_stone_bricks",true); } }
+for (num tier=0; tier < 4; tier=tier+1) {
+  num r=14-tier*3;
+  num y=1+tier*2;
+  for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { if ((x >= (0-r)) && (x <= r) && (z >= (0-r)) && (z <= r)) { block(x,y,z,"minecraft:stone_bricks",true); } } }
+}
+for (num x=-6; x <= 6; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,9,z,"minecraft:chiseled_stone_bricks",true); } }
+for (num y=10; y <= 18; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:mossy_stone_bricks",true); block(x,y,6,"minecraft:mossy_stone_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:mossy_stone_bricks",true); block(6,y,z,"minecraft:mossy_stone_bricks",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 20; y=y+1) { block(sx*12,y,sz*12,"minecraft:chiseled_stone_bricks",true); } block(sx*12,21,sz*12,"minecraft:sea_lantern",true); } }
+for (num x=-13; x <= 13; x=x+1) { block(x,8,-13,"minecraft:mossy_stone_bricks",true); block(x,8,13,"minecraft:mossy_stone_bricks",true); }

@@ -1,0 +1,83 @@
+{
+  "inputs": {
+    "coreSHA256": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "userPackTreeSHA256": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+    "seed": 20261227,
+    "jvmVisibleCPUs": 3,
+    "hostCgroupVerified": false,
+    "realPlayers": 0
+  },
+  "runs": {
+    "exact-stable-cold1": {
+      "inputAdapterSHA256": "581081cbcbb759951335afb5733dff28a4bc3dc114dec1080137f0f63c79f78b",
+      "childExit": 0,
+      "actualRunnerExit": 0,
+      "verdict": "FUNCTIONAL_ONLY_PASS",
+      "committedNonemptyPlacements": 98548,
+      "targetCount": 5,
+      "offlineVerifier": "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements",
+      "persistBegin": "2026-12-27T03:46:04Z",
+      "persistDone": "2026-12-27T03:50:33Z"
+    },
+    "exact-stable-cold2": {
+      "inputAdapterSHA256": "581081cbcbb759951335afb5733dff28a4bc3dc114dec1080137f0f63c79f78b",
+      "childExit": 0,
+      "actualRunnerExit": 0,
+      "verdict": "FUNCTIONAL_ONLY_PASS",
+      "committedNonemptyPlacements": 98548,
+      "targetCount": 5,
+      "offlineVerifier": "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements",
+      "persistBegin": "2026-12-27T03:50:57Z",
+      "persistDone": "2026-12-27T03:55:50Z"
+    },
+    "exact-marked-fresh": {
+      "inputAdapterSHA256": "fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf",
+      "childExit": 0,
+      "actualRunnerExit": 0,
+      "verdict": "FUNCTIONAL_ONLY_PASS",
+      "committedNonemptyPlacements": 98548,
+      "targetCount": 5,
+      "offlineVerifier": "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements",
+      "persistBegin": "2026-12-27T03:56:17Z",
+      "persistDone": "2026-12-27T04:00:43Z"
+    }
+  },
+  "sameArtifact": "Only the first two are the same v1 JAR and same immutable harness. WAL event interleaving differs, not the contents of any of the 221 source histories, 21 fully enclosed projections or five disk targets.",
+  "walSHA256v1": [
+    "b48c5c2a01fb2d94a28661dbdfc2c56afdebe0e2a55c009bf5e675f7e398a09c",
+    "7802f6f0e732841054081faa1199e4b636446cf1d32f6bd2b01a2b8fbd5dc2a3"
+  ],
+  "markedV2GuardControls": [
+    "PASS off by default without a marker",
+    "PASS refuses missing smoke mode",
+    "PASS refuses absent marker",
+    "PASS refuses copied marker from other absolute path",
+    "PASS refuses non-overworld",
+    "PASS refuses noncanonical height",
+    "PASS accepts exact disposable fixture with both opt-ins",
+    "PASS refuses symbolic-link marker even to matching contents"
+  ],
+  "nativeBeforeNativeStructures": [
+    [
+      "0, 0",
+      "196608",
+      "0",
+      "4633"
+    ],
+    [
+      "0, -1",
+      "196608",
+      "0",
+      "5324"
+    ],
+    [
+      "-1, 0",
+      "196608",
+      "0",
+      "5025"
+    ]
+  ],
+  "scope": "Three fresh dry/cave spawn chunks; water counts ZERO. Not a positive water/waterlogged test. No native vanilla structure population input or player edits in detached base. This changes generating semantics, has no backward-compatibility guarantee, does not certify target memory or real Bedrock. Combined with physical envelope opt-in only.",
+  "default": "Production mutable reads remain unchanged. Marked opt-in created only by --exact-r16 --diagnostic-stable-terrain on a new temporary smoke directory; no existing player worlds.",
+  "correctedCounts": "Older frozen JSON labels script_files_present_in_pack=169 incorrectly; it counted only fantasy scripts. The identified pack has 456 total scripts, 169 fantasy."
+}

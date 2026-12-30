@@ -1,0 +1,11 @@
+// R16 redesign: large snow labyrinth with 31x31 maze precinct,
+// repeated maze walls, four gate towers and a central sanctuary.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:snow_block",true); } }
+for (num x=-13; x <= 13; x=x+2) { for (num z=-13; z <= 13; z=z+2) { for (num y=1; y <= 5; y=y+1) { block(x,y,z,"minecraft:packed_ice",true); } } }
+for (num n=-13; n <= 13; n=n+1) { for (num y=1; y <= 5; y=y+1) { block(n,y,-13,"minecraft:packed_ice",true); block(n,y,13,"minecraft:packed_ice",true); block(-13,y,n,"minecraft:packed_ice",true); block(13,y,n,"minecraft:packed_ice",true); } }
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,1,z,"minecraft:blue_ice",true); } }
+for (num y=2; y <= 12; y=y+1) {
+  for (num x=-4; x <= 4; x=x+1) { block(x,y,-4,"minecraft:stone_bricks",true); block(x,y,4,"minecraft:stone_bricks",true); }
+  for (num z=-3; z <= 3; z=z+1) { block(-4,y,z,"minecraft:stone_bricks",true); block(4,y,z,"minecraft:stone_bricks",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 15; y=y+1) { block(sx*12,y,sz*12,"minecraft:packed_ice",true); } block(sx*12,16,sz*12,"minecraft:sea_lantern",true); } }

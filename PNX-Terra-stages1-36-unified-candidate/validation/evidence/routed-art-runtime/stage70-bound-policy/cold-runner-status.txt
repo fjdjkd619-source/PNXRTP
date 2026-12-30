@@ -1,0 +1,4 @@
+complete_seconds=43
+child_exit=0
+before_strict_exit=1
+after_strict_exit=1

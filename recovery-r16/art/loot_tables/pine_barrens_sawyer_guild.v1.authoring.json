@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_pine_barrens_sawyer_guild",
+    "name": "Pine Barrens Sawyer Guild",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "pine_barrens_sawyer_guild:sawyer",
+      "version": 1,
+      "chest": {
+        "name": "Sawyer Timber Chest",
+        "pos": [
+          -14,
+          3,
+          -3
+        ]
+      },
+      "entries": [
+        {
+          "id": "pine_barrens_sawyer_guild-sawyer-stick",
+          "item": "minecraft:stick",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-sawyer-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-sawyer-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Sawyer's Edge",
+          "enchantments": [
+            {
+              "id": 15,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pine_barrens_sawyer_guild:sawyer:v1",
+        "Entries": [
+          {
+            "Id": "pine_barrens_sawyer_guild-sawyer-stick",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:stick",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-sawyer-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-sawyer-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Sawyer's Edge"
+                },
+                "ench": [
+                  {
+                    "id": "15s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pine_barrens_sawyer_guild:joiner",
+      "version": 1,
+      "chest": {
+        "name": "Joiner's Hardware Chest",
+        "pos": [
+          14,
+          3,
+          -3
+        ]
+      },
+      "entries": [
+        {
+          "id": "pine_barrens_sawyer_guild-joiner-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-joiner-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-joiner-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pine_barrens_sawyer_guild:joiner:v1",
+        "Entries": [
+          {
+            "Id": "pine_barrens_sawyer_guild-joiner-copper_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-joiner-iron_ingot",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-joiner-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pine_barrens_sawyer_guild:survey",
+      "version": 1,
+      "chest": {
+        "name": "Upper Timber Survey Chest",
+        "pos": [
+          0,
+          14,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "pine_barrens_sawyer_guild-survey-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-survey-compass",
+          "item": "minecraft:compass",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-survey-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Timber Survey",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pine_barrens_sawyer_guild:survey:v1",
+        "Entries": [
+          {
+            "Id": "pine_barrens_sawyer_guild-survey-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-survey-compass",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-survey-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Timber Survey"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pine_barrens_sawyer_guild:locker",
+      "version": 1,
+      "chest": {
+        "name": "Hidden Master's Pattern Locker",
+        "pos": [
+          0,
+          3,
+          11
+        ]
+      },
+      "entries": [
+        {
+          "id": "pine_barrens_sawyer_guild-locker-book",
+          "item": "minecraft:book",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-locker-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "pine_barrens_sawyer_guild-locker-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Master Joiner's Pattern",
+          "enchantments": [
+            {
+              "id": 15,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "pine_barrens_sawyer_guild:locker:v1",
+        "Entries": [
+          {
+            "Id": "pine_barrens_sawyer_guild-locker-book",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-locker-gold_ingot",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "pine_barrens_sawyer_guild-locker-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Master Joiner's Pattern"
+                },
+                "ench": [
+                  {
+                    "id": "15s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

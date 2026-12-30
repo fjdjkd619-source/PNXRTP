@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_emerald_peacock_court",
+    "name": "Emerald Peacock Court",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "emerald_peacock_court:ambassador",
+      "version": 1,
+      "chest": {
+        "name": "The plume ambassador gifts",
+        "pos": [
+          -20,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "emerald_peacock_court-ambassador-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-ambassador-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-ambassador-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Plume Ambassador Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "emerald_peacock_court:ambassador:v1",
+        "Entries": [
+          {
+            "Id": "emerald_peacock_court-ambassador-emerald",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-ambassador-paper",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-ambassador-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Plume Ambassador Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "emerald_peacock_court:musicians",
+      "version": 1,
+      "chest": {
+        "name": "The peacock court musicians",
+        "pos": [
+          20,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "emerald_peacock_court-musicians-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-musicians-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-musicians-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "emerald_peacock_court:musicians:v1",
+        "Entries": [
+          {
+            "Id": "emerald_peacock_court-musicians-gold_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-musicians-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-musicians-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "emerald_peacock_court:throne",
+      "version": 1,
+      "chest": {
+        "name": "The high plume throne gift",
+        "pos": [
+          0,
+          15,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "emerald_peacock_court-throne-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-throne-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-throne-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "High Plume Oath",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "emerald_peacock_court:throne:v1",
+        "Entries": [
+          {
+            "Id": "emerald_peacock_court-throne-amethyst_shard",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-throne-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-throne-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "High Plume Oath"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "emerald_peacock_court:treasury",
+      "version": 1,
+      "chest": {
+        "name": "The hidden court treasury",
+        "pos": [
+          5,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "emerald_peacock_court-treasury-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-treasury-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "emerald_peacock_court-treasury-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Emerald Court Treasury",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "emerald_peacock_court:treasury:v1",
+        "Entries": [
+          {
+            "Id": "emerald_peacock_court-treasury-emerald",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-treasury-echo_shard",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "emerald_peacock_court-treasury-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Emerald Court Treasury"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

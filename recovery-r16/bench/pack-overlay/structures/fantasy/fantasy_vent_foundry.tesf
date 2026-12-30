@@ -1,0 +1,20 @@
+// R16 redesign: volcanic vent foundry with two furnace halls,
+// twin chimney stacks, basalt channels, loading court and control tower.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-12; z <= 12; z=z+1) { block(x,0,z,"minecraft:basalt",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 6; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(2+x),1,z,"minecraft:polished_blackstone",true); } }
+  for (num y=2; y <= 9; y=y+1) {
+    for (num x=0; x <= 6; x=x+1) { block(sx*(2+x),y,-5,"minecraft:polished_blackstone_bricks",true); block(sx*(2+x),y,5,"minecraft:polished_blackstone_bricks",true); }
+    for (num z=-4; z <= 4; z=z+1) { block(sx*2,y,z,"minecraft:polished_blackstone_bricks",true); block(sx*8,y,z,"minecraft:polished_blackstone_bricks",true); }
+  }
+  for (num y=10; y <= 18; y=y+1) { block(sx*5,y,0,"minecraft:basalt",true); }
+  block(sx*5,19,0,"minecraft:sea_lantern",true);
+}
+for (num x=-14; x <= 14; x=x+1) { block(x,1,0,"minecraft:magma_block",true); }
+for (num x=-5; x <= 5; x=x+1) { for (num z=7; z <= 12; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 7; y=y+1) {
+  for (num x=-5; x <= 5; x=x+1) { block(x,y,7,"minecraft:stone_bricks",true); block(x,y,12,"minecraft:stone_bricks",true); }
+  for (num z=8; z <= 11; z=z+1) { block(-5,y,z,"minecraft:stone_bricks",true); block(5,y,z,"minecraft:stone_bricks",true); }
+}
+for (num y=1; y <= 14; y=y+1) { block(12,y,8,"minecraft:basalt",true); block(15,y,8,"minecraft:basalt",true); block(12,y,11,"minecraft:basalt",true); block(15,y,11,"minecraft:basalt",true); }
+for (num x=12; x <= 15; x=x+1) { for (num z=8; z <= 11; z=z+1) { block(x,15,z,"minecraft:polished_blackstone",true); } }

@@ -1,0 +1,18 @@
+{
+  "scope": "separate thirteen guarded roots not active",
+  "base": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "twelve": "a46176e78e7475d4bed50d717c657580b265bdf92539cb29b94cd4405aa02f2e",
+  "prism": "ec4b2de341a1141c3ae5225938b22f4b324d9a0fd4d17e1c1ef83e7da13f7d6d",
+  "candidate": "99d4e066b8d0bfe28f3083c506244297da51b809200a9105fedf6523694d495a",
+  "files": 1596,
+  "exact_deltas": [
+    "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml",
+    "features/fantasy/prism_engines.yml",
+    "structures/fantasy/fantasy_prism_engine.tesf"
+  ],
+  "changed_sha256": {
+    "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml": "89ee1275fe8b55920848800ebc93a4e1ccef6512c01d03f15e9b220f76ba8115",
+    "features/fantasy/prism_engines.yml": "e6bf3a63edb065f7ce4e75d68d8424ef7ce4fe016594ca0262fcbfa855175e37",
+    "structures/fantasy/fantasy_prism_engine.tesf": "cda5a5b9b972c4124167c176fc6c7e52937f14b2f113b0f19d0be25433baaaee"
+  }
+}

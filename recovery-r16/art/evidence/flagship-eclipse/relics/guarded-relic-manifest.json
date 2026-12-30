@@ -1,0 +1,13 @@
+{
+  "scope": "separate native enchanted/named Eclipse loot candidate, no active pack or client claim",
+  "guarded": true,
+  "base": "a3e7627c7ccb70b4361246176492ae97402acdc27c11dafad18131edb288c145",
+  "candidate": "9dcea0269cdf1f36293d1d5bea08104a3ea390cd9fbc131e30f8cff8b73a0c33",
+  "files": 1591,
+  "delta": [
+    "structures/fantasy/fantasy_sky_burial.tesf"
+  ],
+  "script_sha256": "cd375c9ebf9f9fc02e6389b20307a1a47d91ea16a02758a24a1f862c5529c136",
+  "relic_count": 3,
+  "native_enchanted_weapons": 2
+}

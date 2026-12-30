@@ -1,0 +1,252 @@
+package org.powernukkitx.terra.validation;
+
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.concurrent.*;
+import org.powernukkitx.block.BlockState;
+import org.powernukkitx.level.DimensionData;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.format.Chunk;
+import org.powernukkitx.level.format.IChunk;
+import org.powernukkitx.level.format.leveldb.LevelDBProvider;
+import org.powernukkitx.level.generator.ChunkGenerationState;
+import org.powernukkitx.level.generator.Normal;
+import org.powernukkitx.level.util.LevelDBKeyUtil;
+import org.powernukkitx.plugin.PluginBase;
+import org.powernukkitx.registry.Registries;
+import org.powernukkitx.terra.crosschunk.finalize.*;
+import org.powernukkitx.terra.crosschunk.journal.*;
+import org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec;
+import org.powernukkitx.terra.crosschunk.physics.*;
+import org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime;
+
+/** Actual registered Normal native generator, real Core generation tasks and
+ * actual afterLighting / afterChunkStorageComplete finalizer hooks.
+ * The controlled dry pool is authored only for four test coordinates.
+ * No COMPLETE reentry, fake status, individual fallback, or player. */
+public final class NativeActualStorageGroupHookProbe extends PluginBase {
+    static final List<ChunkPos> OWNERS=NativeFencedInitialPhysicsGroupProbe.OWNERS;
+    static final List<ChunkPos> REQUESTED=NativeFencedInitialPhysicsGroupProbe.REQUESTED;
+    static final boolean BOUNDARY_MODE=Boolean.getBoolean("pnxterra.privategroup.boundaryHookTest");
+    static final boolean MUTATE_BOUNDARY=Boolean.getBoolean("pnxterra.privategroup.boundaryMutationTest");
+    static final boolean RECEIPT_ONLY=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptOnlyTest");
+    static final boolean RECEIPT_MUTATION=Boolean.getBoolean("pnxterra.privategroup.boundaryReceiptMutationTest");
+    static final Set<ChunkPos> BOUNDARY=boundary();
+    static final List<ChunkPos> ALL=all();
+    static Set<ChunkPos> boundary(){var out=new TreeSet<ChunkPos>();if(BOUNDARY_MODE){for(var p:OWNERS)out.addAll(List.of(new ChunkPos(p.x()-1,p.z()),new ChunkPos(p.x()+1,p.z()),new ChunkPos(p.x(),p.z()-1),new ChunkPos(p.x(),p.z()+1)));out.removeAll(OWNERS);}return Set.copyOf(out);}
+    static List<ChunkPos> all(){var out=new TreeSet<>(OWNERS);out.addAll(BOUNDARY);return List.copyOf(out);}
+    static final String PROJECTION="pnxterra:projection-v1";
+    static void yes(boolean v,String m){if(!v)throw new AssertionError(m);}
+    private static String hash(Chunk c,boolean predict,boolean raw)throws Exception{
+        var h=MessageDigest.getInstance("SHA-256");h.update("pnxterra-group-native-terrain-v1\0".getBytes(StandardCharsets.US_ASCII));
+        var memo=new IdentityHashMap<BlockState,byte[]>();var ints=ByteBuffer.allocate(20);
+        var db=((LevelDBProvider)c.getProvider()).getStorage().getDb();
+        try(var snapshot=db.getSnapshot()){
+            var read=new org.iq80.leveldb.ReadOptions().verifyChecksums(true).snapshot(snapshot);
+            for(int sy=-4;sy<=19;sy++){
+                var section=raw?NativeFencedInitialPhysicsGroupProbe.decode(db.get(LevelDBKeyUtil.CHUNK_SECTION_PREFIX.getKey(c.getX(),c.getZ(),sy),read),sy):null;
+                for(int ly=0;ly<16;ly++)for(int z=0;z<16;z++)for(int x=0;x<16;x++)for(int layer=0;layer<2;layer++){
+                    int wx=c.getX()*16+x,wz=c.getZ()*16+z,y=sy*16+ly;
+                    var state=raw?(section==null?org.powernukkitx.block.BlockAir.STATE:section.getBlockState(x,ly,z,layer)):c.getBlockState(x,y,z,layer);
+                    if(predict&&NativeFencedInitialPhysicsGroupProbe.pool(wx,y,wz)){
+                        yes(state.equals(NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,false)),"independent pool baseline mismatch "+wx+","+y+","+wz);
+                        state=NativeFencedInitialPhysicsGroupProbe.expected(wx,y,wz,layer,true);
+                    }
+                    byte[] canonical=memo.get(state);if(canonical==null){canonical=PnxBlockStateCodec.encode(state);memo.put(state,canonical);}
+                    ints.clear();ints.putInt(wx).putInt(y).putInt(wz).putInt(layer).putInt(canonical.length);
+                    h.update(ints.array());h.update(canonical);
+                }
+            }
+        }
+        return HexFormat.of().formatHex(h.digest());
+    }
+    public static final class HookGenerator extends Normal {
+        volatile PnxGenerationJournalRuntime runtime;
+        final Set<ChunkPos> storageCallbacks=ConcurrentHashMap.newKeySet();
+        final Set<ChunkPos> lightingCallbacks=ConcurrentHashMap.newKeySet();
+        final Set<ChunkPos> lightingReuse=ConcurrentHashMap.newKeySet();
+        final Map<ChunkPos,String> boundaryBaseline=new ConcurrentHashMap<>();
+        public HookGenerator(DimensionData data,Map<String,Object> options){super(data,options);}
+        @Override public String getName(){return "warmgroupfixture";}
+        @Override public boolean usesBoundedGenerationDemand(){return true;}
+        @Override public boolean requiresDurableChunkPublication(){return true;}
+        @Override public CompletableFuture<Void> afterInitialLighting(IChunk chunk){
+            var p=new ChunkPos(chunk.getX(),chunk.getZ());if(!ALL.contains(p))return CompletableFuture.completedFuture(null);
+            try{
+                yes(runtime!=null,"actual initial lighting fixture runtime");
+                // Hydrated DONE chunks intentionally revisit CFRD/lighting in
+                // current Core. Do NOT re-author the diagnostic pool when the
+                // actual durable current WAL projection is already acknowledged.
+                if(chunk.getExtraData().contains(PROJECTION)){
+                    String prior=chunk.getExtraData().getString(PROJECTION);
+                    if(runtime.journal().isChunkApplied(runtime.worldKey(),p,prior)){
+                        yes(lightingReuse.add(p),"duplicate cold ACK reuse");
+                        return PnxCrossChunkFinalizer.afterLighting(runtime,level,chunk);
+                    }
+                }
+                yes(lightingCallbacks.add(p),"actual initial lighting fixture owner");
+                // The normal terrain and all native generation stages ran
+                // normally. Author the isolated dry pool only in this test
+                // post-initial-lighting hook; no claim about client lighting.
+                for(int x=NativeFencedInitialPhysicsGroupProbe.LOW_X;x<=NativeFencedInitialPhysicsGroupProbe.HIGH_X;x++)
+                    for(int z=NativeFencedInitialPhysicsGroupProbe.LOW_Z;z<=NativeFencedInitialPhysicsGroupProbe.HIGH_Z;z++){
+                        if((x>>4)!=p.x()||(z>>4)!=p.z())continue;
+                        for(int y=NativeFencedInitialPhysicsGroupProbe.FLOOR;y<=NativeFencedInitialPhysicsGroupProbe.TOP;y++)
+                            for(int l=0;l<=1;l++)chunk.setBlockState(x&15,y,z&15,NativeFencedInitialPhysicsGroupProbe.expected(x,y,z,l,false),l);
+                    }
+                String digest=runtime.journal().placementDigestFor(p);
+                chunk.getExtraData().putString(PROJECTION,digest);
+                return PnxCrossChunkFinalizer.afterLighting(runtime,level,chunk);
+            }catch(Throwable failure){return CompletableFuture.failedFuture(failure);}
+        }
+        @Override public CompletableFuture<Void> afterChunkStorageComplete(IChunk chunk){
+            var p=new ChunkPos(chunk.getX(),chunk.getZ());
+            if(!ALL.contains(p))return CompletableFuture.completedFuture(null);
+            yes(runtime!=null&&storageCallbacks.add(p),"actual single storage COMPLETE callback");
+            var c=(Chunk)chunk;
+            yes(c.isGenerationComplete()&&c.isGenerationPublicationPending()&&!c.isAvailable(),"Core storage COMPLETE prematurely visible");
+            if(BOUNDARY.contains(p))try{
+                String digest=chunk.getExtraData().getString(PROJECTION);
+                if(!runtime.journal().isChunkApplied(runtime.worldKey(),p,digest))
+                    yes(boundaryBaseline.putIfAbsent(p,hash(c,false,false))==null,"duplicate frontier baseline");
+            }catch(Exception failure){return CompletableFuture.failedFuture(failure);}
+            return PnxCrossChunkFinalizer.publishAfterStorageComplete(runtime,level,chunk);
+        }
+    }
+    @Override public void onLoad(){
+        try{
+            yes(Boolean.getBoolean("pnxterra.privategroup.nativeHookTest")&&Files.readString(Path.of(".pnxterra-private-group-fixture"))
+                    .equals("private-group-fixture-v1\n"+Path.of("").toRealPath()+"\n"),"marked native hook fixture");
+            Registries.GENERATOR.register("warmgroupfixture",HookGenerator.class);
+        }catch(Exception failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    }
+    @Override public void onEnable(){getServer().getScheduler().scheduleDelayedTask(this,()->{
+        try{
+            Level level=getServer().getDefaultLevel();yes(level.getGenerator() instanceof HookGenerator,"registered actual Normal fixture generator");
+            var gen=(HookGenerator)level.getGenerator();
+            gen.runtime=PnxGenerationJournalRuntime.open(Path.of("fixture-wal"),level,0);
+            boolean cold=System.getProperty("pnxterra.privategroup.mode","").equals("actual-hook-cold");
+            if(cold){if(RECEIPT_ONLY)coldReceipt(level,gen);else cold(level,gen);return;}
+            var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+            for(var p:ALL){
+                if(BOUNDARY.contains(p)){j.appendAnchorStarted(world,p);j.appendAnchorCompleted(world,p);continue;}
+                var roots=NativeFencedInitialPhysicsGroupProbe.ROOTS.stream().filter(r->r.chunk().equals(p)).toList();var r=roots.getFirst();
+                // WAL contains the real winning air cell immediately beneath the
+                // authored column and its actual physics root, no fake digest.
+                var record=new PlacementRecord(new PlacementKey(world,20261228,p,"private_group_fixture","dry_pool",r.x(),r.y(),r.z(),0,1),
+                        List.of(new BlockWrite(r.x(),r.y(),r.z(),0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),roots);
+                j.appendAnchorStarted(world,p);j.appendPlacement(record);j.appendAnchorCompleted(world,p);
+            }
+            FixtureWarmGroupPublication.install(level,gen.runtime,REQUESTED,OWNERS,BOUNDARY,exact->{
+                var expected=new TreeMap<ChunkPos,String>();
+                for(var e:exact.entrySet())expected.put(e.getKey(),hash(e.getValue(),!RECEIPT_ONLY,false));
+                yes(gen.boundaryBaseline.keySet().equals(BOUNDARY),"native frontier actual storage callbacks missing");var allExpected=new TreeMap<>(expected);allExpected.putAll(gen.boundaryBaseline);
+                StringBuilder rows=new StringBuilder();for(var e:allExpected.entrySet())rows.append(e.getKey().x()).append('\t').append(e.getKey().z()).append('\t').append(e.getValue()).append('\n');
+                Files.writeString(Path.of("independent-final.tsv"),rows,StandardOpenOption.CREATE_NEW);
+                if(MUTATE_BOUNDARY){
+                    var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","boundary_mutation",x,80,z,0,2),
+                            List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));
+                }
+                return expected;
+            });
+            // Only request the central COMPLETE. Actual storage callback must
+            // drive the other three without waiting on this public future.
+            var p=REQUESTED.getFirst();
+            level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE).whenComplete((c,failure)->{
+                if(failure!=null){
+                    if(MUTATE_BOUNDARY){getServer().getScheduler().scheduleTask(this,()->{
+                        try{
+                            yes(j.stats().appliedChunkCount()==0,"changed frontier caused native ACK");
+                            for(var q:ALL){var raw=level.getPhysicalChunkIfLoaded(q.x(),q.z());if(raw instanceof Chunk ch)yes(!ch.hasPersistentGenerationPublicationHold()&&!ch.hasWarmGenerationCheckpointPin()&&!ch.getExtraData().contains(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY)&&!ch.isAvailable(),"changed boundary entered native hold or publication "+q);}
+                            String reason=failure.toString();for(Throwable cause=failure.getCause();cause!=null;cause=cause.getCause())reason+=" "+cause;
+                            yes(reason.contains("Boundary WAL projection changed")||reason.contains("Boundary WAL changed"),"unexpected failure: "+reason);
+                            getLogger().info("ACTUAL_GROUP_HOOK_BOUNDARY_MUTATION_REFUSED owners=4 boundary=8 ACK=0 no held native state");
+                        }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                    });return;}
+                    getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);return;
+                }
+                getServer().getScheduler().scheduleTask(this,()->{
+                    try{yes(!MUTATE_BOUNDARY,"changed boundary accepted");verifyPublished(level,gen,false);}
+                    catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+                });
+            });
+        }catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+    },20);}
+    void coldReceipt(Level level,HookGenerator gen){
+        var futures=OWNERS.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{
+                yes(error!=null&&futures.stream().allMatch(CompletableFuture::isCompletedExceptionally),"V4 held owner escaped public COMPLETE");
+                var lines=Files.readAllLines(Path.of("boundary-pending-proof.tsv"));var expected=InitialPhysicsGroupReceipt.decode(lines.getFirst());
+                yes(expected.hasBoundaryProjections()&&expected.phase()==InitialPhysicsGroupReceipt.Phase.PENDING&&lines.size()==5,"independent V4 receipt checkpoint");
+                var ticks=new TreeMap<ChunkPos,NativeFrozenTickCheckpoint.Proof>();for(var row:lines.subList(1,lines.size())){
+                    var t=row.split("\t");yes(t.length==10,"exact independent tick proof row");var p=new ChunkPos(Integer.parseInt(t[0]),Integer.parseInt(t[1]));
+                    ticks.put(p,new NativeFrozenTickCheckpoint.Proof(new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[2]),Long.parseLong(t[3]),t[4],t[5]),new NativeFrozenTickCheckpoint.QueueProof(Integer.parseInt(t[6]),Long.parseLong(t[7]),t[8],t[9])));
+                }
+                var physical=new TreeMap<ChunkPos,Chunk>();var nativeInputs=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var wal=new TreeMap<ChunkPos,InitialPhysicsOwnerClosure.Projection>();var j=gen.runtime.journal();var world=gen.runtime.worldKey();
+                if(RECEIPT_MUTATION){var q=new TreeSet<>(BOUNDARY).getFirst();int x=q.x()*16+8,z=q.z()*16+8;
+                    j.appendPlacement(new PlacementRecord(new PlacementKey(world,20261228,q,"private_group_fixture","cold_boundary_mutation",x,80,z,0,2),List.of(new BlockWrite(x,80,z,0,PnxBlockStateCodec.encode(org.powernukkitx.block.BlockAir.STATE))),List.of(),List.of()));}
+                ColdBoundaryWalEvidence.Proof sourceProof=null;
+                if(RECEIPT_MUTATION){try{ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,0);throw new AssertionError("changed V4 cold source proof accepted");}
+                    catch(IllegalStateException|IOException refusal){yes(refusal.getMessage().contains("boundary differs")||refusal.getMessage().contains("closure")||refusal.getMessage().contains("projection or ACK"),"unexpected source proof refusal "+refusal);}}
+                else {sourceProof=ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,0);yes(sourceProof.projections().keySet().equals(Set.copyOf(ALL))&&sourceProof.sourceAnchors().size()==ALL.size(),"complete native fixture source envelope");}
+                // Actual marked generator fixture uses one explicitly completed
+                // source per target (reach zero). The same receipt cannot
+                // certify the real R16 reach256 or even missing reach16 donors.
+                try{ColdBoundaryWalEvidence.readPending(j,expected,world,REQUESTED,16);throw new AssertionError("incomplete wider source radius accepted");}
+                catch(IOException refusal){yes(refusal.getMessage().contains("Incomplete required source anchor"),"unexpected wider source refusal "+refusal);}
+                for(var p:ALL){var records=j.placementsFor(p);var digest=PlacementDigest.compute(records,p);yes(digest.equals(j.placementDigestFor(p))&&j.isAnchorCompleted(world,p)&&!j.isChunkApplied(world,p,digest),"cold WAL envelope differs "+p);wal.put(p,new InitialPhysicsOwnerClosure.Projection(p,digest,PlacementProjection.resolvePhysics(records,p)));}
+                for(var p:OWNERS){
+                    var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());yes(c!=null&&c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"actual V4 physical hold missing "+p);
+                    var baseline=expected.members().stream().filter(m->m.target().equals(p)).findFirst().orElseThrow().projectionSha256();
+                    yes(hash(c,false,true).equals(baseline)&&hash(c,false,false).equals(baseline),"V4 raw and hydrated baseline differed "+p);
+                    physical.put(p,c);nativeInputs.put(p,new InitialPhysicsOwnerClosure.Projection(p,baseline,wal.get(p).intents()));
+                }
+                if(RECEIPT_MUTATION){
+                    try{expected.verifyInputsWithBoundary(world,REQUESTED,nativeInputs,wal);throw new AssertionError("changed cold V4 frontier accepted");}
+                    catch(IllegalStateException refusal){yes(refusal.getMessage().contains("independently revalidated owner/boundary"),"unexpected V4 boundary refusal "+refusal);}
+                }else expected.verifyInputsWithBoundary(world,REQUESTED,nativeInputs,wal);
+                yes(NativeFrozenTickCheckpoint.verifyColdBound(level,physical,expected,ticks).equals(ticks),"raw V4 receipt, hold or native queue mismatched");
+                if(sourceProof!=null){yes(sourceProof.projections().equals(wal),"independent source envelope and actual WAL read differ");ColdBoundaryWalEvidence.verifyAgain(j,sourceProof);System.out.printf("ACTUAL_V4_COLD_COMPLETE_SOURCE_ENVELOPE reach=0 targets=%d anchors=%d wider16 refused%n",ALL.size(),sourceProof.sourceAnchors().size());}
+                try{WalBoundColdPendingPreflight.verify(level,expected,REQUESTED,physical,ticks,j);throw new AssertionError("legacy v3 bridge admitted V4");}
+                catch(IllegalStateException refusal){yes(refusal.getMessage().contains("V4 requires"),"unexpected old bridge refusal "+refusal);}
+                yes(j.stats().appliedChunkCount()==0,"V4 observation manufactured ACK");
+                for(var c:physical.values())yes(c.hasPersistentGenerationPublicationHold()&&!c.isAvailable()&&!c.isInitiated(),"V4 read-only proof released native owner");
+                getLogger().info((RECEIPT_MUTATION?"ACTUAL_V4_BOUNDARY_CHANGED_REFUSED":"ACTUAL_V4_BOUNDARY_PENDING_COLD_PASS")+" owners=4 boundary=8 rawCells=786432 ACK=0 V3 refusal no native mutation");
+            }catch(Throwable bad){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",bad);}
+        }));
+    }
+    void cold(Level level,HookGenerator gen){
+        var futures=ALL.stream().map(p->level.requestChunkGenerationToState(p.x(),p.z(),ChunkGenerationState.COMPLETE)).toList();
+        CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).whenComplete((nil,error)->getServer().getScheduler().scheduleTask(this,()->{
+            try{if(error!=null)throw new IllegalStateException(error);verifyPublished(level,gen,true);}
+            catch(Throwable failure){getLogger().error("PRIVATE_GROUP_PROBE_FAILURE",failure);}
+        }));
+    }
+    void verifyPublished(Level level,HookGenerator gen,boolean cold)throws Exception{
+        var expected=new TreeMap<ChunkPos,String>();for(String row:Files.readAllLines(Path.of("independent-final.tsv"))){var f=row.split("\t");expected.put(new ChunkPos(Integer.parseInt(f[0]),Integer.parseInt(f[1])),f[2]);}
+        var j=gen.runtime.journal();var digests=new TreeMap<ChunkPos,String>();int liveEqual=0;
+        for(var p:ALL){
+            var c=(Chunk)level.getPhysicalChunkIfLoaded(p.x(),p.z());
+            yes(c!=null&&c.isAvailable()&&!c.isGenerationPublicationPending()&&!c.hasPersistentGenerationPublicationHold(),"actual Core published exact four owners");
+            var digest=j.placementDigestFor(p);digests.put(p,digest);
+            yes(j.isChunkApplied(gen.runtime.worldKey(),p,digest)&&gen.runtime.getPendingFinalization(p)==null,"actual durable WAL before Core publication");
+            yes(hash(c,false,true).equals(expected.get(p)),"actual raw native final terrain mismatch "+p);
+            if(hash(c,false,false).equals(expected.get(p)))liveEqual++;
+            if(OWNERS.contains(p)){
+                var receipt=InitialPhysicsGroupReceipt.decode(c.getExtraData().getString(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY));
+                receipt.verifyWalProjections(OWNERS.stream().collect(java.util.stream.Collectors.toMap(q->q,q->{try{return j.placementDigestFor(q);}catch(IOException ex){throw new java.io.UncheckedIOException(ex);}})));
+            }else yes(!c.getExtraData().contains(InitialPhysicsGroupReceipt.EXTRA_DATA_KEY),"read-only frontier incorrectly included in native group receipt");
+        }
+        yes(j.stats().appliedChunkCount()==ALL.size(),"exact actual ACK count");
+        if(!cold)yes(gen.storageCallbacks.equals(Set.copyOf(ALL))&&gen.lightingCallbacks.equals(Set.copyOf(ALL)),"actual four Core hooks");
+        else yes(gen.storageCallbacks.equals(Set.copyOf(ALL))&&gen.lightingCallbacks.isEmpty()&&gen.lightingReuse.equals(Set.copyOf(ALL)),"cold re-authored acknowledged chunks or missed actual no-op hook");
+        yes(liveEqual==ALL.size(),"actual live terrain differs from independently expected final before fixture completion");
+        getLogger().info((cold?"ACTUAL_GROUP_HOOK_COLD_PASS":"ACTUAL_GROUP_HOOK_CORE_PUBLICATION_PASS")+" owners=4 boundary="+BOUNDARY.size()+" rawCells="+(ALL.size()*196608L)+" liveEqual="+liveEqual+"/"+ALL.size()+" ACK="+ALL.size()+" no reentry");
+    }
+}

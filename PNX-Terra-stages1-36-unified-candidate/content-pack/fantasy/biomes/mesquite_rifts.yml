@@ -1,0 +1,26 @@
+id: MESQUITE_RIFTS
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID
+  - EQ_CRACKED_FLATS
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:MESQUITE_RIFTS
+vanilla: minecraft:savanna
+
+tags:
+  - ANCIENT_CAVES
+  - USE_DESERT_RIVER
+
+palette:
+  - XERIC: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - DEAD_BUSHES
+    - CACTUS_SPARSE
+  trees:
+    - MESQUITE_TREES
+    - DEAD_TREES_SPARSE

@@ -1,0 +1,1 @@
+06:46:09 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_WRITE_PASS chests=6 stacks=18 spawners=2 namedRelics=4 enchantedRelics=3

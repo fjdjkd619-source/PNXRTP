@@ -1,0 +1,39 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index dbe521d..373804f 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -3627,6 +3627,22 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         @ApiStatus.Internal
+         public void commitSettled(OwnedNormalUpdateBatch batch,SettlementCheckpoint beforeStorage,
+                 SettlementCheckpoint afterDurableReadback)throws Exception{
++            commitSettledInternal(batch,beforeStorage,null,afterDurableReadback);
++        }
++
++        /** Two durable native commits for a cross-store protocol. Keep the
++         * persistent hold while the independently verified external durable
++         * acknowledgement runs. A crash or failure before that acknowledgement
++         * leaves every owner quarantined on disk, even with SETTLED metadata.
++         * The caller still needs a distinct recovery proof for SETTLED+hold.
++         */
++        @ApiStatus.Internal
++        public void commitSettledWithHeldCheckpoint(OwnedNormalUpdateBatch batch,SettlementCheckpoint beforeStorage,
++                SettlementCheckpoint acknowledgeHeldCheckpoint, SettlementCheckpoint afterDurableReadback)throws Exception{
++            commitSettledInternal(batch,beforeStorage,Objects.requireNonNull(acknowledgeHeldCheckpoint),afterDurableReadback);
++        }
++        private void commitSettledInternal(OwnedNormalUpdateBatch batch,SettlementCheckpoint beforeStorage,
++                SettlementCheckpoint acknowledgeHeldCheckpoint,SettlementCheckpoint afterDurableReadback)throws Exception{
+             requireThread();
+             if(settling||durableReleased||level.coldGenerationAccess.get()!=null)
+                 throw new IllegalStateException("Invalid cold settlement reentry");
+@@ -3638,6 +3654,11 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+             try{
+                 beforeStorage.run();
+                 requireNativeSettlement(batch);
++                if(acknowledgeHeldCheckpoint!=null){
++                    provider.getStorage().writePrivateGenerationGroupDurable(List.copyOf(owners.values()));
++                    acknowledgeHeldCheckpoint.run();
++                    requireNativeSettlement(batch);
++                }
+                 provider.getStorage().writePrivateGenerationGroupDurableAndReleaseHold(List.copyOf(owners.values()),hold);
+                 durableReleased=true;
+                 afterDurableReadback.run();

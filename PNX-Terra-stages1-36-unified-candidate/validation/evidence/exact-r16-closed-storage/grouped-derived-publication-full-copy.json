@@ -1,0 +1,30 @@
+{
+  "scope": "Offline isolated rebuild of a disposable byte-identical copy; no target host or live deployment. Package-private experiment only; normal server constructor and authoritative WAL/LevelDB sync policy unchanged. No actual power failure, ENOSPC, or interrupted compaction marker in this full test.",
+  "wal": {
+    "bytes": 31575345,
+    "sha256": "15ca7eba3d6ad28bf0893c32968733112fc3699c52f00aed6e98ecdbffbc598a",
+    "frames": 99788,
+    "nonemptyPlacementRecords": 99341,
+    "sourceStarts": 221,
+    "sourceCompletions": 221,
+    "targetReceipts": 5
+  },
+  "actualCandidateMeasurements": [
+    "PASS grouped fixture 99788 events,99341 placements,221 anchors,5 applied and five independently known target digests; totalOpenMillis=30206 rawReplayMillis=27795",
+    "PASS original and derived-index candidate copy retained exact authoritative WAL 15ca7eba3d6ad28bf0893c32968733112fc3699c52f00aed6e98ecdbffbc598a"
+  ],
+  "ordinaryPriorSeparateColdReplayMillis": [
+    197632,
+    195584
+  ],
+  "timingScope": "Grouped private constructor on copied full WAL: 27795ms raw replay; 30206ms total including final force, publication and opening ordinary index handle. Ordinary public runtime values are two separate prior runs, not identical process stress or target hardware.",
+  "finalDerivedShardsAgainstOrdinary": {
+    "sourceShards": 4797,
+    "candidateShards": 4797,
+    "sourceBytes": 40884969,
+    "candidateBytes": 40884969,
+    "sourceTree": "3ac4a0cba3a49460746a5b93405f63764b453408898e2309b17938195a54c51b",
+    "allShardPathsAndBytesMatch": true
+  },
+  "controls": "Companion small-fixture evidence covers JFR force counts, real mid-rebuild SIGKILLs, observer-injected IOExceptions and live append; do not extend those specific fault outcomes to this larger fixture."
+}

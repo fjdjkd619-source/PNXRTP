@@ -1,0 +1,115 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -438,6 +438,7 @@
+         }
+     };
+     private final Queue<QueuedUpdate> normalUpdateQueue = new ConcurrentLinkedDeque<>();
++    private final ThreadLocal<OwnedNormalUpdateBatch> ownedNormalEffect = new ThreadLocal<>();
+     private record ChunkSendRequest(Player player, ClientBlobCacheManager.TransferBatch cacheTransferBatch) {
+     }
+ 
+@@ -3247,6 +3248,32 @@
+     }
+ 
+     public void updateAround(Vector3 pos) {
++        OwnedNormalUpdateBatch scoped=ownedNormalEffect.get();
++        if(scoped!=null){
++            // Preserve explicit causality through synchronous native updates
++            // only. Revalidate each exact retained subject before any lookup.
++            try {
++                List<QueuedUpdate> descendants=new ArrayList<>(12);
++                for(BlockFace face:BlockFace.getValues()){
++                    int x=Math.addExact(pos.getFloorX(),face.getXOffset());
++                    int y=Math.addExact(pos.getFloorY(),face.getYOffset());
++                    int z=Math.addExact(pos.getFloorZ(),face.getZOffset());
++                    if(!isYInRange(y))continue;
++                    requireOwnedSubject(scoped,x,z);
++                    descendants.add(new QueuedUpdate(getBlock(x,y,z,0,false),face,scoped,true));
++                    if(getBlockState(x,y,z,1,false)!=BlockAir.STATE)
++                        descendants.add(new QueuedUpdate(getBlock(x,y,z,1,false),face,scoped,true));
++                }
++                if(!descendants.isEmpty()){
++                    scoped.reserveCausal(descendants.size());
++                    normalUpdateQueue.addAll(descendants);
++                }
++            } catch(RuntimeException|Error failure){
++                scoped.fail(failure);
++                throw failure;
++            }
++            return;
++        }
+         Block block = getBlock(pos);
+         for (BlockFace face : BlockFace.getValues()) {
+             final Block side = block.getSideAtLayer(0, face);
+@@ -3305,6 +3332,14 @@
+             throw new IllegalStateException("Normal update subject lacks its retained complete chunk");
+     }
+ 
++    private void requireOwnedSubject(OwnedNormalUpdateBatch owner,int x,int z){
++        long hash=chunkHash(x>>4,z>>4);
++        IChunk expected=owner.expectedChunk(hash);
++        if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
++                ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
++            throw new IllegalStateException("Owned synchronous cascade escaped exact retained owners");
++    }
++
+     private void processOwnedNormalUpdate(QueuedUpdate queued) {
+         var owner=queued.owner;
+         try {
+@@ -3315,22 +3350,26 @@
+             if(expected==null||getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
+                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+                 throw new IllegalStateException("Owned normal update lost exact retained chunk");
+-            if(!owner.beginEffect())return;
++            if(queued.causal?!owner.beginCausalEffect():!owner.beginEffect())return;
+             if(getChunkIfLoaded(x>>4,z>>4)!=expected||!expected.isLoaded()||!expected.isInitiated()
+                     ||expected.getGenerationState()!=ChunkGenerationState.COMPLETE||!isChunkInUse(hash))
+                 throw new IllegalStateException("Owned normal update lost exact retained chunk during callback");
+-            Block block=getBlock(x,y,z,subject.layer(),false);
+-            boolean cancelled=false;
+-            if(!BlockUpdateEvent.getHandlers().isEmpty()){
+-                BlockUpdateEvent event=new BlockUpdateEvent(block);
+-                this.server.getPluginManager().callEvent(event);
+-                cancelled=event.isCancelled();
+-            }
+-            if(!cancelled){
+-                block.onUpdate(BLOCK_UPDATE_NORMAL);
+-                if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
+-            }
+-            owner.processed();
++            if(ownedNormalEffect.get()!=null)throw new IllegalStateException("Nested owned normal effect");
++            ownedNormalEffect.set(owner);
++            try {
++                Block block=getBlock(x,y,z,subject.layer(),false);
++                boolean cancelled=false;
++                if(!BlockUpdateEvent.getHandlers().isEmpty()){
++                    BlockUpdateEvent event=new BlockUpdateEvent(block);
++                    this.server.getPluginManager().callEvent(event);
++                    cancelled=event.isCancelled();
++                }
++                if(!cancelled){
++                    block.onUpdate(BLOCK_UPDATE_NORMAL);
++                    if(subject.neighbor()!=null)block.onNeighborChange(subject.neighbor().getOpposite());
++                }
++            } finally { ownedNormalEffect.remove(); }
++            if(queued.causal)owner.causalProcessed();else owner.processed();
+         }catch(Throwable failure){
+             owner.fail(failure);
+             if(failure instanceof Error error && !(error instanceof StackOverflowError))throw error;
+@@ -8634,11 +8673,14 @@
+         private Block block;
+         private BlockFace neighbor;
+         private final OwnedNormalUpdateBatch owner;
++        private final boolean causal;
+         private record Subject(int x,int y,int z,int layer,BlockFace neighbor) {}
+         private final Subject ownedSubject;
+ 
+         public QueuedUpdate(Block block, BlockFace neighbor) { this(block,neighbor,null); }
+-        private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner) {
++        private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner) { this(block,neighbor,owner,false); }
++        private QueuedUpdate(Block block, BlockFace neighbor, OwnedNormalUpdateBatch owner,boolean causal) {
++            this.causal=causal;
+             this.block=Objects.requireNonNull(block,"block");
+             this.neighbor=neighbor;
+             this.owner=owner;

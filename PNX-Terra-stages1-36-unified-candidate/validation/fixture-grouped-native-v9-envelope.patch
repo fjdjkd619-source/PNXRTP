@@ -1,0 +1,144 @@
+--- a/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -152,9 +152,15 @@
+                 finishInterruptedCompaction();
+                 if(placementStore instanceof FixtureGroupedLevelDbDerivedIndex nativeIndex
+                         && Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdRecovery")) {
+-                    nativeIndex.beginColdRecovery();
+-                    try {recover();nativeIndex.finishColdRecovery();}
+-                    finally {nativeIndex.abortColdRecovery();}
++                    // The native DB's long-lived lease was acquired before
++                    // borrowing; only bounded constructor work is scoped.
++                    JournalHeapBudget.RecoveryScope scope=Boolean.getBoolean("pnxterra.testOnly.groupedNativeColdBorrow")
++                            ? maintenanceLease.borrowForColdRecoveryTest():null;
++                    try{
++                        nativeIndex.beginColdRecovery();
++                        try {recover();nativeIndex.finishColdRecovery();}
++                        finally {nativeIndex.abortColdRecovery();}
++                    }finally{if(scope!=null)scope.close();}
+                 }else recover();
+             }
+             if(group) {
+--- a/org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.java
++++ b/org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.java
+@@ -24,12 +24,16 @@
+     private static final Object MONITOR = new Object();
+     private static final Object RECLAIM_MONITOR = new Object();
+     private static long activeReservations;
++    private static final ThreadLocal<RecoveryScope> RECOVERY_SCOPE=new ThreadLocal<>();
++
+ 
+     private JournalHeapBudget() { }
+ 
+     static Lease reserve(long estimatedBytes) throws IOException {
+         if (estimatedBytes < 0L)
+             throw new IOException("Journal heap reservation must be non-negative");
++        RecoveryScope scope=RECOVERY_SCOPE.get();
++        if(scope!=null)return scope.reserve(estimatedBytes);
+         IOException firstDenial;
+         synchronized (MONITOR) {
+             Lease admitted = tryReserveUnsafe(estimatedBytes);
+@@ -225,20 +229,85 @@
+         }
+     }
+ 
++    /** Diagnostic child reservations consume the already globally admitted
++     * exclusive maintenance envelope. Other threads still see the full parent
++     * reservation; child admission separately checks live heap/cgroup headroom,
++     * subtracts other global reservations and other borrowed child estimates.
++     * No borrowing may outlive the recovery scope. */
++    static RecoveryScope borrowRecoveryEnvelopeForTest(Lease parent) {
++        synchronized(MONITOR){
++            if(parent==null||parent.closed||parent.scope!=null||RECOVERY_SCOPE.get()!=null
++                    || !JournalMaintenanceGate.isHeldByCurrentThread())
++                throw new IllegalStateException("No exclusive admitted recovery parent");
++            var scope=new RecoveryScope(parent);RECOVERY_SCOPE.set(scope);return scope;
++        }
++    }
++    static final class RecoveryScope implements AutoCloseable {
++        private final Lease parent;
++        private final Thread owner=Thread.currentThread();
++        private long borrowed;
++        private boolean closed;
++        private RecoveryScope(Lease parent){this.parent=parent;}
++        private void owner(){
++            if(closed||owner!=Thread.currentThread()||parent.closed||RECOVERY_SCOPE.get()!=this)
++                throw new IllegalStateException("Recovery reservation owner/lifecycle mismatch");
++        }
++        private long availableUnsafe()throws IOException {
++            owner();
++            if(parent.bytes>activeReservations||borrowed>parent.bytes)throw new IllegalStateException("Recovery budget accounting");
++            long other=activeReservations-parent.bytes;
++            long actual=Math.max(0L,availableBeforeReservations()-other-borrowed);
++            return Math.min(actual,parent.bytes-borrowed);
++        }
++        Lease reserve(long bytes)throws IOException {
++            synchronized(MONITOR){
++                long available=availableUnsafe();
++                if(bytes<=available){borrowed=Math.addExact(borrowed,bytes);return new Lease(bytes,this);}
++                if(bytes>parent.bytes-borrowed)throw admissionDenied(bytes,available);
++            }
++            synchronized(RECLAIM_MONITOR){
++                synchronized(MONITOR){
++                    long available=availableUnsafe();
++                    if(bytes<=available){borrowed=Math.addExact(borrowed,bytes);return new Lease(bytes,this);}
++                }
++                System.gc();
++                synchronized(MONITOR){
++                    long available=availableUnsafe();
++                    if(bytes>available)throw admissionDenied(bytes,available);
++                    borrowed=Math.addExact(borrowed,bytes);return new Lease(bytes,this);
++                }
++            }
++        }
++        @Override public void close(){
++            synchronized(MONITOR){
++                owner();if(borrowed!=0)throw new IllegalStateException("Recovery child reservation leak: "+borrowed);
++                closed=true;RECOVERY_SCOPE.remove();
++            }
++        }
++    }
+     static final class Lease implements AutoCloseable {
+         private final long bytes;
++        private final RecoveryScope scope;
+         private boolean closed;
+ 
+-        private Lease(long bytes) {
+-            this.bytes = bytes;
++        private Lease(long bytes){this(bytes,null);}
++        private Lease(long bytes,RecoveryScope scope) {
++            this.bytes = bytes;this.scope=scope;
+         }
+ 
+         @Override
+         public void close() {
+             synchronized (MONITOR) {
+                 if (closed) return;
++                if(scope!=null){
++                    scope.owner();if(bytes>scope.borrowed)throw new IllegalStateException("Recovery child reservation underflow");
++                    scope.borrowed-=bytes;
++                }else {
++                    if(RECOVERY_SCOPE.get()!=null&&RECOVERY_SCOPE.get().parent==this)
++                        throw new IllegalStateException("Parent recovery lease still has a scope");
++                    activeReservations = Math.max(0L, activeReservations - bytes);
++                }
+                 closed = true;
+-                activeReservations = Math.max(0L, activeReservations - bytes);
+             }
+         }
+     }
+--- a/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java
++++ b/org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.java
+@@ -125,6 +125,12 @@
+             }
+         }
+ 
++        JournalHeapBudget.RecoveryScope borrowForColdRecoveryTest(){
++            if(closed||owner!=Thread.currentThread()||heapReservation==null)
++                throw new IllegalStateException("Recovery gate is not admitted");
++            return JournalHeapBudget.borrowRecoveryEnvelopeForTest(heapReservation);
++        }
++
+         @Override
+         public void close() {
+             if (closed) return;

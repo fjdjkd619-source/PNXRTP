@@ -1,0 +1,2 @@
+causal-negative child_exit=137 seconds=10.57
+>   11:55:09 [main] [INFO] [NativeOwnedCascadeBoundaryProbe]: OWNED_CAUSAL_BOUNDARY_REFUSED no foreign owner admitted, durable RUNNING remains, no publication

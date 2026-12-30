@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_zephyrglass_sky_cloister",
+    "name": "Zephyrglass Sky Cloister",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "zephyrglass_sky_cloister:orchard",
+      "version": 1,
+      "chest": {
+        "name": "Zephyrglass Orchard Keeper",
+        "pos": [
+          -28,
+          25,
+          10
+        ]
+      },
+      "entries": [
+        {
+          "id": "zephyrglass_sky_cloister-orchard-apple",
+          "item": "minecraft:apple",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-orchard-honey_bottle",
+          "item": "minecraft:honey_bottle",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-orchard-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "zephyrglass_sky_cloister:orchard:v1",
+        "Entries": [
+          {
+            "Id": "zephyrglass_sky_cloister-orchard-apple",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-orchard-honey_bottle",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:honey_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-orchard-emerald",
+            "Slot": 22,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "zephyrglass_sky_cloister:archive",
+      "version": 1,
+      "chest": {
+        "name": "Zephyrglass Cloister Archive",
+        "pos": [
+          0,
+          19,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "zephyrglass_sky_cloister-archive-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-archive-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-archive-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 22,
+          "chance": 4500,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "zephyrglass_sky_cloister:archive:v1",
+        "Entries": [
+          {
+            "Id": "zephyrglass_sky_cloister-archive-book",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-archive-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-archive-gold_ingot",
+            "Slot": 22,
+            "Chance": 4500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "zephyrglass_sky_cloister:observatory",
+      "version": 1,
+      "chest": {
+        "name": "Zephyrglass Observatory Offering",
+        "pos": [
+          29,
+          31,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "zephyrglass_sky_cloister-observatory-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 4,
+          "chance": 3000,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-observatory-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 13,
+          "chance": 7000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-observatory-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "zephyrglass_sky_cloister:observatory:v1",
+        "Entries": [
+          {
+            "Id": "zephyrglass_sky_cloister-observatory-spyglass",
+            "Slot": 4,
+            "Chance": 3000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-observatory-lapis_lazuli",
+            "Slot": 13,
+            "Chance": 7000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-observatory-emerald",
+            "Slot": 22,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "zephyrglass_sky_cloister:root",
+      "version": 1,
+      "chest": {
+        "name": "Zephyrglass Hidden Root Chapel",
+        "pos": [
+          0,
+          12,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "zephyrglass_sky_cloister-root-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 4,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "The Windroot Vow",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-root-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "zephyrglass_sky_cloister-root-diamond",
+          "item": "minecraft:diamond",
+          "slot": 22,
+          "chance": 2500,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "zephyrglass_sky_cloister:root:v1",
+        "Entries": [
+          {
+            "Id": "zephyrglass_sky_cloister-root-enchanted_book",
+            "Slot": 4,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "The Windroot Vow"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-root-echo_shard",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "zephyrglass_sky_cloister-root-diamond",
+            "Slot": 22,
+            "Chance": 2500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

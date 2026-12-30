@@ -1,0 +1,6 @@
+prepared-wal-cold child_exit=137 seconds=14.14
+
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=1,271 events=12 placements=4 startedAnchors=4 completedAnchors=4 appliedChunks=0 lastSequence=12 recoveryMillis=28 recoveredTailBytes=0
+PREPARED_WAL_REFUSED v3 must not activate native PENDING receipt/queue mode mismatch
+PREPARED_WAL_REFUSED different actual WAL projection WAL projection set differs from receipt
+15:56:45 [main] [INFO] [NativePreparedGroupWalProbe]: PREPARED_WAL_NATIVE_COLD_PASS 4 owners 786432 native cells exact WAL roots/digests; 2 refusals; ACK=0, no publication

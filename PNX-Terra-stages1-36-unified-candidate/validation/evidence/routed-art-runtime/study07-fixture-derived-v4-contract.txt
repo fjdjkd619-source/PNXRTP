@@ -1,0 +1,20 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/tmp/r16-run/ci/pnx/powernukkitx.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=68 rows=201 keys=106 logical=26363 peakSampledPhysical=2097168 reusedPlans=63
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=68 rows=201 keys=106 logical=26363 peakSampledPhysical=2097168 reusedPlans=63
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=1 rows=1 keys=1 logical=87 peakSampledPhysical=2097168 reusedPlans=1
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=2 rows=5 keys=5 logical=681 peakSampledPhysical=2097168 reusedPlans=1
+FIXTURE_POST_WAL_FAILURE_RECOVERY_PASS boundary=before
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=1 rows=1 keys=1 logical=87 peakSampledPhysical=2097168 reusedPlans=1
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=2 rows=5 keys=5 logical=681 peakSampledPhysical=2097168 reusedPlans=1
+FIXTURE_POST_WAL_FAILURE_RECOVERY_PASS boundary=after
+FIXTURE_BATCH_JOURNAL_CONTRACT_PASS prefix64 byte-identical, ownership/retry/ACK and cold replay exact, unmarked path untouched
+FIXTURE_PREPARED_IDENTITY_PASS immutable value, same refs, 4 distinct/reordered/size controls

@@ -1,0 +1,27 @@
+id: FANTASY_SNOW_SHELTERS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 640
+  padding: 128
+  salt: 48241
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_snow_shelter

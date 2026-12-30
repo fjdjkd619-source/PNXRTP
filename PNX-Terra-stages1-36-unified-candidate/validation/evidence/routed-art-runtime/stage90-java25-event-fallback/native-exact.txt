@@ -1,0 +1,3 @@
+cold-settled-annotated/cold-private-settled-annotated.log:>   13:57:02 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS owners=4 cells=786432 callbacks={ChunkPos[x=18, z=18]=1, ChunkPos[x=18, z=19]=1, ChunkPos[x=19, z=18]=1, ChunkPos[x=19, z=19]=1} effects=6d900d35fad048060dbd51cd85f55189b21efcf97218f16f813607e79bcb5175
+green/event-module-green.log:>   13:56:52 [main] [INFO] [NativeAnnotatedEventProbe]: EVENT_MODULE_GREEN annotated native registration and callback=1 without opens
+red/event-module-red.log:>   13:56:43 [main] [INFO] [NativeAnnotatedEventProbe]: EVENT_MODULE_RED annotated native registration rejected without opens

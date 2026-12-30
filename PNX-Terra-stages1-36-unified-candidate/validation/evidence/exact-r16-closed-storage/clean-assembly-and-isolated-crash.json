@@ -1,0 +1,34 @@
+{
+  "initialRemoteBuild": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/52050767584",
+  "initialBuildCommit": "a66643c17d56afca55b4ae319c6bc4bcdaa4d25e",
+  "initialBuildResult": "failed: staged TerraPlugin.java differs after legacy seasonal textual injector ran following canonical install",
+  "fix": "Remove obsolete injector; retain canonical seasonal schedule/reset and finally-safe journal drain. Current parity fails any unrecognized source or catalog.",
+  "cleanSourceReplayPins": {
+    "core": "94366754702c88cdeea4a2f6316a6785c1099251",
+    "terra": "016961c19c41c2501737599175937ae40699beb1",
+    "adapter": "74318b4a1eae95322550f12d5eb8a76d92a93731"
+  },
+  "cleanStage1to55SourceReplay": {
+    "candidateFilesMatched": 83,
+    "upstreamOnlyFixedHashes": 16,
+    "unresolvedSourceDrift": 0,
+    "unresolvedMissingCandidate": 0,
+    "legacyComparedToExact": "only separately approved generated OrigenBoundsCatalog.java differs; full tree diff checked"
+  },
+  "testedExactShadedAdapter": "d8ed9b0b7dc7857f7b9db43546c24c50f10fd7ab5bbb43ae33cf847321f3247a",
+  "registeredItemContracts": {
+    "before": "5 original failures; after bringing candidate code over, minecraft:sharpness still failed lookup (built-in PNX localization name is not the registry ID)",
+    "after": "8 actual package/registry checks pass: unknown items, explicit AIR, biome ID domain, stationary/flowing water, nonnegative item count, detached damage metadata type, canonical enchantment name/level across cloned metadata, rejection of foreign proto-world placements",
+    "limitation": "positive damage application requires live ItemWearEvent/server (offline test only checked bounds and type)"
+  },
+  "controlledCrash": {
+    "isolated": true,
+    "killed": "after completing five resumed target requests, not during a write",
+    "processExit": 137,
+    "readySeconds": 215,
+    "recoveryMillis": 203880,
+    "walStillIdentical": true,
+    "fiveBeforeAfterTerrainFingerprintsIdentical": true,
+    "next": "independent restore of the authoritative crashed WAL+LevelDB on a new copy; no claim about live target or mid-frame crash."
+  }
+}

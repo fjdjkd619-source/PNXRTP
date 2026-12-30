@@ -1,0 +1,168 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -52,6 +52,7 @@
+ import org.powernukkitx.item.Item;
+ import org.powernukkitx.item.enchantment.Enchantment;
+ import org.powernukkitx.level.format.Chunk;
++import org.powernukkitx.level.format.GenerationPublicationHold;
+ import org.powernukkitx.level.format.ChunkSection;
+ import org.powernukkitx.level.format.ChunkFinalizationState;
+ import org.powernukkitx.level.format.IChunk;
+@@ -439,6 +440,14 @@
+     };
+     private final Queue<QueuedUpdate> normalUpdateQueue = new ConcurrentLinkedDeque<>();
+     private final ThreadLocal<OwnedNormalUpdateBatch> ownedNormalEffect = new ThreadLocal<>();
++    // Only native vertical gravel born inside an admitted owned normal effect
++    // receives this narrow, in-memory permission. It is not a recovery receipt.
++    private record OwnedVerticalGravel(Entity actor, OwnedNormalUpdateBatch batch, Chunk chunk,
++            GenerationPublicationHold hold) {}
++    private final ConcurrentHashMap<Long,OwnedVerticalGravel> ownedVerticalGravel = new ConcurrentHashMap<>();
++    private final ThreadLocal<OwnedVerticalGravel> ownedVerticalGravelTick = new ThreadLocal<>();
++    private static final int MAX_OWNED_VERTICAL_GRAVEL=4096;
++
+     private record ChunkSendRequest(Player player, ClientBlobCacheManager.TransferBatch cacheTransferBatch) {
+     }
+
+@@ -1116,6 +1125,8 @@
+             });
+         }
+         // Futures may invoke continuations synchronously; do not hold queue lock.
++        ownedVerticalGravel.values().forEach(actor->aborted.add(actor.batch()));
++        ownedVerticalGravel.clear();
+         aborted.forEach(OwnedNormalUpdateBatch::close);
+     }
+
+@@ -2262,7 +2273,7 @@
+                     updateEntities.keySet()
+                         .longParallelStream().forEach(id -> {
+                             Entity entity = this.updateEntities.get(id);
+-                            if (entity != null && entity.isAlive() && entity.isInitialized() && entity instanceof EntityAsyncPrepare entityAsyncPrepare) {
++                            if (entity != null && entity.isAlive() && entity.isInitialized() && !isHeldActor(entity.chunk,entity.getFloorX(),entity.getFloorZ()) && entity instanceof EntityAsyncPrepare entityAsyncPrepare) {
+                                 try {
+                                     entityAsyncPrepare.asyncPrepare(getTick());
+                                 } catch (Exception e) {
+@@ -2288,16 +2299,26 @@
+                     if (entity.getLevel() != this) {
+                         // The entity switched level (e.g. cross-level teleport racing this tick);
+                         // it must only be ticked by its new level's thread, with that level's clock.
++                        var permission=ownedVerticalGravel.remove(id);
++                        if(permission!=null)permission.batch().fail(new IllegalStateException("Owned gravel switched levels"));
+                         this.updateEntities.remove(id);
+                         continue;
+                     }
+                     if (entity instanceof EntityAsyncPrepare) {
+                         seenAsyncPrepare = true;
+                     }
++                    if (!entity.closed && (ownedVerticalGravel.containsKey(id)
++                            || isHeldActor(entity.chunk,entity.getFloorX(),entity.getFloorZ()))
++                            && !mayTickOwnedVerticalGravel(entity)) continue;
+                     boolean keepTicking;
++                    var permission=ownedVerticalGravel.get(id);
+                     try {
++                        if(permission!=null)ownedVerticalGravelTick.set(permission);
+                         keepTicking = !entity.closed && entity.onUpdate(currentTick);
++                        if(permission!=null&&!keepTicking&&!entity.closed)
++                            permission.batch().fail(new IllegalStateException("Owned gravel stopped ticking while still alive"));
+                     } catch (Exception | StackOverflowError e) {
++                        if(permission!=null)permission.batch().fail(e);
+                         if (entity instanceof Player player) {
+                             player.handleTickFailure(e);
+                             keepTicking = true;
+@@ -2305,8 +2326,11 @@
+                             log.error("Error ticking entity {} (runtime id {}) in level {}", entity.getIdentifier(), id, this.getName(), e);
+                             keepTicking = false;
+                         }
++                    } finally {
++                        if(permission!=null)ownedVerticalGravelTick.remove();
+                     }
+                     if (!keepTicking) {
++                        ownedVerticalGravel.remove(id);
+                         this.updateEntities.remove(id);
+                     }
+                 }
+@@ -2316,8 +2340,9 @@
+             this.updateBlockEntities.removeIf(blockEntity -> {
+                 synchronized (blockEntity) {
+                     try {
+-                        if (!blockEntity.closed && blockEntity.getLevel() == this && blockEntity.onUpdate()) {
+-                            return false;
++                        if (!blockEntity.closed && blockEntity.getLevel() == this) {
++                            if (isHeldActor(blockEntity.chunk,blockEntity.getFloorX(),blockEntity.getFloorZ())) return false;
++                            if (blockEntity.onUpdate()) return false;
+                         }
+                     } catch (Exception | StackOverflowError e) {
+                         log.error("Error ticking block entity {} at {}, {}, {} in level {}", blockEntity.getSaveId(), blockEntity.getFloorX(), blockEntity.getFloorY(), blockEntity.getFloorZ(), this.getName(), e);
+@@ -6804,6 +6829,10 @@
+
+         this.entities.remove(entity.runtimeId());
+         this.updateEntities.remove(entity.runtimeId());
++        var permission=ownedVerticalGravel.get(entity.runtimeId());
++        if(permission!=null&&permission.actor()==entity&&ownedVerticalGravel.remove(entity.runtimeId(),permission)
++                &&ownedVerticalGravelTick.get()!=permission)
++            permission.batch().fail(new IllegalStateException("Owned gravel removed outside its admitted native tick"));
+
+         long uniqueId = entity.uniqueIdLong();
+         if (uniqueId != 0) {
+@@ -6815,11 +6844,62 @@
+         }
+     }
+
++    /** The chunk reference and actual position both participate; never force-load. */
++    private boolean isHeldActor(IChunk current,int x,int z){
++        return current instanceof Chunk c && c.isGenerationPublicationPending()
++                || getPhysicalChunkIfLoaded(x>>4,z>>4) instanceof Chunk p && p.isGenerationPublicationPending();
++    }
++
++    private boolean isExactVerticalGravel(Entity actor){
++        if(actor.getClass()!=org.powernukkitx.entity.item.EntityFallingBlock.class)return false;
++        var gravel=(org.powernukkitx.entity.item.EntityFallingBlock)actor;
++        var velocity=actor.getMotion();
++        return gravel.getBlock().getId().equals(BlockID.GRAVEL)
++                && velocity.x==0 && velocity.z==0
++                && actor.x==actor.getFloorX()+0.5 && actor.z==actor.getFloorZ()+0.5;
++    }
++
++    private boolean mayTickOwnedVerticalGravel(Entity entity){
++        var permission=ownedVerticalGravel.get(entity.runtimeId());
++        if(permission==null)return false;
++        try{
++            var chunk=permission.chunk();
++            if(permission.actor()!=entity||!permission.batch().mayContinueOwnedActor()
++                    ||entity.chunk!=chunk||!isExactVerticalGravel(entity)
++                    ||!chunk.hasPersistentGenerationPublicationHold()
++                    ||!chunk.requireGenerationPublicationHold().equals(permission.hold()))
++                throw new IllegalStateException("Owned vertical gravel lost its exact actor/group identity");
++            requireOwnedSubject(permission.batch(),entity.getFloorX(),entity.getFloorZ());
++            return true;
++        }catch(RuntimeException failure){
++            permission.batch().fail(failure);
++            return false;
++        }
++    }
++
++    private void registerOwnedVerticalGravel(Entity entity){
++        var batch=ownedNormalEffect.get();
++        if(batch==null||!isHeldActor(entity.chunk,entity.getFloorX(),entity.getFloorZ()))return;
++        try{
++            requireOwnedSubject(batch,entity.getFloorX(),entity.getFloorZ());
++            if(!(entity.chunk instanceof Chunk chunk)||chunk!=batch.expectedChunk(chunkHash(entity.getFloorX()>>4,entity.getFloorZ()>>4))
++                    ||!chunk.hasPersistentGenerationPublicationHold()||!isExactVerticalGravel(entity)
++                    ||ownedVerticalGravel.size()>=MAX_OWNED_VERTICAL_GRAVEL)
++                throw new IllegalStateException("Unsupported native actor in held normal effect");
++            var p=new OwnedVerticalGravel(entity,batch,chunk,chunk.requireGenerationPublicationHold());
++            if(ownedVerticalGravel.putIfAbsent(entity.runtimeId(),p)!=null)
++                throw new IllegalStateException("Duplicate scoped native actor");
++        }catch(RuntimeException failure){
++            batch.fail(failure);throw failure;
++        }
++    }
++
+     public void addEntity(Entity entity) {
+         if (entity.getLevel() != this) {
+             throw new LevelException("Invalid Entity level");
+         }
+
++        registerOwnedVerticalGravel(entity);
+         long uniqueId = entity.uniqueIdLong();
+
+         if (uniqueId != 0) {

@@ -1,0 +1,5 @@
+seed	x	y	z	biome	quarter	placed	writes	support	goals	lanes	reads	chunks	last
+20261228	-2013	130	52425	CRYSTAL_HIGHLANDS	0	false	0	0	0	0	306	2	Pos[x=1, y=-8, z=52]=minecraft:stone
+20261228	-2013	130	52425	CRYSTAL_HIGHLANDS	1	false	0	0	0	0	920	13	Pos[x=-27, y=5, z=8]=minecraft:tuff
+20261228	-2013	130	52425	CRYSTAL_HIGHLANDS	2	false	0	0	0	0	153	14	Pos[x=1, y=-9, z=52]=minecraft:air
+20261228	-2013	130	52425	CRYSTAL_HIGHLANDS	3	false	0	0	0	0	153	15	Pos[x=1, y=-9, z=52]=minecraft:air

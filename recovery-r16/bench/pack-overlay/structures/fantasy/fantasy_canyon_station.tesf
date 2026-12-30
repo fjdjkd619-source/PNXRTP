@@ -1,0 +1,31 @@
+// R16 redesign: fortified canyon waystation spanning a 31x21 terrace,
+// with travellers' hall, stable wing, gatehouse, watchtower and bridge approach.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-10; z <= 10; z=z+1) { block(x,0,z,"minecraft:red_sandstone",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:cut_sandstone",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:cut_sandstone",true); block(x,y,6,"minecraft:cut_sandstone",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:cut_sandstone",true); block(7,y,z,"minecraft:cut_sandstone",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,6,"minecraft:air",true); } }
+for (num x=-8; x <= 8; x=x+1) { block(x,9,-7,"minecraft:cut_sandstone",true); block(x,9,7,"minecraft:cut_sandstone",true); }
+for (num z=-6; z <= 6; z=z+1) { block(-8,9,z,"minecraft:cut_sandstone",true); block(8,9,z,"minecraft:cut_sandstone",true); }
+// Stable wing to the west.
+for (num x=-14; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 5; y=y+1) {
+  for (num z=-5; z <= 5; z=z+1) { block(-14,y,z,"minecraft:spruce_planks",true); block(-9,y,z,"minecraft:spruce_planks",true); }
+  for (num x=-13; x <= -10; x=x+1) { block(x,y,-5,"minecraft:spruce_planks",true); block(x,y,5,"minecraft:spruce_planks",true); }
+}
+// Gatehouse and toll arch to the east.
+for (num x=9; x <= 14; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:cut_sandstone",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num z=-5; z <= 5; z=z+1) { block(9,y,z,"minecraft:cut_sandstone",true); block(14,y,z,"minecraft:cut_sandstone",true); }
+  for (num x=10; x <= 13; x=x+1) { block(x,y,-5,"minecraft:cut_sandstone",true); block(x,y,5,"minecraft:cut_sandstone",true); }
+}
+for (num x=10; x <= 13; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,5,"minecraft:air",true); } }
+// Watchtower above the gatehouse.
+for (num y=9; y <= 18; y=y+1) { block(10,y,-4,"minecraft:cut_sandstone",true); block(13,y,-4,"minecraft:cut_sandstone",true); block(10,y,-1,"minecraft:cut_sandstone",true); block(13,y,-1,"minecraft:cut_sandstone",true); }
+for (num x=10; x <= 13; x=x+1) { block(x,19,-4,"minecraft:chiseled_sandstone",true); block(x,19,-1,"minecraft:chiseled_sandstone",true); }
+for (num z=-3; z <= -2; z=z+1) { block(10,19,z,"minecraft:chiseled_sandstone",true); block(13,19,z,"minecraft:chiseled_sandstone",true); }
+// Canyon bridge approach.
+for (num z=-2; z <= 2; z=z+1) { for (num x=14; x <= 15; x=x+1) { block(x,2,z,"minecraft:cut_sandstone",true); } }
+for (num y=1; y <= 7; y=y+1) { block(15,y,-3,"minecraft:cut_sandstone",true); block(15,y,3,"minecraft:cut_sandstone",true); }

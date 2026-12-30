@@ -1,0 +1,8 @@
+{
+  "baseline": "d4607f34ccc5cfb75152c027779505e995041294d6f68ea29911fd175acdd9d0",
+  "candidate": "db882f086db8c6c00df412d475f1814605a9ad7fb408da9744a193938363c169",
+  "changed": "biome-distribution/stages/climate/elevation.yml",
+  "unchangedFiles": 1590,
+  "threshold": 0.275,
+  "scope": "isolated new-world native provider experiment; not adopted; no inherited bounds certificate"
+}

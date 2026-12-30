@@ -1,0 +1,109 @@
+{
+  "scope": "Fresh fixtures only; identical marked fd9b5eca adapter; no cgroup memory admission, real Nexuz or Bedrock player. Current production generation is NOT promoted. Native wet coordinates represent terrain only before native structures/edits.",
+  "seed": 20261227,
+  "exactAdapterSHA256": "fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf",
+  "workerRepeat": "1 native compute worker vs two on same pack, seed, center(0,0), same marked artifact; independent closed verifier text byte-identical; semantic comparison 221/221, 21/21, 5/5, zero differences. Roughly 319s from target persistence phase on the one-worker run. Not host performance.",
+  "wetFirst": "Alternate target (16,-16), five eight-section targets on disk, 104s. Process exited 0 but harness exited 1: nonorigin workload did not encounter required additional dry native chunk (-1,0). Not a whole-harness pass.",
+  "wetSecond": "Added explicit real generation requests to the three dry controls before the distant ocean control. Same five target disk fingerprints, all controls including 23,844 positive layer0 water cells, zero wet layer1; child and runner exit0. Six total acknowledgements (five target & one extra origin/spawn), and 390 source anchors vs 221 in first run. 221 common source histories and all 21 enclosed target maps match; total corpora are different by design.",
+  "runs": {
+    "exact-marked-one-worker": {
+      "runner": [
+        "runner_exit=0",
+        "phase=independent_stopped_storage_verification",
+        "cleanup_action=none",
+        "child_exit=0"
+      ],
+      "closedVerifier": [
+        "frames=98995 ids=98548 started=221 completed=221 applied=5",
+        "target ChunkPos[x=-1, z=0] placements=249 digest=18d5d635c490fe8a5b1619e328189602bc4157b5ba5c7ad6c516fabcc12bd29f acknowledged=true",
+        "target ChunkPos[x=0, z=-1] placements=132 digest=2d20f1f6985c766fd0ac31aea1877cd0148f6df44cdb7cd11ea261ef3938e910 acknowledged=true",
+        "target ChunkPos[x=0, z=0] placements=770 digest=6cb93a33a9d45f42b0a9db33fbc8a221bc5994b657ab77ae99e0856bd0bdd83c acknowledged=true",
+        "target ChunkPos[x=0, z=1] placements=1349 digest=465bcaba63e8e43eae5a77a0b4b1928a0f08c21ad73fbe07b56e7c5d1339fb06 acknowledged=true",
+        "target ChunkPos[x=1, z=0] placements=866 digest=80f1a96dc52eab17790349de72cb467b7437ffaca47dfe901ec0846bc862dd28 acknowledged=true",
+        "LevelDB ChunkPos[x=-1, z=0] sections=9 terrain=94cda4bf169706936960d53d5655afd23351cf4779de5f552ca60dd887b5b10e",
+        "LevelDB ChunkPos[x=0, z=-1] sections=9 terrain=cc2c9859f97f95c19928edcf21200ab64877bf77190e8cd14698b3ab59b210c8",
+        "LevelDB ChunkPos[x=0, z=0] sections=9 terrain=0d4fc777bc3d81d153f3ea2ecfdfb949cc268640fbb436f478cd9b8d268b64ff",
+        "LevelDB ChunkPos[x=0, z=1] sections=9 terrain=68e7490689d706534bb21e5532d33d98bdb58be244f7aec37605f4b186a71c8e",
+        "LevelDB ChunkPos[x=1, z=0] sections=9 terrain=f467039d5f1a635162df559f0e86dc8905bb1fe31e34f5c9bd0675c8458a0989",
+        "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements"
+      ],
+      "nativeTerrainControls": [
+        "Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=4633",
+        "Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5324",
+        "Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=5025"
+      ],
+      "independentWetWitness": [],
+      "preStopProcess": null
+    },
+    "exact-marked-wet-other-cross": {
+      "runner": [
+        "runner_exit=1",
+        "phase=independent_stopped_storage_verification",
+        "cleanup_action=none",
+        "child_exit=0"
+      ],
+      "closedVerifier": [
+        "frames=31956 ids=31509 started=221 completed=221 applied=5",
+        "target ChunkPos[x=15, z=-16] placements=29 digest=e99d6b6b38c24b328147f5f1da4ec7a6b65881a76d66978ddca321b20251a897 acknowledged=true",
+        "target ChunkPos[x=16, z=-17] placements=88 digest=5e90f39a12092f5c757615b4cf4a4001d157fc0a1bf8751bd34e91179fa21ca5 acknowledged=true",
+        "target ChunkPos[x=16, z=-16] placements=121 digest=ec17813266c2f2540cf9084ca54ca96717dd85c213f0fcbe437b3d24ae0caf5b acknowledged=true",
+        "target ChunkPos[x=16, z=-15] placements=235 digest=d185158bb4121334f41e9f4897772cb353966aab718ee725613027e56a5dd7a5 acknowledged=true",
+        "target ChunkPos[x=17, z=-16] placements=100 digest=28d11f8bc7f1f80f4cc9eda728f35b797f1f8dce2ff19f7388414a6e1d5ce592 acknowledged=true",
+        "LevelDB ChunkPos[x=15, z=-16] sections=8 terrain=fcd71f2737a8fb81d43544099f2009f52bd717936b955ef0621bb5334a21264b",
+        "LevelDB ChunkPos[x=16, z=-17] sections=8 terrain=00480b40889bc59c7e7c55cc46ab0472dc7952d23918112943c799e6380bd2b7",
+        "LevelDB ChunkPos[x=16, z=-16] sections=8 terrain=ab70ce4f542151844127df8b69ffcf78f940d133d2e5e931881fadfac4e5cf6c",
+        "LevelDB ChunkPos[x=16, z=-15] sections=8 terrain=3f307afe03d5ce7a4af46368233d001e4a8452a63b8ffc0d9d866f1e8cf091ea",
+        "LevelDB ChunkPos[x=17, z=-16] sections=8 terrain=8f5a7c4a4ccc9bd182a763159385c43f9c90e30bc441d7e0d193caecae54f6cf",
+        "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements"
+      ],
+      "nativeTerrainControls": [
+        "Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=4633"
+      ],
+      "independentWetWitness": [
+        "WET-TERRAIN PASS seed=20261227 chunk=-1012,-585 cellsAndLayers=196608 waterLayer0=23844 waterLayer1=0 undergroundAir=92"
+      ],
+      "preStopProcess": [
+        "VmPeak:\t 7437032 kB",
+        "VmHWM:\t 1888936 kB",
+        "VmRSS:\t  987928 kB",
+        "Threads:\t54"
+      ]
+    },
+    "exact-marked-wet-plus-controls": {
+      "runner": [
+        "runner_exit=0",
+        "phase=independent_stopped_storage_verification",
+        "cleanup_action=none",
+        "child_exit=0"
+      ],
+      "closedVerifier": [
+        "frames=108366 ids=107580 started=390 completed=390 applied=6",
+        "target ChunkPos[x=15, z=-16] placements=29 digest=e99d6b6b38c24b328147f5f1da4ec7a6b65881a76d66978ddca321b20251a897 acknowledged=true",
+        "target ChunkPos[x=16, z=-17] placements=88 digest=5e90f39a12092f5c757615b4cf4a4001d157fc0a1bf8751bd34e91179fa21ca5 acknowledged=true",
+        "target ChunkPos[x=16, z=-16] placements=121 digest=ec17813266c2f2540cf9084ca54ca96717dd85c213f0fcbe437b3d24ae0caf5b acknowledged=true",
+        "target ChunkPos[x=16, z=-15] placements=235 digest=d185158bb4121334f41e9f4897772cb353966aab718ee725613027e56a5dd7a5 acknowledged=true",
+        "target ChunkPos[x=17, z=-16] placements=100 digest=28d11f8bc7f1f80f4cc9eda728f35b797f1f8dce2ff19f7388414a6e1d5ce592 acknowledged=true",
+        "LevelDB ChunkPos[x=15, z=-16] sections=8 terrain=fcd71f2737a8fb81d43544099f2009f52bd717936b955ef0621bb5334a21264b",
+        "LevelDB ChunkPos[x=16, z=-17] sections=8 terrain=00480b40889bc59c7e7c55cc46ab0472dc7952d23918112943c799e6380bd2b7",
+        "LevelDB ChunkPos[x=16, z=-16] sections=8 terrain=ab70ce4f542151844127df8b69ffcf78f940d133d2e5e931881fadfac4e5cf6c",
+        "LevelDB ChunkPos[x=16, z=-15] sections=8 terrain=3f307afe03d5ce7a4af46368233d001e4a8452a63b8ffc0d9d866f1e8cf091ea",
+        "LevelDB ChunkPos[x=17, z=-16] sections=8 terrain=8f5a7c4a4ccc9bd182a763159385c43f9c90e30bc441d7e0d193caecae54f6cf",
+        "PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements"
+      ],
+      "nativeTerrainControls": [
+        "Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=4633",
+        "Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=5025",
+        "Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5324"
+      ],
+      "independentWetWitness": [
+        "WET-TERRAIN PASS seed=20261227 chunk=-1012,-585 cellsAndLayers=196608 waterLayer0=23844 waterLayer1=0 undergroundAir=92"
+      ],
+      "preStopProcess": [
+        "VmPeak:\t 7436004 kB",
+        "VmHWM:\t 1817616 kB",
+        "VmRSS:\t 1222368 kB",
+        "Threads:\t54"
+      ]
+    }
+  }
+}

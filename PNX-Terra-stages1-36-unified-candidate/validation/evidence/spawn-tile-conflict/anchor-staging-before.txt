@@ -1,0 +1,9 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/spawn-input/v2/powernukkitx-permanent-journal-fix.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-28T01:30:11.955250706Z main WARN Advanced terminal features are not available in this environment
+Exception in thread "main" java.lang.AssertionError: An anchor-local non-bed holder can reach native early actor creation
+	at org.powernukkitx.terra.delegate.NativeAnchorTileStagingProof.check(NativeAnchorTileStagingProof.java:33)
+	at org.powernukkitx.terra.delegate.NativeAnchorTileStagingProof.main(NativeAnchorTileStagingProof.java:65)

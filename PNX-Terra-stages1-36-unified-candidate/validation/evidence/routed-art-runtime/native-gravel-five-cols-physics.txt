@@ -1,0 +1,6 @@
+22:14:36 [main] [INFO] [GravelPhysicsProbe]: NATIVE_PHYSICS_PRE_DURABLE 10 gravel source, 10 water/air destination, 1 inert control
+22:14:37 [main] [INFO] [GravelPhysicsProbe]: NATIVE_PHYSICS_PASS 10/10 gravel conservation, ten lower gravel cells and ten air source cells persisted, inert control unchanged
+5da7a48c94cba024c4da7a3a47228fd49595a562202f3a37b776f05640cabd96  before-subchunk-11.bin
+e52ab69f28f14f7d0943e82a46763325be08ca375814a078fdc75804e2e39438  before-subchunk-12.bin
+dc3e0466461832b552bc8f7e072917c95d95ac08338632d1679369f3fffd465d  after-subchunk-11.bin
+ab70d2ddd6a5c2ab94bcca944789c69dbed24f88728015a9c1151caacb899913  after-subchunk-12.bin

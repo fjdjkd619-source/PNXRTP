@@ -1,0 +1,103 @@
+{
+  "inputs": {
+    "adapter": "3a253e36c45b1125bb4e0657d3c85c30f30e6f693ddec0e43f33e4d636459502",
+    "core": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496"
+  },
+  "runs": {
+    "20261227": {
+      "distinct_occupied_shapes": 158,
+      "material_blind_collision_groups": [
+        [
+          "fantasy_amphitheatre",
+          "fantasy_salt_pan",
+          "fantasy_surface_crystal_garden"
+        ],
+        [
+          "fantasy_apothecary_hall",
+          "fantasy_underground_hall"
+        ],
+        [
+          "fantasy_camel_corral",
+          "fantasy_hunting_pit"
+        ],
+        [
+          "fantasy_caravan_sled",
+          "fantasy_clam_bed"
+        ],
+        [
+          "fantasy_crystal_cathedral",
+          "fantasy_orchid_cloister"
+        ],
+        [
+          "fantasy_fishing_blind",
+          "fantasy_hunting_lodge"
+        ],
+        [
+          "fantasy_frost_throne",
+          "fantasy_tide_temple"
+        ],
+        [
+          "fantasy_glacial_chimney",
+          "fantasy_tree_fort"
+        ],
+        [
+          "fantasy_hanging_garden",
+          "fantasy_rain_court"
+        ],
+        [
+          "fantasy_ice_fang_ring",
+          "fantasy_lake"
+        ]
+      ],
+      "returned_true_nonempty_no_recording_error": 169
+    },
+    "20261228": {
+      "distinct_occupied_shapes": 158,
+      "material_blind_collision_groups": [
+        [
+          "fantasy_amphitheatre",
+          "fantasy_salt_pan",
+          "fantasy_surface_crystal_garden"
+        ],
+        [
+          "fantasy_apothecary_hall",
+          "fantasy_underground_hall"
+        ],
+        [
+          "fantasy_camel_corral",
+          "fantasy_hunting_pit"
+        ],
+        [
+          "fantasy_caravan_sled",
+          "fantasy_clam_bed"
+        ],
+        [
+          "fantasy_crystal_cathedral",
+          "fantasy_orchid_cloister"
+        ],
+        [
+          "fantasy_fishing_blind",
+          "fantasy_hunting_lodge"
+        ],
+        [
+          "fantasy_frost_throne",
+          "fantasy_tide_temple"
+        ],
+        [
+          "fantasy_glacial_chimney",
+          "fantasy_tree_fort"
+        ],
+        [
+          "fantasy_hanging_garden",
+          "fantasy_rain_court"
+        ],
+        [
+          "fantasy_ice_fang_ring",
+          "fantasy_lake"
+        ]
+      ],
+      "returned_true_nonempty_no_recording_error": 169
+    }
+  },
+  "scope": "real compiled scripts; flat synthetic fixture, not natural placement, artistry or production"
+}

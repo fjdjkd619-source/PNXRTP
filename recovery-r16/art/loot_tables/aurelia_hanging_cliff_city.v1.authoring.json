@@ -1,0 +1,527 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_aurelia_hanging_cliff_city",
+    "name": "Aurelia Hanging Cliff City",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "aurelia_hanging_cliff_city:merchant",
+      "version": 1,
+      "chest": {
+        "name": "The west cliff merchant reserve",
+        "pos": [
+          -38,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "aurelia_hanging_cliff_city-merchant-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-merchant-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-merchant-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "West Cliff Merchant Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "aurelia_hanging_cliff_city:merchant:v1",
+        "Entries": [
+          {
+            "Id": "aurelia_hanging_cliff_city-merchant-emerald",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-merchant-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-merchant-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "West Cliff Merchant Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aurelia_hanging_cliff_city:guild",
+      "version": 1,
+      "chest": {
+        "name": "The hanging guild ledger",
+        "pos": [
+          -17,
+          10,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "aurelia_hanging_cliff_city-guild-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-guild-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-guild-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "aurelia_hanging_cliff_city:guild:v1",
+        "Entries": [
+          {
+            "Id": "aurelia_hanging_cliff_city-guild-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-guild-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-guild-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aurelia_hanging_cliff_city:council",
+      "version": 1,
+      "chest": {
+        "name": "The Aurelia council seal",
+        "pos": [
+          24,
+          19,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "aurelia_hanging_cliff_city-council-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-council-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Aurelia Council Seal",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "aurelia_hanging_cliff_city:council:v1",
+        "Entries": [
+          {
+            "Id": "aurelia_hanging_cliff_city-council-amethyst_shard",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-council-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-council-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Aurelia Council Seal"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aurelia_hanging_cliff_city:inn",
+      "version": 1,
+      "chest": {
+        "name": "The east cliff inn reserve",
+        "pos": [
+          42,
+          19,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "aurelia_hanging_cliff_city-inn-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-inn-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-inn-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "East Cliff Inn Record",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "aurelia_hanging_cliff_city:inn:v1",
+        "Entries": [
+          {
+            "Id": "aurelia_hanging_cliff_city-inn-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-inn-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-inn-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "East Cliff Inn Record"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "aurelia_hanging_cliff_city:builders",
+      "version": 1,
+      "chest": {
+        "name": "The hidden bridge builders oath",
+        "pos": [
+          5,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "aurelia_hanging_cliff_city-builders-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-builders-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "aurelia_hanging_cliff_city-builders-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Bridge Builders Oath",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "aurelia_hanging_cliff_city:builders:v1",
+        "Entries": [
+          {
+            "Id": "aurelia_hanging_cliff_city-builders-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-builders-echo_shard",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "aurelia_hanging_cliff_city-builders-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Bridge Builders Oath"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

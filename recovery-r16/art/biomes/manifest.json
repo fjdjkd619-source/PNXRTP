@@ -1,0 +1,1297 @@
+{
+  "format": "r16-art-biomes-v1",
+  "source_tree_sha256": "d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0",
+  "source_files": 1557,
+  "palettes": [
+    {
+      "biome": "ANCIENT_HIGHLANDS",
+      "original_palette": "MOSS_STONE",
+      "art_palette": "R16_ART_ANCIENT_EMERALD",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "moss_block": 16,
+        "mossy_cobblestone": 4,
+        "calcite": 3,
+        "stone": 2
+      },
+      "subsurface_material_weights": {
+        "mossy_cobblestone": 8,
+        "stone": 4,
+        "calcite": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_ancient_emerald.yml"
+    },
+    {
+      "biome": "ANCIENT_HIGHLANDS_MEDITERRANEAN",
+      "original_palette": "MOSS_STONE",
+      "art_palette": "R16_ART_ANCIENT_LIMESTONE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "moss_block": 12,
+        "calcite": 7,
+        "stone": 3,
+        "smooth_sandstone": 2
+      },
+      "subsurface_material_weights": {
+        "mossy_cobblestone": 6,
+        "sandstone": 5,
+        "calcite": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_ancient_limestone.yml"
+    },
+    {
+      "biome": "CRYSTAL_HIGHLANDS",
+      "original_palette": "TUFF_STONE",
+      "art_palette": "R16_ART_CRYSTAL_GLACIAL",
+      "replacement_refs": 3,
+      "top_material_weights": {
+        "tuff": 18,
+        "calcite": 8,
+        "diorite": 3,
+        "amethyst_block": 1
+      },
+      "subsurface_material_weights": {
+        "tuff": 8,
+        "stone": 6,
+        "calcite": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_crystal_glacial.yml"
+    },
+    {
+      "biome": "CRYSTAL_HIGHLANDS_MEDITERRANEAN",
+      "original_palette": "TUFF_STONE",
+      "art_palette": "R16_ART_CRYSTAL_SUNLIT",
+      "replacement_refs": 3,
+      "top_material_weights": {
+        "tuff": 15,
+        "calcite": 10,
+        "smooth_sandstone": 4,
+        "amethyst_block": 1
+      },
+      "subsurface_material_weights": {
+        "tuff": 9,
+        "stone": 6,
+        "sandstone": 4
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_crystal_sunlit.yml"
+    },
+    {
+      "biome": "ENCHANTED_GROVE",
+      "original_palette": "GRASS_MOSSY",
+      "art_palette": "R16_ART_GROVE_FERNWOOD",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 22,
+        "moss_block": 5,
+        "podzol": 3
+      },
+      "subsurface_material_weights": {
+        "dirt": 14,
+        "rooted_dirt": 6
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_grove_fernwood.yml"
+    },
+    {
+      "biome": "ENCHANTED_GROVE_SUBTROPICAL",
+      "original_palette": "GRASS_MOSSY",
+      "art_palette": "R16_ART_GROVE_ORCHID",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 23,
+        "moss_block": 6,
+        "mud": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 12,
+        "rooted_dirt": 5,
+        "clay": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_grove_orchid.yml"
+    },
+    {
+      "biome": "FANTASY_WHISPERING_PLAINS",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_WHISPERING_GOLDEN_MEADOW",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 38,
+        "coarse_dirt": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 15,
+        "rooted_dirt": 5
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_whispering_golden_meadow.yml"
+    },
+    {
+      "biome": "FANTASY_WHISPERING_VALLEYS",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_WHISPERING_RIVER_VALE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 34,
+        "moss_block": 5,
+        "coarse_dirt": 1
+      },
+      "subsurface_material_weights": {
+        "dirt": 12,
+        "rooted_dirt": 4,
+        "clay": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_whispering_river_vale.yml"
+    },
+    {
+      "biome": "SKYFALL_MEADOW",
+      "original_palette": "GRASS_MOSSY_PALE",
+      "art_palette": "R16_ART_SKYFALL_PALE_ALPINE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "pale_moss_block": 16,
+        "grass_block": 21,
+        "calcite": 3
+      },
+      "subsurface_material_weights": {
+        "dirt": 12,
+        "rooted_dirt": 4,
+        "calcite": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_skyfall_pale_alpine.yml"
+    },
+    {
+      "biome": "GOLDEN_ASPEN_SANCTUM",
+      "original_palette": "GRASS_PODZOL",
+      "art_palette": "R16_ART_ASPEN_AMBER_FLOOR",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 10,
+        "coarse_dirt": 5,
+        "podzol": 16,
+        "moss_block": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 16,
+        "rooted_dirt": 5
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_aspen_amber_floor.yml"
+    },
+    {
+      "biome": "THUNDERROOT_WOODLAND",
+      "original_palette": "GRASS_MOSSY",
+      "art_palette": "R16_ART_THUNDERROOT_FOREST_FLOOR",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 20,
+        "moss_block": 8,
+        "podzol": 4,
+        "coarse_dirt": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 10,
+        "rooted_dirt": 11
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_thunderroot_forest_floor.yml"
+    },
+    {
+      "biome": "AZURE_MIST_FEN",
+      "original_palette": "GRASS_MARSH",
+      "art_palette": "R16_ART_AZURE_REED_MARSH",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "moss_block": 16,
+        "grass_block": 6,
+        "coarse_dirt": 4,
+        "mud": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 10,
+        "clay": 6,
+        "mud": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_azure_reed_marsh.yml"
+    },
+    {
+      "biome": "MOONLIT_CYPRESS_MARSH",
+      "original_palette": "GRASS_MUDDY",
+      "art_palette": "R16_ART_MOONLIT_CYPRESS_SOIL",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 25,
+        "mud": 6,
+        "moss_block": 4
+      },
+      "subsurface_material_weights": {
+        "dirt": 9,
+        "mud": 6,
+        "rooted_dirt": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_moonlit_cypress_soil.yml"
+    },
+    {
+      "biome": "SAPPHIRE_TIDAL_REACH",
+      "original_palette": "MUDDY_BEACH",
+      "art_palette": "R16_ART_SAPPHIRE_PEARL_SHORE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "sand": 24,
+        "mud": 8,
+        "calcite": 3,
+        "gravel": 2
+      },
+      "subsurface_material_weights": {
+        "sand": 16,
+        "dirt": 7,
+        "sandstone": 5
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_sapphire_pearl_shore.yml"
+    },
+    {
+      "biome": "TIDAL_GROTTO_CLIFFS",
+      "original_palette": "BLOCK:minecraft:stone",
+      "art_palette": "R16_ART_TIDAL_CHALK_CLIFF",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "stone": 23,
+        "calcite": 8,
+        "diorite": 6,
+        "gravel": 2
+      },
+      "subsurface_material_weights": {
+        "stone": 22,
+        "diorite": 5,
+        "calcite": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_tidal_chalk_cliff.yml"
+    },
+    {
+      "biome": "BASALT_SMOKER_FIELD",
+      "original_palette": "BASALT_TUFF_OCEAN",
+      "art_palette": "R16_ART_SMOKER_VOLCANIC_SILT",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 8,
+        "basalt": 18,
+        "tuff": 8,
+        "blackstone": 3
+      },
+      "subsurface_material_weights": null,
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_smoker_volcanic_silt.yml"
+    },
+    {
+      "biome": "EMBERGLASS_VENTS",
+      "original_palette": "BASALT_TUFF_OCEAN",
+      "art_palette": "R16_ART_EMBERGLASS_BLACKSTONE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 6,
+        "basalt": 16,
+        "tuff": 7,
+        "blackstone": 6,
+        "obsidian": 2
+      },
+      "subsurface_material_weights": null,
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_emberglass_blackstone.yml"
+    },
+    {
+      "biome": "GLOAMFATHOM_TRENCH",
+      "original_palette": "BASALT_TUFF_OCEAN",
+      "art_palette": "R16_ART_GLOAMFATHOM_DEEP",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 15,
+        "basalt": 16,
+        "tuff": 6,
+        "blackstone": 5
+      },
+      "subsurface_material_weights": null,
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_gloamfathom_deep.yml"
+    },
+    {
+      "biome": "SUNKEN_KELP_CATHEDRAL",
+      "original_palette": "SAND_OCEAN",
+      "art_palette": "R16_ART_KELP_CHALK_BED",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "sand": 32,
+        "gravel": 4,
+        "calcite": 3
+      },
+      "subsurface_material_weights": {
+        "sandstone": 16,
+        "calcite": 4,
+        "stone": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_kelp_chalk_bed.yml"
+    },
+    {
+      "biome": "FANTASY_MOSS_GROTTO",
+      "original_palette": "LUSH_CAVES",
+      "art_palette": "R16_ART_MOSS_GROTTO_JADE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "stone": 3,
+        "moss_block": 19,
+        "clay": 15,
+        "rooted_dirt": 3,
+        "calcite": 2
+      },
+      "subsurface_material_weights": {
+        "stone": 3,
+        "moss_block": 18,
+        "rooted_dirt": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_moss_grotto_jade.yml"
+    },
+    {
+      "biome": "FANTASY_MOSS_GROTTO",
+      "original_palette": "LUSH_CAVES_DEEPSLATE",
+      "art_palette": "R16_ART_MOSS_GROTTO_JADE_DEEP",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 4,
+        "moss_block": 16,
+        "clay": 14,
+        "tuff": 3,
+        "rooted_dirt": 2
+      },
+      "subsurface_material_weights": {
+        "deepslate": 4,
+        "moss_block": 17,
+        "tuff": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_moss_grotto_jade_deep.yml"
+    },
+    {
+      "biome": "LUMEN_MYCOGLEN",
+      "original_palette": "MUSHROOM_CAVES",
+      "art_palette": "R16_ART_LUMEN_SPOREWOOD",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "stone": 2,
+        "mycelium": 24,
+        "tuff": 20,
+        "mushroom_stem": 3,
+        "brown_mushroom_block": 2,
+        "shroomlight": 1
+      },
+      "subsurface_material_weights": {
+        "stone": 3,
+        "dirt": 24,
+        "tuff": 20,
+        "mushroom_stem": 4
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_lumen_sporewood.yml"
+    },
+    {
+      "biome": "LUMEN_MYCOGLEN",
+      "original_palette": "MUSHROOM_CAVES_DEEPSLATE",
+      "art_palette": "R16_ART_LUMEN_SPOREWOOD_DEEP",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 3,
+        "mycelium": 24,
+        "tuff": 20,
+        "mushroom_stem": 3,
+        "red_mushroom_block": 2,
+        "shroomlight": 1
+      },
+      "subsurface_material_weights": {
+        "deepslate": 3,
+        "dirt": 24,
+        "tuff": 20,
+        "mushroom_stem": 4
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_lumen_sporewood_deep.yml"
+    },
+    {
+      "biome": "ROOTWOUND_HOLLOW",
+      "original_palette": "RESIN_ROOTS",
+      "art_palette": "R16_ART_ROOTWOUND_ANCIENT_ROOTS",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "stone": 3,
+        "pale_moss_block": 24,
+        "pale_oak_wood": 21,
+        "rooted_dirt": 4,
+        "podzol": 2
+      },
+      "subsurface_material_weights": {
+        "stone": 3,
+        "pale_moss_block": 20,
+        "rooted_dirt": 4
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_rootwound_ancient_roots.yml"
+    },
+    {
+      "biome": "ROOTWOUND_HOLLOW",
+      "original_palette": "RESIN_ROOTS_DEEPSLATE",
+      "art_palette": "R16_ART_ROOTWOUND_ANCIENT_ROOTS_DEEP",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "deepslate": 3,
+        "pale_moss_block": 24,
+        "pale_oak_wood": 21,
+        "rooted_dirt": 4,
+        "tuff": 2
+      },
+      "subsurface_material_weights": {
+        "deepslate": 3,
+        "pale_moss_block": 20,
+        "rooted_dirt": 4
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_rootwound_ancient_roots_deep.yml"
+    },
+    {
+      "biome": "WRAITHBONE_STEPPE",
+      "original_palette": "GRASS_PODZOL",
+      "art_palette": "R16_ART_WRAITHBONE_CHALK_STEPPE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 10,
+        "coarse_dirt": 5,
+        "podzol": 15,
+        "calcite": 3
+      },
+      "subsurface_material_weights": {
+        "dirt": 14,
+        "tuff": 4,
+        "calcite": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_wraithbone_chalk_steppe.yml"
+    },
+    {
+      "biome": "ARID_PALE_GARDEN",
+      "original_palette": "SANDY_GRASS",
+      "art_palette": "R16_ART_PALE_GARDEN_OASIS",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 16,
+        "sand": 16,
+        "pale_moss_block": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 12,
+        "sand": 12,
+        "rooted_dirt": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_pale_garden_oasis.yml"
+    },
+    {
+      "biome": "ARCHIPELAGO",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_ARCHIPELAGO_COASTAL_SOD",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "grass_block": 35,
+        "moss_block": 3,
+        "coarse_dirt": 2
+      },
+      "subsurface_material_weights": {
+        "dirt": 18,
+        "rooted_dirt": 3
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_archipelago_coastal_sod.yml"
+    },
+    {
+      "biome": "BROADLEAF_FOREST",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_BROADLEAF_HUMUS",
+      "replacement_refs": 2,
+      "top_material_weights": {
+        "grass_block": 36,
+        "moss_block": 3,
+        "podzol": 1
+      },
+      "subsurface_material_weights": {
+        "dirt": 17,
+        "rooted_dirt": 5
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_broadleaf_humus.yml"
+    },
+    {
+      "biome": "COLD_STEPPE",
+      "original_palette": "PACKED_MUDDY_GRASS",
+      "art_palette": "R16_ART_COLD_STEPPE_STONY_PASTURE",
+      "replacement_refs": 2,
+      "top_material_weights": {
+        "packed_mud": 12,
+        "grass_block": 28,
+        "stone": 2
+      },
+      "subsurface_material_weights": {
+        "packed_mud": 9,
+        "dirt": 22,
+        "tuff": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_cold_steppe_stony_pasture.yml"
+    },
+    {
+      "biome": "DESERT_TERRACES",
+      "original_palette": "SAND",
+      "art_palette": "R16_ART_DESERT_TERRACES_OCHRE",
+      "replacement_refs": 1,
+      "top_material_weights": {
+        "sand": 34,
+        "smooth_sandstone": 2,
+        "sandstone": 1
+      },
+      "subsurface_material_weights": {
+        "sandstone": 17,
+        "smooth_sandstone": 5,
+        "terracotta": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_desert_terraces_ochre.yml"
+    },
+    {
+      "biome": "BLACK_SAND_BEACH",
+      "original_palette": "BLACK_SAND",
+      "art_palette": "R16_ART_BLACK_SAND_SHINGLE",
+      "replacement_refs": 2,
+      "top_material_weights": {
+        "black_concrete_powder": 25,
+        "blackstone": 4,
+        "basalt": 2
+      },
+      "subsurface_material_weights": {
+        "blackstone": 15,
+        "basalt": 4,
+        "tuff": 1
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_black_sand_shingle.yml"
+    },
+    {
+      "biome": "BIRCH_FOREST",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_BIRCH_LITTER_FLOOR",
+      "replacement_refs": 2,
+      "top_material_weights": {
+        "grass_block": 37,
+        "podzol": 2,
+        "coarse_dirt": 1
+      },
+      "subsurface_material_weights": {
+        "dirt": 17,
+        "rooted_dirt": 5
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_birch_litter_floor.yml"
+    },
+    {
+      "biome": "BAMBOO_JUNGLE",
+      "original_palette": "GRASS",
+      "art_palette": "R16_ART_BAMBOO_HUMID_SOIL",
+      "replacement_refs": 2,
+      "top_material_weights": {
+        "grass_block": 35,
+        "moss_block": 4,
+        "podzol": 1
+      },
+      "subsurface_material_weights": {
+        "dirt": 14,
+        "rooted_dirt": 5,
+        "mud": 2
+      },
+      "sampler": "warped 2D CELLULAR CellValue",
+      "path": "palettes/r16_art/r16_art_bamboo_humid_soil.yml"
+    }
+  ],
+  "atmosphere": {
+    "ARCHIPELAGO": {
+      "minecraft:visual/fog_color": "9bb8bd",
+      "terra:biome/water_color": "367f97",
+      "minecraft:visual/sky_color": "b7d5d9",
+      "terra:biome/grass_color": "7aab76",
+      "terra:biome/foliage_color": "629b79"
+    },
+    "ARID_PALE_GARDEN": {
+      "minecraft:visual/fog_color": "c3b4a1",
+      "terra:biome/water_color": "699698",
+      "minecraft:visual/sky_color": "dfc9a9",
+      "terra:biome/grass_color": "a8ad8e",
+      "terra:biome/foliage_color": "a8b7a3"
+    },
+    "ARID_PALE_GARDEN_COAST": {
+      "minecraft:visual/fog_color": "b8c2b9",
+      "terra:biome/water_color": "5d9da5",
+      "minecraft:visual/sky_color": "d1d6c3",
+      "terra:biome/grass_color": "b3ba99",
+      "terra:biome/foliage_color": "a7bba7"
+    },
+    "ARID_PALE_GARDEN_RIVER": {
+      "minecraft:visual/fog_color": "b3bfad",
+      "terra:biome/water_color": "518e90",
+      "minecraft:visual/sky_color": "d3cfb9",
+      "terra:biome/grass_color": "a0b58a",
+      "terra:biome/foliage_color": "93ad90"
+    },
+    "ARID_SPIKES": {
+      "minecraft:visual/fog_color": "c58d6c",
+      "terra:biome/water_color": "659092",
+      "minecraft:visual/sky_color": "e8c3a0",
+      "terra:biome/grass_color": "b3a36a",
+      "terra:biome/foliage_color": "a09a64"
+    },
+    "ASPEN_FOREST": {
+      "minecraft:visual/fog_color": "a2b3a7",
+      "terra:biome/water_color": "588a89",
+      "minecraft:visual/sky_color": "b8d2cc",
+      "terra:biome/grass_color": "93ad75",
+      "terra:biome/foliage_color": "b7ae72"
+    },
+    "AZALEA_FOREST": {
+      "minecraft:visual/fog_color": "9eb6a1",
+      "terra:biome/water_color": "539596",
+      "minecraft:visual/sky_color": "c1d9cb",
+      "terra:biome/grass_color": "78b389",
+      "terra:biome/foliage_color": "6ea483"
+    },
+    "BADLANDS": {
+      "minecraft:visual/fog_color": "d29873",
+      "terra:biome/water_color": "658b90",
+      "minecraft:visual/sky_color": "efc29b",
+      "terra:biome/grass_color": "b4a167",
+      "terra:biome/foliage_color": "9f9d6c"
+    },
+    "BADLANDS_BUTTES": {
+      "minecraft:visual/fog_color": "c49a85",
+      "terra:biome/water_color": "5d8791",
+      "minecraft:visual/sky_color": "e2c2b6",
+      "terra:biome/grass_color": "b29d7e",
+      "terra:biome/foliage_color": "999471"
+    },
+    "BADLANDS_RIVER": {
+      "minecraft:visual/fog_color": "baa38b",
+      "terra:biome/water_color": "4a9095",
+      "minecraft:visual/sky_color": "dfc6ad",
+      "terra:biome/grass_color": "a4b67b",
+      "terra:biome/foliage_color": "8eaa78"
+    },
+    "BAMBOO_JUNGLE": {
+      "minecraft:visual/fog_color": "91b1a1",
+      "terra:biome/water_color": "328c92",
+      "minecraft:visual/sky_color": "b8d9cb",
+      "terra:biome/grass_color": "65b18a",
+      "terra:biome/foliage_color": "4e9b71"
+    },
+    "BEACH": {
+      "minecraft:visual/fog_color": "b5cbd0",
+      "terra:biome/water_color": "478fb0",
+      "minecraft:visual/sky_color": "d1e4e6",
+      "terra:biome/grass_color": "a1bc91",
+      "terra:biome/foliage_color": "84af89"
+    },
+    "BIRCH_FOREST": {
+      "minecraft:visual/fog_color": "b7c8bc",
+      "terra:biome/water_color": "6096a5",
+      "minecraft:visual/sky_color": "d7e5d7",
+      "terra:biome/grass_color": "93bd82",
+      "terra:biome/foliage_color": "83ae75"
+    },
+    "BLACK_SAND_BEACH": {
+      "minecraft:visual/fog_color": "8a9eae",
+      "terra:biome/water_color": "396b90",
+      "minecraft:visual/sky_color": "b0cad7",
+      "terra:biome/grass_color": "849d89",
+      "terra:biome/foliage_color": "6c8984"
+    },
+    "BOREAL_SHRUBLAND": {
+      "minecraft:visual/fog_color": "b2c4cd",
+      "terra:biome/water_color": "57859e",
+      "minecraft:visual/sky_color": "d3e2e8",
+      "terra:biome/grass_color": "859e8a",
+      "terra:biome/foliage_color": "719789"
+    },
+    "BROADLEAF_FOREST": {
+      "minecraft:visual/fog_color": "9cb6ac",
+      "terra:biome/water_color": "4b8f91",
+      "minecraft:visual/sky_color": "bbd3d0",
+      "terra:biome/grass_color": "789f6c",
+      "terra:biome/foliage_color": "68936a"
+    },
+    "CHAPARRAL": {
+      "minecraft:visual/fog_color": "b8b395",
+      "terra:biome/water_color": "6c9295",
+      "minecraft:visual/sky_color": "ddcfaf",
+      "terra:biome/grass_color": "a9ad74",
+      "terra:biome/foliage_color": "8f9b6b"
+    },
+    "CLOUD_FOREST": {
+      "minecraft:visual/fog_color": "b1c9c7",
+      "terra:biome/water_color": "4d9ba4",
+      "minecraft:visual/sky_color": "d2e7e5",
+      "terra:biome/grass_color": "7eb78d",
+      "terra:biome/foliage_color": "60a787"
+    },
+    "COLD_RIVER": {
+      "minecraft:visual/fog_color": "a7bbcd",
+      "terra:biome/water_color": "437f9a",
+      "minecraft:visual/sky_color": "c7dce5",
+      "terra:biome/grass_color": "7a9e88",
+      "terra:biome/foliage_color": "6a9084"
+    },
+    "COLD_STEPPE": {
+      "minecraft:visual/fog_color": "bbc3cb",
+      "terra:biome/water_color": "648597",
+      "minecraft:visual/sky_color": "d5dce1",
+      "terra:biome/grass_color": "a3ad98",
+      "terra:biome/foliage_color": "899b8c"
+    },
+    "DARK_FOREST": {
+      "minecraft:visual/fog_color": "718d84",
+      "terra:biome/water_color": "3d747f",
+      "minecraft:visual/sky_color": "adc4bd",
+      "terra:biome/grass_color": "59835d",
+      "terra:biome/foliage_color": "456f58"
+    },
+    "DENSELY_WOODED_HIGHLANDS": {
+      "minecraft:visual/fog_color": "8aaba3",
+      "terra:biome/water_color": "4b8a8d",
+      "minecraft:visual/sky_color": "b8d2ca",
+      "terra:biome/grass_color": "6b9d72",
+      "terra:biome/foliage_color": "527f61"
+    },
+    "DESERT": {
+      "minecraft:visual/fog_color": "dac7a0",
+      "terra:biome/water_color": "699ca7",
+      "minecraft:visual/sky_color": "f1dcb6",
+      "terra:biome/grass_color": "b7b177",
+      "terra:biome/foliage_color": "a6a47b"
+    },
+    "DESERT_PILLARS": {
+      "minecraft:visual/fog_color": "cfb5a0",
+      "terra:biome/water_color": "7095a0",
+      "minecraft:visual/sky_color": "edd6c2",
+      "terra:biome/grass_color": "b6a879",
+      "terra:biome/foliage_color": "a6a17a"
+    },
+    "DESERT_RIVER": {
+      "minecraft:visual/fog_color": "c4bd9b",
+      "terra:biome/water_color": "52959e",
+      "minecraft:visual/sky_color": "e6dcb9",
+      "terra:biome/grass_color": "a7b67b",
+      "terra:biome/foliage_color": "8cab74"
+    },
+    "DESERT_SPIKES": {
+      "minecraft:visual/fog_color": "d4bb9b",
+      "terra:biome/water_color": "648f9c",
+      "minecraft:visual/sky_color": "efd6ae",
+      "terra:biome/grass_color": "b4aa72",
+      "terra:biome/foliage_color": "a49f69"
+    },
+    "DESERT_SPIKES_GOLD": {
+      "minecraft:visual/fog_color": "d9c198",
+      "terra:biome/water_color": "719aa2",
+      "minecraft:visual/sky_color": "f2d6a5",
+      "terra:biome/grass_color": "b8b276",
+      "terra:biome/foliage_color": "b3a16b"
+    },
+    "DESERT_TERRACES": {
+      "minecraft:visual/fog_color": "d0bfab",
+      "terra:biome/water_color": "6a94a2",
+      "minecraft:visual/sky_color": "ecd8c4",
+      "terra:biome/grass_color": "b4ad83",
+      "terra:biome/foliage_color": "a09e71"
+    },
+    "DIKSAM_PLATEAU": {
+      "minecraft:visual/fog_color": "b9b9a2",
+      "terra:biome/water_color": "68999d",
+      "minecraft:visual/sky_color": "d9d5bd",
+      "terra:biome/grass_color": "a6af86",
+      "terra:biome/foliage_color": "89a07b"
+    },
+    "DRYBRUSH": {
+      "minecraft:visual/fog_color": "c5b898",
+      "terra:biome/water_color": "6e999c",
+      "minecraft:visual/sky_color": "e2cfad",
+      "terra:biome/grass_color": "b1aa77",
+      "terra:biome/foliage_color": "969b6b"
+    },
+    "CRYSTAL_HIGHLANDS": {
+      "minecraft:visual/fog_color": "8da4c8",
+      "terra:biome/water_color": "4b88ad",
+      "minecraft:visual/sky_color": "bacfe7",
+      "terra:biome/grass_color": "85aab1",
+      "terra:biome/foliage_color": "719ca6"
+    },
+    "CRYSTAL_HIGHLANDS_MEDITERRANEAN": {
+      "minecraft:visual/fog_color": "b3a4c0",
+      "terra:biome/water_color": "5b88af",
+      "minecraft:visual/sky_color": "d7c8da",
+      "terra:biome/grass_color": "a8b18e",
+      "terra:biome/foliage_color": "8aa29a"
+    },
+    "ANCIENT_HIGHLANDS": {
+      "minecraft:visual/fog_color": "92b2ad",
+      "terra:biome/water_color": "438e9b",
+      "minecraft:visual/sky_color": "bcd5d3",
+      "terra:biome/grass_color": "79a786",
+      "terra:biome/foliage_color": "679479"
+    },
+    "ANCIENT_HIGHLANDS_MEDITERRANEAN": {
+      "minecraft:visual/fog_color": "bdb6a0",
+      "terra:biome/water_color": "589a9e",
+      "minecraft:visual/sky_color": "dfd1bb",
+      "terra:biome/grass_color": "97a77b",
+      "terra:biome/foliage_color": "899d7f"
+    },
+    "SKYFALL_MEADOW": {
+      "minecraft:visual/fog_color": "b6d1de",
+      "terra:biome/water_color": "76b4c8",
+      "minecraft:visual/sky_color": "d6edf0",
+      "terra:biome/grass_color": "b1cda5",
+      "terra:biome/foliage_color": "8fbcae"
+    },
+    "SAPPHIRE_TIDAL_REACH": {
+      "minecraft:visual/fog_color": "8bb6c5",
+      "terra:biome/water_color": "218eb2",
+      "minecraft:visual/sky_color": "bce0e7",
+      "terra:biome/grass_color": "92b6a5",
+      "terra:biome/foliage_color": "6aa49d"
+    },
+    "TIDAL_GROTTO_CLIFFS": {
+      "minecraft:visual/fog_color": "8babb3",
+      "terra:biome/water_color": "367d92",
+      "minecraft:visual/sky_color": "c3d6d7",
+      "terra:biome/grass_color": "86aa99",
+      "terra:biome/foliage_color": "6c9893"
+    },
+    "GOLDEN_ASPEN_SANCTUM": {
+      "minecraft:visual/fog_color": "b8a882",
+      "terra:biome/water_color": "668d94",
+      "minecraft:visual/sky_color": "ddcba2",
+      "terra:biome/grass_color": "9bab68",
+      "terra:biome/foliage_color": "d1aa55"
+    },
+    "FANTASY_WHISPERING_PLAINS": {
+      "minecraft:visual/fog_color": "adbea7",
+      "terra:biome/water_color": "6aa4a6",
+      "minecraft:visual/sky_color": "d1dfd0",
+      "terra:biome/grass_color": "a2bf85",
+      "terra:biome/foliage_color": "90b686"
+    },
+    "FANTASY_WHISPERING_VALLEYS": {
+      "minecraft:visual/fog_color": "8caeaa",
+      "terra:biome/water_color": "4c93aa",
+      "minecraft:visual/sky_color": "b9d9d8",
+      "terra:biome/grass_color": "85b38d",
+      "terra:biome/foliage_color": "6aa68c"
+    },
+    "AZURE_MIST_FEN": {
+      "minecraft:visual/fog_color": "86b0b2",
+      "terra:biome/water_color": "357b90",
+      "minecraft:visual/sky_color": "a9d2d2",
+      "terra:biome/grass_color": "77a89a",
+      "terra:biome/foliage_color": "5a988b"
+    },
+    "MOONLIT_CYPRESS_MARSH": {
+      "minecraft:visual/fog_color": "758e9d",
+      "terra:biome/water_color": "456c89",
+      "minecraft:visual/sky_color": "a5b8c8",
+      "terra:biome/grass_color": "719a88",
+      "terra:biome/foliage_color": "597f7e"
+    },
+    "ENCHANTED_GROVE": {
+      "minecraft:visual/fog_color": "789c89",
+      "terra:biome/water_color": "467e93",
+      "minecraft:visual/sky_color": "b3d2c8",
+      "terra:biome/grass_color": "83b58c",
+      "terra:biome/foliage_color": "659a80"
+    },
+    "ENCHANTED_GROVE_SUBTROPICAL": {
+      "minecraft:visual/fog_color": "8fb7a8",
+      "terra:biome/water_color": "4d99a3",
+      "minecraft:visual/sky_color": "c7ded0",
+      "terra:biome/grass_color": "9ac5a0",
+      "terra:biome/foliage_color": "80b59d"
+    },
+    "THUNDERROOT_WOODLAND": {
+      "minecraft:visual/fog_color": "667f7f",
+      "terra:biome/water_color": "3c697a",
+      "minecraft:visual/sky_color": "9abcc3",
+      "terra:biome/grass_color": "719680",
+      "terra:biome/foliage_color": "4d7b6e"
+    }
+  },
+  "files": {
+    "biomes/cave/fantasy/fantasy_moss_grotto.yml": {
+      "before": "5cdd9f6402e58e09e17bfaa37ce2c1aea2f6743158829663ab0cc91a2a9c01f0",
+      "after": "739bb45d0a0deea392f0f4dfd187d3849e9d5538e2c82fc1700d25470b93ddc8"
+    },
+    "biomes/cave/fantasy/lumen_mycoglen.yml": {
+      "before": "598dbfb049962f710444359e8fe9d5a68ef0f4ca6ca5bb83c85380da6004a188",
+      "after": "ab3999e616c23783abbc337c7aa5e2e07b943444fb6422addc2c05d1d32d565d"
+    },
+    "biomes/cave/fantasy/rootwound_hollow.yml": {
+      "before": "0653faa7d7b877f64fa497b2283d6e6012f4cb728da686a69f845b03780f53e6",
+      "after": "6f0d9be4c0bf4b01ca83d14c494b281c685602cfb895d320ea9a90d4412b745f"
+    },
+    "biomes/land/continental/humid_continental/forest/golden_aspen_sanctum.yml": {
+      "before": "b3f13261e0795428de5e1e1e565e0cc3ffe12e11271363f4af366025e2c7e6ec",
+      "after": "1c485e2c7a96e6e976a92b808484e7ad1ab1e9a5515e6916b3efc2fa777a688e"
+    },
+    "biomes/land/continental/humid_continental/plain/boreal_shrubland.yml": {
+      "before": "28ed1beacad8fd25ca9f4a3459722dfc4daffde436ed28ddab1d00ce0702d626",
+      "after": "6c027c025c4cba479b0af8f5fb8dbaeb6360590ca522e4a9a0ca1d507b879053"
+    },
+    "biomes/land/continental/monsoon_continental/forest/aspen_forest.yml": {
+      "before": "e8af060dd7ac6a0fb428ff440965a465f6996b270febffc98756b7b004736262",
+      "after": "e081bf571d8a3ea2238db46ca8a0b0e21cb3b075765aae0c6029e326f75866ed"
+    },
+    "biomes/land/continental/monsoon_continental/forest/birch_forest.yml": {
+      "before": "b028f5d819bbf390ef4b09c0310209b12e2d75c9b22fdac4028572af0cc72cf8",
+      "after": "03583cf3b0c201cd0cdf4c4ef1e1d19c56cf1e404e5a4ae658aed123ed8ea867"
+    },
+    "biomes/land/dry/cold_semi_arid/cold_steppe.yml": {
+      "before": "767c59b170521fab3a130402e7d4c9c72fd6fcac6c8e39e3f34aa3926ed22fbd",
+      "after": "4561faee04a5f4ced7bd225f41e1e47c184b660d9aaa412deae894416c86354a"
+    },
+    "biomes/land/dry/cold_semi_arid/wraithbone_steppe.yml": {
+      "before": "9347e056d6e7d2efdf685eaa0b37fd04283aa9fcbcd7d81236462c591b4d6639",
+      "after": "0064f065a215d1a406a97793ae8948e1146cd18a2777ffdf85fe46b9f1fe4a08"
+    },
+    "biomes/land/dry/desert/red/arid_spikes.yml": {
+      "before": "8889f88667075084d26f7b470ad91e731dcf326fb1d7d1e58fddfb447ab7ee06",
+      "after": "7ed80507f1eb0d59799c3f8342483bda64d4d920c6c2d1305cfc86ac534944d3"
+    },
+    "biomes/land/dry/desert/red/badlands.yml": {
+      "before": "2764022b1c042b2058fda1ce0d655f96b8b1a6032bbdfde6dfa022619c4c79c7",
+      "after": "d99f00910e1350947f8d09f7001b2086dbb7fb12a2ee1947686a9b853efc3aa2"
+    },
+    "biomes/land/dry/desert/red/badlands_buttes.yml": {
+      "before": "4f59c96c8f514e76a642469dda3022443a0df3903feb476dd7115715a09add28",
+      "after": "380d964cc5c94daab0a591172a883c7bb3f429f1006d0022d6614d2ca7161da9"
+    },
+    "biomes/land/dry/desert/white/desert.yml": {
+      "before": "e92366297e6c9fdbe60eb382d21c633a171a024ae5774c4a0eae0a14f893929c",
+      "after": "de77d9adfb00777f0d348a78d547c1995b22d6c3c9781140d4ff316f0eeef408"
+    },
+    "biomes/land/dry/desert/white/desert_pillars.yml": {
+      "before": "85ec434d7a35de8874afa0b71bfe96367aee3417ec7cead77fbd0d281b61034d",
+      "after": "fa91e08340ff856a442cf356d289b871b2c7bb05e74de2ad01cc6386d3146459"
+    },
+    "biomes/land/dry/desert/white/desert_spikes.yml": {
+      "before": "8a3811ca0e763d48360ee6b5feb1283500eecee5f26bf7cd9851534ac831ac4b",
+      "after": "bc4bef6d887bca31b774d77b784e0b9460e0287a680357c5f672f43a4bb0a5e0"
+    },
+    "biomes/land/dry/desert/white/desert_spikes_gold.yml": {
+      "before": "6169827ac13c0a101011b9c9e7815050f652a4a4fe1e0d91d9c8e34ecaf09f0f",
+      "after": "6ab9847f5f5436c69ec147ef6927906fb21fcfbe6ccb772eabe65b77cb4b07bc"
+    },
+    "biomes/land/dry/desert/white/desert_terraces.yml": {
+      "before": "8ddb4baf00a7616d5c05f1c4ec3f7c2987e22c36bbbb255df70faedc2a7ab65b",
+      "after": "d3d30750af312a752dc853592f8e3037169a6c1d992a80429911af7cdce21fae"
+    },
+    "biomes/land/dry/warm_semi_arid/mountain/white/diksam_plateau.yml": {
+      "before": "71e5cb1d1072df3478b415b1c30d0ee04883a7f0186e27edce86193a3f9456d8",
+      "after": "0a8882b859dae310512434230d159691665b03016a523bf61e3395e2f95e20cd"
+    },
+    "biomes/land/dry/warm_semi_arid/plain/white/drybrush.yml": {
+      "before": "267c6129a0e50d5cdda6d2c42fed3460d505fc64ec88f21a725b3e5539559ce4",
+      "after": "ed4bcdad360cd81a816fb0bfa6435b89d6363ee7fa992f161992ccf27ddeff61"
+    },
+    "biomes/land/maritime/dry/black_sand_beach.yml": {
+      "before": "0605af9dc6c3b11e89a8378b7272e879e0afb4f38a2668aafa65c097ed4f2293",
+      "after": "cfdd93c8712278a5c6123366acf000818ad8bf036873cc03cd023b7b6afccbdf"
+    },
+    "biomes/land/maritime/dry/fantasy/tidal_grotto_cliffs.yml": {
+      "before": "88515ca2e34d63debbcc1b29cc5c269430d6499f5b180ea820e5c4e1c745002c",
+      "after": "9e404de08a88773d6b10849a6589c94b23dbc9306a4944b10b8fae51579eb9e0"
+    },
+    "biomes/land/maritime/wet/archipelago.yml": {
+      "before": "23b70a351b5ac988b74fee2153303e7a4821b500e53a8a7db799e927bd7be13c",
+      "after": "d58cfa8323e8a0f779cd124127d99b5b87084eef243efc1778f033629a15627c"
+    },
+    "biomes/land/maritime/wet/beach.yml": {
+      "before": "c7e2b2080b843d1cd3d2f49f0cab0548a484db84649507eabb3c2b7dece7f5eb",
+      "after": "28c9caa2712d8addb2e0e1f9ac11ff24465be2910358b884c8ddfd439ae7f16c"
+    },
+    "biomes/land/maritime/wet/moonlit_cypress_marsh.yml": {
+      "before": "97e9bad2fdf3c4aede7144f4fca13157a4e4e526fc274004dac650b33d73fe0c",
+      "after": "e0bb98dd24936263a9a5563a718dd0437dacc0b2f98cc0a342cbf5d213534801"
+    },
+    "biomes/land/maritime/wet/sapphire_tidal_reach.yml": {
+      "before": "836bb9ebd99300428a8b184e0b2829eb362a4075b20659e04c9c082b9b31d34e",
+      "after": "57ee6318e217d1ab5da44adcdad38482d232cd3eb6aa9d3315dd793f8f4ffbd0"
+    },
+    "biomes/land/temperate/mediterranean/fantasy/ancient_highlands_mediterranean.yml": {
+      "before": "62badad0874716539609a4b9aefbbb2f05e32a0e2cfada6fd61be15e5118b7cc",
+      "after": "ea16a97d35edb9e1287836728dd65b7b96d5ee5a6aa6b74b9bc67f5edb47f612"
+    },
+    "biomes/land/temperate/mediterranean/fantasy/crystal_highlands_mediterranean.yml": {
+      "before": "71419bc5133fad5dd4bdb2137218d7fec9a5d9cfaaed487b627943242dd4921b",
+      "after": "3817da2312435e034443ef344b141b71412833b4f412669088af9a2e99e01702"
+    },
+    "biomes/land/temperate/mediterranean/plain/chaparral.yml": {
+      "before": "38e286c49c11306f648362bc81b3aad2ab2e83efbeb1728c480cf9904516c02a",
+      "after": "780e937cb6e4467cdfac77db5ce11fe163eb2c9647ed4093a07964bd37b732c8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/ancient_highlands.yml": {
+      "before": "7628a221136b4f9d61c0497f02cafbb18296659d23ab633b06d339aded98b58d",
+      "after": "dc37220f53499b90460ccea42d1edebf07edbea729f9644e6d2fafe17c5865c8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/crystal_highlands.yml": {
+      "before": "ca8b8c3f71629f2231b6b981e50db5ec743c34122c74b154afe25495c8a42002",
+      "after": "101dc16115c7cbd1d9134b3aa0efd25040c81e5819f360c30fe8ca5050b55051"
+    },
+    "biomes/land/temperate/oceanic/fantasy/enchanted_grove.yml": {
+      "before": "71ba67ef73911d639313fad8ed8ac02d3ec5cdae02365e24e3fcc0ca06ef5521",
+      "after": "fc72ac2fddcd58ac4eb35cbc9f64594386e31ff42a48d98e22120a31904a61d2"
+    },
+    "biomes/land/temperate/oceanic/fantasy/skyfall_meadow.yml": {
+      "before": "b572dff5687be10e3a559123db55767c5d2cb6854dc181e80d782b0223d684b6",
+      "after": "6e2275dd965c5617b65d2c62af038e93dea2a0bf34d63a427eb3593e3dff34a1"
+    },
+    "biomes/land/temperate/oceanic/fantasy/thunderroot_woodland.yml": {
+      "before": "2606712ea77c41c5effcd97b5b8aa62c838a51e45aad0e4a334e3d23b58f106a",
+      "after": "6f2f86d61741cf989f27ef40e0043fc2983ab6b1e4b9774c63f48bdcaeb2adb8"
+    },
+    "biomes/land/temperate/oceanic/fantasy/whispering_plains.yml": {
+      "before": "940a7f3d0d525f82e0090effecded1e678c743278dc476f800b9ca2167a91d5b",
+      "after": "0c037fd393355ab1a455ec65a2df1656cf74e3b89bd1e3e2f4102d8a52eb51bc"
+    },
+    "biomes/land/temperate/oceanic/fantasy/whispering_valleys.yml": {
+      "before": "d0eebef8f1ed865fe462ba30536fecd616addb26fefa35edb30f9b4cafc45e5e",
+      "after": "e85abb848b4ecdbdfb94c4b755d195cb2190ac66d1f265419414adbc7ff93523"
+    },
+    "biomes/land/temperate/oceanic/forest/broadleaf_forest.yml": {
+      "before": "d0f8f9429a9c42185c7d3b2047a08bb9701c8178ed810185db0ffe896d19caa8",
+      "after": "19badf2e38cf564205c4397c5e21c262432435c86c024ce0752eae8ff17f17eb"
+    },
+    "biomes/land/temperate/oceanic/forest/dark_forest.yml": {
+      "before": "aa476b620c629d590e2cace50a2208efbba23ff5027f82d578ea419c64f0e94a",
+      "after": "65c6455b8c3ce4dbf4a912528e2dcc1156a93b93488e58f6677e1d8b4781c583"
+    },
+    "biomes/land/temperate/oceanic/mountain/densely_wooded_highlands.yml": {
+      "before": "7d4c956b27f65613fc1e17181b42bd586b20379940823af1c23beca034473935",
+      "after": "7b5639a6a3077562956a92cad050c3dc8f99c1ad1c8ef6280c910863c4930353"
+    },
+    "biomes/land/temperate/subtropical_humid/fantasy/azure_mist_fen.yml": {
+      "before": "9a071683f29e9e98c63545a9dff702547a65047776dfda9ca6b8fb3c92b27a05",
+      "after": "138b56904ce37fa993e849797b82a21879ad61e2eb831f02dff1f108f6bd8108"
+    },
+    "biomes/land/temperate/subtropical_humid/fantasy/enchanted_grove_subtropical.yml": {
+      "before": "9ea4e68f397472fe019574d6057c28c4a0e71557c05e61e85a0c47c5d501d288",
+      "after": "493e3007d63630490a82ff5f04a405ec38e9aea63fccd6dc56dd113350497742"
+    },
+    "biomes/land/temperate/subtropical_humid/forest/azalea_forest.yml": {
+      "before": "9188261ccbd324727a66422a0afb4181b2f201aa97a83c6dd15825fc93071938",
+      "after": "826a5d9d23f4c9c1941de8eef05a7f3d45fdfd34caafeb4c3552798a4abd5acc"
+    },
+    "biomes/land/tropical/equatorial/forest/bamboo_jungle.yml": {
+      "before": "c1c7bdd5778195e00438763729b040c93206472e944e8c4589058a4d2c9230b5",
+      "after": "c6799bce40bf6641eeec03415ce68442d1b309512aae27574d8a9b6b89fc5fe7"
+    },
+    "biomes/land/tropical/equatorial/mountain/cloud_forest.yml": {
+      "before": "6f2d04c26f34ef13671502700055f1b5662284001c73240e8d9161679e0b2a70",
+      "after": "ee6825ff14ca89ee2d1f2b7a7db5d2d12f1cbcc9be53c0743f1454c89e7226db"
+    },
+    "biomes/land/unique/pale_garden/dry/arid_pale_garden.yml": {
+      "before": "919ad2b8a5487f91ec7570613e0549c5cb436beca7cb710a3d438b0fde903a5b",
+      "after": "13edf0d8df0ffdc4f32e589ea5d200e05d1393ca610fcfc4724efa68f5072954"
+    },
+    "biomes/land/unique/pale_garden/dry/arid_pale_garden_coast.yml": {
+      "before": "a17b2f635a4361215daab896211a3456d914b636abda4194b74cc6ea3e85a25e",
+      "after": "8f5a06636741f5be0aeb6be2982898a9480a96b5e79a0e8403c567e8848dc534"
+    },
+    "biomes/ocean/cold/trench/gloamfathom_trench.yml": {
+      "before": "5651b05aebae32dbac735b530e2dccdd1b1610245e973f06a1c645e300e3c28a",
+      "after": "3e376b2ccc555d38cb561fc3dfb10b799293df9a82486a682f275b0dde6c3ef1"
+    },
+    "biomes/ocean/temperate/fantasy/basalt_smoker_field.yml": {
+      "before": "3c904a2528986e032e8a6aecab96a65c5ddb77a2394209b7277fcf1666d58d82",
+      "after": "f5f56a7172808804691f1ea01a637dfa014f54ab445a22fa988d8f11d0758c2e"
+    },
+    "biomes/ocean/temperate/fantasy/sunken_kelp_cathedral.yml": {
+      "before": "50e6a07c1c0c1c321bdbff51668a69d461f3eb3648b7c1749fc17dacf27d312a",
+      "after": "3ad67e0413a35a97ecd041bc0c547546214c0c70ff7282d0b8e0201a490804d8"
+    },
+    "biomes/ocean/warm/trench/emberglass_vents.yml": {
+      "before": "e7eba420518d4a2b36064ea18fc6a2b30948511787fd57ac6f01aefeed961bc6",
+      "after": "a0b11facbc10b8b8c1e5c5c59e751741a2deee1db4d44277fde42e064ebb8e27"
+    },
+    "biomes/river/continental/cold_river.yml": {
+      "before": "6dcabacef58d8ddba5bd20e3323528a15c6806df75f4b1f69eb726b0a53ad62b",
+      "after": "c9116f4ae3f623dc4b41e23ce3e5f395189ba1e074f2d6da2f3376195b74fc9b"
+    },
+    "biomes/river/dry/desert/badlands_river.yml": {
+      "before": "5563b9c291ea461a18acac08087d2186a4fd2987af9a9eca205557006b5e2b3d",
+      "after": "45e55d8439fb0d4a703dd7c94addf525a579a9ce5ef3c5cca5775eaf75b6dfc8"
+    },
+    "biomes/river/dry/desert/white/desert_river.yml": {
+      "before": "24c5e87709a4250e985adda20e074b0a0ff16a542e478544d55ad94a303f1542",
+      "after": "cfa3170bb5ff70ce936c9ed66f4b3dc659736574fa2cd701ce3092fc1b317928"
+    },
+    "biomes/river/unique/dry/arid_pale_garden_river.yml": {
+      "before": "38b1f1f9420d91b952c666fc0fba3f7d7001621cf1665e54c55fe442a0787156",
+      "after": "b17f6a48caaf81c602c092f7bd435ba9b50f3989baf1f1da6c31d28a4f42decd"
+    },
+    "palettes/r16_art/r16_art_ancient_emerald.yml": {
+      "before": null,
+      "after": "d4e46f9540d230c5c5f7ac8fe8a767388dcf3ad5a8a5fee3162101a04dddaebb"
+    },
+    "palettes/r16_art/r16_art_ancient_limestone.yml": {
+      "before": null,
+      "after": "e71dd33561fd275419c83d14f30eb7c6c4c8e572fdc65c1cd7e00c088f0e6bb5"
+    },
+    "palettes/r16_art/r16_art_archipelago_coastal_sod.yml": {
+      "before": null,
+      "after": "e6e80964943e0a8187f7a0f64b0cfd1524a4df593fe69000eb146efd6af4f7dd"
+    },
+    "palettes/r16_art/r16_art_aspen_amber_floor.yml": {
+      "before": null,
+      "after": "fa3b1a45b9d23b3ec079adc3c3accf881d26d1c5bbc299d6e93da993b8ed8ea0"
+    },
+    "palettes/r16_art/r16_art_azure_reed_marsh.yml": {
+      "before": null,
+      "after": "f7d0b90fb12ecbf59e6147ad1c60c4df07cd97a534825dcb7ccd8b78b102d4f4"
+    },
+    "palettes/r16_art/r16_art_bamboo_humid_soil.yml": {
+      "before": null,
+      "after": "78de310873d1cddaca239891eea47f7763ef44b9ccc57e9c6ab4903ce332cc4c"
+    },
+    "palettes/r16_art/r16_art_birch_litter_floor.yml": {
+      "before": null,
+      "after": "33672ddd72f486b032a9207746a5d06a3e2c2d0b8bf27812f729a8dc9bcc1d4a"
+    },
+    "palettes/r16_art/r16_art_black_sand_shingle.yml": {
+      "before": null,
+      "after": "a4aa48cfb10f0399d95f920a37407a88fc3c3876a7ff432021ee89841e480aa3"
+    },
+    "palettes/r16_art/r16_art_broadleaf_humus.yml": {
+      "before": null,
+      "after": "3cb269e4dd46e699fd9a45281a60fd6d8914be45169c6cf3924a6ecacde6c622"
+    },
+    "palettes/r16_art/r16_art_cold_steppe_stony_pasture.yml": {
+      "before": null,
+      "after": "1a6045ea9ec32ea56f339153168230556c02ac09dad4d8ab40be910316753ffc"
+    },
+    "palettes/r16_art/r16_art_crystal_glacial.yml": {
+      "before": null,
+      "after": "4d207dc8751606769e7e37f58b0cdcefe9fbc505fb7c0e32de8bcf9bee09c499"
+    },
+    "palettes/r16_art/r16_art_crystal_sunlit.yml": {
+      "before": null,
+      "after": "bd0b0c5485d8f2374689a8d6eb2e28771abbc598ab958612df45a15d57291e31"
+    },
+    "palettes/r16_art/r16_art_desert_terraces_ochre.yml": {
+      "before": null,
+      "after": "8d614d574605688879eccd341b9fff57dfb86cb938a650c1f6f0f1e1f5def133"
+    },
+    "palettes/r16_art/r16_art_emberglass_blackstone.yml": {
+      "before": null,
+      "after": "3fdef0e554e0a650f562d047d44c3fd895304486ba2cac55a984932872a27205"
+    },
+    "palettes/r16_art/r16_art_gloamfathom_deep.yml": {
+      "before": null,
+      "after": "e212fe91b9e1254b26bac17672d666aa831c6b721369cb1d1703ee76cc863cde"
+    },
+    "palettes/r16_art/r16_art_grove_fernwood.yml": {
+      "before": null,
+      "after": "a702254765fe123aba99993900e929905621af2baa71a8115b37b0380a27785e"
+    },
+    "palettes/r16_art/r16_art_grove_orchid.yml": {
+      "before": null,
+      "after": "cb8832b830eb69554dbfe8275e4a8c94235bc09282d3172faaf79f62756d4322"
+    },
+    "palettes/r16_art/r16_art_kelp_chalk_bed.yml": {
+      "before": null,
+      "after": "5adbac646008dd928748a898e6f95517a54e74819a32d5465b090d96808ee7f4"
+    },
+    "palettes/r16_art/r16_art_lumen_sporewood.yml": {
+      "before": null,
+      "after": "0bada8121ee58bfdae2f52cace357c7b7deb6175bba12be7a767c9f54288f261"
+    },
+    "palettes/r16_art/r16_art_lumen_sporewood_deep.yml": {
+      "before": null,
+      "after": "80b415613f692df03300654b3b22852555bb070e23119c2ac52d7240d0579759"
+    },
+    "palettes/r16_art/r16_art_moonlit_cypress_soil.yml": {
+      "before": null,
+      "after": "9b0e7c8ed3a9edfbebe6883aff3c1d1d54b8e68aa40ccac27fa6f31e9afb94dd"
+    },
+    "palettes/r16_art/r16_art_moss_grotto_jade.yml": {
+      "before": null,
+      "after": "0e5036c8cd1c35e879b88094e27125fd9b6414875116d330aa635b22fb2bd87b"
+    },
+    "palettes/r16_art/r16_art_moss_grotto_jade_deep.yml": {
+      "before": null,
+      "after": "d580e9520d88ac18b7481232a11206c4bbabae053c157c7ecd2a33279cb0b0ba"
+    },
+    "palettes/r16_art/r16_art_pale_garden_oasis.yml": {
+      "before": null,
+      "after": "d9a053ee53143fdc90020c2c1219c1d6471098d224047fb6d9011bd89e660bb9"
+    },
+    "palettes/r16_art/r16_art_rootwound_ancient_roots.yml": {
+      "before": null,
+      "after": "a81c05cd322c6c1bd512789d932010cfac99889ae77ed6ded8c1f3967b3ad273"
+    },
+    "palettes/r16_art/r16_art_rootwound_ancient_roots_deep.yml": {
+      "before": null,
+      "after": "3277219d8fc36add21899ceed0005027c74e3f0ac7c6801396c18f58cd3955dd"
+    },
+    "palettes/r16_art/r16_art_sapphire_pearl_shore.yml": {
+      "before": null,
+      "after": "ce4614a059d69d4a799c99e253258636cba05ab26a0d106557d9652167548322"
+    },
+    "palettes/r16_art/r16_art_skyfall_pale_alpine.yml": {
+      "before": null,
+      "after": "6d890ac494a7578939d351caad6093599eeabcd0f7a5259a9f3854ec1232b8cc"
+    },
+    "palettes/r16_art/r16_art_smoker_volcanic_silt.yml": {
+      "before": null,
+      "after": "a620079fe926ffa10f9f6f127f886d69ed11a9aec12a5110f8b1ed923af090f9"
+    },
+    "palettes/r16_art/r16_art_thunderroot_forest_floor.yml": {
+      "before": null,
+      "after": "41ee319ab8bbef7988762fa8b51cc72db8cf656e0b694aeca6352790875da042"
+    },
+    "palettes/r16_art/r16_art_tidal_chalk_cliff.yml": {
+      "before": null,
+      "after": "4122fe82909b6bcd8f8125178f477ac1b77befbd0819a72559b99a3c88e52ecb"
+    },
+    "palettes/r16_art/r16_art_whispering_golden_meadow.yml": {
+      "before": null,
+      "after": "cc979fdab7c3c24369f78e947e394a9c73bf5a26d6cdefc9f38f242f3f0430a7"
+    },
+    "palettes/r16_art/r16_art_whispering_river_vale.yml": {
+      "before": null,
+      "after": "d84011d2221fa762f89254284f3a76ea0e996c0840ba1a843a0c78d3d8065235"
+    },
+    "palettes/r16_art/r16_art_wraithbone_chalk_steppe.yml": {
+      "before": null,
+      "after": "10be0a2db497d61a2602ad2e854fc3ed606e5556823e72afa921631fe3905d70"
+    }
+  },
+  "scope": "static staged art candidate; not native terrain, placement, client or Nexuz acceptance"
+}

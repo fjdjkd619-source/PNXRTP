@@ -1,0 +1,26 @@
+// R16 redesign: geothermal conduit complex with a broad basalt plinth,
+// twin heat towers, covered channel, inspection bridges and control hall.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-12; z <= 12; z=z+1) { block(x,0,z,"minecraft:basalt",true); } }
+// Main conduit trench and raised side banks.
+for (num x=-14; x <= 14; x=x+1) {
+  for (num z=-2; z <= 2; z=z+1) { block(x,1,z,"minecraft:magma_block",true); }
+  for (num y=2; y <= 5; y=y+1) { block(x,y,-4,"minecraft:polished_blackstone_bricks",true); block(x,y,4,"minecraft:polished_blackstone_bricks",true); }
+}
+for (num x=-14; x <= 14; x=x+1) { block(x,6,-4,"minecraft:polished_blackstone",true); block(x,6,4,"minecraft:polished_blackstone",true); }
+// Twin geothermal towers.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 6; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(7+x),1,z,"minecraft:polished_blackstone",true); } }
+  for (num y=2; y <= 14; y=y+1) {
+    for (num z=-5; z <= 5; z=z+1) { block(sx*7,y,z,"minecraft:basalt",true); block(sx*13,y,z,"minecraft:basalt",true); }
+    for (num x=8; x <= 12; x=x+1) { block(sx*x,y,-5,"minecraft:basalt",true); block(sx*x,y,5,"minecraft:basalt",true); }
+  }
+  for (num y=15; y <= 21; y=y+1) { block(sx*10,y,0,"minecraft:polished_blackstone_bricks",true); }
+  block(sx*10,22,0,"minecraft:sea_lantern",true);
+}
+// Inspection bridges and control hall.
+for (num z=-3; z <= 3; z=z+1) { for (num x=-2; x <= 2; x=x+1) { block(x,7,z,"minecraft:polished_blackstone",true); } }
+for (num x=-6; x <= 6; x=x+1) { for (num z=7; z <= 12; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 7; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,7,"minecraft:stone_bricks",true); block(x,y,12,"minecraft:stone_bricks",true); }
+  for (num z=8; z <= 11; z=z+1) { block(-6,y,z,"minecraft:stone_bricks",true); block(6,y,z,"minecraft:stone_bricks",true); }
+}

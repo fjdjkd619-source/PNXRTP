@@ -1,0 +1,10 @@
+// R16 architectural landmark: elevated bridge-sanctuary over an ice rift,
+// with 35-block span, repeated piers, parapets, twin gate towers and approaches.
+for (num x=-17; x <= 17; x=x+1) { for (num z=-10; z <= 10; z=z+1) { block(x,0,z,"minecraft:blue_ice",true); } }
+for (num x=-17; x <= 17; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(x,7,z,"minecraft:packed_ice",true); } }
+for (num x=-17; x <= 17; x=x+1) { block(x,8,-4,"minecraft:stone_bricks",true); block(x,8,4,"minecraft:stone_bricks",true); }
+for (num x=-17; x <= 17; x=x+4) { for (num y=1; y <= 6; y=y+1) { for (num z=-4; z <= 4; z=z+1) { block(x,y,z,"minecraft:stone_bricks",true); } } }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num y=1; y <= 18; y=y+1) { block(sx*14,y,-5,"minecraft:stone_bricks",true); block(sx*16,y,-5,"minecraft:stone_bricks",true); block(sx*14,y,-3,"minecraft:stone_bricks",true); block(sx*16,y,-3,"minecraft:stone_bricks",true); }
+  for (num x=14; x <= 16; x=x+1) { block(sx*x,19,-6,"minecraft:packed_ice",true); block(sx*x,19,-2,"minecraft:packed_ice",true); }
+}

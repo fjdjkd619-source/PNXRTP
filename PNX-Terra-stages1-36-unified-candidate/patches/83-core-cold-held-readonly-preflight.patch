@@ -1,0 +1,70 @@
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -1812,6 +1812,20 @@
+         return true;
+     }
+
++    /** Conservative cold-held diagnostic only; does not initialize, expose,
++     * retain, consume or authorize replay of this physical owner. */
++    @ApiStatus.Internal
++    public synchronized boolean isColdHeldRuntimeContentEmpty(){
++        return persistentGenerationHold && !isInit && !isInitializing && !discarded && !available
++                && storageResolved && isGenerationComplete()
++                && (entityNBT==null||entityNBT.isEmpty())
++                && (blockEntityNBT==null||blockEntityNBT.isEmpty())
++                && entities.isEmpty() && tiles.isEmpty()
++                && generationBlockUpdateQueue.pendingCount()==0
++                && blockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0
++                && randomBlockUpdateScheduler.forEachPending((x,y,z,state,tick)->{})==0;
++    }
++
+     @Override
+     public synchronized void initChunk() {
+         if (this.getProvider() == null || this.isInit || this.isInitializing || this.persistentGenerationHold) {
+--- a/src/main/java/org/powernukkitx/scheduler/GenerationBlockUpdateQueue.java
++++ b/src/main/java/org/powernukkitx/scheduler/GenerationBlockUpdateQueue.java
+@@ -47,6 +47,9 @@
+     ) {
+         entries.add(new Entry(x, y, z, layer, priority, Preconditions.checkNotNull(blockState), targetTick));
+     }
++
++    /** Non-mutating native cold admission diagnostic. */
++    public synchronized int pendingCount(){return entries.size();}
+
+     /**
+      * Settles generation-owned liquid updates using the native generation-pass bound.
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -230,6 +230,13 @@
+         this.limboEntities.deferActor(sourceChunk, actorTag, targetChunkX, targetChunkZ);
+     }
+
++    /** Read-only inspection; never materializes or consumes limbo actors. */
++    public boolean hasPendingLimboActors(DimensionData dimensionData,int x,int z){
++        if(!LevelDBLimboEntities.supportsDimension(dimensionData))
++            throw new IllegalArgumentException("Unsupported limbo dimension");
++        return this.limboEntities.hasPendingChunk(dimensionData,x,z);
++    }
++
+     void consumeLimboEntities(IChunk chunk) {
+         this.limboEntities.consumeChunk(chunk);
+     }
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBLimboEntities.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBLimboEntities.java
+@@ -161,6 +161,16 @@
+         }
+     }
+
++    /** Non-mutating inspection of this exact native runtime limbo owner. */
++    boolean hasPendingChunk(DimensionData dimensionData,int x,int z){
++        synchronized(storage){
++            var bucket=getRuntimeBuckets(dimensionData).get(Level.chunkHash(x,z));
++            if(bucket==null)return false;
++            validateBucket(bucket);
++            return getEntityTagList(bucket).size()!=0;
++        }
++    }
++
+     void consumeChunk(IChunk chunk) {
+         DimensionData dimensionData = chunk.getProvider().getDimensionData();
+         if (!supportsDimension(dimensionData)) {

@@ -1,0 +1,10 @@
+HELD_RECOVERY_ADAPTER_OVERLAY 727b56a135758a2ab6311b923f945995d48ca833c18efd2c80ca628240b03d96 4
+cold-wal-held-recover-frozen child_exit=137 seconds=20.62
+cold-private-settled-frozen child_exit=137 seconds=16.84
+cold-wal-held-recover-frozen child_exit=137 seconds=15.85
+cold-private-settled-frozen child_exit=137 seconds=21.08
+cold-wal-held-recover-frozen child_exit=137 seconds=14.95
+cold-private-settled-frozen child_exit=137 seconds=18.63
+cold-wal-pending-recovery-refusal-frozen child_exit=137 seconds=14.16
+cold-wal-held-wrong-wal-frozen child_exit=137 seconds=15.41
+HELD_RECOVERY_ORIGINAL_FIXTURES_UNCHANGED

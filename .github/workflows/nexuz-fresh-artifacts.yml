@@ -1,0 +1,408 @@
+name: Nexuz fresh adapter + R16StructureRegistry artifacts
+# Builds the current candidate (apply-stages1-55.sh) against the
+# pinned standalone Core/Terra/adapter, then compiles the optional
+# R16StructureRegistry companion with build.sh and uploads all three JARs.
+# Never touches main or a live server; the unified branch is a test candidate.
+
+on:
+  push:
+    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228, work/r16-full-20261228]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexuz-fresh-artifacts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fresh-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout integration branch (Core + Terra overlay)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 0
+
+      - name: Checkout exact standalone Core baseline
+        uses: actions/checkout@v4
+        with:
+          repository: fjdjkd619-source/PNXRTP
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          fetch-depth: 0
+
+      - name: Checkout Terra 6.6.1
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/Terra
+          ref: 016961c19c41c2501737599175937ae40699beb1
+          path: terra
+
+      - name: Checkout pinned PNX-Terra adapter
+        uses: actions/checkout@v4
+        with:
+          repository: PowerNukkitX-Bundle/PNX-Terra
+          ref: 74318b4a1eae95322550f12d5eb8a76d92a93731
+          path: adapter
+
+      - name: Checkout pinned TerraOverworldConfig
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/TerraOverworldConfig
+          ref: 445848bc9f9f28fab1d760f01f9a552d93944681
+          path: terra-config
+
+      - name: Set up Java 25 for standalone Core
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Java 21 for Terra 6.6.1
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Migrate R4 ConfigPack and generate the complete bounds catalog
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          python3 -m venv "$RUNNER_TEMP/pnx-python"
+          source "$RUNNER_TEMP/pnx-python/bin/activate"
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 -m unittest discover -s "$CANDIDATE/validation" -p 'test_*.py'
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
+          bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
+          python3 - "$GITHUB_WORKSPACE/terra-config" <<'PY'
+          import sys, yaml
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          for rel in ("pack.yml","meta.yml","customization.yml","biomes/abstract/base.yml"):
+              with (root/rel).open(encoding="utf-8") as f: yaml.safe_load(f)
+          print("R4_TERRA_CONFIG_YAML=PASS")
+          PY
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" \
+            --pnx-expected-head "$CORE_BASELINE" \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+
+      - name: Restore exact R16 bench sources and generate bounded catalog (staging only)
+        if: github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          PACK_COMMIT="4afda3bc0b1782aa2d26e5bbf00ec2bd7c145e6224ae339a0a01fd086bd4bc11"
+          PACK_TREE="d70b6d4215a2f84853dd272beeb94317d36b9f8ded775bb491b882614cb4d2d0"
+          mkdir "$RUNNER_TEMP/r16-source"
+          git -C "$RUNNER_TEMP/r16-source" init --object-format=sha256
+          git -C "$RUNNER_TEMP/r16-source" fetch --depth=1 https://github.com/fjdjkd619-source/Fantasy-pack.git refs/heads/r16/fantasy-content-completion
+          git -C "$RUNNER_TEMP/r16-source" checkout --detach "$PACK_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/r16-source" rev-parse HEAD)" = "$PACK_COMMIT"
+          python3 -m venv "$RUNNER_TEMP/pnx-python"
+          source "$RUNNER_TEMP/pnx-python/bin/activate"
+          python3 -m pip install --disable-pip-version-check PyYAML
+          python3 -m unittest discover -s "$CANDIDATE/validation" -p 'test_*.py'
+          PACK_DIR="$GITHUB_WORKSPACE/terra-config-r16"
+          python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/restore_pack.py" \
+            --source "$RUNNER_TEMP/r16-source" --destination "$PACK_DIR"
+          PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json"
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+            python3 -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0 Pillow
+            mv "$PACK_DIR" "$RUNNER_TEMP/bench-OVERWORLD"
+            python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/compose.py" \
+              "$RUNNER_TEMP/bench-OVERWORLD" "$PACK_DIR" "$RUNNER_TEMP/art-proof"
+            PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/art/manifest.json"
+            PACK_TREE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PACK_MANIFEST")"
+            cmp "$PACK_MANIFEST" "$RUNNER_TEMP/art-proof/manifest.json"
+            bash "$CANDIDATE/validation/run-runtime-smoke.sh" --art-r16 --config-pack "$PACK_DIR" --validate-config-only
+            python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art" -p 'test_*.py'
+            R16_BENCH_BASE="$RUNNER_TEMP/bench-OVERWORLD" python3 -m unittest discover -s "$GITHUB_WORKSPACE/candidate/recovery-r16/art/biomes" -p test_overlay.py
+          fi
+          echo "PNX_R16_STAGING_PACK_MANIFEST=$PACK_MANIFEST" >> "$GITHUB_ENV"
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$PACK_DIR" --expected-tree-sha256 "$PACK_TREE" \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" --pnx-expected-head "$CORE_BASELINE" \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$PACK_DIR" --minimum-roots 391 --private-scoped-block-proofs \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+          echo "PNX_R16_STAGING_PACK_DIR=$PACK_DIR" >> "$GITHUB_ENV"
+
+      - name: Verify exact generation-input identity and replacement controls
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          WORK="$(mktemp -d "$RUNNER_TEMP/generation-identity.XXXXXXXX")"
+          EXPECTED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PNX_R16_STAGING_PACK_MANIFEST")"
+          "$JAVA_HOME_25_X64/bin/javac" --release 21 -Xlint:all -Werror -d "$WORK" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/identity/GenerationInputFingerprint.java" \
+            "$CANDIDATE/validation/GenerationInputFingerprintContract.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/identity/GenerationPolicyReceipt.java" \
+            "$CANDIDATE/validation/GenerationPolicyReceiptContract.java"
+          "$JAVA_HOME_25_X64/bin/java" -cp "$WORK" org.powernukkitx.terra.crosschunk.identity.GenerationInputFingerprintContract \
+            "$PNX_R16_STAGING_PACK_DIR" "$EXPECTED" "$WORK/controls" | tee "$RUNNER_TEMP/generation-identity.log"
+          "$JAVA_HOME_25_X64/bin/java" -cp "$WORK" org.powernukkitx.terra.crosschunk.identity.GenerationPolicyReceiptContract \
+            "$WORK/policy-controls" | tee -a "$RUNNER_TEMP/generation-identity.log"
+
+      - name: Apply current Stage 1-55 and follow-up patches against standalone Core
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PS4='[stage-trace:${BASH_SOURCE##*/}:${LINENO}] '
+          set -x
+          export SHELLOPTS
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE_BASELINE="94366754702c88cdeea4a2f6316a6785c1099251"
+          timeout 600 bash "$CANDIDATE/apply-stages1-55.sh" \
+            --standalone-core \
+            --pnx "$GITHUB_WORKSPACE/pnx" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref "$CORE_BASELINE"
+
+      - name: Compile Terra, standalone Core and PNX-Terra adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          bash "$CANDIDATE/validation/verify-standalone-core-build.sh" \
+            --pnx "$GITHUB_WORKSPACE/pnx" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
+
+      - name: Verify native registry for exact R16 staging pack and paired-bed candidate
+        if: success() && (github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228')
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+            python3 "$CANDIDATE/validation/validate-exact-r16-input.py" "$PNX_R16_STAGING_PACK_DIR" --routed-art \
+              --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          fi
+          python3 "$CANDIDATE/validation/verify-bench-r16-states.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --core "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
+            --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
+            | tee "$RUNNER_TEMP/r16-native-states.log"
+
+      - name: Verify native biome query pack-identity cache
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/biome-cache-contract.XXXXXXXX")"
+          python3 "$CANDIDATE/validation/verify-pinned-addon-bundle.py" "$ADAPTER"
+          unzip -q "$ADAPTER" 'addons/*.jar' -d "$WORK"
+          mkdir "$WORK/classes"
+          CP="$ADAPTER:$WORK/addons/*:$WORK/addons/bootstrap/*"
+          javac --release 21 -proc:none -cp "$CP" -d "$WORK/classes" "$CANDIDATE/validation/BiomeTagQueryCacheTest.java" "$CANDIDATE/validation/BiomeExtrusionHeightGateTest.java"
+          java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeTagQueryCacheTest
+          java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeExtrusionHeightGateTest
+
+      - name: Verify native disk quota and permanent journal failure contracts
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CP="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar:$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/journal-contract.XXXXXXXX")"
+          mkdir "$WORK/classes" "$WORK/tmp"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/JournalDiskBudgetTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/GroupedRecoveryPublicationTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalCompactionTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementJournalTargetCapacityTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/DiagnosticSchedulerGroupingTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/PlacementGroupDurabilityTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/SettledGroupAcknowledgementTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/WalAppendRollbackFailureTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/LegacyGenerationPolicyRefusalTest.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/journal/RecoveryEnvelopeScopeTest.java" \
+            "$CANDIDATE/validation/AnchorLocalGroupBufferWitness.java" \
+            "$CANDIDATE/tests/org/powernukkitx/terra/crosschunk/Stage56JournalFailureLifecycleTest.java"
+          cd "$WORK"
+          for test in org.powernukkitx.terra.crosschunk.journal.JournalDiskBudgetTest org.powernukkitx.terra.crosschunk.journal.GroupedRecoveryPublicationTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalCompactionTest org.powernukkitx.terra.crosschunk.journal.PlacementJournalTargetCapacityTest org.powernukkitx.terra.crosschunk.Stage56JournalFailureLifecycleTest org.powernukkitx.terra.crosschunk.journal.DiagnosticSchedulerGroupingTest org.powernukkitx.terra.crosschunk.journal.PlacementGroupDurabilityTest org.powernukkitx.terra.crosschunk.journal.SettledGroupAcknowledgementTest org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest org.powernukkitx.terra.crosschunk.journal.LegacyGenerationPolicyRefusalTest org.powernukkitx.terra.crosschunk.journal.AnchorLocalGroupBufferWitness org.powernukkitx.terra.crosschunk.journal.RecoveryEnvelopeScopeTest; do
+            java -Xmx2560m -XX:ActiveProcessorCount=2 -Djava.io.tmpdir="$WORK/tmp" \
+              -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "$WORK/classes:$CP" "$test"
+          done
+
+      - name: Verify native gravel physics and durable prephysics readback
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/gravel-proof.XXXXXXXX")"
+          python3 "$CANDIDATE/validation/run-native-gravel-physics.py" "$CORE" "$JAVA_HOME" "$WORK/native"
+          mkdir "$WORK/witness"
+          javac --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/witness" "$CANDIDATE/validation/NativeProjectionReadbackWitness.java"
+          java -Xmx1g -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.NativeProjectionReadbackWitness "$WORK/native"
+
+      - name: Re-run native geometry on the exact composed art pack
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/run_native.py" \
+            "$PNX_R16_STAGING_PACK_DIR" "$RUNNER_TEMP/art-proof" \
+            "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" \
+            "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar" \
+            "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features --verify-provider-recovery --verify-current-route-sites
+
+      - name: Verify actual loaded generation identity without activating policy
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          ADAPTER="$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
+          EXPECTED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["candidate_tree_sha256"])' "$PNX_R16_STAGING_PACK_MANIFEST")"
+          WORK="$(mktemp -d "$RUNNER_TEMP/actual-loaded-identity.XXXXXXXX")"
+          mkdir "$WORK/classes"
+          cp -a "$RUNNER_TEMP/art-native/fixture" "$WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/javac" --release 21 -proc:none -cp "$CORE:$ADAPTER" -d "$WORK/classes" "$CANDIDATE/validation/LoadedGenerationInputsWitness.java"
+          cd "$WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/java" -Xmx1500m -XX:ActiveProcessorCount=2 -Dpnx.terra.captureGenerationIdentity=true -cp "$WORK/classes:$CORE:$ADAPTER" org.powernukkitx.terra.LoadedGenerationInputsWitness "$EXPECTED" | tee -a "$RUNNER_TEMP/generation-identity.log"
+          ENGINE_WORK="$(mktemp -d "$RUNNER_TEMP/actual-engine-identity.XXXXXXXX")"
+          mkdir "$ENGINE_WORK/jars"
+          cp -a "$RUNNER_TEMP/art-native/fixture" "$ENGINE_WORK/fixture"
+          cp "$CORE" "$ENGINE_WORK/jars/core.jar"
+          cp "$ADAPTER" "$ENGINE_WORK/jars/adapter.jar"
+          cd "$ENGINE_WORK/fixture"
+          "$JAVA_HOME_25_X64/bin/java" -Xmx1500m -XX:ActiveProcessorCount=2 -Dpnx.terra.captureGenerationIdentity=true -cp "$WORK/classes:$ENGINE_WORK/jars/core.jar:$ENGINE_WORK/jars/adapter.jar" org.powernukkitx.terra.LoadedGenerationInputsWitness "$EXPECTED" --engine-control | tee -a "$RUNNER_TEMP/generation-identity.log"
+
+      - name: Collect executable JARs and ConfigPack
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          mkdir -p artifact-output/terra artifact-output/pnx artifact-output/adapter artifact-output/content-pack/terra-overworld-fantasy artifact-output/deployment
+          install -D pnx/build/powernukkitx.jar artifact-output/pnx/powernukkitx.jar
+          find terra/platforms/bukkit/common/build/libs -maxdepth 1 -type f -name '*shaded.jar' -exec cp -t artifact-output/terra {} +
+          find adapter -type f -path '*/build/libs/PNX-Terra-1.0.0.jar' -exec cp -t artifact-output/adapter {} +
+          if [[ -n "${PNX_R16_STAGING_PACK_DIR:-}" ]]; then
+            cp -a "$PNX_R16_STAGING_PACK_DIR/." artifact-output/content-pack/terra-overworld-fantasy/
+            cp "$PNX_R16_STAGING_PACK_MANIFEST" artifact-output/content-pack/manifest.json
+            cp "$RUNNER_TEMP/r16-native-states.log" artifact-output/content-pack/
+            printf '%s\n' 'STAGING ONLY: exact restored or composed R16 pack, not production/client/Nexuz acceptance. Native actor placement, full content and player checks remain open.' > artifact-output/STAGING-ONLY.txt
+            if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+              cp -a candidate/resource_packs artifact-output/
+              cp -a candidate/optional_resource_packs artifact-output/
+              cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log,provider-recovery.tsv,provider-recovery.log,natural-route-gate.tsv,natural-route-gate.log} artifact-output/content-pack/
+              cp "$RUNNER_TEMP/generation-identity.log" artifact-output/content-pack/
+            fi
+          else
+            cp -a terra-config/. artifact-output/content-pack/terra-overworld-fantasy/
+            rm -rf artifact-output/content-pack/terra-overworld-fantasy/.git
+            cp "$CANDIDATE/content-pack/fantasy/manifest.json" artifact-output/content-pack/manifest.json
+            cp "$RUNNER_TEMP/terra-r4-migration.json" artifact-output/content-pack/
+            cp "$RUNNER_TEMP/terra-r4-migration.log" artifact-output/content-pack/
+          fi
+          cp -a "$CANDIDATE/deployment/." artifact-output/deployment/
+          cp "$RUNNER_TEMP/terra-configpack-inventory.json" artifact-output/content-pack/
+          cp "$RUNNER_TEMP/bounds-profile-summary.json" artifact-output/content-pack/
+          test -s artifact-output/pnx/powernukkitx.jar
+          test -s artifact-output/adapter/PNX-Terra-1.0.0.jar
+          unzip -p artifact-output/pnx/powernukkitx.jar META-INF/MANIFEST.MF | grep -Fq 'Main-Class: org.powernukkitx.JarStart'
+          (
+            cd artifact-output
+            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
+
+      - name: Build optional R16StructureRegistry companion JAR
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
+          bash "$CANDIDATE/deployment/structure-admin/build.sh" \
+            "$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar" \
+            "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            "$GITHUB_WORKSPACE/artifact-output/structure-admin"
+          test -s "$GITHUB_WORKSPACE/artifact-output/structure-admin/R16StructureRegistry.jar"
+          unzip -p "$GITHUB_WORKSPACE/artifact-output/structure-admin/R16StructureRegistry.jar" plugin.yml | grep -Fq 'name: R16StructureRegistry'
+          unzip -l "$GITHUB_WORKSPACE/artifact-output/structure-admin/R16StructureRegistry.jar" | grep -Fq 'org/powernukkitx/terra/admin/R16StructureRegistry.class'
+          (
+            cd artifact-output
+            find . -type f ! -name 'SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
+
+      - name: Validate bounds catalog packaged in adapter JAR
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          minimum=228
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-unified-20261228 || "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then minimum=391; fi
+          bash "$CANDIDATE/validation/check-bounds-catalog-jar.sh" \
+            --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
+            --minimum-profiles "$minimum"
+
+      - name: Upload fresh artifacts
+        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != '' && (github.ref != 'refs/heads/work/r16-full-20261228' || success())
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.ref == 'refs/heads/work/r16-full-20261228' && 'r16-full-staging-artifacts' || github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
+          path: artifact-output/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30

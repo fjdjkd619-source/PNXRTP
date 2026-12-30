@@ -1,0 +1,147 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/workspace/srv152history3/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-28T01:35:39.781891873Z main WARN Advanced terminal features are not available in this environment
+[36m01:35:39[m [[33mmain[m] [[m[34mINFO[m[m] Loading pnx.yml...
+[36m01:35:40[m [[33mmain[m] [[m[34mINFO[m[m] Selected English (eng) as the base language
+[36m01:35:40[m [[33mmain[m] [[m[34mINFO[m[m] Starting Minecraft: BE server version 1.26.60
+[36m01:35:40[m [[33mmain[m] [[m[34mINFO[m[m] This server is running PowerNukkitX version nightly-SNAPSHOT (git-9436675) (API 3.0.6)
+[36m01:35:40[m [[33mmain[m] [[m[34mINFO[m[m] PowerNukkitX is distributed under the LGPL License
+[36m01:35:41[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] Loading recipes...
+[36m01:35:41[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] Loaded 4986 recipes.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/workspace/srv152history3/powernukkitx.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Resource pack loaded successfully: "PastelCuteWorld-R16.mcpack"
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Successfully loaded 1 resource packs
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Enabling PowerNukkitX vnightly-SNAPSHOT
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading PNX-Terra v1.0.0
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading Probe v1
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading PNXRTP v1.5.2
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading R16StructureRegistry v1.0.0
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Enabling PNX-Terra v1.0.0
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Initializing Terra...
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading config.yml
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading config values from config.yml
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Skipping resource dumping.
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading 36 Terra addons:
+        - biome-provider-extrusion@1.0.0-BETA+016961c19
+        - biome-provider-image@1.0.1-BETA+016961c19
+        - biome-provider-image-v2@1.0.1-BETA+016961c19
+        - biome-provider-pipeline@1.0.2-BETA+016961c19
+        - biome-provider-pipeline-v2@1.0.1-BETA+016961c19
+        - biome-provider-single@1.0.0-BETA+016961c19
+        - biome-query-api@1.0.0-BETA+016961c19
+        - chunk-generator-noise-3d@1.2.1-BETA+016961c19
+        - command-addons@1.0.0-BETA+016961c19
+        - command-packs@1.0.0-BETA+016961c19
+        - command-profiler@1.0.0-BETA+016961c19
+        - command-structures@1.0.0-BETA+016961c19
+        - config-biome@1.0.0-BETA+016961c19
+        - config-distributors@1.0.1-BETA+016961c19
+        - config-feature@1.0.0-BETA+016961c19
+        - config-flora@1.0.1-BETA+016961c19
+        - config-locators@1.1.1-BETA+016961c19
+        - config-noise-function@1.2.0-BETA+016961c19
+        - config-number-predicate@1.0.0-BETA+016961c19
+        - config-ore@1.1.1-BETA+016961c19
+        - config-palette@1.0.0-BETA+016961c19
+        - config-structure@1.0.1-BETA+016961c19
+        - generation-stage-feature@1.1.0-BETA+016961c19
+        - generation-stage-structure@1.0.0-BETA+016961c19
+        - language-yaml@1.0.0-BETA+016961c19
+        - library-image@1.1.0-BETA+016961c19
+        - locator-slant-noise-3d@1.0.0-BETA+016961c19
+        - palette-block-shortcut@1.0.0-BETA+016961c19
+        - pipeline-image@1.0.0-BETA+016961c19
+        - structure-block-shortcut@1.0.0-BETA+016961c19
+        - structure-function-check-noise-3d@1.0.1-BETA+016961c19
+        - structure-mutator@0.1.0-BETA+016961c19
+        - structure-sponge-loader@1.0.0-BETA+016961c19
+        - structure-terrascript-loader@1.2.0-BETA+016961c19
+        - terra@1.0.0
+        - terrascript-function-sampler@1.0.0-BETA+016961c19
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Terra addons successfully loaded.
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Finished initialization.
+[36m01:35:41[m [[33mmain[m] [[m[34mINFO[m[m] Loading config packs...
+[36m01:35:42[m [[33mmain[m] [[m[34mINFO[m[m] Loading config pack "overworld:overworld"
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 1720.707728ms.
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Loaded packs.
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra]: [PNX-Terra] Terra platform initialized; generator key 'terra' is registered
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra] ConfigPack ready: id=overworld generationStages=13 dependencyReach=256
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Preparing level "world"
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Loading is complete for level "world"
+[36m01:35:43[m [[33mComputeThreadPool-thread-3[m] [[m[34mINFO[m[m] [PNX-Terra] TerraGenerator successfully attached to world! world=world dimension=0 seed=20261220 pack=overworld firstChunk=(0, 0)
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Preparing level "world"
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Loading is complete for level "world"
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Preparing level "world"
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Loading is complete for level "world"
+Dec 28, 2026 1:35:43 AM org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime open
+INFO: [PNX-Terra] Placement journal recovered world=world|20261220|dimension=0 walBytes=0 events=0 placements=0 startedAnchors=0 completedAnchors=0 appliedChunks=0 lastSequence=0 recoveryMillis=0 recoveredTailBytes=0
+[36m01:35:43[m [[33mComputeThreadPool-thread-3[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=1 pos=(0, 0)
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Enabling Probe v1
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Enabling PNXRTP v1.5.2
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] [PNXRTP]: PNXRTP 1.5.2 enabled for PowerNukkitX API 3.0.6
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Enabling R16StructureRegistry v1.0.0
+[36m01:35:43[m [[33mForkJoinPool.commonPool-worker-24[m] [[m[34mINFO[m[m] [PNXRTP]: PNXRTP: indexed 0 saved chunk records in world world
+[36m01:35:43[m [[33mmain[m] [[m[34mINFO[m[m] Generated a NetherNet identity at /workspace/srv152history3/keys/identity.pem. Share this file across a fleet to be trusted as one operator, and keep it: replacing it re-prompts every player
+01:35:44 WARN    Send failed, errno=22
+01:35:44 WARN    STUN message send failed
+[36m01:35:44[m [[33mNetty Server IO #0[m] [[m[34mINFO[m[m] Running STUN discovery through stun.cloudflare.com:3478 on udp/27052
+[36m01:35:44[m [[33mNetty Server IO #0[m] [[m[34mINFO[m[m] Running STUN discovery through stun.l.google.com:19302 on udp/27052
+01:35:44 WARN    Send failed, errno=22
+01:35:44 WARN    STUN message send failed
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Default game type: Survival Mode
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Opening server on 127.0.0.1:27052
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Done (4.184s)! For help, type "help" or "?"
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] [Probe]: PROBE monitor started interrupted
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] ----- RTPGen -----
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Статус: Остановлен
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Мир: world
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Радиус: 100 блоков
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Скорость: 1 (1-4)
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Активный регион: circle
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Подтверждено известных чанков: 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Позиция спирали: кольцо 0, сторона 0, смещение 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Попыток запросов: 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Принято очередью: 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Отклонено/не подтверждено: 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Ожидают COMPLETE: 0/1
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Подтверждено COMPLETE (не доказательство записи на диск): 0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Память контейнера/JVM: 20%
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Регион: circle, центр 0,0
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Завершений за сессию: 0, скорость: 0 чанков/мин
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Порог автопаузы: 75%, автопродолжения: 60%, остановки: 85%
+[36m01:35:44[m [[33mmain[m] [[m[34mINFO[m[m] Генерация запущена. Безопасный режим: 1 запрос(а) на интервал.
+[36m01:35:45[m [[33mComputeThreadPool-thread-3[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=2 pos=(1, 1)
+[36m01:35:45[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=4 pos=(1, -1)
+[36m01:35:45[m [[33mComputeThreadPool-thread-6[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=5 pos=(-1, 1)
+[36m01:35:45[m [[33mComputeThreadPool-thread-5[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=3 pos=(-1, 0)
+[36m01:35:45[m [[33mComputeThreadPool-thread-2[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=7 pos=(0, -1)
+[36m01:35:45[m [[33mComputeThreadPool-thread-10[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=6 pos=(0, 1)
+[36m01:35:45[m [[33mComputeThreadPool-thread-12[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=8 pos=(1, 0)
+[36m01:35:45[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra terrain chunk count=9 pos=(-1, -1)
+[36m01:35:45[m [[33mmain[m] [[m[34mINFO[m[m] Генерация остановлена. Прогресс сохранён.
+[36m01:35:45[m [[33mmain[m] [[m[34mINFO[m[m] Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом: 1
+[36m01:35:45[m [[33mmain[m] [[m[34mINFO[m[m] Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом: 1
+[36m01:35:45[m [[33mmain[m] [[m[34mINFO[m[m] Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом: 1
+[36m01:35:45[m [[33mmain[m] [[m[34mINFO[m[m] Дождись завершения COMPLETE-запросов перед сменой мира, региона, радиуса или сбросом: 1
+[36m01:35:45[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=1
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Stopping the server
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Disabling R16StructureRegistry v1.0.0
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Disabling PNXRTP v1.5.2
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Disabling Probe v1
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Disabling PNX-Terra v1.0.0
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra]: [PNX-Terra] Structure placement total count=163
+[36m01:35:46[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(0, 0) pack=overworld
+[36m01:35:46[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(0, 0) stagedBlocks=815
+[36m01:35:46[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(0, 0)
+[36m01:35:46[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(0, 0)
+[36m01:35:46[m [[33mComputeThreadPool-thread-9[m] [[m[34mINFO[m[m] [PNX-Terra] Terra features populated chunk count=1 pos=(0, 0) stages=13
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m01:35:46[m [[33mmain[m] [[m[34mINFO[m[m] Stopping other threads

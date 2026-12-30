@@ -1,0 +1,11 @@
+seed child_exit=0 seconds=16.25
+PRIVATE_GROUP_RAW_OFFLINE_PASS phase=old chunks=6 markers=6 chestInventories=6 actorDigests=6
+precommit child_exit=137 seconds=12.08
+PRIVATE_GROUP_RAW_OFFLINE_PASS phase=old chunks=6 markers=6 chestInventories=6 actorDigests=6
+inspect-old child_exit=0 seconds=15.05
+postcommit child_exit=137 seconds=11.62
+PRIVATE_GROUP_RAW_OFFLINE_PASS phase=new chunks=6 markers=6 chestInventories=6 actorDigests=6
+inspect-new child_exit=0 seconds=9.99
+negative child_exit=137 seconds=14.38
+PRIVATE_GROUP_RAW_OFFLINE_PASS phase=old chunks=6 markers=6 chestInventories=6 actorDigests=6
+PRIVATE_GROUP_NATIVE_SCOPE_PASS six exact private chunks, actual cross-boundary atomic checkpoint and cold actor/storage readback; no production caller

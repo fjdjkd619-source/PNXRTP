@@ -1,0 +1,7 @@
+ECLIPSE_DRY_PASS mode=flat original=97408 support=6 reads=197744 total=97414 actors=8
+ECLIPSE_DRY_PASS mode=dry-gap original=97408 support=2086 reads=204474 total=99494 actors=8
+ECLIPSE_DRY_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+ECLIPSE_DRY_REFUSAL mode=void reads=10 writes=0 baseChunks=0
+ECLIPSE_DRY_REFUSAL mode=slope reads=20434 writes=0 baseChunks=0
+ECLIPSE_DRY_REFUSAL mode=natural-cold-steppe-1 reads=406 writes=0 baseChunks=4
+ECLIPSE_DRY_PASS mode=natural-cold-steppe-2 original=97408 support=118 reads=197722 total=97526 actors=8

@@ -1,0 +1,106 @@
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
+index ade851e..9bd62dd 100644
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
+@@ -602,23 +602,42 @@ public class LevelDBProvider implements LevelProvider {
+         return level.getDimensionData();
+     }
+ 
++    // Physical provider access is needed for generation/storage, but network encoders
++    // must not expose a privately COMPLETE owner, even through an existing cache.
++    private boolean canEncodeChunk(IChunk chunk, int x, int z) {
++        return chunk != null && getLoadedChunk(x, z) == chunk
++                && (!(chunk instanceof Chunk concrete)
++                || (!concrete.isDiscarded() && !concrete.isGenerationPublicationPending()));
++    }
++
++    private void requireEncodableChunk(IChunk chunk, int x, int z) {
++        if (!canEncodeChunk(chunk, x, z)) {
++            throw new ChunkException("Chunk unavailable for network encoding");
++        }
++    }
++
+     @Override
+     public Pair<ByteBuf, Integer> requestChunkData(int x, int z) {
+-        IChunk chunk = this.getChunk(x, z, false);
+-        if (chunk == null) {
+-            throw new ChunkException("Invalid Chunk Set");
+-        }
++        // Do not load a world/chunk just to serialize a client payload.
++        IChunk chunk = this.getLoadedChunk(x, z);
++        requireEncodableChunk(chunk, x, z);
+         final boolean antiXray = this.level != null && this.level.isAntiXrayEnabled();
+         final Chunk cacheChunk = chunk instanceof Chunk concrete && !antiXray ? concrete : null;
+         if (cacheChunk != null) {
+             final Chunk.NetworkPayload cached = cacheChunk.getNetworkPayload();
+             if (cached != null) {
+-                return Pair.of(assembleCachedPayload(cached), cached.subChunkCount());
++                final ByteBuf payload = assembleCachedPayload(cached);
++                if (!canEncodeChunk(chunk, x, z)) {
++                    payload.release();
++                    throw new ChunkException("Chunk unavailable for network encoding");
++                }
++                return Pair.of(payload, cached.subChunkCount());
+             }
+         }
+         AtomicReference<ByteBuf> data = new AtomicReference<>();
+         AtomicReference<Integer> subChunkCountRef = new AtomicReference<>();
+         chunk.batchProcess(unsafeChunk -> {
++            if (!canEncodeChunk(chunk, x, z)) return;
+             if (cacheChunk != null) cacheChunk.beginNetworkPayload();
+             final var byteBuf = PooledByteBufAllocator.DEFAULT.ioBuffer();
+             boolean success = false;
+@@ -697,7 +716,12 @@ public class LevelDBProvider implements LevelProvider {
+                 }
+             }
+         });
+-        return Pair.of(data.get(), subChunkCountRef.get());
++        final ByteBuf payload = data.get();
++        if (payload == null || !canEncodeChunk(chunk, x, z)) {
++            if (payload != null) payload.release();
++            throw new ChunkException("Chunk unavailable for network encoding");
++        }
++        return Pair.of(payload, subChunkCountRef.get());
+     }
+ 
+     /**
+@@ -723,16 +747,15 @@ public class LevelDBProvider implements LevelProvider {
+ 
+     @Override
+     public LevelProvider.SubChunkRequestData requestSubChunkModeData(int x, int z) {
+-        IChunk chunk = this.getChunk(x, z, false);
+-        if (chunk == null) {
+-            throw new ChunkException("Invalid Chunk Set");
+-        }
++        IChunk chunk = this.getLoadedChunk(x, z);
++        requireEncodableChunk(chunk, x, z);
+ 
+         AtomicReference<ByteBuf> biomeDataRef = new AtomicReference<>();
+         AtomicReference<ByteBuf> borderBlockDataRef = new AtomicReference<>();
+         AtomicReference<Integer> requestLimitRef = new AtomicReference<>(0);
+ 
+         chunk.batchProcess(unsafeChunk -> {
++            if (!canEncodeChunk(chunk, x, z)) return;
+             final ByteBuf biomeData = PooledByteBufAllocator.DEFAULT.ioBuffer();
+             final ByteBuf borderBlockData = PooledByteBufAllocator.DEFAULT.ioBuffer();
+             boolean success = false;
+@@ -777,11 +800,14 @@ public class LevelDBProvider implements LevelProvider {
+             }
+         });
+ 
+-        return new LevelProvider.SubChunkRequestData(
+-            biomeDataRef.get(),
+-            borderBlockDataRef.get(),
+-            requestLimitRef.get()
+-        );
++        final ByteBuf biomeData = biomeDataRef.get();
++        final ByteBuf borderBlockData = borderBlockDataRef.get();
++        if (biomeData == null || borderBlockData == null || !canEncodeChunk(chunk, x, z)) {
++            if (biomeData != null) biomeData.release();
++            if (borderBlockData != null) borderBlockData.release();
++            throw new ChunkException("Chunk unavailable for network encoding");
++        }
++        return new LevelProvider.SubChunkRequestData(biomeData, borderBlockData, requestLimitRef.get());
+     }
+ 
+     /**

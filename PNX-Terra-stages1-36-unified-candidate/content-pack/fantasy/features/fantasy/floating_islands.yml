@@ -1,0 +1,20 @@
+id: FANTASY_FLOATING_ISLANDS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 512
+  padding: 64
+  salt: 48051
+
+locator:
+  type: RANDOM
+  amount: 1
+  height:
+    min: ${meta.yml:ocean-level} + 48
+    max: $meta.yml:floating-island-max-y
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_floating_island

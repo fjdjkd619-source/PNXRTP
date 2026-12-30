@@ -1,0 +1,11 @@
+// R16 redesign: monumental underwater pearl stair with a 31x27 base,
+// broad stepped ascent, paired terrace galleries and upper sanctuary.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:prismarine_bricks",true); } }
+for (num tier=0; tier < 8; tier=tier+1) {
+  num y=1+tier*2;
+  num r=14-tier;
+  for (num x=-14; x <= 14; x=x+1) { for (num z=-13; z <= 13; z=z+1) { if ((x >= (0-r)) && (x <= r) && (z >= (0-r)) && (z <= r)) { block(x,y,z,"minecraft:prismarine",true); } } }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num y=2; y <= 20; y=y+1) { block(sx*11,y,-10,"minecraft:prismarine_bricks",true); block(sx*13,y,-10,"minecraft:prismarine_bricks",true); block(sx*11,y,-8,"minecraft:prismarine_bricks",true); block(sx*13,y,-8,"minecraft:prismarine_bricks",true); } }
+for (num x=-6; x <= 6; x=x+1) { for (num z=8; z <= 13; z=z+1) { block(x,1,z,"minecraft:dark_prismarine",true); } }
+block(0,20,0,"minecraft:sea_lantern",true);

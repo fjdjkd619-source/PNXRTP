@@ -1,0 +1,1 @@
+FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=8 chests=6 lootStacks=18 spawners=2 namedRelics=6 enchantedRelics=3 unchanged WAL

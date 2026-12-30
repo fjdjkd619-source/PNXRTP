@@ -1,0 +1,14 @@
+// R16 redesign: crystal choir temple with a 29x29 precinct,
+// monumental nave, twin side chapels, crystal pillars and upper gallery.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:polished_deepslate",true); } }
+for (num x=-8; x <= 8; x=x+1) { for (num z=-7; z <= 7; z=z+1) { block(x,1,z,"minecraft:deepslate_bricks",true); } }
+for (num y=2; y <= 13; y=y+1) {
+  for (num x=-8; x <= 8; x=x+1) { block(x,y,-7,"minecraft:deepslate_bricks",true); block(x,y,7,"minecraft:deepslate_bricks",true); }
+  for (num z=-6; z <= 6; z=z+1) { block(-8,y,z,"minecraft:deepslate_bricks",true); block(8,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(9+x),1,z,"minecraft:polished_deepslate",true); } }
+  for (num y=2; y <= 9; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*9,y,z,"minecraft:deepslate_bricks",true); block(sx*14,y,z,"minecraft:deepslate_bricks",true); } }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 19; y=y+1) { block(sx*5,y,sz*5,"minecraft:amethyst_block",true); } block(sx*5,20,sz*5,"minecraft:sea_lantern",true); } }
+for (num x=-7; x <= 7; x=x+1) { block(x,14,-8,"minecraft:polished_deepslate",true); block(x,14,8,"minecraft:polished_deepslate",true); }

@@ -1,0 +1,2 @@
+Exception in thread "main" java.io.IOException: Process-wide journal heap admission denied (requested=1111490560, available=716157600)
+	Suppressed: java.io.IOException: Process-wide journal heap admission denied (requested=1111490560, available=502267904)

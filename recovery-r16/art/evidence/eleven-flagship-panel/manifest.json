@@ -1,0 +1,16 @@
+{
+  "scope": "separate eleven guarded roots, not active",
+  "base": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "ten": "a35ef03043504bc7c9e9383fb4b08074feab5ad1efd0c853d9b4529533362891",
+  "astral": "f7694b86072267242acfc5267d7f4e7b58fb547e35f9ff7fa1ac3a346e922146",
+  "candidate": "ba64a28050c0e0758c7ee61e93fba1a33dc85b9853205fd880e0ef53cebcef6e",
+  "files": 1596,
+  "exact_deltas": [
+    "features/fantasy/astral_gates.yml",
+    "structures/fantasy/fantasy_astral_gate.tesf"
+  ],
+  "changed_sha256": {
+    "features/fantasy/astral_gates.yml": "83fe098b3f6dcb31d2dcf79566b5ad733f6be935a58c9be74ab936a9b05c63de",
+    "structures/fantasy/fantasy_astral_gate.tesf": "2511be7ac091d6c3cad3e2375864c45f2f989021afb9a82e675593ebbfd8bf2b"
+  }
+}

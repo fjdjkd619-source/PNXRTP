@@ -1,0 +1,75 @@
+{
+  "scope": "Real script output on a flat recording world -> canonical native layer0 state for every final addressed cell, including carved air -> single real placement record -> append/start/complete in an isolated WAL -> fresh JVM and all exact coordinates/state bytes plus five sampled target projections. Not live generation guard/distribution, all per-target DB syncs, game-client rendering or art acceptance. No private geometry/voxel dumps published.",
+  "input": {
+    "tree": "e6991d91fc35f712be7b7746eb9d1ce0e968fb5e2e5a5714f38dd67344cd00c7",
+    "adapter": "d91592e193edefb20554cf4ca164ce9bc9e9d34e0c64bd17b3e0433926613260",
+    "seed": 20261227,
+    "heapMiB": 1700,
+    "heapOnlyDiagnostic": true,
+    "catalogProfiles": 391,
+    "physicalReach": 256
+  },
+  "failingControl": "WAL write initially succeeded, but reopening from the same 1700MiB JVM while retaining the whole source capture, pack and expected record was correctly refused by the existing nonempty-WAL 1060 MiB reservation (1111490560 requested, 971747950 available). No admission checks changed; independent-process proof uses the same heap.",
+  "records": {
+    "fantasy_ancient_city": {
+      "actualRun": [
+        "RECORDED WAL STORED id=fantasy_ancient_city writes=98571 nonAir=66220 finalCells=94917 states=14 targetChunks=132 rejects80=true walBytes=3928483 storeMillis=319",
+        "COLD RECORDED WAL PASS id=fantasy_ancient_city fullFinalCellStateHash=9d5d50b9db74aec1a07600f40533d9e7dc722d03b5e23e5fe2693282162a14ae finalCells=94917 nonAir=66220 targetChunks=132 sampledProjections=5 elapsedMillis=560"
+      ],
+      "closedWAL_SHA256": "182c96400d747bffc056f7239bb155f6d16452364e9b95947cc7c0c90f2ed389",
+      "fullCubeFlatAccessProxy": {
+        "scope": "isolated full-cube flat-world walking proxy; NOT Bedrock/client/pathfinder or artistic approval",
+        "recordedCells": 94917,
+        "allStandable": 34103,
+        "standableReachableFromExterior": 27214,
+        "explicitCarvedTwoHighFeetWithWrittenFloor": 2933,
+        "reachableExplicitCarvedFeet": 2889,
+        "inaccessibleExplicitCarvedFeet": 44,
+        "componentsOfInaccessibleExplicitCarvedFeet": [
+          {
+            "feetCells": 41,
+            "example": [
+              31,
+              99,
+              48
+            ],
+            "yRange": [
+              99,
+              99
+            ]
+          },
+          {
+            "feetCells": 3,
+            "example": [
+              35,
+              103,
+              51
+            ],
+            "yRange": [
+              103,
+              103
+            ]
+          }
+        ]
+      }
+    },
+    "fantasy_archery_range": {
+      "actualRun": [
+        "RECORDED WAL STORED id=fantasy_archery_range writes=1937 nonAir=1933 finalCells=1935 states=15 targetChunks=6 rejects80=false walBytes=93472 storeMillis=51",
+        "COLD RECORDED WAL PASS id=fantasy_archery_range fullFinalCellStateHash=e0ca88dcd1274088b04678747d852f5ff5f2ad21cb2521a7eed9eaca726f4ac2 finalCells=1935 nonAir=1933 targetChunks=6 sampledProjections=5 elapsedMillis=114"
+      ],
+      "closedWAL_SHA256": "beeebb0a7523420bd9e7b4008214580a7a6cd629dff2e05406862a4ff7e6dcdf",
+      "fullCubeFlatAccessProxy": {
+        "scope": "isolated full-cube flat-world walking proxy; NOT Bedrock/client/pathfinder or artistic approval",
+        "recordedCells": 1935,
+        "allStandable": 1138,
+        "standableReachableFromExterior": 785,
+        "explicitCarvedTwoHighFeetWithWrittenFloor": 1,
+        "reachableExplicitCarvedFeet": 1,
+        "inaccessibleExplicitCarvedFeet": 0,
+        "componentsOfInaccessibleExplicitCarvedFeet": []
+      }
+    }
+  },
+  "visualInspection": "Private material-colored orthographic slices (not a Bedrock screenshot) confirmed four gates, enclosing wall, a central square/fountain, crossing streets, rectangular perimeter road, eleven small rectilinear buildings and one much larger hall. Roof silhouettes repetitive; not an artistic pass. Full-cube flat access proxy: 44 of 2933 explicit carved two-high standing cells inaccessible from exterior, in two components; pending actual terrain, in-game collision/walkthrough and fixes."
+}

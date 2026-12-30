@@ -1,0 +1,13 @@
+seed	x	y	z	biome	quarter	placed	writes	support	goals	lanes	reads	chunks	last
+0	8972	67	15981	FANTASY_WHISPERING_PLAINS	0	false	0	0	0	0	141649	38	Pos[x=1, y=-5, z=7]=minecraft:mossy_cobblestone
+0	8972	67	15981	FANTASY_WHISPERING_PLAINS	1	false	0	0	0	0	126283	53	Pos[x=-14, y=-4, z=-29]=minecraft:mossy_cobblestone
+0	8972	67	15981	FANTASY_WHISPERING_PLAINS	2	false	0	0	0	0	126236	54	Pos[x=-14, y=-5, z=-29]=minecraft:mossy_cobblestone
+0	8972	67	15981	FANTASY_WHISPERING_PLAINS	3	false	0	0	0	0	132904	56	Pos[x=-29, y=-5, z=-7]=minecraft:mossy_cobblestone
+0	-27554	66	-24709	FANTASY_WHISPERING_PLAINS	0	false	0	0	0	0	130582	38	Pos[x=-17, y=-4, z=-18]=minecraft:mossy_cobblestone
+0	-27554	66	-24709	FANTASY_WHISPERING_PLAINS	1	false	0	0	0	0	150972	51	Pos[x=-18, y=-4, z=17]=minecraft:mossy_cobblestone
+0	-27554	66	-24709	FANTASY_WHISPERING_PLAINS	2	false	0	0	0	0	151842	53	Pos[x=17, y=-4, z=18]=minecraft:mossy_cobblestone
+0	-27554	66	-24709	FANTASY_WHISPERING_PLAINS	3	false	0	0	0	0	131452	56	Pos[x=18, y=-4, z=-17]=minecraft:mossy_cobblestone
+0	43987	67	24363	FANTASY_WHISPERING_PLAINS	0	false	0	0	0	0	126208	35	Pos[x=-14, y=-8, z=-29]=minecraft:mossy_cobblestone
+0	43987	67	24363	FANTASY_WHISPERING_PLAINS	1	false	0	0	0	0	126393	52	Pos[x=1, y=-4, z=-29]=minecraft:mossy_cobblestone
+0	43987	67	24363	FANTASY_WHISPERING_PLAINS	2	false	0	0	0	0	153	52	Pos[x=1, y=-9, z=52]=minecraft:water
+0	43987	67	24363	FANTASY_WHISPERING_PLAINS	3	false	0	0	0	0	132649	52	Pos[x=28, y=-7, z=-15]=minecraft:mossy_cobblestone

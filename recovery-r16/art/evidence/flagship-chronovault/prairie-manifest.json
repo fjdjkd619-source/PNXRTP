@@ -1,0 +1,10 @@
+{
+  "scope": "separate rare prairie feature; original flowering forest unchanged; same root counted once",
+  "base": "7c9a1f7fdff7cd8bec789cc3b540343b3dde996fbd71b51d7f3089096d01c5b9",
+  "candidate": "c7a60eeef0039d956a95abafd00749b1a0162769d129d82dce4276e27c240291",
+  "candidate_files": 1592,
+  "new_feature": "features/fantasy/chronovault_prairie.yml",
+  "changed_biome": "biomes/land/continental/humid_continental/plain/sunflower_prairie.yml",
+  "feature_id": "FANTASY_CHRONOVAULT_PRAIRIE",
+  "feature_sha256": "b2a7d152a9cf1967e1d862da49202ae8d22bf235781810cdfbd709e1b461053d"
+}

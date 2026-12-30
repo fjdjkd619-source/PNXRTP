@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_frostfall_terrace_abbey",
+    "name": "Frostfall Terrace Abbey",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "frostfall_terrace_abbey:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "Frostfall lower pilgrim offering",
+        "pos": [
+          -26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostfall_terrace_abbey-pilgrim-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-pilgrim-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Frostfall Pilgrim Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostfall_terrace_abbey:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "frostfall_terrace_abbey-pilgrim-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-pilgrim-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-pilgrim-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Frostfall Pilgrim Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostfall_terrace_abbey:gardener",
+      "version": 1,
+      "chest": {
+        "name": "The abbey gardener reserve",
+        "pos": [
+          26,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostfall_terrace_abbey-gardener-apple",
+          "item": "minecraft:apple",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-gardener-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-gardener-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostfall_terrace_abbey:gardener:v1",
+        "Entries": [
+          {
+            "Id": "frostfall_terrace_abbey-gardener-apple",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:apple",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-gardener-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-gardener-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostfall_terrace_abbey:choir",
+      "version": 1,
+      "chest": {
+        "name": "The choir of frostfall",
+        "pos": [
+          0,
+          15,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostfall_terrace_abbey-choir-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-choir-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-choir-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Frostfall Choir Record",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostfall_terrace_abbey:choir:v1",
+        "Entries": [
+          {
+            "Id": "frostfall_terrace_abbey-choir-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-choir-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-choir-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Frostfall Choir Record"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostfall_terrace_abbey:covenant",
+      "version": 1,
+      "chest": {
+        "name": "The frozen covenant",
+        "pos": [
+          5,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostfall_terrace_abbey-covenant-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-covenant-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "frostfall_terrace_abbey-covenant-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Frozen Covenant",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostfall_terrace_abbey:covenant:v1",
+        "Entries": [
+          {
+            "Id": "frostfall_terrace_abbey-covenant-book",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-covenant-echo_shard",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostfall_terrace_abbey-covenant-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Frozen Covenant"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

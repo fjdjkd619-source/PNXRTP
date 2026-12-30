@@ -1,0 +1,527 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_cypress_nine_tier_pagoda",
+    "name": "Cypress Nine-Tier Pagoda",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "cypress_nine_tier_pagoda:pilgrim",
+      "version": 1,
+      "chest": {
+        "name": "The cypress shrine pilgrim gift",
+        "pos": [
+          -15,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "cypress_nine_tier_pagoda-pilgrim-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-pilgrim-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-pilgrim-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Cypress Pilgrim Gift",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "cypress_nine_tier_pagoda:pilgrim:v1",
+        "Entries": [
+          {
+            "Id": "cypress_nine_tier_pagoda-pilgrim-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-pilgrim-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-pilgrim-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Cypress Pilgrim Gift"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cypress_nine_tier_pagoda:carpenter",
+      "version": 1,
+      "chest": {
+        "name": "The temple carpenter reserve",
+        "pos": [
+          15,
+          1,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "cypress_nine_tier_pagoda-carpenter-stick",
+          "item": "minecraft:stick",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-carpenter-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-carpenter-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "cypress_nine_tier_pagoda:carpenter:v1",
+        "Entries": [
+          {
+            "Id": "cypress_nine_tier_pagoda-carpenter-stick",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:stick",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-carpenter-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-carpenter-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cypress_nine_tier_pagoda:prayer",
+      "version": 1,
+      "chest": {
+        "name": "The second prayer gallery",
+        "pos": [
+          0,
+          17,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "cypress_nine_tier_pagoda-prayer-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-prayer-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-prayer-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Second Prayer Record",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "cypress_nine_tier_pagoda:prayer:v1",
+        "Entries": [
+          {
+            "Id": "cypress_nine_tier_pagoda-prayer-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-prayer-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-prayer-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Second Prayer Record"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cypress_nine_tier_pagoda:scripture",
+      "version": 1,
+      "chest": {
+        "name": "The high scripture gallery",
+        "pos": [
+          0,
+          25,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "cypress_nine_tier_pagoda-scripture-book",
+          "item": "minecraft:book",
+          "slot": 4,
+          "chance": 8000,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-scripture-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-scripture-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "High Scripture Seal",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "cypress_nine_tier_pagoda:scripture:v1",
+        "Entries": [
+          {
+            "Id": "cypress_nine_tier_pagoda-scripture-book",
+            "Slot": 4,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-scripture-amethyst_shard",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 2,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-scripture-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "High Scripture Seal"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cypress_nine_tier_pagoda:ancestor",
+      "version": 1,
+      "chest": {
+        "name": "The sealed ancestor sutra",
+        "pos": [
+          4,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "cypress_nine_tier_pagoda-ancestor-bone",
+          "item": "minecraft:bone",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-ancestor-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 5000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "cypress_nine_tier_pagoda-ancestor-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Sealed Ancestor Sutra",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "cypress_nine_tier_pagoda:ancestor:v1",
+        "Entries": [
+          {
+            "Id": "cypress_nine_tier_pagoda-ancestor-bone",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-ancestor-echo_shard",
+            "Slot": 13,
+            "Chance": 5000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "cypress_nine_tier_pagoda-ancestor-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Sealed Ancestor Sutra"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

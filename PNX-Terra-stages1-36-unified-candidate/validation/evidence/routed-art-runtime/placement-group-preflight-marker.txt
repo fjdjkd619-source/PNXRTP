@@ -1,0 +1,1 @@
+PLACEMENT_GROUP_DURABILITY_PASS exactWal=1 duplicate=2 rejection=7 postForceRecovery=3

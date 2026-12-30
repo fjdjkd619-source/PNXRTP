@@ -1,0 +1,342 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_gilded_heron_viaduct",
+    "name": "Gilded Heron Viaduct",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "gilded_heron_viaduct:toll",
+      "version": 1,
+      "chest": {
+        "name": "West Toll Chest",
+        "pos": [
+          -37,
+          1,
+          3
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_heron_viaduct-toll-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-toll-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-toll-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "West Toll Chest Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_heron_viaduct:toll:v1",
+        "Entries": [
+          {
+            "Id": "gilded_heron_viaduct-toll-emerald",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-toll-paper",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-toll-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "West Toll Chest Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_heron_viaduct:survey",
+      "version": 1,
+      "chest": {
+        "name": "East Survey Chest",
+        "pos": [
+          34,
+          1,
+          3
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_heron_viaduct-survey-compass",
+          "item": "minecraft:compass",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-survey-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-survey-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "East Survey Chest Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_heron_viaduct:survey:v1",
+        "Entries": [
+          {
+            "Id": "gilded_heron_viaduct-survey-compass",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-survey-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-survey-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "East Survey Chest Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gilded_heron_viaduct:maintenance",
+      "version": 1,
+      "chest": {
+        "name": "Heron Maintenance Vault",
+        "pos": [
+          0,
+          -10,
+          4
+        ]
+      },
+      "entries": [
+        {
+          "id": "gilded_heron_viaduct-maintenance-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-maintenance-redstone",
+          "item": "minecraft:redstone",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "gilded_heron_viaduct-maintenance-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Heron Maintenance Vault Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "gilded_heron_viaduct:maintenance:v1",
+        "Entries": [
+          {
+            "Id": "gilded_heron_viaduct-maintenance-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-maintenance-redstone",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:redstone",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "gilded_heron_viaduct-maintenance-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Heron Maintenance Vault Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

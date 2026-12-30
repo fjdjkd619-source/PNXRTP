@@ -1,0 +1,65 @@
+{
+  "scope": "Operator preflight and local synthetic snapshots; not real host/deployment or production backup. No user world or credential was read, published or modified for these tests.",
+  "integratedDataRoot": "plugins/PNX-Terra/packs/OVERWORLD",
+  "standaloneTestOnlyDataRoot": "terra/packs/OVERWORLD",
+  "oldPrivate03": {
+    "configureExit": 1,
+    "createdWorldsDirectory": false
+  },
+  "correctedPrivate04": {
+    "sha256": "b0899f23d3ee9950e5a286761e29a090bb970c81cacaeb57dd8e4ed546a9b95a",
+    "bytes": 12382789,
+    "packMembers": 1545,
+    "allZIPMembers": 1550,
+    "memberCRC": "PASS",
+    "tree": "0b79cf8b86edec11ef4520a8583113ccaa3719a4ce0eac59155d838d43c8c008",
+    "adapter": "c02d0489d5191dcd996ee5698aaa3b1c66dbc69bcb6ca0d84556c215b2757041",
+    "configureExit": 0,
+    "result": {
+      "generator": "terra",
+      "preset": "overworld",
+      "format": "leveldb",
+      "world": "new-test",
+      "seed": 20261227,
+      "dimensionIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "notBundled": [
+      "server Core",
+      "third-party textures",
+      "user worlds",
+      "credentials"
+    ]
+  },
+  "offlineSnapshotLocalTests": {
+    "passed": 13,
+    "failed": 0,
+    "via": "python3 validation/test_offline_snapshot.py -v",
+    "roundtrip": "world+WAL bytes, empty directories, owner execute bit, local-only verified marker",
+    "refusals": [
+      "active POSIX record lock",
+      "archive/destination already exists",
+      "destination within server tree",
+      "insufficient free-space reserve",
+      "symlink",
+      "unexpected FIFO",
+      "missing server.lock",
+      "altered bytes",
+      "incomplete marker",
+      "invalid member path",
+      "FIFO lock or archive before blocking open (two-second deadline)",
+      "source member replaced by FIFO after inventory",
+      "captured source parent changed before read"
+    ],
+    "baselinePassed": 10,
+    "nativeLockControl": {
+      "runningCore": "85b7aaaa… refused shared POSIX lock, errno=11 before enumeration",
+      "closedCore": "allowed shared lock; no file contents read"
+    },
+    "scope": "Trusted stopped source and private destination; regular bytes, directories and owner executable bit. Not an adversarial filesystem, permissions/ACL, timestamp, sparse-file or crash-consistency guarantee."
+  },
+  "actualLargeWorldOrNexuzBackupVerified": false
+}

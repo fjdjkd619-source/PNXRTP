@@ -1,0 +1,50 @@
+{
+  "pairedColdRuns": {
+    "seed": 20261227,
+    "bothReach": 80,
+    "anchorSets": [
+      221,
+      221
+    ],
+    "placementRecords": [
+      99323,
+      99341
+    ],
+    "durationSeconds": [
+      256,
+      261
+    ],
+    "inCommon": {
+      "identicalAnchorRecords": 198,
+      "differentAnchorRecords": 23,
+      "physicalSourceWriteDifferences": {
+        "firstOnly": 85,
+        "secondOnly": 157,
+        "changedState": 2
+      },
+      "fullyClosedLightingProjections": 21,
+      "differentFinalProjectionMaps": {
+        "1,1": 32,
+        "1,2": 13
+      },
+      "fiveRequestedProjectionAndTerrainFingerprintsEqual": true
+    }
+  },
+  "secondColdArtifactSha256": "0b4ad1bbea6774d67e3854c2203d80f87e796338bf9b9840fcf17c04b4f94fdb",
+  "secondColdChildExit": 0,
+  "secondColdRunnerExit": 2,
+  "runnerExitCause": "shell input EOF after successful offline verifier while runner path was being edited; immutable checkout used for restart; not whole-run PASS",
+  "controlledRestart": {
+    "mode": "actual Core runtime restart of a copy of the closed 2nd cold world",
+    "readyTargets": 5,
+    "completeSeconds": 210,
+    "stopSeconds": 1,
+    "recoveryMillis": 197632,
+    "events": 99788,
+    "walSha256": "15ca7eba3d6ad28bf0893c32968733112fc3699c52f00aed6e98ecdbffbc598a",
+    "unchangedWal": true,
+    "unchangedFiveTerrainFingerprints": true,
+    "noRepeatPopulation": true
+  },
+  "scope": "not Nexuz, not client path, heap-only diagnostic on isolated test worlds; not all intended chunks verified or two-player performance"
+}

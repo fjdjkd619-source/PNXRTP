@@ -1,0 +1,382 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_copperleaf_royal_mint",
+    "name": "Copperleaf Royal Mint",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "copperleaf_royal_mint:engraver",
+      "version": 1,
+      "chest": {
+        "name": "Copperleaf Die Engraver",
+        "pos": [
+          -23,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "copperleaf_royal_mint-engraver-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-engraver-coal",
+          "item": "minecraft:coal",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-engraver-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            3
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "copperleaf_royal_mint:engraver:v1",
+        "Entries": [
+          {
+            "Id": "copperleaf_royal_mint-engraver-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-engraver-coal",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-engraver-iron_ingot",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "copperleaf_royal_mint:assayer",
+      "version": 1,
+      "chest": {
+        "name": "Copperleaf Assayer",
+        "pos": [
+          23,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "copperleaf_royal_mint-assayer-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-assayer-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-assayer-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "copperleaf_royal_mint:assayer:v1",
+        "Entries": [
+          {
+            "Id": "copperleaf_royal_mint-assayer-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-assayer-gold_ingot",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-assayer-emerald",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "copperleaf_royal_mint:ledger",
+      "version": 1,
+      "chest": {
+        "name": "Copperleaf Royal Ledger",
+        "pos": [
+          0,
+          10,
+          -10
+        ]
+      },
+      "entries": [
+        {
+          "id": "copperleaf_royal_mint-ledger-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-ledger-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-ledger-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Copperleaf Royal Stamp",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "copperleaf_royal_mint:ledger:v1",
+        "Entries": [
+          {
+            "Id": "copperleaf_royal_mint-ledger-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-ledger-book",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-ledger-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Copperleaf Royal Stamp"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "copperleaf_royal_mint:bullion",
+      "version": 1,
+      "chest": {
+        "name": "Copperleaf Sealed Bullion",
+        "pos": [
+          0,
+          -5,
+          9
+        ]
+      },
+      "entries": [
+        {
+          "id": "copperleaf_royal_mint-bullion-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-bullion-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 5500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "copperleaf_royal_mint-bullion-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "copperleaf_royal_mint:bullion:v1",
+        "Entries": [
+          {
+            "Id": "copperleaf_royal_mint-bullion-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-bullion-emerald",
+            "Slot": 13,
+            "Chance": 5500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "copperleaf_royal_mint-bullion-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

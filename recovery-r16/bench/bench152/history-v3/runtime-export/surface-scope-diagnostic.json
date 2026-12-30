@@ -1,0 +1,313 @@
+{
+  "whole_png_identical": false,
+  "original_validator_failed": "verify152.py line87: whole 169-chunk PNG equality",
+  "requested_chunks": 120,
+  "rendered_square_chunks": 169,
+  "pixel_counts": {
+    "outside_requested_circle": 12544,
+    "target_and_shading_neighbours": 30532,
+    "target_with_outside_shading_neighbour": 188
+  },
+  "different_pixel_counts": {
+    "outside_requested_circle": 12544,
+    "target_with_outside_shading_neighbour": 108
+  },
+  "differing_pixels_per_chunk": [
+    {
+      "x": -6,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": -5,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": -4,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": -3,
+      "pixels": 11
+    },
+    {
+      "x": -6,
+      "z": 3,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": 4,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": -6,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": -5,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": -5,
+      "z": -5,
+      "pixels": 256
+    },
+    {
+      "x": -5,
+      "z": -4,
+      "pixels": 21
+    },
+    {
+      "x": -5,
+      "z": 3,
+      "pixels": 5
+    },
+    {
+      "x": -5,
+      "z": 4,
+      "pixels": 256
+    },
+    {
+      "x": -5,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": -5,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": -4,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": -4,
+      "z": -5,
+      "pixels": 15
+    },
+    {
+      "x": -4,
+      "z": 4,
+      "pixels": 10
+    },
+    {
+      "x": -4,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": -4,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": -3,
+      "z": -6,
+      "pixels": 6
+    },
+    {
+      "x": -3,
+      "z": 5,
+      "pixels": 9
+    },
+    {
+      "x": -3,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": -2,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": -1,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 0,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 1,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 2,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 3,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": 3,
+      "z": -5,
+      "pixels": 9
+    },
+    {
+      "x": 3,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": 3,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 4,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": 4,
+      "z": -5,
+      "pixels": 256
+    },
+    {
+      "x": 4,
+      "z": -4,
+      "pixels": 8
+    },
+    {
+      "x": 4,
+      "z": 4,
+      "pixels": 256
+    },
+    {
+      "x": 4,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": 4,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": -5,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": -4,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": -3,
+      "pixels": 14
+    },
+    {
+      "x": 5,
+      "z": 3,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": 4,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": 5,
+      "z": 6,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -6,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -5,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -4,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -3,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -2,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": -1,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 0,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 1,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 2,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 3,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 4,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 5,
+      "pixels": 256
+    },
+    {
+      "x": 6,
+      "z": 6,
+      "pixels": 256
+    }
+  ],
+  "explanation": "Unrequested dependencies outside circle are not required to persist. Renderer also shades each pixel using west/north heights. Canonical and exact raw stored records still required for all 120 targets."
+}

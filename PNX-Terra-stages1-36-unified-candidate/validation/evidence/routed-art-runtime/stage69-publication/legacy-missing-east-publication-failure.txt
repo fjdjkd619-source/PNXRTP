@@ -1,0 +1,11 @@
+INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=142,542,000 events=340,887 placements=338,076 startedAnchors=1,402 completedAnchors=1,402 appliedChunks=7 lastSequence=340,887 recoveryMillis=33,648 recoveredTailBytes=0
+05:44:25 [ComputeThreadPool-thread-0] [INFO] [PublicationProbe]: PUBLICATION_READY 0,0 23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98
+05:44:25 [ComputeThreadPool-thread-1] [INFO] [PublicationProbe]: PUBLICATION_READY 0,-1 dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4
+05:44:25 [ComputeThreadPool-thread-1] [INFO] [PublicationProbe]: PUBLICATION_READY 0,1 dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
+05:44:25 [ComputeThreadPool-thread-0] [INFO] [PublicationProbe]: PUBLICATION_READY -1,0 4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
+05:44:25 [main] [ERROR] [PNX-Terra] Durable target persistence failed chunk=ChunkPos[x=1, z=0]
+Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=1, z=0] cells=1639
+05:44:25 [main] [ERROR] [PublicationProbe]: PUBLICATION FAILED
+Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=1, z=0] cells=1639
+Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=1, z=0] cells=1639
+Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=1, z=0] cells=1639

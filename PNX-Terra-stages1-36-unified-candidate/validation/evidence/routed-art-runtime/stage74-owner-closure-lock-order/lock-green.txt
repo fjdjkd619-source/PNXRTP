@@ -1,0 +1,2 @@
+lock-green child_exit=0 seconds=8.24
+>   09:53:11 [main] [INFO] [NativeStorageLockOrderProbe]: NATIVE_STORAGE_LOCK_ORDER_GREEN both workers complete, remaining reference valid, final close and native reopen pass

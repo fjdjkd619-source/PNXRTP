@@ -1,0 +1,477 @@
+diff --git a/src/main/java/org/powernukkitx/level/Level.java b/src/main/java/org/powernukkitx/level/Level.java
+index 1f5cb2e..1d0ab26 100644
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -6866,6 +6866,9 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         IChunk chunk = this.requireProvider().getLoadedChunk(index);
+         if (chunk == null) {
+             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
++        } else if (isColdGenerationHeld(chunk)) {
++            if(create)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
++            return null;
+         } else if (!chunk.isInitiated()
+                 && isChunkStorageResolved(chunk)
+                 && initializeLoadedChunk(index, chunkX, chunkZ, chunk)) {
+@@ -6905,6 +6908,8 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         if (levelProvider != null) {
+             IChunk loaded = levelProvider.getLoadedChunk(index);
+             if (loaded != null) {
++                if(isColdGenerationHeld(loaded))return CompletableFuture.failedFuture(
++                        new IllegalStateException("Persistently held generation chunk requires explicit recovery"));
+                 if (!loaded.isInitiated()
+                         && isChunkStorageResolved(loaded)
+                         && initializeLoadedChunk(index, chunkX, chunkZ, loaded)) {
+@@ -6962,6 +6967,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         if (chunk == null) {
+             chunk = this.forceLoadChunk(index, chunkX, chunkZ, create);
+         }
++        if(isColdGenerationHeld(chunk))throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
+         return chunk;
+     }
+ 
+@@ -6982,6 +6988,12 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         return !(chunk instanceof Chunk concreteChunk) || concreteChunk.isStorageResolved();
+     }
+ 
++    /** Raw held data is available only through physical/explicit recovery APIs,
++     * not the normal cold initialization or public chunk lookup path. */
++    private static boolean isColdGenerationHeld(IChunk chunk){
++        return chunk instanceof Chunk concrete&&concrete.hasPersistentGenerationPublicationHold()&&!concrete.isInitiated();
++    }
++
+     /**
+      * Acquires a physical chunk for generation without forcing storage resolution on the caller thread.
+      *
+@@ -7015,7 +7027,7 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+     }
+ 
+     private boolean initializeLoadedChunk(long index, int x, int z, IChunk chunk) {
+-        if (!isChunkStorageResolved(chunk) || chunk.isInitiated()) return false;
++        if (!isChunkStorageResolved(chunk) || chunk.isInitiated() || isColdGenerationHeld(chunk)) return false;
+ 
+         if (chunk.getProvider() == null) {
+             this.unloadChunk(x, z, false);
+@@ -7061,6 +7073,10 @@ public class Level implements Metadatable, LiquidUpdateAccess {
+         if (!isChunkStorageResolved(chunk)) {
+             return chunk;
+         }
++        if(isColdGenerationHeld(chunk)){
++            if(generate)throw new IllegalStateException("Persistently held generation chunk requires explicit recovery");
++            return null;
++        }
+ 
+         if (initializeLoadedChunk(index, x, z, chunk)) {
+             chunkGenerationManager.onChunkLoaded(chunk);
+diff --git a/src/main/java/org/powernukkitx/level/format/Chunk.java b/src/main/java/org/powernukkitx/level/format/Chunk.java
+index 872d815..701abfe 100644
+--- a/src/main/java/org/powernukkitx/level/format/Chunk.java
++++ b/src/main/java/org/powernukkitx/level/format/Chunk.java
+@@ -152,6 +152,9 @@ public class Chunk implements IChunk {
+     // Runtime-only fence. Set BEFORE the storage COMPLETE transition; cleared
+     // only after the generator's durable publication hook succeeds.
+     private volatile boolean generationPublicationPending;
++    // A group-owned durable quarantine is independent of the transient
++    // completion fence. It is restored before a cold chunk becomes visible.
++    private volatile boolean persistentGenerationHold;
+     private volatile boolean discarded;
+     private volatile boolean storageResolved = true;
+     private volatile boolean statesUpgraded;
+@@ -244,6 +247,7 @@ public class Chunk implements IChunk {
+         this.entityNBT = entityNBT;
+         this.blockEntityNBT = blockEntityNBT;
+         this.extraData = extraData;
++        this.persistentGenerationHold = extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY);
+         this.aabbVolumes = aabbVolumes;
+         this.biomeState = biomeState;
+         this.levelChunkMetaData = levelChunkMetaData;
+@@ -416,6 +420,8 @@ public class Chunk implements IChunk {
+             this.entityNBT = source.entityNBT;
+             this.blockEntityNBT = source.blockEntityNBT;
+             this.extraData = source.extraData;
++            this.persistentGenerationHold = source.persistentGenerationHold;
++            if (this.persistentGenerationHold) this.available = false;
+             this.aabbVolumes = source.aabbVolumes;
+             this.biomeState = source.biomeState;
+             this.levelChunkMetaData = source.levelChunkMetaData;
+@@ -455,13 +461,70 @@ public class Chunk implements IChunk {
+     /** Storage COMPLETE is necessary for durable writes, not sufficient for publication. */
+     @ApiStatus.Internal
+     public boolean isGenerationPublicationPending() {
+-        return generationPublicationPending;
++        return generationPublicationPending || persistentGenerationHold;
++    }
++
++    /** Durable group ownership prevents the ordinary cold-load/publication lifecycle. */
++    @ApiStatus.Internal
++    public boolean hasPersistentGenerationPublicationHold() {
++        return persistentGenerationHold;
++    }
++
++    @ApiStatus.Internal
++    public synchronized GenerationPublicationHold requireGenerationPublicationHold() {
++        if (!persistentGenerationHold) throw new IllegalStateException("No persistent generation hold");
++        return GenerationPublicationHold.decode(extraData.getString(GenerationPublicationHold.EXTRA_DATA_KEY));
++    }
++
++    /** Arm a new native group only while the exact chunk is already privately COMPLETE. */
++    @ApiStatus.Internal
++    public synchronized void armGenerationPublicationHold(GenerationPublicationHold hold) {
++        Preconditions.checkNotNull(hold);
++        if (discarded || !generationPublicationPending || !isGenerationComplete() || available
++                || !hold.contains(getX(),getZ())) throw new IllegalStateException("Cannot arm generation hold for nonprivate owner");
++        if (persistentGenerationHold && !requireGenerationPublicationHold().equals(hold))
++            throw new IllegalStateException("Generation hold identity mismatch");
++        persistentGenerationHold=true;
++        extraData.putString(GenerationPublicationHold.EXTRA_DATA_KEY,hold.encode());
++        setChanged();
++    }
++
++    /**
++     * Native storage group transaction only. Remove the serialized hold but
++     * keep both in-memory fences closed until a successful atomic native write.
++     */
++    @ApiStatus.Internal
++    public synchronized void stageGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
++        if (!requireGenerationPublicationHold().equals(hold) || discarded || !isGenerationComplete())
++            throw new IllegalStateException("Generation hold release identity mismatch");
++        generationPublicationPending=true;
++        extraData.remove(GenerationPublicationHold.EXTRA_DATA_KEY);
++        setChanged();
++    }
++
++    /** Native storage group transaction failure; matching hold becomes durable on a retry. */
++    @ApiStatus.Internal
++    public synchronized void restoreGenerationPublicationHold(GenerationPublicationHold hold) {
++        if (!persistentGenerationHold || !hold.contains(getX(),getZ()))
++            throw new IllegalStateException("Cannot restore generation hold");
++        generationPublicationPending=true;
++        extraData.putString(GenerationPublicationHold.EXTRA_DATA_KEY,hold.encode());
++        setChanged();
++    }
++
++    /** Native storage group transaction success. Transient publication remains closed. */
++    @ApiStatus.Internal
++    public synchronized void completeGenerationPublicationHoldRelease(GenerationPublicationHold hold) {
++        if (!persistentGenerationHold || !generationPublicationPending || discarded
++                || !hold.contains(getX(),getZ()) || extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY))
++            throw new IllegalStateException("Invalid completed generation hold release");
++        persistentGenerationHold=false;
+     }
+ 
+     /** Claim the one transition before COMPLETE becomes visible to other threads. */
+     @ApiStatus.Internal
+     public synchronized boolean beginGenerationPublication() {
+-        if (discarded || generationPublicationPending
++        if (discarded || isGenerationPublicationPending()
+                 || generationState.get() != ChunkGenerationState.NEEDS_COMPLETION) return false;
+         generationPublicationPending = true;
+         available = false;
+@@ -473,7 +536,7 @@ public class Chunk implements IChunk {
+     /** Only the completion owner may confirm after its durable hook succeeds. */
+     @ApiStatus.Internal
+     public synchronized boolean confirmGenerationPublication() {
+-        if (discarded || !generationPublicationPending || !isGenerationComplete()) return false;
++        if (discarded || persistentGenerationHold || !generationPublicationPending || !isGenerationComplete()) return false;
+         generationPublicationPending = false;
+         return true;
+     }
+@@ -504,7 +567,7 @@ public class Chunk implements IChunk {
+      */
+     @ApiStatus.Internal
+     public boolean isAvailable() {
+-        return available && !discarded && !generationPublicationPending;
++        return available && !discarded && !isGenerationPublicationPending();
+     }
+ 
+     /**
+@@ -514,7 +577,7 @@ public class Chunk implements IChunk {
+      */
+     @ApiStatus.Internal
+     public synchronized void setAvailable(boolean available) {
+-        if (available && (discarded || generationPublicationPending)) return;
++        if (available && (discarded || isGenerationPublicationPending())) return;
+         this.available = available;
+     }
+ 
+@@ -1718,7 +1781,7 @@ public class Chunk implements IChunk {
+ 
+     @Override
+     public synchronized void initChunk() {
+-        if (this.getProvider() == null || this.isInit || this.isInitializing) {
++        if (this.getProvider() == null || this.isInit || this.isInitializing || this.persistentGenerationHold) {
+             return;
+         }
+ 
+@@ -1792,8 +1855,16 @@ public class Chunk implements IChunk {
+     }
+ 
+     @Override
+-    public void setExtraData(CompoundTag extraData) {
++    public synchronized void setExtraData(CompoundTag extraData) {
++        if (persistentGenerationHold && !java.util.Objects.equals(this.extraData.getString(GenerationPublicationHold.EXTRA_DATA_KEY),
++                extraData.getString(GenerationPublicationHold.EXTRA_DATA_KEY))) {
++            throw new IllegalStateException("Cannot replace active generation publication hold");
++        }
+         this.extraData = extraData;
++        if (extraData.contains(GenerationPublicationHold.EXTRA_DATA_KEY)) {
++            this.persistentGenerationHold=true;
++            this.available=false;
++        }
+     }
+ 
+     @Override
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
+index d239871..93f9837 100644
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java
+@@ -1020,6 +1020,10 @@ public class LevelDBProvider implements LevelProvider {
+             // actor/dictionary bookkeeping and commit ordered against explicit
+             // generation group checkpoints sharing the same native database.
+             synchronized (storage) {
++                if(changedChunks.stream().anyMatch(c->c instanceof Chunk concrete&&concrete.isGenerationPublicationPending())){
++                    changedChunks.forEach(c->c.setChanged(true));
++                    return; // discard an ordinary snapshot that crossed private ownership
++                }
+                 for (IChunk chunk : changedChunks) {
+                     storage.writeChunkActorData(batch, chunk);
+                     storage.writeChunkMetaData(batch, chunk);
+diff --git a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+index 0816ca9..a47bef9 100644
+--- a/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
++++ b/src/main/java/org/powernukkitx/level/format/leveldb/LevelDBStorage.java
+@@ -4,6 +4,7 @@ import org.powernukkitx.Player;
+ import org.powernukkitx.entity.Entity;
+ import org.powernukkitx.level.format.BiomeState;
+ import org.powernukkitx.level.format.Chunk;
++import org.powernukkitx.level.format.GenerationPublicationHold;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.format.LevelChunkMetaData;
+ import org.powernukkitx.level.format.LevelProvider;
+@@ -186,7 +187,8 @@ public final class LevelDBStorage {
+         Preconditions.checkState(
+                 chunk.compareAndSetGenerationState(
+                         ChunkGenerationState.NEEDS_GENERATION,
+-                        ChunkGenerationState.NEEDS_CFRD),
++                        chunk.hasPersistentGenerationPublicationHold()
++                                ? ChunkGenerationState.COMPLETE : ChunkGenerationState.NEEDS_CFRD),
+                 "Loaded chunk (%s, %s) has an unexpected runtime generation state",
+                 x,
+                 z
+@@ -266,7 +268,11 @@ public final class LevelDBStorage {
+         // A storage-COMPLETE but not yet published generation chunk belongs to
+         // its explicit durability owner, not to ordinary autosave. Automatic
+         // writes must not advance a private group through a partial checkpoint.
+-        if (!synchronous && chunk instanceof Chunk concrete && concrete.isGenerationPublicationPending()) return;
++        if (chunk instanceof Chunk concrete) {
++            if (!synchronous && concrete.isGenerationPublicationPending()) return;
++            if (concrete.hasPersistentGenerationPublicationHold())
++                throw new IOException("Persistently held generation owner requires an atomic group checkpoint");
++        }
+         if (chunk.getGenerationState() != ChunkGenerationState.COMPLETE) {
+             if (synchronous) {
+                 throw new IOException("Cannot durably persist chunk " + chunk.getX() + "," + chunk.getZ()
+@@ -328,6 +334,22 @@ public final class LevelDBStorage {
+      * certified owner-scoped deletion contract before group recovery may run.
+      */
+     public synchronized void writePrivateGenerationGroupDurable(List<? extends IChunk> participants) throws IOException {
++        writePrivateGenerationGroupDurable(participants,null);
++    }
++
++    /**
++     * Commit already verified native group effects and release the serialized
++     * hold in the SAME sync batch. The runtime fence is deliberately not
++     * released; the owning generation protocol must confirm publication
++     * independently after the verified durable outcome.
++     */
++    public synchronized void writePrivateGenerationGroupDurableAndReleaseHold(
++            List<? extends IChunk> participants, GenerationPublicationHold hold) throws IOException {
++        writePrivateGenerationGroupDurable(participants,java.util.Objects.requireNonNull(hold,"hold"));
++    }
++
++    private void writePrivateGenerationGroupDurable(List<? extends IChunk> participants,
++                                                      GenerationPublicationHold release) throws IOException {
+         List<? extends IChunk> group = List.copyOf(participants);
+         if (group.size() < 2 || group.size() > GENERATION_GROUP_LIMIT) {
+             throw new IllegalArgumentException("Invalid bounded private generation group");
+@@ -356,9 +378,33 @@ public final class LevelDBStorage {
+         if (!pendingActorDeletions.isEmpty()) {
+             throw new IOException("Pending actor deletions are not owner-certified for a private generation group");
+         }
++        // If any participant has an on-disk hold, every exact member must agree
++        // on the same canonical membership. Subset commits cannot advance or
++        // release a hold-bound group even if every subset member is private.
++        GenerationPublicationHold groupHold = null;
++        int holdMembers=0;
++        var ownerCoords=group.stream().map(c->new GenerationPublicationHold.Owner(c.getX(),c.getZ())).sorted().toList();
++        for (IChunk chunk : group) {
++            Chunk concrete=(Chunk)chunk;
++            if (!concrete.hasPersistentGenerationPublicationHold()) continue;
++            GenerationPublicationHold current=concrete.requireGenerationPublicationHold();
++            if(groupHold!=null&&!groupHold.equals(current))throw new IOException("Divergent generation group holds");
++            groupHold=current;holdMembers++;
++        }
++        if(groupHold!=null&&(holdMembers!=group.size()||!groupHold.owners().equals(ownerCoords)))
++            throw new IOException("Incomplete persisted generation hold group");
++        if(release!=null&&!release.equals(groupHold))throw new IOException("Generation hold release identity mismatch");
+ 
+         List<GroupSaveState> snapshots = new ArrayList<>(group.size());
++        List<Chunk> stagedRelease = new ArrayList<>(group.size());
+         try (WriteBatch batch = createBatch()) {
++            if(release!=null){
++                for(IChunk item:group){
++                    Chunk concrete=(Chunk)item;
++                    concrete.stageGenerationPublicationHoldRelease(release);
++                    stagedRelease.add(concrete);
++                }
++            }
+             for (IChunk chunk : group) {
+                 validatePrivateGenerationParticipant(chunk, provider, level);
+                 BiomeState biome = chunk.getBiomeState();
+@@ -383,10 +429,14 @@ public final class LevelDBStorage {
+             // The just-staged dictionary bytes may not have committed.
+             // Preserve all participants as dirty and force a future dictionary write.
+             levelChunkMetaDataDictionary.markDirty();
++            for (Chunk chunk:stagedRelease)chunk.restoreGenerationPublicationHold(release);
+             for (IChunk chunk : group) chunk.setChanged(true);
+             throw failure;
+         }
+ 
++        // All released markers and terrain committed atomically. Keep the
++        // transient publication fence until the independent caller confirms.
++        for(Chunk chunk:stagedRelease)chunk.completeGenerationPublicationHoldRelease(release);
+         for (GroupSaveState state : snapshots) {
+             IChunk chunk = state.chunk();
+             if (state.biomeVersion() >= 0) chunk.getBiomeState().markStorageSaved(state.biomeVersion());
+diff --git a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+index 8241fc4..70a43c2 100644
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -244,6 +244,7 @@ public final class ChunkGenerationManager {
+ 
+         IChunk loaded = level.getPhysicalChunkIfLoaded(chunkX, chunkZ);
+         if (loaded instanceof Chunk chunk) {
++            if (refusePersistentHold(demand,chunk)) return targetFuture;
+             completeReachedWaiters(demand, chunk);
+             if (hasReachedTarget(chunk, demand)) {
+                 completeDemand(demand, chunk);
+@@ -461,16 +462,29 @@ public final class ChunkGenerationManager {
+     }
+ 
+     private static boolean hasReachedTarget(Chunk chunk, ChunkGenerationState targetState) {
+-        return chunk.getGenerationState().getNativeId() >= targetState.getNativeId()
++        return !chunk.hasPersistentGenerationPublicationHold()
++                && chunk.getGenerationState().getNativeId() >= targetState.getNativeId()
+                 && (targetState != ChunkGenerationState.COMPLETE || !chunk.isGenerationPublicationPending());
+     }
+ 
+     private static boolean hasReachedTarget(Chunk chunk, GenerationDemand demand) {
+         int target = demand.targetNativeId.get();
+-        return chunk.getGenerationState().getNativeId() >= target
++        return !chunk.hasPersistentGenerationPublicationHold()
++                && chunk.getGenerationState().getNativeId() >= target
+                 && (target < ChunkGenerationState.COMPLETE.getNativeId() || !chunk.isGenerationPublicationPending());
+     }
+ 
++    private static IllegalStateException heldFailure(Chunk chunk) {
++        return new IllegalStateException("Persisted generation publication hold requires explicit recovery: "
++                + chunk.getX() + "," + chunk.getZ());
++    }
++
++    private boolean refusePersistentHold(GenerationDemand demand,Chunk chunk) {
++        if(!chunk.hasPersistentGenerationPublicationHold())return false;
++        failDemand(demand,heldFailure(chunk));
++        return true;
++    }
++
+     private void ensureDemandChunkAcquired(GenerationDemand demand) {
+         final IChunk acquired;
+ 
+@@ -488,6 +502,7 @@ public final class ChunkGenerationManager {
+             return;
+         }
+ 
++        if (refusePersistentHold(demand,chunk)) return;
+         completeReachedWaiters(demand, chunk);
+         if (hasReachedTarget(chunk, demand)) {
+             completeDemand(demand, chunk);
+@@ -670,6 +685,7 @@ public final class ChunkGenerationManager {
+             throw new IllegalArgumentException("Chunk generation manager requires Chunk, got " + inputChunk.getClass().getName());
+         }
+ 
++        if(chunk.hasPersistentGenerationPublicationHold())throw heldFailure(chunk);
+         if (hasReachedTarget(chunk, terrainReadyState)) {
+             notifySynchronousProgress(chunk);
+             return chunk;
+@@ -732,6 +748,10 @@ public final class ChunkGenerationManager {
+                             + ") but state changed from " + task.activeState() + " to " + chunk.getGenerationState());
+         }
+ 
++        if(chunk.hasPersistentGenerationPublicationHold()){
++            failDemand(chunk.getIndex(),heldFailure(chunk));
++            throw heldFailure(chunk);
++        }
+         if (!chunk.isInitiated()) {
+             level.initializeAcquiredChunk(chunk);
+         }
+@@ -761,6 +781,9 @@ public final class ChunkGenerationManager {
+     @ApiStatus.Internal
+     public void onChunkLoaded(IChunk loadedChunk) {
+         if (!(loadedChunk instanceof Chunk chunk) || chunk.isDiscarded() || level.isClosing()) return;
++        if(chunk.hasPersistentGenerationPublicationHold()){
++            failDemand(chunk.getIndex(),heldFailure(chunk));return;
++        }
+ 
+         if (chunk.getGenerationState() == ChunkGenerationState.COMPLETE) {
+             chunk.setAvailable(true);
+@@ -792,6 +815,9 @@ public final class ChunkGenerationManager {
+     public void onChunkViewAcquired(IChunk loadedChunk) {
+         if (!(loadedChunk instanceof Chunk chunk) || chunk.isDiscarded() || level.isClosing()) return;
+         if (!isCurrentChunk(chunk)) return;
++        if(chunk.hasPersistentGenerationPublicationHold()){
++            failDemand(chunk.getIndex(),heldFailure(chunk));return;
++        }
+ 
+         if (chunk.getGenerationState() == ChunkGenerationState.COMPLETE) {
+             chunk.setAvailable(true);
+@@ -1296,6 +1322,11 @@ public final class ChunkGenerationManager {
+             return;
+         }
+ 
++        if(chunk.hasPersistentGenerationPublicationHold()){
++            failDemand(request.chunkHash,heldFailure(chunk));
++            finishTask(request,suspended);
++            return;
++        }
+         if (resultState == ChunkGenerationState.NEEDS_COMPLETION) {
+             submitCompletion(request, chunk);
+         }
+@@ -1332,7 +1363,10 @@ public final class ChunkGenerationManager {
+             }
+ 
+             if (loadedFromStorage) {
+-                return CompletableFuture.completedFuture(ChunkGenerationState.NEEDS_CFRD);
++                // Raw held COMPLETE is internal quarantine, not a request to
++                // run old population/lighting/publication callbacks on recovery.
++                return CompletableFuture.completedFuture(chunk.hasPersistentGenerationPublicationHold()
++                        ? ChunkGenerationState.COMPLETE : ChunkGenerationState.NEEDS_CFRD);
+             }
+         } else if (!chunk.isInitiated()) {
+             level.initializeAcquiredChunk(chunk);
+@@ -1382,6 +1416,9 @@ public final class ChunkGenerationManager {
+         PermanentGenerationException halted = permanentFailure.get();
+         if (halted != null) { failDemand(request.chunkHash, halted); return CompletableFuture.completedFuture(null); }
+         if (!isSameChunkIdentity(chunk)) return CompletableFuture.completedFuture(null);
++        if(chunk.hasPersistentGenerationPublicationHold()){
++            failDemand(request.chunkHash,heldFailure(chunk));return CompletableFuture.completedFuture(null);
++        }
+         boolean durable = generator.requiresDurableChunkPublication();
+         boolean transitioned = durable ? chunk.beginGenerationPublication() : chunk.compareAndSetGenerationState(
+                 ChunkGenerationState.NEEDS_COMPLETION, ChunkGenerationState.COMPLETE);
+@@ -1493,6 +1530,7 @@ public final class ChunkGenerationManager {
+     private void completeReachedWaiters(GenerationDemand demand, Chunk chunk) {
+         PermanentGenerationException halted = permanentFailure.get();
+         if (halted != null) { failDemand(demand, halted); return; }
++        if(refusePersistentHold(demand,chunk))return;
+         final int state = chunk.getGenerationState().getNativeId();
+         if (state >= terrainReadyState.getNativeId()) demand.terrainFuture.complete(chunk);
+         boolean publicationReady = state >= ChunkGenerationState.COMPLETE.getNativeId()

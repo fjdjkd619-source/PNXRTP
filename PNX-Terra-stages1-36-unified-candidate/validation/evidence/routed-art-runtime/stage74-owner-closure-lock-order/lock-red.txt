@@ -1,0 +1,2 @@
+lock-red child_exit=137 seconds=11.06
+>   09:52:25 [main] [INFO] [NativeStorageLockOrderProbe]: NATIVE_STORAGE_LOCK_ORDER_RED deadlocked=probe-open-cached-dimension,probe-close-dimension

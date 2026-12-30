@@ -1,0 +1,70 @@
+seed	x	original_y	z	biome	lift	feasible	fill	cause
+20261227	-2745	-9	-2997	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=1, z=9] minecraft:sand
+20261227	-2745	-9	-2997	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=1, z=38] minecraft:sand
+20261227	-2745	-9	-2997	OCEAN_SLOPES	8	false	0	superstructure Pos[x=0, y=1, z=42] minecraft:sand
+20261227	-2745	-9	-2997	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-2745	-9	-2997	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-867	-12	4749	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261227	-867	-12	4749	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:sandstone
+20261227	-867	-12	4749	OCEAN_SLOPES	8	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:sand
+20261227	-867	-12	4749	OCEAN_SLOPES	12	false	0	superstructure Pos[x=27, y=8, z=42] minecraft:gravel
+20261227	-867	-12	4749	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	6242	-7	5015	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=1, z=7] minecraft:gravel
+20261227	6242	-7	5015	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=1, z=38] minecraft:sand
+20261227	6242	-7	5015	OCEAN_SLOPES	8	false	0	superstructure Pos[x=0, y=1, z=50] minecraft:deepslate
+20261227	6242	-7	5015	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	6242	-7	5015	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-3210	-6	8431	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261227	-3210	-6	8431	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:sand
+20261227	-3210	-6	8431	OCEAN_SLOPES	8	false	0	superstructure Pos[x=-1, y=1, z=-68] minecraft:gravel
+20261227	-3210	-6	8431	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-3210	-6	8431	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-715	-4	-7401	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=1, z=-14] minecraft:sand
+20261227	-715	-4	-7401	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=1, z=38] minecraft:sand
+20261227	-715	-4	-7401	OCEAN_SLOPES	8	false	0	vertical-limit
+20261227	-715	-4	-7401	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-715	-4	-7401	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	8863	-11	-982	OCEAN_SLOPES	0	false	0	superstructure Pos[x=1, y=1, z=-70] minecraft:sand
+20261227	8863	-11	-982	OCEAN_SLOPES	4	false	7193	bearing Point[x=4, z=38] depth=17 minecraft:sand
+20261227	8863	-11	-982	OCEAN_SLOPES	8	false	60	bearing Point[x=-2, z=60] depth=17 minecraft:gravel
+20261227	8863	-11	-982	OCEAN_SLOPES	12	false	16	bearing Point[x=0, z=-1] depth=17 minecraft:gravel
+20261227	8863	-11	-982	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-8877	1	2491	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=1, z=4] minecraft:sand
+20261227	-8877	1	2491	OCEAN_SLOPES	4	false	0	vertical-limit
+20261227	-8877	1	2491	OCEAN_SLOPES	8	false	0	vertical-limit
+20261227	-8877	1	2491	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-8877	1	2491	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	1902	-14	10558	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=1, z=45] minecraft:gravel
+20261227	1902	-14	10558	OCEAN_SLOPES	4	false	34	bearing Point[x=2, z=-63] depth=17 minecraft:water
+20261227	1902	-14	10558	OCEAN_SLOPES	8	false	42	bearing Point[x=2, z=-63] depth=17 minecraft:water
+20261227	1902	-14	10558	OCEAN_SLOPES	12	false	16	bearing Point[x=0, z=-1] depth=17 minecraft:gravel
+20261227	1902	-14	10558	OCEAN_SLOPES	16	false	16	bearing Point[x=0, z=-1] depth=17 minecraft:sand
+20261227	-10960	-5	-5973	OCEAN_SLOPES	0	false	0	superstructure Pos[x=9, y=1, z=-57] minecraft:gravel
+20261227	-10960	-5	-5973	OCEAN_SLOPES	4	false	0	superstructure Pos[x=-37, y=8, z=23] minecraft:gravel
+20261227	-10960	-5	-5973	OCEAN_SLOPES	8	false	0	vertical-limit
+20261227	-10960	-5	-5973	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-10960	-5	-5973	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-10873	-9	-1377	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=3, z=-68] minecraft:sand
+20261227	-10873	-9	-1377	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=1, z=41] minecraft:gravel
+20261227	-10873	-9	-1377	OCEAN_SLOPES	8	false	0	superstructure Pos[x=0, y=1, z=47] minecraft:gravel
+20261227	-10873	-9	-1377	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	-10873	-9	-1377	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	10112	-4	-12297	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261227	10112	-4	-12297	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261227	10112	-4	-12297	OCEAN_SLOPES	8	false	0	vertical-limit
+20261227	10112	-4	-12297	OCEAN_SLOPES	12	false	0	vertical-limit
+20261227	10112	-4	-12297	OCEAN_SLOPES	16	false	0	vertical-limit
+20261227	-13386	-15	9838	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:gravel
+20261227	-13386	-15	9838	OCEAN_SLOPES	4	false	0	superstructure Pos[x=-44, y=1, z=4] minecraft:gravel
+20261227	-13386	-15	9838	OCEAN_SLOPES	8	true	29346	dry-stable-bearing-underwater
+20261228	3889	-20	-1220	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261228	3889	-20	-1220	OCEAN_SLOPES	4	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:deepslate
+20261228	3889	-20	-1220	OCEAN_SLOPES	8	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:sandstone
+20261228	3889	-20	-1220	OCEAN_SLOPES	12	false	0	superstructure Pos[x=0, y=3, z=-68] minecraft:sand
+20261228	3889	-20	-1220	OCEAN_SLOPES	16	false	0	superstructure Pos[x=4, y=1, z=-70] minecraft:sand
+20261228	-6139	-2	-1680	OCEAN_SLOPES	0	false	0	superstructure Pos[x=0, y=2, z=-62] minecraft:sand
+20261228	-6139	-2	-1680	OCEAN_SLOPES	4	false	3155	bearing Point[x=-4, z=60] depth=17 minecraft:gravel
+20261228	-6139	-2	-1680	OCEAN_SLOPES	8	false	0	vertical-limit
+20261228	-6139	-2	-1680	OCEAN_SLOPES	12	false	0	vertical-limit
+20261228	-6139	-2	-1680	OCEAN_SLOPES	16	false	0	vertical-limit
+20261228	9082	-10	1246	OCEAN_SLOPES	0	true	19634	dry-stable-bearing-underwater

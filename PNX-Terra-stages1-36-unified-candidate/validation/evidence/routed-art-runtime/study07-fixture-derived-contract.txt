@@ -1,0 +1,15 @@
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=68 rows=207 keys=109 logical=32952 peakSampledPhysical=2097168
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=68 rows=207 keys=109 logical=32952 peakSampledPhysical=2097168
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=1 rows=1 keys=1 logical=87 peakSampledPhysical=2097168
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=2 rows=5 keys=5 logical=681 peakSampledPhysical=2097168
+FIXTURE_POST_WAL_FAILURE_RECOVERY_PASS boundary=before
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=1 rows=1 keys=1 logical=87 peakSampledPhysical=2097168
+DERIVED_BATCH_FIXTURE_ACTIVE: disposable diagnostic ONLY; disk envelope=671088640 heap envelope=67108864
+DERIVED_BATCH_FIXTURE_CLOSED batches=2 rows=5 keys=5 logical=681 peakSampledPhysical=2097168
+FIXTURE_POST_WAL_FAILURE_RECOVERY_PASS boundary=after
+FIXTURE_BATCH_JOURNAL_CONTRACT_PASS prefix64 byte-identical, ownership/retry/ACK and cold replay exact, unmarked path untouched

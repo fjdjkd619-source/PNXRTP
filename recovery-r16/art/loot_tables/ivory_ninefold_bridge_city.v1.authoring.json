@@ -1,0 +1,836 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_ivory_ninefold_bridge_city",
+    "name": "Ivory Ninefold Bridge City",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "ivory_ninefold_bridge_city:west",
+      "version": 1,
+      "chest": {
+        "name": "West Canal Merchant Chest",
+        "pos": [
+          -28,
+          1,
+          18
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-west-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-west-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-west-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "West Canal Merchant",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:west:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-west-emerald",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-west-copper_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-west-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "West Canal Merchant"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:east",
+      "version": 1,
+      "chest": {
+        "name": "East Bridge Architect Chest",
+        "pos": [
+          28,
+          1,
+          18
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-east-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-east-paper",
+          "item": "minecraft:paper",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-east-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:east:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-east-iron_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-east-paper",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-east-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:scholar",
+      "version": 1,
+      "chest": {
+        "name": "Northern Scholar Chest",
+        "pos": [
+          -28,
+          1,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-scholar-book",
+          "item": "minecraft:book",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-scholar-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-scholar-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Northern Scholar",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:scholar:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-scholar-book",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-scholar-lapis_lazuli",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-scholar-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Northern Scholar"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:guard",
+      "version": 1,
+      "chest": {
+        "name": "Northern Harbor Guard Chest",
+        "pos": [
+          28,
+          1,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-guard-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-guard-leather",
+          "item": "minecraft:leather",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-guard-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Harbor Guard",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:guard:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-guard-iron_ingot",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-guard-leather",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:leather",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-guard-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Harbor Guard"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:council",
+      "version": 1,
+      "chest": {
+        "name": "High Ninefold Council Chest",
+        "pos": [
+          0,
+          17,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-council-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-council-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "High Ninefold Council",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:council:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-council-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-council-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-council-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "High Ninefold Council"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:mapmaker",
+      "version": 1,
+      "chest": {
+        "name": "Upper Mapmaker Chest",
+        "pos": [
+          -28,
+          9,
+          -18
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-mapmaker-paper",
+          "item": "minecraft:paper",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-mapmaker-compass",
+          "item": "minecraft:compass",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-mapmaker-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Upper Mapmaker",
+          "enchantments": [
+            {
+              "id": 15,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:mapmaker:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-mapmaker-paper",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-mapmaker-compass",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:compass",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-mapmaker-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Upper Mapmaker"
+                },
+                "ench": [
+                  {
+                    "id": "15s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:survey",
+      "version": 1,
+      "chest": {
+        "name": "Secret Canal Survey Chest",
+        "pos": [
+          0,
+          -11,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-survey-prismarine_shard",
+          "item": "minecraft:prismarine_shard",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-survey-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-survey-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Secret Canal Survey",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:survey:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-survey-prismarine_shard",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:prismarine_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-survey-copper_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-survey-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Secret Canal Survey"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ivory_ninefold_bridge_city:treasury",
+      "version": 1,
+      "chest": {
+        "name": "Ivory City Treasury",
+        "pos": [
+          0,
+          -23,
+          14
+        ]
+      },
+      "entries": [
+        {
+          "id": "ivory_ninefold_bridge_city-treasury-prismarine_crystals",
+          "item": "minecraft:prismarine_crystals",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-treasury-ender_pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ivory_ninefold_bridge_city-treasury-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Ivory City Treasury",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ivory_ninefold_bridge_city:treasury:v1",
+        "Entries": [
+          {
+            "Id": "ivory_ninefold_bridge_city-treasury-prismarine_crystals",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:prismarine_crystals",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-treasury-ender_pearl",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:ender_pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ivory_ninefold_bridge_city-treasury-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Ivory City Treasury"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "4s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

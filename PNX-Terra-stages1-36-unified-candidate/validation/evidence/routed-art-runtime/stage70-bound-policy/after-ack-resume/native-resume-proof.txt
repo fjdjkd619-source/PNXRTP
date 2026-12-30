@@ -1,0 +1,11 @@
+GROUPED_NATIVE_COLD_RECOVERY_COMPLETE syncs=424
+08:24:25 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=47b916d151b41c43adbcfc434995a4a3fc5088203b2343c680948c8ce6e77b42
+08:24:27 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,-1 dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4
+08:24:27 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESUMED -1,0 4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
+08:24:27 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESUMED 0,0 23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98
+08:24:27 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESUMED 1,0 646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+08:24:27 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]
+08:24:27 [main] [INFO] [ResumeProbe]: RESUMED 0,1 dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
+08:24:27 [main] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5
+08:24:48 [main] [INFO] [PNX-Terra]: [PNX-Terra] Structure placement total count=0

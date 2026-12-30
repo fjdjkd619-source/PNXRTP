@@ -1,0 +1,41 @@
+id: FANTASY_DEEPSLATE_ABYSS
+type: BIOME
+extends:
+  - CAVE
+  - BASE
+color: $biomes/colors.yml:FANTASY_DEEPSLATE_ABYSS
+
+vanilla: minecraft:dripstone_caves
+
+attributes:
+  minecraft:visual/sky_color: "#171323"
+  minecraft:visual/fog_color: "#25202f"
+  terra:biome/water_color: "#35465c"
+  minecraft:visual/water_fog_color: "#252d3b"
+  terra:biome/grass_color: "#625b72"
+  terra:biome/foliage_color: "#74677f"
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 0.35
+  terra:biome/downfall: 0.0
+
+palette:
+  - ANCIENT_CAVES: $meta.yml:top-y
+  - ANCIENT_CAVES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+features:
+  flora:
+    - ANCIENT_FLOWER_COVER
+  preprocessors:
+    - SUSPICIOUS_SAND_DEPOSITS
+    - SUSPICIOUS_GRAVEL_DEPOSITS
+  postprocessors:
+    - TRIAL_RUIN_REMNANTS
+    - SUSPICIOUS_SAND
+    - SUSPICIOUS_GRAVEL
+  landforms:
+    - FANTASY_CRYSTAL_CLUSTERS
+    - FOSSILS
+  structures:
+    - FANTASY_UNDERGROUND_CRYPTS
+    - FANTASY_UNDERGROUND_CATACOMBS

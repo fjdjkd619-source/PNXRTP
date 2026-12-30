@@ -1,0 +1,23 @@
+// R16 redesign: tidal observatory with a 27x27 sea terrace,
+// central clock tower, four gauge pylons, galleries and tide channels.
+for (num x=-13; x <= 13; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:prismarine_bricks",true); } }
+for (num x=-11; x <= 11; x=x+1) { for (num z=-11; z <= 11; z=z+1) { block(x,1,z,"minecraft:dark_prismarine",true); } }
+// Cross-shaped tidal channels.
+for (num n=-12; n <= 12; n=n+1) { for (num w=-1; w <= 1; w=w+1) { block(w,2,n,"minecraft:water",true); block(n,2,w,"minecraft:water",true); } }
+// Central observatory tower.
+for (num y=2; y <= 20; y=y+1) {
+  for (num x=-4; x <= 4; x=x+1) { block(x,y,-4,"minecraft:prismarine_bricks",true); block(x,y,4,"minecraft:prismarine_bricks",true); }
+  for (num z=-3; z <= 3; z=z+1) { block(-4,y,z,"minecraft:prismarine_bricks",true); block(4,y,z,"minecraft:prismarine_bricks",true); }
+}
+for (num x=-5; x <= 5; x=x+1) { block(x,21,-5,"minecraft:dark_prismarine",true); block(x,21,5,"minecraft:dark_prismarine",true); }
+for (num z=-4; z <= 4; z=z+1) { block(-5,21,z,"minecraft:dark_prismarine",true); block(5,21,z,"minecraft:dark_prismarine",true); }
+block(0,22,0,"minecraft:sea_lantern",true);
+// Four tide gauge pylons and connecting gallery.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num y=2; y <= 12; y=y+1) { block(sx*9,y,sz*9,"minecraft:prismarine",true); }
+  block(sx*9,13,sz*9,"minecraft:sea_lantern",true);
+} }
+for (num x=-9; x <= 9; x=x+1) { block(x,4,0,"minecraft:prismarine_bricks",true); }
+for (num z=-9; z <= 9; z=z+1) { block(0,4,z,"minecraft:prismarine_bricks",true); }
+// Observation platform.
+for (num x=-7; x <= 7; x=x+1) { for (num z=7; z <= 12; z=z+1) { block(x,2,z,"minecraft:polished_andesite",true); } }

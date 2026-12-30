@@ -1,0 +1,28 @@
+// R16 redesign: resin-working estate with main workshop, tapping yard,
+// covered drying gallery, storage wing and managed grove rows.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:dirt",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:spruce_planks",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:spruce_planks",true); block(x,y,6,"minecraft:spruce_planks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:spruce_planks",true); block(7,y,z,"minecraft:spruce_planks",true); }
+}
+for (num x=-8; x <= 8; x=x+1) { block(x,9,-7,"minecraft:spruce_log",true); block(x,9,7,"minecraft:spruce_log",true); }
+// Tapping yard with rows of resin trees.
+for (num row=0; row < 3; row=row+1) { for (num col=-2; col <= 2; col=col+1) {
+  num x=col*5;
+  num z=-13+row*4;
+  block(x,1,z,"minecraft:spruce_log",true);
+  for (num dx=-2; dx <= 2; dx=dx+1) { for (num dz=-2; dz <= 2; dz=dz+1) { block(x+dx,4,z+dz,"minecraft:spruce_leaves",true); } }
+} }
+// Drying gallery to the west.
+for (num x=-14; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 6; y=y+1) {
+  for (num z=-5; z <= 5; z=z+1) { block(-14,y,z,"minecraft:stone_bricks",true); block(-9,y,z,"minecraft:stone_bricks",true); }
+  for (num x=-13; x <= -10; x=x+1) { block(x,y,-5,"minecraft:oak_planks",true); block(x,y,5,"minecraft:oak_planks",true); }
+}
+// Storage wing to the east.
+for (num x=9; x <= 14; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 7; y=y+1) {
+  for (num z=-5; z <= 5; z=z+1) { block(9,y,z,"minecraft:spruce_planks",true); block(14,y,z,"minecraft:spruce_planks",true); }
+  for (num x=10; x <= 13; x=x+1) { block(x,y,-5,"minecraft:spruce_planks",true); block(x,y,5,"minecraft:spruce_planks",true); }
+}

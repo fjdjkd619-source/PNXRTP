@@ -1,0 +1,445 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_safflower_court",
+    "name": "Safflower Court",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "safflower_court:market",
+      "version": 1,
+      "chest": {
+        "name": "Safflower Market Ledger",
+        "pos": [
+          -25,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "safflower_court-market-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-market-bread",
+          "item": "minecraft:bread",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-market-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Safflower Market Ledger Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "safflower_court:market:v1",
+        "Entries": [
+          {
+            "Id": "safflower_court-market-emerald",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-market-bread",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-market-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Safflower Market Ledger Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "safflower_court:artisan",
+      "version": 1,
+      "chest": {
+        "name": "Court Artisan Chest",
+        "pos": [
+          25,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "safflower_court-artisan-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-artisan-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-artisan-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Court Artisan Chest Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "safflower_court:artisan:v1",
+        "Entries": [
+          {
+            "Id": "safflower_court-artisan-gold_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-artisan-copper_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-artisan-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Court Artisan Chest Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "safflower_court:rain",
+      "version": 1,
+      "chest": {
+        "name": "Rain Hall Gifts",
+        "pos": [
+          0,
+          4,
+          -29
+        ]
+      },
+      "entries": [
+        {
+          "id": "safflower_court-rain-lapis_lazuli",
+          "item": "minecraft:lapis_lazuli",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-rain-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-rain-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Rain Hall Gifts Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "safflower_court:rain:v1",
+        "Entries": [
+          {
+            "Id": "safflower_court-rain-lapis_lazuli",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:lapis_lazuli",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-rain-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-rain-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Rain Hall Gifts Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "safflower_court:crown",
+      "version": 1,
+      "chest": {
+        "name": "Safflower Crown Reliquary",
+        "pos": [
+          0,
+          13,
+          -25
+        ]
+      },
+      "entries": [
+        {
+          "id": "safflower_court-crown-diamond",
+          "item": "minecraft:diamond",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-crown-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "safflower_court-crown-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Safflower Crown Reliquary Sigil",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "safflower_court:crown:v1",
+        "Entries": [
+          {
+            "Id": "safflower_court-crown-diamond",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-crown-amethyst_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "safflower_court-crown-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Safflower Crown Reliquary Sigil"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}

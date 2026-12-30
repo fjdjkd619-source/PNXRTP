@@ -1,0 +1,282 @@
+{
+  "scope": "Offline WAL winner vs Bedrock v9 LevelDB persisted native state at every winning block coordinate/layer in these five test targets, using untouched closed synthetic worlds and disposable DB copies. No proof for every base-terrain cell, later game physics or user-edited worlds, block-entity NBT, client, or host. Pre-existing two-DB raw fingerprint could detect changed bytes; additional one-copy comparison ties actual states to expected WAL.",
+  "freshDry": {
+    "cells": 7441,
+    "layer0": 7441,
+    "layer1": 0
+  },
+  "wet": {
+    "cells": 3114,
+    "layer0": 2818,
+    "layer1": 296
+  },
+  "negativeControl": "On a separately created DB copy tuff (0,-62,10,layer0) changed to stone; same WAL and same marker. Native comparison of section two layers shows exactly 1 of 8192 values changed. Marker-only verification exit 0; new one-copy physical winner verification exit 1, mismatched 1. No modification of original DB or WAL.",
+  "paletteStructuralControls": [
+    "single valid newly serialized v9",
+    "reject invalid palette slot (3 in one-entry palette)",
+    "reject truncated terminal NBT",
+    "reject trailing bytes",
+    "reject zero layers"
+  ],
+  "runs": {
+    "exact-counted-restart": {
+      "exit": 0,
+      "scope": "dry-negative aborts on first target with difference; exact-counted-restart includes both original and resumed copy.",
+      "rows": [
+        {
+          "x": -1,
+          "z": 0,
+          "cells": 1875,
+          "layer0": 1875,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "cells": 746,
+          "layer0": 746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "cells": 1801,
+          "layer0": 1801,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "cells": 1746,
+          "layer0": 1746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 1,
+          "z": 0,
+          "cells": 1273,
+          "layer0": 1273,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": -1,
+          "z": 0,
+          "cells": 1875,
+          "layer0": 1875,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "cells": 746,
+          "layer0": 746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "cells": 1801,
+          "layer0": 1801,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "cells": 1746,
+          "layer0": 1746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 1,
+          "z": 0,
+          "cells": 1273,
+          "layer0": 1273,
+          "layer1": 0,
+          "differences": 0
+        }
+      ],
+      "logSHA256": "a882a27f8b3d2ce9ef8edf28b1ea0ed50359766e92e96acee48145b0778e9c9f"
+    },
+    "exact-counted-recovery-after-crash": {
+      "exit": 0,
+      "scope": "dry-negative aborts on first target with difference; exact-counted-restart includes both original and resumed copy.",
+      "rows": [
+        {
+          "x": -1,
+          "z": 0,
+          "cells": 1875,
+          "layer0": 1875,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "cells": 746,
+          "layer0": 746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "cells": 1801,
+          "layer0": 1801,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "cells": 1746,
+          "layer0": 1746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 1,
+          "z": 0,
+          "cells": 1273,
+          "layer0": 1273,
+          "layer1": 0,
+          "differences": 0
+        }
+      ],
+      "logSHA256": "2a274acfb731c9465b6db74c71cb16edec4a08d3a7f0316a97c9440846eed888"
+    },
+    "exact-marked-wet-plus-controls": {
+      "exit": 0,
+      "scope": "dry-negative aborts on first target with difference; exact-counted-restart includes both original and resumed copy.",
+      "rows": [
+        {
+          "x": 15,
+          "z": -16,
+          "cells": 217,
+          "layer0": 210,
+          "layer1": 7,
+          "differences": 0
+        },
+        {
+          "x": 16,
+          "z": -17,
+          "cells": 667,
+          "layer0": 527,
+          "layer1": 140,
+          "differences": 0
+        },
+        {
+          "x": 16,
+          "z": -16,
+          "cells": 543,
+          "layer0": 467,
+          "layer1": 76,
+          "differences": 0
+        },
+        {
+          "x": 16,
+          "z": -15,
+          "cells": 992,
+          "layer0": 962,
+          "layer1": 30,
+          "differences": 0
+        },
+        {
+          "x": 17,
+          "z": -16,
+          "cells": 695,
+          "layer0": 652,
+          "layer1": 43,
+          "differences": 0
+        }
+      ],
+      "logSHA256": "0f8d799f039fb2ee1d677aaa4bfacd73ad0c0e856fb26548535f68c96cd7cf7e"
+    },
+    "private-wide147": {
+      "exit": 0,
+      "scope": "dry-negative aborts on first target with difference; exact-counted-restart includes both original and resumed copy.",
+      "rows": [
+        {
+          "x": -1,
+          "z": 0,
+          "cells": 1875,
+          "layer0": 1875,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "cells": 746,
+          "layer0": 746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "cells": 1801,
+          "layer0": 1801,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "cells": 1746,
+          "layer0": 1746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 1,
+          "z": 0,
+          "cells": 1273,
+          "layer0": 1273,
+          "layer1": 0,
+          "differences": 0
+        }
+      ],
+      "logSHA256": "19e35b81a7b52cb2699ef9d955c1a493d1d7ed2308ec54956121865c51effb13"
+    },
+    "dry-negative": {
+      "exit": 1,
+      "scope": "dry-negative aborts on first target with difference; exact-counted-restart includes both original and resumed copy.",
+      "rows": [
+        {
+          "x": -1,
+          "z": 0,
+          "cells": 1875,
+          "layer0": 1875,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": -1,
+          "cells": 746,
+          "layer0": 746,
+          "layer1": 0,
+          "differences": 0
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "cells": 1801,
+          "layer0": 1801,
+          "layer1": 0,
+          "differences": 1
+        }
+      ],
+      "logSHA256": "651998a8d62c56c8beb6a5c49fe5244e799ba58f05cbd613356dcf7d982dc095"
+    }
+  }
+}

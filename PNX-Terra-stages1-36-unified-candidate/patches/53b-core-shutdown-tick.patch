@@ -1,0 +1,10 @@
+diff --git a/src/main/java/org/powernukkitx/Server.java b/src/main/java/org/powernukkitx/Server.java
+--- a/src/main/java/org/powernukkitx/Server.java
++++ b/src/main/java/org/powernukkitx/Server.java
+@@ -1152,5 +1152,5 @@
+             log.debug("Stopping all tasks");
+             this.scheduler.cancelAllTasks();
+-            this.scheduler.mainThreadHeartbeat((int) (this.getNextTick() + 10000));
++            this.scheduler.mainThreadHeartbeat(this.getTick() + 10000);
+         } catch (Throwable e) {
+             log.error("Exception while stopping tasks", e);

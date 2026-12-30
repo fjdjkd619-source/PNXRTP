@@ -1,0 +1,7 @@
+cold-private-settle child_exit=137 seconds=18.57
+cold-private-settled child_exit=0 seconds=12.06
+cold-private-precommit child_exit=137 seconds=16.39
+cold-running child_exit=137 seconds=15.14
+cold-private-postsync child_exit=137 seconds=19.08
+cold-private-settled child_exit=0 seconds=11.51
+COLD_PRIVATE_SETTLEMENT_SOURCE_UNCHANGED

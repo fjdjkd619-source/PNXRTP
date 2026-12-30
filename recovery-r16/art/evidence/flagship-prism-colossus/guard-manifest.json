@@ -1,0 +1,28 @@
+{
+  "base": "2cccf31a8c2dc51fdfb9d90fc95777f3bedfeb868fc87c464326653843408ff2",
+  "candidate": "c4a9bcfde0021b877d77006e05b654f8ba6cfb5c546adcddd33a0df5a0070417",
+  "candidate_files": 1591,
+  "root": "fantasy_prism_engine",
+  "authored_cells": 179502,
+  "shell_cells": 5817,
+  "base_columns": 5721,
+  "groups": 344,
+  "exact_single_columns": 180,
+  "candidate_pads": 1087,
+  "max_connected_slab_path": 12,
+  "max_support_depth": 12,
+  "max_selected_pad_columns": 836,
+  "bounds": [
+    -68,
+    -13,
+    -40,
+    72,
+    133,
+    40
+  ],
+  "outer_write_max_z": 51,
+  "outer_read_max_z": 52,
+  "diagnostic_max_writes": 190414,
+  "diagnostic_max_reads": 452436,
+  "script_sha256": "cda5a5b9b972c4124167c176fc6c7e52937f14b2f113b0f19d0be25433baaaee"
+}

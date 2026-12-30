@@ -1,0 +1,90 @@
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.java
+@@ -172,16 +172,36 @@
+                 long projectedTotal = totalBytes;
+                 Map<Path, Long> currentShardSizes = new HashMap<>(initialShardSizes);
+                 Map<Path, Integer> positions = new HashMap<>();
+-                for (Mutation mutation : mutations) {
+-                    Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
+-                    int position = positions.getOrDefault(path, 0);
+-                    long newSize = intermediateShardSizes.get(path).get(position);
+-                    positions.put(path, position + 1);
+-                    long oldSize = currentShardSizes.get(path);
+-                    if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
+-                        throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
+-                    projectedTotal = projectedTotal - oldSize + newSize;
+-                    currentShardSizes.put(path, newSize);
++                List<JournalDiskBudget.Lease> committedAdmissions = new ArrayList<>();
++                try {
++                    for (Mutation mutation : mutations) {
++                        Path path = shardPath(mutation.family, shardId(mutation.family, mutation.key));
++                        int position = positions.getOrDefault(path, 0);
++                        long newSize = intermediateShardSizes.get(path).get(position);
++                        positions.put(path, position + 1);
++                        long oldSize = currentShardSizes.get(path);
++                        if (oldSize > projectedTotal || newSize > MAX_TOTAL_BYTES - projectedTotal)
++                            throw new IOException("Journal shard index replacement peak quota exceeded during preflight");
++
++                        // Publication replaces the old shard atomically, so the old bytes and
++                        // complete new temporary file coexist. Admit that exact physical peak
++                        // before the authoritative WAL frame is appended. Retain committed
++                        // growth reservations across the batch so successive shards cannot each
++                        // independently spend the same FileStore headroom.
++                        Path parent = path.getParent();
++                        Files.createDirectories(parent);
++                        long committedGrowth = Math.max(0L, newSize - oldSize);
++                        committedAdmissions.add(JournalDiskBudget.reserveCommitted(parent, committedGrowth));
++                        JournalDiskBudget.Lease temporary =
++                                JournalDiskBudget.reserveTransient(parent, newSize);
++                        // Admission only: publishBatch performs the actual serialized write.
++                        temporary.close();
++
++                        projectedTotal = projectedTotal - oldSize + newSize;
++                        currentShardSizes.put(path, newSize);
++                    }
++                } finally {
++                    for (JournalDiskBudget.Lease admission : committedAdmissions) admission.close();
+                 }
+             } finally {
+                 lock.unlock();
+--- a/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/src/main/java/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -183,8 +183,15 @@
+                 payload = encodePlacement(sequence, record);
+                 ensurePlacementCapacity(record);
+                 ensureEventCapacity();
+-                indexMutations = preflightPlacementIndexes(id, payload, record);
+-                appendFrame(payload); // durable before visible in memory / return
++                long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
++                JournalDiskBudget.Lease walAdmission = JournalDiskBudget.reserveCommitted(path, frameBytes);
++                try {
++                    indexMutations = preflightPlacementIndexes(id, payload, record);
++                    appendFrame(payload, walAdmission); // durable before visible in memory / return
++                    walAdmission = null; // appendFrame owns and releases or retains the lease
++                } finally {
++                    if (walAdmission != null) walAdmission.close();
++                }
+             } finally {
+                 encodingReservation.close();
+             }
+@@ -1090,6 +1097,10 @@
+     public Path path() { return path; }
+ 
+     private void appendFrame(byte[] payload) throws IOException {
++        appendFrame(payload, null);
++    }
++
++    private void appendFrame(byte[] payload, JournalDiskBudget.Lease admittedReservation) throws IOException {
+         ensureOpen();
+         if (payload.length > MAX_FRAME) throw new IOException("Journal frame exceeds maximum size");
+         CRC32C crc = new CRC32C(); crc.update(payload, 0, payload.length);
+@@ -1101,7 +1112,8 @@
+         long start = channel.size();
+         channel.position(start);
+         long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
+-        JournalDiskBudget.Lease diskReservation = JournalDiskBudget.reserveCommitted(path, frameBytes);
++        JournalDiskBudget.Lease diskReservation = admittedReservation == null
++                ? JournalDiskBudget.reserveCommitted(path, frameBytes) : admittedReservation;
+         boolean retainReservation = false;
+         try {
+             // Write the existing payload array directly. Allocating one combined frame buffer

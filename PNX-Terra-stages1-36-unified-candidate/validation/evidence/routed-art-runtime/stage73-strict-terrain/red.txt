@@ -1,0 +1,6 @@
+serializer-fault child_exit=137 seconds=13.63
+> java.lang.IllegalStateException: INJECTED_TERRAIN_SERIALIZATION_FAULT
+  09:42:48 [main] [ERROR] An error occurred while executing chunk batch operation
+java.lang.IllegalStateException: INJECTED_TERRAIN_SERIALIZATION_FAULT
+>   09:42:48 [main] [INFO] [NativePrivateGroupCheckpointProbe]: PRIVATE_GROUP_STRICT_TERRAIN_SWALLOWED
+PRIVATE_GROUP_RAW_OFFLINE_PASS phase=old chunks=6 markers=6 chestInventories=6 actorDigests=6

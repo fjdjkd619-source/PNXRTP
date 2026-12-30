@@ -1,0 +1,10 @@
+cold-private-precommit-frozen child_exit=137 seconds=16.17
+
+15:34:12 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:34:13 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:34:13 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
+15:34:16 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:34:16 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal=false scheduled=22 random=4
+15:34:16 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false
+15:34:17 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
+15:34:17 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_ATOMIC_PRECOMMIT liveSettled=4 rawRunning=4 public=0

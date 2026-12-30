@@ -1,0 +1,235 @@
+diff --git a/common/addons/structure-sponge-loader/build.gradle.kts b/common/addons/structure-sponge-loader/build.gradle.kts
+index 20c002866..ca9561ffe 100644
+--- a/common/addons/structure-sponge-loader/build.gradle.kts
++++ b/common/addons/structure-sponge-loader/build.gradle.kts
+@@ -6,4 +6,5 @@ dependencies {
+     api("commons-io", "commons-io", Versions.Libraries.Internal.apacheIO)
+     api("com.github.Querz", "NBT", Versions.Libraries.Internal.nbt)
+     compileOnlyApi(project(":common:addons:manifest-addon-loader"))
++    testImplementation(project(":common:addons:manifest-addon-loader"))
+ }
+\ No newline at end of file
+diff --git a/common/addons/structure-sponge-loader/src/main/java/com/dfsek/terra/addons/sponge/SpongeSchematicAddon.java b/common/addons/structure-sponge-loader/src/main/java/com/dfsek/terra/addons/sponge/SpongeSchematicAddon.java
+index 41e5c01bd..24a2baa6e 100644
+--- a/common/addons/structure-sponge-loader/src/main/java/com/dfsek/terra/addons/sponge/SpongeSchematicAddon.java
++++ b/common/addons/structure-sponge-loader/src/main/java/com/dfsek/terra/addons/sponge/SpongeSchematicAddon.java
+@@ -8,15 +8,20 @@
+ package com.dfsek.terra.addons.sponge;
+ 
+ import net.querz.nbt.io.NBTDeserializer;
++import net.querz.nbt.io.SNBTUtil;
+ import net.querz.nbt.tag.ByteArrayTag;
+ import net.querz.nbt.tag.CompoundTag;
+ import net.querz.nbt.tag.IntTag;
++import net.querz.nbt.tag.IntArrayTag;
++import net.querz.nbt.tag.ListTag;
+ import net.querz.nbt.tag.Tag;
+ 
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.PushbackInputStream;
+ import java.util.HashMap;
++import java.util.HashSet;
++import java.util.Set;
+ import java.util.Map;
+ import java.util.zip.GZIPInputStream;
+ 
+@@ -125,6 +130,44 @@ public class SpongeSchematicAddon implements AddonInitializer {
+                 }
+             }
+ 
++            ListTag<?> blockEntities = baseTag.getListTag("BlockEntities");
++            if (blockEntities != null) {
++                Set<String> seen = new HashSet<>();
++                for (Tag<?> raw : blockEntities) {
++                    if (!(raw instanceof CompoundTag entity)) {
++                        throw new IllegalArgumentException("Failed to parse Sponge schematic: BlockEntities entry is not a compound");
++                    }
++                    String entityId = entity.getString("Id");
++                    IntArrayTag posTag = entity.getIntArrayTag("Pos");
++                    CompoundTag payload = entity.getCompoundTag("Data");
++                    if (entityId == null || entityId.isBlank() || posTag == null || posTag.length() != 3) {
++                        throw new IllegalArgumentException("Failed to parse Sponge schematic: malformed BlockEntities entry");
++                    }
++                    if (payload == null) {
++                        // Sponge v2/v3 commonly stores BE fields beside Id and Pos; newer exports may wrap them in Data.
++                        payload = entity.clone();
++                        payload.remove("Id");
++                        payload.remove("Pos");
++                    }
++                    int[] pos = posTag.getValue();
++                    int x = pos[0], y = pos[1], z = pos[2];
++                    if (x < 0 || x >= wid || y < 0 || y >= hei || z < 0 || z >= len || states[x][z][y] == null) {
++                        throw new IllegalArgumentException("Failed to parse Sponge schematic: BlockEntity position is outside a placed block");
++                    }
++                    String key = x + "," + y + "," + z;
++                    if (!seen.add(key)) {
++                        throw new IllegalArgumentException("Failed to parse Sponge schematic: duplicate BlockEntity at " + key);
++                    }
++                    CompoundTag nbt = payload.clone();
++                    nbt.putString("id", entityId);
++                    nbt.putInt("x", x + offset.getX());
++                    nbt.putInt("y", y + offset.getY());
++                    nbt.putInt("z", z + offset.getZ());
++                    states[x][z][y] = platform.getWorldHandle().createBlockState(
++                        states[x][z][y].getAsString() + SNBTUtil.toSNBT(nbt));
++                }
++            }
++
+             return new SpongeStructure(states, offset, addon.key(id));
+         } catch(IOException e) {
+             throw new IllegalArgumentException("Failed to parse Sponge schematic: ", e);
+diff --git a/common/addons/structure-sponge-loader/src/test/java/com/dfsek/terra/addons/sponge/SpongeBlockEntityConversionTest.java b/common/addons/structure-sponge-loader/src/test/java/com/dfsek/terra/addons/sponge/SpongeBlockEntityConversionTest.java
+new file mode 100644
+index 000000000..b48c6ca09
+--- /dev/null
++++ b/common/addons/structure-sponge-loader/src/test/java/com/dfsek/terra/addons/sponge/SpongeBlockEntityConversionTest.java
+@@ -0,0 +1,148 @@
++package com.dfsek.terra.addons.sponge;
++
++import org.junit.jupiter.api.Test;
++
++import java.io.ByteArrayOutputStream;
++import java.lang.reflect.Field;
++import java.lang.reflect.Proxy;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.concurrent.atomic.AtomicReference;
++
++import net.querz.nbt.io.NBTSerializer;
++import net.querz.nbt.io.NamedTag;
++import net.querz.nbt.tag.ByteArrayTag;
++import net.querz.nbt.tag.CompoundTag;
++import net.querz.nbt.tag.IntArrayTag;
++import net.querz.nbt.tag.IntTag;
++import net.querz.nbt.tag.ListTag;
++import net.querz.nbt.tag.ShortTag;
++
++import com.dfsek.terra.api.Platform;
++import com.dfsek.terra.api.addon.BaseAddon;
++import com.dfsek.terra.api.block.state.BlockState;
++import com.dfsek.terra.api.handle.WorldHandle;
++import com.dfsek.terra.api.registry.key.RegistryKey;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++class SpongeBlockEntityConversionTest {
++    @Test
++    void convertPreservesEverySpongeBlockEntityPayloadOnItsBlockState() throws Exception {
++        List<String> convertedStates = new ArrayList<>();
++        AtomicReference<WorldHandle> handle = new AtomicReference<>();
++        WorldHandle worldHandle = (WorldHandle) Proxy.newProxyInstance(WorldHandle.class.getClassLoader(),
++                new Class<?>[]{WorldHandle.class}, (proxy, method, args) -> {
++                    if (!method.getName().equals("createBlockState")) return null;
++                    String serializedState = (String) args[0];
++                    convertedStates.add(serializedState);
++                    return blockState(serializedState);
++                });
++        handle.set(worldHandle);
++        Platform platform = (Platform) Proxy.newProxyInstance(Platform.class.getClassLoader(),
++                new Class<?>[]{Platform.class}, (proxy, method, args) ->
++                        method.getName().equals("getWorldHandle") ? handle.get() : null);
++        BaseAddon addon = (BaseAddon) Proxy.newProxyInstance(BaseAddon.class.getClassLoader(),
++                new Class<?>[]{BaseAddon.class}, (proxy, method, args) -> switch (method.getName()) {
++                    case "getNamespace", "getID" -> "conversion_test";
++                    case "key" -> RegistryKey.of("conversion_test", (String) args[0]);
++                    default -> null;
++                });
++
++        SpongeSchematicAddon loader = new SpongeSchematicAddon();
++        setField(loader, "platform", platform);
++        setField(loader, "addon", addon);
++
++        SpongeStructure structure = loader.convert(new java.io.ByteArrayInputStream(schematic()), "fixture");
++        Field blocksField = SpongeStructure.class.getDeclaredField("blocks");
++        blocksField.setAccessible(true);
++        BlockState[][][] blocks = (BlockState[][][]) blocksField.get(structure);
++
++        String chestState = blocks[0][0][0].getAsString();
++        String spawnerState = blocks[1][0][0].getAsString();
++        String signState = blocks[2][0][0].getAsString();
++        assertTrue(chestState.startsWith("minecraft:chest{"), chestState);
++        assertTrue(chestState.contains("id:Chest"), chestState);
++        assertTrue(chestState.contains("x:-2"), chestState);
++        assertTrue(chestState.contains("y:5"), chestState);
++        assertTrue(chestState.contains("z:7"), chestState);
++        assertTrue(chestState.contains("LootTable:" + (char) 34 + "minecraft:chests/simple_dungeon" + (char) 34), chestState);
++        assertTrue(spawnerState.startsWith("minecraft:mob_spawner{"), spawnerState);
++        assertTrue(spawnerState.contains("id:" + (char) 34 + "minecraft:mob_spawner" + (char) 34), spawnerState);
++        assertTrue(spawnerState.contains("x:-1"), spawnerState);
++        assertTrue(spawnerState.contains("y:5"), spawnerState);
++        assertTrue(spawnerState.contains("z:7"), spawnerState);
++        assertTrue(signState.startsWith("minecraft:oak_sign{"), signState);
++        assertTrue(signState.contains("id:Sign"), signState);
++        assertTrue(signState.contains("\"Text1\":hello"), signState);
++        assertTrue(signState.contains("x:0"), signState);
++        assertTrue(signState.contains("y:5"), signState);
++        assertTrue(signState.contains("z:7"), signState);
++        assertEquals("minecraft:stone", blocks[3][0][0].getAsString());
++        assertEquals(7, convertedStates.size());
++        assertEquals(RegistryKey.of("conversion_test", "fixture"), structure.getRegistryKey());
++    }
++
++    private static BlockState blockState(String value) {
++        return (BlockState) Proxy.newProxyInstance(BlockState.class.getClassLoader(),
++                new Class<?>[]{BlockState.class}, (proxy, method, args) -> switch (method.getName()) {
++                    case "getAsString" -> value;
++                    case "isAir" -> false;
++                    case "toString" -> value;
++                    default -> null;
++                });
++    }
++
++    private static byte[] schematic() throws Exception {
++        CompoundTag root = new CompoundTag();
++        root.put("Version", new IntTag(3));
++        root.put("Width", new ShortTag((short) 4));
++        root.put("Length", new ShortTag((short) 1));
++        root.put("Height", new ShortTag((short) 1));
++        root.put("Offset", new IntArrayTag(new int[]{-2, 5, 7}));
++
++        CompoundTag palette = new CompoundTag();
++        palette.putInt("minecraft:chest", 0);
++        palette.putInt("minecraft:mob_spawner", 1);
++        palette.putInt("minecraft:oak_sign", 2);
++        palette.putInt("minecraft:stone", 3);
++        root.put("Palette", palette);
++        root.put("BlockData", new ByteArrayTag(new byte[]{0, 1, 2, 3}));
++
++        ListTag<CompoundTag> blockEntities = new ListTag<>(CompoundTag.class);
++        CompoundTag chest = new CompoundTag();
++        chest.putString("Id", "Chest");
++        chest.put("Pos", new IntArrayTag(new int[]{0, 0, 0}));
++        chest.putString("LootTable", "minecraft:chests/simple_dungeon");
++        chest.putLong("LootTableSeed", 123456L);
++        chest.put("Items", new ListTag<>(CompoundTag.class));
++        blockEntities.add(chest);
++
++        CompoundTag spawner = new CompoundTag();
++        spawner.putString("Id", "minecraft:mob_spawner");
++        spawner.put("Pos", new IntArrayTag(new int[]{1, 0, 0}));
++        CompoundTag spawnData = new CompoundTag();
++        spawnData.putString("id", "minecraft:zombie");
++        spawner.put("SpawnData", spawnData);
++        blockEntities.add(spawner);
++
++        CompoundTag sign = new CompoundTag();
++        sign.putString("Id", "Sign");
++        sign.put("Pos", new IntArrayTag(new int[]{2, 0, 0}));
++        CompoundTag signData = new CompoundTag();
++        signData.putString("Text1", "hello");
++        sign.put("Data", signData);
++        blockEntities.add(sign);
++        root.put("BlockEntities", blockEntities);
++
++        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
++        new NBTSerializer(false).toStream(new NamedTag("", root), bytes);
++        return bytes.toByteArray();
++    }
++
++    private static void setField(Object target, String name, Object value) throws Exception {
++        Field field = target.getClass().getDeclaredField(name);
++        field.setAccessible(true);
++        field.set(target, value);
++    }
++}

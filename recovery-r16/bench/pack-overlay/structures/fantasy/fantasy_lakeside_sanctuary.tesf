@@ -1,0 +1,12 @@
+// R16 architectural landmark: submerged lake sanctuary with broad platform,
+// central island hall, processional causeways and four corner towers.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:prismarine_bricks",true); } }
+for (num x=-8; x <= 8; x=x+1) { for (num z=-8; z <= 8; z=z+1) { block(x,1,z,"minecraft:dark_prismarine",true); } }
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:prismarine",true); } }
+for (num y=3; y <= 12; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:prismarine_bricks",true); block(x,y,6,"minecraft:prismarine_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:prismarine_bricks",true); block(6,y,z,"minecraft:prismarine_bricks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=3; y <= 8; y=y+1) { block(x,y,6,"minecraft:air",true); } }
+for (num n=-15; n <= 15; n=n+1) { for (num w=-2; w <= 2; w=w+1) { block(w,1,n,"minecraft:prismarine",true); block(n,1,w,"minecraft:prismarine",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 18; y=y+1) { block(sx*12,y,sz*12,"minecraft:prismarine_bricks",true); } block(sx*12,19,sz*12,"minecraft:sea_lantern",true); } }

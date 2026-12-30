@@ -1,0 +1,39 @@
+mid-effect-cold 08:41:21 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_RUNNING_RECOVERY_REFUSED
+mid-effect-killed 08:41:12 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_RUNNING_DURABLE
+mid-effect-killed > NATIVE_GRAVEL_SOURCE id=1 world=world x=6 y=195 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=2 world=world x=7 y=195 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=3 world=world x=8 y=194 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=4 world=world x=8 y=194 z=7
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=5 world=world x=9 y=195 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=6 world=world x=7 y=196 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=7 world=world x=8 y=195 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=8 world=world x=8 y=195 z=7
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=9 world=world x=9 y=196 z=8
+mid-effect-killed NATIVE_GRAVEL_SOURCE id=10 world=world x=8 y=196 z=8
+mid-effect-killed 08:41:12 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_MID_EFFECT_NATIVE_ACTIVE count=10
+pending-killed 08:40:25 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_PENDING_DURABLE 0336923b5cf853f7fdec940b99f6c2e539f48173a4b1f76b007c05bc0628c897
+resumed 08:40:35 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_RUNNING_DURABLE
+resumed > NATIVE_GRAVEL_SOURCE id=1 world=world x=6 y=195 z=8
+resumed NATIVE_GRAVEL_SOURCE id=2 world=world x=7 y=195 z=8
+resumed NATIVE_GRAVEL_SOURCE id=3 world=world x=8 y=194 z=8
+resumed NATIVE_GRAVEL_SOURCE id=4 world=world x=8 y=194 z=7
+resumed NATIVE_GRAVEL_SOURCE id=5 world=world x=9 y=195 z=8
+resumed NATIVE_GRAVEL_SOURCE id=6 world=world x=7 y=196 z=8
+resumed NATIVE_GRAVEL_SOURCE id=7 world=world x=8 y=195 z=8
+resumed NATIVE_GRAVEL_SOURCE id=8 world=world x=8 y=195 z=7
+resumed NATIVE_GRAVEL_SOURCE id=9 world=world x=9 y=196 z=8
+resumed NATIVE_GRAVEL_SOURCE id=10 world=world x=8 y=196 z=8
+resumed NATIVE_GRAVEL_LANDING id=3 world=world x=8 y=191 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=4 world=world x=8 y=191 z=7 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=7 world=world x=8 y=192 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=8 world=world x=8 y=192 z=7 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=10 world=world x=8 y=193 z=8 replaced=minecraft:air
+resumed NATIVE_GRAVEL_LANDING id=1 world=world x=6 y=191 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=2 world=world x=7 y=191 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=5 world=world x=9 y=191 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=6 world=world x=7 y=192 z=8 replaced=minecraft:water
+resumed NATIVE_GRAVEL_LANDING id=9 world=world x=9 y=192 z=8 replaced=minecraft:water
+resumed 08:40:36 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_SETTLED_DURABLE 10/10 native gravel sources and destinations 05ccd5b2c249390b1b9f6998d66c8172c93b08774efdea77224298b607ac6fd1
+running-killed 08:40:55 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_RUNNING_DURABLE
+settled-cold 08:40:46 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_SETTLED_COLD_PASS 05ccd5b2c249390b1b9f6998d66c8172c93b08774efdea77224298b607ac6fd1
+uncertain-cold 08:41:04 [main] [INFO] [NativeInitialPhysicsTicketProbe]: TICKET_RUNNING_RECOVERY_REFUSED

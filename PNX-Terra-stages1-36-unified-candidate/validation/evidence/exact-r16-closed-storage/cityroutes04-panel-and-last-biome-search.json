@@ -1,0 +1,81 @@
+{
+  "cityRoutes04Tree": "0b79cf8b86edec11ef4520a8583113ccaa3719a4ce0eac59155d838d43c8c008",
+  "actualGuardRuns": [
+    {
+      "seed": 20261227,
+      "rows": 676,
+      "completed": 672,
+      "failures": [
+        {
+          "id": "fantasy_harbor_guildhall",
+          "rotation": "CW_90",
+          "origin": "[-16, 70, -16]",
+          "return": "false",
+          "guard": "OPEN",
+          "reads": "0",
+          "writes": "0",
+          "occupied_nonair": "0",
+          "actual_write_bounds": "null",
+          "failure": ""
+        },
+        {
+          "id": "fantasy_harbor_guildhall",
+          "rotation": "CW_180",
+          "origin": "[-16, 70, -16]",
+          "return": "false",
+          "guard": "OPEN",
+          "reads": "0",
+          "writes": "0",
+          "occupied_nonair": "0",
+          "actual_write_bounds": "null",
+          "failure": ""
+        },
+        {
+          "id": "fantasy_harbor_guildhall",
+          "rotation": "CCW_90",
+          "origin": "[-16, 70, -16]",
+          "return": "false",
+          "guard": "OPEN",
+          "reads": "0",
+          "writes": "0",
+          "occupied_nonair": "0",
+          "actual_write_bounds": "null",
+          "failure": ""
+        },
+        {
+          "id": "fantasy_harbor_guildhall",
+          "rotation": "NONE",
+          "origin": "[-16, 70, -16]",
+          "return": "false",
+          "guard": "OPEN",
+          "reads": "0",
+          "writes": "0",
+          "occupied_nonair": "0",
+          "actual_write_bounds": "null",
+          "failure": ""
+        }
+      ],
+      "TSVsha256": "11e45f552b619085d351109c5e22a01ed9775b88a367454c07a253cf8a66f1ca"
+    },
+    {
+      "seed": 20261228,
+      "rows": 676,
+      "completed": 676,
+      "failures": [],
+      "TSVsha256": "de02540e8764d14325942fc8332a7e158fe42526bebf62944d209a574317f7f6"
+    }
+  ],
+  "scope": "Selected origins; four harbor suitability rejections at one seed. Do not remove LAND preconditions, count an empty structure, or infer natural placement.",
+  "tidalSearch": {
+    "name": "TIDAL_GROTTO_CLIFFS",
+    "providerWorlds": "Private combined shore/river route iteration",
+    "samplerSites": 4000000,
+    "oceanBandCandidateSites": 674933,
+    "borealFiltered": 161177,
+    "maxRankedElevation": 0.363109352,
+    "actualFinalProviderQueries": 5472,
+    "tidalHits": 0,
+    "rockySeaCaves": 1295,
+    "designatedProviderWitnesses": "59/60 (30 ordinary + 29 rare), not qualitative acceptance. Finite negative search does not prove impossible."
+  }
+}

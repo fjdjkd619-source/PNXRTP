@@ -1,0 +1,11 @@
+GRANULAR_FOOTING_OBSIDIAN_BEARING_PASS mode=flat original=457470 support=0 reads=920434 total=457470 actors=10
+GRANULAR_FOOTING_OBSIDIAN_BEARING_PASS mode=dry-gap original=457470 support=5074 reads=935656 total=462544 actors=10
+GRANULAR_FOOTING_OBSIDIAN_BEARING_PASS mode=carved-rock original=457470 support=0 reads=920434 total=457470 actors=10
+GRANULAR_FOOTING_OBSIDIAN_BEARING_PASS mode=loose-powder original=457470 support=1 reads=920437 total=457471 actors=10
+GRANULAR_FOOTING_OBSIDIAN_BEARING_PASS mode=loose-sand original=457470 support=1 reads=920437 total=457471 actors=10
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=loose-water reads=1894 writes=0 baseChunks=0
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=carved-water reads=382898 writes=0 baseChunks=0
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=void reads=17 writes=0 baseChunks=0
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=slope reads=170353 writes=0 baseChunks=0
+GRANULAR_FOOTING_OBSIDIAN_BEARING_REFUSAL mode=isolated-foot reads=17 writes=0 baseChunks=0

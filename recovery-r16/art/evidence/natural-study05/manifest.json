@@ -1,0 +1,190 @@
+{
+  "scope": "separate natural draft, not accepted or integrated; geometry and water confinement only",
+  "base_tree_sha256": "c0137703b8f87ffe0780d5573cc5c364471ac697633e19dbd7dda659687c296c",
+  "candidate_tree_sha256": "54923df1b50ef97fbf72613637f20fcd77cae2a3b68a2025ac2ae0c89ccfa8b1",
+  "candidate_files": 1591,
+  "delta": [
+    "features/fantasy/elder_tree.yml",
+    "structures/fantasy/fantasy_elder_tree.tesf",
+    "structures/fantasy/fantasy_floating_island.tesf",
+    "structures/fantasy/fantasy_floating_island_giant.tesf",
+    "structures/fantasy/fantasy_floating_island_small.tesf"
+  ],
+  "structures": {
+    "fantasy_elder_tree": {
+      "bounds_nonair": [
+        -37,
+        -3,
+        -33,
+        37,
+        77,
+        38
+      ],
+      "dimensions": [
+        75,
+        81,
+        72
+      ],
+      "explicit_cells": 46323,
+      "occupied_nonair": 46323,
+      "air_clearance": 0,
+      "distinct_materials": 8,
+      "counts": {
+        "azalea_leaves": 11474,
+        "flowering_azalea_leaves": 13387,
+        "hanging_roots": 19,
+        "moss_block": 50,
+        "oak_leaves": 9835,
+        "oak_log": 11180,
+        "oak_wood": 358,
+        "rooted_dirt": 20
+      },
+      "voxel_sha256": "e70c8bed1b7f199985e245f62e3f975003cd3cb01cb6592f1efe139386f7b009",
+      "goals": [],
+      "connected_components_6": 1,
+      "largest_component": 46323,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "cuboids": 5968,
+      "script_sha256": "a71f9fbb379f15b33f22237c0535d3a5d47116999a86d2228b881e63c89cf599",
+      "maximum_origin_y": 242,
+      "world_max_y": 319
+    },
+    "fantasy_floating_island_small": {
+      "bounds_nonair": [
+        -35,
+        -42,
+        -29,
+        34,
+        25,
+        30
+      ],
+      "dimensions": [
+        70,
+        68,
+        60
+      ],
+      "explicit_cells": 101596,
+      "occupied_nonair": 101596,
+      "air_clearance": 0,
+      "distinct_materials": 15,
+      "counts": {
+        "andesite": 22887,
+        "azalea_leaves": 1039,
+        "azure_bluet": 41,
+        "calcite": 1525,
+        "clay": 1000,
+        "dirt": 8743,
+        "fern": 35,
+        "flowering_azalea_leaves": 691,
+        "grass_block": 1963,
+        "moss_block": 218,
+        "oak_leaves": 1108,
+        "oak_log": 499,
+        "stone": 40238,
+        "tuff": 21271,
+        "water": 338
+      },
+      "voxel_sha256": "c7fbd53033127bd5e84442cfa3f9d5a09f613679a59f9bca3cc6b3090b5b2bab",
+      "goals": [],
+      "connected_components_6": 1,
+      "largest_component": 101596,
+      "water_cells": 338,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "cuboids": 12015,
+      "script_sha256": "7b413049bf2fee8e809d6bdd39c6476685497592f7c6391d53e49df05adaff67",
+      "maximum_origin_y": 245,
+      "world_max_y": 270
+    },
+    "fantasy_floating_island": {
+      "bounds_nonair": [
+        -56,
+        -49,
+        -45,
+        60,
+        33,
+        48
+      ],
+      "dimensions": [
+        117,
+        83,
+        94
+      ],
+      "explicit_cells": 212040,
+      "occupied_nonair": 212040,
+      "air_clearance": 0,
+      "distinct_materials": 14,
+      "counts": {
+        "andesite": 35527,
+        "azalea_leaves": 1627,
+        "calcite": 415,
+        "clay": 1484,
+        "deepslate": 28764,
+        "dirt": 14798,
+        "flowering_azalea_leaves": 1365,
+        "grass_block": 4272,
+        "moss_block": 548,
+        "oak_leaves": 1580,
+        "oak_log": 898,
+        "stone": 85348,
+        "tuff": 34672,
+        "water": 742
+      },
+      "voxel_sha256": "85a1a23bed8639b88079258dacbfa76cdade96f2690e5dc843c08515053ae3d0",
+      "goals": [],
+      "connected_components_6": 1,
+      "largest_component": 212040,
+      "water_cells": 742,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "cuboids": 19293,
+      "script_sha256": "7995d50c3cfc2b80182098c3d688106e64cb8ec186b6e99e8e0ed8c4d7844917",
+      "maximum_origin_y": 245,
+      "world_max_y": 278
+    },
+    "fantasy_floating_island_giant": {
+      "bounds_nonair": [
+        -104,
+        -63,
+        -75,
+        102,
+        47,
+        84
+      ],
+      "dimensions": [
+        207,
+        111,
+        160
+      ],
+      "explicit_cells": 1065990,
+      "occupied_nonair": 1065990,
+      "air_clearance": 0,
+      "distinct_materials": 14,
+      "counts": {
+        "andesite": 194721,
+        "azalea_leaves": 2653,
+        "calcite": 1157,
+        "clay": 3080,
+        "deepslate": 98730,
+        "dirt": 53213,
+        "flowering_azalea_leaves": 3206,
+        "grass_block": 14460,
+        "moss_block": 3088,
+        "oak_leaves": 3163,
+        "oak_log": 1882,
+        "stone": 469007,
+        "tuff": 216090,
+        "water": 1540
+      },
+      "voxel_sha256": "2ffaecb5fac1dee25afca86c0bcd67b0143c941749110627419890f479151968",
+      "goals": [],
+      "connected_components_6": 1,
+      "largest_component": 1065990,
+      "water_cells": 1540,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "cuboids": 80069,
+      "script_sha256": "8bf32b7dc9b8f23cd0b33d9b7ad3ee860f57aa86e2b9808782d5159e3bb4928b",
+      "maximum_origin_y": 250,
+      "world_max_y": 297
+    }
+  }
+}

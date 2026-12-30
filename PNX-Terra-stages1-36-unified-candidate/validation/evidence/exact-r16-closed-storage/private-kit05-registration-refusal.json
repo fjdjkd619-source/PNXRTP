@@ -1,0 +1,71 @@
+{
+  "scope": "real archived launcher, no weakened cgroup guard; short clean-world registration preflight, not world/client acceptance",
+  "kitSha256": "9fe1b433bae30d2df8c2d3d7348b7a617ce39aeec68c24a429d113b6b36f2df7",
+  "shaCheckedMembers": 1563,
+  "coreReportedDone": true,
+  "gracefulStop": true,
+  "childExit": 0,
+  "listCommandSent": true,
+  "loopbackBound": [
+    "127.0.0.1:19132"
+  ],
+  "registryQueryResponse": [
+    "R16 structures: 1 matches; page 1/1."
+  ],
+  "registeredConfigPacks": [
+    "ConfigPack ready: id=overworld generationStages=13 dependencyReach=256"
+  ],
+  "cgroupDiagnostics": [
+    "Caused by: java.io.IOException: Container cgroup memory limit/current interface is unavailable",
+    "at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.cgroupAvailableBytes(JournalHeapBudget.java:185)"
+  ],
+  "reportedErrorLines": 1,
+  "fatalGenerationFailureObserved": true,
+  "authDiscoveryOffline": true,
+  "normalTwoPlayerGate": "NOT_RUN",
+  "startupAcceptableOnlyAsComponent": true,
+  "rolledBackTerrainTargets": [
+    "0, 0"
+  ],
+  "normalGenerationPassed": false,
+  "verdict": "WORLD_GENERATION_REFUSED",
+  "preflightExit": 1,
+  "members": 1564,
+  "sizeBytes": 113575763,
+  "configPackTree": "6c622a74684d409c5c74ab5bc905cc6f7ed1487fcc46d4e8641d90532b26c3b1",
+  "coreSha256": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+  "adapterSha256": "2db9c0c7be74c94714ea9a5df2ae27c7bfa98d1eb424d6c52e16e64cf8a08c34",
+  "worldsIncluded": "only empty world generators config; no user/player data",
+  "contentAccess": "owner-only archive; no private pack or third-party assets published here",
+  "rawClosedControlledBedFixture": "RAW BED STORAGE PASS WAL frames=9 acks=6 physicalCells=3808 rawBedActors=20 actorKeys=4 typedRed=20 not reconstructed from blocks",
+  "stateRegistryTest": "661 inventory states, 8 brush-progress round trips, 192 multiface round trips, registered defaults and rejection controls: PASS",
+  "bedFixture": {
+    "core": "85b7aaaae54c35804ec39d04bd978e0f1eb95d8fefbfb6c61743aa2962bcf496",
+    "adapter": "2db9c0c7be74c94714ea9a5df2ae27c7bfa98d1eb424d6c52e16e64cf8a08c34",
+    "packTree": "6c622a74684d409c5c74ab5bc905cc6f7ed1487fcc46d4e8641d90532b26c3b1",
+    "scope": "new flat disposable world, no client, one selected structure, not collision/host acceptance",
+    "phases": [
+      {
+        "phase": "write",
+        "pass_": true,
+        "receipt": [
+          "NATIVE_BED_FIXTURE_PASS phase=write writes=3808 acks=6 redTiles=20 pairs=10 crossChunkPairs=2 color=14 liveClients=0"
+        ],
+        "walSHA256": "67e0df103ea5bd1f22e7fd185dda7aeb9fe22046b57d5acd4aeae6a9e34f4e58",
+        "stopped": true,
+        "exit": 0
+      },
+      {
+        "phase": "verify",
+        "pass_": true,
+        "receipt": [
+          "NATIVE_BED_FIXTURE_PASS phase=verify writes=3808 acks=6 redTiles=20 pairs=10 crossChunkPairs=2 color=14 liveClients=0"
+        ],
+        "walSHA256": "67e0df103ea5bd1f22e7fd185dda7aeb9fe22046b57d5acd4aeae6a9e34f4e58",
+        "stopped": true,
+        "exit": 0
+      }
+    ]
+  },
+  "scopedConclusion": "Functional matched-asset proofs are separate from archive default terrain: on this cloud clean unpack default mem/cgroup admission refused. The short probe cannot certify a playable world even in the absence of a rollback. No duration, crash, performance or player acceptance on Nexuz."
+}

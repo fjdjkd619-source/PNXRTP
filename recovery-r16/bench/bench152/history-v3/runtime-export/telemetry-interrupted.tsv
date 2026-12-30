@@ -1,0 +1,5 @@
+1798421744076	HEADER	event	data
+1798421744125	metrics	generating=true pending=0 attempts=0 accepted=0 finished=0 rejected=0 ring=0 side=0 offset=0
+1798421745130	submit	0	0	GenerationCursor[ring=0, side=0, offset=0]
+1798421745131	metrics	generating=true pending=1 attempts=1 accepted=1 finished=0 rejected=0 ring=1 side=0 offset=0
+1798421745223	metrics	generating=false pending=1 attempts=1 accepted=1 finished=0 rejected=0 ring=1 side=0 offset=0

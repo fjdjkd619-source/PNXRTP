@@ -1,0 +1,3 @@
+# Preserve exact accepted pack bytes, including historical final blank lines.
+pack-overlay/** -text whitespace=-blank-at-eof
+runtime.patch -text

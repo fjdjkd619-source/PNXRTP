@@ -1,0 +1,20 @@
+# This file contains core configuration options for Terra
+#
+# Config packs are loaded from the plugin's packs directory.
+# Runtime addons are still dumped from the pinned resources manifest. The
+# candidate manifest omits Terra's bundled example pack because it duplicates
+# the OVERWORLD identifier supplied by PNXRTP's migrated pack.
+
+debug:
+  commands: false
+  log: false
+  profiler: false
+  script: false
+dump-default: true
+biome-search-resolution: 4
+cache:
+  structure: 32
+  sampler: 128
+  biome-provider: 32
+script:
+  max-recursion: 1000

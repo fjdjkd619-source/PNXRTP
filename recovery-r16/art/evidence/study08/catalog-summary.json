@@ -1,0 +1,11 @@
+{
+  "scope": "exact generated integrated catalog and source inventory",
+  "catalog_sha256": "315bfa97749334c6a188b038117c50ec0acfc80a679f82bde2cad2329c41f491",
+  "profiles": 391,
+  "static": 276,
+  "runtime_bounded": 115,
+  "exact_material_states": 650,
+  "exact_state_set_sha256": "0f3a8fcf41ebc476dd86f42bdc547541044fc8ac0a75fe441fddd616e5a9c0d9",
+  "native_reverse_states": 658,
+  "tree_sha256": "d4607f34ccc5cfb75152c027779505e995041294d6f68ea29911fd175acdd9d0"
+}

@@ -1,0 +1,822 @@
+{
+  "fantasy_star_dome": {
+    "flat_walkable_cells": 9344,
+    "reachable_from_entry": 6342,
+    "goals": [
+      {
+        "label": "north approach",
+        "position": [
+          0,
+          4,
+          -30
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "south approach",
+        "position": [
+          0,
+          4,
+          30
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west approach",
+        "position": [
+          -30,
+          4,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east approach",
+        "position": [
+          30,
+          4,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "orrery aisle",
+        "position": [
+          0,
+          4,
+          7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "upper observatory gallery",
+        "position": [
+          0,
+          14,
+          16
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_astral_gate": {
+    "flat_walkable_cells": 7595,
+    "reachable_from_entry": 5413,
+    "goals": [
+      {
+        "label": "processional entrance",
+        "position": [
+          0,
+          2,
+          -27
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "portal passage",
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "sanctuary forecourt",
+        "position": [
+          0,
+          2,
+          12
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "left pool court",
+        "position": [
+          -26,
+          2,
+          -12
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "right pool court",
+        "position": [
+          26,
+          2,
+          -12
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "altar aisle",
+        "position": [
+          0,
+          4,
+          17
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "upper connecting gallery",
+        "position": [
+          0,
+          35,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_ancient_sanctuary": {
+    "flat_walkable_cells": 5833,
+    "reachable_from_entry": 3828,
+    "goals": [
+      {
+        "label": "front avenue",
+        "position": [
+          0,
+          3,
+          -26
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "nave entrance",
+        "position": [
+          0,
+          4,
+          -12
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "nave centre",
+        "position": [
+          0,
+          4,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "altar",
+        "position": [
+          0,
+          4,
+          7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west cloister",
+        "position": [
+          -18,
+          3,
+          -7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east cloister",
+        "position": [
+          18,
+          3,
+          7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "rear garden",
+        "position": [
+          0,
+          3,
+          23
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west transept",
+        "position": [
+          -18,
+          4,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east transept",
+        "position": [
+          18,
+          4,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_ancient_city": {
+    "flat_walkable_cells": 48627,
+    "reachable_from_entry": 28999,
+    "goals": [
+      {
+        "label": "south gate",
+        "position": [
+          0,
+          2,
+          80
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "north gate",
+        "position": [
+          0,
+          2,
+          -80
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west gate",
+        "position": [
+          -80,
+          2,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east gate",
+        "position": [
+          80,
+          2,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west market",
+        "position": [
+          -38,
+          2,
+          -20
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east archive",
+        "position": [
+          38,
+          2,
+          -18
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "south inn district",
+        "position": [
+          -19,
+          2,
+          38
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "palace forecourt",
+        "position": [
+          0,
+          2,
+          -11
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "palace entrance",
+        "position": [
+          0,
+          5,
+          -24
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "palace hall",
+        "position": [
+          0,
+          5,
+          -51
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "palace upper hall",
+        "position": [
+          0,
+          16,
+          -56
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_ashen_sky_observatory": {
+    "flat_walkable_cells": 17601,
+    "reachable_from_entry": 11760,
+    "goals": [
+      {
+        "label": "north approach",
+        "position": [
+          0,
+          3,
+          -37
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "south approach",
+        "position": [
+          0,
+          3,
+          37
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east approach",
+        "position": [
+          37,
+          3,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west approach",
+        "position": [
+          -37,
+          3,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "central shaft",
+        "position": [
+          0,
+          3,
+          -5
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "first ring walk",
+        "position": [
+          20,
+          19,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "second ring walk",
+        "position": [
+          20,
+          37,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "third ring walk",
+        "position": [
+          20,
+          55,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "instrument balcony",
+        "position": [
+          0,
+          68,
+          8
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_cliffside_library": {
+    "flat_walkable_cells": 6498,
+    "reachable_from_entry": 4734,
+    "goals": [
+      {
+        "label": "terrace entry",
+        "position": [
+          0,
+          2,
+          18
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west book aisle",
+        "position": [
+          -12,
+          2,
+          -5
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east book aisle",
+        "position": [
+          12,
+          2,
+          5
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "second floor",
+        "position": [
+          4,
+          14,
+          -7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "second balcony",
+        "position": [
+          4,
+          14,
+          15
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "upper reading room",
+        "position": [
+          7,
+          27,
+          2
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "upper lookout",
+        "position": [
+          7,
+          27,
+          13
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_aspen_moot_hall": {
+    "flat_walkable_cells": 3762,
+    "reachable_from_entry": 2192,
+    "goals": [
+      {
+        "label": "west entrance",
+        "position": [
+          -23,
+          2,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east entrance",
+        "position": [
+          23,
+          2,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "hearth aisle",
+        "position": [
+          0,
+          2,
+          6
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "council",
+        "position": [
+          15,
+          3,
+          6
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "loft",
+        "position": [
+          -16,
+          10,
+          -6
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "north porch",
+        "position": [
+          -23,
+          2,
+          4
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_aqueduct": {
+    "flat_walkable_cells": 5419,
+    "reachable_from_entry": 3635,
+    "goals": [
+      {
+        "label": "west base",
+        "position": [
+          -60,
+          1,
+          -7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "lower inspection path",
+        "position": [
+          0,
+          1,
+          -8
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east base",
+        "position": [
+          60,
+          1,
+          -7
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west stair landing",
+        "position": [
+          -60,
+          28,
+          -3
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "ridge walk",
+        "position": [
+          0,
+          28,
+          -5
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east ridge",
+        "position": [
+          55,
+          28,
+          -5
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_sky_burial": {
+    "flat_walkable_cells": 6546,
+    "reachable_from_entry": 5944,
+    "goals": [
+      {
+        "label": "south court",
+        "position": [
+          0,
+          1,
+          33
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east terrace",
+        "position": [
+          18,
+          6,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west terrace",
+        "position": [
+          -18,
+          6,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "upper memorial",
+        "position": [
+          0,
+          6,
+          -12
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "crypt lower landing",
+        "position": [
+          0,
+          -16,
+          6
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "west burial chamber",
+        "position": [
+          -12,
+          -16,
+          -13
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "east burial chamber",
+        "position": [
+          12,
+          -16,
+          13
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  },
+  "fantasy_silk_prison": {
+    "flat_walkable_cells": 6885,
+    "reachable_from_entry": 6019,
+    "goals": [
+      {
+        "label": "entry",
+        "position": [
+          0,
+          1,
+          -16
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "first lower floor",
+        "position": [
+          -4,
+          -9,
+          -3
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "first cell wing",
+        "position": [
+          -18,
+          -9,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "lower level",
+        "position": [
+          16,
+          -18,
+          5
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "lower west corridor",
+        "position": [
+          -12,
+          -18,
+          0
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "ritual chamber",
+        "position": [
+          -19,
+          -18,
+          2
+        ],
+        "walkable": true,
+        "reachable": true
+      },
+      {
+        "label": "escape passage",
+        "position": [
+          17,
+          -18,
+          -25
+        ],
+        "walkable": true,
+        "reachable": true
+      }
+    ],
+    "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+  }
+}

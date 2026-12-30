@@ -1,0 +1,277 @@
+name: PNXRTP full upstream test report
+# Non-blocking full Gradle test report for the pinned upstream repositories.
+
+on:
+  push:
+    branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER.md
+  pull_request:
+    branches: [pnx-terra-standalone-integration]
+    paths-ignore:
+      - PROJECT_EXECUTION_LEDGER.md
+  workflow_dispatch:
+
+concurrency:
+  group: pnx-terra-full-test-report
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-full-report:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/pnx-terra-standalone-integration'
+    name: test-full-report
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout workflow-trigger candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          fetch-depth: 0
+
+      - name: Checkout verified standalone PowerNukkitX Core baseline
+        uses: actions/checkout@v4
+        with:
+          repository: fjdjkd619-source/PNXRTP
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+
+      - name: Checkout pinned Terra 6.6.1
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/Terra
+          ref: 016961c19c41c2501737599175937ae40699beb1
+          path: terra
+
+      - name: Normalize CodeMC Maven repository hostname
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Terra resolves buildSrc dependencies before evaluating project repositories.
+          # Therefore both repository declarations must use the live repo.codemc.io host.
+          DEPENDENCY_CONFIGS=(
+            "terra/buildSrc/src/main/kotlin/DependencyConfig.kt"
+            "terra/buildSrc/build.gradle.kts"
+          )
+          for config in "${DEPENDENCY_CONFIGS[@]}"; do
+            test -f "$config"
+            sed -i 's#https://repo.codemc.org/repository/maven-public#https://repo.codemc.io/repository/maven-public#g' "$config"
+            grep -Fq 'https://repo.codemc.io/repository/maven-public' "$config"
+            if grep -Fq 'repo.codemc.org' "$config"; then
+              echo "Stale CodeMC hostname remains in $config" >&2
+              exit 1
+            fi
+            # These are CI-only changes to pinned upstream sources, not candidate patches.
+            git -C terra update-index --assume-unchanged "${config#terra/}"
+          done
+          test -z "$(git -C terra status --porcelain)"
+      - name: Checkout pinned PNX-Terra adapter
+        uses: actions/checkout@v4
+        with:
+          repository: PowerNukkitX-Bundle/PNX-Terra
+          ref: 74318b4a1eae95322550f12d5eb8a76d92a93731
+          path: adapter
+
+      - name: Checkout pinned TerraOverworldConfig
+        uses: actions/checkout@v4
+        with:
+          repository: PolyhedralDev/TerraOverworldConfig
+          ref: 445848bc9f9f28fab1d760f01f9a552d93944681
+          path: terra-config
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Java 21 for Terra and adapter Gradle wrappers
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure Gradle dependency cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Diagnose PNX baseline BlockEntityPickNbtTest before overlays
+        id: pnx-baseline-pick-nbt
+        shell: bash
+        run: |
+          set -uo pipefail
+          set +e
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+          (
+            export JAVA_HOME="$JAVA_HOME_25_X64"
+            export PATH="$JAVA_HOME/bin:$PATH"
+            cd "$GITHUB_WORKSPACE/pnx"
+            ./gradlew --no-build-cache --max-workers=1 test \
+              --tests org.powernukkitx.blockentity.BlockEntityPickNbtTest --stacktrace
+          ) 2>&1 | tee "$REPORT_DIR/pnx-baseline-pick-nbt.log"
+          status=${PIPESTATUS[0]}
+          printf '%s\n' "$status" > "$REPORT_DIR/pnx-baseline-pick-nbt.exit"
+          echo "PNX_BASELINE_PICK_NBT_STATUS=$status" >> "$GITHUB_ENV"
+          # Diagnostic control only: preserve the baseline outcome without masking
+          # or changing the result of the later full upstream test suite.
+          exit 0
+
+      - name: Apply R5 continental rebalance, biome-scoped fantasy features and bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          python3 -m pip install --user --disable-pip-version-check PyYAML
+          python3 "$CANDIDATE/validation/migrate-terra-661-configpack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --report "$RUNNER_TEMP/terra-r4-migration.json" \
+            | tee "$RUNNER_TEMP/terra-r4-migration.log"
+          bash "$CANDIDATE/content-pack/apply-fantasy-pack.sh" --terra-config "$GITHUB_WORKSPACE/terra-config"
+          python3 - "$GITHUB_WORKSPACE/terra-config" <<'PY'
+          import sys, yaml
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          for rel in ("pack.yml","meta.yml","customization.yml","biomes/abstract/base.yml"):
+              with (root/rel).open(encoding="utf-8") as f: yaml.safe_load(f)
+          print("R4_TERRA_CONFIG_YAML=PASS")
+          PY
+          python3 "$CANDIDATE/validation/audit-terra-pack.py" \
+            --root "$GITHUB_WORKSPACE/terra-config" \
+            --expected-head 445848bc9f9f28fab1d760f01f9a552d93944681 \
+            --pnx-root "$GITHUB_WORKSPACE/pnx" \
+            --pnx-expected-head 94366754702c88cdeea4a2f6316a6785c1099251 \
+            --output "$RUNNER_TEMP/terra-configpack-inventory.json"
+          python3 "$CANDIDATE/tools/generate_bounds_profiles.py" \
+            --inventory "$RUNNER_TEMP/terra-configpack-inventory.json" \
+            --source-root "$GITHUB_WORKSPACE/terra-config" \
+            --minimum-roots 228 \
+            --output "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            | tee "$RUNNER_TEMP/bounds-profile-summary.json"
+          install -D "$RUNNER_TEMP/OrigenBoundsCatalog.java" \
+            "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
+          bash "$CANDIDATE/apply-stages1-48.sh" \
+            --standalone-core \
+            --pnx "$GITHUB_WORKSPACE/pnx" \
+            --terra "$GITHUB_WORKSPACE/terra" \
+            --adapter "$GITHUB_WORKSPACE/adapter" \
+            --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
+
+      - name: Compile and package Terra, PNX and adapter
+        id: upstream-build
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3; do
+            bash candidate/PNX-Terra-stages1-36-unified-candidate/validation/verify-standalone-core-build.sh \
+              --pnx "$GITHUB_WORKSPACE/pnx" \
+              --terra "$GITHUB_WORKSPACE/terra" \
+              --adapter "$GITHUB_WORKSPACE/adapter" 2>&1 | tee "$RUNNER_TEMP/upstream-build-$attempt.log"
+            result=${PIPESTATUS[0]}
+            if [[ "$result" -eq 0 ]]; then exit 0; fi
+            if ! grep -Eqi '429|Too Many Requests|502 Bad Gateway|503 Service Unavailable|504 Gateway Time-out' "$RUNNER_TEMP/upstream-build-$attempt.log"; then
+              exit "$result"
+            fi
+            if [[ "$attempt" -lt 3 ]]; then sleep $((attempt * 30)); fi
+          done
+          exit 1
+
+      - name: Run full Gradle test suites in all upstream checkouts
+        id: full_tests
+        if: steps.upstream-build.outcome == 'success'
+        shell: bash
+        run: |
+          set +e
+          set -o pipefail
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+
+          (cd "$GITHUB_WORKSPACE/terra" && JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/terra-test.log"
+          terra_status=${PIPESTATUS[0]}
+
+          (cd "$GITHUB_WORKSPACE/pnx" && JAVA_HOME="$JAVA_HOME_25_X64" PATH="$JAVA_HOME_25_X64/bin:$PATH" ./gradlew --no-build-cache --max-workers=2 test --stacktrace) 2>&1 | tee "$REPORT_DIR/pnx-test.log"
+          pnx_status=${PIPESTATUS[0]}
+
+          (
+            export JAVA_HOME="$JAVA_HOME_25_X64"
+            export PATH="$JAVA_HOME/bin:$PATH"
+            cd "$GITHUB_WORKSPACE/adapter"
+            "$GITHUB_WORKSPACE/pnx/gradlew" -p "$GITHUB_WORKSPACE/adapter" --no-build-cache --max-workers=2 testClasses -PpnxJar="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" --stacktrace
+          ) 2>&1 | tee "$REPORT_DIR/adapter-test-compile.log"
+          adapter_compile_status=${PIPESTATUS[0]}
+          if [[ "$adapter_compile_status" -eq 0 ]]; then
+            (
+              export JAVA_HOME="$JAVA_HOME_25_X64"
+              export PATH="$JAVA_HOME/bin:$PATH"
+              TERRA_JAR="$(find "$GITHUB_WORKSPACE/terra/platforms/bukkit/common/build/libs" -maxdepth 1 -type f -name '*shaded.jar' -print -quit)"
+              bash "$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-adapter-main-tests.sh" "$GITHUB_WORKSPACE/adapter" "$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar" "$TERRA_JAR"
+            ) 2>&1 | tee "$REPORT_DIR/adapter-main-tests.log"
+            adapter_status=${PIPESTATUS[0]}
+          else
+            adapter_status=$adapter_compile_status
+          fi
+
+          baseline_pick_nbt=not-run
+          if [[ -f "$REPORT_DIR/pnx-baseline-pick-nbt.exit" ]]; then
+            baseline_pick_nbt="$(cat "$REPORT_DIR/pnx-baseline-pick-nbt.exit")"
+          fi
+          printf 'terra=%s\npnx=%s\nadapter=%s\npnx_baseline_pick_nbt=%s\n' \
+            "$terra_status" "$pnx_status" "$adapter_status" "$baseline_pick_nbt" > "$REPORT_DIR/test-exit-codes.txt"
+          if [[ "$terra_status" -ne 0 || "$pnx_status" -ne 0 || "$adapter_status" -ne 0 ]]; then
+            exit 1
+          fi
+
+      - name: Write full-test evidence status
+        if: always()
+        shell: bash
+        env:
+          UPSTREAM_BUILD_OUTCOME: ${{ steps.upstream-build.outcome }}
+          FULL_TESTS_OUTCOME: ${{ steps.full_tests.outcome }}
+        run: |
+          set -euo pipefail
+          REPORT_DIR="$RUNNER_TEMP/full-test-report"
+          mkdir -p "$REPORT_DIR"
+          TERRA_STATUS=not-run
+          PNX_STATUS=not-run
+          ADAPTER_STATUS=not-run
+          PNX_BASELINE_PICK_NBT_STATUS=not-run
+          if [[ -f "$REPORT_DIR/test-exit-codes.txt" ]]; then
+            while IFS='=' read -r key value; do
+              case "$key" in
+                terra) TERRA_STATUS="$value" ;;
+                pnx) PNX_STATUS="$value" ;;
+                adapter) ADAPTER_STATUS="$value" ;;
+                pnx_baseline_pick_nbt) PNX_BASELINE_PICK_NBT_STATUS="$value" ;;
+              esac
+            done < "$REPORT_DIR/test-exit-codes.txt"
+          else
+            echo "terra=not-run" > "$REPORT_DIR/test-exit-codes.txt"
+            echo "pnx=not-run" >> "$REPORT_DIR/test-exit-codes.txt"
+            echo "adapter=not-run" >> "$REPORT_DIR/test-exit-codes.txt"
+          fi
+          cat > "$REPORT_DIR/test-full-report-status.md" <<EOF
+          # PNXRTP full-test report
+
+          - Branch checked out: pnx-terra-standalone-integration
+          - Upstream preparation and packaging: ${UPSTREAM_BUILD_OUTCOME:-not-run}
+          - Full upstream test step: ${FULL_TESTS_OUTCOME:-not-run}
+          - Terra Gradle test exit code: ${TERRA_STATUS}
+          - PNX Gradle test exit code after candidate overlays: ${PNX_STATUS}
+          - PNX baseline BlockEntityPickNbtTest exit code before overlays: ${PNX_BASELINE_PICK_NBT_STATUS}
+          - Adapter testClasses compile exit code and main-based harness result: ${ADAPTER_STATUS}
+          - Adapter tests are executed by run-adapter-main-tests.sh; every adapter *Test.java must expose a public static main method.
+          - The status report contains no executable shell snippets; test results come only from test-exit-codes.txt.
+          - Blocking: job result reflects actual test outcomes; test-discovery failures are not suppressed.
+          EOF
+
+      - name: Upload full-test logs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnx-terra-integration-full-test-report
+          path: ${{ runner.temp }}/full-test-report/
+          if-no-files-found: error
+          retention-days: 14

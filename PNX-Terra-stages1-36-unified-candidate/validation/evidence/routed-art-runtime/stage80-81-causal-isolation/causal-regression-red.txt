@@ -1,0 +1,4 @@
+>   11:51:42 [main] [ERROR] [NativeFencedInitialPhysicsGroupProbe]: PRIVATE_GROUP_PROBE_FAILURE
+java.lang.AssertionError: native gravity did not settle: landed=4 actors=0 drained=true
+	at org.powernukkitx.terra.validation.NativeFencedInitialPhysicsGroupProbe.must(NativeFencedInitialPhysicsGroupProbe.java:58)
+	at org.powernukkitx.terra.validation.NativeFencedInitialPhysicsGroupProbe.observe(NativeFencedInitialPhysicsGroupProbe.java:290)

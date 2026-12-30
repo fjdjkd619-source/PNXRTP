@@ -1,0 +1,27 @@
+{
+  "base": "61de0da5f65cbcf3372a86c390fa74db4748e9185c2be285c8df2bc34c737d3c",
+  "candidate": "711c25fe355880dfbda347c285dc0751b8a0ae5f6078c55c99b9a8b4008cafa9",
+  "candidate_files": 1591,
+  "root": "fantasy_dragon_roost",
+  "authored_cells": 404276,
+  "base_columns": 10622,
+  "groups": 786,
+  "exact_single_columns": 581,
+  "candidate_pads": 1773,
+  "max_connected_slab_path": 12,
+  "max_support_depth": 12,
+  "max_selected_pad_columns": 1401,
+  "bounds": [
+    -93,
+    -26,
+    -80,
+    93,
+    96,
+    78
+  ],
+  "outer_write_max_z": 89,
+  "outer_read_max_z": 90,
+  "diagnostic_max_writes": 421983,
+  "diagnostic_max_reads": 930030,
+  "script_sha256": "128a5dbfe3b4dc8e55aec53a59ae3c4ac6b64400b615526f3122d1aa72466f33"
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "Private tagged recovery input; verified compile/registration not live structure acceptance.",
+  "composition": {
+    "feature_roots": 391,
+    "profiles_generated": 391,
+    "static_profiles": 274,
+    "runtime_bounded_profiles": 117,
+    "yaml_static_profiles": 24,
+    "unverified_deny_all_profiles": 0,
+    "yaml_definitions_parsed": 28,
+    "yaml_parse_errors": 0,
+    "materialRepairs": [
+      {
+        "id": "fantasy_termite_cathedral",
+        "originalBlob": "82071bdf1aea68664352b5e168f512803c6b8b93",
+        "newBlob": "6ddb39402533391e74e4191239c2de74018e3c9b",
+        "replacements": 1,
+        "reason": "Unregistered carved mud brick on 7x7 sanctuary floor; use existing registered carved warm sandstone, not air. No coordinates or distribution changed."
+      }
+    ],
+    "extraScopedProofEnabled": true,
+    "baseTree": "8c5ba0a2dc72a7b1e5078095abf6d5372678b4a78e56437c37e231ed48501e06",
+    "candidateTree": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+    "privateGitCommit": "44acd2934ee3543b63805b70124fcc678bbf3204",
+    "changedPrivateScripts": 165,
+    "pairedPrivateFeatures": 141,
+    "phoneBiomeCorrectionsRetained": 20,
+    "catalogSHA256": "082ba38bb801d6c0da778a2f55664f90018b7741ad03934d2b6308cb0cffa70f",
+    "selectionQualityAccepted": 0,
+    "narrowedReachCertified": false,
+    "scope": "Private composition and static catalog; compile, live placement, distribution, collisions, durability, performance and quality remain separate gates.",
+    "originalAuthoredReplacements": [
+      {
+        "id": "fantasy_spring_bathhouse",
+        "previousPrivateBlob": "136e2f176041d2b8e5b6c0a461ca5b159626d837",
+        "newOriginalBlob": "0ef7c6bbf823f0ea5e64b78edc892eadaaaa91db",
+        "source": "tools/original-content/spring_bathhouse.py",
+        "reason": "Two rich baths produced identical normalized block geometry. Retain the old mosaic bath; introduce this independent accessible thermal hospice with unflooded boiler, outdoor plunge and covered bath hall."
+      }
+    ],
+    "selectedHistoricalRoots": 166,
+    "priorToRouteEdits": "6a95527657ed73620ef144807eebc0f919931dd8dd624a733ddcaeb9c332f73f",
+    "extraTwoVerifiedRouteResources": {
+      "biome-distribution/stages/climate/elevation.yml": "9628392acef5b7bc256119fd91730a9b805ec4cbcee052056ba11bb1f737f21a",
+      "biome-distribution/stages/add_islands.yml": "99d693865f9662f7e47b0e4b360c83c9c9be3f680d6e792f2d60000a49961e9f"
+    }
+  },
+  "providerDependencyParity": {
+    "base": "6a95527657ed73620ef144807eebc0f919931dd8dd624a733ddcaeb9c332f73f",
+    "validatedRouteSource": "ce2143d0925acd653c5c6a4b5d9dea5bf4c0de965b9a9751681342551adaa0ce",
+    "result": "c84ffd1964fc87aed9a842065dcbfafd1878b686df0572283e289dfc502cf95a",
+    "unchanged": 1543,
+    "unchangedBiomeDefinitionFiles": 384,
+    "providerDependenciesIdenticalAfterEdits": 420,
+    "routeHashes": {
+      "biome-distribution/stages/climate/elevation.yml": "9628392acef5b7bc256119fd91730a9b805ec4cbcee052056ba11bb1f737f21a",
+      "biome-distribution/stages/add_islands.yml": "99d693865f9662f7e47b0e4b360c83c9c9be3f680d6e792f2d60000a49961e9f"
+    },
+    "previousPhysicalReachNotTransferred": true
+  },
+  "matchedAdapter": "ee3f3d4ee32c4ae8436f9d74cb1376f8dcd4dbfae2b7274d89824a45b6f3737e",
+  "blockRegistryResult": "653 inventory states, 8 brush-progress round trips, 192 multiface round trips, registered defaults and rejection controls: PASS",
+  "actualFullRegistration": "FULL RICH REGISTRIES PASS structures=169 targetBiomes=60 featureStages=13 writeReach=256; no eligibility or render claim",
+  "retainedPhoneFallback": {
+    "fantasy_bandit_den": "Historical layout includes lone Java red bed; matched Bedrock pair and red color block entity not established. Do not silently substitute AIR or white.",
+    "fantasy_floating_island": "Medium historical candidate not admitted by static bounds engine; patched canopy tested in isolation, not a proof of maximum transaction across all RNG/samplers. Original phone variant remains.",
+    "fantasy_dragon_roost": "Historical radial script not admitted by static bounds engine; do not lower loops or bypass admission."
+  },
+  "architectureAccepted": 0,
+  "biomesAccepted": 0,
+  "oldPackCertificateTransferred": false
+}

@@ -1,0 +1,6 @@
+group-fenced-inspect-held child_exit=0 seconds=7.23
+group-mid-effect child_exit=137 seconds=9.03
+group-fenced-inspect-held child_exit=0 seconds=7.18
+group-fenced-pending child_exit=137 seconds=8.28
+group-inspect child_exit=0 seconds=10.81
+group-fenced-continuous child_exit=137 seconds=13.31

@@ -1,0 +1,79 @@
+{
+  "functionalCold": {
+    "result": "FUNCTIONAL_ONLY_PASS",
+    "test_scope": "test-only-exact-write-envelope-diagnostic",
+    "target_host_verified": false,
+    "persistence_deadline_seconds": 420,
+    "persistence_deadline_missed": false,
+    "generator": "terra",
+    "seed": 20261227,
+    "default_world_attached": true,
+    "continental_biome_sample": {
+      "land_percent": 66.8,
+      "minimum_accepted_land_percent": 55.0,
+      "fantasy_biome_sample_count": 5,
+      "biome_provider_sample_passed": true,
+      "terrain_column_blocks_validated": false,
+      "scope_note": "biome-provider sampling only; actual generated blocks are reported separately below",
+      "method": "256 biome-provider samples at Y=64 over a 32768x32768 block grid"
+    },
+    "generated_terrain_column_sample": {
+      "chunks": 5,
+      "columns": 1280,
+      "land_columns": 1280,
+      "ocean_columns": 0,
+      "land_percent": 100.0,
+      "terrain_column_blocks_sampled": true,
+      "world_scale_representative": false,
+      "method": "topmost non-air block in generated spawn-neighborhood chunks"
+    },
+    "successfully_populated_chunks_required": 5,
+    "feature_stage_execution_observed": true,
+    "generation_diagnostic_count": 0,
+    "generation_diagnostics_logged": false,
+    "placement_count_scope": "All committed non-empty placement transactions, including ores and flora; not distinct architectural structures",
+    "committed_structure_placement_count": 99361,
+    "structure_placement_log_observed": true,
+    "cross_chunk_targets_durably_persisted": 5,
+    "offline_wal_leveldb_checked": true,
+    "script_files_present_in_pack": 169,
+    "script_load_errors_observed": false,
+    "script_execution_scope": "runtime log contains no observed TerraScript load errors; successful parsing and execution of every script are not independently instrumented",
+    "fantasy_feature_definitions_wired": 169,
+    "fantasy_biome_definitions_wired": 199,
+    "surface_biome_definitions_wired": null,
+    "fantasy_structure_scripts_loaded_in_pack": 169,
+    "runtime_scope": "Terra terrain and ConfigPack population pipeline executed; this smoke does not claim a rare structure was physically placed in the small spawn sample."
+  },
+  "runnerExit": 0,
+  "childExit": 0,
+  "immutableBaseline": {
+    "source": "a66643c17d56afca55b4ae319c6bc4bcdaa4d25e",
+    "buildScope": "fixed packaged lifecycle/guards, not the later registry adapter d8ed9b",
+    "startUTC": "03:41:05",
+    "fiveDurableTestBeganUTC": "03:41:25",
+    "fivePersistedUTC": "03:45:38",
+    "targetSeconds": 253,
+    "endedUTC": "03:45:41",
+    "stableBaseReads": false
+  },
+  "faultPrefixScope": "Exact source WAL 15ca7eba…; first 1024 complete v4 frames and portions of frame 1025. No source modification. Not simulated hardware power loss or LevelDB midwrite.",
+  "faultChecks": {
+    "clean": [
+      "PASS retained=349372 events=1024 sequence=1024 tornBytes=0 recoveryMillis=3338",
+      "JFR FileForce derived=4110 other=1 summedMillis=2565"
+    ],
+    "three-magic-bytes": [
+      "PASS retained=349372 events=1024 sequence=1024 tornBytes=3 recoveryMillis=3424"
+    ],
+    "torn-payload": [
+      "PASS retained=349372 events=1024 sequence=1024 tornBytes=122 recoveryMillis=3287"
+    ],
+    "torn-checksum": [
+      "PASS retained=349372 events=1024 sequence=1024 tornBytes=243 recoveryMillis=3324"
+    ],
+    "complete-interior-crc": [
+      "PASS interior CRC corruption rejected without mutating WAL"
+    ]
+  }
+}

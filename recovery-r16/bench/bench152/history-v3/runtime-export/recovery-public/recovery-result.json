@@ -1,0 +1,53 @@
+{
+  "public_constructor_recovery_passed": true,
+  "synthetic_self_test": false,
+  "command": [
+    "/workspace/jdk/bin/java",
+    "-Xmx8g",
+    "-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true",
+    "-cp",
+    "/workspace/bench152/history-v3/recovery-classes:/workspace/bench152/history-v3/PNX-Terra-1.0.0-BENCH-ONLY-PAGED-V3.jar:/workspace/srv152history3/powernukkitx.jar",
+    "org.powernukkitx.terra.crosschunk.journal.RecoveryPublic",
+    "/workspace/history3-recovery-copy/journal.wal",
+    "/workspace/bench152/history-v3/journal-proof-before.properties",
+    "/workspace/bench152/history-v3/known-placement.checkpoint",
+    "/workspace/bench152/history-v3/recovery-public"
+  ],
+  "constructor_deadline_seconds": 1800,
+  "validation_deadline_seconds": 900,
+  "no_experimental_or_grouped_recovery_flags": true,
+  "primary_events": 603063,
+  "primary_unique_identities": 598759,
+  "primary_sorted_identity_digest": "ae56b3be2b5a9c4d22d03647226bc43d85db4cb46d1a8ead2e4832c386e82d23",
+  "identity_digest_format": "SHA256(sorted unique stableId TAB SHA256(JournalCheckpoint.writeEvent) LF)",
+  "public_constructor_completed": true,
+  "constructor_wall_seconds": 595.245416208998,
+  "constructor_native_nanos": 595230995355,
+  "constructor_hwm_kib": 465064,
+  "constructor_rss_at_return_kib": 465064,
+  "constructor_io_delta": {
+    "rchar": 44763046193,
+    "wchar": 22745165941,
+    "syscr": 48755240,
+    "syscw": 97583528,
+    "read_bytes": 757760,
+    "write_bytes": 27879186432,
+    "cancelled_write_bytes": 0
+  },
+  "actual_jvm_exit": 0,
+  "status": "passed",
+  "backend_unique_identities": 598759,
+  "backend_sorted_identity_digest": "ae56b3be2b5a9c4d22d03647226bc43d85db4cb46d1a8ead2e4832c386e82d23",
+  "full_backend_identities_match_authoritative_primary": true,
+  "primary_bytes_unchanged": true,
+  "validation": {
+    "public_constructor": true,
+    "constructor_nanos": 595230995355,
+    "stats_match_pre_stop": true,
+    "canonical_digests_and_acks_match": 3,
+    "backend_identity_count": 598759,
+    "idempotent_append_no_sequence_wal_or_stats_growth": true,
+    "close_completed": true
+  },
+  "scope": "Actual r100 journal primary-only recovery"
+}

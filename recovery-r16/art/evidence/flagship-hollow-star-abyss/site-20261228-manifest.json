@@ -1,0 +1,19 @@
+{
+  "scope": "separate diagnostic exact site only, not production",
+  "seed": 20261228,
+  "site": [
+    -5471,
+    20,
+    17789
+  ],
+  "base": "9c1ebb8de97ab8dc91c3355fb8ecf84dd4981f0673f71e62db1007a2b9f6ebc0",
+  "candidate": "6be2e3fcbae5a31517dc0dea3ae97638903240851d93444ff3ecdeba09bc86a4",
+  "files": 1591,
+  "guard_reads": 160,
+  "base_cells": 449699,
+  "gate_clearance": 35,
+  "excavation": 32,
+  "explicit_cells": 449766,
+  "route_steps": 19,
+  "script_sha256": "f3c2e68f56183ed85597a87c28d2cc954cce04ae3c19a42f8a46684e54a30e58"
+}

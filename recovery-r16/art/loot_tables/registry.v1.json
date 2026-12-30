@@ -1,0 +1,1219 @@
+{
+  "schema": "pnxterra.author-side-loot-registry",
+  "schemaVersion": 1,
+  "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
+  "expectedFileCount": 151,
+  "expectedChestCount": 654,
+  "expectedEntryCount": 1970,
+  "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
+  "files": [
+    {
+      "path": "recovery-r16/art/loot_tables/prism_colossus.v1.authoring.json",
+      "structureId": "fantasy_prism_engine",
+      "name": "Prism Colossus",
+      "tableCount": 7,
+      "entryCount": 29,
+      "sourcePath": "recovery-r16/art/flagship_prism_colossus.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
+      "structureId": "fantasy_echo_labyrinth",
+      "name": "Hollow Star Abyss",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/boreal_crown.v1.authoring.json",
+      "structureId": "fantasy_snow_labyrinth",
+      "name": "Boreal Crown",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_boreal_crown.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/eclipse_necropolis.v1.authoring.json",
+      "structureId": "fantasy_sky_burial",
+      "name": "Eclipse Necropolis",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_eclipse_necropolis.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/worldheart_forge.v1.authoring.json",
+      "structureId": "fantasy_basalt_furnace",
+      "name": "Worldheart Forge",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_worldheart_forge.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/everbloom_city.v1.authoring.json",
+      "structureId": "fantasy_canopy_walk",
+      "name": "Everbloom City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_everbloom_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dragon_oath.v1.authoring.json",
+      "structureId": "fantasy_dragon_roost",
+      "name": "Dragon's Last Oath",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_dragon_oath.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/astral_sky_citadel.v1.authoring.json",
+      "structureId": "fantasy_astral_gate",
+      "name": "Astral Sky Citadel",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_astral_sky_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hourglass_gardens.v1.authoring.json",
+      "structureId": "fantasy_glasshouse",
+      "name": "Chronovault of Four Seasons",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_hourglass_gardens.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/leviathan_cage.v1.authoring.json",
+      "structureId": "fantasy_leviathan_cage",
+      "name": "Leviathan Cage",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_leviathan_cage.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_crown.v1.authoring.json",
+      "structureId": "fantasy_dark_citadel",
+      "name": "Obsidian Crown",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_crown.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/stormglass_observatory.v1.authoring.json",
+      "structureId": "fantasy_ashen_sky_observatory",
+      "name": "Stormglass Observatory",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_stormglass_observatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/worldheart_suspended.v1.authoring.json",
+      "structureId": "fantasy_worldheart_suspended_forge",
+      "name": "Suspended Worldheart Forge",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_worldheart_suspended.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dawnwater_capital.v1.authoring.json",
+      "structureId": "fantasy_ancient_city",
+      "name": "Dawnwater Capital",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_dawnwater_capital.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_span.v1.authoring.json",
+      "structureId": "fantasy_amber_span",
+      "name": "Amber Span",
+      "tableCount": 2,
+      "entryCount": 6,
+      "sourcePath": "recovery-r16/art/flagship_amber_span.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mirrorwater_abbey.v1.authoring.json",
+      "structureId": "fantasy_mirrorwater_abbey",
+      "name": "Mirrorwater Abbey",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_mirrorwater_abbey.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/silversong_lyric_house.v1.authoring.json",
+      "structureId": "fantasy_silversong_lyric_house",
+      "name": "Silversong Lyric House",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_silversong_lyric_house.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pearlbreak_shipyard.v1.authoring.json",
+      "structureId": "fantasy_pearlbreak_shipyard",
+      "name": "Pearlbreak Shipyard",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_pearlbreak_shipyard.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/deepglass_mine_exchange.v1.authoring.json",
+      "structureId": "fantasy_deepglass_mine_exchange",
+      "name": "Deepglass Mine Exchange",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
+      "structureId": "fantasy_cloudbarley_pass",
+      "name": "Cloudbarley Pass",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/vesper_loom_archive.v1.authoring.json",
+      "structureId": "fantasy_vesper_loom_archive",
+      "name": "Vesper Loom Archive",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_vesper_loom_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sable_tide_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_sable_tide_sanctuary",
+      "name": "Sable Tide Sanctuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sable_tide_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunscar_pilgrimage.v1.authoring.json",
+      "structureId": "fantasy_sunscar_pilgrimage",
+      "name": "Sunscar Pilgrimage Steps",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sunscar_pilgrimage.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/nacre_canopy_conservatory.v1.authoring.json",
+      "structureId": "fantasy_nacre_canopy_conservatory",
+      "name": "Nacre Canopy Conservatory",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_nacre_canopy_conservatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rookscar_bastion.v1.authoring.json",
+      "structureId": "fantasy_rookscar_bastion",
+      "name": "Rookscar Bastion",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_rookscar_bastion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/kintsugi_ledger_vault.v1.authoring.json",
+      "structureId": "fantasy_kintsugi_ledger_vault",
+      "name": "Kintsugi Ledger Vault",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_kintsugi_ledger_vault.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cinderwake_thermal_baths.v1.authoring.json",
+      "structureId": "fantasy_cinderwake_thermal_baths",
+      "name": "Cinderwake Thermal Baths",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_cinderwake_thermal_baths.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thornveil_courier_aerie.v1.authoring.json",
+      "structureId": "fantasy_thornveil_courier_aerie",
+      "name": "Thornveil Courier Aerie",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_thornveil_courier_aerie.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saltglass_caravanserai.v1.authoring.json",
+      "structureId": "fantasy_saltglass_caravanserai",
+      "name": "Saltglass Caravanserai",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_saltglass_caravanserai.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rainspoke_mill.v1.authoring.json",
+      "structureId": "fantasy_rainspoke_mill",
+      "name": "Rainspoke Mill",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_rainspoke_mill.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/honeyveil_apiary.v1.authoring.json",
+      "structureId": "fantasy_honeyveil_apiary",
+      "name": "Honeyveil Apiary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_honeyveil_apiary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_moonrift_cliff_sanctuary",
+      "name": "Moonrift Cliff Sanctuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rimepass_cliff_town.v1.authoring.json",
+      "structureId": "fantasy_rimepass_cliff_town",
+      "name": "Rimepass Cliff Town",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_rimepass_cliff_town.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/wyrmjaw_ossuary.v1.authoring.json",
+      "structureId": "fantasy_wyrmjaw_ossuary",
+      "name": "Wyrmjaw Ossuary",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_wyrmjaw_ossuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunring_trials.v1.authoring.json",
+      "structureId": "fantasy_sunring_trials",
+      "name": "Sunring Trials",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_sunring_trials.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/aureate_reliquary.v1.authoring.json",
+      "structureId": "fantasy_aureate_reliquary",
+      "name": "Aureate Reliquary",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_aureate_reliquary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
+      "structureId": "fantasy_mistfen_stilt_hamlet",
+      "name": "Mistfen Stilt Hamlet",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/oathglass_tribunal.v1.authoring.json",
+      "structureId": "fantasy_oathglass_tribunal",
+      "name": "Oathglass Tribunal",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_oathglass_tribunal.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/crown_of_asteria.v1.authoring.json",
+      "structureId": "fantasy_crown_of_asteria",
+      "name": "Crown of Asteria",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_crown_of_asteria.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/zephyrglass_sky_cloister.v1.authoring.json",
+      "structureId": "fantasy_zephyrglass_sky_cloister",
+      "name": "Zephyrglass Sky Cloister",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/runebound_liftworks.v1.authoring.json",
+      "structureId": "fantasy_runebound_liftworks",
+      "name": "Runebound Liftworks",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_runebound_liftworks.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackthorn_cathedral.v1.authoring.json",
+      "structureId": "fantasy_blackthorn_cathedral",
+      "name": "Blackthorn Cathedral",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blackthorn_cathedral.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/fablecap_canopy_hamlet.v1.authoring.json",
+      "structureId": "fantasy_fablecap_canopy_hamlet",
+      "name": "Fablecap Canopy Hamlet",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_fablecap_canopy_hamlet.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saffron_sandglass_works.v1.authoring.json",
+      "structureId": "fantasy_saffron_sandglass_works",
+      "name": "Saffron Sandglass Works",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_saffron_sandglass_works.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/emberwadi_cliff_city.v1.authoring.json",
+      "structureId": "fantasy_emberwadi_cliff_city",
+      "name": "Emberwadi Cliff City",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frosthollow_clan_hall.v1.authoring.json",
+      "structureId": "fantasy_frosthollow_clan_hall",
+      "name": "Frosthollow Clan Hall",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_frosthollow_clan_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/coralwake_tidal_archive.v1.authoring.json",
+      "structureId": "fantasy_coralwake_tidal_archive",
+      "name": "Coralwake Tidal Archive",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_coralwake_tidal_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gloamvault_undercity.v1.authoring.json",
+      "structureId": "fantasy_gloamvault_undercity",
+      "name": "Gloamvault Undercity",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ravencrag_fortress.v1.authoring.json",
+      "structureId": "fantasy_ravencrag_fortress",
+      "name": "Ravencrag Fortress",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/petalmoon_tea_pavilion.v1.authoring.json",
+      "structureId": "fantasy_petalmoon_tea_pavilion",
+      "name": "Petalmoon Tea Pavilion",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_petalmoon_tea_pavilion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jadefall_ruins.v1.authoring.json",
+      "structureId": "fantasy_jadefall_ruins",
+      "name": "Jadefall Ruins",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_jadefall_ruins.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/tidebreak_harbour.v1.authoring.json",
+      "structureId": "fantasy_tidebreak_harbour",
+      "name": "Tidebreak Harbour",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thornsorrow_gaol.v1.authoring.json",
+      "structureId": "fantasy_thornsorrow_gaol",
+      "name": "Thornsorrow Gaol",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_thornsorrow_gaol.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/safflower_court.v1.authoring.json",
+      "structureId": "fantasy_safflower_court",
+      "name": "Safflower Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_safflower_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gilded_heron_viaduct.v1.authoring.json",
+      "structureId": "fantasy_gilded_heron_viaduct",
+      "name": "Gilded Heron Viaduct",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_gilded_heron_viaduct.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonmoth_hatchery.v1.authoring.json",
+      "structureId": "fantasy_moonmoth_hatchery",
+      "name": "Moonmoth Hatchery",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/orichalcum_orrery.v1.authoring.json",
+      "structureId": "fantasy_orichalcum_orrery",
+      "name": "Orichalcum Orrery",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_orichalcum_orrery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sleeping_stone_warden.v1.authoring.json",
+      "structureId": "fantasy_sleeping_stone_warden",
+      "name": "Sleeping Stone Warden",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_sleeping_stone_warden.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blueglass_icehouse.v1.authoring.json",
+      "structureId": "fantasy_blueglass_icehouse",
+      "name": "Blueglass Icehouse",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blueglass_icehouse.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/siltreed_canal_gateworks.v1.authoring.json",
+      "structureId": "fantasy_siltreed_canal_gateworks",
+      "name": "Siltreed Canal Gateworks",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_siltreed_canal_gateworks.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/abyssal_lantern_exchange.v1.authoring.json",
+      "structureId": "fantasy_abyssal_lantern_exchange",
+      "name": "Abyssal Lantern Exchange",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_abyssal_lantern_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/umbral_choir_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_umbral_choir_labyrinth",
+      "name": "Umbral Choir Labyrinth",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_umbral_choir_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/windlace_crane_court.v1.authoring.json",
+      "structureId": "fantasy_windlace_crane_court",
+      "name": "Windlace Crane Court",
+      "tableCount": 3,
+      "entryCount": 9,
+      "sourcePath": "recovery-r16/art/flagship_windlace_crane_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starfall_shard_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_starfall_shard_sanctuary",
+      "name": "Starfall Shard Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_starfall_shard_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/velvetstar_marionette_theatre.v1.authoring.json",
+      "structureId": "fantasy_velvetstar_marionette_theatre",
+      "name": "Velvetstar Marionette Theatre",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_velvetstar_marionette_theatre.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/aurewind_skyport.v1.authoring.json",
+      "structureId": "fantasy_aurewind_skyport",
+      "name": "Aurewind Skyport",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_aurewind_skyport.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/marigold_archive_stepwell.v1.authoring.json",
+      "structureId": "fantasy_marigold_archive_stepwell",
+      "name": "Marigold Archive Stepwell",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_marigold_archive_stepwell.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/inkspire_arcane_academy.v1.authoring.json",
+      "structureId": "fantasy_inkspire_arcane_academy",
+      "name": "Inkspire Arcane Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_inkspire_arcane_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rosethorn_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_rosethorn_labyrinth",
+      "name": "Rosethorn Labyrinth of Four Winds",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rosethorn_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/valewine_estate.v1.authoring.json",
+      "structureId": "fantasy_valewine_estate",
+      "name": "Valewine Hillside Estate",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_valewine_estate.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ashenbell_foundry.v1.authoring.json",
+      "structureId": "fantasy_ashenbell_foundry",
+      "name": "Ashenbell Foundry",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ashenbell_foundry.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/marblewake_quarry.v1.authoring.json",
+      "structureId": "fantasy_marblewake_quarry",
+      "name": "Marblewake Sculptors' Quarry",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_marblewake_quarry.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/zephyra_singing_arch.v1.authoring.json",
+      "structureId": "fantasy_zephyra_singing_arch",
+      "name": "Zephyra Singing Arch",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_zephyra_singing_arch.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/opaline_shell_court.v1.authoring.json",
+      "structureId": "fantasy_opaline_shell_court",
+      "name": "Opaline Shell Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_opaline_shell_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/duskpetal_lantern_district.v1.authoring.json",
+      "structureId": "fantasy_duskpetal_lantern_district",
+      "name": "Duskpetal Lantern District",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_duskpetal_lantern_district.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/onyx_ivory_stratagem_court.v1.authoring.json",
+      "structureId": "fantasy_onyx_ivory_stratagem_court",
+      "name": "Onyx Ivory Stratagem Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_onyx_ivory_stratagem_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/hearthroot_feast_hall.v1.authoring.json",
+      "structureId": "fantasy_hearthroot_feast_hall",
+      "name": "Hearthroot Great Feast Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_hearthroot_feast_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/moonlit_aqueduct_gardens.v1.authoring.json",
+      "structureId": "fantasy_moonlit_aqueduct_gardens",
+      "name": "Moonlit Aqueduct Gardens",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_moonlit_aqueduct_gardens.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/copperleaf_royal_mint.v1.authoring.json",
+      "structureId": "fantasy_copperleaf_royal_mint",
+      "name": "Copperleaf Royal Mint",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_copperleaf_royal_mint.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pearlward_sunken_observatory.v1.authoring.json",
+      "structureId": "fantasy_pearlward_sunken_observatory",
+      "name": "Pearlward Sunken Observatory",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pearlward_sunken_observatory.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/roseglass_herbal_cloister.v1.authoring.json",
+      "structureId": "fantasy_roseglass_herbal_cloister",
+      "name": "Roseglass Herbal Cloister",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_roseglass_herbal_cloister.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sablefire_caldera_fortress.v1.authoring.json",
+      "structureId": "fantasy_sablefire_caldera_fortress",
+      "name": "Sablefire Caldera Fortress",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_sablefire_caldera_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/celadon_rice_shrine_village.v1.authoring.json",
+      "structureId": "fantasy_celadon_rice_shrine_village",
+      "name": "Celadon Rice Shrine Village",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_celadon_rice_shrine_village.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gossamer_spire_silk_guild.v1.authoring.json",
+      "structureId": "fantasy_gossamer_spire_silk_guild",
+      "name": "Gossamer Spire Silk Guild",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_gossamer_spire_silk_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/winters_crown_ice_palace.v1.authoring.json",
+      "structureId": "fantasy_winters_crown_ice_palace",
+      "name": "Winter's Crown Ice Palace",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_winters_crown_ice_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/nimbus_hollow_flying_district.v1.authoring.json",
+      "structureId": "fantasy_nimbus_hollow_flying_district",
+      "name": "Nimbus Hollow Flying District",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_nimbus_hollow_flying_district.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ochre_falcon_stair_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_ochre_falcon_stair_sanctuary",
+      "name": "Ochre Falcon Stair Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ochre_falcon_stair_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/midsummer_carousel.v1.authoring.json",
+      "structureId": "fantasy_midsummer_carousel",
+      "name": "Midsummer Carousel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_midsummer_carousel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ashwood_dragon_stave_church.v1.authoring.json",
+      "structureId": "fantasy_ashwood_dragon_stave_church",
+      "name": "Ashwood Dragon Stave Church",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ashwood_dragon_stave_church.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mossback_turtle_caravan_hall.v1.authoring.json",
+      "structureId": "fantasy_mossback_turtle_caravan_hall",
+      "name": "Mossback Turtle Caravan Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_mossback_turtle_caravan_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/thistlewick_crooked_apothecary.v1.authoring.json",
+      "structureId": "fantasy_thistlewick_crooked_apothecary",
+      "name": "Thistlewick Crooked Apothecary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_thistlewick_crooked_apothecary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackglass_dragon_gate.v1.authoring.json",
+      "structureId": "fantasy_blackglass_dragon_gate",
+      "name": "Blackglass Dragon Gate",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_blackglass_dragon_gate.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starling_bellflower_hospice.v1.authoring.json",
+      "structureId": "fantasy_starling_bellflower_hospice",
+      "name": "Starling Bellflower Hospice",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_starling_bellflower_hospice.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/emerald_peacock_court.v1.authoring.json",
+      "structureId": "fantasy_emerald_peacock_court",
+      "name": "Emerald Peacock Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_emerald_peacock_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/quillstone_postal_exchange.v1.authoring.json",
+      "structureId": "fantasy_quillstone_postal_exchange",
+      "name": "Quillstone Postal Exchange",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_quillstone_postal_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_codex_hall.v1.authoring.json",
+      "structureId": "fantasy_ivory_codex_hall",
+      "name": "Ivory Codex Hall",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ivory_codex_hall.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/coral_starfish_harbor_guild.v1.authoring.json",
+      "structureId": "fantasy_coral_starfish_harbor_guild",
+      "name": "Coral Starfish Harbor Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_coral_starfish_harbor_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cypress_nine_tier_pagoda.v1.authoring.json",
+      "structureId": "fantasy_cypress_nine_tier_pagoda",
+      "name": "Cypress Nine-Tier Pagoda",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_cypress_nine_tier_pagoda.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/dawnforge_anvil_guild.v1.authoring.json",
+      "structureId": "fantasy_dawnforge_anvil_guild",
+      "name": "Dawnforge Anvil Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_dawnforge_anvil_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/silver_crescent_moon_palace.v1.authoring.json",
+      "structureId": "fantasy_silver_crescent_moon_palace",
+      "name": "Silver Crescent Moon Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_silver_crescent_moon_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackamber_cliff_mausoleum.v1.authoring.json",
+      "structureId": "fantasy_blackamber_cliff_mausoleum",
+      "name": "Blackamber Cliff Mausoleum",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_blackamber_cliff_mausoleum.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/aurelia_hanging_cliff_city.v1.authoring.json",
+      "structureId": "fantasy_aurelia_hanging_cliff_city",
+      "name": "Aurelia Hanging Cliff City",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_aurelia_hanging_cliff_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/morrowveil_labyrinth_castle.v1.authoring.json",
+      "structureId": "fantasy_morrowveil_labyrinth_castle",
+      "name": "Morrowveil Labyrinth Castle",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_morrowveil_labyrinth_castle.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frostfall_terrace_abbey.v1.authoring.json",
+      "structureId": "fantasy_frostfall_terrace_abbey",
+      "name": "Frostfall Terrace Abbey",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_frostfall_terrace_abbey.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/violet_geode_mountain_academy.v1.authoring.json",
+      "structureId": "fantasy_violet_geode_mountain_academy",
+      "name": "Violet Geode Mountain Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_violet_geode_mountain_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/serpentcoil_canal_citadel.v1.authoring.json",
+      "structureId": "fantasy_serpentcoil_canal_citadel",
+      "name": "Serpentcoil Canal Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_serpentcoil_canal_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/heliodor_lantern_citadel.v1.authoring.json",
+      "structureId": "fantasy_heliodor_lantern_citadel",
+      "name": "Heliodor Lantern Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_heliodor_lantern_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_spiral_archive.v1.authoring.json",
+      "structureId": "fantasy_obsidian_spiral_archive",
+      "name": "Obsidian Spiral Archive",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_spiral_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/northwind_longship_mead_palace.v1.authoring.json",
+      "structureId": "fantasy_northwind_longship_mead_palace",
+      "name": "Northwind Longship Mead Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_northwind_longship_mead_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rosewood_root_maze_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_rosewood_root_maze_sanctuary",
+      "name": "Rosewood Root-Maze Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rosewood_root_maze_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/duskglass_star_compass_citadel.v1.authoring.json",
+      "structureId": "fantasy_duskglass_star_compass_citadel",
+      "name": "Duskglass Star Compass Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_duskglass_star_compass_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/fivefold_hand_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_fivefold_hand_sanctuary",
+      "name": "Fivefold Hand Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_fivefold_hand_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saffron_windcatcher_palace.v1.authoring.json",
+      "structureId": "fantasy_saffron_windcatcher_palace",
+      "name": "Saffron Windcatcher Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_saffron_windcatcher_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_elephant_palace.v1.authoring.json",
+      "structureId": "fantasy_ivory_elephant_palace",
+      "name": "Ivory Elephant Processional Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ivory_elephant_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/black_opal_resonance_cathedral.v1.authoring.json",
+      "structureId": "fantasy_black_opal_resonance_cathedral",
+      "name": "Black Opal Resonance Cathedral",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_black_opal_resonance_cathedral.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/seven_sluices_hydraulic_citadel.v1.authoring.json",
+      "structureId": "fantasy_seven_sluices_hydraulic_citadel",
+      "name": "Seven Sluices Hydraulic Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_seven_sluices_hydraulic_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ochre_amphitheatre_forum.v1.authoring.json",
+      "structureId": "fantasy_ochre_amphitheatre_forum",
+      "name": "Ochre Amphitheatre Trading Forum",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ochre_amphitheatre_forum.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/staghorn_crown_monastery.v1.authoring.json",
+      "structureId": "fantasy_staghorn_crown_monastery",
+      "name": "Staghorn Crown Alpine Monastery",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_staghorn_crown_monastery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/golden_scarab_tomb_city.v1.authoring.json",
+      "structureId": "fantasy_golden_scarab_tomb_city",
+      "name": "Golden Scarab Tomb City",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_golden_scarab_tomb_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_honeycomb_fortress.v1.authoring.json",
+      "structureId": "fantasy_amber_honeycomb_fortress",
+      "name": "Amber Honeycomb Fortress",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_amber_honeycomb_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mariners_gable_canal_exchange.v1.authoring.json",
+      "structureId": "fantasy_mariners_gable_canal_exchange",
+      "name": "Mariner's Gable Canal Exchange",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_mariners_gable_canal_exchange.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/silver_birch_seven_cupola_monastery.v1.authoring.json",
+      "structureId": "fantasy_silver_birch_seven_cupola_monastery",
+      "name": "Silver Birch Seven-Cupola Monastery",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_silver_birch_seven_cupola_monastery.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jade_rain_pyramid_city.v1.authoring.json",
+      "structureId": "fantasy_jade_rain_pyramid_city",
+      "name": "Jade Rain Pyramid City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_jade_rain_pyramid_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/frostclock_guild_market.v1.authoring.json",
+      "structureId": "fantasy_frostclock_guild_market",
+      "name": "Frostclock Guild Market",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_frostclock_guild_market.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/obsidian_scorpion_bastion.v1.authoring.json",
+      "structureId": "fantasy_obsidian_scorpion_bastion",
+      "name": "Obsidian Scorpion Bastion",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_obsidian_scorpion_bastion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunstone_kiln_district.v1.authoring.json",
+      "structureId": "fantasy_sunstone_kiln_district",
+      "name": "Sunstone Kiln District",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_sunstone_kiln_district.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cloudseed_arboreal_repository.v1.authoring.json",
+      "structureId": "fantasy_cloudseed_arboreal_repository",
+      "name": "Cloudseed Arboreal Repository",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_cloudseed_arboreal_repository.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/diksam_windglass_beacon.v1.authoring.json",
+      "structureId": "fantasy_diksam_windglass_beacon",
+      "name": "Diksam Windglass Beacon",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_diksam_windglass_beacon.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/steppe_falcon_caravan_belfry.v1.authoring.json",
+      "structureId": "fantasy_steppe_falcon_caravan_belfry",
+      "name": "Steppe Falcon Caravan Belfry",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_steppe_falcon_caravan_belfry.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/steppe_silk_crown_bazaar.v1.authoring.json",
+      "structureId": "fantasy_steppe_silk_crown_bazaar",
+      "name": "Steppe Silk Crown Bazaar",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_steppe_silk_crown_bazaar.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/gilded_artificer_vault_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_gilded_artificer_vault_labyrinth",
+      "name": "Gilded Artificer Vault Labyrinth",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_gilded_artificer_vault_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pearlescent_tide_shell_theatre.v1.authoring.json",
+      "structureId": "fantasy_pearlescent_tide_shell_theatre",
+      "name": "Pearlescent Tide-Shell Theatre",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pearlescent_tide_shell_theatre.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amethyst_rootshaft_mining_city.v1.authoring.json",
+      "structureId": "fantasy_amethyst_rootshaft_mining_city",
+      "name": "Amethyst Rootshaft Mining City",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/tundra_aurora_sled_refuge.v1.authoring.json",
+      "structureId": "fantasy_tundra_aurora_sled_refuge",
+      "name": "Tundra Aurora Sled Refuge",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_tundra_aurora_sled_refuge.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mycelial_alchemy_undercity.v1.authoring.json",
+      "structureId": "fantasy_mycelial_alchemy_undercity",
+      "name": "Mycelial Alchemy Undercity",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_mycelial_alchemy_undercity.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/savanna_sundial_caravan_court.v1.authoring.json",
+      "structureId": "fantasy_savanna_sundial_caravan_court",
+      "name": "Savanna Sundial Caravan Court",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_savanna_sundial_caravan_court.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ammonite_fossil_university.v1.authoring.json",
+      "structureId": "fantasy_ammonite_fossil_university",
+      "name": "Ammonite Fossil University",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_ammonite_fossil_university.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pine_barrens_sawyer_guild.v1.authoring.json",
+      "structureId": "fantasy_pine_barrens_sawyer_guild",
+      "name": "Pine Barrens Sawyer Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pine_barrens_sawyer_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jade_lotus_water_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_jade_lotus_water_sanctuary",
+      "name": "Jade Lotus Water Sanctuary",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_jade_lotus_water_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rocky_desert_camel_hospice.v1.authoring.json",
+      "structureId": "fantasy_rocky_desert_camel_hospice",
+      "name": "Rocky Desert Camel Hospice",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rocky_desert_camel_hospice.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cobalt_octopus_archive.v1.authoring.json",
+      "structureId": "fantasy_cobalt_octopus_archive",
+      "name": "Cobalt Octopus Archive",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_cobalt_octopus_archive.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/red_desert_ruby_gate_bazaar.v1.authoring.json",
+      "structureId": "fantasy_red_desert_ruby_gate_bazaar",
+      "name": "Red Desert Ruby Gate Bazaar",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_red_desert_ruby_gate_bazaar.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/lapis_cascading_garden_palace.v1.authoring.json",
+      "structureId": "fantasy_lapis_cascading_garden_palace",
+      "name": "Lapis Cascading Garden Palace",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_lapis_cascading_garden_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/snowy_badlands_icebound_rampart.v1.authoring.json",
+      "structureId": "fantasy_snowy_badlands_icebound_rampart",
+      "name": "Snowy Badlands Icebound Rampart",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_snowy_badlands_icebound_rampart.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackrose_lantern_city.v1.authoring.json",
+      "structureId": "fantasy_blackrose_lantern_city",
+      "name": "Blackrose Lantern City",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_blackrose_lantern_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/orange_desert_mosaic_guild.v1.authoring.json",
+      "structureId": "fantasy_orange_desert_mosaic_guild",
+      "name": "Orange Desert Mosaic Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_orange_desert_mosaic_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/starvine_hanging_vineyard.v1.authoring.json",
+      "structureId": "fantasy_starvine_hanging_vineyard",
+      "name": "Starvine Hanging Vineyard",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_starvine_hanging_vineyard.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/bamboo_rainleaf_tea_academy.v1.authoring.json",
+      "structureId": "fantasy_bamboo_rainleaf_tea_academy",
+      "name": "Bamboo Rainleaf Tea Academy",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_bamboo_rainleaf_tea_academy.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_seven_gate_labyrinth.v1.authoring.json",
+      "structureId": "fantasy_amber_seven_gate_labyrinth",
+      "name": "Amber Seven Gate Labyrinth",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_amber_seven_gate_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/golden_phoenix_ascension_citadel.v1.authoring.json",
+      "structureId": "fantasy_golden_phoenix_ascension_citadel",
+      "name": "Golden Phoenix Ascension Citadel",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_golden_phoenix_ascension_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_ninefold_bridge_city.v1.authoring.json",
+      "structureId": "fantasy_ivory_ninefold_bridge_city",
+      "name": "Ivory Ninefold Bridge City",
+      "tableCount": 8,
+      "entryCount": 24,
+      "sourcePath": "recovery-r16/art/flagship_ivory_ninefold_bridge_city.py"
+    }
+  ]
+}

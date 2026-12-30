@@ -1,0 +1,17 @@
+// R16 redesign: monumental gatehouse with a 27x19 entrance precinct,
+// paired towers, broad central passage, side halls and upper gallery.
+for (num x=-13; x <= 13; x=x+1) { for (num z=-9; z <= 9; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(7+x),1,z,"minecraft:stone_bricks",true); } }
+  for (num y=2; y <= 19; y=y+1) {
+    for (num x=0; x <= 5; x=x+1) { block(sx*(7+x),y,-5,"minecraft:stone_bricks",true); block(sx*(7+x),y,5,"minecraft:stone_bricks",true); }
+    for (num z=-4; z <= 4; z=z+1) { block(sx*7,y,z,"minecraft:stone_bricks",true); block(sx*12,y,z,"minecraft:stone_bricks",true); }
+  }
+  for (num x=7; x <= 12; x=x+1) { block(sx*x,20,-6,"minecraft:polished_andesite",true); block(sx*x,20,6,"minecraft:polished_andesite",true); }
+}
+for (num x=-6; x <= 6; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(x,1,z,"minecraft:polished_andesite",true); } }
+for (num y=2; y <= 11; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-3,"minecraft:stone_bricks",true); block(x,y,3,"minecraft:stone_bricks",true); }
+}
+for (num x=-4; x <= 4; x=x+1) { block(x,12,-4,"minecraft:stone_bricks",true); block(x,12,4,"minecraft:stone_bricks",true); }
+for (num x=-13; x <= 13; x=x+1) { block(x,1,8,"minecraft:stone_bricks",true); }

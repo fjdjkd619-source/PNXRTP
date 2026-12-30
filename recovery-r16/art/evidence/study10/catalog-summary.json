@@ -1,0 +1,473 @@
+{
+  "feature_roots": 391,
+  "profiles_generated": 391,
+  "static_profiles": 276,
+  "runtime_bounded_profiles": 115,
+  "yaml_static_profiles": 24,
+  "unverified_deny_all_profiles": 0,
+  "runtime_bounded_reasons": [
+    {
+      "structure_id": "andesite_wall_boulder",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='warpX', ctx=Load())"
+    },
+    {
+      "structure_id": "autumnal_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "azalea_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "bamboo",
+      "reason": "static analysis rejected: loop-carried assignment to current requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "baobab_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "bare_fossil_ribcage_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to xl requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "barren_large_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "beetroot_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "carrot_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "cave_carver",
+      "reason": "static analysis rejected: loop-carried assignment to dx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "cherry_blossom_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "coral_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to reachedTrunkTop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "coral_tube_procedural",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='r', ctx=Load())"
+    },
+    {
+      "structure_id": "crossing_vines",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dark_oak_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dead_large_pale_oak_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dead_medium_swamp_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dead_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "douglas_fir_procedural_2",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "douglas_fir_procedural_3",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "douglas_fir_procedural_4",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dragon_blood_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "dripstone_column",
+      "reason": "static analysis rejected: loop-carried assignment to hitFloor requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "eucalyptus_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_acacia_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_aspen_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_baobab_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_birch_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_cherry_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_dark_oak_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_large_dark_oak_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_large_jungle_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_large_pine_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_medium_jungle_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_oak_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_pale_oak_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_palm_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_pine_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_spruce_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fallen_swamp_tree_procedural",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fantasy_elder_tree",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='cx', ctx=Load())"
+    },
+    {
+      "structure_id": "fantasy_floating_island_giant",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable q requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "firefly_bush",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "fossil_ribcage_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to xl requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "general_sherman_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "giant_clam_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to dy requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "giant_sequoia_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "hornito",
+      "reason": "static analysis rejected: loop-carried assignment to radiusPolarity requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "hydrothermal_vent",
+      "reason": "static analysis rejected: loop-carried assignment to warp requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "ice_spike",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='r', ctx=Load())"
+    },
+    {
+      "structure_id": "ice_stalactite",
+      "reason": "static analysis rejected: loop-carried assignment to setBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "ice_stalagmite",
+      "reason": "static analysis rejected: loop-carried assignment to setBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_autumnal_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_bee_nest",
+      "reason": "static analysis rejected: loop-carried assignment to valid requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_ceiling_pointed_dripstone",
+      "reason": "static analysis rejected: loop-carried assignment to clampedLength requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_ceiling_vines",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable i requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_cherry_blossom_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_dark_oak_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_dry_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_flat_acacia_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_flat_dry_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_jungle_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to dx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_mixed_mushroom_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to t requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_oak_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_oak_tree_procedural_2",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_pale_oak_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_pine_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_swamp_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_thin_autumnal_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "large_thin_birch_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "lava_column",
+      "reason": "static analysis rejected: unsupported for-loop syntax requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "mangrove_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to dy requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "medium_jungle_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to dx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "medium_mixed_mushroom_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to t requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "medium_swamp_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "melon_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "mesquite_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "mob_room",
+      "reason": "static analysis rejected: loop-carried assignment to spawnable requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "oak_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "pale_hanging_moss_caves",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable blockID requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "pale_oak_tendril",
+      "reason": "static analysis rejected: loop-carried assignment to xTranslate requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "palm_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to dx requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_cave_entrance",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable blockID requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_great_azalea_tree_underground",
+      "reason": "static analysis rejected: loop-carried assignment to surfaceHeight requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_great_baobab_tree_underground",
+      "reason": "static analysis rejected: loop-carried assignment to surfaceHeight requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_great_mushroom_underground",
+      "reason": "static analysis rejected: loop-carried assignment to surfaceHeight requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_lava_tunnel_underground",
+      "reason": "static analysis rejected: loop-carried assignment to surfaceHeight requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "place_weeping_willow_tree_underground",
+      "reason": "static analysis rejected: loop-carried assignment to surfaceHeight requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "potato_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "procedural_cobweb",
+      "reason": "static analysis rejected: loop-carried assignment to cx0 requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "pumpkin_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "sculk_blob",
+      "reason": "static analysis rejected: loop-carried assignment to valid requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "sculk_upward_tendril",
+      "reason": "static analysis rejected: loop-carried assignment to xOffset requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "sequoia_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "small_azalea_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "small_brown_mushroom_disk",
+      "reason": "static analysis rejected: loop-carried assignment to distanceSquared requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "small_ceiling_pointed_dripstone",
+      "reason": "static analysis rejected: loop-carried assignment to clampedLength requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "small_floor_pointed_dripstone",
+      "reason": "static analysis rejected: loop-carried assignment to clampedLength requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "small_sculk_upward_tendril",
+      "reason": "static analysis rejected: loop-carried assignment to xOffset requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "spider_nest",
+      "reason": "static analysis rejected: loop-carried assignment to strandLength requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "spruce_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "spruce_tree_procedural_2",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='tr', ctx=Load())"
+    },
+    {
+      "structure_id": "stone_column",
+      "reason": "static analysis rejected: loop-carried assignment to height requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "stone_spike",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='r', ctx=Load())"
+    },
+    {
+      "structure_id": "stone_wall_boulder",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='warpX', ctx=Load())"
+    },
+    {
+      "structure_id": "submerged_dead_tree_procedural",
+      "reason": "static analysis rejected: loop-carried assignment to bottomedOut requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "sweet_berry_bush_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "tall_spruce_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable radius requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "tall_thin_pine_tree_procedural",
+      "reason": "static analysis rejected: loop-dependent coordinate/range variable branchBlock requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "underground_lava_stream",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='dx', ctx=Load())"
+    },
+    {
+      "structure_id": "underground_water_stream",
+      "reason": "static analysis rejected: unsupported expression node: Name(id='dx', ctx=Load())"
+    },
+    {
+      "structure_id": "web_cross_strand",
+      "reason": "static analysis rejected: loop-carried assignment to length requires runtime-bounded analysis"
+    },
+    {
+      "structure_id": "wheat_patch",
+      "reason": "static analysis rejected: while loop requires runtime-bounded analysis"
+    }
+  ],
+  "yaml_definitions_parsed": 28,
+  "yaml_parse_errors": 0,
+  "output": "/workspace/scratch/b80cb01a06ab/r16-perf/study10-v4-catalog-src/OrigenBoundsCatalog.java"
+}

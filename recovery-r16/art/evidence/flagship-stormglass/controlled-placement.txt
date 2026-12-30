@@ -1,0 +1,6 @@
+STRICT_STORMGLASS_BEARING_PASS mode=flat original=248830 support=0 reads=514378 total=248830 actors=8
+STRICT_STORMGLASS_BEARING_PASS mode=dry-gap original=248830 support=20039 reads=574495 total=268869 actors=8
+STRICT_STORMGLASS_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+STRICT_STORMGLASS_BEARING_REFUSAL mode=void reads=13 writes=0 baseChunks=0
+STRICT_STORMGLASS_BEARING_REFUSAL mode=slope reads=90236 writes=0 baseChunks=0
+STRICT_STORMGLASS_BEARING_REFUSAL mode=isolated-foot reads=13 writes=0 baseChunks=0

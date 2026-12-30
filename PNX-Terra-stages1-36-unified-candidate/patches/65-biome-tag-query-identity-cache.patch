@@ -1,0 +1,29 @@
+diff --git a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
+--- a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
++++ b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
+@@ -8,6 +8,10 @@
+ 
+ public class SingleTagQuery implements Predicate<Biome> {
+     private final String tag;
++    // One immutable identity/index pair. A query may see multiple packs or reloads;
++    // unlike a naked cached index, this never uses another flattener's numbering.
++    private record CachedIndex(BiomeTagFlattener owner, int index) { }
++    private volatile CachedIndex cached;
+ 
+     public SingleTagQuery(String tag) {
+         this.tag = tag;
+@@ -17,7 +21,12 @@
+     public boolean test(Biome biome) {
+         BiomeTagHolder holder = biome.getContext().get(BiomeQueryAPIAddon.BIOME_TAG_KEY);
+         if(holder == null) return biome.getTags().contains(tag);
+-        int index = holder.getFlattener().index(tag);
+-        return index >= 0 && holder.get(index);
++        BiomeTagFlattener flattener = holder.getFlattener();
++        CachedIndex hit = cached;
++        if(hit == null || hit.owner() != flattener) {
++            hit = new CachedIndex(flattener, flattener.index(tag));
++            cached = hit;
++        }
++        return hit.index() >= 0 && holder.get(hit.index());
+     }
+ }

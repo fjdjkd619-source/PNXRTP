@@ -1,0 +1,34 @@
+--- a/src/main/java/org/powernukkitx/block/BlockFallable.java
++++ b/src/main/java/org/powernukkitx/block/BlockFallable.java
+@@ -47,10 +47,13 @@
+     }
+ 
+     public void drop(CompoundTag customNbt) {
+-        this.level.setBlock(this, Block.get(Block.AIR), true, true);
++        boolean removed = this.level.setBlock(this, Block.get(Block.AIR), true, true);
+         EntityFallingBlock fall = createFallingEntity( customNbt);
+ 
+         if (fall != null) {
++            if (Boolean.getBoolean("pnxterra.testOnly.traceNativeGravel") && removed && this.getId().equals(Block.GRAVEL)) {
++                System.out.printf("NATIVE_GRAVEL_SOURCE id=%s world=%s x=%d y=%d z=%d%n", fall.runtimeId(), getLevel().getName(), getFloorX(), getFloorY(), getFloorZ());
++            }
+             fall.spawnToAll();
+         }
+     }
+--- a/src/main/java/org/powernukkitx/entity/item/EntityFallingBlock.java
++++ b/src/main/java/org/powernukkitx/entity/item/EntityFallingBlock.java
+@@ -236,7 +236,13 @@
+                                 if (!getLevel().getBlock(pos).canBeReplaced()) pos.y++;
+                                 else break;
+                             }
+-                            getLevel().setBlock(pos, eventTo, true);
++                            boolean traceGravel = Boolean.getBoolean("pnxterra.testOnly.traceNativeGravel")
++                                    && blockState.getIdentifier().equals(BlockID.GRAVEL) && eventTo.getId().equals(BlockID.GRAVEL);
++                            String replaced = traceGravel ? getLevel().getBlock(pos).getId() : null;
++                            boolean landed = getLevel().setBlock(pos, eventTo, true);
++                            if (traceGravel && landed) {
++                                System.out.printf("NATIVE_GRAVEL_LANDING id=%s world=%s x=%d y=%d z=%d replaced=%s%n", runtimeId(), getLevel().getName(), pos.getFloorX(), pos.getFloorY(), pos.getFloorZ(), replaced);
++                            }
+                         }
+ 
+                         if (eventTo.getId().equals(Block.ANVIL)) {

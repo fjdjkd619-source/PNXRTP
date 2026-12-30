@@ -1,0 +1,9 @@
+id	seed	rotation	result	reads	writes	occupied_nonair	matched_native_cells	guard
+fantasy_ashen_sky_observatory	20261227	CW_90	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261227	CW_180	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261227	CCW_90	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261227	NONE	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261228	CW_90	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261228	CW_180	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261228	CCW_90	PASS	248830	248830	175022	248830	COMPLETED
+fantasy_ashen_sky_observatory	20261228	NONE	PASS	248830	248830	175022	248830	COMPLETED

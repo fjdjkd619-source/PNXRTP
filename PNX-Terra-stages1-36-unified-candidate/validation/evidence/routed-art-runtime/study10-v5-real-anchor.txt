@@ -1,0 +1,3 @@
+GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=8 rows=593 keys=223 logical=132702 peakSampledPhysical=2097168 reusedPlans=6
+GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=189 rows=593 keys=223 logical=132702 peakSampledPhysical=2097168 reusedPlans=187
+REAL_GROUPED_NATIVE_ANCHOR_PASS anchor=ChunkPos[x=0, z=-1] placements=187 groups=6 targets=5 exactRows=223 wal=e200388ef69f7da92074a0d7c3884cdb0b25e6b0e09665ab5430e6a82ea27ca6 ordinaryMillis=1021 groupedMillis=47

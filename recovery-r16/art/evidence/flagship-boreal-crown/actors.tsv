@@ -1,0 +1,9 @@
+-26	-12	-25	Chest	The Exiled Frostwright	4:minecraft:diamond_pickaxe:1,13:minecraft:packed_ice:16,22:minecraft:echo_shard:4
+-42	1	-17	Chest	Keeper of the Frozen Gardens	4:minecraft:enchanted_book:1,13:minecraft:amethyst_shard:5,22:minecraft:emerald:6
+42	1	-17	Chest	The White Sentinel	4:minecraft:diamond_sword:1,13:minecraft:ice:12,22:minecraft:gold_ingot:4
+-19	21	0	Chest	Aurora Chamber	4:minecraft:spyglass:1,13:minecraft:quartz:12,22:minecraft:lapis_lazuli:8
+19	21	0	Chest	The Heart of the Winter Crown	4:minecraft:bow:1,13:minecraft:echo_shard:6,22:minecraft:diamond:3
+18	-26	-16	Chest	Winter Kings Secret	4:minecraft:diamond_helmet:1,13:minecraft:gold_ingot:8,22:minecraft:diamond:2
+-15	-12	16	MobSpawner	minecraft:skeleton	-
+12	-26	8	TrialSpawner	minecraft:stray	-
+22	-26	4	Vault	minecraft:trial_key	-

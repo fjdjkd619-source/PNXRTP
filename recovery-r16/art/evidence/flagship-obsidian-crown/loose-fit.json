@@ -1,0 +1,25 @@
+{
+  "scope": "separate Obsidian Crown fortress compact crag bearing; replace only loose powder/snow in intended foundations over stable geology, separate rare steppe distributor; not active",
+  "base": "d41e72f083eab8a236b540f265a21640abd21fc3faad50b083d8973686df32b7",
+  "candidate": "93b5241e8b0b5a82c4db9209b8236bc9420e082f7271e1278f2a0d3f3d749a4e",
+  "files": 1592,
+  "authored_cells": 457470,
+  "base_columns": 2747,
+  "foot_rectangles": 70,
+  "upper_read_cells": 388942,
+  "lower_read_cells": 68528,
+  "upper_cuboids": 4751,
+  "crag_intersection_cells": 219673,
+  "crag_intersection_cuboids": 1185,
+  "carved_air_cells": 7031,
+  "lower_cuboids": 536,
+  "max_added_support": 43952,
+  "bearing_region_counts": {
+    "central": 1045,
+    "east": 541,
+    "west": 445,
+    "north": 617,
+    "gate": 99
+  },
+  "script_sha256": "6dcc96d266e1834c43e69c459f870b6200fe59da95d71c714f4bf7c90f83ec1c"
+}

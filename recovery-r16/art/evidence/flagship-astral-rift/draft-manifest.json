@@ -1,0 +1,516 @@
+{
+  "scope": "separate flagship draft, no final artistic or production acceptance",
+  "candidate_tree_sha256": "6ff0e40ddd1497397624373049d9d27905fa486f4f573ee588c2e1980f7dad11",
+  "candidate_files": 1591,
+  "structures": {
+    "fantasy_astral_gate": {
+      "bounds_nonair": [
+        -97,
+        -12,
+        -69,
+        97,
+        106,
+        55
+      ],
+      "dimensions": [
+        195,
+        119,
+        125
+      ],
+      "explicit_cells": 214696,
+      "occupied_nonair": 192604,
+      "air_clearance": 22092,
+      "distinct_materials": 23,
+      "counts": {
+        "air": 22092,
+        "amethyst_block": 8175,
+        "azalea_leaves": 80,
+        "blue_stained_glass": 360,
+        "bookshelf": 100,
+        "calcite": 5107,
+        "chest": 6,
+        "cyan_stained_glass": 72,
+        "dark_prismarine": 11895,
+        "deepslate_tiles": 46393,
+        "flowering_azalea_leaves": 480,
+        "gold_block": 460,
+        "light_blue_stained_glass": 544,
+        "mob_spawner": 2,
+        "moss_block": 1612,
+        "polished_deepslate": 39530,
+        "prismarine_bricks": 8874,
+        "purple_stained_glass": 3714,
+        "quartz_bricks": 14867,
+        "quartz_pillar": 168,
+        "sea_lantern": 610,
+        "smooth_quartz": 11907,
+        "stone_bricks": 37616,
+        "stripped_dark_oak_log": 32
+      },
+      "voxel_sha256": "6dfa2b13a22d7ea1d50992f190433f04b9efcce87b661df034c59cde3d098a6e",
+      "goals": [
+        [
+          "processional quay",
+          0,
+          2,
+          -67
+        ],
+        [
+          "east floating district",
+          75,
+          61,
+          0
+        ],
+        [
+          "east hidden archive",
+          75,
+          61,
+          14
+        ],
+        [
+          "east main tower gallery",
+          31,
+          61,
+          -2
+        ],
+        [
+          "east relic chamber",
+          13,
+          -10,
+          14
+        ],
+        [
+          "east upper observatory",
+          34,
+          95,
+          2
+        ],
+        [
+          "north sky ring",
+          0,
+          61,
+          50
+        ],
+        [
+          "portal crossing",
+          0,
+          2,
+          -12
+        ],
+        [
+          "rift court",
+          8,
+          2,
+          -34
+        ],
+        [
+          "south sky ring",
+          0,
+          61,
+          -50
+        ],
+        [
+          "vault descending landing",
+          0,
+          -10,
+          -20
+        ],
+        [
+          "west floating district",
+          -75,
+          61,
+          0
+        ],
+        [
+          "west hidden archive",
+          -75,
+          61,
+          14
+        ],
+        [
+          "west main tower gallery",
+          -47,
+          61,
+          -2
+        ],
+        [
+          "west relic chamber",
+          -13,
+          -10,
+          14
+        ],
+        [
+          "west upper observatory",
+          -44,
+          95,
+          2
+        ]
+      ],
+      "connected_components_6": 1,
+      "largest_component": 192604,
+      "water_cells": 0,
+      "exposed_below_or_horizontal_water_faces": 0,
+      "bounds_all_writes": [
+        -97,
+        -12,
+        -69,
+        97,
+        106,
+        55
+      ],
+      "routes": {
+        "flat_walkable_cells": 39066,
+        "reachable_from_entry": 33679,
+        "goals": [
+          {
+            "label": "processional quay",
+            "position": [
+              0,
+              2,
+              -67
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east floating district",
+            "position": [
+              75,
+              61,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east hidden archive",
+            "position": [
+              75,
+              61,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east main tower gallery",
+            "position": [
+              31,
+              61,
+              -2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east relic chamber",
+            "position": [
+              13,
+              -10,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "east upper observatory",
+            "position": [
+              34,
+              95,
+              2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "north sky ring",
+            "position": [
+              0,
+              61,
+              50
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "portal crossing",
+            "position": [
+              0,
+              2,
+              -12
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "rift court",
+            "position": [
+              8,
+              2,
+              -34
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "south sky ring",
+            "position": [
+              0,
+              61,
+              -50
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "vault descending landing",
+            "position": [
+              0,
+              -10,
+              -20
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west floating district",
+            "position": [
+              -75,
+              61,
+              0
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west hidden archive",
+            "position": [
+              -75,
+              61,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west main tower gallery",
+            "position": [
+              -47,
+              61,
+              -2
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west relic chamber",
+            "position": [
+              -13,
+              -10,
+              14
+            ],
+            "walkable": true,
+            "reachable": true
+          },
+          {
+            "label": "west upper observatory",
+            "position": [
+              -44,
+              95,
+              2
+            ],
+            "walkable": true,
+            "reachable": true
+          }
+        ],
+        "note": "closed geometry on flat synthetic terrain; full Bedrock movement and natural terrain not tested"
+      },
+      "cuboids": 8112,
+      "script_sha256": "9b6f6b2d6d37a7549c7f9ed976bdd1ae2d458f18d2d827166b098c8952ee4bda",
+      "terrain_clearance": {
+        "applied": true,
+        "failed": [],
+        "added": 1599,
+        "walkable_routes": 16,
+        "explicit_path_cells": 2543
+      },
+      "loot_and_guardian_intents": [
+        {
+          "position": [
+            -17,
+            -10,
+            12
+          ],
+          "type": "Chest",
+          "name": "Rift Reliquary",
+          "items": [
+            [
+              4,
+              "echo_shard",
+              2
+            ],
+            [
+              13,
+              "amethyst_shard",
+              5
+            ],
+            [
+              20,
+              "diamond",
+              1
+            ]
+          ]
+        },
+        {
+          "position": [
+            17,
+            -10,
+            12
+          ],
+          "type": "Chest",
+          "name": "Guardian Cache",
+          "items": [
+            [
+              3,
+              "ender_pearl",
+              3
+            ],
+            [
+              9,
+              "gold_ingot",
+              4
+            ],
+            [
+              18,
+              "experience_bottle",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            -80,
+            61,
+            15
+          ],
+          "type": "Chest",
+          "name": "West Sky Archive",
+          "items": [
+            [
+              2,
+              "compass",
+              1
+            ],
+            [
+              11,
+              "book",
+              3
+            ],
+            [
+              21,
+              "emerald",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            80,
+            61,
+            15
+          ],
+          "type": "Chest",
+          "name": "East Sky Archive",
+          "items": [
+            [
+              4,
+              "spyglass",
+              1
+            ],
+            [
+              12,
+              "amethyst_shard",
+              4
+            ],
+            [
+              19,
+              "gold_ingot",
+              2
+            ]
+          ]
+        },
+        {
+          "position": [
+            -41,
+            95,
+            5
+          ],
+          "type": "Chest",
+          "name": "North Star Reward",
+          "items": [
+            [
+              8,
+              "ender_eye",
+              1
+            ],
+            [
+              15,
+              "diamond",
+              1
+            ],
+            [
+              22,
+              "echo_shard",
+              1
+            ]
+          ]
+        },
+        {
+          "position": [
+            41,
+            95,
+            5
+          ],
+          "type": "Chest",
+          "name": "Moonstar Reward",
+          "items": [
+            [
+              5,
+              "ender_pearl",
+              2
+            ],
+            [
+              13,
+              "amethyst_shard",
+              6
+            ],
+            [
+              23,
+              "emerald",
+              3
+            ]
+          ]
+        },
+        {
+          "position": [
+            -11,
+            -10,
+            10
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:skeleton"
+        },
+        {
+          "position": [
+            11,
+            -10,
+            10
+          ],
+          "type": "MobSpawner",
+          "entity": "minecraft:stray"
+        }
+      ],
+      "maximum_origin_y": 213
+    }
+  }
+}

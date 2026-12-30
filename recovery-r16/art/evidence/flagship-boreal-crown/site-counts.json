@@ -1,0 +1,22 @@
+{
+  "base-snowy-sites.tsv": {
+    "rows": 17,
+    "accepted": 0,
+    "refused_zero_writes": 17
+  },
+  "deluxe-northern-sites.tsv": {
+    "rows": 39,
+    "accepted": 0,
+    "refused_zero_writes": 39
+  },
+  "lift-fit-partial.tsv": {
+    "rows": 112,
+    "accepted": 0,
+    "refused_zero_writes": 112
+  },
+  "lift-fit-complete.tsv": {
+    "rows": 156,
+    "accepted": 0,
+    "refused_zero_writes": 156
+  }
+}

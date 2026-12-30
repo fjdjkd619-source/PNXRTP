@@ -1,0 +1,79 @@
+--- a/src/main/java/org/powernukkitx/terra/TerraGenerator.java
++++ b/src/main/java/org/powernukkitx/terra/TerraGenerator.java
+@@ -94,7 +94,7 @@
+                 this.packName, this.configPack.getStages().size(), dependencyReach);
+         this.worldProperties = new WorldProperties() {
+             @Override public long getSeed() { return level.getSeed(); }
+-            @Override public int getMaxHeight() { return dimensionData.getMaxHeight(); }
++            @Override public int getMaxHeight() { return Math.addExact(dimensionData.getMaxHeight(), 1); }
+             @Override public int getMinHeight() { return dimensionData.getMinHeight(); }
+             @Override public Object getHandle() { return null; }
+         };
+--- a/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java
++++ b/src/main/java/org/powernukkitx/terra/delegate/PNXServerWorld.java
+@@ -67,7 +67,7 @@
+     private int lastBaseX,lastBaseZ;
+     private boolean stableReads() { return anchorSession!=null && generatorWrapper.diagnosticStableTerrain(); }
+     private org.powernukkitx.block.BlockState stableLayer(PlacementTransaction tx,int x,int y,int z,int layer) {
+-        if(y<getMinHeight()||y>getMaxHeight())return BlockAir.STATE;
++        if(y<getMinHeight()||y>=getMaxHeight())return BlockAir.STATE;
+         var pos=new BlockVector3(x,y,z);
+         // Only written state for THIS layer is authoritative. Looking up the other
+         // layer from an unmodified BlockManager would fall through to mutable Level state.
+@@ -533,14 +533,14 @@
+             if(tx!=null){
+                 if(Thread.currentThread()!=tx.owner)throw new IllegalStateException("Placement accessed from another thread");
+                 tx.guard.beforeRead(x,y,z,true);
+-            } else if(y<getMinHeight()||y>getMaxHeight())throw new IllegalArgumentException("Terrain scan outside world height: "+y);
++            } else if(y<getMinHeight()||y>=getMaxHeight())throw new IllegalArgumentException("Terrain scan outside world height: "+y);
+             return PNXBlockStateDelegate.fromLayers(stableLayer(tx,x,y,z,0),stableLayer(tx,x,y,z,1));
+         }
+         if (tx == null) {
+             // Terra's PatternLocator/MatchPattern performs read-only terrain scans before
+             // a feature has selected an origin and opened its guarded placement scope.
+             // PNX DimensionData exposes an inclusive maximum Y; permit only in-range, already-loaded reads here.
+-            if (y < getMinHeight() || y > getMaxHeight()) {
++            if (y < getMinHeight() || y >= getMaxHeight()) {
+                 throw new IllegalArgumentException("Terrain scan outside world height: " + y);
+             }
+             if (!level.getLevel().isChunkLoaded(x >> 4, z >> 4)) {
+@@ -601,7 +601,7 @@
+ 
+     @Override
+     public BlockEntity getBlockEntity(int x, int y, int z) {
+-        if (y < getMinHeight() || y > getMaxHeight())
++        if (y < getMinHeight() || y >= getMaxHeight())
+             throw new IllegalArgumentException("Block entity read outside world height: " + y);
+         PlacementTransaction transaction = activePlacement;
+         if (transaction != null) {
+@@ -694,7 +694,7 @@
+     @Override public BiomeProvider getBiomeProvider() { return generatorWrapper.getBiomeProvider(); }
+     @Override public ConfigPack getPack() { return generatorWrapper.getConfigPack(); }
+     @Override public long getSeed() { return level.getSeed(); }
+-    @Override public int getMaxHeight() { return generatorWrapper.getDimensionData().getMaxHeight(); }
++    @Override public int getMaxHeight() { return Math.addExact(generatorWrapper.getDimensionData().getMaxHeight(), 1); }
+     @Override public int getMinHeight() { return generatorWrapper.getDimensionData().getMinHeight(); }
+     @Override public Level getHandle() { return level.getLevel(); }
+     @Override public Chunk getChunkAt(int x, int z) {
+--- a/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java
++++ b/src/main/java/org/powernukkitx/terra/delegate/PNXProtoChunk.java
+@@ -18,7 +18,7 @@
+ 
+     @Override
+     public int getMaxHeight() {
+-        return chunk.getDimensionData().getMaxHeight();
++        return Math.addExact(chunk.getDimensionData().getMaxHeight(), 1);
+     }
+ 
+     @Override
+--- a/src/main/java/org/powernukkitx/terra/delegate/PNXChunkDelegate.java
++++ b/src/main/java/org/powernukkitx/terra/delegate/PNXChunkDelegate.java
+@@ -17,7 +17,7 @@
+         return x >= 0 && x < 16 && z >= 0 && z < 16
+                 && wx >= Integer.MIN_VALUE && wx <= Integer.MAX_VALUE
+                 && wz >= Integer.MIN_VALUE && wz <= Integer.MAX_VALUE
+-                && y >= world.getMinHeight() && y <= world.getMaxHeight();
++                && y >= world.getMinHeight() && y < world.getMaxHeight();
+     }
+ 
+     @Override

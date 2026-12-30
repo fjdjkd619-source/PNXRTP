@@ -1,0 +1,6 @@
+STRICT_OBSIDIAN_BEARING_PASS mode=flat original=457470 support=0 reads=925004 total=457470 actors=10
+STRICT_OBSIDIAN_BEARING_PASS mode=dry-gap original=457470 support=8609 reads=950831 total=466079 actors=10
+STRICT_OBSIDIAN_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
+STRICT_OBSIDIAN_BEARING_REFUSAL mode=void reads=9 writes=0 baseChunks=0
+STRICT_OBSIDIAN_BEARING_REFUSAL mode=slope reads=260017 writes=0 baseChunks=0
+STRICT_OBSIDIAN_BEARING_REFUSAL mode=isolated-foot reads=9 writes=0 baseChunks=0

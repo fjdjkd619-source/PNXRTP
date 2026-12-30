@@ -1,0 +1,21 @@
+>   04:47:16 [ForkJoinPool.commonPool-worker-2] [INFO] [PNX-Terra] Runtime smoke requesting target neighborhood center=(0, 1)
+>   04:52:45 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED -1,0 4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
+>   04:52:45 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,0 23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98
+>   04:52:45 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,1 dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
+>   04:52:45 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,-1 dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=1] cells=950 sha256=ff8692455d8ac20313287c0f73e09881b97eb1e07b994e71b10a28bf2caab58b
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+>   04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=2] cells=1931 sha256=8e9cd8bc2fb329cde17a9491765d785799af9252ae8e17c5a23bcdd3348b79a4
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=2]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=1] cells=2349 sha256=f547d43801c7c4f329b376234358147e875b0f1f45e2f9413145ef3f19b8c8b0
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+  04:52:45 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-1]
+>   04:52:46 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 1,0 646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f
+>   04:52:46 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5

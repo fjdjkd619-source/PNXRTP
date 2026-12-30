@@ -1,0 +1,73 @@
+id	seed	rotation	base_cells	final_cells	directional_cells	mismatch	first_mismatch	base_full_digest	attempts	reads	guard
+abandoned_mine	20261227	NONE	1506	1506	52	0	-	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261227	CW_90	1506	1506	52	52	Pos[x=-6, y=104, z=-6] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261227	CW_180	1506	1506	52	0	-	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261227	CCW_90	1506	1506	52	52	Pos[x=-6, y=104, z=-6] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261228	NONE	1506	1506	52	0	-	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261228	CW_90	1506	1506	52	52	Pos[x=-6, y=104, z=-6] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261228	CW_180	1506	1506	52	0	-	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+abandoned_mine	20261228	CCW_90	1506	1506	52	52	Pos[x=-6, y=104, z=-6] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	c5e0b6da80ea68aa79603dd8dabd665d4ffc2bc48d28987630b2fe9516330c16	1529	1529	not_requested
+beached_cutter	20261227	NONE	1091	1091	25	0	-	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261227	CW_90	1091	1091	25	25	Pos[x=-13, y=98, z=-7] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261227	CW_180	1091	1091	25	0	-	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261227	CCW_90	1091	1091	25	25	Pos[x=-13, y=98, z=-7] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261228	NONE	1091	1091	25	0	-	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261228	CW_90	1091	1091	25	25	Pos[x=-13, y=98, z=-7] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261228	CW_180	1091	1091	25	0	-	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+beached_cutter	20261228	CCW_90	1091	1091	25	25	Pos[x=-13, y=98, z=-7] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	8fafb8372b5f653335951ca7041b63c689f759ca9d49ea7f253708b609be44ba	1165	1165	not_requested
+bell_tower	20261227	NONE	35966	35966	21	0	-	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261227	CW_90	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=north] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261227	CW_180	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=west] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261227	CCW_90	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=south] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261228	NONE	35966	35966	21	0	-	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261228	CW_90	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=north] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261228	CW_180	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=west] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+bell_tower	20261228	CCW_90	35966	35966	21	21	Pos[x=-17, y=97, z=-3] minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=south] != minecraft:stone_brick_stairs[shape=straight,half=bottom,facing=east]	7660c1ae4dd8959a4c36092980e4d6799530533c2b013c662fd573a89b9b427c	35966	35966	not_requested
+broken_drydock	20261227	NONE	1727	1727	10	0	-	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261227	CW_90	1727	1727	10	10	Pos[x=9, y=111, z=-2] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261227	CW_180	1727	1727	10	0	-	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261227	CCW_90	1727	1727	10	10	Pos[x=9, y=111, z=-2] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261228	NONE	1727	1727	10	0	-	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261228	CW_90	1727	1727	10	10	Pos[x=9, y=111, z=-2] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261228	CW_180	1727	1727	10	0	-	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+broken_drydock	20261228	CCW_90	1727	1727	10	10	Pos[x=9, y=111, z=-2] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	2a62f3c136054b4b03b9b981b4e80a70af007afe6fe1c8b676668786d4f237bd	1727	1727	not_requested
+fishing_blind	20261227	NONE	2282	2282	17	0	-	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261227	CW_90	2282	2282	17	17	Pos[x=-8, y=106, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261227	CW_180	2282	2282	17	0	-	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261227	CCW_90	2282	2282	17	17	Pos[x=-8, y=106, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261228	NONE	2282	2282	17	0	-	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261228	CW_90	2282	2282	17	17	Pos[x=-8, y=106, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261228	CW_180	2282	2282	17	0	-	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+fishing_blind	20261228	CCW_90	2282	2282	17	17	Pos[x=-8, y=106, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	887b983f5ad35a0d814d7c2858086ab50204f8c1e0f451bdbf2cd4c28693bd1c	2312	2312	not_requested
+quarry_crane	20261227	NONE	2785	2785	20	0	-	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261227	CW_90	2785	2785	20	20	Pos[x=-10, y=114, z=0] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261227	CW_180	2785	2785	20	0	-	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261227	CCW_90	2785	2785	20	20	Pos[x=-10, y=114, z=0] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261228	NONE	2785	2785	20	0	-	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261228	CW_90	2785	2785	20	20	Pos[x=-10, y=114, z=0] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261228	CW_180	2785	2785	20	0	-	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+quarry_crane	20261228	CCW_90	2785	2785	20	20	Pos[x=-10, y=114, z=0] minecraft:oak_log[axis=z] != minecraft:oak_log[axis=x]	95b41fced761a8ca9637c423b2007ce0992ebbe76ca96ecf65d21d8856855482	2912	2912	not_requested
+whale_skeleton	20261227	NONE	58	58	32	0	-	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261227	CW_90	58	58	32	32	Pos[x=-4, y=96, z=0] minecraft:bone_block[deprecated=0,axis=z] != minecraft:bone_block[deprecated=0,axis=x]	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261227	CW_180	58	58	32	0	-	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261227	CCW_90	58	58	32	32	Pos[x=-4, y=96, z=0] minecraft:bone_block[deprecated=0,axis=z] != minecraft:bone_block[deprecated=0,axis=x]	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261228	NONE	58	58	32	0	-	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261228	CW_90	58	58	32	32	Pos[x=-4, y=96, z=0] minecraft:bone_block[deprecated=0,axis=z] != minecraft:bone_block[deprecated=0,axis=x]	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261228	CW_180	58	58	32	0	-	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+whale_skeleton	20261228	CCW_90	58	58	32	32	Pos[x=-4, y=96, z=0] minecraft:bone_block[deprecated=0,axis=z] != minecraft:bone_block[deprecated=0,axis=x]	392853d0551cb1a7cf59f73340578a3b70dfea6c30dd223516a7d8e485bb4b02	58	58	not_requested
+wrecked_galley	20261227	NONE	1052	1052	21	0	-	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261227	CW_90	1052	1052	21	21	Pos[x=-10, y=111, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261227	CW_180	1052	1052	21	0	-	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261227	CCW_90	1052	1052	21	21	Pos[x=-10, y=111, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261228	NONE	1052	1052	21	0	-	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261228	CW_90	1052	1052	21	21	Pos[x=-10, y=111, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261228	CW_180	1052	1052	21	0	-	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wrecked_galley	20261228	CCW_90	1052	1052	21	21	Pos[x=-10, y=111, z=0] minecraft:spruce_log[axis=z] != minecraft:spruce_log[axis=x]	f44c224515ec0e76244c9a5494fb35bcf26d141a2ba3d6cf8823c2197f63fcb7	1110	1110	not_requested
+wreckers_cove	20261227	NONE	108	108	10	0	-	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261227	CW_90	108	108	10	10	Pos[x=-3, y=101, z=-2] minecraft:oak_log[axis=x] != minecraft:oak_log[axis=z]	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261227	CW_180	108	108	10	0	-	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261227	CCW_90	108	108	10	10	Pos[x=-3, y=101, z=-2] minecraft:oak_log[axis=x] != minecraft:oak_log[axis=z]	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261228	NONE	108	108	10	0	-	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261228	CW_90	108	108	10	10	Pos[x=-3, y=101, z=-2] minecraft:oak_log[axis=x] != minecraft:oak_log[axis=z]	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261228	CW_180	108	108	10	0	-	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested
+wreckers_cove	20261228	CCW_90	108	108	10	10	Pos[x=-3, y=101, z=-2] minecraft:oak_log[axis=x] != minecraft:oak_log[axis=z]	608e6edf35b6f47c452e43f52abd279609332fc17e063f295696f33b5b09f0f2	108	108	not_requested

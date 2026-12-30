@@ -1,0 +1,27 @@
+id: FANTASY_ANCIENT_SANCTUARIES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 384
+  padding: 64
+  salt: 48104
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 2
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_ancient_sanctuary

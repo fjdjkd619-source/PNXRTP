@@ -1,0 +1,203 @@
+diff --git a/common/api/src/main/java/com/dfsek/terra/api/properties/Context.java b/common/api/src/main/java/com/dfsek/terra/api/properties/Context.java
+--- a/common/api/src/main/java/com/dfsek/terra/api/properties/Context.java
++++ b/common/api/src/main/java/com/dfsek/terra/api/properties/Context.java
+@@ -7,50 +7,60 @@
+
+ package com.dfsek.terra.api.properties;
+
+-import java.util.HashMap;
++import java.lang.invoke.MethodHandles;
++import java.lang.invoke.VarHandle;
++import java.util.Arrays;
+ import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.atomic.AtomicInteger;
+-import java.util.concurrent.atomic.AtomicReference;
+
+
+ public class Context {
+-    private static final AtomicInteger size = new AtomicInteger(0);
+-    private static final Map<Class<? extends Properties>, PropertyKey<?>> properties = new HashMap<>();
+-    private final Map<Class<? extends Properties>, Properties> map = new HashMap<>();
+-    private final AtomicReference<Properties[]> list = new AtomicReference<>(new Properties[size.get()]);
++    private static final AtomicInteger size = new AtomicInteger();
++    private static final Map<Class<? extends Properties>, PropertyKey<?>> properties = new ConcurrentHashMap<>();
++    private static final Properties[] EMPTY = new Properties[0];
++    private static final VarHandle SLOT = MethodHandles.arrayElementVarHandle(Properties[].class);
++    private volatile Properties[] list = EMPTY;
++    private volatile Map<Class<? extends Properties>, Properties> map = Map.of();
+
+     @SuppressWarnings("unchecked")
+     public static <T extends Properties> PropertyKey<T> create(Class<T> clazz) {
+         return (PropertyKey<T>) properties.computeIfAbsent(clazz, c -> new PropertyKey<>(size.getAndIncrement(), clazz));
+     }
+
+-    @SuppressWarnings("unchecked")
+     public <T extends Properties> T get(Class<T> clazz) {
+-        return (T) map.computeIfAbsent(clazz, k -> {
+-            throw new IllegalArgumentException("No properties registered for class " + clazz.getCanonicalName());
+-        });
++        Properties value = map.get(clazz);
++        if(value == null) throw new IllegalArgumentException("No properties registered for class " + clazz.getCanonicalName());
++        return clazz.cast(value);
+     }
+
+-    public Context put(Properties properties) {
+-        if(map.containsKey(properties.getClass())) throw new IllegalArgumentException(
+-            "Property for class " + properties.getClass().getCanonicalName() + " already registered.");
+-        map.put(properties.getClass(), properties);
++    public synchronized Context put(Properties value) {
++        Class<? extends Properties> type = value.getClass();
++        if(map.isEmpty()) map = new ConcurrentHashMap<>();
++        if(map.putIfAbsent(type, value) != null) throw new IllegalArgumentException(
++            "Property for class " + type.getCanonicalName() + " already registered.");
+         return this;
+     }
+
+-    public <T extends Properties> Context put(PropertyKey<T> key, T properties) {
+-        list.updateAndGet(p -> {
+-            if(p.length == size.get()) return p;
+-            Properties[] p2 = new Properties[size.get()];
+-            System.arraycopy(p, 0, p2, 0, p.length);
+-            return p2;
+-        })[key.key] = properties;
++    // Serialize writers through both resize and slot publication. Readers may safely retain
++    // an older snapshot while a new key is installed. Late keys have the same absent value as empty slots.
++    public synchronized <T extends Properties> Context put(PropertyKey<T> key, T value) {
++        Properties[] values = list;
++        if(key.key >= values.length) {
++            int capacity = Math.max(Math.addExact(key.key, 1), values.length + (values.length >>> 1));
++            Properties[] grown = Arrays.copyOf(values, capacity);
++            grown[key.key] = value;
++            list = grown;
++        } else {
++            SLOT.setRelease(values, key.key, value);
++        }
+         return this;
+     }
+
+     @SuppressWarnings("unchecked")
+     public <T extends Properties> T get(PropertyKey<T> key) {
+-        return (T) list.get()[key.key];
++        Properties[] values = list;
++        return key.key >= values.length ? null : (T) SLOT.getAcquire(values, key.key);
+     }
+
+     public <T extends Properties> boolean has(Class<T> test) {
+diff --git a/common/api/src/main/java/com/dfsek/terra/api/util/generic/Lazy.java b/common/api/src/main/java/com/dfsek/terra/api/util/generic/Lazy.java
+--- a/common/api/src/main/java/com/dfsek/terra/api/util/generic/Lazy.java
++++ b/common/api/src/main/java/com/dfsek/terra/api/util/generic/Lazy.java
+@@ -11,9 +11,10 @@
+
+
+ public final class Lazy<T> {
+-    private final Supplier<T> valueSupplier;
++    private Supplier<T> valueSupplier;
+     private T value;
+-    private boolean got = false;
++    private volatile boolean got;
++    private boolean computing;
+
+     private Lazy(Supplier<T> valueSupplier) {
+         this.valueSupplier = valueSupplier;
+@@ -24,10 +25,20 @@
+     }
+
+     public T value() {
+-        if(!got && value == null) {
+-            got = true;
+-            value = valueSupplier.get();
+-        }
++        if(!got) initialize();
+         return value;
+     }
++
++    private synchronized void initialize() {
++        if(got) return;
++        if(computing) throw new IllegalStateException("Recursive lazy evaluation");
++        computing = true;
++        try {
++            value = valueSupplier.get();
++            valueSupplier = null;
++            got = true;
++        } finally {
++            computing = false;
++        }
++    }
+ }
+diff --git a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener.java b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener.java
+--- a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener.java
++++ b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener.java
+@@ -1,17 +1,23 @@
+ package com.dfsek.terra.addons.biome.query.impl;
+
++import java.util.HashMap;
+ import java.util.List;
++import java.util.Map;
+
+
+ public class BiomeTagFlattener {
+-    private final List<String> tags;
++    private final Map<String, Integer> tags;
+
+     public BiomeTagFlattener(List<String> tags) {
+-        this.tags = tags;
++        Map<String, Integer> indices = new HashMap<>();
++        for(String tag : tags) {
++            indices.putIfAbsent(tag, indices.size());
++        }
++        this.tags = Map.copyOf(indices);
+     }
+
+     public int index(String tag) {
+-        return tags.indexOf(tag);
++        return tag == null ? -1 : tags.getOrDefault(tag, -1);
+     }
+
+     public int size() {
+diff --git a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.java b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.java
+--- a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.java
++++ b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.java
+@@ -12,7 +12,9 @@
+         this.tags = new boolean[flattener.size()];
+         this.flattener = flattener;
+         for(String tag : biome.getTags()) {
+-            tags[flattener.index(tag)] = true;
++            int index = flattener.index(tag);
++            if(index < 0) throw new IllegalArgumentException("Biome tag missing from pack index: " + tag);
++            tags[index] = true;
+         }
+     }
+
+diff --git a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
+--- a/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
++++ b/common/addons/biome-query-api/src/main/java/com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.java
+@@ -8,7 +8,6 @@
+
+ public class SingleTagQuery implements Predicate<Biome> {
+     private final String tag;
+-    private int tagIndex = -1;
+
+     public SingleTagQuery(String tag) {
+         this.tag = tag;
+@@ -16,16 +15,9 @@
+
+     @Override
+     public boolean test(Biome biome) {
+-        if(tagIndex < 0) {
+-            tagIndex = biome
+-                .getContext()
+-                .get(BiomeQueryAPIAddon.BIOME_TAG_KEY)
+-                .getFlattener()
+-                .index(tag);
+-        }
+-        return biome
+-            .getContext()
+-            .get(BiomeQueryAPIAddon.BIOME_TAG_KEY)
+-            .get(tagIndex);
++        BiomeTagHolder holder = biome.getContext().get(BiomeQueryAPIAddon.BIOME_TAG_KEY);
++        if(holder == null) return biome.getTags().contains(tag);
++        int index = holder.getFlattener().index(tag);
++        return index >= 0 && holder.get(index);
+     }
+ }

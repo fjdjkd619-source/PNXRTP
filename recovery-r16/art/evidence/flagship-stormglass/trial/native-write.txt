@@ -1,0 +1,1 @@
+NATIVE_TRIAL_VAULT_WRITE_PASS four Breeze trial spawners, four vaults, four native key checks; no player encounter

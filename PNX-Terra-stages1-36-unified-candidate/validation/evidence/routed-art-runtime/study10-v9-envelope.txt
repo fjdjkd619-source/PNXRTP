@@ -1,0 +1,2 @@
+RECOVERY_ENVELOPE_BORROW_PASS parentGlobal=1 childNoDoubleCount=1 overCapRefusal=1 threadIsolation=1 parentEarlyRefusal=1 noLeak=1
+GROUPED_NATIVE_COLD_FAILURE_PASS exactRows=106 faultBoundaries=2 intactWal=true
