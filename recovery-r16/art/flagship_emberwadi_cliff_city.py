@@ -3,6 +3,7 @@ A single coherent city, not a counted collection of houses. Natural placement op
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_emberwadi_cliff_city"
 RED='red_sandstone'; AMBER='orange_stained_glass'; YELLOW='yellow_stained_glass'
 CHESTS={
@@ -313,6 +314,60 @@ def emberwadi_cliff_city():
         dx,dz=cells[i%len(cells)];v.box(8+dx,y+1,26+dz,8+dx,y+3,26+dz,AIR)
     v.box(8,33,25,8,35,25,AIR)
     v.goal('High civic survey archive',8,42,26)
+    # The rear canyon galleries become actual occupied residential streets.
+    # Western route rises through rock from upper market to two rear
+    # chambers. The eastern crest gains a distinct terraced observatory.
+    supported_stair(v,-32,25,-32,33,12,20,3,SAND)
+    v.box(-36,20,32,-27,20,35,CUT);v.box(-36,21,32,-27,23,35,AIR)
+    v.box(-36,20,33,-26,20,40,SAND);v.box(-36,19,33,-26,19,40,RED)
+    v.box(-36,21,33,-30,29,39,RED);v.box(-35,21,34,-31,28,38,AIR)
+    v.box(-30,21,35,-29,25,37,AIR)
+    for x in (-36,-33,-30):
+        pillar(v,x,39,21,30,COLUMN,COPPER)
+        v.box(x-1,24,40,x+1,27,40,AMBER)
+        v.box(x-2,23,40,x+2,23,41,SAND)
+    for x in range(-37,-28):
+        y=31+round(5*(1-abs(x+33)/4));v.box(x,y-2,32,x,y,40,RED if x%3 else SAND)
+    v.box(-35,21,37,-32,21,38,WOOD);v.set(-34,22,37,LIGHT)
+    v.box(-29,20,32,-26,20,40,CUT);v.box(-29,21,32,-26,23,40,AIR)
+    supported_stair(v,-32,25,-32,33,12,20,3,SAND)
+    # Real narrow street continues onto the higher inner balcony,
+    # with a covered scholar chamber cut directly into the canyon.
+    supported_stair(v,-26,35,-18,35,20,24,3,CUT)
+    v.box(-19,24,33,-15,24,36,CUT);v.box(-19,25,33,-15,27,36,AIR)
+    v.box(-22,24,29,-14,24,36,SAND);v.box(-21,25,30,-15,31,34,AIR)
+    for x in (-21,-16):
+        pillar(v,x,36,25,32,COLUMN,RED);v.box(x-1,29,36,x+1,30,37,AMBER)
+    arch(v,-18,25,36,3,7,2,SAND,COPPER)
+    v.box(-20,25,31,-16,25,32,WOOD);v.set(-18,26,31,BOOK)
+    supported_stair(v,-26,35,-18,35,20,24,3,CUT)
+    # Irregular eastern crest extensions carry an inhabited observation
+    # pavilion on strong cut-stone corbels rather than another tiny box.
+    v.box(17,26,19,30,28,31,RED);v.box(17,28,19,30,28,31,CUT)
+    v.octagon(26,26,29,40,6,SAND,4);v.octagon(26,26,29,39,4,AIR)
+    v.box(20,29,24,22,33,28,AIR)
+    for x,z in circle_points(26,26,6)[::3]:
+        pillar(v,x,z,29,41,COLUMN,COPPER)
+        v.box(x,33,z,x,37,z,AMBER)
+    for y in range(41,49):
+        rr=max(1,6-(y-41)//2);v.octagon(26,26,y-1,y,rr,COPPER,max(0,rr-2))
+    finial(v,26,26,49,GOLD)
+    v.box(25,29,28,28,29,29,WOOD);v.set(26,30,28,AMETHYST)
+    v.box(15,32,18,19,32,20,CUT);v.box(15,33,18,19,35,20,AIR)
+    supported_stair(v,18,20,22,20,32,28,3,SAND)
+    v.box(21,28,20,22,28,26,CUT);v.box(21,29,20,22,31,26,AIR)
+    supported_stair(v,18,20,22,20,32,28,3,SAND)
+    # More natural sandstone shelves, tied to the cliff rather than a
+    # broad universal base, vegetation in locally held rock pockets.
+    for cx,z,h in ((-45,32,14),(-41,35,10),(44,31,13),(36,38,8)):
+        for y in range(h-5,h+1):
+            rr=max(2,5-(h-y)//2);v.disk(cx,z,y,y,rr,RED if y<h else SAND)
+        v.line((cx,h-5,z),(cx,h-5,z-5),RED,2)
+        v.column(cx,z,h+1,h+4,LOG);v.disk(cx,z,h+4,h+5,2,LEAF)
+    v.set(-31,17,26,AIR)
+    v.goal('West rear sandstone house',-33,21,36)
+    v.goal('Higher rear scholar chamber',-18,25,33)
+    v.goal('East crest observatory',26,29,26)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
