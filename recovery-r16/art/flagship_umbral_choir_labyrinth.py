@@ -255,8 +255,57 @@ def umbral_choir_labyrinth():
     v.box(18,14,-12,19,18,-5,STONE)
     v.box(-19,-25,0,-19,-25,0,CUT);v.box(-17,-25,0,-17,-25,0,CUT)
     v.box(-19,-24,0,-19,-22,0,AIR);v.box(-17,-24,0,-17,-22,0,AIR)
+    # The choir's north transept opens into a single soaring ritual nave
+    # across all three levels, rather than three identical sealed storeys.
+    # The pool's x>=1 shell and the original stair/loot lanes are intact.
+    v.box(-10,-25,-11,-1,0,-4,AIR)
+    v.box(-11,-26,-12,0,-26,-3,CUT)
+    for x in (-11,0):
+        for z in (-12,-3):
+            pillar(v,x,z,-25,9,SLATE,IVORY)
+            for y in (-20,-15,-9,-4,1,6):
+                v.box(x-1,y,z-1,x+1,y,z+1,STONE)
+                v.set(x,y+1,z,AMETHYST)
+        for floor in (-15,-4):
+            v.box(x-1,floor,-12,x+1,floor,-3,CUT)
+            for z in (-10,-8,-6):v.set(x,floor+1,z,SLATE)
+    # Layered arches along the open well, raised gallery bridges and
+    # staggered reliefs on the choir ribs.
+    for z in (-12,-3):
+        for x in range(-11,1):
+            t=round(8*(1-abs(x+5.5)/5.5))
+            v.box(x,3+t,z,x,5+t,z,SLATE)
+            v.set(x,6+t,z,IVORY)
+            for y in (-23,-12,-1):
+                if x in (-11,0):v.box(x-1,y,z-1,x+1,y+1,z+1,AMETHYST)
+    for floor,z in ((-4,-7),(-15,-9)):
+        v.box(-12,floor,z-1,1,floor,z+1,CUT)
+        for x in (-10,-7,-4,-1):
+            v.set(x,floor+1,z-1,SLATE);v.set(x,floor+1,z+1,SLATE)
+        v.box(-12,floor+1,z,1,floor+3,z,AIR)
+    # Actual floor of the sunken ritual chamber: distinct ceremonial
+    # lectern, tessellated mosaic, and an illuminated jagged wall recess.
+    mosaic(v,-5,-7,-26,4,SLATE,AMETHYST)
+    for x in (-9,-2):
+        v.box(x,-25,-11,x,-22,-9,BOOK)
+        v.box(x-1,-21,-12,x+1,-21,-8,IVORY)
+        v.set(x,-20,-10,LIGHT)
+    v.box(-7,-25,-11,-4,-25,-10,SLATE);v.set(-6,-24,-10,AMETHYST)
+    v.box(-8,-26,-5,-1,-26,-3,CUT);v.box(-8,-25,-5,-1,-23,-3,AIR)
+    v.box(-2,-26,-3,0,-26,1,CUT);v.box(-2,-25,-3,0,-23,1,AIR)
+    # Connect the distinct navigable balcony levels to the old choir.
+    for floor,z in ((-4,-7),(-15,-9)):
+        v.box(-13,floor,z,3,floor,z,CUT)
+        v.box(-13,floor+1,z,3,floor+3,z,AIR)
+    v.box(-12,-4,-12,-12,-4,-3,CUT);v.box(-12,-3,-12,-12,-1,-3,AIR)
+    v.box(1,-4,-12,1,-4,-3,CUT);v.box(1,-3,-12,1,-1,-3,AIR)
+    v.box(-12,-15,-11,-12,-15,-3,CUT);v.box(-12,-14,-11,-12,-12,-3,AIR)
+    v.box(0,-4,-12,1,-4,-3,CUT);v.box(0,-3,-12,1,-1,-3,AIR)
     for name,x,y,z in [('Ruined entry',0,0,-21),('Upper choir',0,-3,-10),('Cantor room',-16,-3,2),('East choir transept',12,-3,14),('Echo stair bottom',2,-14,17),('Echo pool viewpoint',0,-14,3),('East echo chamber',18,-14,7),('West echo gallery',-18,-14,12),('Deep stair bottom',-18,-25,0),('Deep reliquary',-17,-25,-8),('Radial choir',-1,-25,4),('Concealed hymn route',-1,-25,17),('Silent hymn alcove',4,-25,18)]:
         v.goal(name,x,y,z)
+    v.goal('Upper choral skybridge',-5,-3,-7)
+    v.goal('Middle echo balcony',-5,-14,-9)
+    v.goal('Sunken ritual nave',-5,-25,-5)
     v.goal('Upper hidden library',-18,-3,-7)
     v.goal('Deep memorial archive',14,-25,17)
     for (x,y,z),(name,loot) in CHESTS.items():
