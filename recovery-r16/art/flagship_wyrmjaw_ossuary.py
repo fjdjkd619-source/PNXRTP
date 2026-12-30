@@ -262,6 +262,22 @@ def wyrmjaw_ossuary():
     for label,x,y,z in [('Ossuary road',0,1,-19),('Mouth descent',0,1,-13),('First chamber',0,-3,8),('East stair entrance',18,-3,2),('Maze east gallery',16,-11,15),('Maze central crossing',0,-11,9),('Lower west stair',-15,-11,10),('Heart chamber',-9,-21,20),('Heart altar approach',0,-21,23)]:
         v.goal(label,x,y,z)
     v.goal('western maze descent',-18,-11,16)
+    # Accessible memorial archive in the rear fossil ridge, under the vertebrae.
+    v.box(-8,1,16,8,7,24,DARK);v.box(-7,2,17,7,6,23,AIR)
+    v.box(-7,1,17,7,1,23,CUT)
+    v.box(-2,2,16,2,5,16,AIR)
+    v.box(-2,0,10,2,0,15,CUT);v.box(-2,1,10,2,4,15,AIR)
+    v.box(-2,1,15,2,1,16,CUT)
+    for x in (-7,7):
+        for z in (18,21):
+            v.box(x,2,z-1,x,4,z+1,BOOK);v.set(x,5,z,LIGHT)
+    for x in (-5,5):
+        v.box(x-1,2,20,x+1,2,21,WOOD);v.set(x,3,21,WHITE)
+    v.box(-26,0,-19,-24,0,25,CUT);v.box(-26,1,-19,-24,3,25,AIR)
+    v.box(-26,0,-19,-3,0,-17,CUT);v.box(-26,1,-19,-3,3,-17,AIR)
+    v.box(-24,0,24,-2,0,26,CUT);v.box(-24,1,24,-2,3,26,AIR)
+    v.box(-2,1,24,2,1,26,CUT);v.box(-2,2,23,2,4,26,AIR)
+    v.goal('rear memorial archive',0,2,20)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     for (x,y,z),mob in SPAWNERS.items():
