@@ -7,6 +7,12 @@ name: Nexuz fresh adapter + R16StructureRegistry artifacts
 on:
   push:
     branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228, work/r16-full-20261228]
+    paths-ignore:
+      - 'CODEX_RECOVERY_STATE.md'
+      - 'PROJECT_EXECUTION_LEDGER.md'
+      - 'PROJECT_COMPLETION_ROADMAP.md'
+      - 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage25*/**'
+      - 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage26*/**'
   workflow_dispatch:
 
 permissions:

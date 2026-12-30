@@ -10,6 +10,9 @@ public final class ScopedViewReadinessPriorityContracts {
   var s=q.live(now+3,live::contains);must(s.focus()==a&&s.roots().size()==2);
   must(s.score(8,-11,9,16)==0&&s.score(4,21,-31,16)==1&&s.score(6,-12,8,16)==1);
   must(s.score(2,-28,9,16)==19&&s.score(2,-29,9,16)==Integer.MAX_VALUE);
+  must(s.score(0,-28,9,16)==49&&s.score(2,-11,9,16)==2);
+  must(s.score(2,-28,9,16)<s.score(0,-11,9,16));
+  must(s.score(4,-28,9,16)==Integer.MAX_VALUE&&s.score(6,-28,9,16)==Integer.MAX_VALUE);
   must(s.score(0,20,-30,16)==Integer.MAX_VALUE);
   live.remove(a);q.dropUnless(a,live::contains);must(q.live(now+4,live::contains).focus()==b);
   for(int i=0;i<300;i++){long x=k(40,i);live.add(x);q.note(x,now+5+i,live::contains);}

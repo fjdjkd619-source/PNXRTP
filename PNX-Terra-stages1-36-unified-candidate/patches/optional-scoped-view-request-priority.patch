@@ -95,7 +95,7 @@
          return false;
 --- /dev/null
 +++ b/src/main/java/org/powernukkitx/level/generator/ScopedViewReadinessPriority.java
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,78 @@
 +package org.powernukkitx.level.generator;
 +
 +import java.util.*;
@@ -147,7 +147,15 @@
 +            }
 +            long xx=(int)(focus>>32),zz=(int)focus;
 +            long d=Math.max(Math.abs((long)x-xx),Math.abs((long)z-zz));
-+            return d<=sourceRadius+1?2+(int)d:Integer.MAX_VALUE;
++            if(d>sourceRadius+1)return Integer.MAX_VALUE;
++            // TerraGenerator.getGenerationTasks() maps NEEDS_STRUCTURE_PP (2)
++            // to actual anchor population, stopping at NEEDS_POPULATION (4).
++            // State 4 is asynchronous cross-chunk finalization, NOT source
++            // population. Favor already prepared sources over more terrain;
++            // never prioritize remote finalization or expand its barriers.
++            if(state==2)return 2+(int)d;
++            if(state==0)return 32+(int)d;
++            return Integer.MAX_VALUE;
 +        }
 +    }
 +
