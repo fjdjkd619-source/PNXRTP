@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'rosewood_root_maze_sanctuary':('rosewood_root_maze_sanctuary',[87,81,87],104103,79166,9,0,'b6e526e98a850e2ddad0a0e17a7ca8508f8d295c','21ab6e2b835b46c98d789a8f4f8ccb776a6dcb10345c2b48df807b6bff0c4573'),
+    'rosewood_root_maze_sanctuary':('rosewood_root_maze_sanctuary',[87,81,87],115048,88222,11,0,'556dd7d3142329f655cfb47531b5c9569787555b','381a1b95ba58749d5ff609e1f9488a8b59048bb71dbbaa45bcfc2802affc260e'),
     'duskglass_star_compass_citadel':('duskglass_star_compass_citadel',[85,59,94],94832,52203,9,0,'f0fe55716b44f41a71d6565db95c061a7f118482','821510a28b00fc9b3b55630a0bf2102f0c905dca766233d118bb2a3474c56db5'),
 }
 
