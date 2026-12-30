@@ -150,8 +150,64 @@ def blackrose_lantern_city():
     v.box(-34,1,-10,-32,3,-10,AIR)
     supported_stair(v,-34,-11,-34,-18,0,7,1,CUT)
     v.box(-34,8,-18,-32,10,-18,AIR)
+    # A true Gothic polygonal apse gives the cathedral a unique plan
+    # unlike the Ivory bridge keep. The existing rear rose towers remain;
+    # reachable choir stalls, stained windows and carved exterior piers.
+    v.octagon(0,-22,-1,0,6,CUT)
+    v.octagon(0,-22,1,16,6,black,4);v.octagon(0,-22,1,15,4,AIR)
+    v.box(-3,1,-17,3,7,-12,AIR);v.box(-3,0,-22,3,0,-12,CUT)
+    for x,z in circle_points(0,-22,6)[::3]:
+        pillar(v,x,z,1,16,COLUMN,rose)
+        if z<-17:
+            v.box(x,5,z,x,12,z,glass)
+            v.box(x-1,4,z-1,x+1,4,z+1,IVORY)
+            v.box(x-1,13,z-1,x+1,14,z+1,rose)
+    for y in range(17,30):
+        r=max(1,6-(y-17)//2);v.octagon(0,-22,y-1,y,r,SLATE,max(0,r-2))
+    finial(v,0,-22,30,GOLD)
+    for x in (-3,3):
+        v.box(x-1,1,-26,x+1,1,-22,WOOD);v.set(x,2,-25,LANTERN)
+    v.box(-2,1,-27,2,1,-25,rose);v.set(0,2,-26,AMETHYST)
+    v.box(-3,1,-22,3,3,-17,AIR)
+    # West artisan street: irregular stone shopfront and narrow raised
+    # lane around the westward guild facade. Actual second-floor weaving room.
+    v.box(-51,-2,-5,-39,0,6,STONE)
+    v.box(-50,1,-4,-40,13,5,black);v.box(-49,1,-3,-41,12,4,AIR)
+    v.box(-40,1,-1,-39,4,2,AIR)
+    for z in (-4,0,5):
+        pillar(v,-50,z,1,14,COLUMN,rose)
+        v.box(-51,4,z-1,-50,8,z+1,glass)
+        v.box(-52,3,z-1,-50,3,z+1,IVORY)
+        v.box(-51,9,z-2,-50,10,z+2,rose)
+    for x in range(-52,-38):
+        y=14+round(9*(1-abs(x+45)/7))
+        v.box(x,y-2,-5,x,y,6,SLATE)
+        if x%3==0:v.box(x,y+1,-5,x,y+1,-4,rose)
+    v.box(-49,7,-3,-41,7,4,CUT);v.box(-48,8,-2,-42,12,3,AIR)
+    v.box(-47,8,-2,-44,8,-1,WOOD);v.set(-45,9,-2,BOOK)
+    v.box(-47,1,2,-44,1,3,WOOD);v.set(-45,2,3,LANTERN)
+    v.box(-40,0,-1,-30,0,2,CUT);v.box(-40,1,-1,-30,3,2,AIR)
+    supported_stair(v,-41,8,-41,1,0,7,1,CUT)
+    v.box(-43,7,0,-41,7,1,CUT);v.box(-43,8,0,-41,10,1,AIR)
+    supported_stair(v,-41,8,-41,1,0,7,1,CUT)
+    # East open lantern market is a contrasting ambulatory with a
+    # curved lantern crown and small theatrical stage, not a closed house.
+    v.box(39,-2,-5,51,0,6,STONE)
+    for x in (40,50):
+        for z in (-4,5):pillar(v,x,z,1,10,COLUMN,rose)
+    for z in (-4,5):arch(v,45,1,z,5,10,2,IVORY,rose)
+    v.box(39,11,-5,51,11,6,CUT)
+    for y in range(12,21):
+        rr=max(1,6-(y-12)//2);v.octagon(45,0,y-1,y,rr,black,max(0,rr-2))
+    finial(v,45,0,21,GOLD)
+    v.box(42,1,-3,48,1,-1,WOOD);v.set(45,2,-2,LANTERN)
+    v.box(40,0,0,30,0,2,CUT);v.box(40,1,0,30,3,2,AIR)
     v.goal('lantern square',0,1,25);v.goal('west lantern guild',-30,1,18);v.goal('east rose apothecary',30,1,18);v.goal('northwest coin market',-30,1,-16);v.goal('northeast artisan hall',30,1,-16);v.goal('upper rose council',0,17,0);v.goal('secret lantern crypt',0,-11,9);v.goal('blackrose treasury',0,-23,13)
     v.goal('Upper northwestern coin ledger',-30,8,-17)
+    v.goal('Northern cathedral choir apse',0,1,-24)
+    v.goal('West artisan street workshop',-45,1,0)
+    v.goal('West weaving loft',-45,8,1)
+    v.goal('East open lantern market',45,1,2)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
