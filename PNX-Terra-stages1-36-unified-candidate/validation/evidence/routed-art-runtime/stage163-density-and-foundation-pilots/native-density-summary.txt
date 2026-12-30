@@ -1,0 +1,2 @@
+NATIVE_GRID_CONFIG width=256 cellWidth=512 salt=59317 resolution=4 blend=false amplitude=0.0 dry=58
+NATIVE_GRID_PANEL_COMPLETE candidates=578 routesSelected=222 distinctRoutes=37 locatorCandidates=86 accepted=5 terrainChunks=936 no actual population/world/client

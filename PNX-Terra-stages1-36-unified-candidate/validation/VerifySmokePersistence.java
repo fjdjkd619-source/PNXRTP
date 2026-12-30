@@ -45,8 +45,11 @@ public final class VerifySmokePersistence {
         this.world = world;
         this.reach = reach;
         // A named fixed profile, not a way to silently reduce or choose an easier target set.
-        if (Boolean.getBoolean("pnx.verify.twoOrdinaryVd2Views")) {
-            if (x != 0 || z != 0 || reach != 80) throw new IllegalArgumentException("ordinary fixture mismatch");
+        boolean ordinary80=Boolean.getBoolean("pnx.verify.twoOrdinaryVd2Views");
+        boolean ordinary256=Boolean.getBoolean("pnx.verify.twoOrdinaryFullReachVd2Views");
+        if (ordinary80 && ordinary256)throw new IllegalArgumentException("select exactly one ordinary fixture profile");
+        if (ordinary80 || ordinary256) {
+            if (x != 0 || z != 0 || reach != (ordinary256?256:80)) throw new IllegalArgumentException("ordinary fixture mismatch");
             // Native vd=2 accepts the entire 5x5 inner square; x centers 0,1 give a 6x5 union.
             for (int xx = -2; xx <= 3; xx++) for (int zz = -2; zz <= 2; zz++)
                 targets.put(new ChunkPos(xx, zz), new ArrayList<>());

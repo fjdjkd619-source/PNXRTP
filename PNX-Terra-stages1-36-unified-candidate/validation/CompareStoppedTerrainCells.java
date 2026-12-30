@@ -70,8 +70,8 @@ public final class CompareStoppedTerrainCells {
         return changed;
     }
     public static void main(String[] args)throws Exception{
-        if(args.length!=3||!Set.of("five","east").contains(args[2]))
-            throw new IllegalArgumentException("stoppedDB-before stoppedDB-after five|east");
+        if(args.length!=3||!Set.of("five","east","ordinary30").contains(args[2]))
+            throw new IllegalArgumentException("stoppedDB-before stoppedDB-after five|east|ordinary30");
         Path a=Path.of(args[0]).toRealPath(),b=Path.of(args[1]).toRealPath();
         if(a.equals(b))throw new IOException("distinct stopped databases required");
         Path tmp=Files.createTempDirectory("pnx-compare-stopped-");
@@ -80,6 +80,7 @@ public final class CompareStoppedTerrainCells {
             try(DB left=new Iq80DBFactory().open(copy(a,tmp.resolve("a")).toFile(),OPTIONS);
                 DB right=new Iq80DBFactory().open(copy(b,tmp.resolve("b")).toFile(),OPTIONS)){
                 int[][] targets=args[2].equals("east")?new int[][]{{1,0}}:new int[][]{{-1,0},{0,-1},{0,0},{0,1},{1,0}};
+                if(args[2].equals("ordinary30")){targets=new int[30][2];int i=0;for(int x=-2;x<=3;x++)for(int z=-2;z<=2;z++)targets[i++]=new int[]{x,z};}
                 int diff=0;for(int[] target:targets)diff+=check(left,right,target[0],target[1]);
                 System.out.printf("TOTAL chunks=%d checked=%d changed=%d%n",targets.length,targets.length*196608,diff);
             }

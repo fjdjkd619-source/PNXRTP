@@ -1,0 +1,57 @@
+{
+  "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+  "verdict": "native generation/shutdown errors after readiness; strict gate remains red",
+  "worldSeed": 20261227,
+  "startedFresh": true,
+  "headlessTargetsTriggered": false,
+  "closedLogVerdict": "ORDINARY_VIEW_PASS",
+  "closureOrderingTestOnly": false,
+  "ordinaryNativeRequestPriorityMode": "off",
+  "immutableReadsEnabled": true,
+  "reversedOrdinaryRequestOrder": false,
+  "extraObservationSeconds": 180,
+  "strictDeadlineSeconds": 420,
+  "targetVerified": false,
+  "prioritySource": "actual native requestView coordinate hints, oldest focus, exact full reach, one-in-eight oldest-work fairness; no synthetic centers",
+  "allowHeapOnlyDiagnostic": true,
+  "sourceReach": [
+    256
+  ],
+  "ordinary117Rebuildable": false,
+  "ordinary117ImmutableBound": false,
+  "ordinary151ImmutableBound": true,
+  "childExit": 0,
+  "stop": "console stop",
+  "processVmHWMKiB": 2294016,
+  "elapsedSeconds": 401.2,
+  "start": [
+    "ORDINARY_VIEW_START owners=2 physicalUnion=462 visibleUnion=30 physicalRadius=10 testedViewDistance=2 configuredSpawnThreshold=56 noRealPlayers=true noForcedComplete=true"
+  ],
+  "firstAndLastProgress": [
+    "ORDINARY_VIEW_PROGRESS elapsed=0 getChunkAsyncCallbacks=1 visible=30 ready=0 readyOriginCross=0/5 states={GENERATING:light=false:available=false=1} originDiagnostic=GenerationDiagnostic[chunkState=GENERATING, demandTarget=COMPLETE, requestState=null, queued=false, pendingCount=450, inFlightCount=12, drivenChunkCount=1, driveScheduled=false, drivenCeiling=11, view=true, suspended=0, ageMillis=0, deferrals=0, dependency=executing]",
+    "ORDINARY_VIEW_PROGRESS elapsed=380 getChunkAsyncCallbacks=30 visible=30 ready=25 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=25, NEEDS_LIGHTING:light=false:available=false=5} originDiagnostic=GenerationDiagnostic[chunkState=COMPLETE, demandTarget=null, requestState=null, queued=false, pendingCount=338, inFlightCount=9, drivenChunkCount=0, driveScheduled=false, drivenCeiling=-1, view=true, suspended=83, ageMillis=0, deferrals=0, dependency=none]"
+  ],
+  "terminal": [
+    "ORDINARY_VIEW_PASS elapsed=387 getChunkAsyncCallbacks=30 visible=30 ready=30 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=30} returnedLeases=true actualNetworkPackets=0"
+  ],
+  "coreSHA256": "0089f583361ce38b384a9c6a71cfc38fbed9e39f7f9c71e73e34cac327cad96b",
+  "adapterSHA256": "1b132930ce7ccf518e91650aa5901da93a8c1c0e1fc60db0594c79aa2020f2f0",
+  "probeSHA256": "42100c257dc866e88af18e99b047e58bb4fde9e4d00cfb448656b6a5f27fd25c",
+  "scopedNetworkReadinessPriority": true,
+  "nativeErrorCount": 152,
+  "lastNativeErrors": [
+    "04:18:26 [main] [ERROR] [PNX-Terra] Cross-chunk apply failed chunk=ChunkPos[x=6, z=2]",
+    "04:18:26 [main] [ERROR] Chunk generation task 'Terra Cross-Chunk Finalization' failed for chunk (6, 2) in level 'world'; rolled back POPULATING -> NEEDS_POPULATION",
+    "04:18:26 [main] [ERROR] [PNX-Terra] Cross-chunk apply failed chunk=ChunkPos[x=6, z=3]",
+    "04:18:26 [main] [ERROR] Chunk generation task 'Terra Cross-Chunk Finalization' failed for chunk (6, 3) in level 'world'; rolled back POPULATING -> NEEDS_POPULATION",
+    "04:18:26 [main] [ERROR] [PNX-Terra] Cross-chunk apply failed chunk=ChunkPos[x=6, z=4]",
+    "04:18:26 [main] [ERROR] Chunk generation task 'Terra Cross-Chunk Finalization' failed for chunk (6, 4) in level 'world'; rolled back POPULATING -> NEEDS_POPULATION",
+    "04:18:26 [main] [ERROR] [PNX-Terra] Cross-chunk apply failed chunk=ChunkPos[x=6, z=5]",
+    "04:18:26 [main] [ERROR] Chunk generation task 'Terra Cross-Chunk Finalization' failed for chunk (6, 5) in level 'world'; rolled back POPULATING -> NEEDS_POPULATION"
+  ],
+  "readinessObservations": [
+    "SCOPED_FIRST_NETWORK_READY elapsedMillis=301827 x=0 z=0 actualPackets=0",
+    "SCOPED_NETWORK_READY_STATS count=30 firstMillis=301827 medianMillis=369348 lastMillis=387570 actualPackets=0"
+  ],
+  "physicalDiskReservationDenied": false
+}

@@ -18,7 +18,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('core','adapter','pack','proof','author','pnx','jdk','output'):p.add_argument(name,type=Path)
  p.add_argument('--expected-tree',required=True);p.add_argument('--expected-count',required=True,type=int);p.add_argument('--expected-natural',required=True,type=int);p.add_argument('--expected-tables',required=True,type=int);p.add_argument('--expected-entries',required=True,type=int)
- p.add_argument('--expected-core',required=True);p.add_argument('--expected-adapter',required=True);p.add_argument('--native-site-panel',action='store_true');p.add_argument('--resume-after-registry',action='store_true',help='continue exact previously verified catalog/registry, never overwrite results');p.add_argument('--resume-after-compiler',action='store_true',help='continue verified compiler and exact geometry inputs')
+ p.add_argument('--expected-core',required=True);p.add_argument('--expected-adapter',required=True);p.add_argument('--native-site-panel',action='store_true');p.add_argument('--native-site-witnesses',type=Path,help='prior actual provider route witness TSV; native panel revalidates every site');p.add_argument('--resume-after-registry',action='store_true',help='continue exact previously verified catalog/registry, never overwrite results');p.add_argument('--resume-after-compiler',action='store_true',help='continue verified compiler and exact geometry inputs')
  a=p.parse_args();core,adapter,pack,proof,author,pnx,jdk,out=(getattr(a,n).resolve() for n in ('core','adapter','pack','proof','author','pnx','jdk','output'))
  assert not (a.resume_after_registry and a.resume_after_compiler)
  resume=a.resume_after_registry or a.resume_after_compiler
@@ -93,7 +93,7 @@ def main():
     fields=row.split('\t');r=m['records'][fields[0]]
     assert len(fields)==4 and fields[1]==r['feature'] and fields[2]==r['mode'] and fields[3]==(r.get('biome') or '') and r['origin_min']<=r['origin_max']
     f.write(row+'\t'+str(r['origin_min'])+'\t'+str(r['origin_max'])+'\n')
-  native_run('NativeAuthorNaturalSitePanel',[site_routes,sites,geometry,a.expected_tree,out/'natural-site-panel.tsv'],'natural-site-panel.log')
+  native_run('NativeAuthorNaturalSitePanel',[site_routes,a.native_site_witnesses.resolve() if a.native_site_witnesses else sites,geometry,a.expected_tree,out/'natural-site-panel.tsv'],'natural-site-panel.log')
   native_run('NativeAuthorDistributorPanel',[registry/'author-routes.tsv',geometry,a.expected_tree,2,out/'distributor-panel.tsv'],'distributor-panel.log')
  result={'scope':'native registry, compiler, synthetic voxel geometry/actor intents, loot oracle, 60 native base samples and NBT previews; not final natural site/art/client/host acceptance','tree':a.expected_tree,'files':m['output_files'],'authorCount':a.expected_count,'dryNaturalCandidates':a.expected_natural,'labAliases':a.expected_count-a.expected_natural,'nativeLootTables':a.expected_tables,'nativeLootEntries':a.expected_entries,'coreSHA256':sha(core),'baseAdapterSHA256':sha(adapter),'catalogAdapterSHA256':sha(new),'previewSHA256':sha(out/'PNXRTP-author-native-previews.zip'),'nativeSitePanelRequested':a.native_site_panel}
  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

@@ -782,7 +782,7 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
         } finally {
             lock.unlock();
         }
-        IllegalStateException closing = new IllegalStateException("Cross-chunk dependency scheduler is closing");
+        var closing = new org.powernukkitx.level.generator.ControlledGenerationShutdownException("Cross-chunk dependency scheduler is closing");
         for (TargetBarrier barrier : pending) {
             if (!barrier.ready.isDone()) barrier.ready.completeExceptionally(closing);
         }

@@ -1,0 +1,51 @@
+{
+  "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+  "verdict": "ORDINARY_VIEW_PASS",
+  "worldSeed": 20261227,
+  "startedFresh": true,
+  "headlessTargetsTriggered": false,
+  "closedLogVerdict": "ORDINARY_VIEW_PASS",
+  "closureOrderingTestOnly": false,
+  "ordinaryNativeRequestPriorityMode": "off",
+  "immutableReadsEnabled": true,
+  "reversedOrdinaryRequestOrder": false,
+  "extraObservationSeconds": 180,
+  "strictDeadlineSeconds": 420,
+  "targetVerified": false,
+  "prioritySource": "actual native requestView coordinate hints, oldest focus, exact full reach, one-in-eight oldest-work fairness; no synthetic centers",
+  "allowHeapOnlyDiagnostic": true,
+  "sourceReach": [
+    256
+  ],
+  "ordinary117Rebuildable": false,
+  "ordinary117ImmutableBound": false,
+  "ordinary151ImmutableBound": true,
+  "childExit": 0,
+  "stop": "console stop",
+  "processVmHWMKiB": 2424836,
+  "elapsedSeconds": 383.7,
+  "start": [
+    "ORDINARY_VIEW_START owners=2 physicalUnion=462 visibleUnion=30 physicalRadius=10 testedViewDistance=2 configuredSpawnThreshold=56 noRealPlayers=true noForcedComplete=true"
+  ],
+  "firstAndLastProgress": [
+    "ORDINARY_VIEW_PROGRESS elapsed=0 getChunkAsyncCallbacks=1 visible=30 ready=0 readyOriginCross=0/5 states={GENERATING:light=false:available=false=1} originDiagnostic=GenerationDiagnostic[chunkState=GENERATING, demandTarget=COMPLETE, requestState=null, queued=false, pendingCount=450, inFlightCount=12, drivenChunkCount=1, driveScheduled=false, drivenCeiling=11, view=true, suspended=0, ageMillis=0, deferrals=0, dependency=executing]",
+    "ORDINARY_VIEW_PROGRESS elapsed=360 getChunkAsyncCallbacks=30 visible=30 ready=25 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=25, NEEDS_LIGHTING:light=false:available=false=5} originDiagnostic=GenerationDiagnostic[chunkState=COMPLETE, demandTarget=null, requestState=null, queued=false, pendingCount=340, inFlightCount=11, drivenChunkCount=0, driveScheduled=false, drivenCeiling=-1, view=true, suspended=83, ageMillis=0, deferrals=0, dependency=none]"
+  ],
+  "terminal": [
+    "ORDINARY_VIEW_PASS elapsed=367 getChunkAsyncCallbacks=30 visible=30 ready=30 readyOriginCross=5/5 states={COMPLETE:light=true:available=true=30} returnedLeases=true actualNetworkPackets=0"
+  ],
+  "coreSHA256": "47892b8acdc59bbc42d085522d70f61465e010642c333a7d63ccdf3671234ecf",
+  "adapterSHA256": "81d921a02ea47f871ce2ff525d2405ccd7edc27a53945e31861da98da9ffe34f",
+  "probeSHA256": "1916978c3439057182f1c997ab0fe7eddcdd30bb7ffbebcf12b08a137d524371",
+  "scopedNetworkReadinessPriority": true,
+  "nativeErrorCount": 0,
+  "lastNativeErrors": [],
+  "readinessObservations": [
+    "SCOPED_FIRST_NETWORK_READY elapsedMillis=293248 x=0 z=0 actualPackets=0",
+    "SCOPED_NETWORK_READY_STATS count=30 firstMillis=293248 medianMillis=349393 lastMillis=367698 actualPackets=0"
+  ],
+  "physicalDiskReservationDenied": false,
+  "controlledShutdownRollbacks": [
+    76
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "scope": "exact physical-material alias correction only; no natural admission, original authored geometry/actor suffix byte-exact",
+  "baseQualityTree": "94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9",
+  "candidateTree": "c782806b19d278dbf43c57df15d5ba074872e4ed5a0190b4de870c9ffed938a9",
+  "packFiles": 1893,
+  "scriptChanges": 151,
+  "guardOccurrences": 142946,
+  "changed": {
+    "structures/fantasy/fantasy_r16_author_prism_colossus.tesf": {
+      "old": "1cb9aa48d7eb8310135e4f06bc3dbab9b6f3118f1810fa0325ca40c208c415a9",
+      "new": "6f2844fd68ade07fb44ff9a1d558127438bae1fc3c0cdebd27cc9a7d221bfa14",
+      "aliasGuardOccurrences": 503,
+      "unchangedGeometryActorSuffixSHA256": "8fa89e5e5b717de16e3e26fa7c34eae8a8aeda3378b821617eefe0d62712b37a"
+    },
+    "structures/fantasy/fantasy_r16_author_hollow_star_abyss.tesf": {
+      "old": "89df8bc47a622b656546ce5c503d5ca893574341a28092f7efcff37481d19cba",
+      "new": "bea4873093bc38d78b5cab4ed334bd998925a6f999297d66d9c40e128b9a8376",
+      "aliasGuardOccurrences": 3093,
+      "unchangedGeometryActorSuffixSHA256": "ab1de34febb7902db5496dd1d11b4a4832df147a75cfdabb7788a9f69ed39fea"
+    },
+    "structures/fantasy/fantasy_r16_author_boreal_crown.tesf": {
+      "old": "cde28f4481236373fd875f4e0aac12f2373329f4bdf464b1bc6ff630333c59f5",
+      "new": "2ebec3f5e231fe9323930c1a897d64b40bcd8800a1e5f9574941b579a18a512a",
+      "aliasGuardOccurrences": 643,
+      "unchangedGeometryActorSuffixSHA256": "8e779dbb4912abde04def21bb240e268c54e3de2524a64150e07e49555e168c3"
+    },
+    "structures/fantasy/fantasy_r16_author_eclipse_necropolis.tesf": {
+      "old": "8aad01a4864331ea6d2766eeb80e646cadb34a176b4468623ceb5b95f0f3a096",
+      "new": "cc738f3eba0049d874760a31f2812961f97bd288a8449bdcafde2df3267a2199",
+      "aliasGuardOccurrences": 189,
+      "unchangedGeometryActorSuffixSHA256": "09f48cb9130ccc9a234685f5353fe5fce182a4cae8b7540b34a63a3683c0b685"
+    },
+    "structures/fantasy/fantasy_r16_author_worldheart_forge.tesf": {
+      "old": "4d4cdce0107fe10038acc20270abc3d777c6447cdd5547341bb7833cb1abb49f",
+      "new": "9ee32ed3132fdea4dbbc36ff3ea6ab90c03fb16fd88d0115708969a9cb2b3986",
+      "aliasGuardOccurrences": 692,
+      "unchangedGeometryActorSuffixSHA256": "2b6c52939fc6e03541e22fa1db9ec555074e6c0f5edd676d8afb66c3249da52f"
+    },
+    "structures/fantasy/fantasy_r16_author_everbloom_city.tesf": {
+      "old": "a78f800c13538487f49d7493313faff34c2563fe5567b9d20ca8e8b23407fbed",
+      "new": "6bb882287fb124f270b5c3b3665efaf7f4d813c8ba1e4f6adb8c9401d4e51fd7",
+      "aliasGuardOccurrences": 957,
+      "unchangedGeometryActorSuffixSHA256": "0f2c6fea296446336b33b2134e6527ffd7366e8e95bbac54e1f8048568db8526"
+    },
+    "structures/fantasy/fantasy_r16_author_dragon_oath.tesf": {
+      "old": "ebc3d942f414acd4d44336dcc1fb6d7c4c57c84728a06017917979d092f13914",
+      "new": "f2cd0e1861e3f19ebe1f30663490f534f21be23171099e93c53ad2d59dcf9df3",
+      "aliasGuardOccurrences": 1183,
+      "unchangedGeometryActorSuffixSHA256": "7dddfffa68bff086e73d03ccb7be09114ca00bfa8ee519fdbac290ae99f3ba9f"
+    },
+    "structures/fantasy/fantasy_r16_author_astral_sky_citadel.tesf": {
+      "old": "eb2bc4962c4104f0db440b80afdc6f5a4d23432dd2e17d1f5be71d87028229d3",
+      "new": "3385853ea9537008aff7bc32a4d2964d7c22d86dc75b9f5c6a71c0d6484dd0e0",
+      "aliasGuardOccurrences": 52,
+      "unchangedGeometryActorSuffixSHA256": "71485e75b03cb68c52c160fc3a86e0c5d41638741664d78a3f7e56db10755be1"
+    },
+    "structures/fantasy/fantasy_r16_author_hourglass_gardens.tesf": {
+      "old": "111270f2519f86f84e4a96d3fea33a9109ecc26067ab1c42fd75f5953c154632",
+      "new": "75e8f6f32ff379e72af3393c7fff2c833b9c99f443aae92dbcd85bcee07665e9",
+      "aliasGuardOccurrences": 773,
+      "unchangedGeometryActorSuffixSHA256": "f1f81ce0fdfdc38191ef28ecbb1cbe67753a3b9023bb29ab6ae97fb2a534ad8e"
+    },
+    "structures/fantasy/fantasy_r16_author_leviathan_cage.tesf": {
+      "old": "5fd21190f4fc280536f7720e2b6e9da982fa75ed15949cdbce2b7f050b33e724",
+      "new": "5eb7158bc06ec80026c88a92db549bc864ad5f62c8a9266629679f9ce088f163",
+      "aliasGuardOccurrences": 307,
+      "unchangedGeometryActorSuffixSHA256": "94658ae9d5ca6a124829c4eda0af3fd77e539b8631d4ccd5ede0d09fdd33d596"
+    },
+    "structures/fantasy/fantasy_r16_author_obsidian_crown.tesf": {
+      "old": "dcaeef719d8a2d3e02bdabeb9a3316790eb399f43a5ab8678d5be0220745a781",
+      "new": "c8d3be58053a01767a6f36427a866a772ba799a9080bea7b124af31691577fb4",
+      "aliasGuardOccurrences": 1112,
+      "unchangedGeometryActorSuffixSHA256": "fac5640d3a19fa655fc8e39a9acd8586fdc4a9700fd0366ea82de6d8f23bc25d"
+    },
+    "structures/fantasy/fantasy_r16_author_stormglass_observatory.tesf": {
+      "old": "431472693e595c4e28c00f5d5e7f3a7562fcbd65c5108aa3b0869690959c66d1",
+      "new": "3e7b8b46ca62a80eb188ae2967f5c191200950cbc5fe995958b3fac5a1a95fba",
+      "aliasGuardOccurrences": 1026,
+      "unchangedGeometryActorSuffixSHA256": "e0021d200d4c5f9d83f94235268f5e307967962c4d9e13e646266ee99885b149"
+    },
+    "structures/fantasy/fantasy_r16_author_worldheart_suspended.tesf": {
+      "old": "681058a7c19de79cd5f0d92b42203bed51ee73611b8b296f8287595008972f75",
+      "new": "3f0dcec11187f33f5d1dde4097fa436a671a5b746d6f98a6d437370af5690473",
+      "aliasGuardOccurrences": 209,
+      "unchangedGeometryActorSuffixSHA256": "a44b6b03dcd6376bbe812b6158a8f8ae0b8a3df4df011d27a82e689e32dd376b"
+    },
+    "structures/fantasy/fantasy_r16_author_dawnwater_capital.tesf": {
+      "old": "17039744facb0aa696ac61491bf13eb9558abe66819119bbdf0ed9fa1b9b7d40",
+      "new": "79df9947ffe9305b6933917481c084728b438bf4e8da714576852867701482de",
+      "aliasGuardOccurrences": 140,
+      "unchangedGeometryActorSuffixSHA256": "89a1f280710de4f3d375580598fc839ec9e4c0535de7188e9960d69337adf00b"
+    },
+    "structures/fantasy/fantasy_r16_author_amber_span.tesf": {
+      "old": "76f16533374b01c2ce404d8d0989d04741967eef20d092e9bfd6633f3f5b5cf6",
+      "new": "396f5e8cb5794d2cbf1af388fcbadedfafe815a0b376865cbf95804ba5435e14",
+      "aliasGuardOccurrences": 784,
+      "unchangedGeometryActorSuffixSHA256": "0419f7300ecbf526d4c69029f84e93cf5be92083ee09d135f57a2203a1a107db"
+    },
+    "structures/fantasy/fantasy_r16_author_mirrorwater_abbey.tesf": {
+      "old": "e8965e0e2c7fedff8e62a42e36ce188104e35b62b9e15caed249c71d88aba74c",
+      "new": "f750a4b0cf488de8bf6d4168b8ef4af835455be5a049aff3157cb3e7775b142d",
+      "aliasGuardOccurrences": 870,
+      "unchangedGeometryActorSuffixSHA256": "49352a9bee271139650298acc0c8e59d5693424faae86576d6ec564935da3190"
+    },
+    "structures/fantasy/fantasy_r16_author_silversong_lyric_house.tesf": {
+      "old": "7416fb15d0f17af791a80cbc7405a0125d5421df4f46effa8727ca8df5aab1b6",
+      "new": "eb9c04bc523917c19eb95e82dc0358dfb4f779062aa4502d33abda04d783519d",
+      "aliasGuardOccurrences": 297,
+      "unchangedGeometryActorSuffixSHA256": "7797ec9a0aff2acced467d0ebb9aee4e3ed5e8e59694c990619fe17d1ab594f9"
+    },
+    "structures/fantasy/fantasy_r16_author_pearlbreak_shipyard.tesf": {
+      "old": "fd74ea19bc4e60e5d1c6cc8bee75d8885dddea0f9f1243f1a8a2b849de6660d0",
+      "new": "4b599973ac34c1073b86d7404acb0ae59f9512caf19c9f08b295706b8188be88",
+      "aliasGuardOccurrences": 280,
+      "unchangedGeometryActorSuffixSHA256": "27b6787470c4af6266c0d7de124b1ac56e1f22788bf0803846837dceb53ac8a8"
+    },
+    "structures/fantasy/fantasy_r16_author_deepglass_mine_exchange.tesf": {
+      "old": "39d62c58aaaa75a3e02f422dac502376de9e7ba663441cd97c9c6d9f25873f72",
+      "new": "78bd176a98c2db78e52316a3cc733110e6a5a0061c642fe030ebdb662bf66576",
+      "aliasGuardOccurrences": 817,
+      "unchangedGeometryActorSuffixSHA256": "cce4afabaa7353e34c208a1309c27bbb1863ca5ab5fe871d2c204f69cd450583"
+    },
+    "structures/fantasy/fantasy_r16_author_cloudbarley_pass.tesf": {
+      "old": "680cd8fe70fe54400794b536fdf180c14fa47cf74adc59720d7a58a9c7144ced",
+      "new": "6d50960c46986ba44dd9b0961eebbcd8a70ca9175cd4b652ef7e82d73aa15b6f",
+      "aliasGuardOccurrences": 752,
+      "unchangedGeometryActorSuffixSHA256": "7ccff5c9a97d126b7a0f5a4c273ca4497767d0d78c874cb3aad84511f9365c04"
+    },
+    "structures/fantasy/fantasy_r16_author_vesper_loom_archive.tesf": {
+      "old": "30d775222f19ab1a45a6e6f61fdb4a16a9464b6b504e55791c76de80e3cfa0e4",
+      "new": "ce0ad4e534b35f185d574d74d392eaeb4529cb522bb7d06d4255f8916cc19ac1",
+      "aliasGuardOccurrences": 333,
+      "unchangedGeometryActorSuffixSHA256": "fcedc3db5ddbb87cf8e5a612884ad03e920657e6511da2397b8fc537476dd251"
+    },
+    "structures/fantasy/fantasy_r16_author_sable_tide_sanctuary.tesf": {
+      "old": "e02f6c5ada73577771a9ab47af09c4bc1bf6cdb5f5fc2c3d4df9dc7f24689cff",
+      "new": "8626d514a4a8a1a9636180d716452c3870bbf5516cb100db4712a7d7701d5dfc",
+      "aliasGuardOccurrences": 383,
+      "unchangedGeometryActorSuffixSHA256": "c311ae65f7a41f2f30a89766c7f321580fc9d99e36b9feff582e6bf0dec56cf5"
+    },
+    "structures/fantasy/fantasy_r16_author_sunscar_pilgrimage.tesf": {
+      "old": "8ac9be0561a5d17f96057f4156074a5f3f1048e551f48eeafda93acf94b62aee",
+      "new": "cac1d1310a6f1f0e2dc0f031dd5b6f2e990bfce328417f20fa652c89b5c9734d",
+      "aliasGuardOccurrences": 228,
+      "unchangedGeometryActorSuffixSHA256": "ddc8b6e8ec096e21254ff57f6a3266405144d478601386da5d6e01af83c5a4de"
+    },
+    "structures/fantasy/fantasy_r16_author_nacre_canopy_conservatory.tesf": {
+      "old": "7b93bd355d2cc26a86d4f9aa6b0381e8475c4960e5f8bf33c6a7fefc3c9d67aa",
+      "new": "101623744079fb64f3cdd7854b3902c5c8384b4b9265d4f29bd9040f708c69d9",
+      "aliasGuardOccurrences": 400,
+      "unchangedGeometryActorSuffixSHA256": "394b48fa32b2935501806c3c9239a6fe07f54a7890875c2cccfbf87827bdd210"
+    },
+    "structures/fantasy/fantasy_r16_author_rookscar_bastion.tesf": {
+      "old": "94f918baf80c7507b2dcf48395b73f65ea0d61b9b1f75181c4cbefeb2d90896e",
+      "new": "0057f30121e72a9f073c73e3078d98b93403a70f367514dfb751f1d7bb98175e",
+      "aliasGuardOccurrences": 454,
+      "unchangedGeometryActorSuffixSHA256": "a76143d599fc8a47460b2bb84b3eb3dbe0f84e4b3f2d52819a58efb0e1eda094"
+    },
+    "structures/fantasy/fantasy_r16_author_kintsugi_ledger_vault.tesf": {
+      "old": "02db3296e0ee1eee52e00a938ed7e23549ea7e7fc58b560c453bcd4737c9558e",
+      "new": "0f9b978d8139ffe7fdfc9e4e639a4b052ca4476bc50e8bac1f34901a826d4926",
+      "aliasGuardOccurrences": 106,
+      "unchangedGeometryActorSuffixSHA256": "65fc5ae1603c62e990c5e2d1da498dcbf80bc3ec9c87bef35d582e2253789ef5"
+    },
+    "structures/fantasy/fantasy_r16_author_cinderwake_thermal_baths.tesf": {
+      "old": "59c9cedb44bee87afb58ebe9b1bb96fe4db4a0c4684323f7615c75af64b0d23c",
+      "new": "0825241c91a0a04e5ea61bee0cdbfb7b7a6cae04e55b7c40c684c03942962171",
+      "aliasGuardOccurrences": 1363,
+      "unchangedGeometryActorSuffixSHA256": "51702cc32ed0d26bd84833130d935503778d98700d1a06e17cc1be104b96127e"
+    },
+    "structures/fantasy/fantasy_r16_author_thornveil_courier_aerie.tesf": {
+      "old": "3aa8e40bcb493c076508aa816dcac9488bc573a7a10e81bf8f0d8271a3deb9f5",
+      "new": "96f50a85e17a9faedcb3e972348da55e65d6f024c748c233d6a4033d9f4c2135",
+      "aliasGuardOccurrences": 1085,
+      "unchangedGeometryActorSuffixSHA256": "60d784523504bdd7842d8725f3fa39577d9c5af57df2ca5e9ccba20c1585297e"
+    },
+    "structures/fantasy/fantasy_r16_author_saltglass_caravanserai.tesf": {
+      "old": "270da6d1830cfa6945af55314fadce3eb91cf140d245b16e2f6c4b75e0b5e74f",
+      "new": "3f08f3c4dcef61e89ade872b7b27b5acccf1ff6720eb4c8b3ea4d2080bb0819f",
+      "aliasGuardOccurrences": 819,
+      "unchangedGeometryActorSuffixSHA256": "8f2ac2cadac5bb426612a005a4d46eca94f92c554b403836d148edba8201d6ee"
+    },
+    "structures/fantasy/fantasy_r16_author_rainspoke_mill.tesf": {
+      "old": "757db8a1e09838b501d2ece71d2ef1b8449e7f517b40fabe7e6aace7d6f3a63a",
+      "new": "46503b08a5f8c67a43971ad37e38000f908b90b3a22c80a95d4b112053170d1f",
+      "aliasGuardOccurrences": 703,
+      "unchangedGeometryActorSuffixSHA256": "f612442bf992ff16ada636de9fd9e6fd6947102fa7140fe9b21f927da3ea5e14"
+    },
+    "structures/fantasy/fantasy_r16_author_honeyveil_apiary.tesf": {
+      "old": "83f3134c2b21ea3309e14e659327dd7edd1e9b277f62b3802864e5add2ea53b3",
+      "new": "96ae1916ce95b801fbe923c1ae67237c9cd114e696e6cb47fc46bfc495e5135a",
+      "aliasGuardOccurrences": 490,
+      "unchangedGeometryActorSuffixSHA256": "f3dc89254f6af41b00c22f80c7f31315fc8b38928c6d3c44596e81a8b3c6af1e"
+    },
+    "structures/fantasy/fantasy_r16_author_moonrift_cliff_sanctuary.tesf": {
+      "old": "e77d6866660222a263dffbb3a6307bcd834fbad541f7601859c0eed81c9f5174",
+      "new": "5b349007c7e38425013371f3a46332cbada28021877a5bc6a86dc290f7597e31",
+      "aliasGuardOccurrences": 2064,
+      "unchangedGeometryActorSuffixSHA256": "a10adfadcda69656d373d7161c906967614a65f1e03aaf9238a2969e6ddd6b54"
+    },
+    "structures/fantasy/fantasy_r16_author_rimepass_cliff_town.tesf": {
+      "old": "6c62e7040d86f226138d6b0ec205cb656dbe1edab85e2c66f0bbcaab7becb282",
+      "new": "9ee13a3cfbab022ecc55f7ba1ffe44ea81dae9682cc11e40ea095c6532370188",
+      "aliasGuardOccurrences": 4321,
+      "unchangedGeometryActorSuffixSHA256": "c661c44534714922db6ee6d25685fa3360a0af7033b17018c923a4e8c7d436f5"
+    },
+    "structures/fantasy/fantasy_r16_author_wyrmjaw_ossuary.tesf": {
+      "old": "457f95e70f7e63dc308b98d95010786c0708ab4eb1dfc84ddbacb4112d17e616",
+      "new": "98e6fa31fc3499ded7d1344dd34459fe272a00960f3e926bcefade665092c74c",
+      "aliasGuardOccurrences": 2856,
+      "unchangedGeometryActorSuffixSHA256": "818ffe6546b3f500c751fcff478f2dc2ee77731b625562b0009bed9c8fb0a7cf"
+    },
+    "structures/fantasy/fantasy_r16_author_sunring_trials.tesf": {
+      "old": "10e643f1c8eea64e554b666648b141391326a6ba334ebea083e954a36d408b1b",
+      "new": "cdacf429d8065969e3e3900f3eb1e4e78acbfb293817cf3aad758e908c4b7100",
+      "aliasGuardOccurrences": 848,
+      "unchangedGeometryActorSuffixSHA256": "95bbcaffb3fcfad1a1b5a71d04ee40918c2dbf4ba2e392aa713e6221142a4993"
+    },
+    "structures/fantasy/fantasy_r16_author_aureate_reliquary.tesf": {
+      "old": "91792dd31eb52a68f6d28f1a36566dd00302f53889df125324b4be5afa33f12f",
+      "new": "6428835f5ac7787e623b351ecd6c2c45e311ccf077976c7a0501c1d28526c263",
+      "aliasGuardOccurrences": 903,
+      "unchangedGeometryActorSuffixSHA256": "1e904cc1b14261332571964f579026207af82977d89ef680181de78dfb43fef3"
+    },
+    "structures/fantasy/fantasy_r16_author_mistfen_stilt_hamlet.tesf": {
+      "old": "b7cb01440db54b6f11cbaeabb6775ab77c1ba913c848bb84221c6d9e89f27a85",
+      "new": "30b66f39fa807b552f48d13c6cdc6f93d3988cfbc975470117278350c5ae11c7",
+      "aliasGuardOccurrences": 643,
+      "unchangedGeometryActorSuffixSHA256": "9e2865415ef25adf2c1ac0af47fff0818d605bbac41a456f4f141b46e26ca696"
+    },
+    "structures/fantasy/fantasy_r16_author_oathglass_tribunal.tesf": {
+      "old": "ed71055e8618f96469b0180459a950a197eaed3174e1508a1a60709145c7555a",
+      "new": "20f5330c1af16df0263c31257c3f448a8dd3ca4c12a0dfb20dd993a7a65cdc30",
+      "aliasGuardOccurrences": 621,
+      "unchangedGeometryActorSuffixSHA256": "bfe95613b3f5c7c92e5d9dffc7db9db4917e88b6fe8e209eb90892e2bf99bd31"
+    },
+    "structures/fantasy/fantasy_r16_author_crown_of_asteria.tesf": {
+      "old": "e09c0fcb7b58e06b99f0e1b8caf063707c7b003cabb8cae830dd23c75a9f6f62",
+      "new": "65ba34001aeb7b2b8885c1b97755c76a538d2d25040d4200bb91c3e69568854d",
+      "aliasGuardOccurrences": 899,
+      "unchangedGeometryActorSuffixSHA256": "393c53f4fc24ff54d78f4f31ea0673aa4eb1cd9137062f3656711306186f35e1"
+    },
+    "structures/fantasy/fantasy_r16_author_zephyrglass_sky_cloister.tesf": {
+      "old": "ad5f930e3cd97b94ca068e3cde2b19519553c7ac4c38cc82e9e1132fbb69d719",
+      "new": "74932805c377943821de8e5d71fb0b10957f9029b776abd6129c33fa67a599ab",
+      "aliasGuardOccurrences": 85,
+      "unchangedGeometryActorSuffixSHA256": "197aa4a911b1951a430238deb229691816599dfcb96c4be02e614ecc6c41958f"
+    },
+    "structures/fantasy/fantasy_r16_author_runebound_liftworks.tesf": {
+      "old": "ab38d573f3beb67487b6d4c66f49d0aee84728e0905bddde0b26e71a2db86545",
+      "new": "60bda2adeb427ad696c1b2bd7ea4d7f316a19f947e682f916cb8c56d526d6cca",
+      "aliasGuardOccurrences": 447,
+      "unchangedGeometryActorSuffixSHA256": "807f942fcb18393a34daaa35514340d9b8d563ef949dd9b1f821620d901a91f8"
+    },
+    "structures/fantasy/fantasy_r16_author_blackthorn_cathedral.tesf": {
+      "old": "33a7b9b1d744af6b875b4d492648892f36a2cd47e17739b0175fbdbb2c682404",
+      "new": "5e4734a24cb250c6da5ced405501dc8021926757a973d130c7d4c595dba33f81",
+      "aliasGuardOccurrences": 525,
+      "unchangedGeometryActorSuffixSHA256": "1bae2e93a1f373d5ea272bb2778f9590ad895123a81f2bc2e97e82d4dd06a981"
+    },
+    "structures/fantasy/fantasy_r16_author_fablecap_canopy_hamlet.tesf": {
+      "old": "9b9111c97b4b0c12c15d53fd837cfc37f98483923c4d0b388197b78a1f4dcb97",
+      "new": "7e744bf26ea21a2c0947fedea6857b8ad86362b5c49453df168d24cbf7122217",
+      "aliasGuardOccurrences": 443,
+      "unchangedGeometryActorSuffixSHA256": "e7c1221eb1196681ae0f43b110f00d593a48defb8dad1eab9f3cdc9a5139ffc7"
+    },
+    "structures/fantasy/fantasy_r16_author_saffron_sandglass_works.tesf": {
+      "old": "63fba2c4c59e2764e263b0f58d66fa24f9fb6f568812e3a30ffec53ebcd9a162",
+      "new": "939941b07cfdbe7ddac4701e657476025e82f1ed09b67de9f10d23eb4d09ace2",
+      "aliasGuardOccurrences": 448,
+      "unchangedGeometryActorSuffixSHA256": "25067cb3a7ea9e26c0efd350d63285caf693fc9a4676367fd766297d1f7fe623"
+    },
+    "structures/fantasy/fantasy_r16_author_emberwadi_cliff_city.tesf": {
+      "old": "efe90799493f9729b354b36af444ce8c3dd51f63725c9feee01b63125817e5fb",
+      "new": "81a8228da7b5c2eae4e2af5e9a1e465caf6a781fba21d566febb4ccde574009a",
+      "aliasGuardOccurrences": 664,
+      "unchangedGeometryActorSuffixSHA256": "fc3806a7063e2f45afbfd40ae05004da1b7b28602ffc7f91d780e389b6b8f298"
+    },
+    "structures/fantasy/fantasy_r16_author_frosthollow_clan_hall.tesf": {
+      "old": "cea6a993ec6d15574372823c36b6656feb3bbb1e0c703055a3a7b4845ae76f2b",
+      "new": "0d9464d0db50ce88d8d41b220f634273469d8fdee329c5fa5cc28e635d5525eb",
+      "aliasGuardOccurrences": 488,
+      "unchangedGeometryActorSuffixSHA256": "d2a9af7ed5ba3a56f5cb0e0fb2433047636858d773875f6f5a73e1c331af5d76"
+    },
+    "structures/fantasy/fantasy_r16_author_coralwake_tidal_archive.tesf": {
+      "old": "bca2d3319f94f80d787f9efe026cc688893905a38cba5b6d3e2270bd3d59cd55",
+      "new": "82857aaedf3893c0f5cf28604426e2b71e3db0490745ac355ba8114a19bf44ad",
+      "aliasGuardOccurrences": 446,
+      "unchangedGeometryActorSuffixSHA256": "4edfb41df1430aac70dc1e74ffc07d511b1b533111ef62337dcab0f7fd78970b"
+    },
+    "structures/fantasy/fantasy_r16_author_gloamvault_undercity.tesf": {
+      "old": "5c6ffe85272729b4dc68e3de66b44736b5899569586cdf61779c2a71db74c3a5",
+      "new": "4fa8b3256e266781b21386b2637615f9b76354e210776b40c5f50d4726eb657b",
+      "aliasGuardOccurrences": 1489,
+      "unchangedGeometryActorSuffixSHA256": "7145c434afc29dd938570e87b2e73dc18ec3307233b1cd7b1aded5bbe969b2cf"
+    },
+    "structures/fantasy/fantasy_r16_author_ravencrag_fortress.tesf": {
+      "old": "28ad6ac2602d90f613d315a8c1079fe4787ecfd3c9bac5172351503bf1e5e347",
+      "new": "2324e1c47aca9997623cab91ff2ae245b8ac016c94b8cf8d8a4c7c5b62d5340d",
+      "aliasGuardOccurrences": 927,
+      "unchangedGeometryActorSuffixSHA256": "63e4d266784397fd394c94b5e1c3af931c79797216be863e03023a499433381f"
+    },
+    "structures/fantasy/fantasy_r16_author_petalmoon_tea_pavilion.tesf": {
+      "old": "c11502d9700c59ee9ea9ed9f9e9c444a4a56338022c629742dfa7c620fdf862a",
+      "new": "eea63d9237fe9fdc1f5ece4a9af96e7b931642baadf1e6f6135c2c1340a385e9",
+      "aliasGuardOccurrences": 507,
+      "unchangedGeometryActorSuffixSHA256": "8239b49ea449ab24f6f271de4e8ec14cc644f12addc246728cdb1eefdd4e60a2"
+    },
+    "structures/fantasy/fantasy_r16_author_jadefall_ruins.tesf": {
+      "old": "c4b5f04845a1b610fa0bfb3255faaf5fe1b715fa3a2a6d4ad781bbef531fce56",
+      "new": "db3e245e35d90ff834394b9979398660270320e1a64de8da07ba5a62eaa057e2",
+      "aliasGuardOccurrences": 966,
+      "unchangedGeometryActorSuffixSHA256": "e9c78e63d07575aeb32b123ed90c4b05522ea70f2682b049915da4de40a468f3"
+    },
+    "structures/fantasy/fantasy_r16_author_tidebreak_harbour.tesf": {
+      "old": "7507b2d8186993223e0c19de6cb601dc81d1269fdc164733a73c6770a951979d",
+      "new": "57f819ddce7d011b5e84d4ac3b08b941b35fac99ee7af48fdb91d96183b4cbfe",
+      "aliasGuardOccurrences": 508,
+      "unchangedGeometryActorSuffixSHA256": "f35a92f3214c7ce6724d19a84beab3dd3fd10a888095a13a6e34b3021a8f842a"
+    },
+    "structures/fantasy/fantasy_r16_author_thornsorrow_gaol.tesf": {
+      "old": "fb54d7529402f47dd04fd9ee29d1f566ed23789cc23e2a46f58fd6487f897ec7",
+      "new": "756476d9d4b6713494b474523ef474745ad13e19dc9f5c111bdcdf8ea9f26922",
+      "aliasGuardOccurrences": 476,
+      "unchangedGeometryActorSuffixSHA256": "52dcc8b33dc79552647b7aef2c1e94e0e7493fa84904cdb65c8ae245d1db682f"
+    },
+    "structures/fantasy/fantasy_r16_author_safflower_court.tesf": {
+      "old": "aa478cfbb6c25728d76a2a75d8e00286551461ad8f83ec3fc9d6a0d7a806e448",
+      "new": "792d9b7b5e3b8af88462a65ae6f55a26c83030aeadd7a9b37f8fb1e6991ff8ee",
+      "aliasGuardOccurrences": 1358,
+      "unchangedGeometryActorSuffixSHA256": "402c5d41e25f4b213b31188c8cd3b1dd603f666ae2be6cb1e8e3b7134022ed1b"
+    },
+    "structures/fantasy/fantasy_r16_author_gilded_heron_viaduct.tesf": {
+      "old": "d34aad153f6b8d3f75d3613db1760211c03a9127ea3e8fc3a939fa04ede605f1",
+      "new": "c12ef375639e5bba02c89502a2d9421b1d1f0177cda0d511421c35b3c0b39a50",
+      "aliasGuardOccurrences": 1321,
+      "unchangedGeometryActorSuffixSHA256": "e8cbcf9f656db613662012b61c2fa2390877eac737f6cec8118fb104047e31fa"
+    },
+    "structures/fantasy/fantasy_r16_author_moonmoth_hatchery.tesf": {
+      "old": "b163fd091235c417bf7a0b7443625b6c8325f64309fa31a1ea1f149406932c77",
+      "new": "204ce498b4a58a94f245d0dfd8036121545fd32c9cecc08c369b69a9c7fcc2de",
+      "aliasGuardOccurrences": 634,
+      "unchangedGeometryActorSuffixSHA256": "bb08d5c4b45f1d798dd8545c6fd3246cdfde8cd24646ec5ecc2ff859625cdfa9"
+    },
+    "structures/fantasy/fantasy_r16_author_orichalcum_orrery.tesf": {
+      "old": "3ece091200dce685f2208629d06ed2b3d67d5d2e6be397576aab4a11120806d8",
+      "new": "1484b0f07417d0aff727773193d60eb21037f5f6d57bd61a079b97c66424c20c",
+      "aliasGuardOccurrences": 1046,
+      "unchangedGeometryActorSuffixSHA256": "bbdf65be273a7a80e805e619978dad997d437ab9df8ae767639ecd9dc51f0618"
+    },
+    "structures/fantasy/fantasy_r16_author_sleeping_stone_warden.tesf": {
+      "old": "b557d6ad192248289a66fc6397f792a15940a3b9f12db4e5c1d251f2dd8311b1",
+      "new": "d6f9f366ccb09e86e44d11a7aa5b60ff55e968dfca697934a99d73508fb63701",
+      "aliasGuardOccurrences": 691,
+      "unchangedGeometryActorSuffixSHA256": "4d9c37d89078bf53f3d07578fb072aa6bb557b2bcc7f082e0852e225b777bd1e"
+    },
+    "structures/fantasy/fantasy_r16_author_blueglass_icehouse.tesf": {
+      "old": "020d397099ee49bfa0f3e2b60be9ed0ee6ad42ea194020d821b255b4a8a7ed09",
+      "new": "3170d1acd4268200c17d92361839c7ad63955e30e8663288f04eefc1507c2a60",
+      "aliasGuardOccurrences": 722,
+      "unchangedGeometryActorSuffixSHA256": "3a4c61225e783d381eb5f5199014a5b42c2cb20c0ae9b4299a48d8d261e36b0e"
+    },
+    "structures/fantasy/fantasy_r16_author_siltreed_canal_gateworks.tesf": {
+      "old": "8bda33fbd65c992db62b24aa4384a4b7de7abed6f60431286da6adc5a9ad1708",
+      "new": "63d970d9c6f91414dbf29ebd4efe2fdb116e06163d4bf7b5b560c22261f29f98",
+      "aliasGuardOccurrences": 589,
+      "unchangedGeometryActorSuffixSHA256": "d5af47c88b89e38b7c628aa0a7a0ae61ddf8823115a4cc4a1a37c88438233de1"
+    },
+    "structures/fantasy/fantasy_r16_author_abyssal_lantern_exchange.tesf": {
+      "old": "03bff60921ab4dfda70dadef9bea37d75011a3918b8c673a26726326afc16eb2",
+      "new": "58530accec0d531a837dbeb2518d0e1007517fd08a1f6376fa64119160b4742f",
+      "aliasGuardOccurrences": 922,
+      "unchangedGeometryActorSuffixSHA256": "c9d511f6610da1b3fa3a1571fd69be0985b630107d68063ad90ca502985dcb33"
+    },
+    "structures/fantasy/fantasy_r16_author_umbral_choir_labyrinth.tesf": {
+      "old": "775d830a071939f2aeea52e846b54928a746df3a2cb1c33139a924507627ed46",
+      "new": "faaa41e17a7539d73bf67e4ad0fa0eddc5912224b2e2fedb665846048cdc2870",
+      "aliasGuardOccurrences": 623,
+      "unchangedGeometryActorSuffixSHA256": "fd90fbbf62c9deac81f1994aaf6ca6dbf4de9daf532e4b7965ac20c6d0009cff"
+    },
+    "structures/fantasy/fantasy_r16_author_windlace_crane_court.tesf": {
+      "old": "701b5892f65ac8b121fbbde498e3a08ee0553ba5509a470e01f4563f7b693b81",
+      "new": "4e26c6944f4e2a22ac3cc1d06d126ce79ac723a929009b3623a4e3f75f3a4f91",
+      "aliasGuardOccurrences": 416,
+      "unchangedGeometryActorSuffixSHA256": "b35e2ac41110f72479f10e6b70599e6f58ae73facb33f505f3381b6a53355be5"
+    },
+    "structures/fantasy/fantasy_r16_author_starfall_shard_sanctuary.tesf": {
+      "old": "d2b65c361228a91c867f7aa6e35ef75aab861414acfff0ea032913f5ebf2e6df",
+      "new": "eccf2b05c81e5337cfa8249ce84270d7a3554526e3a6929e57da132a74cc5798",
+      "aliasGuardOccurrences": 991,
+      "unchangedGeometryActorSuffixSHA256": "5d0b8398c599c0d8b62da478b79241ee144d9f2220bee88b4fc316302cc31935"
+    },
+    "structures/fantasy/fantasy_r16_author_velvetstar_marionette_theatre.tesf": {
+      "old": "38622c3a53a4d22c617ccbd6d2081a9a80aaf77351233448207a44be0754dda6",
+      "new": "892088d2f92334d78349656ef3d3cec19fe0d6f4b855436de5d574deacaefd0e",
+      "aliasGuardOccurrences": 432,
+      "unchangedGeometryActorSuffixSHA256": "3cf6fedceee144d3f3c017f7e334096a935ebb8ea7c6a7de232e0acc45eacfec"
+    },
+    "structures/fantasy/fantasy_r16_author_aurewind_skyport.tesf": {
+      "old": "5317e1854d8d05183c370a4810a43fe54cbf366f404203cc7637f7d565345e3a",
+      "new": "e73d45877ea84eadb707c1186461b5cc592d772d9db5c18ceb93a5eb08f89116",
+      "aliasGuardOccurrences": 325,
+      "unchangedGeometryActorSuffixSHA256": "20351d1869e5e9d560231d9aa0edcfb2f83fa2491f981aa80fc46e5502582d9a"
+    },
+    "structures/fantasy/fantasy_r16_author_marigold_archive_stepwell.tesf": {
+      "old": "63ad50a9579f14620782ec2bbf00b801b882c922543597114c7c6966311e2328",
+      "new": "70919667a89e7791785b8008df576ad4b59bd6738ccc12b196eb1073fc94ab80",
+      "aliasGuardOccurrences": 1178,
+      "unchangedGeometryActorSuffixSHA256": "b9d893ede191bb9ecb3541e6e4e1938309aad4140026f6032c95733dd794e9ce"
+    },
+    "structures/fantasy/fantasy_r16_author_inkspire_arcane_academy.tesf": {
+      "old": "eb0868f68a4f3a60a8060afaf1c80a1d2c178e2c4c51fe0725c1f3ed54d729c8",
+      "new": "9215cc759b81134c952c6295b9dc9a3d337f4a492383e3a207cea51a0380a934",
+      "aliasGuardOccurrences": 492,
+      "unchangedGeometryActorSuffixSHA256": "61e59f2f051891f64705192691199e4e2939b1280470c7de8f9616e362ccec9a"
+    },
+    "structures/fantasy/fantasy_r16_author_rosethorn_labyrinth.tesf": {
+      "old": "1cce1966fe62ad6e7a98282bc8f08f841f3cba9c65d26b24c804c6210e03276e",
+      "new": "aea93f620b6a46c29fb594f572197a0ff9e9be5baf21229581beb07c89506545",
+      "aliasGuardOccurrences": 658,
+      "unchangedGeometryActorSuffixSHA256": "44f023de9a2dfb555eb8dbbe6ebf84663ab9397627a9de100a9eec46fa9967f7"
+    },
+    "structures/fantasy/fantasy_r16_author_valewine_estate.tesf": {
+      "old": "3ea4cf277039f8ab294be7659cd8a97514b70e77f24243e5d58e8dc62e804746",
+      "new": "d2546ad1be52a6daa5423666a6267c61ae4676a497e9aafadd5caf31bbae77b4",
+      "aliasGuardOccurrences": 411,
+      "unchangedGeometryActorSuffixSHA256": "f3c53d6e47b04b1bf4175d88a1baa4ff21df83c5a72ef372be268ada0f7a935a"
+    },
+    "structures/fantasy/fantasy_r16_author_ashenbell_foundry.tesf": {
+      "old": "9c16fb8e8995b3ca8c919a4dc89214966b7d3b2f7ae0d7dfa5b74025dd34676b",
+      "new": "2605c281ed059cd984f9bea034e844d3f3e99eea388c04b6b20411004f94f097",
+      "aliasGuardOccurrences": 291,
+      "unchangedGeometryActorSuffixSHA256": "484daced18746c29e0445278cf93b8c02065b15077aa26e79dbc530d5febc42b"
+    },
+    "structures/fantasy/fantasy_r16_author_marblewake_quarry.tesf": {
+      "old": "db7cba80188d068fabc1da1eeb8a22e21f07c7ead39bf4a5996df600cf346bb4",
+      "new": "2e0208d563b418d4812920ec6fa25efa3c3d51ceec1c9cfdc60efd7674ab3f4b",
+      "aliasGuardOccurrences": 1063,
+      "unchangedGeometryActorSuffixSHA256": "3c3ca67001ef61817ae4194406881d6d003ce0c7098767f9e61585d96a35be49"
+    },
+    "structures/fantasy/fantasy_r16_author_zephyra_singing_arch.tesf": {
+      "old": "76368d7cc2ef9a2841a8767dabce456f55b81b56a99a37172cb059d25dda7e0c",
+      "new": "6a7e3ec41cd70acd6bed6cb96023e9542a9ce2c6363efd5f5f3c0a6b0676bbb6",
+      "aliasGuardOccurrences": 361,
+      "unchangedGeometryActorSuffixSHA256": "5b63b7c60f2293535d7709c0d03110263f8eeb97e03db277aa93f889c7d1d0b6"
+    },
+    "structures/fantasy/fantasy_r16_author_opaline_shell_court.tesf": {
+      "old": "375f43b29bc3d44c2ed470562e04809ce9e8f1f3abd170058ab2b633abd1c781",
+      "new": "d87481b5d1478f3d1d91bcc6ee2e002a3b48032f4c1343883eda39089fe83b82",
+      "aliasGuardOccurrences": 423,
+      "unchangedGeometryActorSuffixSHA256": "c83134b35a50099f9bfe9e46fd67493189df9cd144d02caa73497fd5972f7fcf"
+    },
+    "structures/fantasy/fantasy_r16_author_duskpetal_lantern_district.tesf": {
+      "old": "904d3f86a2ca5383d6f7a6479217e2d57063831ec3bce2d8e7c772ac8a34cfa6",
+      "new": "c8a3a9458baa8f600180bc468fdb01e49cf94d03192c6dce4330cbbd2ddd71d5",
+      "aliasGuardOccurrences": 544,
+      "unchangedGeometryActorSuffixSHA256": "80c6224c8820890ff399769e841d9b7bccb555426f6e293cac9e2c96a1386035"
+    },
+    "structures/fantasy/fantasy_r16_author_onyx_ivory_stratagem_court.tesf": {
+      "old": "7859bb1dbc00ce660d7606d05ccdb3bd5995703bbb6bc8356432c2770e018ebf",
+      "new": "74bbb7b88692211f1c69855f12974805dc73c7cf34fb728515ed5ec2ca137ad8",
+      "aliasGuardOccurrences": 455,
+      "unchangedGeometryActorSuffixSHA256": "f62551f0ddb9e52faf2af90aa8545e971c94b41c07ec5fcbec7618bb0a58c4ad"
+    },
+    "structures/fantasy/fantasy_r16_author_hearthroot_feast_hall.tesf": {
+      "old": "ee8823932099548a047f3a91076ddeff5051b095d93cd17f25f55586f6de9171",
+      "new": "9f39c48725c00311f68f4e529bf2d767e4d6b738dfd806d5eb88895d77765d22",
+      "aliasGuardOccurrences": 363,
+      "unchangedGeometryActorSuffixSHA256": "abc5e11594de1e099c879f83af1000e8b23ea6948da901f717985567231f1edd"
+    },
+    "structures/fantasy/fantasy_r16_author_moonlit_aqueduct_gardens.tesf": {
+      "old": "072d52cfcb64355bf725edc6205bddb3f4a7c141093fec1774ca58a10c74edb0",
+      "new": "9a22efae287bc6f145f31634b360dbafdd1a0bb92ebbe8f17e7a163e52b213f5",
+      "aliasGuardOccurrences": 405,
+      "unchangedGeometryActorSuffixSHA256": "2c4d961c3d486c333a80c5f1e1871ffb975173c0319938a559a28ccb7fef02f3"
+    },
+    "structures/fantasy/fantasy_r16_author_copperleaf_royal_mint.tesf": {
+      "old": "7ec01095c6c6df7f0c34e3315713b74ae454189cc1efabbc69bc2655c62128df",
+      "new": "6b918ef288b590ff06ee7dbe066c3693e30851c3d4a6d91f4baf6bea05c51748",
+      "aliasGuardOccurrences": 312,
+      "unchangedGeometryActorSuffixSHA256": "c4251808a15347a3f5ce70b60ad637591be13ac9fd23c0bd792ac5f95bbcea2b"
+    },
+    "structures/fantasy/fantasy_r16_author_pearlward_sunken_observatory.tesf": {
+      "old": "daa7c2e00af3efa3b600868bcb8559f401593da48132f34bbef4fa436511ad88",
+      "new": "16351f2a8a08f6917714cc2496b5757b560691a8624cbe76e713d590517b3b09",
+      "aliasGuardOccurrences": 182,
+      "unchangedGeometryActorSuffixSHA256": "3a6d4474f48f9bc853c302ab7e0642582419c6fbbf6001fecaf3bdb5eddc71c8"
+    },
+    "structures/fantasy/fantasy_r16_author_roseglass_herbal_cloister.tesf": {
+      "old": "e03528cddceec3a5eec2198d0479ee49ea4d53d318b01dfe8de78357256da5ee",
+      "new": "4349228a1f89c46db4955377cfbea5cc5e03338864c3d1eee404c1c038a51bef",
+      "aliasGuardOccurrences": 378,
+      "unchangedGeometryActorSuffixSHA256": "29b963377df926cfac89ff55eace3d5fae4a6de5b4036bdf0dd30551679b82bd"
+    },
+    "structures/fantasy/fantasy_r16_author_sablefire_caldera_fortress.tesf": {
+      "old": "49b7b7f390199e48b918eaa3ca038b7b1dade3b690d3bd8265cb96d03442be65",
+      "new": "813675d3a88c67c16f8b6761a75ceceaae20ea587bf5cfd9a4db8b44085f3e56",
+      "aliasGuardOccurrences": 1099,
+      "unchangedGeometryActorSuffixSHA256": "97c0262ded6efc388e01d216bd9d4dbf5d06fda25a8e7764697da81eb697d7e1"
+    },
+    "structures/fantasy/fantasy_r16_author_celadon_rice_shrine_village.tesf": {
+      "old": "c6e6cffc25581cac2d67ae7ce76b21ab2440a994af74d9cadb08e84fc6c98c5c",
+      "new": "666068457663cafd304f44fdbe4c9fab9f9a0d01bd458af30bd17b7cd4847601",
+      "aliasGuardOccurrences": 256,
+      "unchangedGeometryActorSuffixSHA256": "66b19cedbf75319eb229e27d4758eba8940d21e58518b4bf2046d9f673ee1b48"
+    },
+    "structures/fantasy/fantasy_r16_author_gossamer_spire_silk_guild.tesf": {
+      "old": "06d4f1b87af1fe349b039b731a507601cd17422c629109683bc02ab5eef33454",
+      "new": "8baea72b717ac285afa91ae5565d50c339b2df5938571f7782fab1bcb0584ce5",
+      "aliasGuardOccurrences": 277,
+      "unchangedGeometryActorSuffixSHA256": "50fbc703e771538b21e249fe66b558cbe26e6aa882a3b126a92d5c78faaf6b58"
+    },
+    "structures/fantasy/fantasy_r16_author_winters_crown_ice_palace.tesf": {
+      "old": "1e158bfe11151eb432b4812580c24a333ffdd605b6a981975d1c0b2f6387ae5f",
+      "new": "867bb861eb314242b0d0be90ab8274482ea9b88bf93f052e8c621192277150b0",
+      "aliasGuardOccurrences": 1291,
+      "unchangedGeometryActorSuffixSHA256": "60cb8ad7eb5bdedf64235fe8b273ca561d623ee1c7bb6d699290acc57ca2d2cf"
+    },
+    "structures/fantasy/fantasy_r16_author_nimbus_hollow_flying_district.tesf": {
+      "old": "5df374c4930a6e9ff3a41a57c162049da0ebd5a93f12cedade96252c4719cb7b",
+      "new": "85158f782bcb3da5b4af04edd3e947f6bcc5030b37346e70b36de9683b36e948",
+      "aliasGuardOccurrences": 2073,
+      "unchangedGeometryActorSuffixSHA256": "a9da2c7a93a3688330440a83d1c1b848fcc22b4cbf614322fa8555b22ea7c2d1"
+    },
+    "structures/fantasy/fantasy_r16_author_ochre_falcon_stair_sanctuary.tesf": {
+      "old": "e5493bbd5dd4ea0c4fcf6e2d84fc1f8b74cf9cf99773d16ceed1842ba56d1afe",
+      "new": "a51383fb520081f5515bca0f9bce5c95e252a54a51aef3824e7d7d6e87ec4c3a",
+      "aliasGuardOccurrences": 624,
+      "unchangedGeometryActorSuffixSHA256": "844ff691d87dc00839b4c6bf4196ca89eeeb71dcede2102fc08b94dd2e6e2867"
+    },
+    "structures/fantasy/fantasy_r16_author_midsummer_carousel.tesf": {
+      "old": "7682819605b8d0cd2d12fbc57b69c75003f8e7ad1f36f4fa95269eb2054088f4",
+      "new": "4817f291cccf8a9aec457e24c9805c5c00cda0f2702d7bbff0a31c492bc5606f",
+      "aliasGuardOccurrences": 1168,
+      "unchangedGeometryActorSuffixSHA256": "3db0fb89dd32679b536f86ab3512971a619a3c296af6775ec70e2ddd514e8eb4"
+    },
+    "structures/fantasy/fantasy_r16_author_ashwood_dragon_stave_church.tesf": {
+      "old": "fedf799e3673583deeeca8d39a26833175aa88ac30410f152b95770c2279fb0d",
+      "new": "38cecc756f5030849bbe77f00cbfed60c44cbba6e635419cf0005800804ad4d2",
+      "aliasGuardOccurrences": 365,
+      "unchangedGeometryActorSuffixSHA256": "0be73261c2c4ad5df2a5b5a8ccdf270f67ea61446d774a15d6c71812c1038563"
+    },
+    "structures/fantasy/fantasy_r16_author_mossback_turtle_caravan_hall.tesf": {
+      "old": "a952c8e5ab2311f2886d6f64f33b3e68fff7303c46433caaf7a4de297e61ffd5",
+      "new": "0b7866fa1ed53ad5225ec8e6386da0d8d14c4929f1b973428d914a9189f6aa56",
+      "aliasGuardOccurrences": 1530,
+      "unchangedGeometryActorSuffixSHA256": "05ac95aecba95d9c60c8e24ef4bfc7421bab92273db2dfe4a2cd8c72e0be4567"
+    },
+    "structures/fantasy/fantasy_r16_author_thistlewick_crooked_apothecary.tesf": {
+      "old": "821d3c5f9142c74bc7548e8d40e25d8585794e16925e2a64191343179a82bfc5",
+      "new": "99ba864f5198bc22e6d370fdc381b49b08a4e678a4c39467a3913b8414ce2763",
+      "aliasGuardOccurrences": 741,
+      "unchangedGeometryActorSuffixSHA256": "092ffc385def0cdcd039053081016fcaf7bb444f6f930a827f4d97e2f82c7c84"
+    },
+    "structures/fantasy/fantasy_r16_author_blackglass_dragon_gate.tesf": {
+      "old": "b569cd06bfe996f68ce49fad7d0ccb260d11147018842b9149537129f6c41b4e",
+      "new": "9117d7ea1640158742c849d31765aeb176c4fea7eabd6045fbd553a89ea4f283",
+      "aliasGuardOccurrences": 1474,
+      "unchangedGeometryActorSuffixSHA256": "4dd3070eecc2fa3583cbc9a73cf37d6cc965dac2086640184b01088151952e78"
+    },
+    "structures/fantasy/fantasy_r16_author_starling_bellflower_hospice.tesf": {
+      "old": "ea7dc7f4303b57f60e831fe87582917b76c89ea5c269464ea5ddebd3b7f66540",
+      "new": "1cbd43c222f8367391aa9e57dfec3c97348923ff68ae7f6655863cd811a9f1e7",
+      "aliasGuardOccurrences": 1744,
+      "unchangedGeometryActorSuffixSHA256": "3ef1dc185b7d312139e7985da27820ad5608f9a2d8deac7374d1487b2b14c43f"
+    },
+    "structures/fantasy/fantasy_r16_author_emerald_peacock_court.tesf": {
+      "old": "615351edce732bd358cd8248abfd26d1de49dfe8fd8c89da925d5d0d2bb3703d",
+      "new": "42e2e1927d7e83f4392b1e959a3ecb36926af3895099e0ce42761d291a599880",
+      "aliasGuardOccurrences": 1482,
+      "unchangedGeometryActorSuffixSHA256": "19fc5d71ca60a9dcd512f7c7c11a3e5c4542237eaad4210e234605428c75ac18"
+    },
+    "structures/fantasy/fantasy_r16_author_quillstone_postal_exchange.tesf": {
+      "old": "f52c446e44696c71c226452735f9dfebc410cfb55c515ae513f47f4ddb8d996c",
+      "new": "8f1951bf8abf902d11e0e2c024417f9f33ea8775f0a017b69d69919c6064f2c6",
+      "aliasGuardOccurrences": 911,
+      "unchangedGeometryActorSuffixSHA256": "6bdb00ad5f631547b6e438c0519bf97712c6e38d54db54f8f6625ae0a0f86b03"
+    },
+    "structures/fantasy/fantasy_r16_author_ivory_codex_hall.tesf": {
+      "old": "ff46a55eab3637d7f44edfeaed7ba480d751fc80dfc06e1e2a538f0bc79d12f2",
+      "new": "d44bb78b41b129e1b2bbdc014ad48417ea0a90aacf972cfe829b911126ce8958",
+      "aliasGuardOccurrences": 799,
+      "unchangedGeometryActorSuffixSHA256": "615de5790ea212bc6303aed017a1a853a8ccc0a3378ddbac1795c5b36d010b57"
+    },
+    "structures/fantasy/fantasy_r16_author_coral_starfish_harbor_guild.tesf": {
+      "old": "0813fccb3e6131bfd0e6f7f3941dd5428a00961d50059615a881e48716da60c0",
+      "new": "1b46a65e398c5a224d655ae1f09cdd7faabb788f4e28d3502b46d8a097b161a6",
+      "aliasGuardOccurrences": 1538,
+      "unchangedGeometryActorSuffixSHA256": "7dd2783ce62a74b5c835238c44c4a044d3514afebb19eef4430cdc7664f2c512"
+    },
+    "structures/fantasy/fantasy_r16_author_cypress_nine_tier_pagoda.tesf": {
+      "old": "3747251649eb967833975e9a8df792d9c3840d8b797b10684b1933916f5df77c",
+      "new": "b529c4cdc50d56be59cbacd220db4a5ce0c0bea7b6b4aad66598d6d876425505",
+      "aliasGuardOccurrences": 476,
+      "unchangedGeometryActorSuffixSHA256": "e01ae7ad82dd8b51f00b12ce4e51191f37f440e0b90d26bf7a853b707324c5b4"
+    },
+    "structures/fantasy/fantasy_r16_author_dawnforge_anvil_guild.tesf": {
+      "old": "f019f281b0eed47e2259b2d42f57ff0f5f455c954fdac934512c4ada0383ea5e",
+      "new": "babc664cd0c50f5a99ec7889aa58c62789bda1386b6474b012635fe8f43539ff",
+      "aliasGuardOccurrences": 443,
+      "unchangedGeometryActorSuffixSHA256": "cdd6d128795163d21fb6353b2c33508a9e4341c8b1c23e601dd69510e8b13161"
+    },
+    "structures/fantasy/fantasy_r16_author_silver_crescent_moon_palace.tesf": {
+      "old": "0f3f8369f3ab181650416778f8269685b081c74c720dbc84fd8f2c3b372deb8e",
+      "new": "d5e60141a0161c9901cda730e5389b3de435b6e536212246f009e4debe7d27e4",
+      "aliasGuardOccurrences": 1635,
+      "unchangedGeometryActorSuffixSHA256": "efcdb847622f7cddb6e5b69e3c508af836b9df2b9f584b1795f5d5417bb57ae0"
+    },
+    "structures/fantasy/fantasy_r16_author_blackamber_cliff_mausoleum.tesf": {
+      "old": "e86f3b17315a3b6e6298af3e5c7ed863988ea8515918eef630d092bfc59c8906",
+      "new": "0814d3282801a5822dcbf99c85a85d8267883d8ffbf11c39e307af71793e3a3b",
+      "aliasGuardOccurrences": 1396,
+      "unchangedGeometryActorSuffixSHA256": "710b7c7c206c097d9956230eff189598fc7d662c17bf2cf0e06d879678d2dcc7"
+    },
+    "structures/fantasy/fantasy_r16_author_aurelia_hanging_cliff_city.tesf": {
+      "old": "48bbfb4109f6cdda2e59bd0221ef662482cf0e490b1cfdeb0683af07d0fbc73f",
+      "new": "9e5e1f3491d539fdc6f61bb9a1e78f769a33a432fc62015ed5ea3c7a851e145b",
+      "aliasGuardOccurrences": 2726,
+      "unchangedGeometryActorSuffixSHA256": "023b7f4674b92d137e59d21c4d005e69d5397398ca9c7a444dcf505ad248a07e"
+    },
+    "structures/fantasy/fantasy_r16_author_morrowveil_labyrinth_castle.tesf": {
+      "old": "8db71a1d2486397f8cd9d71159e71d858f9f192f1971edb0551896b4754f6e68",
+      "new": "7063f36b28e9d4bf20730de1a0fc29f9358088d404758551601c60357e3b8ab9",
+      "aliasGuardOccurrences": 1597,
+      "unchangedGeometryActorSuffixSHA256": "23afd804a29603f4aa696f645208abbdd9228d589ac52a4d8458c771dfd33110"
+    },
+    "structures/fantasy/fantasy_r16_author_frostfall_terrace_abbey.tesf": {
+      "old": "798356be33cb222679a9a841d39b1767209eaf9119bbfe61fa0a7d2e70c4ef7a",
+      "new": "5f723b9490a706af2a2dc1f901b988d1d8b380a2553a64658dace13af6687944",
+      "aliasGuardOccurrences": 1200,
+      "unchangedGeometryActorSuffixSHA256": "40d1943f15c637a5ab65a45a79759184ee82d076725d605d04d929aa75a717ab"
+    },
+    "structures/fantasy/fantasy_r16_author_violet_geode_mountain_academy.tesf": {
+      "old": "d34ab58c300cc8529c577f3f4bf02bef9f4050648e6f2fa20764e724f66c3479",
+      "new": "247c3d2186b2968638440bfe5bf16de13e81ae43b2c789c26c373e8de34786b0",
+      "aliasGuardOccurrences": 1647,
+      "unchangedGeometryActorSuffixSHA256": "c277c636d2aa43e0e4565365e14f8f06d7ffabddb1ee5ce824adc2fc359ae880"
+    },
+    "structures/fantasy/fantasy_r16_author_serpentcoil_canal_citadel.tesf": {
+      "old": "dc5faab51c05b1a15cdddbece446c3573c3516de25197d9c80f2fd48b92f3e23",
+      "new": "36941d4adb2d0ec3870df3407d8357e90de8d4730986c3d46ee498b70a63e213",
+      "aliasGuardOccurrences": 975,
+      "unchangedGeometryActorSuffixSHA256": "e26ac49302b1ee222c4f9417842dea8ada47f3dc142736d53331cd47428fbf9d"
+    },
+    "structures/fantasy/fantasy_r16_author_heliodor_lantern_citadel.tesf": {
+      "old": "e3503d74a6818da94050c5c0d88bfe4b0ee8a60aa67421d040f1c45a33f9d6a0",
+      "new": "9731d2c3c786f0a1ad5d806d4cd1b1c3432cc495afc3d027016aab62174c23c9",
+      "aliasGuardOccurrences": 2849,
+      "unchangedGeometryActorSuffixSHA256": "70404c4bc0b580b1c12cffece1b7fcc715b82c4f4db0b77521eea7b24fdc5d0f"
+    },
+    "structures/fantasy/fantasy_r16_author_obsidian_spiral_archive.tesf": {
+      "old": "faa917a7de59d6061b15fb145178c5b7f2530431bd1223ec5b42d0dacb663850",
+      "new": "97aad40b58cf97fedca2e75120705892b3dd402485070561e3d615b84aae4276",
+      "aliasGuardOccurrences": 1753,
+      "unchangedGeometryActorSuffixSHA256": "950af8801935f663540587a61a928ca7d17336828176626a5c0c671f2abf301e"
+    },
+    "structures/fantasy/fantasy_r16_author_northwind_longship_mead_palace.tesf": {
+      "old": "d4230a7fad24236ee6daaf354d4b1ef8cf77ea76002993745048875f45dee3e4",
+      "new": "528ff4eda6270e84529f740d03929196edc0aae60440cb63b4f28025cd081844",
+      "aliasGuardOccurrences": 928,
+      "unchangedGeometryActorSuffixSHA256": "c675f725c4de81437bace1948f309c0980146ec103993351e90d8135d4197f7a"
+    },
+    "structures/fantasy/fantasy_r16_author_rosewood_root_maze_sanctuary.tesf": {
+      "old": "5cdab276a1cf513d060ee221e13c58196eda4a903a8d70c6d76c4bcd0826e777",
+      "new": "02f29a3f063dbe25bf521381f0c8db9c05649ed0d961e33fb09e24666f67203e",
+      "aliasGuardOccurrences": 2613,
+      "unchangedGeometryActorSuffixSHA256": "97c322322a8859b8ddea129d5f3cb70ffdbb3ce2e5c80aad7c37193fd9485483"
+    },
+    "structures/fantasy/fantasy_r16_author_duskglass_star_compass_citadel.tesf": {
+      "old": "e88aab131b0f2ceb4879a3859dac62012a8b3603ed69eff3c72a3130bc436af9",
+      "new": "fce09248244484dad26323dcf254388cc173591d74128fb76f74356b8721476c",
+      "aliasGuardOccurrences": 2534,
+      "unchangedGeometryActorSuffixSHA256": "87759372678031722f0a12fea9ba3c38ba0275d494105f858868be9b663742ec"
+    },
+    "structures/fantasy/fantasy_r16_author_fivefold_hand_sanctuary.tesf": {
+      "old": "d0f061d70ecc0cbbc0e0791a9f28c117a609d4192f9477839f5000d9d46622db",
+      "new": "9060bdc65764e6d747206a95ab1b926fc08f36ce1049c6bcf20099a447b5873f",
+      "aliasGuardOccurrences": 825,
+      "unchangedGeometryActorSuffixSHA256": "43c5281bde77ea899723fe21b00f1b0bf60e0f353abb3d0dca565a944c144d98"
+    },
+    "structures/fantasy/fantasy_r16_author_saffron_windcatcher_palace.tesf": {
+      "old": "e03ca92811f2b7663f47bf1f7400c56a7fcc2f9656538a375521604c74581aaf",
+      "new": "54b3e5c08275bcb5e48ed1dc44c825b0a5f59173336419b8a5e3db13ad3d002a",
+      "aliasGuardOccurrences": 1161,
+      "unchangedGeometryActorSuffixSHA256": "223af4206415ea9ba9b0cc478f0a3fbc84a867a0880720a47162cd21df3eea8a"
+    },
+    "structures/fantasy/fantasy_r16_author_ivory_elephant_palace.tesf": {
+      "old": "75c9b737ec214e5c5acfe9f5c168e4c1ad93bd936ffea093aad5263a27e42fb5",
+      "new": "d505e5a59cb4b235b31bbd55bba53f0c529bb20c801974b8f1c21298ea331550",
+      "aliasGuardOccurrences": 1770,
+      "unchangedGeometryActorSuffixSHA256": "654af4242bb6504693a5b68aa3ee105231a43f0d094edadd7d2a052bf7ad66c0"
+    },
+    "structures/fantasy/fantasy_r16_author_black_opal_resonance_cathedral.tesf": {
+      "old": "f79dd64f488134e095b75d5f50e95594e27d230761fd3b8ec8458ea1eecdb4dd",
+      "new": "6f9763fcb4e840affaf0ea401193db3aff9ef164933f2202f51838cf784d69ef",
+      "aliasGuardOccurrences": 900,
+      "unchangedGeometryActorSuffixSHA256": "ca131e87872bb126ac15080f07870fc669cdc8d085e76951896a451c0b04fe34"
+    },
+    "structures/fantasy/fantasy_r16_author_seven_sluices_hydraulic_citadel.tesf": {
+      "old": "3033568fa7075feb7bdab270c8ca585f99c2df6c0c13daf2a8aeb6a82f03c5a6",
+      "new": "561f868432d0aa6fe83f8be58f0f7305a306c297e054212de89a05a01c982bfd",
+      "aliasGuardOccurrences": 1443,
+      "unchangedGeometryActorSuffixSHA256": "2efe13d0d9c3bd8fe6c8bcd82e1dfdf7b4b8b5e81c6302824f67d24fe67455ff"
+    },
+    "structures/fantasy/fantasy_r16_author_ochre_amphitheatre_forum.tesf": {
+      "old": "1988fbe75a506de4ed6b64d5f58ff0b3e054983bb0f3377c4098ca66b8bcca21",
+      "new": "c3c4e0f5e3e66f901fa7f4de3eebfafc3171308a3c9996cf37424bbe5067cd24",
+      "aliasGuardOccurrences": 1447,
+      "unchangedGeometryActorSuffixSHA256": "a1e2a4d8dcaf2607383911a1ee2a9fa735071ee242bf9cbd89b7010a62e5c203"
+    },
+    "structures/fantasy/fantasy_r16_author_staghorn_crown_monastery.tesf": {
+      "old": "63d01a425d1a8485f6ac68da68fabf120d954256993e7925740ac64ccfa82e32",
+      "new": "37308720a3aaafb71f339ea9dd8951f01a462f457e985b8955a92db5c3263eb6",
+      "aliasGuardOccurrences": 1458,
+      "unchangedGeometryActorSuffixSHA256": "59353358ef0eb1aed0d32064b211cc67687a6419373b237148b3b59e0baf97d9"
+    },
+    "structures/fantasy/fantasy_r16_author_golden_scarab_tomb_city.tesf": {
+      "old": "01f0d8352d175c927e1b8eed07868d3959393741ac2c6e1674270d8f5dbcdc81",
+      "new": "5b280a4f258b5237486be973f57c0be0b4ae4a73953f8870a08e39cf2fcad936",
+      "aliasGuardOccurrences": 2128,
+      "unchangedGeometryActorSuffixSHA256": "bfa0affe1758c399a6f116fe01de0a3b49c37ed632d7b801d0b00a81d5fd61b4"
+    },
+    "structures/fantasy/fantasy_r16_author_amber_honeycomb_fortress.tesf": {
+      "old": "848ecf24d6372869d032c53c141ffe6d89a826bf912a598b95afc53a8f949df8",
+      "new": "22d351b26bf32259058225c83f6959c27372f7da64cdc2d75902d61822fae81a",
+      "aliasGuardOccurrences": 2401,
+      "unchangedGeometryActorSuffixSHA256": "fd1cac831d0fd3fccf6782a3c52ce079c3492b2d9765be886589f86df5bedc71"
+    },
+    "structures/fantasy/fantasy_r16_author_mariners_gable_canal_exchange.tesf": {
+      "old": "fdbcffe87624af9500f5cb36eafd4363ffec832796a92acf7549dcc169948188",
+      "new": "82d5e99d877f4e344e882b20e548cb4be786a344250660fa5cf0fc98011a8c07",
+      "aliasGuardOccurrences": 1010,
+      "unchangedGeometryActorSuffixSHA256": "9e770dcb8db3cd5260047643ba3357d34d4e79c23029d9385620cbeed3e4d214"
+    },
+    "structures/fantasy/fantasy_r16_author_silver_birch_seven_cupola_monastery.tesf": {
+      "old": "07b1a85574b083e182ea8b4f04eb308f0b68000fe285924655f7242ba1d91811",
+      "new": "f9002139edcf3be3d1cf8fdd09ade990b57cc74bd942ba7576446a645fcce929",
+      "aliasGuardOccurrences": 1982,
+      "unchangedGeometryActorSuffixSHA256": "2c9374e0029167465a36d7ed929992821e831e3cbea67271cee679bc9ad8237f"
+    },
+    "structures/fantasy/fantasy_r16_author_jade_rain_pyramid_city.tesf": {
+      "old": "b09fa2d76aad86230b4b60ad124d7cb6405e904b1cef8fe820fbada22193d4f9",
+      "new": "d26a993a7def1af10d64ce4b4b5bf1f250cc31ae0f278ef462316e0195f20681",
+      "aliasGuardOccurrences": 1554,
+      "unchangedGeometryActorSuffixSHA256": "91630c86453193d4aa6907f403b39f02ec8dbb5ca1ce074488d18ad64017e13b"
+    },
+    "structures/fantasy/fantasy_r16_author_frostclock_guild_market.tesf": {
+      "old": "216df956a65def8dd63a8e880b8d857227510a841152ecaf6986813fb9520f1a",
+      "new": "b4494c32e01aa60e571fcbc31023d8fb259884cd5df726007e4ce9a057a7a982",
+      "aliasGuardOccurrences": 294,
+      "unchangedGeometryActorSuffixSHA256": "701b88bbc1fe966d2090142d31e5662fa9c2dcf4d6fb8a3aed67e295e5e6d6b2"
+    },
+    "structures/fantasy/fantasy_r16_author_obsidian_scorpion_bastion.tesf": {
+      "old": "4e05a574fc95df255ac695a0b3421b6d69c62d32a59b84def4221dc2949c6f4d",
+      "new": "3b73281c814258cc1295e43cdb2b937933d7c9117223ff79bc823916edea8032",
+      "aliasGuardOccurrences": 1971,
+      "unchangedGeometryActorSuffixSHA256": "0d88a506749be93ccc811244d7ec5d00d195ac6e5dad8e2b9991daeb461230f9"
+    },
+    "structures/fantasy/fantasy_r16_author_sunstone_kiln_district.tesf": {
+      "old": "86ba7db27283481dbf48aa4ba8226c31333471fb6bd48b56fb36420b8fa443f8",
+      "new": "c3510dbfc034b65a78f37ad8c42d3863f2dadd51a6310dbaca1ecf7ae81dc7a0",
+      "aliasGuardOccurrences": 386,
+      "unchangedGeometryActorSuffixSHA256": "cc53ccd45b8bbcfa4bdeb9d7f4ee87a149bae2cc9d6c82d7587b547672be3634"
+    },
+    "structures/fantasy/fantasy_r16_author_cloudseed_arboreal_repository.tesf": {
+      "old": "a6594dfb44608b80dd2449b31a671cc14f3f3c2004d25d135368f71538d4f179",
+      "new": "d545e02125f1da5f8fe18f321d3ac4548dbdc69a93ecb6dbf0c7b24040dd2dfc",
+      "aliasGuardOccurrences": 478,
+      "unchangedGeometryActorSuffixSHA256": "7b179d20b4b6df5c50690cfc6f704c7486da8f4024347ee1ef3bb3d1a1b97896"
+    },
+    "structures/fantasy/fantasy_r16_author_diksam_windglass_beacon.tesf": {
+      "old": "4bc7ca85623039902cb2f3ed32e116a17094a5b7d7aa0dd9aeb059a1ce4d5efa",
+      "new": "7b80c08a328733668b1fcc401fd73574530bf923140e94473a45e557555f4d0b",
+      "aliasGuardOccurrences": 39,
+      "unchangedGeometryActorSuffixSHA256": "aef9aea0a4caaf6f34c00d85ef0416230a1e637913bb1d77e901196cf554e8e0"
+    },
+    "structures/fantasy/fantasy_r16_author_steppe_falcon_caravan_belfry.tesf": {
+      "old": "73187b67151c99fbcd8be7d325ce42b5a059fa340c4b0e1456a5604d5cb2416a",
+      "new": "d4f8f637225df91ed1e40d66461e8d640562fca28343623ae73250b59ae2ad8f",
+      "aliasGuardOccurrences": 45,
+      "unchangedGeometryActorSuffixSHA256": "8fdcc1ed70ccd5f7e9f2bc61cb3ab6984f7537e0c916a6e2ed20d9b67e85aad9"
+    },
+    "structures/fantasy/fantasy_r16_author_steppe_silk_crown_bazaar.tesf": {
+      "old": "baa5b3e560a515f0a8a12bbb84e915cc51419849951ffab137f36d530f47a7a9",
+      "new": "7ed76e87a51cde766bb31619816d2e772095ee8d9fbd763dd708482d58cf4fc9",
+      "aliasGuardOccurrences": 259,
+      "unchangedGeometryActorSuffixSHA256": "2ddb519df6000b6c485eda74ee46a1b6c9e0064a7fb124868e8c228eb3a203e1"
+    },
+    "structures/fantasy/fantasy_r16_author_gilded_artificer_vault_labyrinth.tesf": {
+      "old": "485f4ce25238f9237d66067f21251d4ba0d94a6de2402aa00cbffc04da814126",
+      "new": "3a7d48e8618abc65ad1a9ed441bdc91b54f78ce805c9275ee90b716013b23a6f",
+      "aliasGuardOccurrences": 1185,
+      "unchangedGeometryActorSuffixSHA256": "09a638a17fa2901341537ec612dd9a24d5ef71575ef4ff51b248bd3d9a9ef0bb"
+    },
+    "structures/fantasy/fantasy_r16_author_pearlescent_tide_shell_theatre.tesf": {
+      "old": "1b3aff0bb8caf4ce504b47745d2cfbbd1c3fa46707fccdf58f32b12e7bacd155",
+      "new": "7ae7881ca01afe85381df06e51651402ee74084c7d53e65009d29462b11df852",
+      "aliasGuardOccurrences": 139,
+      "unchangedGeometryActorSuffixSHA256": "6e947ea18b2b82f4cc6255fd721591588e223600def3c367bbf9dbab55b466cc"
+    },
+    "structures/fantasy/fantasy_r16_author_amethyst_rootshaft_mining_city.tesf": {
+      "old": "5255fd33f3d3d635940f04fde633cfd94a3d9c3f78ebc2964a845f1845cca5b4",
+      "new": "1bb0ba978fe4b053ca0e6e06d0be384ab2402688b6bdc9b36f692245f1665249",
+      "aliasGuardOccurrences": 1058,
+      "unchangedGeometryActorSuffixSHA256": "69d29df3e2d79e04cb9820b03c6c4c98ccbeb61b8fd33c84d4f5155578430f33"
+    },
+    "structures/fantasy/fantasy_r16_author_tundra_aurora_sled_refuge.tesf": {
+      "old": "4a98b2813af3a7cc6ef1b2e4fdbc64f9d1bed8b008137fd7dc19b2a5795c19e4",
+      "new": "00d461e5f268e37350a0392a49d05a5d9d41e9c31e44cc8d8293b8dc1c92c70a",
+      "aliasGuardOccurrences": 82,
+      "unchangedGeometryActorSuffixSHA256": "77969613ff87a1e5be281d2bbb7a9b68589b8acec4a9178475595a43822a7e80"
+    },
+    "structures/fantasy/fantasy_r16_author_mycelial_alchemy_undercity.tesf": {
+      "old": "43fd6c74fabbf388cf0a257fd204b70d4b9292b20bf370c5bf9a72b76c37a4a4",
+      "new": "123d29e5c35899cc362babc8d393f6c773aa95ed27334c3b0fc8190f008a39c1",
+      "aliasGuardOccurrences": 1390,
+      "unchangedGeometryActorSuffixSHA256": "7164eb75a5e094dcb79a36079090f61c6590a15dc501844bbeeb1b46f388ae57"
+    },
+    "structures/fantasy/fantasy_r16_author_savanna_sundial_caravan_court.tesf": {
+      "old": "a19f4188d5dc62ad7988c6e4559bb332554843e557fb981b67c5b849b4bec423",
+      "new": "c203fe374efb30eda12e55a9720b0bf4143acebc807ca9997ba319c38804ced3",
+      "aliasGuardOccurrences": 118,
+      "unchangedGeometryActorSuffixSHA256": "0f7d92df848a556fd0537a523f1b0eab2c8f596971157fef5a240e32ff3330bf"
+    },
+    "structures/fantasy/fantasy_r16_author_ammonite_fossil_university.tesf": {
+      "old": "54c4bfcb445d021be707f062a4f22bfd545bdd3b0c93185386a309bfce8054fc",
+      "new": "8d25cb38b6f61e2d8b3f56a3c9930e1d7ff08d6358f78c6d87e95be2bd4fea44",
+      "aliasGuardOccurrences": 1156,
+      "unchangedGeometryActorSuffixSHA256": "aca07f1a5dd744951ad376f510bdc60f72793ea14821ee69358c68be784a6540"
+    },
+    "structures/fantasy/fantasy_r16_author_pine_barrens_sawyer_guild.tesf": {
+      "old": "aa7f7123e337bee7fdf0def6cb1d91e6a2d993f339fc81dd2359a93902e5858a",
+      "new": "4337d8557e742e0d749116bbcd684e22f0d4eca337d4c9dfb93da5bee7beed66",
+      "aliasGuardOccurrences": 79,
+      "unchangedGeometryActorSuffixSHA256": "a6ceb111e2f1d59e11c22d7f7ee2dc40222db72bbde47189dd307174d3ebe319"
+    },
+    "structures/fantasy/fantasy_r16_author_jade_lotus_water_sanctuary.tesf": {
+      "old": "6d0dda0771e1719456f59595bfe8b42d5a84661cac1d1609ea4cf099f5913e3b",
+      "new": "77ff7dbb6a6f743e7090c88b4b8faf90eee2e4dbf276a49a2e9b73a159e36d54",
+      "aliasGuardOccurrences": 1315,
+      "unchangedGeometryActorSuffixSHA256": "dcb3c1b2a2768f0c6c8b02b1cab21b5bf8a83ba64995aeddcadf6f6b336e95e8"
+    },
+    "structures/fantasy/fantasy_r16_author_rocky_desert_camel_hospice.tesf": {
+      "old": "16b93b24f465607952f6861ea123a92113bc505ff1d271dc4da3074d2158792f",
+      "new": "0343ed4be9cd94a6e7ab02d510c96b5e192a66a9dec13d6c0c72c6e064361aa9",
+      "aliasGuardOccurrences": 128,
+      "unchangedGeometryActorSuffixSHA256": "44a2a698022c8388c5825d9ef5fb52daf8ffe30fb01a6e12ea5e8b973071a81c"
+    },
+    "structures/fantasy/fantasy_r16_author_cobalt_octopus_archive.tesf": {
+      "old": "2996e484c5bd8d80e7864e75bc3a9f3d2ca277f98bc792a7dcfdb6b7499af311",
+      "new": "d137372e6f246a7279212c4bc265bc59a64f1ca2b8ef9ee4e2d8ba72c820ee92",
+      "aliasGuardOccurrences": 1804,
+      "unchangedGeometryActorSuffixSHA256": "7ba74816538f2b5a21fd0c924c94288625da466ce8fed4117bd06078c0f5831e"
+    },
+    "structures/fantasy/fantasy_r16_author_red_desert_ruby_gate_bazaar.tesf": {
+      "old": "56f335ab1a17dfdd39228cc2068e961caf4f130eab3d5dc4ad1c5c3f7b181829",
+      "new": "256d2bba19524da2d50de6310c1c0c608ccfbb5c86d72070d594b16460e14299",
+      "aliasGuardOccurrences": 114,
+      "unchangedGeometryActorSuffixSHA256": "48ebcfbad3bb502fde7813a2811c2c384475f89a6b16b6445ac56bfea15becdb"
+    },
+    "structures/fantasy/fantasy_r16_author_lapis_cascading_garden_palace.tesf": {
+      "old": "e17f1ff18f942c8b3602d2078900ce9d1b9e5c3d68e4939603862cf4f81d2076",
+      "new": "5c57b7f351d0cf663e6436fe678d00b302f5423f386ec3c9157ad2766bbf21fe",
+      "aliasGuardOccurrences": 1535,
+      "unchangedGeometryActorSuffixSHA256": "942a5c6f5636b2d6ec063e4bf4e4f6407ee2f8b19a8390e016f65ef8ddb840c5"
+    },
+    "structures/fantasy/fantasy_r16_author_snowy_badlands_icebound_rampart.tesf": {
+      "old": "c23f5f9abbaf943cdc70427d7f4b52eb78dceaacf9e1a65be10d72d22fb59d33",
+      "new": "d11b7929a8859c9b9749bed5e43721b3824894e244a3ac71e5d0274725ac1c62",
+      "aliasGuardOccurrences": 108,
+      "unchangedGeometryActorSuffixSHA256": "753badad86df0fbf9969c3284dd3d276514b5b8ebcc01bf3c91944b7e69eb1dd"
+    },
+    "structures/fantasy/fantasy_r16_author_blackrose_lantern_city.tesf": {
+      "old": "f7b0dd0510e6c8c33ba421824734d57bd4548d5f0410f94261b45a00ab11141d",
+      "new": "37df23cefe1817c067a5f244f61ed095741040767b7fe4145410a1059035d71c",
+      "aliasGuardOccurrences": 2185,
+      "unchangedGeometryActorSuffixSHA256": "5f314ecf7a04925964dc0937a7b80b043fce6661197c58a5c2ef0b26e7e2cd75"
+    },
+    "structures/fantasy/fantasy_r16_author_orange_desert_mosaic_guild.tesf": {
+      "old": "36f517e64328e97171b0c5049d3a7392803972d67ca0c1da2398aa2367514b33",
+      "new": "d26d457a3eaf95b7ff12cdb0e60d3f63950aa2c099abc8de6b75f902c3d6170a",
+      "aliasGuardOccurrences": 104,
+      "unchangedGeometryActorSuffixSHA256": "610f85f5c1a6790d45564591deb6d4584ec4b3b88cf52d73776a183932353b9c"
+    },
+    "structures/fantasy/fantasy_r16_author_starvine_hanging_vineyard.tesf": {
+      "old": "e9e3b316cd7c2ac26ae2b35378bdae9138489fa7cb530ab2d4fc842815b4fc42",
+      "new": "f340346ad7b4c037f1d7d6ebcd682ff2ff427cd5a3bae9d068fe4be465755d1d",
+      "aliasGuardOccurrences": 1246,
+      "unchangedGeometryActorSuffixSHA256": "ba74c4cca39e1d80b6302a972d1a0592a9dfb5f5faffaf31eada95c9e7481519"
+    },
+    "structures/fantasy/fantasy_r16_author_bamboo_rainleaf_tea_academy.tesf": {
+      "old": "978a43f5cc68e239fd6b06f07ad95003d8d3b4008a15f11af8a5fd34b552b99a",
+      "new": "5ba141abb5c1401cdaed00cee385cf4dc232cb0e1ee4da072757e6c0a87900bf",
+      "aliasGuardOccurrences": 99,
+      "unchangedGeometryActorSuffixSHA256": "2230527c2a3ba39fa8567138d4779a664a2edb328d39316c541f7c67dad0608a"
+    },
+    "structures/fantasy/fantasy_r16_author_amber_seven_gate_labyrinth.tesf": {
+      "old": "0e69520830cece4101832e54dfee907444f298aac4134bc3cdba81a9aa046a41",
+      "new": "e1bd875fc276b242aab2b08af94c7cd69b9e6661563d472445eb461aac51d664",
+      "aliasGuardOccurrences": 2075,
+      "unchangedGeometryActorSuffixSHA256": "db349bfd30ea1c95eab811f89b26ed17624d477751aa9353c383dfd51fa6a3fc"
+    },
+    "structures/fantasy/fantasy_r16_author_golden_phoenix_ascension_citadel.tesf": {
+      "old": "c6ac3e18004008bb7a47a83e21ece2928eacf20be2d05d2c403a89eaad8152c1",
+      "new": "44879f2e35a995d8538acec7648f70858ff2aac325252a90941561d2bd110a8a",
+      "aliasGuardOccurrences": 2791,
+      "unchangedGeometryActorSuffixSHA256": "f4acf02f33319bda7265a7191aec4b96ad454c9e2ffb8dd5f9734e3f66232206"
+    },
+    "structures/fantasy/fantasy_r16_author_ivory_ninefold_bridge_city.tesf": {
+      "old": "bf712bf95fdb0c5da3eef84637b927cd1ea68d98e567c35e725a6c57edbbc1f2",
+      "new": "0f1874b532c091c6292773cb49f61e860772a135f771913636b0bdd347996341",
+      "aliasGuardOccurrences": 2337,
+      "unchangedGeometryActorSuffixSHA256": "f3df5d0bbbf3002db2652a0e3962f1b20544f65bc8782e4ca7fb4643b068310f"
+    }
+  }
+}

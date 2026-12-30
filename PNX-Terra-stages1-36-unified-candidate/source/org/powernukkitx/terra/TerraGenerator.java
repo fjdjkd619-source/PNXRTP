@@ -154,6 +154,7 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
     }
 
     @Override public boolean usesBoundedGenerationDemand() { return true; }
+    @Override public boolean usesScopedPlayerViewStages() { return productionImmutableBase; }
 
     @Override public CompletableFuture<Void> afterInitialLighting(IChunk chunk) {
         return PnxCrossChunkFinalizer.afterLighting(getJournalRuntime(chunk.getLevel()), chunk.getLevel(), chunk);
@@ -651,6 +652,9 @@ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapp
                     .thenCompose(ignored -> PnxCrossChunkFinalizer.projectTarget(runtime, context.getLevel(), context.getChunk()))
                     .whenComplete((ignored, failure) -> {
                         if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
+                        else if(org.powernukkitx.level.generator.ControlledGenerationShutdownException.isExpected(failure,
+                                context.getLevel().isClosing()||!context.getLevel().getServer().isRunning()))
+                            log.debug("[PNX-Terra] Controlled shutdown withdrew unfinished cross-chunk barrier chunk={}",target,failure);
                         else log.error("[PNX-Terra] Cross-chunk apply failed chunk={}", target, failure);
                     });
         }

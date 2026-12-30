@@ -254,6 +254,21 @@ jobs:
           java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeTagQueryCacheTest
           java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeExtrusionHeightGateTest
 
+      - name: Verify scoped ordinary view geometry, readiness priority and controlled cancellation
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          export JAVA_HOME="$JAVA_HOME_25_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          WORK="$(mktemp -d "$RUNNER_TEMP/scoped-view-contract.XXXXXXXX")"
+          javac --release 21 -proc:none -cp "$CORE" -d "$WORK" "$CANDIDATE/validation/ScopedViewGeometryContracts.java" "$CANDIDATE/validation/ScopedViewReadinessPriorityContracts.java" "$CANDIDATE/validation/ControlledGenerationShutdownContracts.java"
+          for test in ScopedViewGeometryContracts org.powernukkitx.level.generator.ScopedViewReadinessPriorityContracts ControlledGenerationShutdownContracts; do
+            java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK:$CORE" "$test"
+          done
+
       - name: Verify native disk quota and permanent journal failure contracts
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

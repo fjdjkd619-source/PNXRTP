@@ -1,0 +1,85 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -1170,6 +1170,7 @@
+         this.server.getLevels().remove(this.levelId);
+         LevelProvider levelProvider = this.provider.get();
+         this.scheduler.close();
++        this.chunkGenerationManager.reportControlledShutdownRollbacks();
+         if (this.scheduler.hasPendingAsyncTasks()) {
+             // Work that outlived the drain timeout may still read the provider, so it stays open
+             log.error("Level {} keeps its provider open, asynchronous scheduler work is still running", getName());
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -47,6 +47,11 @@
+     private final boolean boundedDemand;
+     private final ScopedViewReadinessPriority readinessPriority=new ScopedViewReadinessPriority();
+     private final AtomicBoolean priorityAnnounced=new AtomicBoolean();
++    private final AtomicInteger controlledShutdownRollbacks=new AtomicInteger();
++    public void reportControlledShutdownRollbacks(){
++        int n=controlledShutdownRollbacks.getAndSet(0);
++        if(n>0)log.info("Controlled generation shutdown: {} incomplete stages rolled back in level '{}' (no completion published)",n,level.getFolderName());
++    }
+     private long priorityOpportunities; // single runScheduler consumer
+ 
+     private boolean enabledReadinessPriority(){
+@@ -1273,8 +1278,10 @@
+                 return;
+             }
+ 
++            boolean controlledShutdown=permanent==null && ControlledGenerationShutdownException.isExpected(failure,
++                    level.isClosing()||!level.getServer().isRunning());
+             boolean rolledBack = chunk.compareAndSetGenerationState(task.activeState(), task.failureState());
+-            if (rolledBack && isCurrentChunk(chunk)) {
++            if (rolledBack && isCurrentChunk(chunk) && !controlledShutdown) {
+                 enqueueStableState(chunk);
+             } else if (!rolledBack) {
+                 log.error("Could not roll generation state back for chunk ({}, {}) in level '{}' after task '{}': "
+@@ -1283,10 +1290,18 @@
+             }
+ 
+             if (permanentFailure.get() == null) {
+-                log.error("Chunk generation task '{}' failed for chunk ({}, {}) in level '{}'; rolled back {} -> {}",
+-                        task.name(), request.chunkX, request.chunkZ, level.getFolderName(), task.activeState(),
+-                        task.failureState(), failure);
+-            }
++                if(controlledShutdown&&rolledBack){
++                    controlledShutdownRollbacks.incrementAndGet();
++                    log.debug("Controlled shutdown rolled back task '{}' for chunk ({}, {}) {} -> {}",
++                            task.name(), request.chunkX,request.chunkZ,task.activeState(),task.failureState(),failure);
++                }else{
++                    log.error("Chunk generation task '{}' failed for chunk ({}, {}) in level '{}'; rolled back {} -> {}",
++                            task.name(), request.chunkX, request.chunkZ, level.getFolderName(), task.activeState(),
++                            task.failureState(), failure);
++                }
++            }
++            // Even controlled withdrawal fails outstanding waiters and releases
++            // all driven/active ownership. It never signals success or COMPLETE.
+             failDemand(request.chunkHash, failure);
+             finishTask(request, suspended);
+             return;
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/level/generator/ControlledGenerationShutdownException.java
+@@ -0,0 +1,23 @@
++package org.powernukkitx.level.generator;
++
++import java.util.concurrent.CompletionException;
++import java.util.concurrent.ExecutionException;
++
++/** An unfinished generation barrier intentionally withdrawn at owner shutdown.
++ * Never means completed, durable, or safe to publish. A typed cancellation is
++ * expected ONLY while the actual Level or server is closing. Real failures,
++ * arbitrary IllegalStateException messages and permanent journal errors remain errors. */
++public final class ControlledGenerationShutdownException extends IllegalStateException {
++    private static final long serialVersionUID=1L;
++    public ControlledGenerationShutdownException(String message){super(message);}
++    public static boolean isExpected(Throwable failure,boolean ownerClosing){
++        if(!ownerClosing||failure==null)return false;
++        for(int i=0;i<16;i++){
++            if(failure instanceof ControlledGenerationShutdownException)return true;
++            if((failure instanceof CompletionException||failure instanceof ExecutionException)
++                    &&failure.getCause()!=null&&failure.getCause()!=failure)failure=failure.getCause();
++            else return false;
++        }
++        return false;
++    }
++}

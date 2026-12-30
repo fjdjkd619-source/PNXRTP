@@ -391,6 +391,13 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/132-core-native-cold-release-initialized-witness.patch"
   git -C "$PNX" apply --check "$ROOT/patches/133-core-native-held-admission-recovery-hook.patch"
   git -C "$PNX" apply "$ROOT/patches/133-core-native-held-admission-recovery-hook.patch"
+  # Stage164 actual native two-view fresh and cold strict PASS, bound immutable only.
+  git -C "$PNX" apply --check "$ROOT/patches/optional-scoped-player-view-stages.patch"
+  git -C "$PNX" apply "$ROOT/patches/optional-scoped-player-view-stages.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/optional-scoped-view-request-priority.patch"
+  git -C "$PNX" apply "$ROOT/patches/optional-scoped-view-request-priority.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/165-core-controlled-generation-shutdown.patch"
+  git -C "$PNX" apply "$ROOT/patches/165-core-controlled-generation-shutdown.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

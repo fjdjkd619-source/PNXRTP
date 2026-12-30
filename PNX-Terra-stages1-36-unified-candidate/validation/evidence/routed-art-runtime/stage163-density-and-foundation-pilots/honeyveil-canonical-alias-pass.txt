@@ -1,0 +1,9 @@
+EXACT_ROOTED_DIRT_NATIVE_ALIAS minecraft:dirt_with_roots -> minecraft:rooted_dirt
+HONEYVEIL_FLAT_EXACT CW_90 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT CW_180 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT CCW_90 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT NONE writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_NATIVE_TERRAIN_PILOT seed=20261228 x=-9595 y=66 z=-15094 exactAuthored=35180 support=1012 actors=3 reads=77931
+HONEYVEIL_NATIVE_TERRAIN_PILOT seed=20261228 x=-9595 y=66 z=-15062 exactAuthored=35180 support=961 actors=3 reads=77829
+HONEYVEIL_NATIVE_TERRAIN_PILOT seed=20261228 x=-9595 y=66 z=-15030 exactAuthored=35180 support=1115 actors=3 reads=78137
+HONEYVEIL_ONECELL_PILOT_PASS flatRotations=4 nativeTerrainSites=3 hostile=9 zeroHostileWrites=true noRegistrationWorldWALClient

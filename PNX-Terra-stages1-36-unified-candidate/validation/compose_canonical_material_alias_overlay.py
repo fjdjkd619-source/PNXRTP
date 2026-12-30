@@ -1,0 +1,51 @@
+"""Diagnostic exact alias repair only. Native getBlock returns rooted_dirt
+for PNX dirt_with_roots, as separately proven by native alias witness.
+No new physical material admitted, no change to authored geometry/loot suffix."""
+import argparse,hashlib,json,os,re,shutil
+from pathlib import Path
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def mapping(d):
+ out={}
+ for p in sorted(d.rglob('*')):
+  assert not p.is_symlink() and (p.is_file() or p.is_dir()),p
+  if p.is_file():out[p.relative_to(d).as_posix()]=sha(p)
+ return out
+def tree(m):
+ h=hashlib.sha256()
+ for p,d in sorted(m.items()):h.update(p.encode()+b'\0'+bytes.fromhex(d))
+ return h.hexdigest()
+def main():
+ p=argparse.ArgumentParser(description=__doc__)
+ for name in ('source','source_proof','output','proof'):p.add_argument(name,type=Path)
+ a=p.parse_args();source,baseProof,out,proof=(getattr(a,n).resolve() for n in ('source','source_proof','output','proof'))
+ assert not out.exists() and not proof.exists() and source not in out.parents and baseProof not in proof.parents
+ old=mapping(source);m=json.loads((baseProof/'manifest.json').read_text())
+ assert tree(old)==m['output_tree']=='94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9' and len(old)==1893 and len(m['records'])==151
+ shutil.copytree(source,out,copy_function=os.link);proof.mkdir()
+ for p in sorted(baseProof.iterdir()):
+  if p.name!='manifest.json':
+   assert p.is_file() and not p.is_symlink();os.link(p,proof/p.name)
+ oldMarker=b'if(material=="minecraft:dirt_with_roots")allowed=true;'
+ newMarker=oldMarker+b'if(material=="minecraft:rooted_dirt")allowed=true;'
+ changed={};total=0
+ for root,r in m['records'].items():
+  name=r['script'];raw=(source/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==r['script_sha256']
+  # Source writes are explicit lowercase block(...); getBlock has uppercase B.
+  lines=raw.splitlines(keepends=True)
+  boundary=next(i for i,line in enumerate(lines) if re.search(rb'(?<![A-Za-z])block\(',line))
+  prefix=b''.join(lines[:boundary]);suffix=b''.join(lines[boundary:]);assert b'block(' in suffix
+  n=prefix.count(oldMarker)
+  if not n:continue
+  assert b'if(material=="minecraft:rooted_dirt")allowed=true;' not in prefix
+  fixed=prefix.replace(oldMarker,newMarker)+suffix
+  dest=out/name;tmp=dest.with_name(dest.name+'.canonical-alias');tmp.write_bytes(fixed);os.replace(tmp,dest)
+  assert dest.read_bytes().endswith(suffix)
+  digest=hashlib.sha256(fixed).hexdigest();changed[name]={'old':r['script_sha256'],'new':digest,'aliasGuardOccurrences':n,'unchangedGeometryActorSuffixSHA256':hashlib.sha256(suffix).hexdigest()}
+  r['script_sha256']=digest;total+=n
+ new=mapping(out);assert old.keys()==new.keys() and set(changed)=={k for k in old if old[k]!=new[k]} and mapping(source)==old
+ result=dict(scope='exact physical-material alias correction only; no natural admission, original authored geometry/actor suffix byte-exact',baseQualityTree=tree(old),candidateTree=tree(new),packFiles=len(new),scriptChanges=len(changed),guardOccurrences=total,changed=changed)
+ m['output_tree']=result['candidateTree'];m['canonicalAliasOverlay']={k:v for k,v in result.items() if k!='changed'}
+ (proof/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');(proof/'alias-delta.json').write_text(json.dumps(result,indent=2)+'\n')
+ print({k:v for k,v in result.items() if k!='changed'})
+if __name__=='__main__':main()

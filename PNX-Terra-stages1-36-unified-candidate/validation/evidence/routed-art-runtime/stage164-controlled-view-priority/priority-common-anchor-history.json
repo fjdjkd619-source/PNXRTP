@@ -1,0 +1,28 @@
+[
+  {
+    "first": "stage156-author151-ordinary-bound-view",
+    "second": "stage162-author151-readiness-priority-actual",
+    "commonCompleted": 1251,
+    "matched": 1251,
+    "different": 0,
+    "firstCompleted": 1783,
+    "secondCompleted": 1584,
+    "firstAck": 0,
+    "secondAck": 30,
+    "firstUnfinished": 2,
+    "secondUnfinished": 0
+  },
+  {
+    "first": "stage157-author151-scoped-view-actual",
+    "second": "stage162-author151-readiness-priority-actual",
+    "commonCompleted": 1536,
+    "matched": 1536,
+    "different": 0,
+    "firstCompleted": 1629,
+    "secondCompleted": 1584,
+    "firstAck": 0,
+    "secondAck": 30,
+    "firstUnfinished": 2,
+    "secondUnfinished": 0
+  }
+]
