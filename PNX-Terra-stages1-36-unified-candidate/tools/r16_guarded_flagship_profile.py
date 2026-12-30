@@ -550,6 +550,46 @@ AUTHOR_REV13_PINS={
     'fantasy_r16_author_stormglass_observatory': '30226e3e3f914ae873662477a2c3a6a612a85fb0aa228e7d735dd88a10aa4409',
     'fantasy_r16_author_violet_geode_mountain_academy': 'ba55769fd06ede10ee50b100da4344af37a8ce3d4fe7a04eded1968da34d4f5a',
 }
+# Exact Pass50 canonical37 revised author roots only; independently reviewed finite lexical proofs.
+AUTHOR_REV14_PINS={
+    'fantasy_r16_author_amber_honeycomb_fortress': 'b2766c088aeb1604d3465295a61dd05fa419594207bbf92756340d413b65ef16',
+    'fantasy_r16_author_amber_seven_gate_labyrinth': '92485b287b08d43221d4ae70acf2cce5bf8a53200e6ad466fb5bc6dbcbc85f9c',
+    'fantasy_r16_author_ashenbell_foundry': 'e1a48c713a01fcfd9590cd527eed4b0e6045090a3b4a3eea41feb748d2e4a1b6',
+    'fantasy_r16_author_astral_sky_citadel': '8a7837939ffb23891f9abfa58f82c1ede07705ee3c9b44b0aace8e448767583a',
+    'fantasy_r16_author_aurelia_hanging_cliff_city': '952b66251f0dd938cb825cd6917f09f1dc4e9fca989d3da88849a7b247d17930',
+    'fantasy_r16_author_bamboo_rainleaf_tea_academy': 'eb22a3d7327401c504517d482b3abb97c0cafc4e3ce8fda9bc216aa8594e55bc',
+    'fantasy_r16_author_blackrose_lantern_city': '8512a393f11166ab59fece65acf57ade8b5769d66901ffac97ccd0809e884877',
+    'fantasy_r16_author_blackthorn_cathedral': '4c090400c16e44336b8304957a600113f50e1bf4a16614fbc214f9f69e66fca3',
+    'fantasy_r16_author_celadon_rice_shrine_village': '969e6c590f791aae0273bb5f24a49641dcccd959da1f13a2fc08fdaa118dc306',
+    'fantasy_r16_author_cloudseed_arboreal_repository': 'da35e6724445b8ca759ae52592abfb264919d6454020f17a75dbf91fbdb547c4',
+    'fantasy_r16_author_coralwake_tidal_archive': '649883be8c81d66d56339bd70165538766373d7281342f0a24f5729ba33e473c',
+    'fantasy_r16_author_crown_of_asteria': 'ac7f9e6cf4b3de00554701b29d3803258a4f9d929ad9cd9f985888ed2626e370',
+    'fantasy_r16_author_duskglass_star_compass_citadel': 'c6a53e5c3c44017b64ddb1d86693935109daecdb45b193553575bc578df7fa2a',
+    'fantasy_r16_author_emberwadi_cliff_city': 'd4f56310709de220f0aec4c2e49459fbb8939b4555541ecfc9ddc4f3c0067649',
+    'fantasy_r16_author_everbloom_city': '06faf7c87e730ab4b1b1447ae3fd2608275c93fd33080262755728ffcaebd858',
+    'fantasy_r16_author_frostclock_guild_market': 'be2d221bc602a3b58194ff36d08720e6b910b8ed75df06b2a5449d30d3465dba',
+    'fantasy_r16_author_frostfall_terrace_abbey': '92256d2bb4603e1d8b6b6403f4fafe23e07fa4a7d3b74e4777c561108c0d569b',
+    'fantasy_r16_author_golden_phoenix_ascension_citadel': '58cfd445729f1ded1bb26ff0d2cad5982c3889522565c6b980880cadb1d14e50',
+    'fantasy_r16_author_hearthroot_feast_hall': '5d91ca8e59634fbd6268dde28a36a917793df716f7990f3894840937c1233af7',
+    'fantasy_r16_author_hollow_star_abyss': '824982a78b450c770f3e1eb606eabeed970f3ff5007506abeb3ca1f7f1eee5bd',
+    'fantasy_r16_author_ivory_ninefold_bridge_city': 'c6ae5a764dc62b436192ed21dfc11a55fa014b0b81a27ad2addb8329d105b619',
+    'fantasy_r16_author_jade_rain_pyramid_city': 'd56d23dca41058e9881c180f8bd325004dc0ca6ce17eb058b462b492a4264f28',
+    'fantasy_r16_author_marblewake_quarry': '0d49d4856ccff8c4c4320976d033356e7d1387dfc13852e41395ce24e53a6c4b',
+    'fantasy_r16_author_obsidian_spiral_archive': '67a5a804da91b7b074ea5945711c9ed014227e9cebaf036eb51063f9f9d0d1da',
+    'fantasy_r16_author_pine_barrens_sawyer_guild': 'fb860ba946783d3c9a2e8465014be71e57a4b701f09a3256b6e8552f130a9700',
+    'fantasy_r16_author_runebound_liftworks': '48df3d872ff9d61b8d01070c7a9b1860d682ac81832ebfb801af6616f6738c23',
+    'fantasy_r16_author_sablefire_caldera_fortress': '32d8a569c766511f3049b433ec0384958ed36adc37405e84383accba3067c7f6',
+    'fantasy_r16_author_saffron_windcatcher_palace': '06ee0a432be6fb0bd8aafec35763a0c771028fae43c29b58f52013c8d5867738',
+    'fantasy_r16_author_serpentcoil_canal_citadel': '53eeed291f800292c93a8dec3fa39811718f85a7e32a6f13ef3795d65dabc452',
+    'fantasy_r16_author_silver_birch_seven_cupola_monastery': '3058e911db6b26960d36e114f9d1f82227b7526452c9dcc69adb6e3160c66cf7',
+    'fantasy_r16_author_staghorn_crown_monastery': '80d0e4ac30a7c9d1fde45e32495cfcecb18a388438da132293289e351bffc1bb',
+    'fantasy_r16_author_starling_bellflower_hospice': '0a91119a7849e76f92549ccb6040eefc5ed9e261c3f87241c4867ccea3e05b64',
+    'fantasy_r16_author_steppe_falcon_caravan_belfry': '85dd2a011fdb388db090b4740ca47a1467c46334d7f886eeee3729f52550546e',
+    'fantasy_r16_author_thistlewick_crooked_apothecary': 'd5a4d3ecbd31e34d876ee781531e16879cbda1c44b45ffe100e9b09b890d294c',
+    'fantasy_r16_author_umbral_choir_labyrinth': 'bb131e68f8f1075cf119b210bc6ade0cd92dcb635d8005ddd91ac46eb3705e85',
+    'fantasy_r16_author_vesper_loom_archive': '2a0621d133242c3cfee254955b675f0483f77e65e21e7659a53329493b2ca763',
+    'fantasy_r16_author_winters_crown_ice_palace': '95f20a8c8860ded604a906f6baa5e69cc919dba532f3a38beff5f8ddd666150e',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -571,7 +611,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid),AUTHOR_REV10_PINS.get(sid),AUTHOR_REV11_PINS.get(sid),AUTHOR_REV12_PINS.get(sid),AUTHOR_REV13_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid),AUTHOR_REV7_PINS.get(sid),AUTHOR_REV8_PINS.get(sid),AUTHOR_REV9_PINS.get(sid),AUTHOR_REV10_PINS.get(sid),AUTHOR_REV11_PINS.get(sid),AUTHOR_REV12_PINS.get(sid),AUTHOR_REV13_PINS.get(sid),AUTHOR_REV14_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is
