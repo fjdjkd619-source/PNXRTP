@@ -24,7 +24,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'gossamer_spire_silk_guild':('gossamer_spire_silk_guild',[90,80,81],67486,54901,14,0,'0f14a9120ae80d898c8f63695b7e01b6eceeb2b0','a3dd2878b0f8140e35f999b94f821efcb0bb9e5c6bb8fc91f243c0b73a9e4d43'),
-    'winters_crown_ice_palace':('winters_crown_ice_palace',[117,87,105],214139,183459,15,0,'649af3bf556d64beb98d7a468cb028b4f1e1b98e','db6951c1cd3d1624f8775b8213dd8e00173fa4383ee66e9ed4165c69eaaee841'),
+    'winters_crown_ice_palace':('winters_crown_ice_palace',[117,87,105],215362,184747,18,0,'645d3b16911444d4a238ba9c92040e85b6049782','5bdadfe250b8d96da5791842812be2007eb1f89bffb2a375b2b1604b801b9e9f'),
 }
 
 def generate(key,module):
