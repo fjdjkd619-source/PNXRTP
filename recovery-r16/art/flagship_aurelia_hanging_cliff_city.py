@@ -126,9 +126,106 @@ def aurelia_hanging_cliff_city():
     v.box(46,19,-9,50,24,-6,AIR)
     v.box(-51,0,-18,-46,0,-11,CUT);v.box(-36,0,-16,-33,0,-11,CUT)
     v.box(46,18,-12,50,18,-5,CUT)
+    # Third quality pass: make the cliff city a connected settlement rather than isolated broad-roof houses.
+    # Western market gains an actual second storey with colored timber bays and a continuous supported stair.
+    v.box(-52,6,-11,-43,6,9,CUT);v.box(-52,7,-11,-43,10,9,AIR)
+    for z in (-8,-2,4):
+        v.box(-51,7,z-1,-49,7,z+1,WOOD);v.set(-50,8,z,LANTERN)
+        v.box(-45,7,z-1,-45,10,z+1,BOOK)
+    for z in (-10,-4,2,8):
+        v.box(-55,4,z-2,-53,8,z+2,IVORY)
+        v.box(-56,5,z-1,-55,7,z+1,ICE)
+        v.box(-56,3,z-3,-54,3,z+3,COPPER)
+        v.box(-57,9,z-2,-54,9,z+2,CUT)
+        pillar(v,-55,z-3,1,11,LOG,COPPER);pillar(v,-55,z+3,1,11,LOG,GOLD)
+    supported_stair(v,-51,10,-51,4,0,6,1,CUT)
+    v.box(-51,6,3,-49,6,4,CUT);v.box(-51,7,3,-49,9,4,AIR)
+    supported_stair(v,-51,10,-51,4,0,6,1,CUT)
+    # A true southern western housing lane, two individually built dwellings on separate jagged shelves.
+    for cx,cz,r in ((-48,23,9),(-33,23,8)):
+        for y in range(-10,1):
+            rr=max(2,r-(0-y)//3);v.octagon(cx,cz,y,y,rr,ANDESITE if (y+cx)%3 else MOSS)
+        v.octagon(cx,cz,0,0,r-1,CUT)
+    v.box(-51,0,14,-30,0,18,CUT);v.box(-51,1,14,-30,3,18,AIR)
+    for cx,cz,w,d,h,accent in ((-48,23,5,5,8,BRICK),(-33,23,5,4,10,TEAL)):
+        v.box(cx-w,0,cz-d,cx+w,0,cz+d,CUT)
+        v.box(cx-w,1,cz-d,cx+w,h,cz+d,IVORY);v.box(cx-w+1,1,cz-d+1,cx+w-1,h-1,cz+d-1,AIR)
+        v.box(cx-2,1,cz-d-1,cx+2,5,cz-d,AIR)
+        for side in (-1,1):
+            x=cx+side*w
+            for z in (cz-2,cz+2):
+                pillar(v,x+side,z,1,h,LOG,COPPER)
+                v.box(x+side,3,z-1,x+side,h-2,z+1,ICE)
+                v.box(x+side*2,2,z-2,x+side*2,2,z+2,IVORY)
+                v.box(x+side*2,h-1,z-2,x+side*2,h-1,z+2,COPPER)
+        for z in range(cz-d-1,cz+d+2):
+            yy=h+1+round(5*(1-abs(z-cz)/(d+1)))
+            v.box(cx-w-1,yy-1,z,cx+w+1,yy,z,accent);v.set(cx-w-1,yy+1,z,GOLD);v.set(cx+w+1,yy+1,z,IVORY)
+        v.box(cx-3,1,cz+1,cx-1,1,cz+2,WOOD);v.set(cx-2,2,cz+2,LANTERN)
+        v.box(cx+3,1,cz-2,cx+3,4,cz+1,BOOK)
+        v.box(cx-2,0,16,cx+2,0,cz-d,CUT);v.box(cx-2,1,16,cx+2,3,cz-d,AIR)
+    # Suspended bridge observatory balcony and small inhabited customs pavilion.
+    v.box(-4,12,15,7,12,23,CUT)
+    for x in (-3,6):
+        v.line((x,4,12),(x,11,22),STONE,1)
+        for z in (16,22):pillar(v,x,z,13,19,COLUMN,TEAL)
+    for x in range(-5,9):
+        yy=20+round(5*(1-abs(x-1.5)/7))
+        v.box(x,yy-1,15,x,yy,24,COPPER)
+        if x%3==0:v.box(x,yy,24,x,yy+1,24,IVORY)
+    for z in (17,21):
+        v.box(-3,15,z-1,-3,18,z+1,ICE);v.box(6,15,z-1,6,18,z+1,ICE)
+    v.box(0,13,20,3,13,21,WOOD);v.set(1,14,21,LIGHT)
+    v.box(-2,12,12,3,12,17,CUT);v.box(-2,13,13,3,15,17,AIR)
+    # East upper city garden district, a distinct gabled inn annex and accessible covered courtyard.
+    for cx,cz,r in ((35,23,10),(49,24,9)):
+        for y in range(7,19):
+            rr=max(3,r-(18-y)//3);v.octagon(cx,cz,y,y,rr,ANDESITE if y%3 else MOSS)
+        v.octagon(cx,cz,18,18,r-1,CUT)
+    v.box(33,18,12,49,18,18,CUT);v.box(33,19,12,49,21,18,AIR)
+    v.box(29,18,18,42,18,29,CUT);v.box(29,19,18,42,27,29,IVORY)
+    v.box(30,19,19,41,26,28,AIR)
+    v.box(33,19,17,38,24,18,AIR)
+    for x in (30,36,41):
+        pillar(v,x,29,19,27,COLUMN,COPPER);v.box(x-1,22,29,x+1,25,30,ICE)
+        v.box(x-2,21,29,x+2,21,31,TEAL);v.box(x-2,26,29,x+2,26,31,IVORY)
+    for z in range(17,31):
+        yy=28+round(6*(1-abs(z-24)/7))
+        v.box(28,yy-1,z,43,yy,z,TEAL if z%3 else COPPER)
+        if z%3==0:v.box(28,yy,z,29,yy+1,z,IVORY)
+    v.box(31,19,23,33,19,25,WOOD);v.set(32,20,24,LANTERN)
+    v.box(40,19,24,40,23,27,BOOK)
+    for x,z in ((46,21),(49,24),(52,27)):
+        v.box(x-2,18,z-2,x+2,18,z+2,GARDEN);v.column(x,z,19,24,LOG);v.disk(x,z,24,25,3,LEAF2);v.set(x,26,z,LIGHT)
+    # Deep east inn wall bays and secondary projecting roof trim, differentiated from the palace dome.
+    for z in (-5,1,8):
+        pillar(v,59,z,19,31,COLUMN,COPPER)
+        v.box(59,23,z-1,60,28,z+1,ICE)
+        v.box(60,22,z-2,61,22,z+2,IVORY)
+        v.box(60,29,z-2,61,29,z+2,COPPER)
+        v.set(60,30,z,LANTERN)
+    # Irregular cliff shelves, hanging roots and vegetation break the smooth cylindrical rock profiles.
+    for cx,cz,y,r in ((-49,-13,-5,7),(-58,5,-4,5),(-35,17,-4,6),(-16,15,5,5),(27,-17,9,6),(52,-8,8,6),(58,17,9,5),(35,30,11,4)):
+        v.octagon(cx,cz,y-3,y,r,ANDESITE);v.octagon(cx,cz,y,y,r-1,MOSS)
+        for dx in (-2,2):v.column(cx+dx,cz,y-5,y,LOG);v.column(cx+dx,cz,y-8,y-5,LEAF2)
+    # Retain exact bridge grade and all original district doors despite new local quarters.
+    supported_stair(v,-37,12,-16,12,0,9,5,IVORY)
+    supported_stair(v,-13,12,27,12,9,18,7,CUT)
+    v.box(-19,9,8,-11,9,14,CUT);v.box(-19,10,8,-11,13,14,AIR)
+    v.box(26,18,9,45,18,14,CUT);v.box(26,19,9,45,22,14,AIR)
+    supported_stair(v,-37,12,-16,12,0,9,5,IVORY)
+    supported_stair(v,-13,12,27,12,9,18,7,CUT)
+    # Remove tiny isolated remnants from earlier bridge rail clearance.
+    v.set(-36,4,16,AIR);v.box(-32,4,16,-32,6,16,AIR);v.set(0,16,16,AIR)
     v.goal('west watch house',-49,1,-20)
     v.goal('west civic store',-35,1,-19)
     v.goal('east lodging court',51,19,-12)
     v.goal('west market',-38,1,-4);v.goal('middle guild',-17,10,6);v.goal('east council',24,19,-5);v.goal('east inn',45,19,7);v.goal('lower archive',0,-7,-11)
+    v.goal('west upper guild accounts',-48,7,5)
+    v.goal('west southern potter house',-48,1,23)
+    v.goal('west southern weaver house',-33,1,23)
+    v.goal('central bridge customs pavilion',1,13,19)
+    v.goal('east garden civic annex',35,19,23)
+    v.goal('east upper garden walk',48,19,17)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
