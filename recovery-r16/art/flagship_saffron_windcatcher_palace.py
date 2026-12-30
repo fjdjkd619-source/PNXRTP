@@ -110,5 +110,56 @@ def saffron_windcatcher_palace():
     v.box(-9,6,15,-9,6,18,LOG);v.column(-9,18,0,6,LOG)
     v.box(-22,6,18,-20,6,18,TEAL);v.column(-22,18,0,6,COLUMN)
     v.goal('palace arrival',0,1,-32);v.goal('garden cross',0,1,0);v.goal('western scent court',-29,1,-10);v.goal('eastern study gallery',29,1,-10);v.goal('royal iwan',0,1,27);v.goal('secret records',0,-7,12)
+    # Two distinct second-floor occupations with banquet furnishings and
+    # carved archives engraved into the existing long merchant galleries.
+    for side in (-1,1):
+        cx=side*29
+        v.box(cx-6,6,-21,cx+6,6,10,CUT)
+        v.box(cx-6,7,-21,cx+6,9,10,AIR)
+        for z in (-18,-11,-4,3):
+            x=cx+side*7
+            v.box(x,7,z-1,x,9,z+1,ICE)
+            v.box(x+side,6,z-2,x+side*2,6,z+2,BRICK)
+            for dz in (-2,2):pillar(v,x+side,z+dz,6,10,COLUMN,TEAL)
+            v.box(x+side,10,z-2,x+side*2,10,z+2,CUT)
+            v.box(cx-4,7,z-1,cx-2,7,z+1,WOOD);v.set(cx-3,8,z,LANTERN)
+            v.box(cx+3,7,z-1,cx+4,9,z+1,BOOK if side>0 else WOOD)
+        # Discrete partitions create two different adjoining rooms without blocking the aisle.
+        for z in (-14,-1):
+            v.box(cx-6,7,z,cx-2,9,z,WOOD);v.box(cx+2,7,z,cx+6,9,z,SAND)
+        supported_stair(v,cx-4,9,cx-4,0,0,6,3,CUT)
+        v.goal('scent workshop upper salon' if side<0 else 'court scholars upper library',cx,7,-7)
+    # Royal mezzanine audience gallery at rear of iwan; a real stair rises
+    # along one edge without affecting the existing hidden archive or pools.
+    v.box(-15,8,21,15,8,31,CUT);v.box(-14,9,22,14,15,30,AIR)
+    supported_stair(v,-12,31,-12,22,0,8,3,CUT)
+    v.box(-13,8,22,-11,8,24,CUT);v.box(-13,9,22,-11,11,24,AIR)
+    for x in (-12,-6,6,12):
+        v.box(x-1,9,27,x+1,9,29,WOOD);v.set(x,10,28,LANTERN)
+        v.box(x-1,9,30,x+1,12,30,BOOK)
+    mosaic(v,0,26,8,5,CUT,TEAL)
+    v.box(-3,9,28,3,9,30,IVORY);v.set(0,10,29,GOLD)
+    v.box(-14,0,21,-12,0,31,CUT);v.box(-14,1,21,-12,3,31,AIR)
+    supported_stair(v,-12,31,-12,22,0,8,3,CUT)
+    v.box(-13,8,21,-10,8,22,CUT);v.box(-13,9,21,-10,11,22,AIR)
+    v.set(-32,8,3,AIR);v.set(26,8,3,AIR)
+    v.goal('royal mosaic audience mezzanine',0,9,26)
+    # Thick polychrome muqarnas-inspired tiers on the iwan jambs and lexically
+    # distinct rear tower ventilation frames; preserve each original basin.
+    for x in (-17,17):
+        for y in (5,11,17):
+            v.box(x-2,y,16,x+2,y,19,BRICK)
+            v.box(x-1,y+1,15,x+1,y+1,18,TEAL)
+            v.set(x,y+2,15,GOLD)
+        for z in (22,30):pillar(v,x,z,1,18,COLUMN,BRICK)
+    for side in (-1,1):
+        for cz,h in ((-25,37),(18,43)):
+            cx=side*29;z=cz-6
+            for dx in (-5,5):
+                pillar(v,cx+dx,z,6,h-15,COLUMN,TEAL)
+                for y in (10,16,22):v.box(cx+dx-1,y,z-1,cx+dx+1,y,z+1,CUT)
+            for dx in (-3,0,3):
+                v.box(cx+dx-1,h-16,z-1,cx+dx+1,h-15,z,CUT)
+                v.set(cx+dx,h-14,z-1,GOLD)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
