@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 111,
-  "expectedChestCount": 465,
-  "expectedEntryCount": 1403,
+  "expectedFileCount": 113,
+  "expectedChestCount": 473,
+  "expectedEntryCount": 1427,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -894,6 +894,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_duskglass_star_compass_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/fivefold_hand_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_fivefold_hand_sanctuary",
+      "name": "Fivefold Hand Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_fivefold_hand_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/saffron_windcatcher_palace.v1.authoring.json",
+      "structureId": "fantasy_saffron_windcatcher_palace",
+      "name": "Saffron Windcatcher Palace",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_saffron_windcatcher_palace.py"
     }
   ]
 }
