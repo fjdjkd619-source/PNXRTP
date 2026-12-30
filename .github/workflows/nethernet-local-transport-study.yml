@@ -1,4 +1,4 @@
-name: Exact clean normal spawn client decode and logout diagnosis
+name: Two-class fixed local spawn and durable skin logout readback
 on:
   push:
     branches: [work/r16-nethernet-transport-study-20261230]
@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2283f3868c811e1e08e4e773156df1e4796de674
+          path: skin-source
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -42,7 +47,33 @@ jobs:
           Path('diagnostic-log4j2.xml').write_text(config)
           PY
           export JAVA_TOOL_OPTIONS="-Dlog4j.configurationFile=$GITHUB_WORKSPACE/diagnostic-log4j2.xml"
-          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-offline-spawn.py baseline/pnx/powernukkitx.jar "$JAVA_HOME" local-probe
+          test "$(git -C skin-source rev-parse HEAD)" = 2283f3868c811e1e08e4e773156df1e4796de674
+          echo '0ff28cd6fb945311b661086f9c035968729bdc8d9c08a05e992c2cf0597f5c34  skin-source/src/main/java/org/powernukkitx/entity/IHuman.java' | sha256sum -c
+          echo '5f3f02b029ca0b75c7fe0607f4a93f4d4cafaab5beaa35e74716defe1b5c074f  skin-source/src/main/java/org/powernukkitx/entity/HumanSkinStorage.java' | sha256sum -c
+          mkdir core-delta
+          javac --release 21 -proc:none -cp baseline/pnx/powernukkitx.jar -d core-delta skin-source/src/main/java/org/powernukkitx/entity/IHuman.java skin-source/src/main/java/org/powernukkitx/entity/HumanSkinStorage.java
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          names={'org/powernukkitx/entity/IHuman.class','org/powernukkitx/entity/HumanSkinStorage.class'}
+          root=Path('core-delta')
+          assert {p.relative_to(root).as_posix() for p in root.rglob('*.class')}==names
+          replace='org/powernukkitx/entity/IHuman.class';add='org/powernukkitx/entity/HumanSkinStorage.class'
+          with zipfile.ZipFile('baseline/pnx/powernukkitx.jar') as old,zipfile.ZipFile('fixed-core.jar','x') as out:
+              assert replace in old.namelist() and add not in old.namelist()
+              out.comment=old.comment
+              for i in old.infolist():out.writestr(i,(root/replace).read_bytes() if i.filename==replace else old.read(i))
+              out.write(root/add,add,compress_type=zipfile.ZIP_DEFLATED)
+          with zipfile.ZipFile('baseline/pnx/powernukkitx.jar') as old,zipfile.ZipFile('fixed-core.jar') as out:
+              assert set(out.namelist())==set(old.namelist())|{add} and len(out.namelist())==len(set(out.namelist())) and out.testzip() is None
+              assert {n for n in old.namelist() if old.read(n)!=out.read(n)}=={replace}
+          print('FIXTURE_DERIVATIVE_ONLY',hashlib.sha256(Path('fixed-core.jar').read_bytes()).hexdigest())
+          PY
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-offline-spawn.py fixed-core.jar "$JAVA_HOME" local-probe
+          if grep -Eq 'Error ticking player|Failed to save player data' local-probe/server.log; then echo 'logout persistence error'; exit 1; fi
+          mkdir -p readback-classes evidence
+          javac --release 21 -proc:none -cp fixed-core.jar -d readback-classes candidate/PNX-Terra-stages1-36-unified-candidate/validation/LocalSkinLogoutReadback.java
+          java -Xmx384m -cp readback-classes:fixed-core.jar org.powernukkitx.LocalSkinLogoutReadback local-probe | tee evidence/player-storage.txt
       - name: Collect only scoped diagnostic logs, not keys or world
         if: always()
         run: |
@@ -71,5 +102,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-clean-offline-normal-spawn-v2
+          name: r16-fixed-offline-skin-logout
           path: evidence/
