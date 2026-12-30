@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 137,
-  "expectedChestCount": 581,
-  "expectedEntryCount": 1751,
+  "expectedFileCount": 139,
+  "expectedChestCount": 590,
+  "expectedEntryCount": 1778,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1102,6 +1102,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_ammonite_fossil_university.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/pine_barrens_sawyer_guild.v1.authoring.json",
+      "structureId": "fantasy_pine_barrens_sawyer_guild",
+      "name": "Pine Barrens Sawyer Guild",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_pine_barrens_sawyer_guild.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/jade_lotus_water_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_jade_lotus_water_sanctuary",
+      "name": "Jade Lotus Water Sanctuary",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_jade_lotus_water_sanctuary.py"
     }
   ]
 }
