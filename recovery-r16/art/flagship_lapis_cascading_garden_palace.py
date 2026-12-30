@@ -130,7 +130,53 @@ def lapis_cascading_garden_palace():
     v.box(-28,0,27,0,0,28,CUT);v.box(-28,1,27,0,3,28,AIR)
     v.box(0,0,26,1,0,28,CUT);v.box(0,1,26,1,3,28,AIR)
     v.box(-29,0,24,-26,0,27,CUT);v.box(-29,1,24,-26,4,27,AIR)
+    # Side retaining walls become deep, carved architectural elevations
+    # rather than slabs. Three-dimensional relief ribs, recessed plinths
+    # and contrasting carved capstones tie into the existing masonry.
+    for side in (-1,1):
+        for x,y,z0,z1 in ((side*29,1,-12,6),(side*24,13,-33,-14)):
+            for z in range(z0+4,z1-2,5):
+                v.box(x,y,z-2,x+side*2,y+2,z+2,PRISM)
+                v.box(x+side*2,y+3,z-1,x+side*3,y+7,z+1,azure)
+                v.box(x+side*2,y+2,z-2,x+side*3,y+2,z+2,white)
+                v.box(x+side*2,y+8,z-2,x+side*4,y+9,z+2,CUT)
+                v.line((x+side*4,y,z),(x+side*4,y+6,z),PRISM,1)
+                v.line((x+side*4,y+6,z),(x+side*2,y+10,z),IVORY,1)
+    # West middle terrace: inhabited water-steward office and elevated
+    # carved loggia overlooking lower pools. Direct solid corbels extend
+    # from the real terrace, not assumed floating masonry.
+    v.box(-39,9,-7,-28,12,6,STONE)
+    v.box(-39,12,-7,-27,12,6,CUT)
+    v.box(-39,13,-7,-30,21,5,white);v.box(-38,13,-6,-31,20,4,AIR)
+    v.box(-30,13,0,-29,17,3,AIR)
+    for z in (-6,0,5):
+        pillar(v,-39,z,13,22,COLUMN,PRISM)
+        v.box(-40,16,z-1,-39,19,z+1,azure)
+        v.box(-41,15,z-2,-39,15,z+2,CUT)
+        v.box(-40,20,z-2,-39,21,z+2,IVORY)
+    for x in range(-40,-28):
+        yy=23+round(7*(1-abs(x+34.5)/6));v.box(x,yy-2,-8,x,yy,6,blue if x%3 else teal)
+    v.box(-38,13,-5,-35,13,-4,WOOD);v.set(-36,14,-5,LIGHT)
+    v.box(-38,13,1,-38,17,3,BOOK)
+    v.box(-31,12,3,-9,12,3,CUT);v.box(-31,13,3,-9,15,3,AIR)
+    # Eastern upper botanical loggia, deliberately open crescent canopy
+    # with a contrasting ornamented dome and two walkable alcoves.
+    v.box(23,21,-32,37,24,-19,STONE);v.box(23,24,-32,37,24,-19,CUT)
+    for x in (25,35):
+        for z in (-31,-20):pillar(v,x,z,25,34,COLUMN,COPPER)
+    for z in (-31,-20):arch(v,30,25,z,5,10,2,IVORY,PRISM)
+    v.box(24,35,-32,36,35,-19,CUT)
+    for y in range(36,48):
+        rr=max(1,6-(y-36)//2);v.octagon(30,-25,y-1,y,rr,teal,max(0,rr-2))
+    finial(v,30,-25,48,GOLD)
+    for z in (-29,-22):
+        v.box(26,25,z-1,28,25,z+1,GARDEN);v.set(27,26,z,LEAF2)
+    v.box(32,25,-28,35,25,-26,WOOD);v.set(33,26,-27,AMETHYST)
+    v.box(16,24,-19,30,24,-17,CUT);v.box(16,25,-19,30,27,-17,AIR)
+    v.box(29,24,-23,31,24,-18,CUT);v.box(29,25,-23,31,27,-18,AIR)
     v.goal('garden approach',0,1,26);v.goal('west fountain hall',-25,1,20);v.goal('east artisan hall',25,1,20);v.goal('middle reception',4,13,-2);v.goal('upper regent chamber',-15,25,-19);v.goal('secret terrace cistern',0,-11,9);v.goal('royal treasury',0,-23,13)
+    v.goal('West middle water steward office',-35,13,1)
+    v.goal('East upper botanical loggia',30,25,-23)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
