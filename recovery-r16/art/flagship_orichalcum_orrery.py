@@ -165,6 +165,36 @@ def orichalcum_orrery():
     for x in (23,26):
         v.box(x,-9,-10,x,-7,-7,BOOK)
         v.set(x,-6,-8,LANTERN)
+    # Two accessible differentiated upper guild lofts and new rear colonnade.
+    from architecture_study03 import supported_stair
+    for side in (-1,1):
+        cx=side*45
+        v.octagon(cx,16,6,6,10,iv)
+        v.octagon(cx,16,7,10,9,AIR)
+        for z in (10,16,22):
+            x=cx+side*12
+            v.box(x,7,z-1,x,9,z+1,'orange_stained_glass')
+            v.box(x+side,6,z-2,x+side*2,6,z+2,bronze)
+            for dz in (-2,2):pillar(v,x+side,z+dz,6,11,iv,bronze)
+        v.box(cx-6,7,11,cx-4,7,14,WOOD);v.set(cx-5,8,12,LANTERN)
+        v.box(cx+4,7,19,cx+6,9,21,BOOK)
+        supported_stair(v,cx-5,22,cx-5,13,0,6,3,iv)
+        v.goal('cartographers mapmaking loft' if side<0 else 'dialmakers calibration loft',cx,7,13)
+    # A rear stargazer cloister set behind the ring apparatus, accessible at meridian level.
+    v.box(-19,13,-28,19,14,-16,iv);v.box(-18,15,-27,18,21,-18,AIR)
+    v.box(-19,22,-28,19,22,-17,black)
+    for x in range(-16,17,8):
+        pillar(v,x,-28,15,21,iv,bronze)
+        v.box(x-1,14,-29,x+1,14,-27,bronze)
+        v.box(x-2,21,-29,x+2,21,-27,bronze)
+        v.box(x-2,15,-25,x+2,15,-23,WOOD);v.set(x,16,-24,LIGHT)
+    for z in (-27,-18):
+        for x in range(-16,17,8):
+            arch(v,x,15,z,3,6,1,iv,bronze)
+    v.box(-3,14,-18,3,14,-12,iv);v.box(-3,15,-18,3,18,-12,AIR)
+    for x in (-19,19):
+        for z in (-26,-19):v.box(x-2,0,z-2,x+2,14,z+2,black)
+    v.goal('rear stellar chart cloister',0,15,-22)
     v.goal('southern entry',0,1,67);v.goal('upper observatory',29,31,17);v.goal('side crypt study',23,-9,-5);v.goal('observing plaza',0,1,26);v.goal('meridian balcony',20,15,12);v.goal('lower archive',-10,-9,10)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,iv);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
