@@ -13,7 +13,7 @@ CASES={
     'emberwadi_cliff_city':('emberwadi_cliff_city',[132,67,81],149864,112447,22,149,'cb7ad4a65c305ab2a7486758f23354e92b0722b6','be7e5ea75089d3f79559fb57962ca9c8f1a133275d0d6033b64d412d488254bf'),
     'frosthollow_clan_hall':('frosthollow_clan_hall',[67,43,59],37753,29207,15,0,'c9a5c59169dd42eb5a3bc4fddee7fc9fa2096ede','ab62c7b7188924142979e7a9f1ea96b51dba11211d71d7e616a364bb3fa90bc1'),
     'coralwake_tidal_archive':('coralwake_archive',[65,36,61],32758,26541,13,319,'43423a4e8b89a568286e7004a0e9792bf5ef10a6','5140ef21ee83da8a42e393669f1cfe8dc37fd882a2715212b325054bc397d26c'),
-    'siltreed_canal_gateworks':('siltreed_gateworks',[75,43,82],58298,52807,18,832,'965e6587bd8a05c4f191eebccfeb6152f74d9bc8','20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743'),
+    'siltreed_canal_gateworks':('siltreed_gateworks',[75,43,82],58437,52825,19,832,'84303e5e239204294b1bcd5dd0abcaf9e26215a1','16f523a2def3ef3e28727699dfc6534fd13d2e17e64e1a8711edf7b1989c0220'),
 }
 
 def generate(key,module):
