@@ -92,7 +92,7 @@ diff --git a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terr
 diff --git a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
 --- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
 +++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
-@@ -474,8 +474,9 @@
+@@ -474,21 +474,32 @@
                  history.ensureEncodedBatchCapacity(frames);
                  JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
                  try {
@@ -102,9 +102,6 @@ diff --git a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terr
 +                    else placementStore.preflightRebuildableLiveBatch(ordered);
 +                    // appendFrameGroup owns the lease from this point.
                      var transferred=admission;admission=null;
-                     appendBoundedFrameGroup(frames,frameBytes,transferred);
-                 } finally { if(admission!=null)admission.close(); }
-@@ -480,15 +481,25 @@
                      appendBoundedFrameGroup(frames,frameBytes,transferred);
                  } finally { if(admission!=null)admission.close(); }
                  try {
