@@ -1,0 +1,8 @@
+raw-log-sha256 3703c6bd0e1956f62953e8ff35aa4bf3c440b11157a658b5ed906b733aafc979 786728 bytes
+durable anchor completions 1088 target prephysics PASS 0
+Caused by: org.powernukkitx.terra.crosschunk.journal.JournalCapacityException: Journal FileStore committed J quota denied (projected=235674384, maximum=235666925); durable quota exhausted; free space/maintenance and reopen required
+13:48:24 [main] [WARN] [R16SpawnWarmup]: R16_SPAWN_WARMUP_STOPPED R16 warmup draining completed=0/25 submitted=4 inFlight=0 reason=native completion failed
+13:48:24 [main] [INFO] Stopping the server
+13:48:24 [main] [INFO] Disabling PNX-Terra v1.0.0
+> 13:48:25 [main] [INFO] Stopping other threads
+cloud df after stop: 20G total 14G used 5.6G available; after byte-verified deletion of five reproducible pack-only extractions: 20G total 12G used 7.4G available. WAL, stopped DBs, source archives and logs retained.
