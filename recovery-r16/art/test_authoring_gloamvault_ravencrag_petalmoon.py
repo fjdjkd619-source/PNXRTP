@@ -11,7 +11,7 @@ PALETTE.update({'cyan_stained_glass':(85,191,190),'orange_stained_glass':(221,15
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'gloamvault_undercity':('gloamvault_undercity',[98,60,67],178867,127749,20,80,'405f55aa7990ee5036b345d9768230e35e6fa559','99a7887d29264634be27ff7852b5ca6d89f48a3d92ba422969b4318c8c9d89e0'),
+    'gloamvault_undercity':('gloamvault_undercity',[98,60,67],179030,124687,24,80,'c69d3f82c799781d603cdfc97cc1b892326f0467','3d6c38f36c53f0bd2108ced330403b3791b065c4f5c1f6ef66e4f22d228b22cf'),
     'ravencrag_fortress':('ravencrag_fortress',[95,51,86],116702,92943,22,0,'54c252b21fba3b9e316af7701095fb6e15b25014','3d57f6edf03bd25474ee4a5341d387e13c9580ec551d5f463addac1d30e0fd95'),
     'petalmoon_tea_pavilion':('petalmoon_pavilion',[62,32,56],24847,21240,14,65,'7b116f5794d17d53681324e5e68766d239fa80ae','673822377b9facda6f2dd4e68e741c7766dd4357babe16275d4c20716de23d5c'),
     'abyssal_lantern_exchange':('abyssal_lantern_exchange',[82,55,80],86813,76971,15,18005,'4e202f9cba986e596b74f0ab327a34e927b92fee','8027a1a53cff8ce2259bfdc50e3582417c2e21b1611b05a81a291a957ea4d7dd'),
