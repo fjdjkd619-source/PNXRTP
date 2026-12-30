@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'tundra_aurora_sled_refuge':('tundra_aurora_sled_refuge',[57,37,24],11550,6434,9,0,'11d08b17b13bd0996731cfe2a9f083ce579bb576','1db24bd0ce39a4797202f756f588be5c876a6695c7ea32670167c69888275043'),
-    'mycelial_alchemy_undercity':('mycelial_alchemy_undercity',[74,70,57],75973,47289,15,0,'d4bd372bc54a92bc0f124aa431898ec245453042','4fb3aac5e90d96ed46f630d2fafa890ef915a8b61c443d2d31ba5e691e1bc3f2'),
+    'mycelial_alchemy_undercity':('mycelial_alchemy_undercity',[74,70,57],79244,49726,19,0,'32ee7735010a5862d1e4b3b1f9d0da7d1ceb848c','fdde7b963ace662f7e214eae009e18afc1ea1c50f67fef5b26157fab2b372cc3'),
 }
 
 def generate(key,module):
