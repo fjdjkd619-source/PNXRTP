@@ -909,7 +909,7 @@
     {
       "profileId": "mistfen_stilt_hamlet",
       "sourcePath": "recovery-r16/art/flagship_mistfen_stilt_hamlet.py",
-      "gitBlobSha1": "80169e1104d86f7a756e22e8c5aad97461c243c1",
+      "gitBlobSha1": "15dccadf2dbe39dcaed6a0569ee07524902a6d98",
       "featureRootId": "fantasy_mistfen_stilt_hamlet",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mistfen_stilt_hamlet.v1.authoring.json",
@@ -919,12 +919,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=1371; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=429",
-          "route_goals=14/14 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=69x32x69; explicit_cells=27651; occupied_nonair=25407",
-          "two exact repeated row SHA256 0928f23dbe502a61f735c6187d561e56c70d8f9702f1fe8b7cb078bf6a2b08de",
-          "negative disconnected and water breach rejected",
-          "visual revision: boatwright's genuinely connected workshop and mooring, distinguishable warm timber roofs, extended glazing, projecting eaves and irregular moss reed beds; original secret shrine preserved; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
+          "terrain_clearance_applied=true; failed=[]; added=437",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=69x32x69; explicit_cells=27688; occupied_nonair=25409",
+          "two exact repeated row SHA256 871c13dc559fd5988387280d08f0f455c3c9d281979381e5b96cfaf36dcf024f",
+          "Negative disconnected and water breach rejected. New reachable boatwright chart and repair alcove, spare supplies rack, work surface and lamp; original chest identities unchanged; 1371 contained water preserved. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3160,6 +3159,60 @@
           "two exact repeated row SHA256 ee1d6d9248d6636ce1c57080762873b115cfb015813d05b3e026bb10d0b4cd05",
           "negative disconnected rejected",
           "Six merchant rowhouses with varied gables, timber rear facades and reachable upper lofts, continuous lined canal with two graded bridges, decorated quays, static dock cranes, civic council building and buried dry charter archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "silver_birch_seven_cupola_monastery",
+      "sourcePath": "recovery-r16/art/flagship_silver_birch_seven_cupola_monastery.py",
+      "gitBlobSha1": "701044dbcd9d579fce6d75c877eab8c221abaeac",
+      "featureRootId": "fantasy_silver_birch_seven_cupola_monastery",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/silver_birch_seven_cupola_monastery.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=36",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=87x81x77; explicit_cells=99911; occupied_nonair=62715",
+          "occupied_bounds=[-43,-9,-38,43,71,38]",
+          "two exact repeated row SHA256 92949fd7797faceaefda313c1bb95e9bdac6d29804befe520210fc4e19f14830",
+          "negative disconnected rejected",
+          "Timber monastery with seven varied curved cupolas, carved projecting porches, six independently reachable subordinate chapels, refectory and icon workshop, graded high choir and hidden elder archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "jade_rain_pyramid_city",
+      "sourcePath": "recovery-r16/art/flagship_jade_rain_pyramid_city.py",
+      "gitBlobSha1": "08f58d79601b0ce317db247363c47b262cf0d366",
+      "featureRootId": "fantasy_jade_rain_pyramid_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/jade_rain_pyramid_city.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=265",
+          "route_goals=18/18 walkable and reachable",
+          "dimensions=105x80x97; explicit_cells=184156; occupied_nonair=161140",
+          "occupied_bounds=[-52,-21,-48,52,58,48]",
+          "two exact repeated row SHA256 921023a8d6e4339cadd556154e8f7169a062ee0bf6287de1a851f31a21158366",
+          "negative disconnected rejected",
+          "Nine-tier ceremonial sandstone-and-jade pyramid city with long serpent staircase, carved rain-mask niches, planted terraces, two guild districts, two independently accessible upper priest galleries, four accessible subordinate pavilions, actual rain sanctuary, two independently reachable crypt levels. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
