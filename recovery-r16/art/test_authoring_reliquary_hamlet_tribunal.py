@@ -11,7 +11,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'aureate_reliquary':('aureate_reliquary',[88,85,86],93926,68885,16,1,'6301f65e49c30089121da64ec9be3e0e68a52e3b','651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112'),
-    'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],27651,25407,14,1371,'80169e1104d86f7a756e22e8c5aad97461c243c1','0928f23dbe502a61f735c6187d561e56c70d8f9702f1fe8b7cb078bf6a2b08de'),
+    'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],27688,25409,15,1371,'15dccadf2dbe39dcaed6a0569ee07524902a6d98','871c13dc559fd5988387280d08f0f455c3c9d281979381e5b96cfaf36dcf024f'),
     'oathglass_tribunal':('oathglass_tribunal',[73,37,60],31318,28195,16,0,'186b044bf62920c179f495be954efed548c4d561','7f368d3112f23aa2f4e62b43ef8222ccd8299dd7e1bbe8448948f889c1e4f086'),
 }
 
