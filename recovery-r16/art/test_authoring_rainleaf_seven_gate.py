@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'bamboo_rainleaf_tea_academy':('bamboo_rainleaf_tea_academy',[47,38,27],14212,8880,10,0,'175f1109c1a2965f56f315349ac83d7358f138f9','a4da3ec07b5aa2314d0b178d372257acb3722eb502fe7c6d4f049d893a314a10'),
-    'amber_seven_gate_labyrinth':('amber_seven_gate_labyrinth',[86,75,79],101830,60289,15,115,'e2c5392090a94823952e46e2cdd6b7ecdc6bad9b','59af5cd7306e4657ebcfc20d9e13389f239d9b10206b4b3fd438ab9ee74b7a0b'),
+    'amber_seven_gate_labyrinth':('amber_seven_gate_labyrinth',[86,75,83],108457,64909,21,115,'30e370ddcce472d0a0ad7d02cd87763d26edeb3f','9108e9439821513755ee285c5ea8f9d3f6f5e3d09a8f9a9dcfb86dba047205a4'),
 }
 
 def generate(key,module):
