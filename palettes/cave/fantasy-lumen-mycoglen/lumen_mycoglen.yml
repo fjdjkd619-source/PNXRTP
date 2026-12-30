@@ -1,0 +1,32 @@
+id: FANTASY_LUMEN_MYCOGLEN
+type: PALETTE
+
+layers:
+  - materials:
+      - minecraft:stone: 3
+      - minecraft:mycelium: 6
+      - minecraft:mushroom_stem: 4
+      - minecraft:brown_mushroom_block: 3
+      - minecraft:red_mushroom_block: 2
+      - minecraft:calcite: 1
+
+    layers: 3
+  - materials:
+      - minecraft:stone: 3
+      - minecraft:mycelium: 5
+      - minecraft:mushroom_stem: 4
+      - minecraft:brown_mushroom_block: 2
+
+    layers: 1
+
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

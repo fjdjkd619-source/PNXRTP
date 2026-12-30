@@ -1,0 +1,24 @@
+// R16 redesign: sunken astronomical observatory with a 27x27 platform,
+// concentric star-map rings, central instrument tower and four observation piers.
+for (num x=-13; x <= 13; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:prismarine_bricks",true); } }
+// Broad circular terraces.
+for (num x=-11; x <= 11; x=x+1) { for (num z=-11; z <= 11; z=z+1) { if ((((x*x+z*z))) <= 121) { block(x,1,z,"minecraft:dark_prismarine",true); } } }
+for (num x=-8; x <= 8; x=x+1) { for (num z=-8; z <= 8; z=z+1) { if ((((x*x+z*z))) <= 64) { block(x,2,z,"minecraft:prismarine",true); } } }
+// Concentric star-map rings.
+for (num x=-10; x <= 10; x=x+1) { for (num z=-10; z <= 10; z=z+1) { num d=(((x*x+z*z))); if ((d >= 80) && (d <= 100)) { block(x,3,z,"minecraft:sea_lantern",true); } if ((d >= 40) && (d <= 52)) { block(x,3,z,"minecraft:amethyst_block",true); } } }
+// Four cardinal observation piers.
+for (num n=0; n <= 12; n=n+1) { for (num w=-2; w <= 2; w=w+1) { block(w,3,-n,"minecraft:prismarine_bricks",true); block(w,3,n,"minecraft:prismarine_bricks",true); block(-n,3,w,"minecraft:prismarine_bricks",true); block(n,3,w,"minecraft:prismarine_bricks",true); } }
+// Central observatory tower.
+for (num y=3; y <= 16; y=y+1) {
+  for (num x=-4; x <= 4; x=x+1) { block(x,y,-4,"minecraft:prismarine_bricks",true); block(x,y,4,"minecraft:prismarine_bricks",true); }
+  for (num z=-3; z <= 3; z=z+1) { block(-4,y,z,"minecraft:prismarine_bricks",true); block(4,y,z,"minecraft:prismarine_bricks",true); }
+}
+for (num x=-5; x <= 5; x=x+1) { block(x,17,-5,"minecraft:dark_prismarine",true); block(x,17,5,"minecraft:dark_prismarine",true); }
+for (num z=-4; z <= 4; z=z+1) { block(-5,17,z,"minecraft:dark_prismarine",true); block(5,17,z,"minecraft:dark_prismarine",true); }
+// Instrument gnomon and upper ring.
+for (num y=4; y <= 21; y=y+1) { block(0,y,0,"minecraft:amethyst_block",true); }
+for (num x=-6; x <= 6; x=x+1) { block(x,18,0,"minecraft:iron_chain",true); }
+for (num z=-6; z <= 6; z=z+1) { block(0,18,z,"minecraft:iron_chain",true); }
+block(0,22,0,"minecraft:sea_lantern",true);
+// Four corner marker pylons.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=3; y <= 10; y=y+1) { block(sx*9,y,sz*9,"minecraft:prismarine",true); } block(sx*9,11,sz*9,"minecraft:sea_lantern",true); } }

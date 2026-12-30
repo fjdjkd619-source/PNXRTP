@@ -1,0 +1,43 @@
+id: R16_ART_ANCIENT_EMERALD
+type: PALETTE
+layers:
+- materials:
+  - minecraft:moss_block: 16
+  - minecraft:mossy_cobblestone: 4
+  - minecraft:calcite: 3
+  - minecraft:stone: 2
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264600
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264601
+- materials:
+  - minecraft:mossy_cobblestone: 8
+  - minecraft:stone: 4
+  - minecraft:calcite: 2
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264602
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264603
+- materials:
+  - minecraft:stone: 1
+  layers: 1

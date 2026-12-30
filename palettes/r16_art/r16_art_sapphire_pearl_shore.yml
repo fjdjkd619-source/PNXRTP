@@ -1,0 +1,61 @@
+id: R16_ART_SAPPHIRE_PEARL_SHORE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:sand: 24
+  - minecraft:mud: 8
+  - minecraft:calcite: 3
+  - minecraft:gravel: 2
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264691
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264692
+- materials:
+  - minecraft:sand: 16
+  - minecraft:dirt: 7
+  - minecraft:sandstone: 5
+  layers: 4
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264693
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264694
+- materials:
+  - minecraft:stone: 1
+  layers: 1
+sampler:
+  type: DOMAIN_WARP
+  amplitude: 0.5
+  warp:
+    type: WHITE_NOISE
+  sampler:
+    type: DOMAIN_WARP
+    amplitude: 150
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.018
+    sampler:
+      type: FBM
+      octaves: 2
+      sampler:
+        type: OPEN_SIMPLEX_2
+        frequency: 0.008
+        salt: 5792

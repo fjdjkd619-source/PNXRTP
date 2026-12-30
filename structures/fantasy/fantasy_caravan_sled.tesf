@@ -1,0 +1,28 @@
+// R16 redesign: winter caravan encampment with three heavy sled-wagons,
+// canvas shelters, a supply yard, animal pen and raised watch platform.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-11; z <= 11; z=z+1) { block(x,0,z,"minecraft:snow_block",true); } }
+for (num z=-10; z <= 10; z=z+1) { for (num x=-2; x <= 2; x=x+1) { block(x,1,z,"minecraft:packed_ice",true); } }
+// Three cargo sleds arranged across the northern yard.
+for (num sx=-1; sx <= 1; sx=sx+1) {
+  num cx=sx*9;
+  for (num x=-4; x <= 4; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(cx+x,1,z-6,"minecraft:spruce_planks",true); } }
+  for (num y=2; y <= 4; y=y+1) {
+    for (num x=-4; x <= 4; x=x+1) { block(cx+x,y,-9,"minecraft:spruce_planks",true); block(cx+x,y,-3,"minecraft:spruce_planks",true); }
+    for (num z=-8; z <= -4; z=z+1) { block(cx-4,y,z,"minecraft:spruce_planks",true); block(cx+4,y,z,"minecraft:spruce_planks",true); }
+  }
+  for (num x=-4; x <= 4; x=x+1) { block(cx+x,5,-9,"minecraft:spruce_log",true); block(cx+x,5,-3,"minecraft:spruce_log",true); }
+  for (num y=2; y <= 3; y=y+1) { block(cx-5,y,-10,"minecraft:oak_log",true); block(cx+5,y,-10,"minecraft:oak_log",true); block(cx-5,y,-2,"minecraft:oak_log",true); block(cx+5,y,-2,"minecraft:oak_log",true); }
+}
+// Two canvas shelters in the southern camp.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=0; z <= 5; z=z+1) { block(sx*(7+x),1,5+z,"minecraft:oak_planks",true); } }
+  for (num y=2; y <= 5; y=y+1) {
+    for (num x=0; x <= 5; x=x+1) { block(sx*(7+x),y,5,"minecraft:white_wool",true); block(sx*(7+x),y,10,"minecraft:white_wool",true); }
+    for (num z=6; z <= 9; z=z+1) { block(sx*7,y,z,"minecraft:white_wool",true); block(sx*12,y,z,"minecraft:white_wool",true); }
+  }
+}
+// Animal pen and raised watch platform.
+for (num x=-14; x <= -9; x=x+1) { block(x,2,7,"minecraft:spruce_fence",true); block(x,2,11,"minecraft:spruce_fence",true); }
+for (num z=8; z <= 10; z=z+1) { block(-14,2,z,"minecraft:spruce_fence",true); block(-9,2,z,"minecraft:spruce_fence",true); }
+for (num y=1; y <= 12; y=y+1) { block(13,y,6,"minecraft:spruce_log",true); block(15,y,6,"minecraft:spruce_log",true); block(13,y,8,"minecraft:spruce_log",true); block(15,y,8,"minecraft:spruce_log",true); }
+for (num x=13; x <= 15; x=x+1) { for (num z=6; z <= 8; z=z+1) { block(x,13,z,"minecraft:oak_planks",true); } }

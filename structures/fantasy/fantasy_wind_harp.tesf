@@ -1,0 +1,21 @@
+// R16 redesign: monumental wind-harp sanctuary with four 17-block pylons,
+// cross-braced resonator frames, a central plinth and surrounding court.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:cut_sandstone",true); } }
+for (num x=-11; x <= 11; x=x+1) { for (num z=-11; z <= 11; z=z+1) { if ((((x*x+z*z))) <= 121) { block(x,1,z,"minecraft:smooth_sandstone",true); } } }
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num y=2; y <= 18; y=y+1) { block(sx*9,y,sz*9,"minecraft:cut_sandstone",true); block(sx*10,y,sz*9,"minecraft:cut_sandstone",true); block(sx*9,y,sz*10,"minecraft:cut_sandstone",true); }
+  for (num x=0; x <= 2; x=x+1) { for (num z=0; z <= 2; z=z+1) { block(sx*(9+x),19,sz*(9+z),"minecraft:chiseled_sandstone",true); } }
+} }
+for (num y=13; y <= 16; y=y+1) {
+  for (num x=-9; x <= 9; x=x+1) { block(x,y,0,"minecraft:iron_bars",true); }
+  for (num z=-9; z <= 9; z=z+1) { block(0,y,z,"minecraft:iron_bars",true); }
+}
+for (num n=-7; n <= 7; n=n+1) {
+  block(n,12,-7,"minecraft:iron_chain",true); block(n,12,7,"minecraft:iron_chain",true);
+  block(-7,12,n,"minecraft:iron_chain",true); block(7,12,n,"minecraft:iron_chain",true);
+}
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,2,z,"minecraft:polished_andesite",true); } }
+for (num y=3; y <= 15; y=y+1) { block(0,y,0,"minecraft:amethyst_block",true); }
+for (num x=-3; x <= 3; x=x+1) { block(x,16,0,"minecraft:copper_block",true); block(0,16,x,"minecraft:copper_block",true); }
+block(0,17,0,"minecraft:sea_lantern",true);
+for (num n=-14; n <= -10; n=n+1) { for (num w=-2; w <= 2; w=w+1) { block(w,1,n,"minecraft:cut_sandstone",true); block(w,1,-n,"minecraft:cut_sandstone",true); block(n,1,w,"minecraft:cut_sandstone",true); block(-n,1,w,"minecraft:cut_sandstone",true); } }

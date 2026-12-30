@@ -1,0 +1,64 @@
+id: CRYSTAL_HIGHLANDS_MEDITERRANEAN
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_TEMPERATE_MEDITERRANEAN
+- EQ_MOUNTAINS
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:CRYSTAL_HIGHLANDS_MEDITERRANEAN
+tags:
+- LAND_CAVES
+- USE_RIVER
+vanilla: minecraft:stony_peaks
+palette:
+- R16_ART_CRYSTAL_SUNLIT: $meta.yml:top-y
+- R16_ART_CRYSTAL_SUNLIT: ${meta.yml:top-y} - 1
+- << meta.yml:palette-bottom
+slant:
+- threshold: 0.9
+  palette:
+  - BLOCK:minecraft:calcite: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+- threshold: 0.75
+  palette:
+  - BLOCK:minecraft:stone: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+- threshold: 0.35
+  palette:
+  - R16_ART_CRYSTAL_SUNLIT: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+features:
+  preprocessors:
+  - TRAVERTINE_WATER
+  postprocessors:
+  - TRAVERTINE_WATERFALLS
+  landforms:
+  - SMALL_MOSSY_BOULDER_PATCHES
+  - MOSSY_BOULDERS
+  - FANTASY_FLOATING_ISLANDS
+  - FANTASY_FLOATING_ISLANDS_SMALL
+  - FANTASY_FLOATING_ISLANDS_GIANT
+  - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+  - GRASS
+  trees:
+  - SPARSE_OAK_TREES
+  structures:
+  - FANTASY_CRYSTAL_CHOIRS
+  - FANTASY_PRISM_ENGINES
+  - FANTASY_STAR_DOMES
+  - FANTASY_ASTRAL_GATES
+  - FANTASY_APOTHECARY_HALLS
+  - FANTASY_ANCIENT_SANCTUARIES
+  - FANTASY_SURFACE_CRYSTAL_GARDEN
+  - FANTASY_CRYSTAL_CATHEDRALS
+attributes:
+  minecraft:visual/fog_color: '#b3a4c0'
+  terra:biome/water_color: '#5b88af'
+  minecraft:visual/water_fog_color: '#5b88af'
+  minecraft:visual/sky_color: '#d7c8da'
+  terra:biome/grass_color: '#a8b18e'
+  terra:biome/foliage_color: '#8aa29a'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.62
+  terra:biome/downfall: 0.24

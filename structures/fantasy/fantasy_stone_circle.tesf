@@ -1,0 +1,38 @@
+// R16 redesign: monumental 41-block ritual precinct with processional avenue,
+// sixteen standing stones, four gate markers and a raised central sanctuary.
+for (num x=-20; x <= 20; x=x+1) { for (num z=-20; z <= 20; z=z+1) { if ((x*x+z*z) <= 400) { block(x,0,z,"minecraft:mossy_stone_bricks",true); } } }
+// Broad approach avenue.
+for (num z=-20; z <= -8; z=z+1) { for (num x=-3; x <= 3; x=x+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+// Outer ring of standing stones.
+for (num i=0; i < 16; i=i+1) {
+  num a=i*0.392699;
+  num cx=cos(a)*15;
+  num cz=sin(a)*15;
+  num h=5+((i-floor(i/4)*4))*2;
+  for (num y=1; y <= h; y=y+1) {
+    block(cx,y,cz,"minecraft:mossy_stone_bricks",true);
+    if ((i-floor(i/2)*2) == 0) { block(cx+1,y,cz,"minecraft:stone_bricks",true); }
+  }
+  block(cx,h+1,cz,"minecraft:chiseled_stone_bricks",true);
+}
+// Inner ring of lower marker pillars.
+for (num i=0; i < 8; i=i+1) {
+  num a=i*0.785398;
+  num cx=cos(a)*9;
+  num cz=sin(a)*9;
+  for (num y=1; y <= 4; y=y+1) { block(cx,y,cz,"minecraft:polished_andesite",true); }
+  block(cx,5,cz,"minecraft:sea_lantern",true);
+}
+// Central sanctuary platform and altar.
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { if ((x*x+z*z) <= 36) { block(x,1,z,"minecraft:stone_bricks",true); } } }
+for (num x=-3; x <= 3; x=x+1) { for (num z=-3; z <= 3; z=z+1) { if ((x*x+z*z) <= 16) { block(x,2,z,"minecraft:polished_andesite",true); } } }
+for (num y=3; y <= 7; y=y+1) { block(0,y,0,"minecraft:crying_obsidian",true); }
+for (num x=-2; x <= 2; x=x+1) { block(x,8,0,"minecraft:stone_bricks",true); block(0,8,x,"minecraft:stone_bricks",true); }
+block(0,9,0,"minecraft:sea_lantern",true);
+// Four cardinal gate piers and lintels.
+for (num y=1; y <= 7; y=y+1) {
+  block(0,y,-19,"minecraft:stone_bricks",true); block(0,y,19,"minecraft:stone_bricks",true);
+  block(-19,y,0,"minecraft:stone_bricks",true); block(19,y,0,"minecraft:stone_bricks",true);
+}
+for (num x=-2; x <= 2; x=x+1) { block(x,8,-19,"minecraft:chiseled_stone_bricks",true); block(x,8,19,"minecraft:chiseled_stone_bricks",true); }
+for (num z=-2; z <= 2; z=z+1) { block(-19,8,z,"minecraft:chiseled_stone_bricks",true); block(19,8,z,"minecraft:chiseled_stone_bricks",true); }

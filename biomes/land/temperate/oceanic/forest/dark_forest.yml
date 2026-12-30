@@ -1,0 +1,61 @@
+id: DARK_FOREST
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - EQ_MULTI_TERRACED_LAND
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:DARK_FOREST
+
+tags:
+  - LAND_CAVES
+  - SPIDER_CAVES
+  - USE_RIVER_TEMPERATE_MARSH
+
+vanilla: minecraft:dark_forest
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - COARSE_DIRT: ${meta.yml:ocean-level} + 1
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.45
+    palette:
+      - COARSE_DIRT: $meta.yml:top-y
+      - SAND: ${meta.yml:ocean-level} + 3
+      - << meta.yml:palette-bottom
+  - threshold: 0.4
+    palette:
+      - BLOCK:minecraft:stone: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - GRASS
+    - LEAF_LITTER
+  trees:
+    - SPARSE_LARGE_MUSHROOMS
+    - DENSE_DARK_FOREST_TREES
+    - DENSE_FALLEN_DARK_OAK_TREES
+  landforms:
+    - MOSSY_BOULDERS
+    - SMALL_MOSSY_BOULDER_PATCHES
+  structures:
+    - FANTASY_WITCH_HUTS
+    - FANTASY_ROOT_LIBRARIES
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_VILLAGES
+    - R16_AUTHOR_VESPER_LOOM_ARCHIVE
+
+attributes:
+  minecraft:visual/fog_color: '#718d84'
+  terra:biome/water_color: '#3d747f'
+  minecraft:visual/water_fog_color: '#3d747f'
+  minecraft:visual/sky_color: '#adc4bd'
+  terra:biome/grass_color: '#59835d'
+  terra:biome/foliage_color: '#456f58'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.48
+  terra:biome/downfall: 0.62

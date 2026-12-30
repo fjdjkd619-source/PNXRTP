@@ -1,0 +1,17 @@
+id: FROZEN_OCEAN_OVERHANGS
+type: BIOME
+extends:
+  - FROZEN_OCEAN
+  - EQ_SUBMERGED_OVERHANGS
+color: $biomes/colors.yml:FROZEN_OCEAN_OVERHANGS
+
+vanilla: minecraft:frozen_ocean
+
+features:
+  landforms:
+  structures:
+    - FANTASY_FROST_SEALS
+    - FANTASY_ICE_DOCKS
+    - FANTASY_FROST_THRONES
+    - FANTASY_WRECKED_GALLEYS
+    - FANTASY_POLAR_SURVEY_CAMPS

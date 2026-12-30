@@ -1,0 +1,30 @@
+id: DRIPSTONE_CAVES
+type: BIOME
+extends:
+  - CAVE
+  - BASE
+color: $biomes/colors.yml:DRIPSTONE_CAVES
+
+vanilla: minecraft:dripstone_caves
+
+palette:
+  - DRIPSTONE_CAVES: $meta.yml:top-y
+  - DRIPSTONE_CAVES_DEEPSLATE: $meta.yml:deepslate-top
+  - << meta.yml:palette-bedrock
+
+tags:
+  - USE_RIVER_TEMPERATE_MARSH
+
+features:
+  preprocessors:
+    - DRIPSTONE_COLUMNS
+    - DRIPSTONE_CAVE_POOLS
+    - CEILING_DRIPSTONE
+  landforms:
+    - DRIPSTONE_CAVES_LARGE_CEILING_DRIPSTONE
+    - DRIPSTONE_CAVES_BOULDER_PATCHES
+  flora:
+    - DRIPSTONE_CAVES_CEILING_POINTED_DRIPSTONE
+    - DRIPSTONE_CAVES_FLOOR_POINTED_DRIPSTONE
+  structures:
+    - FANTASY_FOSSIL_GALLERIES

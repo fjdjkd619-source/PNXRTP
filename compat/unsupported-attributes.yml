@@ -1,0 +1,441 @@
+files:
+  biomes/abstract/color/color_frozen.yml:
+  - "attributes:\n  minecraft:visual/sky_color: \"#e4f1ff\"\n  minecraft:visual/fog_color: \"#bacddc\"\n  terra:biome/grass_color:\
+    \ \"#e9f2e2\"\n  terra:biome/foliage_color: \"#757759\"\n  terra:biome/water_color: \"#3181ff\"\n  minecraft:visual/water_fog_color:\
+    \ \"#2756ab\"\n"
+  biomes/abstract/color/color_tundra.yml:
+  - "attributes:\n  minecraft:visual/sky_color: \"#e4f1ff\"\n  minecraft:visual/fog_color: \"#bacddc\"\n  terra:biome/grass_color:\
+    \ \"#da771d\"\n  terra:biome/foliage_color: \"#a75c42\"\n  terra:biome/water_color: \"#3181ff\"\n  minecraft:visual/water_fog_color:\
+    \ \"#2756ab\"\n\n"
+  biomes/abstract/color/color_xeric.yml:
+  - "attributes:\n  minecraft:visual/sky_color: \"#c5ffff\"\n  minecraft:visual/fog_color: \"#fffce1\"\n  terra:biome/grass_color:\
+    \ \"#bdd394\"\n  terra:biome/foliage_color: \"#8cbb5e\"\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color:\
+    \ \"#32a598\"\n"
+  biomes/abstract/environment/land/continental/environment_land_continental_humid.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#287082\"\n  minecraft:visual/water_fog_color:\
+    \ \"#287082\"\n  minecraft:visual/sky_color: \"#78a3ff\"\n  terra:biome/grass_color: \"#83bb6d\"\n  terra:biome/foliage_color:\
+    \ \"#63a948\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.8\n  terra:biome/downfall: 0.4"
+  biomes/abstract/environment/land/continental/environment_land_continental_monsoon.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0677ce\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0677ce\"\n  minecraft:visual/sky_color: \"#7aa5ff\"\n  terra:biome/grass_color: \"#88bb67\"\n  terra:biome/foliage_color:\
+    \ \"#6ba941\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.6\n  terra:biome/downfall: 0.6\n"
+  biomes/abstract/environment/land/continental/environment_land_continental_subarctic.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#205e83\"\n  minecraft:visual/water_fog_color:\
+    \ \"#205e83\"\n  minecraft:visual/sky_color: \"#839eff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#60a17b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.0\n  terra:biome/downfall: 0.4"
+  biomes/abstract/environment/land/dry/environment_land_dry_cold_semi_arid.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2080c9\"\n  minecraft:visual/water_fog_color:\
+    \ \"#2080c9\"\n  minecraft:visual/sky_color: \"#839eff\"\n  terra:biome/grass_color: \"#ffea93\"\n  terra:biome/foliage_color:\
+    \ \"#c19864\"\n  terra:biome/has_precipitation: false\n  terra:biome/temperature: 0.25\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/land/dry/environment_land_dry_desert.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color:\
+    \ \"#32a598\"\n  minecraft:visual/sky_color: \"#6eb1ff\"\n  terra:biome/grass_color: \"#bfb755\"\n  terra:biome/foliage_color:\
+    \ \"#aea42a\"\n  terra:biome/has_precipitation: false\n  terra:biome/temperature: 2.0\n  terra:biome/downfall: 0.0"
+  biomes/abstract/environment/land/dry/environment_land_dry_orange_desert.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:dust_color_transition\n\
+    \        from_color: [1, 0.914, 0.639]\n        to_color: [1, 0.492, 0.173]\n        scale: 1\n      probability: 0.0002"
+  biomes/abstract/environment/land/dry/environment_land_dry_red_desert.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:dust\n        color: [0.847,\
+    \ 0.498, 0.2]\n        scale: 1\n      probability: 0.0002"
+  biomes/abstract/environment/land/dry/environment_land_dry_warm_semi_arid.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#fffce1\"\n  terra:biome/water_color: \"#1a7aa1\"\n  minecraft:visual/water_fog_color:\
+    \ \"#1a7aa1\"\n  minecraft:visual/sky_color: \"#c5ffff\"\n  terra:biome/grass_color: \"#bdd394\"\n  terra:biome/foliage_color:\
+    \ \"#8cbb5e\"\n  terra:biome/has_precipitation: false\n  terra:biome/temperature: 1.5\n  terra:biome/downfall: 0.1"
+  biomes/abstract/environment/land/dry/environment_land_dry_white_desert.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:dust\n        color: [0.967,\
+    \ 0.914, 0.639]\n        scale: 1\n      probability: 0.0002"
+  biomes/abstract/environment/land/maritime/environment_land_maritime_dry.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#157cab\"\n  minecraft:visual/water_fog_color:\
+    \ \"#157cab\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color:\
+    \ \"#77ab2f\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.8\n  terra:biome/downfall: 0.4"
+  biomes/abstract/environment/land/maritime/environment_land_maritime_frozen.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#1463a5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#1463a5\"\n  minecraft:visual/sky_color: \"#7fa1ff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#64a278\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.05\n  terra:biome/downfall: 0.3"
+  biomes/abstract/environment/land/maritime/environment_land_maritime_wet.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#157cab\"\n  minecraft:visual/water_fog_color:\
+    \ \"#157cab\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#81bd59\"\n  terra:biome/foliage_color:\
+    \ \"#65ab2f\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.75\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/land/polar/environment_land_polar_ice_cap.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#14559b\"\n  minecraft:visual/water_fog_color:\
+    \ \"#14559b\"\n  minecraft:visual/sky_color: \"#7fa1ff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#60a17b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: -0.5\n  terra:biome/temperature_modifier:\
+    \ frozen\n  terra:biome/downfall: 0.1"
+  biomes/abstract/environment/land/polar/environment_land_polar_tundra.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#14559b\"\n  minecraft:visual/water_fog_color:\
+    \ \"#14559b\"\n  minecraft:visual/sky_color: \"#7fa1ff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#60a17b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: -0.25\n  terra:biome/temperature_modifier:\
+    \ frozen\n  terra:biome/downfall: 0.3"
+  biomes/abstract/environment/land/temperate/environment_land_temperate_mediterranean.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#3c89c9\"\n  minecraft:visual/water_fog_color:\
+    \ \"#3c89c9\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#76ac1e\"\n  terra:biome/foliage_color:\
+    \ \"#4dac1e\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.85\n  terra:biome/downfall: 0.4"
+  biomes/abstract/environment/land/temperate/environment_land_temperate_oceanic.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#1e97f2\"\n  minecraft:visual/water_fog_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color:\
+    \ \"#59ae30\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.8\n  terra:biome/downfall: 0.4"
+  biomes/abstract/environment/land/temperate/environment_land_temperate_subtropical_humid.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#20a3cc\"\n  minecraft:visual/water_fog_color:\
+    \ \"#20a3cc\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#71cf48\"\n  terra:biome/foliage_color:\
+    \ \"#8bde5b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.75\n  terra:biome/downfall: 0.8"
+  biomes/abstract/environment/land/tropical/environment_land_tropical_equatorial.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#14a2c5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#14a2c5\"\n  minecraft:visual/sky_color: \"#77a8ff\"\n  terra:biome/grass_color: \"#59c93c\"\n  terra:biome/foliage_color:\
+    \ \"#30bb0b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0"
+  biomes/abstract/environment/land/tropical/environment_land_tropical_monsoon.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0d8ae3\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0d8ae3\"\n  minecraft:visual/sky_color: \"#77a8ff\"\n  terra:biome/grass_color: \"#64c73f\"\n  terra:biome/foliage_color:\
+    \ \"#3eb80f\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.9\n  terra:biome/downfall: 0.9"
+  biomes/abstract/environment/land/tropical/environment_land_tropical_savanna.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2c8b9c\"\n  minecraft:visual/water_fog_color:\
+    \ \"#2c8b9c\"\n  minecraft:visual/sky_color: \"#6eb1ff\"\n  terra:biome/grass_color: \"#bfb755\"\n  terra:biome/foliage_color:\
+    \ \"#aea42a\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.2\n  terra:biome/downfall: 0.0"
+  biomes/abstract/environment/land/unique/environment_land_unique_mushroom.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#8a8997\"\n  minecraft:visual/water_fog_color:\
+    \ \"#8a8997\"\n  minecraft:visual/sky_color: \"#77a8ff\"\n  terra:biome/grass_color: \"#55c93f\"\n  terra:biome/foliage_color:\
+    \ \"#2bbb0f\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.9\n  terra:biome/downfall: 1.0"
+  biomes/abstract/environment/land/unique/environment_land_unique_polar_mushroom.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#dff2ff\"\n  terra:biome/water_color: \"#3d6db5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#3d6db5\"\n  minecraft:visual/sky_color: \"#d5f0ff\"\n  terra:biome/grass_color: \"#cde0c4\"\n  terra:biome/foliage_color:\
+    \ \"#b6d0a8\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: -0.5\n  terra:biome/temperature_modifier:\
+    \ frozen\n  terra:biome/downfall: 0.1"
+  biomes/abstract/environment/land/unique/environment_land_unique_volcanic.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0d67bb\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0d67bb\"\n  minecraft:visual/sky_color: \"#78a7ff\"\n  terra:biome/grass_color: \"#93bf63\"\n  terra:biome/foliage_color:\
+    \ \"#93bf63\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.9\n  terra:biome/downfall: 0.7"
+  biomes/abstract/environment/marine/ocean/environment_marine_ocean.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#1787d4\"\n  minecraft:visual/water_fog_color:\
+    \ \"#1787d4\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/ocean/environment_marine_ocean_cold.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2080c9\"\n  minecraft:visual/water_fog_color:\
+    \ \"#14559b\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/ocean/environment_marine_ocean_frozen.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2570b5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#174985\"\n  minecraft:visual/sky_color: \"#7fa1ff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#60a17b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/temperature_modifier:\
+    \ frozen\n  terra:biome/downfall: 0.5\n"
+  biomes/abstract/environment/marine/ocean/environment_marine_ocean_lukewarm.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0d96db\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0a74c4\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/ocean/environment_marine_ocean_warm.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#02b0e5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0289d5\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/river/environment_marine_river.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0084ff\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0084ff\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/river/environment_marine_river_cold.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2080c9\"\n  minecraft:visual/water_fog_color:\
+    \ \"#14559b\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/river/environment_marine_river_frozen.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#2570b5\"\n  minecraft:visual/water_fog_color:\
+    \ \"#174985\"\n  minecraft:visual/sky_color: \"#7fa1ff\"\n  terra:biome/grass_color: \"#80b497\"\n  terra:biome/foliage_color:\
+    \ \"#60a17b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/temperature_modifier:\
+    \ frozen\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/river/environment_marine_river_lukewarm.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#0d96db\"\n  minecraft:visual/water_fog_color:\
+    \ \"#0a74c4\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color:\
+    \ \"#71a74d\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 0.5\n  terra:biome/downfall: 0.5"
+  biomes/abstract/environment/marine/river/environment_marine_river_warm.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#c0d8ff\"\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color:\
+    \ \"#32a598\"\n  minecraft:visual/sky_color: \"#7ba4ff\"\n  terra:biome/grass_color: \"#bdd394\"\n  terra:biome/foliage_color:\
+    \ \"#8cbb5e\"\n  terra:biome/has_precipitation: false\n  terra:biome/temperature: 1.5\n  terra:biome/downfall: 0.1\n"
+  biomes/abstract/mobs/mob_creaking.yml:
+  - "attributes:\n  minecraft:gameplay/natural_mob_spawns:\n    spawns_by_category:\n      ambient:\n        - type: minecraft:bat\n\
+    \          weight: 10\n          count: 8\n      monster:\n        - type: minecraft:spider\n          weight: 100\n \
+    \         count: 4\n        - type: minecraft:zombie\n          weight: 95\n          count: 4\n        - type: minecraft:zombie_villager\n\
+    \          weight: 5\n          count: 1\n        - type: minecraft:skeleton\n          weight: 100\n          count:\
+    \ 4\n        - type: minecraft:creeper\n          weight: 100\n          count: 4\n        - type: minecraft:slime\n \
+    \         weight: 100\n          count: 4\n        - type: minecraft:enderman\n          weight: 5\n          count: {type:\
+    \ minecraft:uniform, min_inclusive: 1, max_inclusive: 4}\n        - type: minecraft:witch\n          weight: 5\n     \
+    \     count: 1\n        - type: minecraft:creaking\n          weight: 15\n          count: {type: minecraft:uniform, min_inclusive:\
+    \ 1, max_inclusive: 4}\n      underground_water_creature:\n        - type: minecraft:glow_squid\n          weight: 10\n\
+    \          count: {type: minecraft:uniform, min_inclusive: 4, max_inclusive: 6}\n    spawn_costs:\n      minecraft:pig:\n\
+    \        energy_budget: 1\n        charge: 1"
+  biomes/abstract/mobs/mob_jungle.yml:
+  - "attributes:\n  minecraft:gameplay/natural_mob_spawns:\n    spawns_by_category:\n      ambient:\n        - type: minecraft:bat\n\
+    \          weight: 10\n          count: 8\n      monster:\n        - type: minecraft:spider\n          weight: 100\n \
+    \         count: 4\n        - type: minecraft:cave_spider\n          weight: 400\n          count: 4\n        - type:\
+    \ minecraft:zombie\n          weight: 95\n          count: 4\n        - type: minecraft:zombie_villager\n          weight:\
+    \ 5\n          count: 1\n        - type: minecraft:skeleton\n          weight: 100\n          count: 4\n        - type:\
+    \ minecraft:creeper\n          weight: 100\n          count: 4\n        - type: minecraft:slime\n          weight: 100\n\
+    \          count: 4\n        - type: minecraft:enderman\n          weight: 5\n          count: {type: minecraft:uniform,\
+    \ min_inclusive: 1, max_inclusive: 4}\n        - type: minecraft:witch\n          weight: 5\n          count: 1\n    \
+    \  underground_water_creature:\n        - type: minecraft:glow_squid\n          weight: 10\n          count: {type: minecraft:uniform,\
+    \ min_inclusive: 4, max_inclusive: 6}\n    spawn_costs:\n      minecraft:pig:\n        energy_budget: 1\n        charge:\
+    \ 1"
+  biomes/abstract/mobs/mob_spider.yml:
+  - "attributes:\n  minecraft:gameplay/natural_mob_spawns:\n    spawns_by_category:\n      ambient:\n        - type: minecraft:bat\n\
+    \          weight: 10\n          count: 8\n      monster:\n        - type: minecraft:spider\n          weight: 400\n \
+    \         count: 4\n        - type: minecraft:zombie\n          weight: 95\n          count: 4\n        - type: minecraft:zombie_villager\n\
+    \          weight: 5\n          count: 1\n        - type: minecraft:skeleton\n          weight: 100\n          count:\
+    \ 4\n        - type: minecraft:creeper\n          weight: 100\n          count: 4\n        - type: minecraft:slime\n \
+    \         weight: 100\n          count: 4\n        - type: minecraft:enderman\n          weight: 5\n          count: {type:\
+    \ minecraft:uniform, min_inclusive: 1, max_inclusive: 4}\n        - type: minecraft:witch\n          weight: 5\n     \
+    \     count: 1\n      underground_water_creature:\n        - type: minecraft:glow_squid\n          weight: 10\n      \
+    \    count: {type: minecraft:uniform, min_inclusive: 4, max_inclusive: 6}\n    spawn_costs:\n      minecraft:pig:\n  \
+    \      energy_budget: 1\n        charge: 1"
+  biomes/cave/ancient_caves.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:falling_dust\n        block_state:\
+    \ minecraft:light_gray_terracotta\n      probability: 0.0005\n\n"
+  biomes/cave/deep_dark.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#000000\"\n  terra:biome/water_color: \"#102e38\"\n  minecraft:visual/water_fog_color:\
+    \ \"#171921\"\n  minecraft:visual/sky_color: \"#1c2742\"\n  terra:biome/grass_color: \"#163b46\"\n  terra:biome/foliage_color:\
+    \ \"#195a58\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0\n\n"
+  biomes/cave/deep_dark_grove.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#444f56\"\n  terra:biome/water_color: \"#102e38\"\n  minecraft:visual/water_fog_color:\
+    \ \"#171921\"\n  minecraft:visual/sky_color: \"#1c2742\"\n  terra:biome/grass_color: \"#041e24\"\n  terra:biome/foliage_color:\
+    \ \"#041e24\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0\n\n"
+  biomes/cave/dripstone_caves.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#a88328\"\n  terra:biome/water_color: \"#6fcaba\"\n  minecraft:visual/water_fog_color:\
+    \ \"#90caba\"\n  minecraft:visual/sky_color: \"#f8ffba\"\n  terra:biome/grass_color: \"#3c783b\"\n  terra:biome/foliage_color:\
+    \ \"#3c783b\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0\n\n"
+  biomes/cave/ice_caves.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:falling_dust\n        block_state:\
+    \ minecraft:snow_block\n      probability: 0.0005\n\n"
+  biomes/cave/lava_tubes.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:dripping_lava\n      probability:\
+    \ 0.005\n\n"
+  biomes/cave/lush_caves.yml:
+  - "attributes:\n  minecraft:visual/sky_color: \"#81ca71\"\n  minecraft:visual/fog_color: \"#477c1f\"\n  terra:biome/water_color:\
+    \ \"#14a2c5\"\n  minecraft:visual/water_fog_color: \"#14a2c5\"\n  terra:biome/grass_color: \"#a5c742\"\n  terra:biome/foliage_color:\
+    \ \"#a5cd55\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0\n\n"
+  biomes/cave/mushroom/mushroom_caves.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:mycelium\n      probability:\
+    \ 0.0005\n\n"
+  biomes/cave/mushroom/tropical_mushroom_caves.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:mycelium\n      probability:\
+    \ 0.0005\n\n"
+  biomes/cave/resin_roots.yml:
+  - "attributes:\n  minecraft:visual/fog_color: \"#817770\"\n  terra:biome/water_color: \"#76889d\"\n  minecraft:visual/water_fog_color:\
+    \ \"#556980\"\n  minecraft:visual/sky_color: \"#b9b9b9\"\n  terra:biome/grass_color: \"#778272\"\n  terra:biome/foliage_color:\
+    \ \"#878d76\"\n  terra:biome/has_precipitation: true\n  terra:biome/temperature: 1.0\n  terra:biome/downfall: 1.0\n  minecraft:visual/ambient_particles:\n\
+    \    - particle:\n        type: minecraft:infested\n      probability: 0.0005\n\n"
+  biomes/cave/spider_caves.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#322d36\"\n\n"
+  biomes/land/continental/humid_continental/forest/fir_fields.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#6db869\"\n  terra:biome/foliage_color: \"#70c975\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/maple_grove.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9bb084\"\n  terra:biome/foliage_color: \"#ff7800\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/pine_canopy.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#88c15d\"\n  terra:biome/foliage_color: \"#6fc15d\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/red_maple_grove.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9bb084\"\n  terra:biome/foliage_color: \"#ff3700\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/sequoia_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#86b770\"\n  terra:biome/foliage_color: \"#86bc70\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/taiga.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#86b783\"\n  terra:biome/foliage_color: \"#68a464\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/forest/yellow_maple_grove.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9bb084\"\n  terra:biome/foliage_color: \"#ffdd00\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/mountain/mountains.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8ab689\"\n  terra:biome/foliage_color: \"#6da36b\"\n  terra:biome/water_color:\
+    \ \"#007bf7\"\n  minecraft:visual/water_fog_color: \"#007bf7\"\n\n"
+  biomes/land/continental/humid_continental/plain/alien_marsh.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#33cccc\"\n  terra:biome/foliage_color: \"#ccff99\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/continental/humid_continental/plain/boreal_shrubland.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#a6bf87\"\n  terra:biome/foliage_color: \"#7faf62\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/plain/prairie.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#a8da6c\"\n  terra:biome/foliage_color: \"#a8e27e\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/continental/humid_continental/plain/steppe.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9db55b\"\n  terra:biome/foliage_color: \"#a1ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/continental/humid_continental/plain/taiga_clearing.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#85bc7b\"\n  terra:biome/foliage_color: \"#77aa62\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/land/continental/humid_continental/plain/yellowstone.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/continental/monsoon_continental/forest/aspen_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8ea85e\"\n  terra:biome/foliage_color: \"#ffdd19\"\n  terra:biome/water_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/continental/monsoon_continental/forest/birch_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#88bb67\"\n  terra:biome/foliage_color: \"#6ba941\"\n  terra:biome/water_color:\
+    \ \"#0677ce\"\n  minecraft:visual/water_fog_color: \"#0677ce\"\n\n"
+  biomes/land/dry/cold_semi_arid/cold_steppe.yml:
+  - "attributes:\n  terra:biome/foliage_color: \"#68a464\"\n\n"
+  biomes/land/dry/cold_semi_arid/dry_fir_fields.yml:
+  - "attributes:\n  terra:biome/foliage_color: \"#68a464\"\n\n"
+  biomes/land/dry/desert/flat/salt_flats.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:poof\n      probability:\
+    \ 0.0002\n\n"
+  biomes/land/dry/desert/white/pearlescent_desert.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#ffea93\"\n\n"
+  biomes/land/dry/warm_semi_arid/plain/white/tar_pits.yml:
+  - "attributes:\n  terra:biome/water_color: \"#525457\"\n  minecraft:visual/water_fog_color: \"#525457\"\n\n"
+  biomes/land/maritime/dry/black_sand_beach.yml:
+  - "attributes:\n  terra:biome/water_color: \"#77b7d9\"\n  minecraft:visual/water_fog_color: \"#77b7d9\"\n\n"
+  biomes/land/maritime/dry/pine_barrens.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9fbd59\"\n  terra:biome/foliage_color: \"#869e31\"\n  terra:biome/water_color:\
+    \ \"#449ff5\"\n  minecraft:visual/water_fog_color: \"#449ff5\"\n\n"
+  biomes/land/maritime/dry/sandstone_archipelago.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#30bb0b\"\n  terra:biome/foliage_color: \"#30bb0b\"\n  terra:biome/water_color:\
+    \ \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\"\n\n"
+  biomes/land/maritime/dry/shale_beach.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/maritime/dry/shrub_beach.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#9fbd59\"\n  terra:biome/foliage_color: \"#869e31\"\n  terra:biome/water_color:\
+    \ \"#449ff5\"\n  minecraft:visual/water_fog_color: \"#449ff5\"\n\n"
+  biomes/land/maritime/wet/archipelago.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/maritime/wet/beach.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/maritime/wet/gallery_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#61b354\"\n  terra:biome/foliage_color: \"#75c458\"\n\n"
+  biomes/land/maritime/wet/mangrove_swamp.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#4c763c\"\n  terra:biome/foliage_color: \"#8db127\"\n  terra:biome/water_color:\
+    \ \"#3a7a6a\"\n  minecraft:visual/water_fog_color: \"#4d7a60\"\n\n"
+  biomes/land/maritime/wet/marsh.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#61b354\"\n  terra:biome/foliage_color: \"#75c458\"\n\n"
+  biomes/land/maritime/wet/muddy_coasts.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#464a26\"\n  terra:biome/foliage_color: \"#8db127\"\n  terra:biome/water_color:\
+    \ \"#5b646f\"\n  minecraft:visual/water_fog_color: \"#5b646f\"\n\n"
+  biomes/land/maritime/wet/palm_beach.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#88bd59\"\n  terra:biome/foliage_color: \"#73c441\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/maritime/wet/swamp.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#4c763c\"\n  terra:biome/foliage_color: \"#6a7039\"\n  terra:biome/water_color:\
+    \ \"#4c6559\"\n  minecraft:visual/water_fog_color: \"#232317\"\n\n"
+  biomes/land/temperate/mediterranean/forest/palm_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#88bd59\"\n  terra:biome/foliage_color: \"#73c441\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/temperate/mediterranean/plain/chaparral.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#b1d563\"\n  terra:biome/foliage_color: \"#4fb06d\"\n  terra:biome/water_color:\
+    \ \"#2c8b9c\"\n  minecraft:visual/water_fog_color: \"#2c8b9c\""
+  biomes/land/temperate/mediterranean/plain/moorland.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#b9d277\"\n  terra:biome/foliage_color: \"#cce66e\"\n  terra:biome/water_color:\
+    \ \"#2590a8\"\n  minecraft:visual/water_fog_color: \"#2590a8\"\n\n"
+  biomes/land/temperate/oceanic/forest/broadleaf_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#79c05a\"\n  terra:biome/foliage_color: \"#59ae30\"\n  terra:biome/water_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/temperate/oceanic/forest/oak_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#7bb064\"\n  terra:biome/foliage_color: \"#8ec25b\"\n  terra:biome/water_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/temperate/oceanic/forest/sakura_grove.yml:
+  - "attributes:\n  terra:biome/foliage_color: \"#5ac67b\"\n  terra:biome/grass_color: \"#b6db61\"\n  terra:biome/water_color:\
+    \ \"#5db7ef\"\n  minecraft:visual/fog_color: \"#abd2ff\"\n\n"
+  biomes/land/temperate/oceanic/mountain/dry_temperate_white_mountains.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8ace98\"\n  terra:biome/foliage_color: \"#59ba6c\"\n\n"
+  biomes/land/temperate/oceanic/plain/oak_savanna.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#88be56\"\n  terra:biome/foliage_color: \"#96d937\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/temperate/oceanic/plain/rocky_grassland.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#a0c06c\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/temperate/oceanic/plain/temperate_grassland.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#91bd59\"\n  terra:biome/foliage_color: \"#77ab2f\"\n  terra:biome/water_color:\
+    \ \"#44aff5\"\n  minecraft:visual/water_fog_color: \"#44aff5\"\n\n"
+  biomes/land/temperate/subtropical_humid/forest/azalea_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#79c05a\"\n  terra:biome/foliage_color: \"#59ae30\"\n  terra:biome/water_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/temperate/subtropical_humid/forest/flowering_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#60bf4b\"\n  terra:biome/foliage_color: \"#80c465\"\n  terra:biome/water_color:\
+    \ \"#0677ce\"\n  minecraft:visual/water_fog_color: \"#0677ce\"\n\n"
+  biomes/land/temperate/subtropical_humid/forest/temperate_montane_rainforest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#7ac465\"\n  terra:biome/foliage_color: \"#4db342\"\n  terra:biome/water_color:\
+    \ \"#637d72\"\n  minecraft:visual/water_fog_color: \"#637d72\"\n\n"
+  biomes/land/temperate/subtropical_humid/forest/temperate_rainforest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#7ac465\"\n  terra:biome/foliage_color: \"#5fa649\"\n  terra:biome/water_color:\
+    \ \"#637d72\"\n  minecraft:visual/water_fog_color: \"#637d72\"\n\n"
+  biomes/land/tropical/equatorial/forest/bamboo_jungle.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#59c93c\"\n  terra:biome/foliage_color: \"#30bb0b\"\n  terra:biome/water_color:\
+    \ \"#14a2c5\"\n  minecraft:visual/water_fog_color: \"#14a2c5\"\n\n"
+  biomes/land/tropical/equatorial/forest/jungle.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#59c93c\"\n  terra:biome/foliage_color: \"#30bb0b\"\n  terra:biome/water_color:\
+    \ \"#14a2c5\"\n  minecraft:visual/water_fog_color: \"#14a2c5\"\n\n"
+  biomes/land/tropical/equatorial/forest/tropical_rainforest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#69a842\"\n  terra:biome/foliage_color: \"#90db40\"\n  terra:biome/water_color:\
+    \ \"#14a2c5\"\n  minecraft:visual/water_fog_color: \"#14a2c5\"\n\n"
+  biomes/land/tropical/equatorial/mountain/cloud_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#28c75d\"\n  terra:biome/foliage_color: \"#008f37\"\n  minecraft:visual/fog_color:\
+    \ \"#479476\"\n  terra:biome/water_color: \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/tropical/equatorial/mountain/overgrown_cliffs.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#3abf13\"\n  terra:biome/foliage_color: \"#00aa17\"\n  terra:biome/water_color:\
+    \ \"#1e97f2\"\n  minecraft:visual/water_fog_color: \"#1e97f2\"\n\n"
+  biomes/land/tropical/monsoon/forest/dry_woodlands.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#afcc47\"\n  terra:biome/foliage_color: \"#9ec25f\"\n  terra:biome/water_color:\
+    \ \"#2c8b9c\"\n  minecraft:visual/water_fog_color: \"#2c8b9c\"\n\n"
+  biomes/land/tropical/savanna/mountain/savanna_overhangs.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#a1c342\"\n\n"
+  biomes/land/tropical/savanna/plain/savanna.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#b5cc47\"\n  terra:biome/foliage_color: \"#aea42a\"\n  terra:biome/water_color:\
+    \ \"#2c8b9c\"\n  minecraft:visual/water_fog_color: \"#2c8b9c\"\n\n"
+  biomes/land/tropical/savanna/plain/wet_savanna.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#a8c778\"\n  terra:biome/foliage_color: \"#87b55b\"\n  terra:biome/water_color:\
+    \ \"#2c8b9c\"\n  minecraft:visual/water_fog_color: \"#2c8b9c\"\n\n"
+  biomes/land/unique/pale_garden/dry/arid_pale_garden.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\"\n\n"
+  biomes/land/unique/pale_garden/dry/orange_arid_pale_garden.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\"\n\n"
+  biomes/land/unique/pale_garden/dry/red_arid_pale_garden.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\"\n\n"
+  biomes/land/unique/pale_garden/pale_garden.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:infested\n      probability:\
+    \ 0.0005\n  minecraft:visual/fog_color: \"#817770\"\n  terra:biome/water_color: \"#76889d\"\n  minecraft:visual/water_fog_color:\
+    \ \"#556980\"\n  minecraft:visual/sky_color: \"#b9b9b9\"\n  terra:biome/grass_color: \"#778272\"\n  terra:biome/foliage_color:\
+    \ \"#878d76\"\n\n"
+  biomes/land/unique/travertine_terraces.yml:
+  - "attributes:\n  terra:biome/water_color: \"#76ddff\"\n\n"
+  biomes/ocean/kelp_forest.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#1787d4\"\n  minecraft:visual/water_fog_color: \"#1165b0\"\n\n"
+  biomes/ocean/seagrass_meadow.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#1787d4\"\n  minecraft:visual/water_fog_color: \"#1165b0\"\n\n"
+  biomes/ocean/temperate/deep-ocean/deep_ocean.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#1787d4\"\n  minecraft:visual/water_fog_color: \"#1165b0\""
+  biomes/ocean/temperate/kelp_forest_gravel.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#1787d4\"\n  minecraft:visual/water_fog_color: \"#1165b0\"\n\n"
+  biomes/ocean/temperate/rocky_shallow_ocean.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#31adde\"\n  minecraft:visual/water_fog_color: \"#1165b0\"\n\n"
+  biomes/river/continental/cold_river.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8ab689\"\n  terra:biome/foliage_color: \"#6da36b\"\n  terra:biome/water_color:\
+    \ \"#007bf7\"\n  minecraft:visual/water_fog_color: \"#007bf7\"\n\n"
+  biomes/river/continental/mountains_river.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8ab689\"\n  terra:biome/foliage_color: \"#6da36b\"\n  terra:biome/water_color:\
+    \ \"#007bf7\"\n  minecraft:visual/water_fog_color: \"#007bf7\""
+  biomes/river/temperate/river.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#0084ff\"\n  minecraft:visual/water_fog_color: \"#0084ff\"\n\n"
+  biomes/river/tropical/tropical_river.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#8eb971\"\n  terra:biome/foliage_color: \"#71a74d\"\n  terra:biome/water_color:\
+    \ \"#02b0e5\"\n  minecraft:visual/water_fog_color: \"#0686ca\"\n\n"
+  biomes/river/unique/dry/arid_pale_garden_river.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\""
+  biomes/river/unique/dry/orange_arid_pale_garden_river.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\""
+  biomes/river/unique/dry/red_arid_pale_garden_river.yml:
+  - "attributes:\n  terra:biome/water_color: \"#32a598\"\n  minecraft:visual/water_fog_color: \"#32a598\""
+  biomes/spot/mesa/boreal_mesa.yml:
+  - "attributes:\n  terra:biome/grass_color: \"#86b783\"\n  terra:biome/foliage_color: \"#68a464\"\n  terra:biome/water_color:\
+    \ \"#287082\"\n  minecraft:visual/water_fog_color: \"#287082\"\n\n"
+  biomes/spot/volcano/erupted_volcano.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:ash\n      probability:\
+    \ 0.025\n  minecraft:visual/sky_color: \"#84b3af\"\n  minecraft:visual/fog_color: \"#76828b\"\n  terra:biome/grass_color:\
+    \ \"#6c8b67\"\n  terra:biome/foliage_color: \"#6d7850\"\n  terra:biome/water_color: \"#77976e\"\n  minecraft:visual/water_fog_color:\
+    \ \"#848871\"\n\n"
+  biomes/spot/volcano/prismatic_spring.yml:
+  - "attributes:\n  minecraft:visual/ambient_particles:\n    - particle:\n        type: minecraft:white_smoke\n      probability:\
+    \ 0.001\n  terra:biome/water_color: \"#23b4d3\"\n\n"
+notice: Original Terra 7+ biome attributes removed from active Terra 6.6.1 configs; preserved verbatim pending platform-specific
+  replacements.

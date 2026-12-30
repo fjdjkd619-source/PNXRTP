@@ -1,0 +1,63 @@
+id: R16_ART_BLACK_SAND_SHINGLE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:black_concrete_powder: 25
+  - minecraft:blackstone: 4
+  - minecraft:basalt: 2
+  layers: 3
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264817
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264818
+- materials:
+  - minecraft:blackstone: 15
+  - minecraft:basalt: 4
+  - minecraft:tuff: 1
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264819
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264820
+- materials:
+  - minecraft:blackstone: 1
+  - minecraft:stone: 1
+  layers: 1
+- materials:
+  - minecraft:stone: 1
+  layers: 1
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 10
+  warp:
+    dimensions: 2
+    type: LINEAR
+    min: -1
+    max: 0.2
+    sampler:
+      type: CELLULAR
+      frequency: 0.08
+  sampler:
+    type: FBM
+    octaves: 3
+    sampler:
+      type: OPEN_SIMPLEX_2

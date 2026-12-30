@@ -1,0 +1,25 @@
+// R16 redesign: mountain avalanche-defence station with a long stepped
+// retaining barrier, reinforced towers, refuge hall and observation walk.
+for (num x=-18; x <= 18; x=x+1) { for (num z=-10; z <= 10; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num x=-18; x <= 18; x=x+1) {
+  for (num y=1; y <= 8; y=y+1) { block(x,y,-7,"minecraft:stone_bricks",true); block(x,y,-6,"minecraft:stone_bricks",true); }
+  for (num y=1; y <= 5; y=y+1) { block(x,y,-5,"minecraft:cobblestone",true); }
+}
+for (num x=-18; x <= 18; x=x+3) { for (num y=9; y <= 11; y=y+1) { block(x,y,-7,"minecraft:polished_andesite",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num y=1; y <= 15; y=y+1) {
+    for (num z=-10; z <= -5; z=z+1) { block(sx*16,y,z,"minecraft:stone_bricks",true); }
+    for (num x=0; x <= 5; x=x+1) { block(sx*(11+x),y,-10,"minecraft:stone_bricks",true); }
+  }
+  for (num x=0; x <= 5; x=x+1) { for (num z=-10; z <= -5; z=z+1) { block(sx*(11+x),16,z,"minecraft:chiseled_stone_bricks",true); } }
+}
+for (num x=-7; x <= 7; x=x+1) { for (num z=1; z <= 9; z=z+1) { block(x,1,z,"minecraft:spruce_planks",true); } }
+for (num y=2; y <= 7; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,1,"minecraft:spruce_planks",true); block(x,y,9,"minecraft:spruce_planks",true); }
+  for (num z=2; z <= 8; z=z+1) { block(-7,y,z,"minecraft:spruce_planks",true); block(7,y,z,"minecraft:spruce_planks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,9,"minecraft:air",true); } }
+for (num x=-8; x <= 8; x=x+1) { block(x,8,0,"minecraft:spruce_log",true); block(x,8,10,"minecraft:spruce_log",true); }
+for (num x=-5; x <= 5; x=x+1) { for (num z=-3; z <= 0; z=z+1) { block(x,9,z,"minecraft:oak_planks",true); } }
+for (num y=10; y <= 18; y=y+1) { block(0,y,-2,"minecraft:spruce_log",true); }
+block(0,19,-2,"minecraft:sea_lantern",true);

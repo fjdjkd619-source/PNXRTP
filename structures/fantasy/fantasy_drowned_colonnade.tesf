@@ -1,0 +1,38 @@
+// R16 redesign: monumental drowned sanctuary with a processional court,
+// twin colonnades, inner nave, raised altar and four corner watch-pavilions.
+for (num x=-18; x <= 18; x=x+1) { for (num z=-16; z <= 16; z=z+1) { block(x,0,z,"minecraft:mossy_stone_bricks",true); } }
+// Outer retaining terrace and broken perimeter.
+for (num x=-18; x <= 18; x=x+1) { block(x,1,-16,"minecraft:prismarine_bricks",true); block(x,1,16,"minecraft:prismarine_bricks",true); }
+for (num z=-15; z <= 15; z=z+1) { block(-18,1,z,"minecraft:prismarine_bricks",true); block(18,1,z,"minecraft:prismarine_bricks",true); }
+// Main nave floor and side aisles.
+for (num x=-12; x <= 12; x=x+1) { for (num z=-9; z <= 9; z=z+1) { block(x,1,z,"minecraft:dark_prismarine",true); } }
+// Long colonnades: paired rows of substantial pillars and capital blocks.
+for (num x=-12; x <= 12; x=x+4) {
+  for (num y=2; y <= 10; y=y+1) { block(x,y,-9,"minecraft:prismarine_bricks",true); block(x,y,9,"minecraft:prismarine_bricks",true); }
+  block(x,11,-9,"minecraft:sea_lantern",true); block(x,11,9,"minecraft:sea_lantern",true);
+  block(x,12,-9,"minecraft:prismarine_bricks",true); block(x,12,9,"minecraft:prismarine_bricks",true);
+}
+// Transverse arches join the colonnades at regular intervals.
+for (num z=-8; z <= 8; z=z+4) {
+  for (num y=9; y <= 10; y=y+1) { block(-12,y,z,"minecraft:prismarine_bricks",true); block(12,y,z,"minecraft:prismarine_bricks",true); }
+}
+// Inner sanctuary walls, deliberately leaving the central doorway open.
+for (num y=2; y <= 9; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:prismarine_bricks",true); block(x,y,6,"minecraft:prismarine_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:prismarine_bricks",true); block(6,y,z,"minecraft:prismarine_bricks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,6,"minecraft:water",true); } }
+// Raised altar and luminous central dais.
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,2,z,"minecraft:prismarine",true); } }
+for (num x=-2; x <= 2; x=x+1) { for (num z=-2; z <= 2; z=z+1) { block(x,3,z,"minecraft:sea_lantern",true); } }
+for (num y=4; y <= 8; y=y+1) { block(0,y,0,"minecraft:dark_prismarine",true); }
+block(0,9,0,"minecraft:sea_lantern",true);
+// Four corner pavilions with stair-stepped roofs.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=0; z <= 5; z=z+1) { block(sx*(13+x),1,sz*(10+z),"minecraft:prismarine_bricks",true); } }
+  for (num y=2; y <= 8; y=y+1) {
+    for (num x=0; x <= 5; x=x+1) { block(sx*(13+x),y,sz*10,"minecraft:prismarine_bricks",true); }
+    for (num z=0; z <= 5; z=z+1) { block(sx*13,y,sz*(10+z),"minecraft:prismarine_bricks",true); }
+  }
+  for (num x=0; x <= 5; x=x+1) { block(sx*(13+x),9,sz*10,"minecraft:dark_prismarine",true); }
+} }

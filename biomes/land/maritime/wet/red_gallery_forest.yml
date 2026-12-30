@@ -1,0 +1,32 @@
+id: RED_GALLERY_FOREST
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_MARITIME_WET
+  - EQ_WARPED_WETLANDS
+  - CARVING_OCEAN
+  - BASE
+  - GALLERY_FOREST
+color: $biomes/colors.yml:RED_GALLERY_FOREST
+
+vanilla: minecraft:river
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - GRASS_MARSH: ${meta.yml:ocean-level} + 11
+  - RED_SAND: ${meta.yml:ocean-level} - 1
+  - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES

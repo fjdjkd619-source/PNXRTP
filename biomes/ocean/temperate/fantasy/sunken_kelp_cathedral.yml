@@ -1,0 +1,39 @@
+id: SUNKEN_KELP_CATHEDRAL
+type: BIOME
+extends:
+- ENVIRONMENT_MARINE_OCEAN
+- EQ_SUBMERGED_OVERHANGS
+- CARVING_OCEAN
+- BASE
+color: $biomes/colors.yml:SUNKEN_KELP_CATHEDRAL
+vanilla: minecraft:deep_cold_ocean
+tags:
+- USE_TRENCH
+palette:
+- R16_ART_KELP_CHALK_BED: $meta.yml:top-y
+- << meta.yml:palette-bedrock
+attributes:
+  minecraft:visual/fog_color: '#244d50'
+  terra:biome/water_color: '#1e6f75'
+  minecraft:visual/water_fog_color: '#1e6f75'
+  minecraft:visual/sky_color: '#35686a'
+  terra:biome/grass_color: '#3f7064'
+  terra:biome/foliage_color: '#2f6d5f'
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 0.45
+  terra:biome/downfall: 0.0
+features:
+  landforms:
+  - DENSE_KELP
+  - DENSE_SEAGRASS
+  - OCEAN_BOULDERS
+  flora:
+  - KELP
+  - SEAGRASS
+  - CLINGING_KELP
+  structures:
+  - FANTASY_TIDE_TEMPLES
+  - FANTASY_DROWNED_COLONNADES
+  - FANTASY_DROWNED_GREENHOUSES
+  - FANTASY_SUNKEN_FORUMS
+  - FANTASY_SEA_ORGANS

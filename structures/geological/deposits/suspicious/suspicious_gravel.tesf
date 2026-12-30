@@ -1,0 +1,4 @@
+num random = randomInt(9);
+if (random == 0) block(0, 0, 0, "minecraft:suspicious_gravel[dusted=0]");
+if (random > 0 &&  random < 4) block(0, 0, 0, "minecraft:suspicious_gravel[dusted=0]");
+if (random < 8) block(0, 0, 0, "minecraft:suspicious_gravel[dusted=0]");

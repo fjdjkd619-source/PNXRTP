@@ -1,0 +1,19 @@
+// R16 redesign: monumental sandstone labyrinth with a 31x31 precinct,
+// layered maze corridors, central sanctuary, four gate towers and outer arcade.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:cut_sandstone",true); } }
+for (num tier=0; tier < 3; tier=tier+1) {
+  num r=14-tier*4;
+  num y=1+tier*3;
+  for (num n=-14; n <= 14; n=n+2) {
+    for (num h=0; h <= 3; h=h+1) {
+      if ((n >= (0-r)) && (n <= r)) { block(n,y+h,-r,"minecraft:cut_sandstone",true); block(n,y+h,r,"minecraft:cut_sandstone",true); }
+      if ((n >= (0-r)) && (n <= r)) { block(-r,y+h,n,"minecraft:cut_sandstone",true); block(r,y+h,n,"minecraft:cut_sandstone",true); }
+    }
+  }
+}
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,1,z,"minecraft:chiseled_sandstone",true); } }
+for (num y=2; y <= 12; y=y+1) {
+  for (num x=-4; x <= 4; x=x+1) { block(x,y,-4,"minecraft:cut_sandstone",true); block(x,y,4,"minecraft:cut_sandstone",true); }
+  for (num z=-3; z <= 3; z=z+1) { block(-4,y,z,"minecraft:cut_sandstone",true); block(4,y,z,"minecraft:cut_sandstone",true); }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 17; y=y+1) { block(sx*12,y,sz*12,"minecraft:chiseled_sandstone",true); } block(sx*12,18,sz*12,"minecraft:sea_lantern",true); } }

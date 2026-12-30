@@ -1,0 +1,14 @@
+// R16 redesign: monumental ice-fang sanctuary with a 29x29 frozen court,
+// twelve standing ice monoliths, central dais and four gate towers.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:snow_block",true); } }
+for (num x=-11; x <= 11; x=x+1) { for (num z=-11; z <= 11; z=z+1) { block(x,1,z,"minecraft:packed_ice",true); } }
+for (num i=0; i < 12; i=i+1) {
+  num a=i*0.523599;
+  num cx=cos(a)*10;
+  num cz=sin(a)*10;
+  for (num y=2; y <= 13; y=y+1) { block(cx,y,cz,"minecraft:blue_ice",true); }
+  block(cx,14,cz,"minecraft:sea_lantern",true);
+}
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:blue_ice",true); } }
+for (num y=3; y <= 12; y=y+1) { block(-3,y,-3,"minecraft:packed_ice",true); block(3,y,-3,"minecraft:packed_ice",true); block(-3,y,3,"minecraft:packed_ice",true); block(3,y,3,"minecraft:packed_ice",true); }
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 17; y=y+1) { block(sx*12,y,sz*12,"minecraft:blue_ice",true); } block(sx*12,18,sz*12,"minecraft:sea_lantern",true); } }

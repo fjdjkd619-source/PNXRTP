@@ -1,0 +1,42 @@
+id: R16_ART_WHISPERING_RIVER_VALE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:grass_block: 34
+  - minecraft:moss_block: 5
+  - minecraft:coarse_dirt: 1
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264649
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264650
+- materials:
+  - minecraft:dirt: 12
+  - minecraft:rooted_dirt: 4
+  - minecraft:clay: 3
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264651
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264652
+- materials:
+  - minecraft:stone: 1
+  layers: 1

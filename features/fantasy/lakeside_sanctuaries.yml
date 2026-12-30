@@ -1,0 +1,53 @@
+id: FANTASY_LAKESIDE_SANCTUARIES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 1408
+  padding: 128
+  salt: 49301
+
+locator:
+  type: AND
+  locators:
+    - type: PATTERN
+      range: &water_range
+        min: ${meta.yml:bottom-y} + 8
+        max: ${meta.yml:ocean-level} - 8
+      pattern:
+        type: AND
+        patterns:
+          - type: MATCH_SOLID
+            offset: -1
+          - type: MATCH
+            block: minecraft:water
+            offset: 0
+          - type: MATCH
+            block: minecraft:water
+            offset: 1
+          - type: MATCH
+            block: minecraft:water
+            offset: 2
+          - type: MATCH
+            block: minecraft:water
+            offset: 3
+          - type: MATCH
+            block: minecraft:water
+            offset: 4
+          - type: MATCH
+            block: minecraft:water
+            offset: 5
+          - type: MATCH
+            block: minecraft:water
+            offset: 6
+    - type: ADJACENT_PATTERN
+      range: *water_range
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+      match-all: true
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_lakeside_sanctuary

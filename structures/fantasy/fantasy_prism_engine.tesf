@@ -1,0 +1,29 @@
+// R16 redesign: monumental prism-engine sanctuary with a 27x27 plinth,
+// four crystal pylons, concentric galleries and a high central prism tower.
+for (num x=-13; x <= 13; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:polished_deepslate",true); } }
+// Raised outer gallery.
+for (num x=-11; x <= 11; x=x+1) { block(x,1,-11,"minecraft:deepslate_bricks",true); block(x,1,11,"minecraft:deepslate_bricks",true); }
+for (num z=-10; z <= 10; z=z+1) { block(-11,1,z,"minecraft:deepslate_bricks",true); block(11,1,z,"minecraft:deepslate_bricks",true); }
+// Four crystal pylons.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num y=2; y <= 17; y=y+1) {
+    for (num x=0; x <= 3; x=x+1) { block(sx*(7+x),y,sz*7,"minecraft:amethyst_block",true); block(sx*(7+x),y,sz*10,"minecraft:amethyst_block",true); }
+    for (num z=0; z <= 3; z=z+1) { block(sx*7,y,sz*(7+z),"minecraft:amethyst_block",true); block(sx*10,y,sz*(7+z),"minecraft:amethyst_block",true); }
+  }
+  block(sx*8,18,sz*8,"minecraft:sea_lantern",true);
+} }
+// Cross galleries connect the pylons.
+for (num y=5; y <= 8; y=y+1) {
+  for (num x=-10; x <= 10; x=x+1) { block(x,y,0,"minecraft:polished_deepslate",true); }
+  for (num z=-10; z <= 10; z=z+1) { block(0,y,z,"minecraft:polished_deepslate",true); }
+}
+// Central engine chamber.
+for (num x=-6; x <= 6; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,2,z,"minecraft:deepslate_bricks",true); } }
+for (num y=3; y <= 13; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-6,"minecraft:deepslate_bricks",true); block(x,y,6,"minecraft:deepslate_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-6,y,z,"minecraft:deepslate_bricks",true); block(6,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num x=-3; x <= 3; x=x+1) { for (num z=-3; z <= 3; z=z+1) { block(x,3,z,"minecraft:amethyst_block",true); } }
+for (num y=4; y <= 21; y=y+1) { block(0,y,0,"minecraft:amethyst_block",true); }
+for (num x=-4; x <= 4; x=x+1) { block(x,14,0,"minecraft:sea_lantern",true); block(0,14,x,"minecraft:sea_lantern",true); }
+block(0,22,0,"minecraft:sea_lantern",true);

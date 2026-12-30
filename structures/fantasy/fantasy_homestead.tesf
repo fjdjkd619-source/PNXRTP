@@ -1,0 +1,16 @@
+// R16 redesign: large rural homestead estate with a 29x27 yard,
+// central family hall, paired outbuildings, enclosed garden and upper lookout.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:dirt",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 9; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:spruce_planks",true); block(x,y,6,"minecraft:spruce_planks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:spruce_planks",true); block(7,y,z,"minecraft:spruce_planks",true); }
+}
+for (num x=-8; x <= 8; x=x+1) { block(x,10,-7,"minecraft:spruce_log",true); block(x,10,7,"minecraft:spruce_log",true); }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(8+x),1,z,"minecraft:stone_bricks",true); } }
+  for (num y=2; y <= 7; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*8,y,z,"minecraft:oak_planks",true); block(sx*13,y,z,"minecraft:oak_planks",true); } }
+}
+for (num x=-5; x <= 5; x=x+1) { for (num z=8; z <= 12; z=z+1) { block(x,1,z,"minecraft:grass_block",true); } }
+for (num y=1; y <= 15; y=y+1) { block(10,y,-10,"minecraft:oak_log",true); block(12,y,-10,"minecraft:oak_log",true); block(10,y,-8,"minecraft:oak_log",true); block(12,y,-8,"minecraft:oak_log",true); }
+for (num x=10; x <= 12; x=x+1) { for (num z=-10; z <= -8; z=z+1) { block(x,16,z,"minecraft:oak_planks",true); } }

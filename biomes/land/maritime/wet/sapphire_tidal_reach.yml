@@ -1,0 +1,42 @@
+id: SAPPHIRE_TIDAL_REACH
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_MARITIME_WET
+- EQ_ERODED_COAST
+- CARVING_OCEAN
+- BASE
+color: $biomes/colors.yml:SAPPHIRE_TIDAL_REACH
+vanilla: minecraft:beach
+tags:
+- LAND_CAVES
+- USE_RIVER
+palette:
+- R16_ART_SAPPHIRE_PEARL_SHORE: $meta.yml:top-y
+- MUD: ${meta.yml:ocean-level} - 1
+- << meta.yml:palette-bottom
+attributes:
+  minecraft:visual/fog_color: '#8bb6c5'
+  terra:biome/water_color: '#218eb2'
+  minecraft:visual/water_fog_color: '#218eb2'
+  minecraft:visual/sky_color: '#bce0e7'
+  terra:biome/grass_color: '#92b6a5'
+  terra:biome/foliage_color: '#6aa49d'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.75
+  terra:biome/downfall: 0.85
+features:
+  preprocessors:
+  - FLOW_STILL_WATER
+  landforms:
+  - OCEAN_BOULDERS
+  - FANTASY_CLAM_BEDS
+  flora:
+  - SEAGRASS
+  - SPARSE_SEAGRASS
+  structures:
+  - FANTASY_TIDAL_CLOCKS
+  - FANTASY_SUBMERGED_LOCKS
+  - FANTASY_TIDE_TEMPLES
+  - FANTASY_PEARL_DIVER_CAMPS
+  - FANTASY_COASTAL_BEACONS
+  - FANTASY_TIDE_CHART_HOUSES

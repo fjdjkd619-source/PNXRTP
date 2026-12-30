@@ -1,0 +1,57 @@
+id: SNOWY_MOUNTAINS
+type: BIOME
+extends:
+- COLOR_FROZEN
+- ENVIRONMENT_LAND_POLAR_TUNDRA
+- EQ_LAND
+- ORES_EMERALD
+- DEPOSITS_INFESTED
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:SNOWY_MOUNTAINS
+vanilla: minecraft:frozen_peaks
+tags:
+- DEEP_DARK
+ocean:
+  palette: FROZEN_OCEAN
+palette:
+- SNOW: $meta.yml:top-y
+- << meta.yml:palette-underwater
+- << meta.yml:palette-bottom
+slant:
+- threshold: 0.6
+  palette:
+  - SNOWY_SLANT: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+- threshold: 0.3
+  palette:
+  - << meta.yml:palette-slant-generic
+  - << meta.yml:palette-bottom
+features:
+  slabs:
+  - STONE_SLABS
+  - SNOW_LAYERS
+  preprocessors:
+  - POWDER_SNOW_DEPOSITS
+  - ICE_COASTLINE
+  postprocessors:
+  - TREE_SNOW
+  - BLEND_SNOW
+  landforms:
+  - FANTASY_FLOATING_ISLANDS
+  - FANTASY_FLOATING_ISLANDS_SMALL
+  - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+  - FANTASY_RUINED_WATCHTOWERS
+  - FANTASY_CASTLE_KEEPS
+  - FANTASY_ANCIENT_SANCTUARIES
+  - FANTASY_VILLAGES
+  - FANTASY_HOMESTEADS
+  - FANTASY_ANCIENT_CITIES
+  - FANTASY_LAKES
+  - FANTASY_WATER_BRIDGES
+  - FANTASY_ALPINE_CHAPELS
+  - FANTASY_HIGH_PASS_MONASTERIES
+  - FANTASY_GLACIAL_SPIRE_SANCTUARIES
+  - FANTASY_GLACIER_RIFT_BRIDGES

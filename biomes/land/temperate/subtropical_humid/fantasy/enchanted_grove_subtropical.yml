@@ -1,0 +1,57 @@
+id: ENCHANTED_GROVE_SUBTROPICAL
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_TEMPERATE_SUBTROPICAL_HUMID
+- EQ_MULTI_TERRACED_LAND
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:ENCHANTED_GROVE_SUBTROPICAL
+tags:
+- JUNGLE_CAVES
+- USE_RIVER
+vanilla: minecraft:dark_forest
+palette:
+- R16_ART_GROVE_ORCHID: $meta.yml:top-y
+- MOSS_STONE: ${meta.yml:top-y} - 1
+- << meta.yml:palette-bottom
+features:
+  landforms:
+  - MOSSY_BOULDERS
+  - SMALL_MOSSY_BOULDER_PATCHES
+  - FANTASY_FLOATING_ISLANDS
+  - FANTASY_FLOATING_ISLANDS_SMALL
+  - FANTASY_FLOATING_ISLANDS_GIANT
+  flora:
+  - GRASS
+  - POPPY_PATCH
+  - DANDELION_PATCH
+  - BUSH
+  - ROSE_BUSH_PATCH
+  - PEONY_PATCH
+  - LILAC_PATCH
+  - LILY_OF_THE_VALLEY_PATCH
+  - LEAF_LITTER
+  trees:
+  - FANTASY_ELDER_TREE
+  - SPARSE_OAK_TREES
+  - SPARSE_FALLEN_OAK_TREES
+  - DENSE_OAK_TREE_PATCHES
+  structures:
+  - FANTASY_ORCHID_CLOISTERS
+  - FANTASY_MANGROVE_BOARDWALKS
+  - FANTASY_APOTHECARY_HALLS
+  - FANTASY_BAMBOO_DOJOS
+  - FANTASY_TREE_FORTS
+  - FANTASY_RAIN_COURTS
+  - FANTASY_VILLAGES
+  - R16_AUTHOR_PETALMOON_TEA_PAVILION
+attributes:
+  minecraft:visual/fog_color: '#8fb7a8'
+  terra:biome/water_color: '#4d99a3'
+  minecraft:visual/water_fog_color: '#4d99a3'
+  minecraft:visual/sky_color: '#c7ded0'
+  terra:biome/grass_color: '#9ac5a0'
+  terra:biome/foliage_color: '#80b59d'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.95
+  terra:biome/downfall: 0.95

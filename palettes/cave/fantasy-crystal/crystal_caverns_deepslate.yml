@@ -1,0 +1,29 @@
+id: FANTASY_CRYSTAL_CAVERNS_DEEPSLATE
+type: PALETTE
+
+layers:
+  - materials:
+      - minecraft:deepslate: 2
+      - minecraft:calcite: 6
+      - minecraft:amethyst_block: 4
+      - minecraft:amethyst_cluster: 2
+      - minecraft:tuff: 4
+    layers: 3
+  - materials:
+      - minecraft:deepslate: 3
+      - minecraft:calcite: 5
+      - minecraft:amethyst_block: 2
+      - minecraft:smooth_basalt: 2
+    layers: 1
+
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

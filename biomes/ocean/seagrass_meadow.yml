@@ -1,0 +1,25 @@
+id: SEAGRASS_MEADOW
+type: BIOME
+extends:
+  - PALETTE_SAND_OCEAN
+  - ENVIRONMENT_MARINE_OCEAN
+  - EQ_GLOBAL_OCEAN
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:SEAGRASS_MEADOW
+
+vanilla: minecraft:ocean
+
+tags:
+  - USE_TRENCH
+
+features:
+  underwater-flora:
+    - DENSE_SEAGRASS
+  landforms:
+    - SPARSE_OCEAN_BOULDERS
+    - FANTASY_CLAM_BEDS
+  structures:
+    - FANTASY_TIDE_TEMPLES
+    - FANTASY_DROWNED_COLONNADES
+    - FANTASY_SUNKEN_FORUMS

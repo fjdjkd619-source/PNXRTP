@@ -1,0 +1,40 @@
+// R16 redesign: desert oracle temple and observatory with a 33x33 courtyard,
+// central sanctuary, side archives, processional stairs and sundial plaza.
+for (num x=-16; x <= 16; x=x+1) { for (num z=-16; z <= 16; z=z+1) { block(x,0,z,"minecraft:sandstone",true); } }
+// Outer courtyard wall with four controlled entrances.
+for (num y=1; y <= 5; y=y+1) {
+  for (num x=-16; x <= 16; x=x+1) { if ((x < -2) || (x > 2)) { block(x,y,-16,"minecraft:cut_sandstone",true); block(x,y,16,"minecraft:cut_sandstone",true); } }
+  for (num z=-15; z <= 15; z=z+1) { if ((z < -2) || (z > 2)) { block(-16,y,z,"minecraft:cut_sandstone",true); block(16,y,z,"minecraft:cut_sandstone",true); } }
+}
+// Processional avenue and four corner pylons.
+for (num z=-15; z <= 15; z=z+1) { for (num x=-2; x <= 2; x=x+1) { block(x,1,z,"minecraft:smooth_sandstone",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num y=1; y <= 9; y=y+1) { block(sx*13,y,sz*13,"minecraft:cut_sandstone",true); block(sx*12,y,sz*13,"minecraft:cut_sandstone",true); block(sx*13,y,sz*12,"minecraft:cut_sandstone",true); }
+  for (num x=0; x <= 2; x=x+1) { for (num z=0; z <= 2; z=z+1) { block(sx*(12+x),10,sz*(12+z),"minecraft:chiseled_sandstone",true); } }
+} }
+// Central temple plinth and enclosed sanctuary.
+for (num x=-8; x <= 8; x=x+1) { for (num z=-8; z <= 8; z=z+1) { block(x,2,z,"minecraft:cut_sandstone",true); } }
+for (num y=3; y <= 11; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-7,"minecraft:cut_sandstone",true); block(x,y,7,"minecraft:cut_sandstone",true); }
+  for (num z=-6; z <= 6; z=z+1) { block(-7,y,z,"minecraft:cut_sandstone",true); block(7,y,z,"minecraft:cut_sandstone",true); }
+}
+// Southern portal remains open; carved lintel above it.
+for (num x=-2; x <= 2; x=x+1) { for (num y=3; y <= 7; y=y+1) { block(x,y,7,"minecraft:air",true); } }
+for (num x=-3; x <= 3; x=x+1) { block(x,8,7,"minecraft:chiseled_sandstone",true); }
+// Side archive rooms.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(8+x),2,z,"minecraft:smooth_sandstone",true); } }
+  for (num y=3; y <= 7; y=y+1) {
+    for (num z=-5; z <= 5; z=z+1) { block(sx*13,y,z,"minecraft:cut_sandstone",true); }
+    for (num x=0; x <= 5; x=x+1) { block(sx*(8+x),y,-5,"minecraft:cut_sandstone",true); block(sx*(8+x),y,5,"minecraft:cut_sandstone",true); }
+  }
+}
+// Oracle dais, star map and central beacon.
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,3,z,"minecraft:chiseled_sandstone",true); } }
+for (num x=-2; x <= 2; x=x+1) { for (num z=-2; z <= 2; z=z+1) { block(x,4,z,"minecraft:gold_block",true); } }
+for (num y=5; y <= 15; y=y+1) { block(0,y,0,"minecraft:cut_sandstone",true); }
+block(0,16,0,"minecraft:sea_lantern",true);
+// Sundial ring in the forecourt.
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { if (((((x*x+z*z))) >= 20) && ((((x*x+z*z))) <= 30)) { block(x,1,z,"minecraft:chiseled_sandstone",true); } } }
+for (num y=2; y <= 7; y=y+1) { block(0,y,-2,"minecraft:cut_sandstone",true); }
+block(0,8,-2,"minecraft:sea_lantern",true);

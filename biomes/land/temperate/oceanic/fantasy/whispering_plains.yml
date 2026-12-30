@@ -1,0 +1,43 @@
+id: FANTASY_WHISPERING_PLAINS
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+- EQ_FLAT_BUMPY
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:FANTASY_WHISPERING_PLAINS
+tags:
+- LAND_CAVES
+- USE_RIVER
+vanilla: minecraft:plains
+palette:
+- R16_ART_WHISPERING_GOLDEN_MEADOW: $meta.yml:top-y
+- << meta.yml:palette-underwater
+- << meta.yml:palette-bottom
+features:
+  trees:
+  - SPARSE_OAK_TREES
+  flora:
+  - TALL_GRASS
+  - WHITE_FLOWER_COVER
+  - BUSH
+  structures:
+  - FANTASY_GRAIN_MARKETS
+  - FANTASY_WINDMILLS
+  - FANTASY_HARVEST_FAIRS
+  - FANTASY_RAISED_GRANARIES
+  - FANTASY_HOMESTEADS
+  - FANTASY_VILLAGES
+  - FANTASY_STONE_CIRCLES
+  - FANTASY_SUNDIAL_PLAZAS
+  - R16_AUTHOR_MOONMOTH_HATCHERY
+attributes:
+  minecraft:visual/fog_color: '#adbea7'
+  terra:biome/water_color: '#6aa4a6'
+  minecraft:visual/water_fog_color: '#6aa4a6'
+  minecraft:visual/sky_color: '#d1dfd0'
+  terra:biome/grass_color: '#a2bf85'
+  terra:biome/foliage_color: '#90b686'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.52
+  terra:biome/downfall: 0.48

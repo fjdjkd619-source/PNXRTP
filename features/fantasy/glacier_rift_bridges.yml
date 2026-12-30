@@ -1,0 +1,27 @@
+id: FANTASY_GLACIER_RIFT_BRIDGES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 1408
+  padding: 128
+  salt: 49305
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_glacier_rift_bridge
