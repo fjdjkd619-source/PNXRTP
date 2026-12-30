@@ -296,6 +296,44 @@ def tidebreak_harbour():
     v.goal('East municipal stall',4,5,-17)
     v.goal('High beacon lantern deck',ex,29,ez)
     v.goal('Fishing skiff deck',32,3,15)
+    # Both original civic warehouses gain genuine mezzanines, furniture
+    # clusters and windows with three courses of visible outer moulding.
+    from architecture_study03 import supported_stair
+    for cx,rx,z0,z1 in ((-23,5,-20,-12),(22,5,-20,-11)):
+        v.box(cx-rx,8,z0,cx+rx,8,z1,CUT)
+        v.box(cx-rx,9,z0,cx+rx,10,z1,AIR)
+        for z in (z0+1,z1-2):
+            v.box(cx-3,9,z,cx-1,9,z+1,WOOD);v.set(cx-2,10,z,LANTERN)
+            v.box(cx+3,9,z,cx+4,10,z+1,BOOK)
+        supported_stair(v,cx-3,z1,cx-3,z0+1,4,8,3,CUT)
+        v.goal('harbourmaster chart loft' if cx<0 else 'customs cargo ledger loft',cx,9,z0+3)
+        for x in (cx-rx-1,cx+rx+1):
+            for z in (-19,-15):
+                v.box(x,7,z-1,x,9,z+1,GLASS)
+                v.box(x-1,6,z-2,x+1,6,z+2,IVORY)
+                v.box(x-1,10,z-2,x+1,10,z+2,COPPER)
+                pillar(v,x,z-2,5,11,TIMBER,STONE)
+                pillar(v,x,z+2,5,11,TIMBER,STONE)
+    # Distinct merchant interior stalls and goods display, with only dry
+    # upper floors changed; preserve the vault approach and water coordinates.
+    for cx in (-8,4):
+        for z in (-20,-18):
+            v.box(cx-2,5,z,cx-1,6,z,WOOD);v.set(cx-2,7,z,GOLD)
+        v.box(cx+2,5,-21,cx+3,7,-20,BOOK)
+        v.set(cx+2,8,-20,LANTERN)
+    # Captain's distinctly occupied dry stern cabin and navigational
+    # balcony above it. No actual vessel movement is claimed.
+    v.box(-3,5,22,-1,5,23,WOOD);v.set(-2,6,22,LANTERN)
+    v.box(1,5,20,3,7,20,BOOK)
+    v.box(-3,5,19,-2,5,20,WOOD);v.set(-3,6,19,GLASS)
+    v.box(-5,9,18,5,9,25,CUT);v.box(-4,10,19,4,12,24,AIR)
+    for x in (-4,4):
+        for z in (19,24):pillar(v,x,z,10,13,TIMBER,COPPER)
+    for x in range(-5,6):
+        yy=14+round(3*(1-abs(x)/5));v.box(x,yy-1,18,x,yy,25,WOOD)
+    v.box(-3,10,22,-1,10,23,WOOD);v.set(-2,11,22,LIGHT)
+    supported_stair(v,-3,17,-3,22,4,9,3,CUT)
+    v.goal('ship captain raised chart deck',1,10,22)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
