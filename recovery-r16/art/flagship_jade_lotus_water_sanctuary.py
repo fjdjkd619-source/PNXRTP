@@ -101,6 +101,49 @@ def jade_lotus_water_sanctuary():
     supported_stair(v,-8,0,-8,12,-12,-24,3,CUT)
     v.box(-9,-24,12,-7,-24,14,CUT);v.box(-9,-23,12,-7,-20,14,AIR)
     v.goal('garden approach',0,1,21);v.goal('west garden keeper',-20,1,1);v.goal('east canal keeper',20,1,1);v.goal('open bloom shrine',0,14,0);v.goal('hidden seed archive',0,-11,10);v.goal('pearl root chamber',0,-23,9)
+    # Third inhabited bloom chamber above the shrine, inside the existing radial petals.
+    v.disk(0,0,22,22,7,CUT);v.disk(0,0,23,27,6,AIR)
+    supported_stair(v,-4,4,-4,-5,13,22,3,CUT)
+    v.box(-5,22,-6,-3,22,-5,CUT);v.box(-5,23,-6,-3,25,-5,AIR)
+    for x,z in ((-4,-3),(4,-3),(-4,3),(4,3)):
+        v.box(x-1,23,z-1,x+1,23,z+1,WOOD);v.set(x,24,z,LIGHT)
+        v.box(x,23,z+1,x,25,z+2,BOOK)
+    mosaic(v,0,0,22,3,white,jade)
+    v.goal('upper bloom contemplation library',0,23,2)
+    # Distinct underground seed study and lower botanical archive are
+    # carved into existing strata, preserving every contained surface pool.
+    v.box(-32,-13,-6,-20,-1,12,PRISM)
+    v.box(-30,-11,-4,-21,-2,10,AIR);v.box(-30,-12,-4,-21,-12,10,CUT)
+    v.box(-22,-11,2,-19,-8,5,AIR);v.box(-22,-12,2,-19,-12,5,CUT)
+    for z in (-2,4,8):
+        pillar(v,-29,z,-11,-2,COLUMN,jade)
+        v.box(-29,-11,z-1,-27,-10,z+1,BOOK);v.set(-28,-9,z,LIGHT)
+        v.box(-24,-11,z-1,-23,-10,z+1,GARDEN)
+    v.box(-27,-11,6,-25,-11,8,WOOD);v.set(-26,-10,7,LANTERN)
+    v.goal('west subterranean seed study',-26,-11,3)
+    v.box(18,-25,4,30,-13,19,PRISM)
+    v.box(19,-23,6,28,-14,17,AIR);v.box(19,-24,6,28,-24,17,CUT)
+    v.box(17,-23,10,21,-20,13,AIR);v.box(17,-24,10,21,-24,13,CUT)
+    for z in (7,12,16):
+        pillar(v,27,z,-23,-14,COLUMN,AMETHYST)
+        v.box(25,-23,z-1,26,-21,z+1,BOOK);v.set(26,-20,z,LIGHT)
+    v.box(22,-23,7,23,-23,9,WOOD);v.set(23,-22,8,LANTERN)
+    v.goal('deep pearl botanical archive',23,-23,12)
+    # Petal-edge sculpting: supported stone ribs and distinct gilded floral
+    # markings, visible between the existing curved translucent petals.
+    for i in range(8):
+        a=i*math.pi/4;h=37+(i%2)*8
+        for y in range(9,h-3,6):
+            t=(y-3)/(h-3);r=8+round(15*math.sin(t*math.pi/1.5))
+            x=round(r*math.cos(a));z=round(r*math.sin(a))
+            v.box(x-1,y,z-1,x+1,y+1,z+1,white)
+            v.set(x,y+2,z,GOLD)
+    # Retain exact original bloom stair after the outer petal ornaments.
+    supported_stair(v,0,21,0,8,0,13,3,CUT)
+    v.box(-1,13,7,1,13,8,CUT);v.box(-1,14,7,1,16,8,AIR)
+    v.box(-5,13,3,-2,13,5,CUT);v.box(-5,14,3,-2,16,5,AIR)
+    supported_stair(v,-4,4,-4,-5,13,22,3,CUT)
+    v.column(2,1,22,28,COLUMN)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
