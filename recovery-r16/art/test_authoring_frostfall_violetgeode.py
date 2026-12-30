@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'frostfall_terrace_abbey':('frostfall_terrace_abbey',[94,76,78],97240,64604,9,292,'26be801766cfd69baa73043ec3afaae809a06636','8efe99377debe99e68f267cf3844535eabb56d5f1d90894fdf9cb23449d649e8'),
+    'frostfall_terrace_abbey':('frostfall_terrace_abbey',[94,76,78],98967,67706,12,292,'959c16b890230a00e042a61fdc655ada8b69ab2a','68ad80ec15234f294aab6c29b61fef47a510d7e3d901127d37f67f17a530da9f'),
     'violet_geode_mountain_academy':('violet_geode_mountain_academy',[91,86,73],132547,79401,12,0,'fee324c832b96b261e18d62b45a42103d6a53925','356799d7a1c8f67ceb6452ad898dfd05f6f80f83eb985137d6a462a66053548d'),
 }
 
