@@ -1,45 +1,37 @@
-# PNXRTP R16 | Luminara Storybook 2.0
+# PNXRTP R16 | Luminara Storybook 2.1
 
-New independent pack for Minecraft Bedrock 1.26.60, explicitly replacing the visual test stack. No engine, Terra, content-pack or world data in this branch.
+Original standalone resource-pack update, for Bedrock 1.26.60. Separate from source freeze V2.0 `91ad3c107765fe751db644be2880f71060cdd041`; do not overwrite that checkpoint.
 
-## Download and clean first test
+## Download
 
-`resource_packs/PNXRTP-Luminara-Storybook-2.0-BEDROCK-1.26.60.mcpack`
+`resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack`
 
-SHA256 `2b1c99a02e4e1d1104f9ea28b0e6fe2ce1b5fe748deb5f659f70b43c1514776b`, 2,207,714 bytes. Header UUID `b7bcffc0-f5c1-4f5c-b3e6-fac3ff58d8eb`, version 2.0.0, minimum engine 1.20.0. Module UUID differs from header. All former pack UUIDs differ as well.
+SHA256 `3fa58ff1a2a625aceb69d1511dab8ef0e628e04db4b764cd7971ea0b018b8304`, 3,486,722 bytes. Same Storybook header UUID `b7bcffc0-f5c1-4f5c-b3e6-fac3ff58d8eb` with higher version 2.1.0, module version also 2.1.0. Minimum engine 1.20.0. Use only one Storybook version in the active server directory. Do not mix V2.0 and V2.1 or the three old overlays in the first clean test. Retain prior archives outside active resource_packs, never delete saves or owner-private Pastel. Restart server normally and accept updated pack. Verify actual version downloaded by client. If a stale server-resource cache is observed, remove the specific stale server pack through Minecraft's own storage settings and reconnect; do not delete worlds. The user already received V2.0 for testing; V2.1 is an independently frozen broader candidate, not an automatic server update.
 
-For one controlled comparison, stop the test server normally; retain the three old archives without modification in a backup folder **outside** the server's active resource_packs directory. Install this single archive in resource_packs (no nested archive, no behavior pack). Restart test server, accept the updated pack download on client, and inspect terrain/mobs. Existing world data can remain in place because this is client appearance only; never change world data for a texture test. If old global/client resources are independently activated, disable those for comparison. If a stale server-resource cache is observed, remove only the specific stale server pack through Minecraft's own storage settings and reconnect. Do not delete world saves. Actual pack negotiation/cache and Bedrock shader behavior remain client checks, not statically proved.
+## What's new since V2.0
 
-This single pack replaces 572 *selected* texture resources; uncovered resources are vanilla. It does not silently merge or redistribute the private PastelCuteWorld original. Optional later lower-priority private Pastel composition requires separately checking exact client pack ordering and duplicate same-stem PNG/TGA resolution. Don't enable the old three packs during clean first test.
+- 400 block variants (+54), 351 entity atlases (+180; individual variants/layers included), 97 inventory icons (+42), 850 regular ZIP entries. Exact diff: **276 new, 0 removed, 30 changed (manifest, 16 woven wool replacements, 13 creature sprites), 544 unchanged**. 118 native TGA bindings total.
+- Actual P121 test-package content audit: 607 TerraScript files and 544 distinct literal Minecraft identifiers across the TerraScript/YAML pack; see `release/r16_material_literal_audit.tsv`. These are reference counts, not generated-world occupancy. It informed the high-priority new architecture materials: pale moss/hanging moss/carpet side, quartz bricks, smooth basalt, copper patina series, gold and iron, glowstone, sea lantern, lantern/soul lantern, magma, bookshelf/occupied+empty shelves, bone, all 16 woven wools, pink petal groups, mushrooms, wrought bars, obsidian/crying obsidian, gilded stone, bamboo and kelp. All selected bindings are actual 1.26.60 paths. No vanilla model/terrain atlas override is added.
+- Modern exact adult pig.v3/cow.v2,cow.warm,cow.cold/rabbit.v2/chicken.cold UVs. Farm and wild variants, horse v1/v2 with distinct coats (base equipment UV kept transparent), donkey, mule, skeletal/zombie horses, fox sleep poses, sheep fleece, turtle, parrot, sea creatures, glow squid, allay, bat, camel, llama, happy ghast, armadillo, sniffer, nautilus/zombie, camel husk. Neutral dye-mask on tame cats/wolves (adult 4 / baby 1 base alpha, collar 255), sheep adult/baby alpha classes, glow squid native 90. No copied source raster masks.
+- Regional villager and zombie villager robes, separate profession overlays with distinctive embroidered symbols, proper ordinary/animated vanilla geometry and texture dimensions; profession-specific hats (only mapped regions, faces unobscured), native TGA masks as applicable. Existing level badges/default overlays may remain vanilla. No new gameplay mechanics.
+- New armored item icons, codex/paper/maps, echo shard, coal, dye, spyglass, totem, lamps, nuggets. Dyeable leather item TGA icons keep neutral dye regions alpha255 and intrinsic leather trim alpha3; chestplate native grayscale PNG retained as dyeable base. Actual armor meshes/materials still vanilla.
 
-## Why the old visuals were unchanged
+## Evidence & limits
 
-Input inspection (all exact immutable):
-- PastelCuteWorld: 3,087 archive entries; 1,269 block PNGs, 716 entity PNGs, etc. Its own manifest describes vanilla UV recoloring. No atlas mappings. Critically, regular/tree carried foliage and grass-side in Bedrock use TGA, not just the opaque PNG variant. The user seeing vanilla leaves is consistent with the missing TGA resources.
-- Luminara Atelier: 73 block PNGs, no entity remaps; Hearthglass: 4 block PNGs, all overlap Luminara. No terrain/item atlas mappings in any of these. Multiple candidate masters permit overlapping replacements and old flat textures.
-- Official Bedrock 1.26.60.5 references specify TGA for drowned, spider/cave spider, enderman, blaze, phantom, magma cube, dragon, etc.; the old PNG-only Pastel source omitted these.
+- Exact target reference: [Mojang bedrock-samples v1.26.60.5](https://github.com/Mojang/bedrock-samples/tree/15701fa9c13923f12662984c32c124327e40e3d3). Terrain atlas blob 4cd6771474fd7c2d6a22cb0eaea5878e7363a194, item atlas blob df5ce661c9d8f20da62f7486712e574b1af95dc1. Lantern-carried item paths verified via terrain atlas mapping. All **276 added physical names/extensions** fetched and pinned against target (including corrected leather TGA paths), and **96 used UV reference model files** fetched from target and matched exact local source references; see the two binding TSVs. Numeric UV layout contracts only, no vendor source model file or third-party bitmap copied.
+- ZIP assets 850 unique/safe/regular/CRC-clean. No same-stem PNG/TGA duplication. Deterministic independent rebuild produced identical archive and metadata. Exact source asset paths, atlas proportions, native TGA tint/emissive classes, opaque/transparent leaves, 16 terrain wrap seams, 3-frame lantern/magma and 5-frame sea-lantern animations, original aquatic frame counts validated. Actual 3×3/UV asset previews are not game screenshots.
+- Decoded RGBA amount ~68.7 MiB before mipmaps; compressed size ~3.49 MB. Actual GPU/RAM/FPS depends on client loading; unmeasured.
+- V2.0 source and the three original packs remain byte-for-byte unchanged. No server, engine, Terra, content-pack or user-world changes. No private Pastel raster copied/published.
+- Native Bedrock client verification still required for actual material/tint/dye/emissive layers, animation, item icons, server pack negotiation/cache, visual quality at normal distance, and FPS. Selected-resource scope; not every vanilla resource. Complex tropical-fish dye patterns, specialized sulfur-cube behavior/effect layers, some equipment/decor overlays and miscellaneous mobs/items remain default until correct contracts verified. A static pass isn't a promise that every shader behaves identically on every client.
 
-The new single master includes 346 block variants, 171 entity atlas textures (variants included), and 55 item icons, native 43 TGA paths. 64px ordinary terrain, 32px aquatic flipbook cells retaining original frame counts, 2–4× character UV resolution (dragon uses native 256). New original pixel illustrations, periodic terrain grains/strata/pebbles, carved materials, distinct tree foliage silhouettes, tinted and opaque leaf variants, rich grasses, flowers, coral, woods, ores, mob faces with outfit/markings, and loot icons. No additional mesh, material or entity geometry definitions.
+## Reproduce
 
-## Verification
-
-- Exact target reference: [Mojang bedrock-samples v1.26.60.5](https://github.com/Mojang/bedrock-samples/tree/15701fa9c13923f12662984c32c124327e40e3d3). Terraform/Bedrock path contract checked with the target terrain atlas blob 4cd6771474fd7c2d6a22cb0eaea5878e7363a194 and item atlas blob df5ce661c9d8f20da62f7486712e574b1af95dc1. All selected terrain, item, and entity paths verified; all selected physical file extensions checked. 58 UV source-reference model files (including inherited/armor definitions) were byte-identical between initial 1.26.70.3 sample and exact 1.26.60.5. Removed two out-of-target calcite pillar paths.
-- All 574 ZIP entries unique/safe/regular/CRC-clean. No duplicated same-stem PNG/TGA. Both UUIDs distinct and stable; manifest validated.
-- Authored packed texture tests: exact target path allowlist, native TGA bindings/grass tint-mask/neutral foliage tint, transparent vs opaque leaf coverage, known emissive alpha classes, original flipbook frame counts, all UV dimensions/proportions in bounds, palettes greater than four.
-- 16 representative terrain types checked 3×3 repeat and wrap/internal adjacent edge RGB delta; actual previews derived from final asset bytes. These are asset-level previews, *not* fabricated game screenshots.
-- Built twice independently, ZIP and metadata byte-identical. Approx 31.6 MiB decoded RGBA textures before mipmaps; actual mobile performance unmeasured.
-
-## Rebuild
-
-Python with Pillow and NumPy. No third-party bitmap sources required.
+Python + Pillow + NumPy; no bitmap source inputs required.
 
 ```sh
-python src/build_pack.py build/fresh resource_packs/PNXRTP-Luminara-Storybook-2.0-BEDROCK-1.26.60.mcpack build/assets.json
-python src/validate_pack.py resource_packs/PNXRTP-Luminara-Storybook-2.0-BEDROCK-1.26.60.mcpack build/assets.json build/validation.json
+python src/build_pack.py build/fresh resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack build/assets.json
+python src/validate_pack.py resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack build/assets.json build/validation.json
+python src/preview_v21.py resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack build/assets.json build/previews
 ```
 
-Generate in new output directory; build does not overwrite existing output directory. Original illustrative raster artwork generated entirely from local deterministic code; no source Pastel or Mojang image bytes distributed. UV layout data captures numeric mapping contracts from public game model references, not model assets. Minecraft sample files themselves remain subject to Mojang's EULA; none included. Preserve all applicable project and game license conditions.
-
-## Remaining visual gates
-
-Native real-client test required to judge actual terrain tints, alpha/emissive material appearance (esp. TGA creatures), animation, layers, texture cache, visual quality at normal distance, and FPS. Some uncovered adults with unconfirmed modern model variants (e.g. cow/pig/rabbit, sheep), several decorative entities, and vanilla effect overlay layers stay default rather than guessing UVs. No false claim of changing every one of the ~3000 vanilla textures. Broader artistic pass should use the user's new actual screenshots and explicit priorities. Original private PastelCuteWorld preserved SHA256 8a744ea9fd8c403e52be7fcd4457d2b7e593cf606083b10548d49fb5891910b4; old Luminara 123be282ee002af3fe758fc3e4a650a60ab474a0e5ad5963a617189f0d79be61 and Hearthglass 418084fc25c1df2b3f55f2f834aa4a171ad653d26a2ac88973c691a6d2944f23 unchanged.
+All art authored in deterministic local code with texture coordinate facts from the exact game sample reference. Minecraft reference files remain licensed under Mojang's EULA; no such vendor file included. Preserve all applicable project and game license conditions when distributing original pack.

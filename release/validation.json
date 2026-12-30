@@ -8,20 +8,244 @@
     "textures/blocks/kelp_d.tga": 20,
     "textures/blocks/kelp_top.tga": 20,
     "textures/blocks/kelp_top_bulb.tga": 20,
+    "textures/blocks/lantern.png": 3,
+    "textures/blocks/magma.png": 3,
     "textures/blocks/prismarine_rough.png": 4,
+    "textures/blocks/sea_lantern.png": 5,
     "textures/blocks/seagrass.png": 18,
     "textures/blocks/seagrass_doubletall_bottom_a.tga": 19,
     "textures/blocks/seagrass_doubletall_bottom_b.tga": 19,
     "textures/blocks/seagrass_doubletall_top_a.tga": 19,
-    "textures/blocks/seagrass_doubletall_top_b.tga": 19
+    "textures/blocks/seagrass_doubletall_top_b.tga": 19,
+    "textures/blocks/soul_lantern.png": 3
   },
-  "archive": "PNXRTP-Luminara-Storybook-2.0-BEDROCK-1.26.60.mcpack",
-  "block_variants": 346,
-  "bytes": 2207714,
-  "decoded_rgba_bytes_without_mips": 33157120,
-  "entity_atlases": 171,
-  "files": 574,
-  "item_icons": 55,
+  "archive": "PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack",
+  "block_variants": 400,
+  "bytes": 3486722,
+  "decoded_rgba_bytes_without_mips": 72003584,
+  "dye_and_emissive_masks": {
+    "textures/entity/cat/allblackcat_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/allblackcat_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/britishshorthair_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/britishshorthair_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/calico_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/calico_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/jellie_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/jellie_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/persian_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/persian_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/ragdoll_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/ragdoll_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/redtabby_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/redtabby_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/siamese_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/siamesecat_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/tabby_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/tabby_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/tuxedo_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/tuxedo_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/cat/white_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/cat/white_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/glow_squid/glow_squid.tga": [
+      0,
+      90
+    ],
+    "textures/entity/glow_squid/glow_squid_baby.tga": [
+      0,
+      90
+    ],
+    "textures/entity/sheep/sheep.tga": [
+      0,
+      3,
+      255
+    ],
+    "textures/entity/sheep/sheep_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_ashen_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_ashen_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_black_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_black_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_chestnut_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_chestnut_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_rusty_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_rusty_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_snowy_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_snowy_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_spotted_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_spotted_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_striped_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_striped_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_tame_baby.tga": [
+      0,
+      1,
+      255
+    ],
+    "textures/entity/wolf/wolf_woods_tame.tga": [
+      0,
+      4,
+      255
+    ],
+    "textures/entity/wolf/wolf_woods_tame_baby.tga": [
+      0,
+      1,
+      255
+    ]
+  },
+  "entity_atlases": 351,
+  "files": 850,
+  "item_icons": 97,
   "leaves_variants": {
     "textures/blocks/azalea_leaves.png": 0.6919,
     "textures/blocks/azalea_leaves_flowers.png": 0.7268,
@@ -60,9 +284,9 @@
     "textures/blocks/yellow_poplar_leaves_opaque.png": 1.0
   },
   "manifest_crc_safe": true,
-  "native_tga_bindings": 43,
+  "native_tga_bindings": 118,
   "scope": "static only; native Bedrock shader, appearance, stack/cache, mobile performance and actual client are open",
-  "sha256": "2b1c99a02e4e1d1104f9ea28b0e6fe2ce1b5fe748deb5f659f70b43c1514776b",
+  "sha256": "3fa58ff1a2a625aceb69d1511dab8ef0e628e04db4b764cd7971ea0b018b8304",
   "terrain_seams": {
     "calcite": {
       "edge_delta": [

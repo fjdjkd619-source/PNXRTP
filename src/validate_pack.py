@@ -48,11 +48,23 @@ with zipfile.ZipFile(p) as z:
  a=np.asarray(images['textures/blocks/grass_top.png']);assert np.all(a[:,:,0]==a[:,:,1]) and np.all(a[:,:,1]==a[:,:,2])
  for n,values in {'textures/entity/spider/spider.tga':{3,255},'textures/entity/spider/cave_spider.tga':{3,255},'textures/entity/enderman/enderman.tga':{3,255},'textures/entity/blaze.tga':{90},'textures/entity/slime/magmacube_v2.tga':{29,126},'textures/entity/zombie/drowned.tga':{252,208}}.items():
   assert values.issubset(set(np.unique(np.asarray(images[n])[:,:,3]))),n
+ dye_masks={}
+ for n,im in images.items():
+  if n.endswith('.tga') and '/cat/' in n or n.endswith('.tga') and '/wolf/' in n:
+   a=np.asarray(im);cl=set(np.unique(a[:,:,3]));base=1 if 'baby' in n else 4
+   assert {0,base,255}.issubset(cl),(n,cl)
+   tint=a[:,:,3]==255;assert np.all(a[:,:,0][tint]==a[:,:,1][tint]) and np.all(a[:,:,1][tint]==a[:,:,2][tint]),n
+   dye_masks[n]=sorted(map(int,cl))
+ for n,base in [('textures/entity/sheep/sheep.tga',3),('textures/entity/sheep/sheep_baby.tga',1),('textures/entity/glow_squid/glow_squid.tga',90),('textures/entity/glow_squid/glow_squid_baby.tga',90)]:
+  assert n in images;cl=set(np.unique(np.asarray(images[n])[:,:,3]));assert {0,base}.issubset(cl),(n,cl);dye_masks[n]=sorted(map(int,cl))
+ for k in ('leather_helmet','leather_boots','leather_leggings'):
+  n='textures/items/'+k+'.tga';a=np.asarray(images[n]);assert {0,3,255}.issubset(set(np.unique(a[:,:,3]))),n
+  tint=a[:,:,3]==255;assert np.all(a[:,:,0][tint]==a[:,:,1][tint]) and np.all(a[:,:,1][tint]==a[:,:,2][tint]),n
  animations={}
  for n,im in images.items():
   if not n.startswith('textures/blocks/') or im.height==im.width:continue
   frames=im.height//im.width;assert im.height%im.width==0
-  exp=4 if 'prismarine_rough' in n else 20 if 'kelp_' in n else 19 if 'doubletall' in n else 18 if 'seagrass' in n else 0
+  exp=5 if 'sea_lantern' in n else 3 if n.endswith(('lantern.png','magma.png')) else 4 if 'prismarine_rough' in n else 20 if 'kelp_' in n else 19 if 'doubletall' in n else 18 if 'seagrass' in n else 0
   assert frames==exp,n;animations[n]=frames
  # Wrap-edge adjacent color delta vs internal. Architectural mortar is an intentional edge; terrain requires tame seams.
  seams={}
@@ -63,6 +75,6 @@ with zipfile.ZipFile(p) as z:
   scores=[round(a/max(b,1e-6),3) for a,b in zip(xy,inner)]
   assert max(scores)<2.7,(k,scores)
   seams[k]={'edge_delta':xy,'internal_delta':inner,'ratios':scores}
- result={'archive':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'files':len(names),'block_variants':len(md['terrain']),'entity_atlases':len(md['entity']),'item_icons':len(md['items']),'decoded_rgba_bytes_without_mips':decoded,'native_tga_bindings':len([n for n in inventory if n.endswith('.tga')]),'leaves_variants':leaves,'animated_frames':animations,'terrain_seams':seams,'all_texture_paths_unique':True,'uv_atlas_proportions_valid':True,'manifest_crc_safe':True,'all_asset_palettes_gt4':True,'scope':'static only; native Bedrock shader, appearance, stack/cache, mobile performance and actual client are open'}
+ result={'archive':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'files':len(names),'block_variants':len(md['terrain']),'entity_atlases':len(md['entity']),'item_icons':len(md['items']),'decoded_rgba_bytes_without_mips':decoded,'native_tga_bindings':len([n for n in inventory if n.endswith('.tga')]),'leaves_variants':leaves,'animated_frames':animations,'dye_and_emissive_masks':dye_masks,'terrain_seams':seams,'all_texture_paths_unique':True,'uv_atlas_proportions_valid':True,'manifest_crc_safe':True,'all_asset_palettes_gt4':True,'scope':'static only; native Bedrock shader, appearance, stack/cache, mobile performance and actual client are open'}
 Path(sys.argv[3]).write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
 print(json.dumps({k:v for k,v in result.items() if not isinstance(v,dict)},indent=2))

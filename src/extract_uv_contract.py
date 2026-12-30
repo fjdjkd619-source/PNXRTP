@@ -9,8 +9,16 @@ def read(p):
 def contract(root):
  out={}
  for p in root.glob('*.json'):
-  g=read(p);desc=g['description'];w,h=desc['texture_width'],desc['texture_height']
+  g=read(p);desc=g['description'];w,h=desc.get('texture_width'),desc.get('texture_height')
   bones=g['bones']
+  if p.stem=='pufferfish':
+   j=json.loads(p.read_text());bones=[dict(b,name=b['name']) for k,v in j.items() if isinstance(v,dict) and k.startswith('geometry.') for b in v['bones']];desc['identifier']='geometry.pufferfish.small/mid/large.v1.8 (shared atlas)'
+  if p.stem=='sheep':
+   # Legacy inherited 64x64 atlas (confirmed actual native sheep.tga size).
+   j=json.loads(p.read_text());w=h=64
+   bones=[dict(b,name='sheared_'+b['name']) for b in j['geometry.sheep.sheared.v1.8']['bones']]+[dict(b,name='wool_'+b['name']) for b in j['geometry.sheep.v1.8:geometry.sheep.sheared.v1.8']['bones']]
+   desc['identifier']='geometry.sheep.v1.8 + geometry.sheep.sheared.v1.8'
+  if p.stem=='villager_v2':w=h=64 # target native villager2/villager.png atlas dimensions
   if p.stem=='witch':
    inherited=read(root/'villager.json')['bones']; replaced={b['name']:b for b in bones}
    bones=[replaced.pop(b['name'],b) for b in inherited]+list(replaced.values())

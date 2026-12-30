@@ -10,10 +10,17 @@ def paint(name,variant,base,secondary,mark,model,ext):
  for bone,idx,side,u,v,x,y in layout[model]['faces']:
   w=(x-u)*scale;h=(y-v)*scale;b=bone.lower()
   if not w or not h:continue
+  # The pig's inflated body shell is used only for the cold variant; other variants are flat fur.
+  if model=='pig.v3' and b=='body' and idx==0 and 'cold' not in variant:continue
   r=random.Random(int.from_bytes(hashlib.sha256((variant+bone+str(idx)+side).encode()).digest()[:8],'big'));head=('head' in b or b in ('face','bone'))
-  col=base; alpha=255
+  col=base; alpha=(1 if model.startswith('baby_') else 4) if ext=='.tga' and name in ('cat','wolf') and 'tame' in variant else 255
   if any(t in b for t in ('wing','fin','frill','gill','ear','horn','tail')):col=secondary
   if 'nose' in b or 'muzzle' in b or 'snout' in b or 'beak' in b:col=mark
+  if name=='pig' and head and idx==1:col=mark
+  if name=='cow' and head and idx>0:col=secondary if idx not in (1,5) else mark
+  if name=='cow' and b=='body' and idx==1 and model!='cow.cold':col=mark
+  if name=='chicken' and 'comb' in b:col=mark
+  if name=='chicken' and 'beak' in b:col=c('d9af75')
   if 'wing' in b and name=='bee':col=c('dae7e8');alpha=145
   if 'wing' in b and name=='vex':col=c('c9cce6');alpha=175
   lum={'up':9,'north':3,'down':-11,'south':-5,'east':-8,'west':-3}.get(side,0)
@@ -26,7 +33,7 @@ def paint(name,variant,base,secondary,mark,model,ext):
   def line(pts,co,width=1,a=alpha):d.line([(round(x*w),round(y*h)) for x,y in pts],fill=(*co,a),width=max(1,width))
   for i in range(max(2,w*h//125)):
    q,r0=r.randrange(w),r.randrange(h);d.line([(q,r0),(q+max(1,w//20),r0+1)],fill=(*shade(col,lum+r.choice([-9,10,14])),alpha),width=1)
-  if head and side=='north' or (name=='bee' and 'body' in b and side=='north') or (name=='frog' and 'body' in b and side=='north'):
+  if head and side=='north' and not(name in ('pig','cow','chicken') and idx>0) or (name=='bee' and 'body' in b and side=='north') or (name=='frog' and 'body' in b and side=='north'):
    # Distinct recognizable facial masks and eye colors.
    eyes=c('53586f') if 'angry' not in variant else c('b65e76')
    if name=='fox':eyes=c('705267')
@@ -52,6 +59,9 @@ def paint(name,variant,base,secondary,mark,model,ext):
     line([(.18,.75),(.38,.84),(.62,.84),(.82,.75)],shade(base,-20),max(1,h//11));rect(.32,.72,.40,.82,c('d6d3e2'));rect(.60,.72,.68,.82,c('d6d3e2'))
     line([(.1,.12),(.25,.03),(.42,.12)],secondary,max(1,h//14));line([(.58,.12),(.75,.03),(.9,.12)],secondary,max(1,h//14))
    else:line([(.34,.77),(.44,.83),(.56,.83),(.66,.77)],eyes,max(1,h//20))
+   if 'sleep' in variant:
+    rect(.06,eye_y,.94,eye_y+.27,base)
+    for x0 in (.10,.64):line([(x0,eye_y+.13),(x0+.12,eye_y+.19),(x0+.26,eye_y+.13)],eyes,max(1,h//15))
    if 'angry' in variant or 'charging' in variant:
     line([(.10,.13),(.36,.30)],shade(eyes,-15),max(1,h//12));line([(.64,.30),(.90,.13)],shade(eyes,-15),max(1,h//12))
   elif name=='bee':
@@ -73,7 +83,14 @@ def paint(name,variant,base,secondary,mark,model,ext):
    else:
     for q in (.15,.45,.75):ell(q,.2,q+.08,.32,secondary)
   elif name in ('cat','wolf','fox','rabbit','goat','pig','cow'):
-   if 'ear' in b:ell(.20,.15,.80,.85,mark)
+   if head and idx>0 and name in ('pig','cow'):
+    if side=='north':
+     # Muzzle gets its own paired nostrils, not a second set of eyes.
+     ell(.15,.23,.39,.66,shade(mark,-30));ell(.61,.23,.85,.66,shade(mark,-30));line([(.10,.12),(.90,.12)],shade(mark,22),1)
+   elif name=='pig' and model=='pig.v3' and b=='body' and idx==0:
+    for q in range(max(4,w*h//70)):
+     xx=r.uniform(0,.95);yy=r.uniform(0,.92);line([(xx,yy),(xx+.03,yy+.06),(xx+.06,yy+.02)],shade(base,r.choice([-14,12,23])),1)
+   elif 'ear' in b:ell(.20,.15,.80,.85,mark)
    elif 'tail' in b:rect(.05,.65,.95,.99,secondary)
    elif 'leg' in b or 'paw' in b:rect(0,.70,1,1,secondary);rect(.20,.88,.40,.97,mark);rect(.60,.88,.80,.97,mark)
    else:
@@ -84,7 +101,22 @@ def paint(name,variant,base,secondary,mark,model,ext):
       x0=r.uniform(0,.8);y0=r.uniform(0,.8);ell(x0,y0,x0+.20,y0+.17,mark)
     else:
      line([(.08,.14),(.30,.22),(.55,.17),(.73,.24),(.90,.18)],shade(col,13),1)
-   if 'tame' in variant and ('neck' in b or 'body' in b) and side!='up':rect(.02,.04,.98,.12,c('c79bb6'))
+   if 'tame' in variant and ext=='.tga':
+    # Native collar tint mask is 255, adult base material class 4, baby class 1.
+    collar=None
+    if model=='cat' and b=='body':
+     collar={'east':(.00,0,.67,.063),'west':(.33,0,1,.063),'south':(0,0,1,.063),'up':(0,.50,1,.67)}.get(side)
+    if model=='baby_cat' and b=='belly':
+     collar={'east':(.72,.04,.95,.90),'west':(.05,.04,.27,.90),'north':(0,.66,1,1),'up':(0,.71,1,.86)}.get(side)
+    if model=='wolf' and b=='upperbody':
+     collar={'east':(0,0,1,.17),'north':(0,0,1,.17),'west':(0,0,1,.17),'south':(0,0,1,.17),'up':(.18,.16,.82,.39)}.get(side)
+    if model=='baby_wolf' and b=='body':
+     collar={'east':(.65,.05,.97,.94),'west':(.03,.05,.35,.94),'north':(0,.75,1,1),'up':(0,.625,1,.75)}.get(side)
+    if collar:
+     rect(*collar,c('d1d1d1'),255)
+     x0,y0,x1,y1=collar
+     if x1-x0>y1-y0:line([(x0,y0),(x1,y0)],c('e9e9e9'),1,255)
+     else:line([(x0,y0),(x0,y1)],c('e9e9e9'),1,255)
   elif name=='frog':
    for i in range(6):
     x0=r.uniform(0,.8);y0=r.uniform(0,.8);ell(x0,y0,x0+.08,y0+.10,secondary)
@@ -104,16 +136,18 @@ def make_animals(out,allowed,paths):
  'rabbit':{'brown':('b99b87','e0c8b2','997f85'),'white':('e7ded7','eee5df','bba1ac'),'black':('737387','9493a5','a187a1'),'white_splotched':('ded5cb','efe4da','a497a1'),'gold':('d7b78a','eddbb6','b99386'),'salt':('b1b2c0','d4d0d5','8d8ca1'),'toast':('b59c92','dfc6b7','9b8385')}}
  for species,entries in paths.items():
   for path0 in entries:
-   path=path0+'.png'
+   ext='.tga' if path0+'.tga' in allowed else '.png';path=path0+ext
    if path not in allowed:continue
-   n=path0.split('/')[-1];variant=n;baby='baby' in n;model=('baby_' if baby else '')+species
+   n=path0.split('/')[-1]
+   if 'saddle' in n:continue
+   variant=n;baby='baby' in n;model=('baby_' if baby else '')+species
    if model not in layout:continue
    if species in pals:
     key=n
     for suffix in ('_tame_baby','_angry_baby','_tame','_angry','_baby'):key=key.replace(suffix,'')
     key=key.removeprefix(species+'_')
     if species=='wolf' and key=='wolf':key='default'
-    if species=='rabbit' and not baby:continue # v2 adult UV not verified; baby verified
+    if species=='rabbit' and not baby:model='rabbit.v2'
     v=pals[species].get(key)
     if not v:continue
    elif species=='bee':v=('e3c28d','e9d9b8','967b85')
@@ -121,18 +155,22 @@ def make_animals(out,allowed,paths):
    elif species=='frog':v=('9fbd9e','c6d6ad','8da1a1') if 'temperate' in n else (('d0c7ae','e9dbc6','b8a8b4') if 'warm' in n else ('99b3bd','c5d6d7','a9a3c5'))
    elif species=='goat':v=('ddd2c0','eee2d4','b29f9c')
    elif species=='chicken':
-    if 'cold' in n and not baby:continue
-    v=('e4d8c8','e9dfcf','c3a492') if 'warm' not in n else ('c9ab91','e5c4aa','b98a8c')
+    if 'cold' in n and not baby:model='chicken.cold'
+    v=('d9d4db','eee3dc','b7a3b8') if 'cold' in n else (('e4d8c8','e9dfcf','c3a492') if 'warm' not in n else ('c9ab91','e5c4aa','b98a8c'))
    elif species=='pig':
-    if not baby:continue
-    v=('d9b0ba','eac5ca','c98fa5')
+    if not baby:model='pig.v3'
+    if 'cold' in n:v=('d7c4c0','e8d8d1','bd99ab')
+    elif 'warm' in n:v=('c8a08b','e0bfa5','b78d88')
+    else:v=('d9b0ba','eac5ca','c98fa5')
    elif species=='cow':
-    if not baby:continue
-    v=('b6a094','e2cfc0','97828b')
+    if not baby:model='cow.cold' if 'cold' in n else ('cow.warm' if 'warm' in n else 'cow.v2')
+    if 'cold' in n:v=('d5b9ab','efd7c4','a68d98')
+    elif 'warm' in n:v=('c6a083','e0bfa4','946f79')
+    else:v=('b6a094','e2cfc0','97828b')
    elif species=='vex':v=('b7bddc','c9d4e5','a59bc9')
    else:continue
-   im=paint(species,variant,*v,model,'.png')
-   p=out/path;p.parent.mkdir(parents=True,exist_ok=True);im.save(p);result[path]={'size':list(im.size),'model':layout[model]['geometry'],'layout':model,'faces':len(layout[model]['faces'])}
+   im=paint(species,variant,*v,model,ext)
+   p=out/path;p.parent.mkdir(parents=True,exist_ok=True);im.save(p,format='TGA' if ext=='.tga' else 'PNG');result[path]={'size':list(im.size),'model':layout[model]['geometry'],'layout':model,'faces':len(layout[model]['faces'])}
  # Confirmed special enemies including original native TGA dragon.
  for name,model,k,ext in [('hoglin','baby_hoglin','hoglin/hoglin_baby','.png'),('zoglin','hoglin','zoglin/zoglin','.png'),('zoglin','baby_hoglin','zoglin/zoglin_baby','.png')]:
   path='textures/entity/'+k+ext
@@ -141,4 +179,28 @@ def make_animals(out,allowed,paths):
  for path,ext in [('textures/entity/dragon/dragon','.tga'),('textures/entity/dragon/dragon_exploding','.png')]:
   if path+ext not in allowed:continue
   im=paint('dragon',path,'6b6185','b7a2d0','9c83b3','ender_dragon',ext);p=out/(path+ext);p.parent.mkdir(parents=True,exist_ok=True);im.save(p,format='TGA' if ext=='.tga' else 'PNG');result[path+ext]={'size':list(im.size),'model':layout['ender_dragon']['geometry'],'layout':'ender_dragon','faces':len(layout['ender_dragon']['faces'])}
+ # Sheep has a native TGA dye-mask material. Use neutral wool and intrinsic skin with target semantic alpha.
+ for baby,k in [(False,'sheep/sheep'),(True,'sheep/sheep_baby')]:
+  path='textures/entity/'+k+'.tga'
+  if path not in allowed:continue
+  model='baby_sheep' if baby else 'sheep';spec=layout[model];W,H=map(int,spec['size']);scale=4;im=Image.new('RGBA',(W*scale,H*scale));base=c('d9c8b7');mask=1 if baby else 3
+  for bone,idx,side,u,v,x,y in spec['faces']:
+   w=(x-u)*scale;h=(y-v)*scale;b=bone.lower();head='head' in b;wool='wool_' in b
+   f=Image.new('RGBA',(w,h),(*base,mask));d=ImageDraw.Draw(f)
+   r=random.Random(int.from_bytes(hashlib.sha256((bone+side).encode()).digest()[:8],'big'))
+   if wool or (baby and 'body' in b):
+    f=Image.new('RGBA',(w,h),(219,219,219,255));d=ImageDraw.Draw(f)
+    for q in range(max(3,w*h//32)):
+     xx=r.randrange(w);yy=r.randrange(h);rad=r.randrange(2,max(3,min(w,h)//5));v0=r.randrange(191,224);d.arc((xx-rad,yy-rad,xx+rad,yy+rad),0,330,fill=(v0,v0,v0,255),width=2);d.arc((xx-rad-1,yy-rad-1,xx+rad-1,yy+rad-1),190,310,fill=(235,235,235,255),width=1)
+   else:
+    # neutral fleece tufts on visible sheared/baby skin, preserving color-mask classes
+    for q in range(max(2,w*h//50)):
+     xx=r.randrange(w);yy=r.randrange(h);v0=r.randrange(195,225);d.ellipse((xx,yy,xx+2,yy+2),fill=(v0,v0,v0,255))
+    if head and side=='north':
+     d.rectangle((int(w*.18),int(h*.30),int(w*.82),int(h*.79)),fill=(*base,mask))
+     for z in (.24,.65):
+      xx=int(w*z);yy=int(h*.41);d.ellipse((xx,yy,xx+max(2,w//7),yy+max(2,h//6)),fill=(*c('655a76'),mask));d.point((xx+1,yy+1),fill=(*c('f9eee2'),mask))
+     d.ellipse((int(w*.39),int(h*.63),int(w*.61),int(h*.80)),fill=(*c('c894a5'),mask));d.line([(int(w*.44),int(h*.80)),(int(w*.55),int(h*.84))],fill=(*c('8c6e83'),mask),width=1)
+   im.paste(f,(u*scale,v*scale))
+  p=out/path;p.parent.mkdir(parents=True,exist_ok=True);im.save(p,format='TGA');result[path]={'size':list(im.size),'model':spec['geometry'],'layout':model,'faces':len(spec['faces'])}
  return result

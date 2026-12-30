@@ -1,5 +1,32 @@
 {
   "entity": {
+    "textures/entity/allay/allay.png": {
+      "faces": 32,
+      "layout": "allay",
+      "model": "geometry.allay",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/armadillo.png": {
+      "faces": 58,
+      "layout": "armadillo",
+      "model": "geometry.armadillo",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/armadillo/armadillo_baby.png": {
+      "faces": 56,
+      "layout": "baby_armadillo",
+      "model": "geometry.armadillo.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/axolotl/axolotl_blue.png": {
       "faces": 24,
       "layout": "axolotl",
@@ -85,6 +112,15 @@
       "faces": 28,
       "layout": "baby_axolotl",
       "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/bat_v2.png": {
+      "faces": 26,
+      "layout": "bat_v2",
+      "model": "geometry.bat_v2",
       "size": [
         128,
         128
@@ -180,6 +216,33 @@
         128
       ]
     },
+    "textures/entity/camel/camel.png": {
+      "faces": 114,
+      "layout": "camel",
+      "model": "geometry.camel",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/camel/camel_baby.png": {
+      "faces": 62,
+      "layout": "baby_camel",
+      "model": "geometry.camel.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/camel_husk/camel_husk.png": {
+      "faces": 114,
+      "layout": "camel_husk",
+      "model": "geometry.camel_husk",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/cat/allblackcat.png": {
       "faces": 54,
       "layout": "cat",
@@ -190,6 +253,24 @@
       ]
     },
     "textures/entity/cat/allblackcat_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/allblackcat_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/allblackcat_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_cat",
       "model": "geometry.cat.baby",
@@ -216,6 +297,24 @@
         128
       ]
     },
+    "textures/entity/cat/britishshorthair_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/britishshorthair_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/calico.png": {
       "faces": 54,
       "layout": "cat",
@@ -226,6 +325,24 @@
       ]
     },
     "textures/entity/cat/calico_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/calico_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/calico_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_cat",
       "model": "geometry.cat.baby",
@@ -252,6 +369,24 @@
         128
       ]
     },
+    "textures/entity/cat/jellie_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/jellie_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/persian.png": {
       "faces": 54,
       "layout": "cat",
@@ -262,6 +397,24 @@
       ]
     },
     "textures/entity/cat/persian_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/persian_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/persian_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_cat",
       "model": "geometry.cat.baby",
@@ -288,6 +441,24 @@
         128
       ]
     },
+    "textures/entity/cat/ragdoll_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/ragdoll_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/redtabby.png": {
       "faces": 54,
       "layout": "cat",
@@ -306,6 +477,24 @@
         128
       ]
     },
+    "textures/entity/cat/redtabby_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/redtabby_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/siamese_baby.png": {
       "faces": 60,
       "layout": "baby_cat",
@@ -315,7 +504,25 @@
         128
       ]
     },
+    "textures/entity/cat/siamese_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/siamesecat.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/siamesecat_tame.tga": {
       "faces": 54,
       "layout": "cat",
       "model": "geometry.cat",
@@ -342,6 +549,24 @@
         128
       ]
     },
+    "textures/entity/cat/tabby_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/tabby_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/cat/tuxedo.png": {
       "faces": 54,
       "layout": "cat",
@@ -352,6 +577,24 @@
       ]
     },
     "textures/entity/cat/tuxedo_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/tuxedo_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/tuxedo_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_cat",
       "model": "geometry.cat.baby",
@@ -378,10 +621,37 @@
         128
       ]
     },
+    "textures/entity/cat/white_tame.tga": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/white_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/chicken/chicken.png": {
       "faces": 36,
       "layout": "chicken",
       "model": "geometry.chicken.v1.12",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/chicken/chicken_cold.png": {
+      "faces": 44,
+      "layout": "chicken.cold",
+      "model": "geometry.chicken.cold",
       "size": [
         256,
         128
@@ -423,6 +693,24 @@
         64
       ]
     },
+    "textures/entity/cow/brown_mooshroom_v2.png": {
+      "faces": 36,
+      "layout": "mooshroom.v2",
+      "model": "geometry.mooshroom.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/cow_cold.png": {
+      "faces": 42,
+      "layout": "cow.cold",
+      "model": "geometry.cow.cold",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/cow/cow_cold_baby.png": {
       "faces": 54,
       "layout": "baby_cow",
@@ -441,10 +729,55 @@
         256
       ]
     },
+    "textures/entity/cow/cow_v2.png": {
+      "faces": 36,
+      "layout": "cow.v2",
+      "model": "geometry.cow.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/cow_warm.png": {
+      "faces": 42,
+      "layout": "cow.warm",
+      "model": "geometry.cow.warm",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/cow/cow_warm_baby.png": {
       "faces": 54,
       "layout": "baby_cow",
       "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/mooshroom_brown_baby.png": {
+      "faces": 54,
+      "layout": "baby_cow",
+      "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/mooshroom_red_baby.png": {
+      "faces": 54,
+      "layout": "baby_cow",
+      "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/mooshroom_v2.png": {
+      "faces": 36,
+      "layout": "mooshroom.v2",
+      "model": "geometry.mooshroom.v2",
       "size": [
         256,
         256
@@ -457,6 +790,24 @@
       "size": [
         256,
         128
+      ]
+    },
+    "textures/entity/dolphin.png": {
+      "faces": 48,
+      "layout": "dolphin",
+      "model": "geometry.dolphin",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/dolphin/dolphin_baby.png": {
+      "faces": 48,
+      "layout": "baby_dolphin",
+      "model": "geometry.dolphin.baby",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/dragon/dragon.tga": {
@@ -492,6 +843,33 @@
       "model": "geometry.endermite",
       "size": [
         256,
+        128
+      ]
+    },
+    "textures/entity/fish/cod.png": {
+      "faces": 36,
+      "layout": "cod",
+      "model": "geometry.cod",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/fish/pufferfish.png": {
+      "faces": 91,
+      "layout": "pufferfish",
+      "model": "geometry.pufferfish.small/mid/large.v1.8 (shared atlas)",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/fish/salmon.png": {
+      "faces": 28,
+      "layout": "salmon",
+      "model": "geometry.salmon",
+      "size": [
+        128,
         128
       ]
     },
@@ -594,6 +972,24 @@
         128
       ]
     },
+    "textures/entity/glow_squid/glow_squid.tga": {
+      "faces": 12,
+      "layout": "squid",
+      "model": "geometry.squid",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/glow_squid/glow_squid_baby.tga": {
+      "faces": 12,
+      "layout": "baby_squid",
+      "model": "geometry.squid.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/goat/goat.png": {
       "faces": 56,
       "layout": "goat",
@@ -630,6 +1026,24 @@
         256
       ]
     },
+    "textures/entity/happy_ghast/ghastling.png": {
+      "faces": 30,
+      "layout": "happy_ghast",
+      "model": "geometry.happy_ghast",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/happy_ghast/happy_ghast.png": {
+      "faces": 30,
+      "layout": "happy_ghast",
+      "model": "geometry.happy_ghast",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/hoglin/hoglin.png": {
       "faces": 56,
       "layout": "hoglin",
@@ -643,6 +1057,204 @@
       "faces": 62,
       "layout": "baby_hoglin",
       "model": "geometry.hoglin.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/donkey.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_black.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_brown.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_chestnut.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_creamy.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_darkbrown.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_gray.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_skeleton.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_white.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/horse_zombie.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse/mule.png": {
+      "faces": 208,
+      "layout": "horse_v1",
+      "model": "geometry.horse",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/donkey.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_black.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_brown.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_chestnut.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_creamy.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_darkbrown.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_gray.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_skeleton.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_white.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/horse_zombie.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/horse2/mule.png": {
+      "faces": 86,
+      "layout": "horse_v2",
+      "model": "geometry.horse.v2",
       "size": [
         256,
         256
@@ -666,10 +1278,181 @@
         256
       ]
     },
+    "textures/entity/llama/llama_brown.png": {
+      "faces": 42,
+      "layout": "llama",
+      "model": "geometry.llama.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/llama/llama_brown_baby.png": {
+      "faces": 54,
+      "layout": "baby_llama",
+      "model": "geometry.llama.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/llama/llama_creamy.png": {
+      "faces": 42,
+      "layout": "llama",
+      "model": "geometry.llama.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/llama/llama_creamy_baby.png": {
+      "faces": 54,
+      "layout": "baby_llama",
+      "model": "geometry.llama.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/llama/llama_gray.png": {
+      "faces": 42,
+      "layout": "llama",
+      "model": "geometry.llama.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/llama/llama_gray_baby.png": {
+      "faces": 54,
+      "layout": "baby_llama",
+      "model": "geometry.llama.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/llama/llama_white.png": {
+      "faces": 42,
+      "layout": "llama",
+      "model": "geometry.llama.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/llama/llama_white_baby.png": {
+      "faces": 54,
+      "layout": "baby_llama",
+      "model": "geometry.llama.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/llama/trader_llama_baby.png": {
+      "faces": 54,
+      "layout": "baby_llama",
+      "model": "geometry.llama.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/nautilus/nautilus.png": {
+      "faces": 40,
+      "layout": "nautilus",
+      "model": "geometry.nautilus",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/nautilus/nautilus_baby.png": {
+      "faces": 40,
+      "layout": "nautilus_baby",
+      "model": "geometry.nautilus.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/nautilus/zombie_nautilus.png": {
+      "faces": 40,
+      "layout": "nautilus",
+      "model": "geometry.nautilus",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/nautilus/zombie_nautilus_coral.png": {
+      "faces": 50,
+      "layout": "zombie_nautilus_coral",
+      "model": "geometry.zombie_nautilus_coral",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/parrot/parrot_blue.png": {
+      "faces": 50,
+      "layout": "parrot",
+      "model": "geometry.parrot",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/parrot/parrot_green.png": {
+      "faces": 50,
+      "layout": "parrot",
+      "model": "geometry.parrot",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/parrot/parrot_grey.png": {
+      "faces": 50,
+      "layout": "parrot",
+      "model": "geometry.parrot",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/parrot/parrot_red_blue.png": {
+      "faces": 50,
+      "layout": "parrot",
+      "model": "geometry.parrot",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/parrot/parrot_yellow_blue.png": {
+      "faces": 50,
+      "layout": "parrot",
+      "model": "geometry.parrot",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/phantom.tga": {
       "faces": 36,
       "layout": "phantom",
       "model": "geometry.phantom",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/pig/pig_cold.png": {
+      "faces": 30,
+      "layout": "pig.v3",
+      "model": "geometry.pig.v3",
       "size": [
         256,
         256
@@ -691,6 +1474,24 @@
       "size": [
         128,
         128
+      ]
+    },
+    "textures/entity/pig/pig_v3.png": {
+      "faces": 30,
+      "layout": "pig.v3",
+      "model": "geometry.pig.v3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/pig/pig_warm.png": {
+      "faces": 30,
+      "layout": "pig.v3",
+      "model": "geometry.pig.v3",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/pig/pig_warm_baby.png": {
@@ -756,6 +1557,15 @@
         256
       ]
     },
+    "textures/entity/rabbit/rabbit_black.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/rabbit/rabbit_black_baby.png": {
       "faces": 54,
       "layout": "baby_rabbit",
@@ -763,6 +1573,15 @@
       "size": [
         128,
         128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_brown.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/rabbit/rabbit_brown_baby.png": {
@@ -774,6 +1593,15 @@
         128
       ]
     },
+    "textures/entity/rabbit/rabbit_gold.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/rabbit/rabbit_gold_baby.png": {
       "faces": 54,
       "layout": "baby_rabbit",
@@ -781,6 +1609,15 @@
       "size": [
         128,
         128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_salt.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/rabbit/rabbit_salt_baby.png": {
@@ -792,6 +1629,15 @@
         128
       ]
     },
+    "textures/entity/rabbit/rabbit_toast.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/rabbit/rabbit_toast_baby.png": {
       "faces": 54,
       "layout": "baby_rabbit",
@@ -799,6 +1645,15 @@
       "size": [
         128,
         128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_white.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/rabbit/rabbit_white_baby.png": {
@@ -810,10 +1665,46 @@
         128
       ]
     },
+    "textures/entity/rabbit/rabbit_white_splotched.png": {
+      "faces": 54,
+      "layout": "rabbit.v2",
+      "model": "geometry.rabbit.v2",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/rabbit/rabbit_white_splotched_baby.png": {
       "faces": 54,
       "layout": "baby_rabbit",
       "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/sea_turtle.png": {
+      "faces": 48,
+      "layout": "turtle",
+      "model": "geometry.turtle",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/sheep/sheep.tga": {
+      "faces": 36,
+      "layout": "sheep",
+      "model": "geometry.sheep.v1.8 + geometry.sheep.sheared.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/sheep/sheep_baby.tga": {
+      "faces": 36,
+      "layout": "baby_sheep",
+      "model": "geometry.sheep.baby",
       "size": [
         128,
         128
@@ -1053,6 +1944,24 @@
         128
       ]
     },
+    "textures/entity/sniffer/sniffer.png": {
+      "faces": 81,
+      "layout": "sniffer",
+      "model": "geometry.sniffer",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "textures/entity/sniffer/snifflet.png": {
+      "faces": 82,
+      "layout": "snifflet",
+      "model": "geometry.sniffer.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/spider/cave_spider.tga": {
       "faces": 24,
       "layout": "spider",
@@ -1071,6 +1980,33 @@
         128
       ]
     },
+    "textures/entity/squid.png": {
+      "faces": 12,
+      "layout": "squid",
+      "model": "geometry.squid",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/squid/squid_baby.png": {
+      "faces": 12,
+      "layout": "baby_squid",
+      "model": "geometry.squid.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/turtle/sea_turtle_baby.png": {
+      "faces": 20,
+      "layout": "baby_turtle",
+      "model": "geometry.turtle.baby",
+      "size": [
+        64,
+        64
+      ]
+    },
     "textures/entity/vex/vex.png": {
       "faces": 32,
       "layout": "vex",
@@ -1087,6 +2023,276 @@
       "size": [
         128,
         128
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_desert.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_desert_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_jungle.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_jungle_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_plains.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_plains_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_savanna.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_savanna_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_snow.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_snow_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_swamp.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_swamp_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_taiga.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/biomes/biome_taiga_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/armorer.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/butcher.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/cartographer.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/cleric.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/farmer.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/fisherman.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/fletcher.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/leatherworker.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/librarian.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/nitwit.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/shepherd.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/stonemason.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/toolsmith.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/professions/weaponsmith.tga": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/villager.png": {
+      "faces": 54,
+      "layout": "villager_v2",
+      "model": "geometry.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/villager2/villager_baby.png": {
+      "faces": 66,
+      "layout": "baby_villager",
+      "model": "geometry.villager.baby",
+      "size": [
+        256,
+        256
       ]
     },
     "textures/entity/vindicator.png": {
@@ -1188,6 +2394,24 @@
         128
       ]
     },
+    "textures/entity/wolf/wolf_ashen_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_ashen_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/wolf/wolf_baby.png": {
       "faces": 60,
       "layout": "baby_wolf",
@@ -1233,6 +2457,24 @@
         128
       ]
     },
+    "textures/entity/wolf/wolf_black_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_black_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/wolf/wolf_chestnut.png": {
       "faces": 42,
       "layout": "wolf",
@@ -1261,6 +2503,24 @@
       ]
     },
     "textures/entity/wolf/wolf_chestnut_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_wolf",
       "model": "geometry.wolf.baby",
@@ -1305,6 +2565,24 @@
         128
       ]
     },
+    "textures/entity/wolf/wolf_rusty_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_rusty_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/wolf/wolf_snowy.png": {
       "faces": 42,
       "layout": "wolf",
@@ -1333,6 +2611,24 @@
       ]
     },
     "textures/entity/wolf/wolf_snowy_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_wolf",
       "model": "geometry.wolf.baby",
@@ -1377,6 +2673,24 @@
         128
       ]
     },
+    "textures/entity/wolf/wolf_spotted_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_spotted_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/wolf/wolf_striped.png": {
       "faces": 42,
       "layout": "wolf",
@@ -1413,6 +2727,42 @@
         128
       ]
     },
+    "textures/entity/wolf/wolf_striped_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_striped_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_tame_baby.tga": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
     "textures/entity/wolf/wolf_woods.png": {
       "faces": 42,
       "layout": "wolf",
@@ -1441,6 +2791,24 @@
       ]
     },
     "textures/entity/wolf/wolf_woods_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods_tame.tga": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods_tame_baby.tga": {
       "faces": 60,
       "layout": "baby_wolf",
       "model": "geometry.wolf.baby",
@@ -1521,6 +2889,258 @@
         256
       ]
     },
+    "textures/entity/zombie_villager2/biomes/biome-desert-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-jungle-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-plains-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-savanna-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-snow-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-swamp-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome-taiga-zombie.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_desert_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_jungle_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_plains_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_savanna_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_snow_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_swamp_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/biomes/biome_taiga_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/armorer.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/butcher.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/cartographer.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/cleric.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/farmer.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/fisherman.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/fletcher.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/leatherworker.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/librarian.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/nitwit.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/shepherd.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/stonemason.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/toolsmith.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/professions/weaponsmith.tga": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
     "textures/entity/zombie_villager2/zombie-villager.png": {
       "faces": 48,
       "layout": "zombie_villager_v2",
@@ -1581,7 +3201,39 @@
       64,
       64
     ],
+    "textures/items/chainmail_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/chainmail_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/chainmail_helmet.png": [
+      64,
+      64
+    ],
+    "textures/items/chainmail_leggings.png": [
+      64,
+      64
+    ],
+    "textures/items/coal.png": [
+      64,
+      64
+    ],
     "textures/items/copper_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_helmet.png": [
       64,
       64
     ],
@@ -1590,6 +3242,10 @@
       64
     ],
     "textures/items/copper_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_leggings.png": [
       64,
       64
     ],
@@ -1613,7 +3269,23 @@
       64,
       64
     ],
+    "textures/items/diamond_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_helmet.png": [
+      64,
+      64
+    ],
     "textures/items/diamond_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_leggings.png": [
       64,
       64
     ],
@@ -1629,6 +3301,18 @@
       64,
       64
     ],
+    "textures/items/dye_powder_blue.png": [
+      64,
+      64
+    ],
+    "textures/items/dye_powder_blue_new.png": [
+      64,
+      64
+    ],
+    "textures/items/echo_shard.png": [
+      64,
+      64
+    ],
     "textures/items/emerald.png": [
       64,
       64
@@ -1637,11 +3321,31 @@
       64,
       64
     ],
+    "textures/items/gold_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_helmet.png": [
+      64,
+      64
+    ],
     "textures/items/gold_hoe.png": [
       64,
       64
     ],
     "textures/items/gold_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_leggings.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_nugget.png": [
       64,
       64
     ],
@@ -1661,11 +3365,31 @@
       64,
       64
     ],
+    "textures/items/iron_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_helmet.png": [
+      64,
+      64
+    ],
     "textures/items/iron_hoe.png": [
       64,
       64
     ],
     "textures/items/iron_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_leggings.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_nugget.png": [
       64,
       64
     ],
@@ -1681,7 +3405,47 @@
       64,
       64
     ],
+    "textures/items/lantern.png": [
+      64,
+      64
+    ],
+    "textures/items/leather_boots.tga": [
+      64,
+      64
+    ],
+    "textures/items/leather_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/leather_helmet.tga": [
+      64,
+      64
+    ],
+    "textures/items/leather_leggings.tga": [
+      64,
+      64
+    ],
+    "textures/items/map_empty.png": [
+      64,
+      64
+    ],
+    "textures/items/map_filled.png": [
+      64,
+      64
+    ],
     "textures/items/netherite_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_boots.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_chestplate.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_helmet.png": [
       64,
       64
     ],
@@ -1690,6 +3454,10 @@
       64
     ],
     "textures/items/netherite_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_leggings.png": [
       64,
       64
     ],
@@ -1702,6 +3470,10 @@
       64
     ],
     "textures/items/netherite_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/paper.png": [
       64,
       64
     ],
@@ -1718,6 +3490,14 @@
       64
     ],
     "textures/items/quartz.png": [
+      64,
+      64
+    ],
+    "textures/items/soul_lantern.png": [
+      64,
+      64
+    ],
+    "textures/items/spyglass.png": [
       64,
       64
     ],
@@ -1738,6 +3518,14 @@
       64
     ],
     "textures/items/stone_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/totem.png": [
+      64,
+      64
+    ],
+    "textures/items/turtle_helmet.png": [
       64,
       64
     ],
@@ -1795,7 +3583,19 @@
       64,
       64
     ],
+    "textures/blocks/bamboo_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_block_top.png": [
+      64,
+      64
+    ],
     "textures/blocks/bamboo_leaf.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_mosaic.png": [
       64,
       64
     ],
@@ -1831,6 +3631,18 @@
       64,
       64
     ],
+    "textures/blocks/bone_block_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bone_block_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bookshelf.png": [
+      64,
+      64
+    ],
     "textures/blocks/brick.png": [
       64,
       64
@@ -1856,6 +3668,26 @@
       64
     ],
     "textures/blocks/cherry_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/chiseled_bookshelf_empty.png": [
+      64,
+      64
+    ],
+    "textures/blocks/chiseled_bookshelf_occupied.png": [
+      64,
+      64
+    ],
+    "textures/blocks/chiseled_bookshelf_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/chiseled_bookshelf_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/chiseled_polished_blackstone.png": [
       64,
       64
     ],
@@ -1940,6 +3772,10 @@
       64
     ],
     "textures/blocks/concrete_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/copper_block.png": [
       64,
       64
     ],
@@ -2067,6 +3903,18 @@
       64,
       64
     ],
+    "textures/blocks/cracked_polished_blackstone_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/crying_obsidian.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cut_copper.png": [
+      64,
+      64
+    ],
     "textures/blocks/deepslate/chiseled_deepslate.png": [
       64,
       64
@@ -2179,6 +4027,18 @@
       64,
       64
     ],
+    "textures/blocks/dried_kelp_side_a.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dried_kelp_side_b.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dried_kelp_top.png": [
+      64,
+      64
+    ],
     "textures/blocks/dripstone_block.png": [
       64,
       64
@@ -2188,6 +4048,14 @@
       64
     ],
     "textures/blocks/end_stone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/exposed_copper.png": [
+      64,
+      64
+    ],
+    "textures/blocks/exposed_cut_copper.png": [
       64,
       64
     ],
@@ -2248,6 +4116,10 @@
       64
     ],
     "textures/blocks/flower_wither_rose.png": [
+      64,
+      64
+    ],
+    "textures/blocks/gilded_blackstone.png": [
       64,
       64
     ],
@@ -2383,6 +4255,14 @@
       64,
       64
     ],
+    "textures/blocks/glowstone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/gold_block.png": [
+      64,
+      64
+    ],
     "textures/blocks/gold_ore.png": [
       64,
       64
@@ -2412,6 +4292,10 @@
       64
     ],
     "textures/blocks/gravel.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay.png": [
       64,
       64
     ],
@@ -2495,6 +4379,14 @@
       64,
       64
     ],
+    "textures/blocks/iron_bars.png": [
+      64,
+      64
+    ],
+    "textures/blocks/iron_block.png": [
+      64,
+      64
+    ],
     "textures/blocks/iron_ore.png": [
       64,
       64
@@ -2522,6 +4414,10 @@
     "textures/blocks/kelp_top_bulb.tga": [
       32,
       640
+    ],
+    "textures/blocks/lantern.png": [
+      64,
+      192
     ],
     "textures/blocks/lapis_ore.png": [
       64,
@@ -2651,6 +4547,10 @@
       64,
       64
     ],
+    "textures/blocks/magma.png": [
+      64,
+      192
+    ],
     "textures/blocks/mangrove_leaves.tga": [
       64,
       64
@@ -2687,11 +4587,31 @@
       64,
       64
     ],
+    "textures/blocks/mushroom_block_inside.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mushroom_block_skin_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mushroom_block_skin_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mushroom_block_skin_stem.png": [
+      64,
+      64
+    ],
     "textures/blocks/mycelium_side.png": [
       64,
       64
     ],
     "textures/blocks/mycelium_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/nether_brick.png": [
       64,
       64
     ],
@@ -2703,6 +4623,10 @@
       64,
       64
     ],
+    "textures/blocks/obsidian.png": [
+      64,
+      64
+    ],
     "textures/blocks/orange_poplar_leaves.png": [
       64,
       64
@@ -2711,7 +4635,35 @@
       64,
       64
     ],
+    "textures/blocks/oxidized_copper.png": [
+      64,
+      64
+    ],
+    "textures/blocks/oxidized_cut_copper.png": [
+      64,
+      64
+    ],
     "textures/blocks/packed_mud.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_hanging_moss_middle.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_hanging_moss_tip.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_moss_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_moss_carpet_side_base.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_moss_carpet_side_tip.png": [
       64,
       64
     ],
@@ -2732,6 +4684,14 @@
       64
     ],
     "textures/blocks/pale_oak_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pink_petals.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pink_petals_stem.png": [
       64,
       64
     ],
@@ -2760,6 +4720,10 @@
       64
     ],
     "textures/blocks/polished_basalt_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/polished_blackstone.png": [
       64,
       64
     ],
@@ -2819,7 +4783,27 @@
       64,
       64
     ],
+    "textures/blocks/quartz_bricks.png": [
+      64,
+      64
+    ],
     "textures/blocks/quartz_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/raw_copper_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/raw_gold_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/raw_iron_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_nether_brick.png": [
       64,
       64
     ],
@@ -2883,6 +4867,10 @@
       64,
       64
     ],
+    "textures/blocks/sea_lantern.png": [
+      64,
+      320
+    ],
     "textures/blocks/seagrass.png": [
       32,
       576
@@ -2907,9 +4895,17 @@
       32,
       608
     ],
+    "textures/blocks/smooth_basalt.png": [
+      64,
+      64
+    ],
     "textures/blocks/snow.png": [
       64,
       64
+    ],
+    "textures/blocks/soul_lantern.png": [
+      64,
+      192
     ],
     "textures/blocks/soul_sand.png": [
       64,
@@ -3072,6 +5068,14 @@
       64
     ],
     "textures/blocks/waterlily.png": [
+      64,
+      64
+    ],
+    "textures/blocks/weathered_copper.png": [
+      64,
+      64
+    ],
+    "textures/blocks/weathered_cut_copper.png": [
       64,
       64
     ],
