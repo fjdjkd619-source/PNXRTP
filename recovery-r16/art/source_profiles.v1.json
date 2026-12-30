@@ -2606,7 +2606,7 @@
     {
       "profileId": "silver_crescent_moon_palace",
       "sourcePath": "recovery-r16/art/flagship_silver_crescent_moon_palace.py",
-      "gitBlobSha1": "44c4babb252a31c0d8306dfdd1546975695878ff",
+      "gitBlobSha1": "3aeeaff50a1a6e9a75265b903fffb2925ae29f27",
       "featureRootId": "fantasy_silver_crescent_moon_palace",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/silver_crescent_moon_palace.v1.authoring.json",
@@ -2615,14 +2615,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=212",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=83x58x72; explicit_cells=85184; occupied_nonair=44904",
-          "occupied_bounds=[-41,-9,-42,41,48,29]",
-          "two exact repeated row SHA256 cc239f0c55e4c44201abac5a5f16f8c32a1d4e73454fc2ac19d2df9fa93fc4ea",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=122",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=83x58x75; explicit_cells=93377; occupied_nonair=52682",
+          "occupied_bounds=[-41,-9,-43,41,48,31]",
+          "two exact repeated row SHA256 2f8887190324cf03b4927c71f656fb28e745adb6938b6b1cf3670829d05e3d14",
           "negative disconnected rejected",
-          "Monumental crescent-shaped palace with curved occupied wings, deep exterior colonnade, silver/blue layered walls, sculpted crescent moon relief over central dome, public garden, separate delegation and musician chambers, upper throne gallery and secret dry archive. Exterior and section inspected."
+          "Upper crescent palace wings developed into actual diplomatic archive and music chamber with supported upper colonnades, two garden receptions with nonidentical roof profiles, layered radial outer relief. Four new walkable goals.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=cut_copper,lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2799,7 +2801,7 @@
     {
       "profileId": "heliodor_lantern_citadel",
       "sourcePath": "recovery-r16/art/flagship_heliodor_lantern_citadel.py",
-      "gitBlobSha1": "8de3c1714cc17e6c1847cf6fa90905507c8f3099",
+      "gitBlobSha1": "7bdaac937dd25187ceb3fb240c2463b7eeef8af2",
       "featureRootId": "fantasy_heliodor_lantern_citadel",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/heliodor_lantern_citadel.v1.authoring.json",
@@ -2808,14 +2810,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=248",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=78x86x86; explicit_cells=87341; occupied_nonair=54718",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=214",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=78x86x86; explicit_cells=95973; occupied_nonair=59593",
           "occupied_bounds=[-38,-9,-38,39,76,47]",
-          "two exact repeated row SHA256 a740dbc89e6451437039e8ab94de4ea4f9e787813015a6cc9cbf4f137d71fc34",
+          "two exact repeated row SHA256 8ffdd3f4355b73daab043f8291734004810c72677a28ac8577c4c5af842af591",
           "negative disconnected rejected",
-          "Huge hollow amber lantern globe with rooted curved bronze handle, crystalline interior and four differently sized bastion towers, carved arch ribs, occupied glassmaking/guard rooms, actual upper observatory platform and hidden cellar. Exterior and section inspected."
+          "Two distinct upper workshop and navigational chambers with anchored raised bridges, two human-scale entry market loggias, deeper glazed facades and varied roofs; four new walkable goals.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=cyan_stained_glass; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3098,7 +3102,7 @@
     {
       "profileId": "staghorn_crown_monastery",
       "sourcePath": "recovery-r16/art/flagship_staghorn_crown_monastery.py",
-      "gitBlobSha1": "a1adf9ad17f0b9117aa411f716088559cc9fba63",
+      "gitBlobSha1": "e680d6ffe22615ea87bcb1ec6ba11536e2279808",
       "featureRootId": "fantasy_staghorn_crown_monastery",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/staghorn_crown_monastery.v1.authoring.json",
@@ -3107,14 +3111,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=32",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=87x80x73; explicit_cells=91390; occupied_nonair=71665",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=42",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=87x80x73; explicit_cells=99056; occupied_nonair=75810",
           "occupied_bounds=[-43,-9,-36,43,70,36]",
-          "two exact repeated row SHA256 8b9b0595e61b77f91e84b23cbbdc260143c909235e5c5ad787ac5b6846f67dd6",
+          "two exact repeated row SHA256 7c2bce3b0981180766be79650604d2166781fdc3e1c3d85b3e93235bf41d49d3",
           "negative disconnected rejected",
-          "Mountain-hewn alpine monastery crowned with stylised stag and articulated antlers, ornamental brows, two functional cloisters with projecting windows, accessible elevated shrine and concealed scriptorium. Exterior and section inspected."
+          "Genuine elevated alpine medicinal archive and round chapel carved into opposing ridge terraces, supported stairs, articulated windows and snow-rooted rock shoulder vegetation. Two new routes; existing crown shrine preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=amethyst_block; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
