@@ -1,0 +1,61 @@
+{
+  "stage": 299,
+  "scope": "Owner supplied real Nexuz seed999 server log (5285 lines; resource pack Storybook2.1 and PNXRTP1.2). Sanitized aggregate only; no player identity or IP. The client saw holes in screenshots. No error/warning row in this log window. Not a packet-level measure.",
+  "seed": 999,
+  "dependencyReach": 128,
+  "actualWorkers": [
+    "ComputeThreadPool-thread-0",
+    "ComputeThreadPool-thread-1"
+  ],
+  "pluginAutoIdle": true,
+  "firstLoginSeconds": 88,
+  "reloginSeconds": 5,
+  "uniqueAnchorCompletions": 808,
+  "uniqueApplyReady": 581,
+  "uniquePrepared": 273,
+  "uniquePersisted": 273,
+  "readyNotPersistedAtCutoff": 308,
+  "latencySeconds": {
+    "readyToPrepared": {
+      "n": 273,
+      "median": 33,
+      "p90": 98,
+      "max": 167
+    },
+    "preparedToPersist": {
+      "n": 273,
+      "median": 2,
+      "p90": 5,
+      "max": 8
+    },
+    "readyToPersist": {
+      "n": 273,
+      "median": 37,
+      "p90": 101,
+      "max": 169
+    }
+  },
+  "movingIntervals": [
+    {
+      "duration": 118,
+      "anchors": 266,
+      "ready": 200,
+      "persisted": 112,
+      "persistedPerSec": 0.949
+    },
+    {
+      "duration": 81,
+      "anchors": 132,
+      "readyEvents": 110,
+      "persisted": 102,
+      "persistedPerSec": 1.259
+    }
+  ],
+  "afterLogout": {
+    "duration": 41,
+    "anchors": 75,
+    "ready": 88,
+    "persisted": 1
+  },
+  "conclusion": "The dominant observable delay is projection-ready to lighting/prepared (33s median), not final persistence alone. Unviewed passive projections may legitimately remain unfinished; distinguish currently visible readiness and abandoned work. Need actual sustained moving-view test with near coverage and delivered coordinates, not single spawn timing."
+}
