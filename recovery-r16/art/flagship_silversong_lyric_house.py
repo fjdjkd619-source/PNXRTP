@@ -288,6 +288,52 @@ def silversong_lyric_house():
     v.goal('silver balcony',0,15,13)
     v.goal('basement stair',10,-7,14)
     v.goal('secret conductor archive',20,-7,-12)
+    # A fully inhabited rotunda upper music salon, circular balcony and visible
+    # carved arches; the lower hall retains open acoustical volume at its center.
+    v.octagon(35,12,12,12,9,CUT,4)
+    v.octagon(35,12,13,20,8,AIR)
+    v.octagon(35,12,13,13,5,TEAL,4)
+    supported_stair(v,39,20,39,6,0,12,3,IVORY)
+    v.box(38,12,5,40,12,7,CUT);v.box(38,13,5,40,15,7,AIR)
+    for x,z in ((30,8),(40,8),(30,17),(40,17)):
+        v.box(x-1,13,z-1,x+1,13,z+1,WOOD)
+        v.box(x-1,14,z+1,x+1,15,z+1,PURPLE)
+        v.set(x,16,z+1,GOLD)
+    for z in (4,20):
+        v.box(34,13,z,36,16,z,BOOK);v.set(35,17,z,LANTERN)
+    v.box(38,12,6,42,12,19,CUT);v.box(38,13,6,42,16,19,AIR)
+    v.box(35,12,18,42,12,19,CUT);v.box(35,13,18,42,16,19,AIR)
+    supported_stair(v,39,20,39,6,0,12,3,IVORY)
+    v.goal('rotunda patrons upper music salon',35,13,19)
+    # Backstage prop studio gains music instrument display stations and
+    # a real costume textile workshop rather than an ornamental storage shell.
+    v.box(18,-7,7,23,-7,8,WOOD);v.set(20,-6,7,LANTERN)
+    v.box(18,-7,10,19,-4,14,BOOK)
+    for z in (10,15):
+        v.box(21,-7,z-1,23,-6,z+1,PURPLE)
+        v.box(20,-5,z-1,23,-5,z+1,COPPER)
+    v.box(17,-7,10,19,-5,13,AIR)
+    v.goal('east costume restoration workshop',20,-7,12)
+    # Deep carved glass relief on the rehearsal school's rear and rotunda.
+    for x in (-44,-37,-30):
+        for y in (6,13):
+            v.box(x-3,y-1,-1,x+3,y-1,0,IVORY)
+            for dx in (-3,3):pillar(v,x+dx,-1,y,y+4,COLUMN,TEAL)
+            v.box(x-2,y+5,-2,x+2,y+5,0,GOLD)
+            v.box(x-1,y,-1,x+1,y+3,-1,ICE)
+    for k in range(8):
+        a=k*math.tau/8;x=35+round(12*math.cos(a));z=12+round(12*math.sin(a))
+        if x<28:continue
+        for y in (7,20):
+            v.box(x-2,y,z-2,x+2,y,z+2,CUT)
+            v.box(x-1,y+1,z-1,x+1,y+1,z+1,GOLD)
+    # Sculpted ceiling chandeliers in fully occupied auditorium; connected ceiling supports.
+    for z in (-2,8,16):
+        v.column(0,z,28,40,LOG)
+        v.disk(0,z,27,27,3,GOLD,2)
+        v.line((-3,27,z),(3,27,z),GOLD);v.line((0,27,z-3),(0,27,z+3),GOLD)
+        for dx,dz in ((3,0),(-3,0),(0,3),(0,-3)):
+            v.set(dx,26,z+dz,LANTERN);v.set(dx,27,z+dz,GOLD)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
     return v
