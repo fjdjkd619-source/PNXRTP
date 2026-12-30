@@ -151,6 +151,59 @@ def sleeping_stone_warden():
         v.box(x-1,-7,-1,x+1,-6,-1,BOOK);v.set(x,-5,-1,LANTERN)
     v.box(23,-7,-6,25,-7,-4,AMETHYST)
     v.goal('entry',0,1,34);v.goal('hidden crypt archive',22,-7,-3);v.goal('heart chamber',0,14,2);v.goal('crypt passage',-22,-7,4);v.goal('crypt altar',0,-7,-6)
+    # An upper shoulder sanctum is actually carved inside the giant, with
+    # real stairs from the heart shrine and visible deep relief apertures.
+    from architecture_study03 import supported_stair
+    v.box(-7,24,-13,7,24,0,trim);v.box(-7,25,-12,7,32,-1,AIR)
+    supported_stair(v,-5,2,-5,-11,13,24,3,trim)
+    v.box(-6,24,-12,-4,24,-10,trim);v.box(-6,25,-12,-4,27,-10,AIR)
+    for x in (-6,6):
+        for z in (-11,-5,-2):
+            pillar(v,x,z,25,31,trim,SLATE)
+            v.box(x-1,25,z-1,x+1,25,z+1,CUT)
+            v.set(x,26,z,LANTERN)
+        v.box(x,25,-9,x,29,-7,BOOK)
+    mosaic(v,0,-6,24,4,SLATE,AMETHYST)
+    v.box(-2,25,-10,2,26,-9,AMETHYST);v.set(0,27,-9,LIGHT)
+    v.box(-6,13,1,-2,13,4,trim);v.box(-6,14,1,-2,16,4,AIR)
+    supported_stair(v,-5,2,-5,-11,13,24,3,trim)
+    v.box(-6,24,-12,-2,24,-11,trim);v.box(-6,25,-12,-2,27,-11,AIR)
+    v.box(-6,13,2,0,13,4,trim);v.box(-6,14,2,0,16,4,AIR)
+    supported_stair(v,-5,2,-5,-11,13,24,3,trim)
+    v.goal('upper shoulder reliquary',0,25,-4)
+    # Open, furnished left knee chapel and right mason's restoration chamber:
+    # small genuine rooms cut rather than additional towers that hide the sculpture.
+    for side in (-1,1):
+        cx=side*19
+        v.box(cx-7,1,8,cx+7,6,23,AIR)
+        v.box(cx-6,0,9,cx+6,0,22,trim)
+        v.box(cx-3,1,22,cx+3,4,27,AIR)
+        v.box(cx-3,0,23,cx+3,0,30,trim)
+        for z in (10,16,21):
+            for x in (cx-6,cx+6):
+                pillar(v,x,z,1,6,trim,SLATE)
+            v.box(cx-4,1,z,cx-2,1,z+1,WOOD);v.set(cx-3,2,z,LANTERN)
+            v.box(cx+3,1,z,cx+4,3,z+1,BOOK if side<0 else WOOD)
+        v.box(cx-2,1,10,cx+2,2,11,AMETHYST if side<0 else CUT)
+        v.box(min(side*5,cx),0,26,max(side*5,cx),0,28,trim)
+        v.box(min(side*5,cx),1,26,max(side*5,cx),3,28,AIR)
+        v.box(cx-2,0,21,cx+2,0,28,trim);v.box(cx-2,1,21,cx+2,4,28,AIR)
+        v.goal('left knee pilgrims sanctuary' if side<0 else 'right knee restoration workshop',cx,1,19)
+    # Mulitple deep armor edges, root vegetation and an engraved back plate.
+    for x in range(-10,11,5):
+        for y in (21,28,35):
+            z=-20
+            v.box(x-2,y,z-1,x+2,y+2,z,SLATE)
+            v.box(x-1,y+1,z-2,x+1,y+1,z-1,trim)
+            v.set(x,y+2,z-2,AMETHYST)
+            v.box(x-1,y-1,z-1,x+1,y,z+2,trim)
+    for side in (-1,1):
+        x=side*19
+        for z in (12,19,25):
+            for y in (4,8):
+                v.box(x+side*10,y,z-2,x+side*11,y+1,z+2,SLATE)
+                v.box(x+side*11,y+2,z-1,x+side*11,y+2,z+1,trim)
+                v.set(x+side*11,y+3,z,GOLD)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,trim);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
     return v
