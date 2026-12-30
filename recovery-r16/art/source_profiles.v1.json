@@ -1248,7 +1248,7 @@
     {
       "profileId": "ravencrag_fortress",
       "sourcePath": "recovery-r16/art/flagship_ravencrag_fortress.py",
-      "gitBlobSha1": "54c252b21fba3b9e316af7701095fb6e15b25014",
+      "gitBlobSha1": "3d5b3eab05b563d84e6d71c8b0fed4e312646b5e",
       "featureRootId": "fantasy_ravencrag_fortress",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ravencrag_fortress.v1.authoring.json",
@@ -1257,13 +1257,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=358",
-          "route_goals=22/22 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=95x51x86; explicit_cells=116702; occupied_nonair=92943",
-          "two exact repeated row SHA256 3d57f6edf03bd25474ee4a5341d387e13c9580ec551d5f463addac1d30e0fd95",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=360",
+          "route_goals=23/23 walkable and reachable",
+          "dimensions=95x51x86; explicit_cells=117137; occupied_nonair=93870",
+          "occupied_bounds=[-47,-8,-42,47,42,43]",
+          "two exact repeated row SHA256 9b11ea87216563fe954b5c86dcbdce2a7ddf4919a30259a13b9a86cbfbbe6513",
           "negative disconnected rejected",
-          "visual revision: rugged staggered crag supports and rooted cliff flanks, new reachable smith's courtyard and heraldic chapel, accessible command outer portico, distinct covered rear bastions and pointed carved tower relief; old keep, lookouts, wall and vault routes preserved; actual exterior and section inspected; earlier version preserved at 0cb35793befab3492245dc25c6117278b8f3bfe9"
+          "Third keep private library with furniture groupings, readable map/reading areas, outer deep bay window moldings, and existing courtyard workshop furnishings; original spiral and parapet routes restored.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1488,7 +1491,7 @@
     {
       "profileId": "sleeping_stone_warden",
       "sourcePath": "recovery-r16/art/flagship_sleeping_stone_warden.py",
-      "gitBlobSha1": "d4528b9119c5f95a80c4e84fc28ef747c3743245",
+      "gitBlobSha1": "6fe720023af883672c05cbfc0f12748db283066d",
       "featureRootId": "fantasy_sleeping_stone_warden",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sleeping_stone_warden.v1.authoring.json",
@@ -1497,14 +1500,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=183",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=85x68x85; explicit_cells=109778; occupied_nonair=97182",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=208",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=85x68x85; explicit_cells=110203; occupied_nonair=95232",
           "occupied_bounds=[-42,-10,-42,42,57,42]",
-          "two exact repeated row SHA256 b23490a1026d51fc026a9d04f330906e66ece36cadee847f9ab83c010e95fba3",
+          "two exact repeated row SHA256 a30b40f8df8322a2f7cb0855ef4a9410714b8b443a6404d9218bbcdd4f528800",
           "negative disconnected rejected",
-          "Embellished armour plates and articulated fingers, carved face/diadem, furnished sacred heart chamber and deep pavilion archways, accessible side crypt archive; exterior/cut actual voxel geometry."
+          "Actual carved shoulder sanctum with ascending stair, two knee chambers with furnishings and access, varied sculptural armor relief; original crypt spawner and loot preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=dark_oak_planks; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2992,7 +2997,7 @@
     {
       "profileId": "saffron_windcatcher_palace",
       "sourcePath": "recovery-r16/art/flagship_saffron_windcatcher_palace.py",
-      "gitBlobSha1": "43d9a4412794857e5fec77e31d97b386dac26e5e",
+      "gitBlobSha1": "d671bd3ef30486df51572ab695bee96331e7fe9f",
       "featureRootId": "fantasy_saffron_windcatcher_palace",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/saffron_windcatcher_palace.v1.authoring.json",
@@ -3001,14 +3006,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=36; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=264",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=89x62x80; explicit_cells=83794; occupied_nonair=53813",
+          "water_cells=36; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=365",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=89x62x80; explicit_cells=84612; occupied_nonair=56176",
           "occupied_bounds=[-44,-10,-37,44,51,42]",
-          "two exact repeated row SHA256 852dc6eb2de868cb6e68588162cccb4f1b26bb8ff7a8264945924e29fb5f5108",
+          "two exact repeated row SHA256 b44e8369e44e21dee5dc1bc27ba8e51ab0fe55e82a6981a852ff86e168fdbb31",
           "negative disconnected rejected",
-          "Four staggered ventilation towers with real openings and carved exterior panels, cross courtyard with four planted basins, inward-facing arcades, scent merchants and scholars, tiled royal iwan, dome and subterranean records archive. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Distinct upper merchant salon and scholar library, royal mosaic audience mezzanine, carved reception arch and ventilation relief; exact contained water preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=light_blue_stained_glass; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
