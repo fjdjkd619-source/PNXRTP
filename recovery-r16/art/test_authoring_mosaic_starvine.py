@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'orange_desert_mosaic_guild':('orange_desert_mosaic_guild',[47,38,27],12806,7900,9,0,'0af8e6f682e44ae2e2e7edd005cd17adc9cb9eaf','7962a8964b2d12c86ee2ad8c6994abaad1abb2a33e1ecb5b2d074d35e2838db1'),
-    'starvine_hanging_vineyard':('starvine_hanging_vineyard',[88,75,39],40558,30712,11,0,'c30c4487d4dea7ad9bc657b8ffdbb0b3f2311497','0550dd2a41858ea71d6a1e688b58ed87c2c5d0ea6851a277d33205d9304a85ed'),
+    'starvine_hanging_vineyard':('starvine_hanging_vineyard',[91,75,41],44810,33865,15,0,'0ed0d70b959aee496553d7957208e246eb06ffec','9b615dd86abde6beaf137389189c6fbd76944c999f4521cd589d789d16a43e13'),
 }
 
 def generate(key,module):
