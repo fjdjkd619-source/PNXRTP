@@ -3,6 +3,7 @@ Original design, no existing pack or native acceptance implied.
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_blackthorn_cathedral"
 RED="red_stained_glass"; BLACK="blackstone"; RUST="red_nether_bricks"
 CHESTS={
@@ -299,6 +300,15 @@ def blackthorn_cathedral():
     # Restore original bell staircase throat after outer molding.
     ex,ez=supported_spiral(v,-26,-22,1,24,3)
     v.box(ex,25,ez,ex,27,ez,AIR)
+    # Accessible upper cantor reading balcony in the northern transept, carved music stalls.
+    v.box(12,7,-6,25,7,5,CUT);v.box(12,8,-6,25,10,5,AIR)
+    for x in (14,19,24):
+        v.box(x-1,8,2,x+1,8,4,WOOD);v.set(x,9,4,LANTERN)
+        v.box(x,8,-6,x,10,-4,BOOK)
+    for x in (12,15,18,21,24):v.set(x,8,5,COLUMN)
+    supported_stair(v,11,0,18,0,0,7,1,CUT)
+    v.box(18,7,0,18,7,2,CUT);v.box(18,8,0,18,10,2,AIR)
+    v.goal('Cantor balcony',18,8,1)
     v.goal('Apsidal prayer aisle',6,1,30)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
