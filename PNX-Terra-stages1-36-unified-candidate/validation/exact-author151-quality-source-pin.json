@@ -1,0 +1,14 @@
+{
+  "scope": "Initial-test-only exact author acquisition; no final natural/art/host/client acceptance",
+  "contentHead": "c48f5a10a1701001c371b4a5a6b4c9e838b3f4b6",
+  "composer": "compose_quality_heron_moonmoth_author_overlay.py",
+  "composerSHA256": "8fb3cc7836f7dbcaf82ce225d7eeea5d4b47e6e8952c9ae3d8cc202a3605f9f9",
+  "baseTree": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "packTree": "94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93
+}

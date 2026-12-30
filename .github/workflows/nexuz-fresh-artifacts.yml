@@ -466,7 +466,7 @@ jobs:
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          PIN="$CANDIDATE/validation/exact-author151-source-pin.json"
+          PIN="$CANDIDATE/validation/exact-author151-quality-source-pin.json"
           source "$RUNNER_TEMP/pnx-python/bin/activate"
           AUTHOR_HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["contentHead"])' "$PIN")"
           git -C "$GITHUB_WORKSPACE/candidate" fetch --no-tags origin "$AUTHOR_HEAD"
