@@ -1230,3 +1230,6 @@ Actual25/25 first durable prephysics physical readbacks 34425 cells, lighting-re
 
 ## 2026-12-30 — Stage182 actual production gate no verification flag
 Exact new adapter6171d8a… ordinary bound fresh5/5 raw6567 before every ACK280.52s, previous wide common receipts identical, strict settled RED20. Cold144.59s actual own5, same WAL/receipt, all983040/20 stable; independent compare common five vs wide25 all983040/20 exact. Production gate proved for isolated five-target case, not shipped in previous wide initial archive; Stage183 same-run full60 trace and wider default gate remain. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage182-production-prephysics-gate/README.md).
+
+## 2026-12-30 — Stage183 full wider trace causal proof
+Actual trace-only 25 exact prephysics receipts, 328.62s, strict RED60 fully explained by 37 actual same-run native gravel moves; 1521 history/49 lighting/25 ACK exact, all4915200/100 settled identical. Recovered durable proof CRC and SHA verified after cloud workspace interruption. No strict raw PASS, real host/client or production claim. [Evidence](PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage183-wide-gravel-trace/README.md).

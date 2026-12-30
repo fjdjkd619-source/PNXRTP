@@ -1,0 +1,21 @@
+{
+  "scope": "actual explicit operator warmup command in private derived Quality32 early-fence candidate5B trace-only diagnostic fresh new-world fixture, no real player or host",
+  "state": "COMPLETE",
+  "verdict": "PREPHYSICS_25_PASS_RAW_RED",
+  "center": [
+    0,
+    0
+  ],
+  "seconds": 365.42,
+  "childExit": 0,
+  "completeProcessSeconds": 344.63,
+  "pluginSHA256": "0228ef71ca2fc363041d97359dd9dd5928e08192d2b3a42fd16c04f765de832b",
+  "coreSHA256": "09f376557b9ebe6aa2a2d7dd939f6f0a7f67aab0e089e5fe928b22006a7dea39",
+  "duplicateStartRejected": true,
+  "commandElapsedSeconds": 328.62,
+  "strictRaw25": false,
+  "physicalMismatchRows": 60,
+  "prephysics25": true,
+  "walSHA256": "fed9959c595351685b3a689b79de1b856a158c57288841c94120260de7b81da9",
+  "strict420Command": true
+}
