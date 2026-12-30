@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 143,
-  "expectedChestCount": 609,
-  "expectedEntryCount": 1835,
+  "expectedFileCount": 145,
+  "expectedChestCount": 620,
+  "expectedEntryCount": 1868,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1150,6 +1150,22 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_lapis_cascading_garden_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/snowy_badlands_icebound_rampart.v1.authoring.json",
+      "structureId": "fantasy_snowy_badlands_icebound_rampart",
+      "name": "Snowy Badlands Icebound Rampart",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_snowy_badlands_icebound_rampart.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/blackrose_lantern_city.v1.authoring.json",
+      "structureId": "fantasy_blackrose_lantern_city",
+      "name": "Blackrose Lantern City",
+      "tableCount": 7,
+      "entryCount": 21,
+      "sourcePath": "recovery-r16/art/flagship_blackrose_lantern_city.py"
     }
   ]
 }
