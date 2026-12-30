@@ -105,5 +105,70 @@ def silver_crescent_moon_palace():
     v.box(-11,14,-28,3,14,-26,CUT);v.box(-11,15,-28,3,18,-26,AIR)
     supported_stair(v,-12,-12,-12,-28,0,14,3,IVORY)
     v.goal('crescent gate',0,1,23);v.goal('west delegation room',-29,1,5);v.goal('east music room',29,1,5);v.goal('upper moon throne',2,15,-26);v.goal('lower archive',0,-7,-11)
+    # True upper crescent promenades: each wing is occupied by a
+    # different purpose, reached from the existing royal floor via
+    # high attached colonnades. No artificial flying platform.
+    for side in (-1,1):
+        cx=side*26
+        v.box(min(side*13,cx),13,-23,max(side*13,cx),14,-17,CUT)
+        for x in range(min(side*14,cx),max(side*14,cx)+1,4):
+            for z in (-22,-18):
+                v.line((x,7,z),(x,13,z),COLUMN,1)
+                pillar(v,x,z,15,20,COLUMN,TEAL)
+                v.box(x-1,20,z-1,x+1,21,z+1,IVORY)
+        v.box(min(side*13,cx),14,-21,max(side*13,cx),14,-19,CUT)
+        v.box(min(side*13,cx),15,-21,max(side*13,cx),18,-19,AIR)
+        v.box(cx-7,14,-23,cx+7,14,-9,CUT)
+        v.box(cx-7,15,-23,cx+7,23,-9,IVORY)
+        v.box(cx-6,15,-22,cx+6,22,-10,AIR)
+        v.box(cx-side*7-1,15,-22,cx-side*7+1,19,-18,AIR)
+        for z in (-21,-16,-11):
+            x=cx+side*7
+            pillar(v,x,z,15,24,COLUMN,TEAL)
+            v.box(x,18,z-1,x,22,z+1,ICE)
+            v.box(x+side,17,z-2,x+side,17,z+2,GOLD)
+            v.box(x+side,23,z-2,x+side,24,z+2,CUT)
+        if side<0:
+            for x in range(cx-8,cx+9):
+                yy=25+round(8*(1-abs(x-cx)/8));v.box(x,yy-2,-24,x,yy,-8,BLUE)
+                if x%4==0:v.box(x,yy+1,-24,x,yy+1,-23,GOLD)
+            v.box(cx-5,15,-21,cx-3,18,-20,BOOK);v.box(cx+3,15,-12,cx+5,15,-11,WOOD);v.set(cx+4,16,-12,LANTERN)
+        else:
+            for y in range(25,36):
+                rr=max(1,8-(y-25)//2);v.octagon(cx,-16,y-1,y,rr,TEAL,max(0,rr-2))
+            finial(v,cx,-16,36,AMETHYST)
+            v.box(cx-5,15,-21,cx-3,15,-17,WOOD);v.set(cx-4,16,-19,LIGHT)
+            v.box(cx+3,15,-12,cx+5,15,-11,WOOD)
+    # Crescent garden pavilions frame the front moon road. West is a
+    # square diplomatic loggia, east a delicate curved music kiosk.
+    for cx,m in ((-16,BLUE),(16,COPPER)):
+        v.box(cx-6,-1,18,cx+6,0,29,CUT)
+        for x in (cx-5,cx+5):
+            for z in (19,28):pillar(v,x,z,1,7,COLUMN,GOLD)
+        for z in (19,28):arch(v,cx,1,z,5,6,2,IVORY,m)
+        v.box(cx-6,8,18,cx+6,8,29,CUT)
+        if cx<0:
+            for x in range(cx-7,cx+8):
+                yy=9+round(5*(1-abs(x-cx)/7));v.box(x,yy-1,17,x,yy,30,BLUE)
+        else:
+            for y in range(9,18):
+                rr=max(1,6-(y-9)//2);v.octagon(cx,24,y-1,y,rr,COPPER,max(0,rr-2))
+            finial(v,cx,24,18,GOLD)
+        v.box(cx-3,1,26,cx+3,1,27,WOOD);v.set(cx,2,26,LANTERN)
+        v.box(min(cx,0),0,22,max(cx,0),0,24,CUT);v.box(min(cx,0),1,22,max(cx,0),3,24,AIR)
+    # The upper arc is visually articulated in depth with alternating
+    # radial supports, recessed pier caps, gilded cornice and finials.
+    for k in range(14):
+        a=math.pi+math.pi*k/13;x=round(37*math.cos(a));z=-3+round(37*math.sin(a))
+        xx=round(39*math.cos(a));zz=-3+round(39*math.sin(a))
+        v.line((xx,0,zz),(x,14,z),CUT,1)
+        v.box(xx-1,15,zz-1,xx+1,17,zz+1,IVORY)
+        v.box(x-2,20,z-2,x+2,21,z+2,GOLD)
+        v.set(x,22,z,AMETHYST)
+    supported_stair(v,-12,-12,-12,-28,0,14,3,IVORY)
+    v.goal('West upper diplomatic archives',-26,15,-16)
+    v.goal('East upper chamber musicians',26,15,-16)
+    v.goal('West moon garden reception',-16,1,23)
+    v.goal('East moon garden music kiosk',16,1,23)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
