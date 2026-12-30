@@ -1,0 +1,6 @@
+NATIVE_AUTHORED_GEOMETRY_PASS roots=151 exactReads=31446794 exactWrites=15206026 exactActorIntents=708 rejectedSites=151
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=151 tables=654 entries=1970 instances=41856 variableTables=654 stacks=67662 exact20SwordEntries=16 exact20SwordSelections=226
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+AUTHOR_D4_DISTINCTNESS roots 151 unique 151 reviewPairs 0
+NATIVE_AUTHOR_PREVIEW_PASS roots=151 exactWrites=15206026 actors=708 secondaryWater=0 rawBytes=372393596 no world/client mutation
+NATIVE_AUTHOR_SITE_PANEL_COMPLETE roots=58 accepted=5 eligible=319 attempted=505 baseChunks=1784 no distributor/world/client
