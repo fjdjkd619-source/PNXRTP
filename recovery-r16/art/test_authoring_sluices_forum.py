@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'seven_sluices_hydraulic_citadel':('seven_sluices_hydraulic_citadel',[135,66,54],109459,81745,13,731,'92936746147da3edb500dd84331f09b1d9f94e57','8bbfcf46aa3f511b5f3af5a42721ed955c63a7a1769ad4df10003785f814f209'),
-    'ochre_amphitheatre_forum':('ochre_amphitheatre_forum',[95,55,79],75596,59101,10,0,'cf0e39db9ff27f50c186a8e7a25991d8372f7d08','e180719875d845ae04541b0d294544bad088a57b23fca471cae5bd8d613a4076'),
+    'ochre_amphitheatre_forum':('ochre_amphitheatre_forum',[95,55,79],77561,60975,14,0,'8eefb0d8b8b8406f5f7325612152f29b0a3b8011','206580c8b3e943f22df1e6ccc300d36dc737a97500d31971f72d31052f70397b'),
 }
 
 def generate(key,module):
