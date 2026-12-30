@@ -1,0 +1,48 @@
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_cinderwake_thermal_baths authored=62981 actors=3 maxSupport=13443
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_cinderwake_thermal_baths seed=20261227 x=-12254 y=66 z=-3749 support=7 depth=1 actors=3 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_cinderwake_thermal_baths seed=20261227 x=-12286 y=66 z=-3781 support=9 depth=1 actors=3 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_cinderwake_thermal_baths seed=20261227 x=-12286 y=66 z=-3749 support=25 depth=3 actors=3 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_cinderwake_thermal_baths seed=20261227 x=-12222 y=67 z=-3749 support=92 depth=2 actors=3 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_duskpetal_lantern_district authored=66419 actors=5 maxSupport=11496
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_duskpetal_lantern_district seed=20261227 x=-9505 y=74 z=-3170 support=26 depth=1 actors=5 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_duskpetal_lantern_district seed=20261227 x=-9473 y=73 z=-3170 support=48 depth=2 actors=5 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_frostclock_guild_market authored=51796 actors=4 maxSupport=4768
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_frostclock_guild_market seed=20261227 x=-10911 y=67 z=-7145 support=1750 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_frostclock_guild_market seed=20261227 x=-10943 y=66 z=-7113 support=1613 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_frostclock_guild_market seed=20261227 x=-10911 y=66 z=-7113 support=1798 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_frostclock_guild_market seed=20261227 x=-10879 y=66 z=-7145 support=586 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_frostclock_guild_market seed=20261227 x=-10879 y=66 z=-7113 support=1858 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_honeyveil_apiary authored=35180 actors=3 maxSupport=2336
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_honeyveil_apiary seed=20261228 x=-9595 y=66 z=-15094 support=1012 depth=1 actors=3 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_honeyveil_apiary seed=20261228 x=-9595 y=66 z=-15062 support=961 depth=1 actors=3 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_honeyveil_apiary seed=20261228 x=-9595 y=66 z=-15030 support=1115 depth=1 actors=3 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_jadefall_ruins authored=69863 actors=6 maxSupport=15820
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_jadefall_ruins seed=20261227 x=-8975 y=66 z=5091 support=7115 depth=2 actors=6 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_pine_barrens_sawyer_guild authored=16446 actors=4 maxSupport=192
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_pine_barrens_sawyer_guild seed=20261227 x=-10049 y=65 z=-9844 support=40 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_rosethorn_labyrinth authored=32067 actors=4 maxSupport=4030
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_rosethorn_labyrinth seed=0 x=-16065 y=69 z=-13559 support=9 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_rosethorn_labyrinth seed=0 x=-16097 y=70 z=-13591 support=36 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_rosethorn_labyrinth seed=0 x=-16065 y=69 z=-13527 support=36 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_rosethorn_labyrinth seed=0 x=-16033 y=69 z=-13527 support=28 depth=1 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_safflower_court authored=147218 actors=4 maxSupport=29907
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_safflower_court seed=20261227 x=-15459 y=67 z=2109 support=81 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_safflower_court seed=20261227 x=-15427 y=69 z=2077 support=524 depth=3 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_savanna_sundial_caravan_court authored=5790 actors=4 maxSupport=174
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_savanna_sundial_caravan_court seed=20261227 x=-5873 y=84 z=10651 support=76 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_savanna_sundial_caravan_court seed=20261227 x=-5809 y=90 z=10715 support=35 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_steppe_silk_crown_bazaar authored=9310 actors=4 maxSupport=1053
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_steppe_silk_crown_bazaar seed=20261227 x=-16369 y=65 z=10508 support=82 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_steppe_silk_crown_bazaar seed=20261227 x=-16337 y=66 z=10508 support=151 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_steppe_silk_crown_bazaar seed=20261227 x=-16305 y=67 z=10508 support=357 depth=3 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_sunring_trials authored=80150 actors=3 maxSupport=13164
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_sunring_trials seed=20261227 x=-9413 y=67 z=11775 support=215 depth=3 actors=3 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_tundra_aurora_sled_refuge authored=11550 actors=4 maxSupport=243
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_tundra_aurora_sled_refuge seed=20261227 x=-15023 y=69 z=6626 support=48 depth=2 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_tundra_aurora_sled_refuge seed=20261227 x=-14991 y=73 z=6658 support=66 depth=3 actors=4 hostile=3
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_tundra_aurora_sled_refuge seed=20261227 x=-14959 y=79 z=6626 support=109 depth=3 actors=4 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_vesper_loom_archive authored=104748 actors=3 maxSupport=13224
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_vesper_loom_archive seed=0 x=-12309 y=86 z=1501 support=101 depth=3 actors=3 hostile=3
+BOUNDED_FOOTING_FLAT4 fantasy_r16_author_winters_crown_ice_palace authored=214139 actors=5 maxSupport=19028
+BOUNDED_FOOTING_NATIVE_SITE fantasy_r16_author_winters_crown_ice_palace seed=20261227 x=-16280 y=66 z=6696 support=525 depth=2 actors=5 hostile=3
+BOUNDED_FOOTING_NATIVE_COMPLETE roots=14 flatRotations=56 detachedAccepted=33 refused=0 hostilePass=99 noRegistrationWorldWALClient

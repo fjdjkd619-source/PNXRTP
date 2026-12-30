@@ -475,30 +475,38 @@ jobs:
             --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
             --minimum-profiles "$minimum"
 
-      - name: Compose and verify frozen expanded author staging (151)
+      - name: Compose and verify exact canonical-alias expanded author staging (151)
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
-          PIN="$CANDIDATE/validation/exact-author151-quality-source-pin.json"
+          BASE_PIN="$CANDIDATE/validation/exact-author151-quality-source-pin.json"
+          PIN="$CANDIDATE/validation/exact-author151-canonical-alias-source-pin.json"
+          python3 -c 'import json,sys; b,p=map(lambda x:json.load(open(x)),sys.argv[1:]); assert b["contentHead"]==p["contentHead"] and b["packTree"]==p["baseQualityTree"]' "$BASE_PIN" "$PIN"
           source "$RUNNER_TEMP/pnx-python/bin/activate"
           AUTHOR_HEAD="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["contentHead"])' "$PIN")"
           git -C "$GITHUB_WORKSPACE/candidate" fetch --no-tags origin "$AUTHOR_HEAD"
           test "$(git -C "$GITHUB_WORKSPACE/candidate" rev-parse "$AUTHOR_HEAD^{commit}")" = "$AUTHOR_HEAD"
+          BASE_AUTHOR="$RUNNER_TEMP/author-expanded-quality-source"
           AUTHOR="$RUNNER_TEMP/author-expanded-source"
-          python3 "$CANDIDATE/validation/compose-pinned-author-source.py" "$GITHUB_WORKSPACE/candidate" "$PNX_R16_STAGING_PACK_DIR" "$PIN" "$AUTHOR"
+          python3 "$CANDIDATE/validation/compose-pinned-author-source.py" "$GITHUB_WORKSPACE/candidate" "$PNX_R16_STAGING_PACK_DIR" "$BASE_PIN" "$BASE_AUTHOR"
+          mkdir "$AUTHOR"
+          python3 "$CANDIDATE/validation/compose_canonical_material_alias_overlay.py" "$BASE_AUTHOR/pack" "$BASE_AUTHOR/proof" "$AUTHOR/pack" "$AUTHOR/proof" --archive "$AUTHOR/Fantasy-R16-author-expanded.zip"
+          python3 -c 'import json,sys; p,m=map(lambda x:json.load(open(x)),sys.argv[1:]); assert p["packTree"]==m["output_tree"] and p["packFiles"]==m["output_files"] and p["guardOccurrences"]==m["canonicalAliasOverlay"]["guardOccurrences"]' "$PIN" "$AUTHOR/proof/manifest.json"
           CORE="$GITHUB_WORKSPACE/artifact-output/pnx/powernukkitx.jar"
           ADAPTER="$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar"
           mapfile -t EXPECTED < <(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print(*[j[k] for k in ("packTree","authorCount","dryNaturalCandidates","chestTables","lootEntries")],sep="\n")' "$PIN")
           VERIFY="$RUNNER_TEMP/author-expanded-native"
-          python3 "$CANDIDATE/validation/run-author-expanded-staging.py" "$CORE" "$ADAPTER" "$AUTHOR/pack" "$AUTHOR/proof" "$AUTHOR/source" "$GITHUB_WORKSPACE/pnx" "$JAVA_HOME_25_X64" "$VERIFY" \
+          python3 "$CANDIDATE/validation/run-author-expanded-staging.py" "$CORE" "$ADAPTER" "$AUTHOR/pack" "$AUTHOR/proof" "$BASE_AUTHOR/source" "$GITHUB_WORKSPACE/pnx" "$JAVA_HOME_25_X64" "$VERIFY" \
             --expected-tree "${EXPECTED[0]}" --expected-count "${EXPECTED[1]}" --expected-natural "${EXPECTED[2]}" --expected-tables "${EXPECTED[3]}" --expected-entries "${EXPECTED[4]}" \
             --expected-core "$(sha256sum "$CORE" | cut -d' ' -f1)" --expected-adapter "$(sha256sum "$ADAPTER" | cut -d' ' -f1)" --native-site-panel
           DEST="$GITHUB_WORKSPACE/artifact-output/author-expanded"
           mkdir "$DEST" "$DEST/evidence"
           cp "$VERIFY/PNX-Terra-1.0.0.jar" "$AUTHOR/Fantasy-R16-author-expanded.zip" "$VERIFY/PNXRTP-author-native-previews.zip" "$DEST/"
           cp "$PIN" "$DEST/source-pin.json"
+          cp "$BASE_PIN" "$DEST/base-quality-source-pin.json"
+          cp "$AUTHOR/proof/alias-delta.json" "$DEST/evidence/alias-delta.json"
           cp "$AUTHOR/proof/manifest.json" "$DEST/composed-manifest.json"
           cp "$VERIFY/result.json" "$VERIFY/preview-manifest.tsv" "$DEST/"
           cp "$VERIFY/"{geometry.tsv,sixty-base.tsv,natural-site-panel.tsv,distributor-panel.tsv,material-blind-distinctness.json,catalog.log,registry.log,preview.log,loot.log} "$DEST/evidence/"

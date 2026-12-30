@@ -1,7 +1,7 @@
 """Diagnostic exact alias repair only. Native getBlock returns rooted_dirt
 for PNX dirt_with_roots, as separately proven by native alias witness.
 No new physical material admitted, no change to authored geometry/loot suffix."""
-import argparse,hashlib,json,os,re,shutil
+import argparse,hashlib,json,os,re,shutil,zipfile
 from pathlib import Path
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -18,6 +18,7 @@ def tree(m):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('source','source_proof','output','proof'):p.add_argument(name,type=Path)
+ p.add_argument('--archive',type=Path,help='fresh exact ZIP of the output source tree')
  a=p.parse_args();source,baseProof,out,proof=(getattr(a,n).resolve() for n in ('source','source_proof','output','proof'))
  assert not out.exists() and not proof.exists() and source not in out.parents and baseProof not in proof.parents
  old=mapping(source);m=json.loads((baseProof/'manifest.json').read_text())
@@ -47,5 +48,16 @@ def main():
  result=dict(scope='exact physical-material alias correction only; no natural admission, original authored geometry/actor suffix byte-exact',baseQualityTree=tree(old),candidateTree=tree(new),packFiles=len(new),scriptChanges=len(changed),guardOccurrences=total,changed=changed)
  m['output_tree']=result['candidateTree'];m['canonicalAliasOverlay']={k:v for k,v in result.items() if k!='changed'}
  (proof/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');(proof/'alias-delta.json').write_text(json.dumps(result,indent=2)+'\n')
+ if a.archive:
+  archive=a.archive.resolve();assert not archive.exists() and not any(x in archive.parents for x in (source,baseProof,out,proof))
+  with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+   for name in sorted(new):
+    info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+    z.writestr(info,(out/name).read_bytes())
+  with zipfile.ZipFile(archive) as z:
+   assert z.testzip() is None and len(z.namelist())==len(new) and set(z.namelist())==set(new)
+   for name,digest in new.items():
+    with z.open(name) as f:assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+  print('CANONICAL_ALIAS_EXACT_ARCHIVE',sha(archive),archive.stat().st_size,len(new))
  print({k:v for k,v in result.items() if k!='changed'})
 if __name__=='__main__':main()

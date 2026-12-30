@@ -1,0 +1,75 @@
+{
+  "identicalTables": {
+    "geometry.tsv": true,
+    "sixty-base.tsv": true,
+    "loot/native-loot.tsv": true,
+    "preview-manifest.tsv": true
+  },
+  "identicalNativeTemplates": 151,
+  "priorDetachedAccepted": {
+    "fantasy_r16_author_bamboo_rainleaf_tea_academy": {
+      "seed": "0",
+      "x": "-16053",
+      "y": "89",
+      "z": "4701",
+      "biome": "BAMBOO_JUNGLE"
+    },
+    "fantasy_r16_author_celadon_rice_shrine_village": {
+      "seed": "20261227",
+      "x": "-13062",
+      "y": "67",
+      "z": "-14531",
+      "biome": "MONSOON_FOREST"
+    },
+    "fantasy_r16_author_pine_barrens_sawyer_guild": {
+      "seed": "20261227",
+      "x": "-10049",
+      "y": "65",
+      "z": "-9812",
+      "biome": "PINE_BARRENS"
+    }
+  },
+  "canonicalDetachedAccepted": {
+    "fantasy_r16_author_bamboo_rainleaf_tea_academy": {
+      "seed": "0",
+      "x": "-16085",
+      "y": "89",
+      "z": "4701",
+      "biome": "BAMBOO_JUNGLE"
+    },
+    "fantasy_r16_author_celadon_rice_shrine_village": {
+      "seed": "20261227",
+      "x": "-13062",
+      "y": "67",
+      "z": "-14531",
+      "biome": "MONSOON_FOREST"
+    },
+    "fantasy_r16_author_moonmoth_hatchery": {
+      "seed": "0",
+      "x": "-16177",
+      "y": "66",
+      "z": "-2510",
+      "biome": "FANTASY_WHISPERING_PLAINS"
+    },
+    "fantasy_r16_author_pine_barrens_sawyer_guild": {
+      "seed": "20261227",
+      "x": "-10049",
+      "y": "65",
+      "z": "-9812",
+      "biome": "PINE_BARRENS"
+    },
+    "fantasy_r16_author_rosethorn_labyrinth": {
+      "seed": "0",
+      "x": "-16065",
+      "y": "69",
+      "z": "-13591",
+      "biome": "BIRCH_FOREST"
+    }
+  },
+  "newDetachedRoots": [
+    "fantasy_r16_author_moonmoth_hatchery",
+    "fantasy_r16_author_rosethorn_labyrinth"
+  ],
+  "nativeGridAcceptedBefore": 0,
+  "nativeGridAcceptedAfter": 1
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "actual explicit operator warmup command in private derived quality20 ordinary fresh new-world fixture, no real player or host",
+  "state": "COMPLETE",
+  "verdict": "FAIL",
+  "center": [
+    0,
+    0
+  ],
+  "seconds": 327.29,
+  "childExit": 0,
+  "completeProcessSeconds": 306.53,
+  "pluginSHA256": "f10b684146ef66414448302589f9a7235d3dcc13047ef922f554c1551f7f1a0f",
+  "duplicateStartRejected": true,
+  "error": "Command '['/tmp/pnx-jdk25/bin/java', '-Xmx1800m', '-XX:ActiveProcessorCount=2', '-Dpnx.verify.spawnWarmupRadius1=true', '-Dpnx.verify.physicalBlocks=true', '-Dpnx.verify.verbosePhysicalFailures=true', '-Dpnx.verify.legacyWithoutProjection=false', '-cp', '/workspace/scratch/b80cb01a06ab/stage166-spawn-warmup/verify-classes:/workspace/scratch/b80cb01a06ab/stage166-actual-quality20-warmup-nine/payload/powernukkitx.jar:/workspace/scratch/b80cb01a06ab/stage166-actual-quality20-warmup-nine/payload/plugins/PNX-Terra-1.0.0.jar', 'org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence', '/workspace/scratch/b80cb01a06ab/stage166-actual-quality20-warmup-nine/payload/plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal', 'world|20261228|dimension=0', '0', '0', '256', '/workspace/scratch/b80cb01a06ab/stage166-actual-quality20-warmup-nine/payload/worlds/world/db']' returned non-zero exit status 1."
+}

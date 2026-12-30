@@ -1,0 +1,15 @@
+name: R16SpawnWarmup
+version: "0.1.0"
+main: org.powernukkitx.terra.admin.R16SpawnWarmup
+api: 3.0.0
+load: POSTWORLD
+depend: [PNX-Terra]
+commands:
+  r16warmup:
+    description: Explicit bounded spawn readiness preparation, console only
+    usage: /r16warmup start <radius 1..6> | status | cancel
+    permission: pnxrtp.warmup
+permissions:
+  pnxrtp.warmup:
+    description: Prepare a separately selected immutable initial test world
+    default: op

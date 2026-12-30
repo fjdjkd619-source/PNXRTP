@@ -1,0 +1,401 @@
+{
+  "scope": "detached bounded supports ONLY; no production",
+  "sourceTree": "aea2b0fbba260ba40b44a5194c1679d79203570ebe33e91f7182b716196e3dbb",
+  "qualityTree": "94763ca9a669baef56423694eba601411af384575b6015e0e4acb093b8b590e9",
+  "count": 14,
+  "sites": 33,
+  "records": {
+    "fantasy_r16_author_cinderwake_thermal_baths": {
+      "root": "fantasy_r16_author_cinderwake_thermal_baths",
+      "sourceSHA256": "59c9cedb44bee87afb58ebe9b1bb96fe4db4a0c4684323f7615c75af64b0d23c",
+      "pilotSHA256": "514b78cc2b3dc7ec68262a7e048fdcf769bd19d631f7828997f37bce3af8f24a",
+      "unchangedGeometrySuffixSHA256": "51702cc32ed0d26bd84833130d935503778d98700d1a06e17cc1be104b96127e",
+      "depth": 3,
+      "bearing": 4481,
+      "maxAdditionalWrites": 13443,
+      "maxAdditionalReads": 31367,
+      "newReadsBounds": [
+        -40,
+        -17,
+        -34,
+        38,
+        36,
+        33
+      ],
+      "newWriteBounds": [
+        -40,
+        -16,
+        -33,
+        38,
+        36,
+        33
+      ],
+      "originalVoxels": 62981,
+      "sites": 4
+    },
+    "fantasy_r16_author_duskpetal_lantern_district": {
+      "root": "fantasy_r16_author_duskpetal_lantern_district",
+      "sourceSHA256": "904d3f86a2ca5383d6f7a6479217e2d57063831ec3bce2d8e7c772ac8a34cfa6",
+      "pilotSHA256": "aafd68a0bb7a658d82fa6d7db9d01bf6897f0f63e80495ccb35c03012faba6f6",
+      "unchangedGeometrySuffixSHA256": "80c6224c8820890ff399769e841d9b7bccb555426f6e293cac9e2c96a1386035",
+      "depth": 2,
+      "bearing": 5750,
+      "maxAdditionalWrites": 11496,
+      "maxAdditionalReads": 28740,
+      "newReadsBounds": [
+        -47,
+        -11,
+        -37,
+        45,
+        41,
+        35
+      ],
+      "newWriteBounds": [
+        -47,
+        -10,
+        -37,
+        45,
+        41,
+        35
+      ],
+      "originalVoxels": 66419,
+      "sites": 2
+    },
+    "fantasy_r16_author_frostclock_guild_market": {
+      "root": "fantasy_r16_author_frostclock_guild_market",
+      "sourceSHA256": "216df956a65def8dd63a8e880b8d857227510a841152ecaf6986813fb9520f1a",
+      "pilotSHA256": "d724e264507e35fbbc37286164ef37a9b2b569f9a59617aae6a1e65a8ff25dc7",
+      "unchangedGeometrySuffixSHA256": "701b88bbc1fe966d2090142d31e5662fa9c2dcf4d6fb8a3aed67e295e5e6d6b2",
+      "depth": 2,
+      "bearing": 2384,
+      "maxAdditionalWrites": 4768,
+      "maxAdditionalReads": 11920,
+      "newReadsBounds": [
+        -37,
+        -3,
+        -29,
+        37,
+        70,
+        29
+      ],
+      "newWriteBounds": [
+        -37,
+        -2,
+        -29,
+        37,
+        70,
+        29
+      ],
+      "originalVoxels": 51796,
+      "sites": 5
+    },
+    "fantasy_r16_author_honeyveil_apiary": {
+      "root": "fantasy_r16_author_honeyveil_apiary",
+      "sourceSHA256": "83f3134c2b21ea3309e14e659327dd7edd1e9b277f62b3802864e5add2ea53b3",
+      "pilotSHA256": "d9fa08bd288927af8077d363e6b14c3bd00f29b0a872f708e4034a24d0f58bd7",
+      "unchangedGeometrySuffixSHA256": "f3dc89254f6af41b00c22f80c7f31315fc8b38928c6d3c44596e81a8b3c6af1e",
+      "depth": 1,
+      "bearing": 2336,
+      "maxAdditionalWrites": 2336,
+      "maxAdditionalReads": 7008,
+      "newReadsBounds": [
+        -27,
+        -12,
+        -24,
+        29,
+        34,
+        24
+      ],
+      "newWriteBounds": [
+        -27,
+        -11,
+        -24,
+        29,
+        34,
+        24
+      ],
+      "originalVoxels": 35180,
+      "sites": 3
+    },
+    "fantasy_r16_author_jadefall_ruins": {
+      "root": "fantasy_r16_author_jadefall_ruins",
+      "sourceSHA256": "c4b5f04845a1b610fa0bfb3255faaf5fe1b715fa3a2a6d4ad781bbef531fce56",
+      "pilotSHA256": "7df9e09cccfcbdaaa85777a0961e0e4927c6af8413c4f69d8f2220d45dae4666",
+      "unchangedGeometrySuffixSHA256": "e9c78e63d07575aeb32b123ed90c4b05522ea70f2682b049915da4de40a468f3",
+      "depth": 2,
+      "bearing": 7910,
+      "maxAdditionalWrites": 15820,
+      "maxAdditionalReads": 39550,
+      "newReadsBounds": [
+        -51,
+        -14,
+        -48,
+        50,
+        33,
+        48
+      ],
+      "newWriteBounds": [
+        -51,
+        -13,
+        -48,
+        50,
+        33,
+        48
+      ],
+      "originalVoxels": 69863,
+      "sites": 1
+    },
+    "fantasy_r16_author_pine_barrens_sawyer_guild": {
+      "root": "fantasy_r16_author_pine_barrens_sawyer_guild",
+      "sourceSHA256": "aa7f7123e337bee7fdf0def6cb1d91e6a2d993f339fc81dd2359a93902e5858a",
+      "pilotSHA256": "43f789c54d8578fc86f079b0284e66efaf9385c73d5e5a6f0467f3ce2cf0f068",
+      "unchangedGeometrySuffixSHA256": "a6ceb111e2f1d59e11c22d7f7ee2dc40222db72bbde47189dd307174d3ebe319",
+      "depth": 2,
+      "bearing": 96,
+      "maxAdditionalWrites": 192,
+      "maxAdditionalReads": 480,
+      "newReadsBounds": [
+        -24,
+        -3,
+        -12,
+        24,
+        42,
+        16
+      ],
+      "newWriteBounds": [
+        -24,
+        -2,
+        -12,
+        24,
+        42,
+        15
+      ],
+      "originalVoxels": 16446,
+      "sites": 1
+    },
+    "fantasy_r16_author_rosethorn_labyrinth": {
+      "root": "fantasy_r16_author_rosethorn_labyrinth",
+      "sourceSHA256": "1cce1966fe62ad6e7a98282bc8f08f841f3cba9c65d26b24c804c6210e03276e",
+      "pilotSHA256": "e946272e9605b55ce16c54baed3fd6c561516fe4c45c0904839c3cf5dd8d2e16",
+      "unchangedGeometrySuffixSHA256": "44f023de9a2dfb555eb8dbbe6ebf84663ab9397627a9de100a9eec46fa9967f7",
+      "depth": 1,
+      "bearing": 4030,
+      "maxAdditionalWrites": 4030,
+      "maxAdditionalReads": 12090,
+      "newReadsBounds": [
+        -37,
+        -10,
+        -36,
+        38,
+        30,
+        35
+      ],
+      "newWriteBounds": [
+        -37,
+        -9,
+        -35,
+        38,
+        30,
+        35
+      ],
+      "originalVoxels": 32067,
+      "sites": 4
+    },
+    "fantasy_r16_author_safflower_court": {
+      "root": "fantasy_r16_author_safflower_court",
+      "sourceSHA256": "aa478cfbb6c25728d76a2a75d8e00286551461ad8f83ec3fc9d6a0d7a806e448",
+      "pilotSHA256": "e37c50116742c2d7a02c5cdc563da1ce5b10102c87acd65e985f8946742e5c8b",
+      "unchangedGeometrySuffixSHA256": "402c5d41e25f4b213b31188c8cd3b1dd603f666ae2be6cb1e8e3b7134022ed1b",
+      "depth": 3,
+      "bearing": 9969,
+      "maxAdditionalWrites": 29907,
+      "maxAdditionalReads": 69783,
+      "newReadsBounds": [
+        -58,
+        -13,
+        -50,
+        58,
+        43,
+        51
+      ],
+      "newWriteBounds": [
+        -58,
+        -12,
+        -50,
+        58,
+        43,
+        50
+      ],
+      "originalVoxels": 147218,
+      "sites": 2
+    },
+    "fantasy_r16_author_savanna_sundial_caravan_court": {
+      "root": "fantasy_r16_author_savanna_sundial_caravan_court",
+      "sourceSHA256": "a19f4188d5dc62ad7988c6e4559bb332554843e557fb981b67c5b849b4bec423",
+      "pilotSHA256": "0423f0f4e8629b4faf284600688a9a080b7dbaa55df58d7e0672979ec8f14d8a",
+      "unchangedGeometrySuffixSHA256": "0f7d92df848a556fd0537a523f1b0eab2c8f596971157fef5a240e32ff3330bf",
+      "depth": 2,
+      "bearing": 87,
+      "maxAdditionalWrites": 174,
+      "maxAdditionalReads": 435,
+      "newReadsBounds": [
+        -23,
+        -3,
+        -20,
+        23,
+        31,
+        15
+      ],
+      "newWriteBounds": [
+        -23,
+        -2,
+        -20,
+        23,
+        31,
+        14
+      ],
+      "originalVoxels": 5790,
+      "sites": 2
+    },
+    "fantasy_r16_author_steppe_silk_crown_bazaar": {
+      "root": "fantasy_r16_author_steppe_silk_crown_bazaar",
+      "sourceSHA256": "baa5b3e560a515f0a8a12bbb84e915cc51419849951ffab137f36d530f47a7a9",
+      "pilotSHA256": "04b263989e98d9a6eccbab9632dbc501afdf38b287dc8d8f53f4bbcf620fce83",
+      "unchangedGeometrySuffixSHA256": "2ddb519df6000b6c485eda74ee46a1b6c9e0064a7fb124868e8c228eb3a203e1",
+      "depth": 3,
+      "bearing": 351,
+      "maxAdditionalWrites": 1053,
+      "maxAdditionalReads": 2457,
+      "newReadsBounds": [
+        -26,
+        -4,
+        -23,
+        26,
+        35,
+        23
+      ],
+      "newWriteBounds": [
+        -26,
+        -3,
+        -23,
+        26,
+        35,
+        23
+      ],
+      "originalVoxels": 9310,
+      "sites": 3
+    },
+    "fantasy_r16_author_sunring_trials": {
+      "root": "fantasy_r16_author_sunring_trials",
+      "sourceSHA256": "10e643f1c8eea64e554b666648b141391326a6ba334ebea083e954a36d408b1b",
+      "pilotSHA256": "e7a0683d9b47691373280ec508f2a4a37f001ebaa777dd197ef29b65f1e5da45",
+      "unchangedGeometrySuffixSHA256": "95bbcaffb3fcfad1a1b5a71d04ee40918c2dbf4ba2e392aa713e6221142a4993",
+      "depth": 3,
+      "bearing": 4388,
+      "maxAdditionalWrites": 13164,
+      "maxAdditionalReads": 30716,
+      "newReadsBounds": [
+        -37,
+        -16,
+        -39,
+        37,
+        43,
+        37
+      ],
+      "newWriteBounds": [
+        -37,
+        -15,
+        -39,
+        37,
+        43,
+        36
+      ],
+      "originalVoxels": 80150,
+      "sites": 1
+    },
+    "fantasy_r16_author_tundra_aurora_sled_refuge": {
+      "root": "fantasy_r16_author_tundra_aurora_sled_refuge",
+      "sourceSHA256": "4a98b2813af3a7cc6ef1b2e4fdbc64f9d1bed8b008137fd7dc19b2a5795c19e4",
+      "pilotSHA256": "1614b61b6bf138baa076d0080f39ffc0606399162e54007288eeff636b912d7f",
+      "unchangedGeometrySuffixSHA256": "77969613ff87a1e5be281d2bbb7a9b68589b8acec4a9178475595a43822a7e80",
+      "depth": 3,
+      "bearing": 81,
+      "maxAdditionalWrites": 243,
+      "maxAdditionalReads": 567,
+      "newReadsBounds": [
+        -28,
+        -4,
+        -11,
+        28,
+        36,
+        14
+      ],
+      "newWriteBounds": [
+        -28,
+        -3,
+        -10,
+        28,
+        36,
+        13
+      ],
+      "originalVoxels": 11550,
+      "sites": 3
+    },
+    "fantasy_r16_author_vesper_loom_archive": {
+      "root": "fantasy_r16_author_vesper_loom_archive",
+      "sourceSHA256": "30d775222f19ab1a45a6e6f61fdb4a16a9464b6b504e55791c76de80e3cfa0e4",
+      "pilotSHA256": "dec3977983867dbbe696c32a85d4cb8b01852d9af0c1c1b14f4657b2ff801a2d",
+      "unchangedGeometrySuffixSHA256": "fcedc3db5ddbb87cf8e5a612884ad03e920657e6511da2397b8fc537476dd251",
+      "depth": 3,
+      "bearing": 4408,
+      "maxAdditionalWrites": 13224,
+      "maxAdditionalReads": 30856,
+      "newReadsBounds": [
+        -47,
+        -15,
+        -27,
+        52,
+        65,
+        36
+      ],
+      "newWriteBounds": [
+        -47,
+        -14,
+        -27,
+        52,
+        65,
+        35
+      ],
+      "originalVoxels": 104748,
+      "sites": 1
+    },
+    "fantasy_r16_author_winters_crown_ice_palace": {
+      "root": "fantasy_r16_author_winters_crown_ice_palace",
+      "sourceSHA256": "1e158bfe11151eb432b4812580c24a333ffdd605b6a981975d1c0b2f6387ae5f",
+      "pilotSHA256": "53379873b770e5553b1293b3e15950618e1978629764e334617b871b541ad61c",
+      "unchangedGeometrySuffixSHA256": "60cb8ad7eb5bdedf64235fe8b273ca561d623ee1c7bb6d699290acc57ca2d2cf",
+      "depth": 2,
+      "bearing": 9516,
+      "maxAdditionalWrites": 19028,
+      "maxAdditionalReads": 47570,
+      "newReadsBounds": [
+        -59,
+        -11,
+        -62,
+        57,
+        78,
+        42
+      ],
+      "newWriteBounds": [
+        -59,
+        -10,
+        -62,
+        57,
+        78,
+        42
+      ],
+      "originalVoxels": 214139,
+      "sites": 1
+    }
+  }
+}
