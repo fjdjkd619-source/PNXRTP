@@ -1,0 +1,50 @@
+{
+  "run": 52856122129,
+  "seed": 999,
+  "baseline": {
+    "job": 163625709193,
+    "artifact": 18283274393,
+    "prewarmSeconds": 311.15,
+    "spawnSeconds": 20.02,
+    "walkPacketRate": 1.519,
+    "flightPacketRate": 0,
+    "walkNear3x3": [
+      9,
+      8,
+      6,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "completedAnchors": 523,
+    "durableRows": 106,
+    "coords": 99,
+    "errors": []
+  },
+  "currentPlayer": {
+    "job": 163625709613,
+    "artifact": 18283508856,
+    "prewarmSeconds": 280.99,
+    "spawnSeconds": 6.51,
+    "walkPacketRate": 1.058,
+    "flightPacketRate": 0,
+    "walkNear3x3": [
+      9,
+      9,
+      9,
+      9,
+      6,
+      3,
+      0,
+      0
+    ],
+    "completedAnchors": 546,
+    "durableRows": 101,
+    "coords": 101,
+    "errors": []
+  },
+  "strictSustainedGate": "RED both; no promotion",
+  "scope": "Real loopback packets and stepped server positions, not actual human flight; warm spawn improvement but no sustained throughput improvement. JFR file absent on both jobs; explicit live jcmd dump next."
+}
