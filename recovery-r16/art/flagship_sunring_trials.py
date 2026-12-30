@@ -211,6 +211,13 @@ def sunring_trials():
     v.box(-33,8,8,-24,8,10,CUT);v.box(-33,9,8,-24,11,10,AIR)
     for label,x,y,z in [('South road',0,1,-35),('Arena center',0,1,0),('West training room',-17,1,0),('East seating stair',14,1,5),('East loggia',16,8,1),('West balcony',-26,9,9),('North concourse',2,1,20),('Hidden descent',0,1,21),('Champion vault',0,-5,10)]:
         v.goal(label,x,y,z)
+    # Functional judges' and athletes' preparation rooms inside the north rotunda.
+    v.box(-16,2,27,-15,4,30,BOOK);v.box(-15,2,26,-13,2,27,WOOD)
+    v.set(-14,3,26,LIGHT)
+    v.box(15,2,27,16,3,30,WOOD);v.set(15,4,29,GOLD)
+    v.box(13,1,25,15,1,28,CUT);v.box(13,2,25,15,4,27,AIR)
+    v.goal('north judges records alcove',-14,2,28)
+    v.goal('north athletes preparation alcove',14,2,26)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
