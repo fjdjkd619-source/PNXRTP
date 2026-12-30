@@ -1,5 +1,11 @@
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
+import io.netty.channel.ChannelInboundHandlerAdapter;
+import io.netty.channel.ChannelHandlerContext;
+import java.util.concurrent.atomic.AtomicReference;
+import org.cloudburstmc.protocol.common.SimpleDefinitionRegistry;
+import org.cloudburstmc.protocol.bedrock.data.definitions.ItemDefinition;
+import org.powernukkitx.utils.RuntimeBlockDefinitionRegistry;
 import io.netty.channel.nio.NioEventLoopGroup;
 import org.cloudburstmc.netty.channel.nethernet.NetherNetChannelFactory;
 import org.cloudburstmc.netty.channel.nethernet.config.NetherChannelOption;
@@ -83,7 +89,7 @@ public final class NativeOfflineSpawnProbe {
     var probeIdentity=OperatorIdentity.generate("local-protocol-probe").forPlayer(null,null);
     var signaling=new NetherNetHTTPClientSignaling(settings);
     var loop=new NioEventLoopGroup(1);
-    var received=new CompletableFuture<NetworkSettingsPacket>();var loggedIn=new CompletableFuture<Boolean>();var packs=new CompletableFuture<ResourcePacksInfoPacket>();var spawned=new CompletableFuture<Integer>();
+    var received=new CompletableFuture<NetworkSettingsPacket>();var loggedIn=new CompletableFuture<Boolean>();var packs=new CompletableFuture<ResourcePacksInfoPacket>();var spawned=new CompletableFuture<Integer>();var decodeError=new AtomicReference<Throwable>();
     Channel channel=null;
     try {
       var connection=new Bootstrap().group(loop).channelFactory(NetherNetChannelFactory.client(signaling))
@@ -103,6 +109,16 @@ public final class NativeOfflineSpawnProbe {
          };}
          @Override protected void initSession(BedrockClientSession session){
              session.setCodec(codec);
+             // Correct bounded client-side codec profile, not server-side or unlimited.
+             var helper=session.getPeer().getCodecHelper();
+             helper.setEncodingSettings(EncodingSettings.CLIENT);
+             // Opaque runtime block IDs for packet flow only, not client rendering/material acceptance.
+             helper.setBlockDefinitions(new RuntimeBlockDefinitionRegistry());
+             session.getPeer().getChannel().pipeline().addLast("local-fixture-decode-errors",new ChannelInboundHandlerAdapter(){
+                @Override public void exceptionCaught(ChannelHandlerContext ctx,Throwable cause){
+                    decodeError.compareAndSet(null,cause);spawned.completeExceptionally(cause);ctx.close();
+                }
+             });
              session.setPacketHandler(new BedrockPacketHandler(){
                  private long runtimeId=-1;
                  private final Set<Long> receivedChunks=new HashSet<>();
@@ -142,6 +158,11 @@ public final class NativeOfflineSpawnProbe {
                     var reply=new ResourcePackClientResponsePacket();reply.setResponse(ResourcePackResponse.RESOURCE_PACK_STACK_FINISHED);session.sendPacketImmediately(reply);
                     return PacketSignal.HANDLED;
                  }
+                 @Override public PacketSignal handle(ItemRegistryPacket p){
+                    var registry=SimpleDefinitionRegistry.<ItemDefinition>builder().addAll(p.getItemData()).build();
+                    session.getPeer().getCodecHelper().setItemDefinitions(registry);
+                    System.out.println("LOCAL_ITEM_REGISTRY count="+p.getItemData().size());return PacketSignal.HANDLED;
+                 }
                  @Override public PacketSignal handle(StartGamePacket p){
                     runtimeId=p.getRuntimeID();System.out.println("LOCAL_START_GAME");
                     var r=new RequestChunkRadiusPacket();r.setChunkRadius(6);r.setMaxChunkRadius(8);session.sendPacketImmediately(r);
@@ -173,7 +194,9 @@ public final class NativeOfflineSpawnProbe {
       System.out.println("LOCAL_OFFLINE_LOGIN_RESOURCE_PACK_INFO_PASS count="+info.getResourcePacks().size()+" required="+info.isResourcePackRequired());
       int count=spawned.get(120,TimeUnit.SECONDS);if(count<=0)throw new AssertionError("no chunks");
       System.out.println("LOCAL_NORMAL_SPAWN_PACKET_PASS distinctChunks="+count);
-      Thread.sleep(1000); // Allow the real initialization packet to reach the isolated server.
+      Thread.sleep(1500); // Allow the real initialization packet and follow-up packets to reach the isolated server.
+      if(decodeError.get()!=null)throw new IllegalStateException("client packet decode failed",decodeError.get());
+      System.out.println("LOCAL_CLIENT_DECODE_GATE_PASS");
 
     } finally {if(channel!=null)channel.close().syncUninterruptibly();signaling.close();loop.shutdownGracefully(0,2,TimeUnit.SECONDS).syncUninterruptibly();}
  }
