@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 133,
-  "expectedChestCount": 563,
-  "expectedEntryCount": 1697,
+  "expectedFileCount": 135,
+  "expectedChestCount": 572,
+  "expectedEntryCount": 1724,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1070,6 +1070,22 @@
       "tableCount": 6,
       "entryCount": 18,
       "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/tundra_aurora_sled_refuge.v1.authoring.json",
+      "structureId": "fantasy_tundra_aurora_sled_refuge",
+      "name": "Tundra Aurora Sled Refuge",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_tundra_aurora_sled_refuge.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mycelial_alchemy_undercity.v1.authoring.json",
+      "structureId": "fantasy_mycelial_alchemy_undercity",
+      "name": "Mycelial Alchemy Undercity",
+      "tableCount": 5,
+      "entryCount": 15,
+      "sourcePath": "recovery-r16/art/flagship_mycelial_alchemy_undercity.py"
     }
   ]
 }
