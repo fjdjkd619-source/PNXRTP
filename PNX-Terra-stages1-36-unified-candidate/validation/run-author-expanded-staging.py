@@ -85,7 +85,15 @@ def main():
  run([sys.executable,REPO/'recovery-r16/art/run_initial_author_native_loot.py',core,new,pack,author,proof/'manifest.json',jdk,out/'loot','--expected-tree',a.expected_tree,'--expected-count',a.expected_count,'--expected-tables',a.expected_tables,'--expected-entries',a.expected_entries],out/'loot.log')
  run([sys.executable,REPO/'recovery-r16/art/audit-author-shape-distinctness.py',proof,out/'material-blind-distinctness.json','--expected',a.expected_count],out/'distinctness.log')
  if a.native_site_panel:
-  native_run('NativeAuthorNaturalSitePanel',[registry/'author-routes.tsv',sites,geometry,a.expected_tree,out/'natural-site-panel.tsv'],'natural-site-panel.log')
+  # Registry TSV is four columns; the actual site panel independently requires
+  # the exact native surface-locator range (six columns) from the composed manifest.
+  site_routes=out/'natural-site-routes.tsv'
+  with site_routes.open('x') as f:
+   for row in (registry/'author-routes.tsv').read_text().splitlines():
+    fields=row.split('\t');r=m['records'][fields[0]]
+    assert len(fields)==4 and fields[1]==r['feature'] and fields[2]==r['mode'] and fields[3]==(r.get('biome') or '') and r['origin_min']<=r['origin_max']
+    f.write(row+'\t'+str(r['origin_min'])+'\t'+str(r['origin_max'])+'\n')
+  native_run('NativeAuthorNaturalSitePanel',[site_routes,sites,geometry,a.expected_tree,out/'natural-site-panel.tsv'],'natural-site-panel.log')
   native_run('NativeAuthorDistributorPanel',[registry/'author-routes.tsv',geometry,a.expected_tree,2,out/'distributor-panel.tsv'],'distributor-panel.log')
  result={'scope':'native registry, compiler, synthetic voxel geometry/actor intents, loot oracle, 60 native base samples and NBT previews; not final natural site/art/client/host acceptance','tree':a.expected_tree,'files':m['output_files'],'authorCount':a.expected_count,'dryNaturalCandidates':a.expected_natural,'labAliases':a.expected_count-a.expected_natural,'nativeLootTables':a.expected_tables,'nativeLootEntries':a.expected_entries,'coreSHA256':sha(core),'baseAdapterSHA256':sha(adapter),'catalogAdapterSHA256':sha(new),'previewSHA256':sha(out/'PNXRTP-author-native-previews.zip'),'nativeSitePanelRequested':a.native_site_panel}
  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
