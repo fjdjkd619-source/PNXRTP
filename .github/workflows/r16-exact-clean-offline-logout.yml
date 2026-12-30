@@ -32,7 +32,7 @@ jobs:
           grep -q 'left the game' exact-offline/server.log
           if grep -Eq 'Error ticking player|Failed to save player data' exact-offline/server.log; then exit 1; fi
           mkdir -p readback
-          javac -proc:none -cp clean/pnx/powernukkitx.jar -d readback 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage236-fixed-local-logout/LocalSkinLogoutReadback.java'
+          javac -proc:none -cp clean/pnx/powernukkitx.jar -d readback 'PNX-Terra-stages1-36-unified-candidate/validation/evidence/routed-art-runtime/stage236-actual-logout-fix-fixture/LocalSkinLogoutReadback.java'
           java -cp "readback:clean/pnx/powernukkitx.jar" org.powernukkitx.LocalSkinLogoutReadback exact-offline | tee exact-offline/player-storage.txt
       - name: Preserve scoped evidence
         if: always()
