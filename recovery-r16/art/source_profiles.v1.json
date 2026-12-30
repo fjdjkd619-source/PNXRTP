@@ -1141,7 +1141,7 @@
     {
       "profileId": "frosthollow_clan_hall",
       "sourcePath": "recovery-r16/art/flagship_frosthollow_clan_hall.py",
-      "gitBlobSha1": "c845ae0e46c29e4c0133becb0ed227bb4b92c143",
+      "gitBlobSha1": "c9a5c59169dd42eb5a3bc4fddee7fc9fa2096ede",
       "featureRootId": "fantasy_frosthollow_clan_hall",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/frosthollow_clan_hall.v1.authoring.json",
@@ -1151,12 +1151,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=376",
-          "route_goals=14/14 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=67x43x59; explicit_cells=37749; occupied_nonair=29189",
-          "two exact repeated row SHA256 9013cc45c0cb596cc1afc960e563c56b34156188faab0477892b38823c67b032",
+          "terrain_clearance_applied=true; failed=[]; added=380",
+          "route_goals=15/15 walkable and reachable",
+          "dimensions=67x43x59; explicit_cells=37753; occupied_nonair=29207",
+          "occupied_bounds=[-33,-8,-30,33,34,28]",
+          "two exact repeated row SHA256 ab62c7b7188924142979e7a9f1ea96b51dba11211d71d7e616a364bb3fa90bc1",
           "negative disconnected rejected",
-          "visual revision: grounded snowy scalloped bank foundations, independently functional winter brewhouse and smithing yard with warm lighting, actual upper sleeping loft and supported stair, deep timber dormer roofs and rooted snowy trees; actual exterior and section inspected; earlier version preserved at a798192d25d8fe19b21e979e2ca307fa4198be58"
+          "New actual reachable elevated east winter steward reading balcony with carved rail, shelves, map bench and supported stair; existing west sleeping loft and 3 unchanged chest identities. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3807,6 +3808,60 @@
           "two exact repeated row SHA256 18d3814ecde1f3f8a58d3e4b1062cd3fcfe4076be544d2438d6dd22bb2e9e1ae",
           "negative disconnected rejected",
           "Four inhabited gothic guild districts around richly carved rose-window civic hall, differing lengths/heights/roof orientations and eight individual dormers, side bays and porches, two unequal needle spires, garden reflecting basins (196 contained water), actual upper coin loft and high civic council, two connected lower strata with hidden crypt and treasury. Excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "orange_desert_mosaic_guild",
+      "sourcePath": "recovery-r16/art/flagship_orange_desert_mosaic_guild.py",
+      "gitBlobSha1": "0af8e6f682e44ae2e2e7edd005cd17adc9cb9eaf",
+      "featureRootId": "fantasy_orange_desert_mosaic_guild",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/orange_desert_mosaic_guild.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=16",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=47x38x27; explicit_cells=12806; occupied_nonair=7900",
+          "occupied_bounds=[-23,0,-11,23,37,15]",
+          "two exact repeated row SHA256 7962a8964b2d12c86ee2ad8c6994abaad1abb2a33e1ecb5b2d074d35e2838db1",
+          "negative disconnected rejected",
+          "Sparse pier-supported artisan guild with enormous colorful tiled fan crest, two differing sawtooth/curved workshop roofs with glazed strips, deeply layered bay windows and inlaid geometric rear panels, actual upper pattern archive and hidden tessera locker. Dry ORANGE_DESERT:96 bearings y=-1, 414 shell, 13316 exact read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "starvine_hanging_vineyard",
+      "sourcePath": "recovery-r16/art/flagship_starvine_hanging_vineyard.py",
+      "gitBlobSha1": "c30c4487d4dea7ad9bc657b8ffdbb0b3f2311497",
+      "featureRootId": "fantasy_starvine_hanging_vineyard",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/starvine_hanging_vineyard.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=30",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=88x75x39; explicit_cells=40558; occupied_nonair=30712",
+          "occupied_bounds=[-44,-24,-17,43,50,21]",
+          "two exact repeated row SHA256 0550dd2a41858ea71d6a1e688b58ed87c2c5d0ea6851a277d33205d9304a85ed",
+          "negative disconnected rejected",
+          "Three uneven floating vineyard masses connected by two authored graded lighted bridges, jagged rock shelves and hanging roots, separate vine trellises and differently roofed orchard/merchant dwellings, deep window bays, tall violet glazed upper wind ledger, accessible root-cellar fully inside western rock. Static vineyard ornament, not custom grape growth. Floating lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
