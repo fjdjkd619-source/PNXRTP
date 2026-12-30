@@ -1,0 +1,9 @@
+{
+  "stage": 297,
+  "run": 52842915808,
+  "job": 163580838110,
+  "checks": 427272,
+  "seededPlacements": 10000,
+  "verdict": "PASS",
+  "scope": "isolated exact source-to-target region routing, not disk segmentation or production"
+}
