@@ -1,0 +1,3 @@
+Dec 30, 2026 12:27:16 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=192 written=45
+LIVE_TARGET_COALESCE_FAULT_PASS exact quota refusal, real post-force derived failure poisons, all32 recovered and retry idempotent

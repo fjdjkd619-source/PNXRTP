@@ -1,0 +1,51 @@
+--- a/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -450,6 +450,17 @@
+                     sequence=Math.incrementExact(sequence);frameBytes=Math.addExact(frameBytes,HEADER_BYTES+(long)payload.length+TRAILER_BYTES);
+                 }
+                 if(prepared.isEmpty())return List.copyOf(results);
++                // Only an explicit immutable bound world's WAL-owned derived tree
++                // can coalesce target projection writes. The journal lock hides
++                // all intermediate target rows, and full ordered preflight is
++                // retained before the authoritative group force.
++                Map<GroupIndexKey,JournalShardedIndex.Mutation> finalTargets = null;
++                if (useRebuildableWalLive && boundPolicy != null) {
++                    finalTargets = new HashMap<>();
++                    for (var mutation : ordered)
++                        if (JournalTargetIndex.isMutation(mutation))
++                            finalTargets.put(new GroupIndexKey(mutation.family(),mutation.key()), mutation);
++                }
+                 history.ensureEncodedBatchCapacity(frames);
+                 JournalDiskBudget.Lease admission=JournalDiskBudget.reserveCommitted(path,frameBytes);
+                 try {
+@@ -463,7 +474,9 @@
+                         String id=item.record.key().stableId();
+                         appendEncodedToHistory(item.payload);appendToPlacementStore(id,item.payload);
+                         placementCount++;
+-                        publishEntitySpawnOwners(id,item.record);publishTargetPlacementIndexes(item.mutations);
++                        publishEntitySpawnOwners(id,item.record);
++                        if (finalTargets == null) publishTargetPlacementIndexes(item.mutations);
++                        else publishLastTargetPlacementIndexes(item.mutations,finalTargets);
+                     }
+                     nextSequence=sequence;
+                 } catch(IOException|RuntimeException|Error failure) {
+@@ -1082,6 +1095,19 @@
+             if (JournalTargetIndex.isLinkMutation(mutation)) retainedTargetIndexEntries++;
+         }
+     }
++
++    /** Publish only each target row's final mutation at its original final
++     * position, after the complete WAL group was forced. A later write/close
++     * failure poisons the journal; no reader can observe partial projections. */
++    private void publishLastTargetPlacementIndexes(List<JournalShardedIndex.Mutation> mutations,
++            Map<GroupIndexKey,JournalShardedIndex.Mutation> finalTargets) throws IOException {
++        for (JournalShardedIndex.Mutation mutation : mutations) {
++            if (!JournalTargetIndex.isMutation(mutation)) continue;
++            if (finalTargets.get(new GroupIndexKey(mutation.family(),mutation.key())) == mutation)
++                placementStore.put(mutation.family(),mutation.key(),mutation.value());
++            if (JournalTargetIndex.isLinkMutation(mutation)) retainedTargetIndexEntries++;
++        }
++    }
+ 
+     private void indexPlacement(String placementId, Set<ChunkPos> targets) throws IOException {
+         if (recoveryTargetBatch != null) {
