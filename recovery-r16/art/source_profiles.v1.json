@@ -935,7 +935,7 @@
     {
       "profileId": "oathglass_tribunal",
       "sourcePath": "recovery-r16/art/flagship_oathglass_tribunal.py",
-      "gitBlobSha1": "74343d68a051c433168e9b9d5f0f7b938ff4f36b",
+      "gitBlobSha1": "186b044bf62920c179f495be954efed548c4d561",
       "featureRootId": "fantasy_oathglass_tribunal",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/oathglass_tribunal.v1.authoring.json",
@@ -945,12 +945,11 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=413",
-          "route_goals=15/15 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=73x37x60; explicit_cells=31250; occupied_nonair=28192",
-          "two exact repeated row SHA256 15850ada5917d792e6ff85d6d680e259501751e6e8b3e0b66d6a14ce445afcc7",
-          "negative disconnected rejected",
-          "visual revision: individually founded terraced civic hall; accessible two-floor records tower with supported stair, archive and separate witness garden canopy, projecting spectator alcoves and furnished clerical hall; actual exterior and section inspected; earlier version preserved at 011cc65650a3a99957ba7d0d3aa51e69a47513ff"
+          "terrain_clearance_applied=true; failed=[]; added=466",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=73x37x60; explicit_cells=31318; occupied_nonair=28195",
+          "two exact repeated row SHA256 7f368d3112f23aa2f4e62b43ef8222ccd8299dd7e1bbe8448948f889c1e4f086",
+          "Negative disconnected rejected. Added reachable witness archive reading alcove, bench, books and lamps and preserved authored garden; original chest identities unchanged. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3107,6 +3106,60 @@
           "two exact repeated row SHA256 7c3d9505325d3435717b755703ff60e40889c92ab0ebc6f16868a2d393079053",
           "negative disconnected rejected",
           "Colossal enamel and gold scarab carapace with six articulated legs, eye inlays, solar disk, carved bands, exterior obelisks, two guild chambers, genuinely reachable observatory and two distinct subterranean burial levels. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "amber_honeycomb_fortress",
+      "sourcePath": "recovery-r16/art/flagship_amber_honeycomb_fortress.py",
+      "gitBlobSha1": "b89ae3c485b8ee01a81f23b45fab5662b3117e46",
+      "featureRootId": "fantasy_amber_honeycomb_fortress",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/amber_honeycomb_fortress.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=100",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=87x67x79; explicit_cells=121572; occupied_nonair=63548",
+          "occupied_bounds=[-43,-9,-39,43,57,39]",
+          "two exact repeated row SHA256 464728e7e4d1084248eac291f280898a422ed48f53f0e54a787ff318ee07dd8b",
+          "negative disconnected rejected",
+          "Six interconnected inhabitable hexagon cells of differing sizes and heights with glazed amber central lantern, deep portal reliefs, functional workshops and all six accessible cells, elevated queen gallery and concealed archive. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "mariners_gable_canal_exchange",
+      "sourcePath": "recovery-r16/art/flagship_mariners_gable_canal_exchange.py",
+      "gitBlobSha1": "ab3ef576ade6686f26ec654d68c48b0527a9c2b1",
+      "featureRootId": "fantasy_mariners_gable_canal_exchange",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/mariners_gable_canal_exchange.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=1035; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=82",
+          "route_goals=20/20 walkable and reachable",
+          "dimensions=87x48x89; explicit_cells=89434; occupied_nonair=54002",
+          "occupied_bounds=[-43,-9,-44,43,38,44]",
+          "two exact repeated row SHA256 ee1d6d9248d6636ce1c57080762873b115cfb015813d05b3e026bb10d0b4cd05",
+          "negative disconnected rejected",
+          "Six merchant rowhouses with varied gables, timber rear facades and reachable upper lofts, continuous lined canal with two graded bridges, decorated quays, static dock cranes, civic council building and buried dry charter archive. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
