@@ -1,0 +1,3151 @@
+{
+  "entity": {
+    "textures/entity/axolotl/axolotl_blue.png": {
+      "faces": 24,
+      "layout": "axolotl",
+      "model": "geometry.axolotl",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/axolotl/axolotl_blue_baby.png": {
+      "faces": 28,
+      "layout": "baby_axolotl",
+      "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/axolotl/axolotl_cyan.png": {
+      "faces": 24,
+      "layout": "axolotl",
+      "model": "geometry.axolotl",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/axolotl/axolotl_cyan_baby.png": {
+      "faces": 28,
+      "layout": "baby_axolotl",
+      "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/axolotl/axolotl_gold.png": {
+      "faces": 24,
+      "layout": "axolotl",
+      "model": "geometry.axolotl",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/axolotl/axolotl_gold_baby.png": {
+      "faces": 28,
+      "layout": "baby_axolotl",
+      "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/axolotl/axolotl_lucy.png": {
+      "faces": 24,
+      "layout": "axolotl",
+      "model": "geometry.axolotl",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/axolotl/axolotl_lucy_baby.png": {
+      "faces": 28,
+      "layout": "baby_axolotl",
+      "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/axolotl/axolotl_wild.png": {
+      "faces": 24,
+      "layout": "axolotl",
+      "model": "geometry.axolotl",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/axolotl/axolotl_wild_baby.png": {
+      "faces": 28,
+      "layout": "baby_axolotl",
+      "model": "geometry.axolotl.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/bee/bee.png": {
+      "faces": 30,
+      "layout": "bee",
+      "model": "geometry.bee",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/bee/bee_angry.png": {
+      "faces": 30,
+      "layout": "bee",
+      "model": "geometry.bee",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/bee/bee_angry_baby.png": {
+      "faces": 30,
+      "layout": "baby_bee",
+      "model": "geometry.bee.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/bee/bee_angry_nectar.png": {
+      "faces": 30,
+      "layout": "bee",
+      "model": "geometry.bee",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/bee/bee_angry_nectar_baby.png": {
+      "faces": 30,
+      "layout": "baby_bee",
+      "model": "geometry.bee.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/bee/bee_baby.png": {
+      "faces": 30,
+      "layout": "baby_bee",
+      "model": "geometry.bee.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/bee/bee_nectar.png": {
+      "faces": 30,
+      "layout": "bee",
+      "model": "geometry.bee",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/bee/bee_nectar_baby.png": {
+      "faces": 30,
+      "layout": "baby_bee",
+      "model": "geometry.bee.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/blaze.tga": {
+      "faces": 12,
+      "layout": "blaze",
+      "model": "geometry.blaze",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/breeze/breeze.png": {
+      "faces": 18,
+      "layout": "breeze",
+      "model": "geometry.breeze",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/allblackcat.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/allblackcat_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/britishshorthair.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/britishshorthair_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/calico.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/calico_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/jellie.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/jellie_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/persian.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/persian_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/ragdoll.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/ragdoll_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/redtabby.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/redtabby_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/siamese_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/siamesecat.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/tabby.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/tabby_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/tuxedo.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/tuxedo_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/cat/white.png": {
+      "faces": 54,
+      "layout": "cat",
+      "model": "geometry.cat",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/cat/white_baby.png": {
+      "faces": 60,
+      "layout": "baby_cat",
+      "model": "geometry.cat.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/chicken/chicken.png": {
+      "faces": 36,
+      "layout": "chicken",
+      "model": "geometry.chicken.v1.12",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/chicken/chicken_cold_baby.png": {
+      "faces": 24,
+      "layout": "baby_chicken",
+      "model": "geometry.chicken.baby",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "textures/entity/chicken/chicken_temperate_baby.png": {
+      "faces": 24,
+      "layout": "baby_chicken",
+      "model": "geometry.chicken.baby",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "textures/entity/chicken/chicken_warm.png": {
+      "faces": 36,
+      "layout": "chicken",
+      "model": "geometry.chicken.v1.12",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/chicken/chicken_warm_baby.png": {
+      "faces": 24,
+      "layout": "baby_chicken",
+      "model": "geometry.chicken.baby",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "textures/entity/cow/cow_cold_baby.png": {
+      "faces": 54,
+      "layout": "baby_cow",
+      "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/cow_temperate_baby.png": {
+      "faces": 54,
+      "layout": "baby_cow",
+      "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/cow/cow_warm_baby.png": {
+      "faces": 54,
+      "layout": "baby_cow",
+      "model": "geometry.cow.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/creeper/creeper.png": {
+      "faces": 18,
+      "layout": "creeper",
+      "model": "geometry.creeper.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/dragon/dragon.tga": {
+      "faces": 106,
+      "layout": "ender_dragon",
+      "model": "geometry.dragon",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/dragon/dragon_exploding.png": {
+      "faces": 106,
+      "layout": "ender_dragon",
+      "model": "geometry.dragon",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/enderman/enderman.tga": {
+      "faces": 24,
+      "layout": "enderman",
+      "model": "geometry.enderman.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/endermite.png": {
+      "faces": 24,
+      "layout": "endermite",
+      "model": "geometry.endermite",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/fox/arctic_fox.png": {
+      "faces": 54,
+      "layout": "fox",
+      "model": "geometry.fox",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/fox/fox.png": {
+      "faces": 54,
+      "layout": "fox",
+      "model": "geometry.fox",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/fox/fox_baby.png": {
+      "faces": 48,
+      "layout": "baby_fox",
+      "model": "geometry.fox.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/fox/fox_sleep_baby.png": {
+      "faces": 48,
+      "layout": "baby_fox",
+      "model": "geometry.fox.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/fox/fox_snow_baby.png": {
+      "faces": 48,
+      "layout": "baby_fox",
+      "model": "geometry.fox.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/fox/fox_snow_sleep_baby.png": {
+      "faces": 48,
+      "layout": "baby_fox",
+      "model": "geometry.fox.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/frog/cold_frog.png": {
+      "faces": 68,
+      "layout": "frog",
+      "model": "geometry.frog",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "textures/entity/frog/temperate_frog.png": {
+      "faces": 68,
+      "layout": "frog",
+      "model": "geometry.frog",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "textures/entity/frog/warm_frog.png": {
+      "faces": 68,
+      "layout": "frog",
+      "model": "geometry.frog",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "textures/entity/ghast/ghast.png": {
+      "faces": 28,
+      "layout": "ghast",
+      "model": "geometry.ghast",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/ghast/ghast_shooting.png": {
+      "faces": 28,
+      "layout": "ghast",
+      "model": "geometry.ghast",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/goat/goat.png": {
+      "faces": 56,
+      "layout": "goat",
+      "model": "geometry.goat",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/goat/goat_baby.png": {
+      "faces": 54,
+      "layout": "baby_goat",
+      "model": "geometry.goat.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/guardian.png": {
+      "faces": 54,
+      "layout": "guardian",
+      "model": "geometry.guardian.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/guardian_elder.png": {
+      "faces": 54,
+      "layout": "guardian",
+      "model": "geometry.guardian.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/hoglin/hoglin.png": {
+      "faces": 56,
+      "layout": "hoglin",
+      "model": "geometry.hoglin",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/hoglin/hoglin_baby.png": {
+      "faces": 62,
+      "layout": "baby_hoglin",
+      "model": "geometry.hoglin.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/illager/evoker.png": {
+      "faces": 48,
+      "layout": "evoker",
+      "model": "geometry.evoker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/illager/ravager.png": {
+      "faces": 54,
+      "layout": "ravager",
+      "model": "geometry.ravager",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/phantom.tga": {
+      "faces": 36,
+      "layout": "phantom",
+      "model": "geometry.phantom",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/pig/pig_cold_baby.png": {
+      "faces": 42,
+      "layout": "baby_pig",
+      "model": "geometry.pig.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/pig/pig_temperate_baby.png": {
+      "faces": 42,
+      "layout": "baby_pig",
+      "model": "geometry.pig.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/pig/pig_warm_baby.png": {
+      "faces": 42,
+      "layout": "baby_pig",
+      "model": "geometry.pig.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/piglin/piglin.png": {
+      "faces": 96,
+      "layout": "piglin",
+      "model": "geometry.piglin",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/piglin/piglin_baby.png": {
+      "faces": 54,
+      "layout": "baby_piglin",
+      "model": "geometry.piglin.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/piglin/piglin_brute.png": {
+      "faces": 96,
+      "layout": "piglin",
+      "model": "geometry.piglin",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/piglin/zombie_piglin.png": {
+      "faces": 96,
+      "layout": "piglin",
+      "model": "geometry.piglin",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/piglin/zombie_piglin_baby.png": {
+      "faces": 54,
+      "layout": "baby_piglin",
+      "model": "geometry.piglin.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/pillager.png": {
+      "faces": 36,
+      "layout": "pillager",
+      "model": "geometry.pillager",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/rabbit/rabbit_black_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_brown_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_gold_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_salt_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_toast_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_white_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/rabbit/rabbit_white_splotched_baby.png": {
+      "faces": 54,
+      "layout": "baby_rabbit",
+      "model": "geometry.rabbit.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/shulker/shulker_black.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_blue.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_brown.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_cyan.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_gray.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_green.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_light_blue.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_lime.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_magenta.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_orange.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_pink.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_purple.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_red.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_silver.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_undyed.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_white.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/shulker/shulker_yellow.png": {
+      "faces": 18,
+      "layout": "shulker",
+      "model": "geometry.shulker.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/silverfish.png": {
+      "faces": 60,
+      "layout": "silverfish",
+      "model": "geometry.silverfish",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/bogged.png": {
+      "faces": 36,
+      "layout": "bogged",
+      "model": "geometry.skeleton.bogged",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/bogged_clothes.png": {
+      "faces": 24,
+      "layout": "bogged_armor",
+      "model": "geometry.bogged.armor",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/skeleton.png": {
+      "faces": 24,
+      "layout": "skeleton",
+      "model": "geometry.skeleton.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/stray.png": {
+      "faces": 24,
+      "layout": "stray",
+      "model": "geometry.skeleton.stray.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/stray_overlay.png": {
+      "faces": 24,
+      "layout": "stray_armor",
+      "model": "geometry.stray.armor.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/skeleton/wither_skeleton.png": {
+      "faces": 24,
+      "layout": "wither_skeleton",
+      "model": "geometry.skeleton.wither.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/slime/magmacube_v2.tga": {
+      "faces": 54,
+      "layout": "magma_cube_v2",
+      "model": "geometry.magma_cube_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/slime/slime.png": {
+      "faces": 24,
+      "layout": "slime",
+      "model": "geometry.slime",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/spider/cave_spider.tga": {
+      "faces": 24,
+      "layout": "spider",
+      "model": "geometry.spider.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/spider/spider.tga": {
+      "faces": 24,
+      "layout": "spider",
+      "model": "geometry.spider.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/vex/vex.png": {
+      "faces": 32,
+      "layout": "vex",
+      "model": "geometry.vex.v1.8",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/vex/vex_charging.png": {
+      "faces": 32,
+      "layout": "vex",
+      "model": "geometry.vex.v1.8",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/vindicator.png": {
+      "faces": 48,
+      "layout": "vindicator",
+      "model": "geometry.vindicator.v1.8",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/warden/warden.png": {
+      "faces": 42,
+      "layout": "warden",
+      "model": "geometry.warden",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/witch.png": {
+      "faces": 66,
+      "layout": "witch",
+      "model": "geometry.villager.witch.v1.8:geometry.villager.v1.8",
+      "size": [
+        128,
+        256
+      ]
+    },
+    "textures/entity/wither_boss/wither.png": {
+      "faces": 36,
+      "layout": "wither_boss",
+      "model": "geometry.witherBoss",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/wolf/wolf.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_ashen.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_ashen_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_ashen_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_ashen_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_black.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_black_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_black_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_black_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_chestnut_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_rusty.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_rusty_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_rusty_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_rusty_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_snowy_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_spotted.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_spotted_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_spotted_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_spotted_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_striped.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_striped_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_striped_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_striped_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods_angry.png": {
+      "faces": 42,
+      "layout": "wolf",
+      "model": "geometry.wolf",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods_angry_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/wolf/wolf_woods_baby.png": {
+      "faces": 60,
+      "layout": "baby_wolf",
+      "model": "geometry.wolf.baby",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/entity/zoglin/zoglin.png": {
+      "faces": 56,
+      "layout": "hoglin",
+      "model": "geometry.hoglin",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/zoglin/zoglin_baby.png": {
+      "faces": 62,
+      "layout": "baby_hoglin",
+      "model": "geometry.hoglin.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie/drowned.tga": {
+      "faces": 72,
+      "layout": "drowned",
+      "model": "geometry.zombie.drowned.v1.16",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie/drowned_baby.tga": {
+      "faces": 42,
+      "layout": "baby_zombie",
+      "model": "geometry.zombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie/husk.png": {
+      "faces": 24,
+      "layout": "husk",
+      "model": "geometry.zombie.husk.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/zombie/husk_baby.png": {
+      "faces": 42,
+      "layout": "baby_zombie",
+      "model": "geometry.zombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie/zombie.png": {
+      "faces": 24,
+      "layout": "zombie",
+      "model": "geometry.zombie.v1.8",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "textures/entity/zombie/zombie_baby.png": {
+      "faces": 42,
+      "layout": "baby_zombie",
+      "model": "geometry.zombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/zombie-villager.png": {
+      "faces": 48,
+      "layout": "zombie_villager_v2",
+      "model": "geometry.zombie.villager_v2",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "textures/entity/zombie_villager2/zombie-villager_baby.png": {
+      "faces": 60,
+      "layout": "baby_zombie_villager",
+      "model": "geometry.villagerzombie.baby",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "items": {
+    "textures/items/amethyst_shard.png": [
+      64,
+      64
+    ],
+    "textures/items/apple.png": [
+      64,
+      64
+    ],
+    "textures/items/apple_golden.png": [
+      64,
+      64
+    ],
+    "textures/items/book_enchanted.png": [
+      64,
+      64
+    ],
+    "textures/items/book_normal.png": [
+      64,
+      64
+    ],
+    "textures/items/book_writable.png": [
+      64,
+      64
+    ],
+    "textures/items/book_written.png": [
+      64,
+      64
+    ],
+    "textures/items/bread.png": [
+      64,
+      64
+    ],
+    "textures/items/carrot.png": [
+      64,
+      64
+    ],
+    "textures/items/carrot_golden.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/copper_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/diamond_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/emerald.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/gold_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/iron_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_ingot.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/netherite_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/potato.png": [
+      64,
+      64
+    ],
+    "textures/items/potato_baked.png": [
+      64,
+      64
+    ],
+    "textures/items/potion_bottle_empty.png": [
+      64,
+      64
+    ],
+    "textures/items/quartz.png": [
+      64,
+      64
+    ],
+    "textures/items/stone_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/stone_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/stone_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/stone_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/stone_sword.png": [
+      64,
+      64
+    ],
+    "textures/items/wood_axe.png": [
+      64,
+      64
+    ],
+    "textures/items/wood_hoe.png": [
+      64,
+      64
+    ],
+    "textures/items/wood_pickaxe.png": [
+      64,
+      64
+    ],
+    "textures/items/wood_shovel.png": [
+      64,
+      64
+    ],
+    "textures/items/wood_sword.png": [
+      64,
+      64
+    ]
+  },
+  "terrain": {
+    "textures/blocks/amethyst_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_leaves.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_leaves_flowers.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_leaves_flowers_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_plant.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/azalea_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_leaf.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_singleleaf.png": [
+      64,
+      64
+    ],
+    "textures/blocks/bamboo_small_leaf.png": [
+      64,
+      64
+    ],
+    "textures/blocks/basalt_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/basalt_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/blackstone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/blackstone_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/blue_ice.png": [
+      64,
+      64
+    ],
+    "textures/blocks/brick.png": [
+      64,
+      64
+    ],
+    "textures/blocks/calcite.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cherry_leaves.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cherry_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cherry_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cherry_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cherry_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/clay.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coal_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coarse_dirt.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cobblestone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/cobblestone_mossy.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_black.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_cyan.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_gray.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_green.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_light_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_lime.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_magenta.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_silver.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/concrete_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/copper_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_blue_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_blue_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_pink_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_purple_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_red_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_fan_yellow_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_pink_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_blue_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_pink_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_purple_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_red_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_plant_yellow_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_purple_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_red_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/coral_yellow_dead.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/chiseled_deepslate.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/cobbled_deepslate.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/cracked_deepslate_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/cracked_deepslate_tiles.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_coal_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_copper_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_diamond_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_emerald_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_gold_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_iron_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_lapis_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_redstone_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_tiles.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/deepslate_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/deepslate/polished_deepslate.png": [
+      64,
+      64
+    ],
+    "textures/blocks/diamond_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dirt.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dirt_podzol_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dirt_podzol_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/dirt_with_roots.png": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_fern_bottom.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_fern_carried.png": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_fern_top.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_grass_bottom.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_grass_carried.png": [
+      64,
+      64
+    ],
+    "textures/blocks/double_plant_grass_top.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/dripstone_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/emerald_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/end_stone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/fern.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/fern_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_allium.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_blue_orchid.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_cornflower.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_dandelion.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_houstonia.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_lily_of_the_valley.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_oxeye_daisy.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_rose.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_tulip_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_tulip_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_tulip_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_tulip_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/flower_wither_rose.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_black.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_cyan.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_gray.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_green.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_light_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_lime.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_magenta.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_silver.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glass_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_black.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_cyan.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_gray.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_green.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_light_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_lime.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_magenta.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_silver.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/glazed_terracotta_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/gold_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_carried.png": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_path_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_path_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_side.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_side_snowed.png": [
+      64,
+      64
+    ],
+    "textures/blocks/grass_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/gravel.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_black.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_cyan.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_gray.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_green.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_light_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_lime.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_magenta.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_silver.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/hardened_clay_stained_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/huge_fungus/crimson_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/huge_fungus/warped_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/ice.png": [
+      64,
+      64
+    ],
+    "textures/blocks/ice_packed.png": [
+      64,
+      64
+    ],
+    "textures/blocks/iron_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/kelp_a.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/kelp_b.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/kelp_c.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/kelp_d.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/kelp_top.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/kelp_top_bulb.tga": [
+      32,
+      640
+    ],
+    "textures/blocks/lapis_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaf_litter.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_acacia.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_acacia_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_acacia_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_big_oak.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_big_oak_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_big_oak_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_birch.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_birch_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_birch_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_jungle.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_jungle_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_jungle_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_oak.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_oak_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_oak_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_spruce.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_spruce_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/leaves_spruce_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_acacia.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_acacia_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_big_oak.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_big_oak_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_birch.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_birch_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_jungle.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_jungle_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_oak.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_oak_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_spruce.png": [
+      64,
+      64
+    ],
+    "textures/blocks/log_spruce_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_leaves.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_leaves_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mangrove_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/moss_block.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mud.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mud_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mycelium_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/mycelium_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/nether_gold_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/netherrack.png": [
+      64,
+      64
+    ],
+    "textures/blocks/orange_poplar_leaves.png": [
+      64,
+      64
+    ],
+    "textures/blocks/orange_poplar_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/packed_mud.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_oak_leaves.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_oak_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_oak_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_oak_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/pale_oak_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_acacia.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_big_oak.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_birch.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_jungle.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_oak.png": [
+      64,
+      64
+    ],
+    "textures/blocks/planks_spruce.png": [
+      64,
+      64
+    ],
+    "textures/blocks/polished_basalt_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/polished_blackstone_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/poplar_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/poplar_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/poplar_planks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/prismarine_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/prismarine_dark.png": [
+      64,
+      64
+    ],
+    "textures/blocks/prismarine_rough.png": [
+      64,
+      256
+    ],
+    "textures/blocks/quartz_block_bottom.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_chiseled.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_chiseled_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_lines.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_lines_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_block_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/quartz_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_poplar_leaves.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_poplar_leaves_opaque.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sand.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sandstone_bottom.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sandstone_carved.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sandstone_normal.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sandstone_smooth.png": [
+      64,
+      64
+    ],
+    "textures/blocks/red_sandstone_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/redstone_ore.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sand.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sandstone_bottom.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sandstone_carved.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sandstone_normal.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sandstone_smooth.png": [
+      64,
+      64
+    ],
+    "textures/blocks/sandstone_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/seagrass.png": [
+      32,
+      576
+    ],
+    "textures/blocks/seagrass_carried.png": [
+      32,
+      32
+    ],
+    "textures/blocks/seagrass_doubletall_bottom_a.tga": [
+      32,
+      608
+    ],
+    "textures/blocks/seagrass_doubletall_bottom_b.tga": [
+      32,
+      608
+    ],
+    "textures/blocks/seagrass_doubletall_top_a.tga": [
+      32,
+      608
+    ],
+    "textures/blocks/seagrass_doubletall_top_b.tga": [
+      32,
+      608
+    ],
+    "textures/blocks/snow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/soul_sand.png": [
+      64,
+      64
+    ],
+    "textures/blocks/soul_soil.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_andesite.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_andesite_smooth.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_diorite.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_diorite_smooth.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_granite.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_granite_smooth.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_slab_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stone_slab_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stonebrick.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stonebrick_carved.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stonebrick_cracked.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stonebrick_mossy.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_acacia_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_acacia_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_birch_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_birch_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_cherry_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_cherry_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_dark_oak_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_dark_oak_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_jungle_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_jungle_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_mangrove_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_mangrove_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_oak_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_oak_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_pale_oak_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_pale_oak_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_poplar_log_side.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_poplar_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_spruce_log.png": [
+      64,
+      64
+    ],
+    "textures/blocks/stripped_spruce_log_top.png": [
+      64,
+      64
+    ],
+    "textures/blocks/suspicious_sand_0.png": [
+      64,
+      64
+    ],
+    "textures/blocks/tallgrass.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/tallgrass_carried.tga": [
+      64,
+      64
+    ],
+    "textures/blocks/tuff.png": [
+      64,
+      64
+    ],
+    "textures/blocks/tuff_bricks.png": [
+      64,
+      64
+    ],
+    "textures/blocks/waterlily.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_black.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_brown.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_cyan.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_gray.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_green.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_light_blue.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_lime.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_magenta.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_orange.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_pink.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_purple.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_red.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_silver.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_white.png": [
+      64,
+      64
+    ],
+    "textures/blocks/wool_colored_yellow.png": [
+      64,
+      64
+    ],
+    "textures/blocks/yellow_poplar_leaves.png": [
+      64,
+      64
+    ],
+    "textures/blocks/yellow_poplar_leaves_opaque.png": [
+      64,
+      64
+    ]
+  }
+}

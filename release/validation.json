@@ -1,0 +1,293 @@
+{
+  "all_asset_palettes_gt4": true,
+  "all_texture_paths_unique": true,
+  "animated_frames": {
+    "textures/blocks/kelp_a.tga": 20,
+    "textures/blocks/kelp_b.tga": 20,
+    "textures/blocks/kelp_c.tga": 20,
+    "textures/blocks/kelp_d.tga": 20,
+    "textures/blocks/kelp_top.tga": 20,
+    "textures/blocks/kelp_top_bulb.tga": 20,
+    "textures/blocks/prismarine_rough.png": 4,
+    "textures/blocks/seagrass.png": 18,
+    "textures/blocks/seagrass_doubletall_bottom_a.tga": 19,
+    "textures/blocks/seagrass_doubletall_bottom_b.tga": 19,
+    "textures/blocks/seagrass_doubletall_top_a.tga": 19,
+    "textures/blocks/seagrass_doubletall_top_b.tga": 19
+  },
+  "archive": "PNXRTP-Luminara-Storybook-2.0-BEDROCK-1.26.60.mcpack",
+  "block_variants": 346,
+  "bytes": 2207714,
+  "decoded_rgba_bytes_without_mips": 33157120,
+  "entity_atlases": 171,
+  "files": 574,
+  "item_icons": 55,
+  "leaves_variants": {
+    "textures/blocks/azalea_leaves.png": 0.6919,
+    "textures/blocks/azalea_leaves_flowers.png": 0.7268,
+    "textures/blocks/azalea_leaves_flowers_opaque.png": 1.0,
+    "textures/blocks/azalea_leaves_opaque.png": 1.0,
+    "textures/blocks/cherry_leaves.png": 0.6831,
+    "textures/blocks/cherry_leaves_opaque.png": 1.0,
+    "textures/blocks/leaves_acacia.tga": 0.613,
+    "textures/blocks/leaves_acacia_carried.tga": 0.613,
+    "textures/blocks/leaves_acacia_opaque.png": 1.0,
+    "textures/blocks/leaves_big_oak.tga": 0.7124,
+    "textures/blocks/leaves_big_oak_carried.tga": 0.7124,
+    "textures/blocks/leaves_big_oak_opaque.png": 1.0,
+    "textures/blocks/leaves_birch.tga": 0.686,
+    "textures/blocks/leaves_birch_carried.tga": 0.686,
+    "textures/blocks/leaves_birch_opaque.png": 1.0,
+    "textures/blocks/leaves_jungle.tga": 0.7856,
+    "textures/blocks/leaves_jungle_carried.tga": 0.7856,
+    "textures/blocks/leaves_jungle_opaque.png": 1.0,
+    "textures/blocks/leaves_oak.tga": 0.6995,
+    "textures/blocks/leaves_oak_carried.tga": 0.6995,
+    "textures/blocks/leaves_oak_opaque.png": 1.0,
+    "textures/blocks/leaves_spruce.tga": 0.6331,
+    "textures/blocks/leaves_spruce_carried.tga": 0.6331,
+    "textures/blocks/leaves_spruce_opaque.png": 1.0,
+    "textures/blocks/mangrove_leaves.tga": 0.6934,
+    "textures/blocks/mangrove_leaves_carried.tga": 0.6934,
+    "textures/blocks/mangrove_leaves_opaque.png": 1.0,
+    "textures/blocks/orange_poplar_leaves.png": 0.6221,
+    "textures/blocks/orange_poplar_leaves_opaque.png": 1.0,
+    "textures/blocks/pale_oak_leaves.tga": 0.7168,
+    "textures/blocks/pale_oak_leaves_opaque.png": 1.0,
+    "textures/blocks/red_poplar_leaves.png": 0.675,
+    "textures/blocks/red_poplar_leaves_opaque.png": 1.0,
+    "textures/blocks/yellow_poplar_leaves.png": 0.6353,
+    "textures/blocks/yellow_poplar_leaves_opaque.png": 1.0
+  },
+  "manifest_crc_safe": true,
+  "native_tga_bindings": 43,
+  "scope": "static only; native Bedrock shader, appearance, stack/cache, mobile performance and actual client are open",
+  "sha256": "2b1c99a02e4e1d1104f9ea28b0e6fe2ce1b5fe748deb5f659f70b43c1514776b",
+  "terrain_seams": {
+    "calcite": {
+      "edge_delta": [
+        2.125,
+        1.53125
+      ],
+      "internal_delta": [
+        2.1512896825396823,
+        5.214781746031746
+      ],
+      "ratios": [
+        0.988,
+        0.294
+      ]
+    },
+    "clay": {
+      "edge_delta": [
+        3.296875,
+        2.921875
+      ],
+      "internal_delta": [
+        2.740327380952381,
+        3.8628472222222223
+      ],
+      "ratios": [
+        1.203,
+        0.756
+      ]
+    },
+    "coarse_dirt": {
+      "edge_delta": [
+        3.9375,
+        5.75
+      ],
+      "internal_delta": [
+        2.4047619047619047,
+        3.3779761904761907
+      ],
+      "ratios": [
+        1.637,
+        1.702
+      ]
+    },
+    "cobblestone": {
+      "edge_delta": [
+        7.5625,
+        5.375
+      ],
+      "internal_delta": [
+        4.254960317460317,
+        5.158730158730159
+      ],
+      "ratios": [
+        1.777,
+        1.042
+      ]
+    },
+    "dirt": {
+      "edge_delta": [
+        2.59375,
+        4.75
+      ],
+      "internal_delta": [
+        2.6046626984126986,
+        3.7490079365079363
+      ],
+      "ratios": [
+        0.996,
+        1.267
+      ]
+    },
+    "dirt_podzol_top": {
+      "edge_delta": [
+        8.609375,
+        6.171875
+      ],
+      "internal_delta": [
+        9.426835317460318,
+        6.310763888888889
+      ],
+      "ratios": [
+        0.913,
+        0.978
+      ]
+    },
+    "grass_top": {
+      "edge_delta": [
+        9.703125,
+        6.265625
+      ],
+      "internal_delta": [
+        8.633184523809524,
+        5.916418650793651
+      ],
+      "ratios": [
+        1.124,
+        1.059
+      ]
+    },
+    "gravel": {
+      "edge_delta": [
+        8.75,
+        5.921875
+      ],
+      "internal_delta": [
+        7.9875992063492065,
+        8.999751984126984
+      ],
+      "ratios": [
+        1.095,
+        0.658
+      ]
+    },
+    "moss_block": {
+      "edge_delta": [
+        6.390625,
+        6.296875
+      ],
+      "internal_delta": [
+        8.81671626984127,
+        5.826140873015873
+      ],
+      "ratios": [
+        0.725,
+        1.081
+      ]
+    },
+    "mud": {
+      "edge_delta": [
+        3.546875,
+        3.90625
+      ],
+      "internal_delta": [
+        2.8271329365079363,
+        3.5401785714285716
+      ],
+      "ratios": [
+        1.255,
+        1.103
+      ]
+    },
+    "red_sand": {
+      "edge_delta": [
+        2.71875,
+        4.421875
+      ],
+      "internal_delta": [
+        2.494047619047619,
+        6.005208333333333
+      ],
+      "ratios": [
+        1.09,
+        0.736
+      ]
+    },
+    "sand": {
+      "edge_delta": [
+        3.1875,
+        4.234375
+      ],
+      "internal_delta": [
+        2.304563492063492,
+        5.8430059523809526
+      ],
+      "ratios": [
+        1.383,
+        0.725
+      ]
+    },
+    "snow": {
+      "edge_delta": [
+        1.5625,
+        12.75
+      ],
+      "internal_delta": [
+        2.3422619047619047,
+        5.560515873015873
+      ],
+      "ratios": [
+        0.667,
+        2.293
+      ]
+    },
+    "stone": {
+      "edge_delta": [
+        0.984375,
+        6.65625
+      ],
+      "internal_delta": [
+        2.0424107142857144,
+        4.829365079365079
+      ],
+      "ratios": [
+        0.482,
+        1.378
+      ]
+    },
+    "stone_andesite": {
+      "edge_delta": [
+        1.59375,
+        7.75
+      ],
+      "internal_delta": [
+        2.1785714285714284,
+        4.959325396825397
+      ],
+      "ratios": [
+        0.732,
+        1.563
+      ]
+    },
+    "stone_granite": {
+      "edge_delta": [
+        6.859375,
+        6.375
+      ],
+      "internal_delta": [
+        5.942708333333333,
+        7.066468253968254
+      ],
+      "ratios": [
+        1.154,
+        0.902
+      ]
+    }
+  },
+  "uv_atlas_proportions_valid": true
+}

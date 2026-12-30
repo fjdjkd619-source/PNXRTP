@@ -1,3 +1,0 @@
-# Overworld Design Philosophy
-
-### TODO
