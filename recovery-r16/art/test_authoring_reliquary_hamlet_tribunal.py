@@ -10,7 +10,7 @@ PALETTE.update({'spruce_planks':(115,77,43),'mangrove_planks':(122,57,51)})
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'aureate_reliquary':('aureate_reliquary',[88,85,86],93926,68885,16,1,'6301f65e49c30089121da64ec9be3e0e68a52e3b','651a39398c7fe1a6d93dd1ae93e08f4a1c1252987dc51808f25103743c817112'),
+    'aureate_reliquary':('aureate_reliquary',[88,85,86],93976,68901,17,1,'5d7821d38b031b7343bd6319d52c5f76507e8bcb','1712b6198e6a42463cc8d50270c60fbf84fcbb78ea937212f2fb58c11542d366'),
     'mistfen_stilt_hamlet':('mistfen_hamlet',[69,32,69],27688,25409,15,1371,'15dccadf2dbe39dcaed6a0569ee07524902a6d98','871c13dc559fd5988387280d08f0f455c3c9d281979381e5b96cfaf36dcf024f'),
     'oathglass_tribunal':('oathglass_tribunal',[73,37,60],31318,28195,16,0,'186b044bf62920c179f495be954efed548c4d561','7f368d3112f23aa2f4e62b43ef8222ccd8299dd7e1bbe8448948f889c1e4f086'),
 }
