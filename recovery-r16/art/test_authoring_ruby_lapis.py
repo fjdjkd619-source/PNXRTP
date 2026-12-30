@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'red_desert_ruby_gate_bazaar':('red_desert_ruby_gate_bazaar',[53,56,36],28673,16842,9,0,'3134d05605d4fcb7c01b44eb7d50c985b5cd60ef','8b19d301f98fbe11d05eca87255f1300e3ed09b973806fa704ff269b9e416841'),
-    'lapis_cascading_garden_palace':('lapis_cascading_garden_palace',[80,94,74],120441,77048,13,284,'2983c098c3217497a427b372eb4664ad972475ed','277ce04091e724f461b8da753f8c0271c7a1562af255dfb3ab0574db6ba826fc'),
+    'lapis_cascading_garden_palace':('lapis_cascading_garden_palace',[81,94,74],126261,81171,15,284,'495f86fd99334a7a072f53f2da386cf71a5934ba','b532362324f4635ac22caf27df2944b0da7778541ddc982005f7b511ca2d3f3a'),
 }
 
 def generate(key,module):
