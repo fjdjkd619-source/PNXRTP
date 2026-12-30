@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'serpentcoil_canal_citadel':('serpentcoil_canal_citadel',[83,67,89],85260,54862,9,320,'c3238932fe1d3a8fba14606a07710e69333722ea','99874b7297eec4e4dface1a5a2f13b91f2d1de67147b34775f179e28c6574ebf'),
-    'heliodor_lantern_citadel':('heliodor_lantern_citadel',[78,86,86],87341,54718,9,0,'8de3c1714cc17e6c1847cf6fa90905507c8f3099','a740dbc89e6451437039e8ab94de4ea4f9e787813015a6cc9cbf4f137d71fc34'),
+    'heliodor_lantern_citadel':('heliodor_lantern_citadel',[78,86,86],95973,59593,13,0,'7bdaac937dd25187ceb3fb240c2463b7eeef8af2','8ffdd3f4355b73daab043f8291734004810c72677a28ac8577c4c5af842af591'),
 }
 
 def generate(key,module):
