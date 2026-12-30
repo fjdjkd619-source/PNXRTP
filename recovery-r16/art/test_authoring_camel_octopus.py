@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'rocky_desert_camel_hospice':('rocky_desert_camel_hospice',[54,52,28],18254,13792,9,0,'e471e3cb2f2d5954c6d32bb154e6e1941f9fdb79','a61fddcf94c34dd9f7a1acb545e160bc81969a346e0671f51268a9cf2c298566'),
-    'cobalt_octopus_archive':('cobalt_octopus_archive',[73,86,73],79757,44933,11,0,'68bfe4564425a3626eef3ec5b892bc4c62118ba9','7b153a918829fff2f3fce0dd11b436ba4218b5e6876b1ec0dee99190722f1b15'),
+    'cobalt_octopus_archive':('cobalt_octopus_archive',[73,86,73],88119,48333,15,0,'e671ce2f10cede19a4d38d5c7e24f62c4765d629','139e89606886349ceccafc05c4846d082b76cd78140ffef106ce373fa88efa1a'),
 }
 
 def generate(key,module):
