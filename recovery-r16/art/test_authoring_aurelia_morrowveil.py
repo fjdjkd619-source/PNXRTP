@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'aurelia_hanging_cliff_city':('aurelia_hanging_cliff_city',[127,76,64],142695,112161,19,0,'e6ed3883c07758e2b58bc08603f51821d69256a4','1b061377fbe4e2d3f10f8e19b678d80dd4a5d142ef1c60026633a2a57b025e99'),
-    'morrowveil_labyrinth_castle':('morrowveil_labyrinth_castle',[85,63,88],118409,71244,10,0,'1e4efe20e52b8314edc8645748027c20a312c4f6','e326a5a06752b2cdffc62ba70deed6e2c38b2c481eb5710eb7f41ea3d6a54a8e'),
+    'morrowveil_labyrinth_castle':('morrowveil_labyrinth_castle',[92,63,88],125283,76411,13,0,'016cc3cc9994955118421ce4ebbbc204285d6c18','f124685f5601e3bbfdc03d9c764ceb7e8aeedb1c9164f44f8d14321c999db026'),
 }
 
 def generate(key,module):
