@@ -1,0 +1,25 @@
+name: Stage297 isolated regional event routing contracts
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage297-region-routing/**','.github/workflows/p121-region-routing-contracts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: |
+          set -euo pipefail
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal
+          C=recovery-r16/candidates/stage297-region-routing
+          mkdir -p region-classes
+          javac --release 21 -Xlint:all -Werror -d region-classes "$S/ChunkPos.java" "$S/PlacementKey.java" "$S/BlockWrite.java" "$S/BlockEntityIntent.java" "$S/PhysicsIntent.java" "$S/EntitySpawnIntent.java" "$S/PlacementRecord.java" "$S/JournalEvent.java" "$C/RegionalEventRouting.java" "$C/RegionalEventRoutingContracts.java"
+          java -cp region-classes org.powernukkitx.terra.crosschunk.journal.RegionalEventRoutingContracts
