@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'cypress_nine_tier_pagoda':('cypress_nine_tier_pagoda',[45,92,54],71518,30042,12,0,'1e2fabd63a9232e3e3024c5f0bdeb44f8ed96a77','8152d1f968085d90575e4e752149f1642fdd117a507e96b64d585242428b2441'),
+    'cypress_nine_tier_pagoda':('cypress_nine_tier_pagoda',[45,92,54],77903,37483,17,0,'6c1f0c0500335f50aa4f9a32082649a46b92dd76','c97fb059f2f69ff1bc976fac511ddf153d0048decdc9f317038bf1265daba851'),
     'dawnforge_anvil_guild':('dawnforge_anvil_guild',[89,58,46],72115,40122,9,0,'e544393b8f040ffef63119855f676e868b1bf252','4dad8792efe26e5642d726e61ac06e894eea7f0c8cc7149fa92c7b84540bdc10'),
 }
 
