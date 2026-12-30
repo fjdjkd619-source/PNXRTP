@@ -1186,3 +1186,12 @@ Clean151b CI all artifact checks success. Traced ordinary immutable cold147.67s 
 
 ## 2026-12-30 — Stage155
 Actual ordinary packaged151 new-world fresh five durable274.55s, all3 resource packs/151 aliases, raw6567/6567 exact. Actual same-directory own resume150.66s strict before/after and all983040 layer cells exact, no anchor repeat, exact receipt/WAL. Initial-test-only private archive finalized with tested runtime bytes unchanged, no user world. Real client/host/natural quality not accepted. Continue full reach retained-view, natural terrain panel and separate artistic improvements.
+
+## 2026-12-30 — Stage156
+Exact art quality20 freeze c48f5a10… recompose94763ca9… 1893 paths, all1591 retained, 151/654/1970; 20 script revisions and one Astral range feature, old pins retained. 93 lab read-only locator feasibility audit, 0 newly admitted. Ordinary retained view native strict420s 0/30 network-ready, 30 load callbacks, 1002 queued/335 suspended; later cloud physical FileStore refusal, no Nexuz/OOM inference. No user world modification.
+
+## 2026-12-30 — Stage157
+Frozen151 actual 58/58 route provider IDs observed, 513 native terrain probes/329 eligible/3 full guarded exact synthetic sink/326 rejected no writes; native PaddedGrid 50 exact candidate points/8 surface candidates/0 accepts; no real natural or client acceptance. Prior baseline actual controlled timeout1020, leases returned, child0 and RSS2385068KiB. Scoped-view optional core stage roles source candidate compiled exact Java25, 315540 role cells and1324836 neighbor checks pass. Runtime candidate isolated, 462 coordinates {330 anchor-only,42 prelighting,90 complete}, 30 visible all full. No production promotion before actual proof.
+
+## 2026-12-30 — Stage158
+Scoped-only native ordinary strict420 red0/30, 25/30 reached NEEDS_LIGHTING by380s, cloud disk reserve refused before deadline, controlled600 timeout child0 leases returned. Stopped CRC exact 1334/1334 common complete histories, all five central source envelopes1089/1089 vs baseline909–975, no ACK. Read-only footing feasibility63 hypothetical over21 roots/326 previous guard-refused, bounded depth8 and exact alias; no writes/admission. Optional actual request readiness priority second candidate compiled+contracts passed, actual validation pending.

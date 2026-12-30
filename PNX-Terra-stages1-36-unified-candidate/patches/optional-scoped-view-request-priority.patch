@@ -1,0 +1,168 @@
+--- a/src/main/java/org/powernukkitx/level/Level.java
++++ b/src/main/java/org/powernukkitx/level/Level.java
+@@ -1117,6 +1117,7 @@
+ 
+     public void close() {
+         this.closing.set(true);
++        this.chunkGenerationManager.closeReadinessPriority();
+         this.chunkIoTaskTracker.stopAccepting();
+ 
+         if (isThreadRunning()) {
+@@ -1160,6 +1161,7 @@
+ 
+     private void remove() {
+         this.closing.set(true);
++        this.chunkGenerationManager.closeReadinessPriority();
+         abortOwnedNormalUpdates();
+         this.chunkIoTaskTracker.stopAccepting();
+         this.subTickGameLoop.stop();
+@@ -2009,6 +2011,7 @@
+         }
+ 
+         if (lastReference) {
++            this.chunkGenerationManager.onReadinessViewReleased(hash);
+             this.unloadChunkRequest(getHashX(hash), getHashZ(hash), true);
+         }
+     }
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -45,6 +45,22 @@
+     private final Level level;
+     private final Generator generator;
+     private final boolean boundedDemand;
++    private final ScopedViewReadinessPriority readinessPriority=new ScopedViewReadinessPriority();
++    private final AtomicBoolean priorityAnnounced=new AtomicBoolean();
++    private long priorityOpportunities; // single runScheduler consumer
++
++    private boolean enabledReadinessPriority(){
++        int reach=generator.dependencyReach();
++        return boundedDemand&&generator.usesScopedPlayerViewStages()&&level.getDimensionData().getDimensionId()==0&&reach>=0&&reach<=256;
++    }
++    private boolean unfinishedPhysicalView(long hash){
++        if(level.isClosing()||!level.isChunkViewRetained(hash))return false;
++        IChunk current=level.getPhysicalChunkIfLoaded(Level.getHashX(hash),Level.getHashZ(hash));
++        return current instanceof Chunk c&&!c.isDiscarded()&&!(c.isGenerationComplete()&&c.isLightingReady()&&c.isAvailable());
++    }
++    public void onReadinessViewReleased(long hash){readinessPriority.dropUnless(hash,this::unfinishedPhysicalView);}
++    public void closeReadinessPriority(){readinessPriority.close();}
++    public int diagnosticReadinessHintCount(){return readinessPriority.size();}
+     private final AtomicInteger suspendedTasks = new AtomicInteger();
+     private final ForkJoinPool executor;
+     private final int refillLowWater;
+@@ -183,6 +199,11 @@
+             return;
+         }
+ 
++        if(enabledReadinessPriority()){
++            readinessPriority.note(chunkHash,System.nanoTime(),this::unfinishedPhysicalView);
++            if(priorityAnnounced.compareAndSet(false,true))
++                log.info("SCOPED_NETWORK_REQUEST_PRIORITY reach={} cap={} oldestFairness=1/8 noSyntheticCenters=true",generator.dependencyReach(),ScopedViewReadinessPriority.CAP);
++        }
+         onChunkViewAcquired(chunk);
+         schedule();
+     }
+@@ -1086,6 +1107,19 @@
+         }
+ 
+         candidates.sort(Candidate.COMPARATOR);
++        if(enabledReadinessPriority()&&candidates.size()>1){
++            var hints=readinessPriority.live(System.nanoTime(),this::unfinishedPhysicalView);
++            if(!hints.empty()){
++                int radius=Math.ceilDiv(generator.dependencyReach(),16),slots=Math.min(dispatchAllowance,candidates.size());
++                var preferred=new ArrayList<>(candidates);var oldest=new ArrayList<>(candidates);
++                var scores=new java.util.IdentityHashMap<Candidate,Integer>();
++                for(var c:candidates){var r=c.request();scores.put(c,hints.score(r.state.getNativeId(),r.chunkX,r.chunkZ,radius));}
++                preferred.sort(Comparator.comparingInt((Candidate c)->scores.get(c)).thenComparing(Candidate.COMPARATOR));
++                oldest.sort(Comparator.comparingLong((Candidate c)->c.request().createdNanos).thenComparing(Candidate.COMPARATOR));
++                var chosen=ScopedViewReadinessPriority.interleave(preferred,oldest,priorityOpportunities,slots);
++                priorityOpportunities+=slots;candidates.clear();candidates.addAll(chosen);
++            }
++        }
+ 
+         int index = 0;
+         while (index < candidates.size() && dispatchAllowance > 0) {
+--- a/src/main/java/org/powernukkitx/level/generator/Generator.java
++++ b/src/main/java/org/powernukkitx/level/generator/Generator.java
+@@ -74,6 +74,9 @@
+     /** Optional stage-bounded physical padding for a generation policy with independent
+      * anchor and projection stages. Legacy generators retain full view semantics. */
+     public boolean usesScopedPlayerViewStages() { return false; }
++
++    /** Exact/fail-safe horizontal source reach for optional request ordering only. */
++    public int dependencyReach() { return -1; }
+ 
+     public boolean usesBoundedGenerationDemand() {
+         return false;
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/level/generator/ScopedViewReadinessPriority.java
+@@ -0,0 +1,70 @@
++package org.powernukkitx.level.generator;
++
++import java.util.*;
++import java.util.function.LongPredicate;
++
++/** Non-owning, bounded real request hints. No chunk, future, lease or permission
++ * to progress: the ordinary stage/identity/dependency/publication checks stay
++ * authoritative. The oldest actual pending send is a closure focus; one in
++ * eight dispatch slots retains the ordinary oldest-work preference. */
++final class ScopedViewReadinessPriority {
++    static final int CAP=128;
++    static final long TTL=60_000_000_000L;
++    private static final long PRUNE_INTERVAL=1_000_000_000L;
++    private final LinkedHashMap<Long,Long> active=new LinkedHashMap<>();
++    private boolean closed;
++    private long lastPrune;
++    synchronized void note(long key,long now,LongPredicate unfinished) {
++        if(closed||!unfinished.test(key))return;
++        if(active.containsKey(key)){active.put(key,now);return;}
++        if(active.size()>=CAP&&now-lastPrune>=PRUNE_INTERVAL)prune(now,unfinished);
++        if(active.size()<CAP)active.put(key,now);
++    }
++    private void prune(long now,LongPredicate unfinished){
++        active.entrySet().removeIf(e->now-e.getValue()>TTL||!unfinished.test(e.getKey()));
++        lastPrune=now;
++    }
++    synchronized Snapshot live(long now,LongPredicate unfinished){
++        prune(now,unfinished);
++        if(active.isEmpty())return new Snapshot(0,Set.of());
++        return new Snapshot(active.firstEntry().getKey(),Set.copyOf(active.keySet()));
++    }
++    synchronized void dropUnless(long key,LongPredicate unfinished){
++        if(active.containsKey(key)&&!unfinished.test(key))active.remove(key);
++    }
++    synchronized int size(){return active.size();}
++    synchronized void close(){closed=true;active.clear();}
++
++    record Snapshot(long focus,Set<Long> roots){
++        boolean empty(){return roots.isEmpty();}
++        int score(int state,int x,int z,int sourceRadius){
++            if(empty()||sourceRadius<0||sourceRadius>16)return Integer.MAX_VALUE;
++            if(state>=4){
++                for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
++                    long xx=(long)x+dx,zz=(long)z+dz;
++                    if(xx<Integer.MIN_VALUE||xx>Integer.MAX_VALUE||zz<Integer.MIN_VALUE||zz>Integer.MAX_VALUE)continue;
++                    if(roots.contains((xx<<32)|(zz&0xffffffffL)))return state>=8?0:1;
++                }
++                return Integer.MAX_VALUE;
++            }
++            long xx=(int)(focus>>32),zz=(int)focus;
++            long d=Math.max(Math.abs((long)x-xx),Math.abs((long)z-zz));
++            return d<=sourceRadius+1?2+(int)d:Integer.MAX_VALUE;
++        }
++    }
++
++    static <T> List<T> interleave(List<T> preferred,List<T> oldest,long start,int slots){
++        if(preferred.size()!=oldest.size()||slots<0||slots>preferred.size())throw new IllegalArgumentException();
++        var seen=Collections.newSetFromMap(new IdentityHashMap<T,Boolean>());
++        var result=new ArrayList<T>(preferred.size());int a=0,b=0;
++        for(int i=0;i<slots;i++){
++            T next;
++            if(((start+i)&7)==7){while(seen.contains(oldest.get(b)))b++;next=oldest.get(b++);}
++            else{while(seen.contains(preferred.get(a)))a++;next=preferred.get(a++);}
++            if(!seen.add(next))throw new IllegalArgumentException("duplicate dispatch");result.add(next);
++        }
++        for(T e:preferred)if(seen.add(e))result.add(e);
++        if(result.size()!=preferred.size())throw new IllegalArgumentException("incomplete dispatch partition");
++        return result;
++    }
++}

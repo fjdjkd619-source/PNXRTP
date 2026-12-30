@@ -1,0 +1,24 @@
+{
+  "scope": "stopped full-reach256 ordinary same seed and source, partial visible fixtures, no completed-scope proof",
+  "baselineSHA": "94837689008407e8d42b597b8baa0f79db372fd7960327800b523ed82623a436",
+  "scopedSHA": "90637c66af082e99a9984344ba0ecc74620bc2d52c0f3b87f872093de892e573",
+  "baselineCounts": {
+    "3": 1785,
+    "1": 446459,
+    "2": 1783
+  },
+  "scopedCounts": {
+    "3": 1631,
+    "1": 446750,
+    "2": 1629
+  },
+  "baselineCompleted": 1783,
+  "scopedCompleted": 1629,
+  "commonCompleted": 1334,
+  "differentCompleted": 0,
+  "differentCoords": [],
+  "baselineACK": 0,
+  "scopedACK": 0,
+  "baselineUnfinished": 2,
+  "scopedUnfinished": 2
+}

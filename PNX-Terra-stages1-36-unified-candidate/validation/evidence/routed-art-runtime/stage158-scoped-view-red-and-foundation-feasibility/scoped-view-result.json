@@ -1,0 +1,40 @@
+{
+  "scope": "real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result",
+  "verdict": "ORDINARY_VIEW_TIMEOUT",
+  "worldSeed": 20261227,
+  "startedFresh": true,
+  "headlessTargetsTriggered": false,
+  "closedLogVerdict": "ORDINARY_VIEW_TIMEOUT",
+  "closureOrderingTestOnly": false,
+  "ordinaryNativeRequestPriorityMode": "off",
+  "immutableReadsEnabled": true,
+  "reversedOrdinaryRequestOrder": false,
+  "extraObservationSeconds": 180,
+  "strictDeadlineSeconds": 420,
+  "targetVerified": false,
+  "prioritySource": "no player ViewSource; neutral FIFO among equal scores",
+  "allowHeapOnlyDiagnostic": true,
+  "sourceReach": [
+    256
+  ],
+  "ordinary117Rebuildable": false,
+  "ordinary117ImmutableBound": false,
+  "ordinary151ImmutableBound": true,
+  "childExit": 0,
+  "stop": "console stop",
+  "processVmHWMKiB": 2327388,
+  "elapsedSeconds": 614.0,
+  "start": [
+    "ORDINARY_VIEW_START owners=2 physicalUnion=462 visibleUnion=30 physicalRadius=10 testedViewDistance=2 configuredSpawnThreshold=56 noRealPlayers=true noForcedComplete=true"
+  ],
+  "firstAndLastProgress": [
+    "ORDINARY_VIEW_PROGRESS elapsed=0 getChunkAsyncCallbacks=1 visible=30 ready=0 readyOriginCross=0/5 states={GENERATING:light=false:available=false=1} originDiagnostic=GenerationDiagnostic[chunkState=GENERATING, demandTarget=COMPLETE, requestState=null, queued=false, pendingCount=450, inFlightCount=12, drivenChunkCount=1, driveScheduled=false, drivenCeiling=11, view=true, suspended=0, ageMillis=0, deferrals=0, dependency=executing]",
+    "ORDINARY_VIEW_PROGRESS elapsed=600 getChunkAsyncCallbacks=30 visible=30 ready=0 readyOriginCross=0/5 states={NEEDS_LIGHTING:light=false:available=false=25, NEEDS_POPULATION:light=false:available=false=5} originDiagnostic=GenerationDiagnostic[chunkState=NEEDS_LIGHTING, demandTarget=null, requestState=null, queued=false, pendingCount=0, inFlightCount=0, drivenChunkCount=0, driveScheduled=false, drivenCeiling=-1, view=true, suspended=0, ageMillis=0, deferrals=0, dependency=ready]"
+  ],
+  "terminal": [
+    "ORDINARY_VIEW_TIMEOUT elapsed=600 getChunkAsyncCallbacks=30 visible=30 ready=0 readyOriginCross=0/5 states={NEEDS_LIGHTING:light=false:available=false=25, NEEDS_POPULATION:light=false:available=false=5} returnedLeases=true actualNetworkPackets=0"
+  ],
+  "coreSHA256": "784fc44c0fcb3f52edf7babae5f9589de4d48e9debc70fab71ab610cce925acd",
+  "adapterSHA256": "1b132930ce7ccf518e91650aa5901da93a8c1c0e1fc60db0594c79aa2020f2f0",
+  "probeSHA256": "d461b764faac1910fe59aab2cc9ed4d379f31fd63295f5a1e8043b347fc54452"
+}
