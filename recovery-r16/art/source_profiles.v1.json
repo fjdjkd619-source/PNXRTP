@@ -414,7 +414,7 @@
     {
       "profileId": "silversong_lyric_house",
       "sourcePath": "recovery-r16/art/flagship_silversong_lyric_house.py",
-      "gitBlobSha1": "93d9ebdc58628e07811ca0947d94892d62a4fb7e",
+      "gitBlobSha1": "a2d5a90539e397334845dbb76fbe49ce81c772d0",
       "featureRootId": "fantasy_silversong_lyric_house",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/silversong_lyric_house.v1.authoring.json",
@@ -423,14 +423,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=112",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=100x78x75; explicit_cells=170912; occupied_nonair=81008",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=100x78x75; explicit_cells=171336; occupied_nonair=81971",
           "occupied_bounds=[-50,-10,-32,49,67,42]",
-          "two exact repeated row SHA256 8c7df4dd6ba17279bf3eae61ce122ed85aca48d930667978856a9ad32aacc5b8",
+          "two exact repeated row SHA256 8758e38c8efda3ca7a3ed85d431cd9dbad55912e8a0d2a9de0140a5bed33cd32",
           "negative disconnected rejected",
-          "Actually accessible upper score school, carved rail, separate desks and music library; backstage prop room and roof dormers, exact exterior/cut viewed."
+          "Fully furnished rotunda upper balcony, east costume restoration room, carved rear glazing and physically connected auditorium chandeliers.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=stripped_dark_oak_log; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -468,7 +470,7 @@
     {
       "profileId": "deepglass_mine_exchange",
       "sourcePath": "recovery-r16/art/flagship_deepglass_mine_exchange.py",
-      "gitBlobSha1": "2630bd0c899ac261db581a8d22ebda4fa4fa84fa",
+      "gitBlobSha1": "7e3a1c64dc5b5acabf7b92e203443f03b921b88a",
       "featureRootId": "fantasy_deepglass_mine_exchange",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/deepglass_mine_exchange.v1.authoring.json",
@@ -477,12 +479,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=290",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=79x77x78; explicit_cells=208775; occupied_nonair=80415",
-          "two exact repeated row SHA256 9e88d838edc21625d4f2106bc8a2e5e7fb92d44a1ecaeae797bbf51b972581bc",
-          "Existing shaft, surface mill, dome, ore alcoves and original stairs retained; new accessible upper assay records room and hidden lower polishing chamber with benches and minerals, old chest identities preserved."
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=79x77x78; explicit_cells=209313; occupied_nonair=82410",
+          "occupied_bounds=[-38,-35,-31,40,41,46]",
+          "two exact repeated row SHA256 d20ef87c910444979f4f8b376d52341a4c3d9bf583e4004e6eb211ae9ce68105",
+          "negative disconnected rejected",
+          "Occupied full sorting mill upper workshop, upper miners rest and records room, middle engraving guild, carved facade depth, restored original three deep switchbacks.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1329,7 +1335,7 @@
     {
       "profileId": "tidebreak_harbour",
       "sourcePath": "recovery-r16/art/flagship_tidebreak_harbour.py",
-      "gitBlobSha1": "47ebd7962c58700b65f360a7758b353a3a5af19d",
+      "gitBlobSha1": "502982d9c3e6b4af18b681acc7d768d0d4f59004",
       "featureRootId": "fantasy_tidebreak_harbour",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/tidebreak_harbour.v1.authoring.json",
@@ -1338,13 +1344,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=2256; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=293",
-          "route_goals=22/22 walkable and reachable; original 5 chests and companion identity unchanged",
-          "dimensions=98x56x73; explicit_cells=53673; occupied_nonair=46911",
-          "two exact repeated row SHA256 96ca1190fcde281fa882fc75a7efde3763740f70f2fd7e99c8fd715fd949b976",
-          "negative disconnected and water breach rejected",
-          "visual revision: lively functional harbor trade street with two new actual shops and covered municipal arcade, separate accessible small fishing skiff and walkable dock, large beacon base with carved stone niches and independently reachable high lantern deck, irregular shoreline shoulders, ornamental cargo hull/window rig; original five chest tables unchanged; actual exterior and section inspected; earlier version preserved at 69644fbc8ea696b3100f79599fdf778a25533c72"
+          "water_cells=2256; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=379",
+          "route_goals=25/25 walkable and reachable",
+          "dimensions=98x56x73; explicit_cells=53978; occupied_nonair=47430",
+          "occupied_bounds=[-49,-8,-35,48,47,37]",
+          "two exact repeated row SHA256 5497516a9b48aa8411fff75c41b01f3113e073b2f80b4cba302e1bbb83eb1340",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Two independent raised coastal warehouse lofts, enhanced stalls and dry captain's chart balcony, exact 2256 contained water cells and original actors preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
