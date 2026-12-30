@@ -24,8 +24,8 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'sunstone_kiln_district':('sunstone_kiln_district',[67,48,61],45160,25421,11,0,'96a92b13a1d65a67f680e255bbdc0e238c242ca8','8be0c7930f48724be48d5e1c0e45c3fb0ce0ee785f81d5487e5781547618f7e6'),
-    'cloudseed_arboreal_repository':('cloudseed_arboreal_repository',[65,61,61],47922,28091,11,0,'00490d9f6885dfad9e3c804b45937a37211d7d07','b545bdc7f187ddec6f869026cf945183d7a3682dc56ecb094315d9d4ece5f781'),
+    'sunstone_kiln_district':('sunstone_kiln_district',[67,48,61],45805,25356,15,0,'402fdeceee09355b1565b5aafac7a0c1cb19fd2b','d903d85b01547be82ef8effe8d974d8b04e788957433afa4c880c37d5d8442ac'),
+    'cloudseed_arboreal_repository':('cloudseed_arboreal_repository',[65,61,61],51151,28714,16,0,'daa8927bd52e5ef8226ab44137fa44cb82397efc','b0df35dcd0c086ab6e9b6cab4d23c7db74490eb2b8985352ccf62ab77b5dcaaf'),
 }
 
 def generate(key,module):
