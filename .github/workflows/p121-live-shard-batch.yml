@@ -63,7 +63,7 @@ jobs:
           mkdir -p batch-classes
           CP="build-candidate/production-candidate-core.jar:build-candidate/production-candidate-adapter.jar"
           javac --release 21 -cp "$CP" -d batch-classes recovery-r16/candidates/stage300-live-shard-batch/LiveShardBatchContracts.java
-          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "batch-classes:$CP" org.powernukkitx.terra.crosschunk.journal.LiveShardBatchContracts batch-contract | tee batch-contract.log
+          java -Xms512m -Xmx2560m -XX:ActiveProcessorCount=3 -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "batch-classes:$CP" org.powernukkitx.terra.crosschunk.journal.LiveShardBatchContracts batch-contract | tee batch-contract.log
       - name: Prepare disposable loopback-only self-signed fixture
         shell: bash
         run: |
