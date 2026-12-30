@@ -121,5 +121,47 @@ def amethyst_rootshaft_mining_city():
     v.goal('upper shaft overlook',2,-7,8)
     v.goal('middle shaft overlook',2,-18,12)
     v.goal('deep shaft overlook',2,-29,12)
+    # Actual cut-rock industrial streets and residences added off the existing levels.
+    # Western upper residential workshops; east assay hall extends at the middle depth.
+    v.box(-37,-10,-18,-23,-1,0,SLATE)
+    v.box(-35,-7,-16,-24,-2,-2,AIR)
+    v.box(-35,-8,-16,-24,-8,-2,CUT)
+    v.box(-25,-7,-10,-22,-4,-7,AIR);v.box(-25,-8,-10,-22,-8,-7,CUT)
+    for z in (-15,-7,-3):
+        v.box(-35,-7,z,-31,-7,z+1,WOOD);v.set(-33,-6,z,LIGHT)
+        v.box(-28,-7,z,-27,-4,z+1,BOOK)
+        pillar(v,-36,z,-7,-2,COLUMN,AMETHYST)
+    v.box(-35,-7,-12,-30,-7,-10,PRISM)
+    v.box(-35,-6,-12,-33,-6,-10,AMETHYST)
+    v.goal('west miners residential lane',-30,-7,-5)
+    v.box(20,-21,8,37,-11,28,DARK)
+    v.box(21,-18,10,35,-12,26,AIR);v.box(21,-19,10,35,-19,26,CUT)
+    v.box(19,-18,16,24,-15,20,AIR);v.box(19,-19,16,24,-19,20,CUT)
+    for z in (12,20,25):
+        pillar(v,34,z,-18,-12,COLUMN,AMETHYST)
+        v.box(30,-18,z-1,33,-17,z+1,SLATE);v.set(32,-16,z,AMETHYST)
+    v.box(26,-18,12,28,-18,15,WOOD);v.set(27,-17,13,LIGHT)
+    v.goal('east subterranean assay exchange',29,-18,18)
+    # A two-bay lower geode research chapel, with the original chest left untouched.
+    v.box(-34,-32,-9,-21,-22,12,SLATE)
+    v.box(-32,-29,-7,-22,-23,10,AIR)
+    v.box(-32,-30,-7,-22,-30,10,CUT)
+    v.box(-24,-29,0,-20,-25,3,AIR);v.box(-24,-30,0,-20,-30,3,CUT)
+    for z in (-5,8):
+        pillar(v,-31,z,-29,-23,COLUMN,AMETHYST)
+        v.box(-30,-29,z-1,-27,-28,z+1,AMETHYST)
+        v.set(-28,-27,z,LIGHT)
+    v.box(-31,-29,1,-29,-29,4,WOOD);v.set(-30,-28,3,LIGHT)
+    v.goal('lower geode research shrine',-27,-29,2)
+    # External crystal-rib etching and projecting facades on both city halls.
+    for side in (-1,1):
+        cx=side*26
+        for z in (3,9,15):
+            x=cx+side*8
+            for y in (3,8):
+                v.box(x+side,y-1,z-2,x+side*2,y-1,z+2,CUT)
+                for dz in (-2,2):pillar(v,x+side*2,z+dz,y,y+3,COLUMN,AMETHYST)
+                v.box(x+side*2,y+4,z-2,x+side*2,y+4,z+2,SLATE)
+                v.set(x+side*2,y+5,z,LIGHT)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
