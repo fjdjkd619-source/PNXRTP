@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'seven_sluices_hydraulic_citadel':('seven_sluices_hydraulic_citadel',[135,66,54],108917,83098,9,731,'66e47c9dbacf03c97bf301eae303471b9782adf1','cb9188980b9f60fbd759d9d2bc25462c48d394c90538c33bb97c94471743df81'),
+    'seven_sluices_hydraulic_citadel':('seven_sluices_hydraulic_citadel',[135,66,54],109459,81745,13,731,'92936746147da3edb500dd84331f09b1d9f94e57','8bbfcf46aa3f511b5f3af5a42721ed955c63a7a1769ad4df10003785f814f209'),
     'ochre_amphitheatre_forum':('ochre_amphitheatre_forum',[95,55,79],75596,59101,10,0,'cf0e39db9ff27f50c186a8e7a25991d8372f7d08','e180719875d845ae04541b0d294544bad088a57b23fca471cae5bd8d613a4076'),
 }
 
