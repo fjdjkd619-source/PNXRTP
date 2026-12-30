@@ -25,8 +25,8 @@ PALETTE.update({'red_wool':(170,38,45),'yellow_wool':(223,177,49),'white_wool':(
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'pearlescent_tide_shell_theatre':('pearlescent_tide_shell_theatre',[59,38,38],13042,7650,10,0,'66afb5c0662c4f56798ae8c2c2c9913f0933c7cb','b68a861f8185fd61575f4c0568bdc7963ef66b484986ee0b686f2b0a8f5eede1'),
-    'amethyst_rootshaft_mining_city':('amethyst_rootshaft_mining_city',[97,79,85],117730,84240,14,0,'ee1a49a320a96f7b5d109e4469f70d95cb5f400e','424359bc35cf15604acab1df2ff27bea7ffeafdde4d8cfc12d0a5cf8e5500ab2'),
+    'pearlescent_tide_shell_theatre':('pearlescent_tide_shell_theatre',[59,38,38],13941,8549,10,0,'e893ede8136e8ddbbd21ad7b79ecd478b2367a90','6ad6929b2125ee4a22aebe1a7a36b098d52817b92ad45edd627724d57058589d'),
+    'amethyst_rootshaft_mining_city':('amethyst_rootshaft_mining_city',[97,79,85],117830,84384,17,0,'31921784d629b9f115dd38901682f7bc5976d7a9','a8d0c61339bb8bf6e4b01bf38e826f353021a2a35c100d40f8804114170908c7'),
 }
 
 def generate(key,module):
