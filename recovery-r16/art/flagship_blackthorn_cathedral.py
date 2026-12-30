@@ -310,6 +310,41 @@ def blackthorn_cathedral():
     v.box(18,7,0,18,7,2,CUT);v.box(18,8,0,18,10,2,AIR)
     v.goal('Cantor balcony',18,8,1)
     v.goal('Apsidal prayer aisle',6,1,30)
+    # West cloister upper scriptorium and choir's quiet elevated western balcony.
+    v.box(-25,7,-6,-12,7,5,CUT);v.box(-25,8,-6,-12,10,5,AIR)
+    for x in (-24,-19,-14):
+        v.box(x-1,8,2,x+1,8,4,WOOD);v.set(x,9,4,LANTERN)
+        v.box(x,8,-6,x,10,-4,BOOK)
+    for x in (-24,-21,-18,-15,-12):v.set(x,8,5,COLUMN)
+    supported_stair(v,-11,0,-18,0,0,7,1,CUT)
+    v.box(-18,7,0,-18,7,2,CUT);v.box(-18,8,0,-18,10,2,AIR)
+    v.goal('west sacred manuscript gallery',-18,8,1)
+    # Carved multi-layer south chapel, with real interior rather than an ornamental tower.
+    v.box(-30,0,26,-18,0,38,CUT)
+    v.box(-30,1,26,-18,10,38,SLATE);v.box(-29,1,27,-19,9,37,AIR)
+    v.box(-26,1,25,-22,5,27,AIR)
+    for x in (-30,-24,-18):
+        pillar(v,x,38,1,11,SLATE,IVORY)
+        v.box(x-1,11,37,x+1,12,39,STONE)
+    for x in (-27,-21):
+        v.box(x-1,4,38,x+1,8,38,RED)
+        v.box(x-2,3,39,x+2,3,39,IVORY)
+        arch(v,x,4,39,2,6,1,IVORY,RUST)
+    for y in range(11,21):
+        rr=max(0,7-(y-11)*7//10)
+        v.box(-24-rr,y,25,-24+rr,y,39,BLACK)
+        if rr>2:v.box(-24-rr+1,y,26,-24+rr-1,y,38,AIR)
+        for z in (25,39):v.box(-24-rr,y,z,-24+rr,y,z,SLATE)
+    v.box(-26,1,34,-22,1,36,CUT);v.set(-24,2,35,AMETHYST)
+    v.box(-28,1,30,-27,1,33,WOOD);v.set(-28,2,31,LANTERN)
+    v.goal('western relic chapel',-24,1,33)
+    # Crypt lateral prayer chamber and crypt arcade geometry.
+    v.box(8,-11,12,18,-5,22,SLATE);v.box(9,-7,13,17,-4,21,AIR)
+    v.box(9,-8,13,17,-8,21,CUT)
+    v.box(4,-7,16,13,-5,18,AIR);v.box(4,-8,16,13,-8,18,CUT)
+    for z in (14,20):pillar(v,16,z,-7,-4,COLUMN,IVORY)
+    v.box(16,-7,16,17,-6,19,STONE);v.set(17,-5,18,LANTERN)
+    v.goal('lateral crypt prayer chamber',13,-7,17)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
