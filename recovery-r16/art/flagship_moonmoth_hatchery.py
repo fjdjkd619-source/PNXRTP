@@ -162,6 +162,63 @@ def moonmoth_hatchery():
     v.box(0,8,2,0,8,4,pale);v.box(0,9,2,0,11,4,AIR)
     v.goal('keeper upper silk chart gallery',0,9,4)
     v.goal('entry',0,1,23);v.goal('greenhouse',0,1,-5);v.goal('underground gallery',0,-7,0)
+    # Asymmetric open botanical wing, a living conservatory with
+    # curved glass ribs, herb beds and a rooted irregular shelf rather
+    # than another round pod. A clear path joins the old greenhouse.
+    v.octagon(-25,-13,-2,0,9,lavender);v.octagon(-25,-13,0,0,8,GARDEN)
+    v.box(-30,0,-18,-20,0,-7,pale)
+    for x,z in ((-30,-17),(-21,-17),(-30,-8),(-21,-8)):
+        pillar(v,x,z,1,7,stem,pink)
+    for z in (-17,-13,-8):
+        for x in range(-31,-19):
+            y=8+round(5*(1-abs(x+25.5)/6))
+            v.box(x,y-1,z,x,y,z,pale)
+            if x%3==0:v.set(x,y+1,z,pink)
+    for x in range(-30,-20,2):
+        for z in range(-17,-8):
+            y=8+round(5*(1-abs(x+25.5)/6))
+            v.set(x,y,z,'pink_stained_glass')
+    for x in (-29,-22):
+        for z in (-16,-12):
+            v.box(x-1,1,z-1,x+1,1,z+1,GARDEN)
+            v.set(x,2,z,'allium');v.set(x+1,2,z,LEAF2)
+    v.box(-29,1,-9,-27,1,-8,WOOD);v.set(-28,2,-9,LANTERN)
+    v.box(-25,0,-10,-13,0,-8,pale);v.box(-25,1,-10,-13,3,-8,AIR)
+    # East nursery has a true elevated cocoon observation gallery, a
+    # continuous winding access stair and open floral balustrade.
+    v.box(12,7,2,21,7,13,pale)
+    v.box(12,8,2,21,11,13,AIR)
+    for x in (12,21):
+        for z in (2,12):
+            pillar(v,x,z,1,7,stem,pink)
+            v.box(x-1,7,z-1,x+1,7,z+1,pale)
+    for z in (3,7,11):
+        v.set(12,8,z,pink);v.set(21,8,z,pink)
+        v.box(19,8,z,20,8,z+1,WOOD);v.set(20,9,z,'glowstone')
+    v.box(14,8,11,17,8,12,WOOD);v.set(16,9,12,BOOK)
+    supported_stair(v,17,-4,17,3,0,7,1,pale)
+    v.box(16,7,3,18,7,4,pale);v.box(16,8,3,18,10,4,AIR)
+    v.box(16,0,-6,18,0,-4,pale);v.box(16,1,-6,18,3,-4,AIR)
+    supported_stair(v,17,-4,17,3,0,7,1,pale)
+    # Decorative open petal arches form a varied perimeter and natural
+    # plant pockets. They are anchored to the surrounding shelf with
+    # leaf/wood roots, not pasted onto the central translucent dome.
+    for cx,cz,r in ((-31,-15,4),(30,14,4),(23,-19,4)):
+        v.octagon(cx,cz,-2,0,r,lavender)
+        v.disk(cx,cz,0,0,r-1,GARDEN)
+        v.line((round(cx*.78),-2,round(cz*.78)),(cx,-2,cz),stem,1)
+        v.column(cx,cz,1,7,stem);v.disk(cx,cz,6,7,3,LEAF2);v.set(cx,8,cz,pink)
+        for t in (0,90,180,270):
+            a=math.radians(t);x=cx+round(2*math.cos(a));z=cz+round(2*math.sin(a))
+            v.set(x,1,z,'allium')
+    # Restore the original ground entry and the keeper's historic stair
+    # envelope, preserving every chest/spider position.
+    v.box(-2,1,3,2,6,12,AIR)
+    supported_stair(v,-8,2,0,2,0,8,1,pale)
+    v.box(0,8,2,0,8,4,pale);v.box(0,9,2,0,11,4,AIR)
+    v.box(-25,0,-15,-24,0,-8,pale);v.box(-25,1,-15,-24,3,-8,AIR)
+    v.goal('West open petal herbarium',-25,1,-14)
+    v.goal('East upper cocoon keeper gallery',17,8,9)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,pale);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
     return v
