@@ -124,5 +124,66 @@ def gilded_artificer_vault_labyrinth():
     v.box(-3,0,-8,3,0,-4,CUT);v.box(-3,1,-8,3,4,-4,AIR)
     v.goal('mechanism avenue',0,1,27);v.goal('west forge wing',-24,1,13);v.goal('east enamel archive',24,1,13);v.goal('gateway',0,1,-2);v.goal('upper inspection gallery',0,20,-5);v.goal('first seal room',0,-7,-11);v.goal('second seal room',0,-18,18);v.goal('third hidden master vault',0,-29,-3)
     for side in (-1,1):v.goal('gear tower ground archive '+str(side),side*20,1,-9)
+    # The static mechanism is framed by two independently occupied
+    # manufactories: west a tall hammer forge, east a glazed enamel
+    # conservatory. Their shopfronts and rooflines are not mirrored.
+    v.box(-39,0,17,-29,0,30,CUT);v.box(-39,-3,19,-29,-1,30,DARK)
+    v.box(-39,1,18,-30,13,28,SLATE);v.box(-38,1,19,-31,12,27,AIR)
+    v.box(-30,1,22,-29,5,25,AIR)
+    for z in (18,23,28):
+        pillar(v,-39,z,1,14,COLUMN,COPPER)
+        v.box(-40,5,z-1,-39,9,z+1,ICE)
+        v.box(-41,4,z-2,-39,4,z+2,CUT);v.box(-40,10,z-2,-39,11,z+2,GOLD)
+    for x in range(-40,-28):
+        y=15+round(8*(1-abs(x+34.5)/6))
+        v.box(x,y-2,17,x,y,29,SLATE)
+        if x%3==0:v.box(x,y+1,17,x,y+1,18,COPPER)
+    v.box(-38,1,20,-35,1,22,STONE);v.box(-37,2,21,-36,3,21,COPPER)
+    v.box(-34,1,25,-31,1,27,WOOD);v.set(-32,2,26,BOOK)
+    v.box(-38,14,24,-36,23,26,DARK);v.box(-39,24,23,-35,25,27,COPPER)
+    v.box(-30,0,21,-24,0,25,CUT);v.box(-30,1,21,-24,3,25,AIR)
+    # Tall clerestory enclosure for a distinct enamel atelier, with
+    # recessed glass sides, small workbench and an open bay.
+    v.box(29,0,17,39,0,29,CUT);v.box(29,-3,19,39,-1,29,DARK)
+    for x in (30,38):
+        for z in (18,28):pillar(v,x,z,1,13,COLUMN,COPPER)
+    for z in (18,28):arch(v,34,1,z,4,11,2,IVORY,GOLD)
+    for z in (21,25):
+        v.box(38,4,z-1,38,10,z+1,CYAN)
+        v.box(38,3,z-2,39,3,z+2,IVORY);v.box(38,11,z-2,39,12,z+2,CUT)
+    v.box(29,14,17,39,14,29,CUT)
+    for y in range(15,26):
+        rr=max(1,5-(y-15)//2);v.octagon(34,23,y-1,y,rr,COPPER,max(0,rr-2))
+    finial(v,34,23,26,GOLD)
+    v.box(33,1,25,36,1,27,WOOD);v.set(34,2,26,AMETHYST)
+    v.box(28,0,21,34,0,23,CUT);v.box(28,1,21,34,3,23,AIR)
+    # Upper west forge loft and east enamel study; actual supported
+    # interior stairs, no inaccessible false floor.
+    for side in (-1,1):
+        cx=side*24
+        v.box(cx-6,7,2,cx+6,7,12,CUT);v.box(cx-6,8,2,cx+6,11,12,AIR)
+        for x in (cx-5,cx+5):
+            pillar(v,x,3,1,7,COLUMN,COPPER)
+            v.box(x,8,3,x,10,5,BOOK if side>0 else SLATE)
+        v.box(cx-3,8,10,cx+3,8,11,WOOD);v.set(cx,9,10,LANTERN)
+        x=cx+side*5
+        supported_stair(v,x,17,x,10,0,7,1,CUT)
+        v.box(x-1,7,9,x+1,7,10,CUT);v.box(x-1,8,9,x+1,10,10,AIR)
+        supported_stair(v,x,17,x,10,0,7,1,CUT)
+    # Layered buttress relief around the machine back, visibly anchored
+    # rather than floating ornament. Preserve the gate and inspection stair.
+    for side in (-1,1):
+        for x,z in ((side*22,-4),(side*18,7)):
+            for y in (12,20,28):
+                v.box(x-1,y,z-1,x+1,y+1,z+1,CUT)
+                v.box(x-2,y+2,z-1,x+2,y+2,z+1,COPPER)
+                v.line((x,y+2,z),(side*(abs(x)-2),y+5,z),COLUMN,1)
+    v.box(28,0,17,30,0,20,CUT);v.box(28,1,17,30,3,20,AIR)
+    v.box(24,7,7,29,7,10,CUT);v.box(24,8,7,29,10,10,AIR)
+    supported_stair(v,29,17,29,10,0,7,1,CUT)
+    v.goal('West hammer forge annex',-34,1,23)
+    v.goal('East open enamel atelier',34,1,23)
+    v.goal('West upper artificer forge loft',-24,8,7)
+    v.goal('East upper enamel study',24,8,7)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
