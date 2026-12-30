@@ -27,7 +27,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'savanna_sundial_caravan_court':('savanna_sundial_caravan_court',[47,32,35],5790,4344,9,0,'421fc3671a08a4d4af9d87ee7912a5b16d934da9','ddddc579af193c915e66a2d61b59a27ac9d50386fb389fa7892054f12a66549b'),
-    'ammonite_fossil_university':('ammonite_fossil_university',[72,92,79],102861,65109,11,0,'d3cb12fc7639539e0403d07d83f240b7dee4ff46','dd0bc4ab3b4e0e361bfcc512283ff2f433a8633a089c815d4749f22d106945b7'),
+    'ammonite_fossil_university':('ammonite_fossil_university',[72,92,79],111421,72062,13,0,'2022fb6a5cc6c1225c8a00045a446b824f70bf3d','5e95ca413fb058b5b3103b60e1f44ff801878877c3fb69dd9040dc4a75088f94'),
 }
 
 def generate(key,module):
