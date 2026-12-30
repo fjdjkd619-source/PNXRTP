@@ -1,0 +1,37 @@
+{
+  "baselineAccepted": 5,
+  "boundedStudyAccepted": 13,
+  "common": [
+    "fantasy_r16_author_bamboo_rainleaf_tea_academy",
+    "fantasy_r16_author_celadon_rice_shrine_village",
+    "fantasy_r16_author_moonmoth_hatchery",
+    "fantasy_r16_author_rosethorn_labyrinth"
+  ],
+  "new": [
+    "fantasy_r16_author_blackthorn_cathedral",
+    "fantasy_r16_author_duskpetal_lantern_district",
+    "fantasy_r16_author_frostclock_guild_market",
+    "fantasy_r16_author_jadefall_ruins",
+    "fantasy_r16_author_rainspoke_mill",
+    "fantasy_r16_author_savanna_sundial_caravan_court",
+    "fantasy_r16_author_steppe_silk_crown_bazaar",
+    "fantasy_r16_author_sunring_trials",
+    "fantasy_r16_author_tundra_aurora_sled_refuge"
+  ],
+  "baselineOnly": [
+    "fantasy_r16_author_pine_barrens_sawyer_guild"
+  ],
+  "acceptedOffsets": {
+    "-2": 7,
+    "0": 5,
+    "2": 1
+  },
+  "verdicts": {
+    "entry-goal-height-proxy-refused": 1343,
+    "guard-refused-no-writes": 417,
+    "not-surface-candidate": 1849,
+    "guard-accepted-exact-synthetic-sink": 13
+  },
+  "rawTsvSHA256": "7b44d3321d33694bd3d1c5bfcea08f803cd0123522ca26343327a6c141880585",
+  "scope": "detached exact guards with first-route-goal height proxy; no natural world placement or frequency"
+}
