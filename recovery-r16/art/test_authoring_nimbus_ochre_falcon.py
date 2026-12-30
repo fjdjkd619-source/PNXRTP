@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'nimbus_hollow_flying_district':('nimbus_hollow_flying_district',[153,97,75],117037,101901,19,27,'33ee3c947e0cfbe92486d38196605b89973ea5e3','2ec57ce2583d6c04fd3627bc33a8a688223655b5ef76d7b56a98f03a65e37147'),
+    'nimbus_hollow_flying_district':('nimbus_hollow_flying_district',[153,97,76],120368,104292,22,27,'c6501dcc1f3230853046b8921679fefa620b1cb3','612a5bdca273d5a6623c148adc5e15302e0ca786b0390b49a05c763933a82732'),
     'ochre_falcon_stair_sanctuary':('ochre_falcon_stair_sanctuary',[97,57,82],143716,135420,12,0,'6bd0fee58bb7f9228d7c22285fe4b74d8c7cf5eb','9ad442c69db50eaa4f038120a3d5d2e26af496b88c90c0af9767c84b9b95c68b'),
 }
 
