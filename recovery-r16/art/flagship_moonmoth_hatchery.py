@@ -1,4 +1,5 @@
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT='fantasy_moonmoth_hatchery'
 CHESTS={(0,1,-13):('Moonmoth Nectar Chest',[(0,'honeycomb',3)]),(-13,1,6):('Keeper Silk Chest',[(0,'string',3)]),(13,1,6):('Lunar Cocoon Chest',[(0,'glowstone_dust',4)]),(0,-7,-4):('Hidden Metamorphosis Chest',[(0,'diamond',1)])}
 SPAWNERS={(0,-7,7):'minecraft:spider'}
@@ -153,6 +154,13 @@ def moonmoth_hatchery():
         v.box(x-2,-7,-4,x-1,-7,-2,WOOD)
         v.set(x-2,-6,-2,LANTERN)
         v.box(x,-8,-2,x,-8,2,pink)
+    # Reachable upper keeper gallery, guarded leaf railing, cultivation chart shelves.
+    v.box(-6,8,2,6,8,5,pale);v.box(-6,9,2,6,11,5,AIR)
+    for x in (-5,5):v.box(x,9,3,x,10,5,BOOK);v.set(x,11,5,LIGHT)
+    for x in (-6,-4,4,6):v.set(x,9,2,pink)
+    supported_stair(v,-8,2,0,2,0,8,1,pale)
+    v.box(0,8,2,0,8,4,pale);v.box(0,9,2,0,11,4,AIR)
+    v.goal('keeper upper silk chart gallery',0,9,4)
     v.goal('entry',0,1,23);v.goal('greenhouse',0,1,-5);v.goal('underground gallery',0,-7,0)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,pale);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
