@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'amber_honeycomb_fortress':('amber_honeycomb_fortress',[87,67,79],121572,63548,14,0,'b89ae3c485b8ee01a81f23b45fab5662b3117e46','464728e7e4d1084248eac291f280898a422ed48f53f0e54a787ff318ee07dd8b'),
-    'mariners_gable_canal_exchange':('mariners_gable_canal_exchange',[87,48,89],89434,54002,20,1035,'ab3ef576ade6686f26ec654d68c48b0527a9c2b1','ee1d6d9248d6636ce1c57080762873b115cfb015813d05b3e026bb10d0b4cd05'),
+    'mariners_gable_canal_exchange':('mariners_gable_canal_exchange',[87,48,89],96363,57226,24,1035,'da10e3ca580deb24aa109455261a2a225addf83e','72224348d9e3ea39f04c5c9cc324cdc8250afbfb6fddd1d98f1d2a6a591ef438'),
 }
 
 def generate(key,module):
