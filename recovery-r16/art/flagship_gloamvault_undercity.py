@@ -275,6 +275,46 @@ def gloamvault_undercity():
             v.box(cx-1,-29,z-1,cx+1,-25,z+1,SLATE)
             v.box(cx-2,-24,z-2,cx+2,-24,z+2,IVORY)
             v.set(cx,-23,z,AMETHYST)
+    # Tall excavated municipal atrium connects both inhabited strata,
+    # leaving a real bridge through the opening and balconies around it.
+    v.box(-9,-15,-9,9,10,1,AIR)
+    v.box(-10,-16,-10,10,-16,2,CUT)
+    v.box(-9,-4,-1,9,-4,1,CUT)
+    v.box(-9,-3,-1,9,-1,1,AIR)
+    for x in (-10,10):
+        for z in range(-10,3):
+            v.box(x-1,-4,z,x+1,-4,z,SLATE)
+            if z not in (-2,-1,0,1,2):v.set(x,-3,z,COPPER)
+        for z in (-10,2):
+            pillar(v,x,z,-15,10,COLUMN,COPPER)
+            for y in (-10,-5,2,7):
+                v.box(x-1,y,z-1,x+1,y,z+1,SLATE)
+            v.box(x-2,11,z-2,x+2,11,z+2,IVORY)
+    for z in (-10,2):
+        v.box(-10,-4,z,10,-4,z,CUT)
+        for x in range(-8,9):
+            if x not in (-1,0,1):v.set(x,-3,z,COPPER)
+        arch(v,0,-15,z,8,12,2,STONE,COPPER)
+        arch(v,0,4,z,8,7,2,IVORY,AMETHYST)
+    # A ribbed daylight dome broken into Gothic openings rather than a
+    # closed rock roof. Carved galleries and public lantern court.
+    for z in (-8,-4,0):
+        for x in range(-9,10):
+            y=11+round(6*(1-abs(x)/9))
+            v.box(x,y-1,z,x,y,z,SLATE)
+            v.set(x,y+1,z,COPPER)
+        for x in (-7,7):
+            v.box(x-1,11,z-1,x+1,12,z+1,IVORY)
+    for x in (-8,8):
+        v.column(x,-5,-16,-13,COLUMN)
+        v.box(x-1,-12,-6,x+1,-12,-4,COPPER)
+        v.set(x,-11,-5,LIGHT)
+    for x in (-6,6):
+        v.box(x-1,-15,-8,x+1,-15,-7,WOOD)
+        v.set(x,-14,-8,BOOK)
+    mosaic(v,0,-5,-16,5,SLATE,AMETHYST)
+    v.box(-2,-4,-11,2,-4,-9,CUT)
+    v.box(-2,-3,-11,2,-1,-9,AIR)
     for label,x,y,z in [('Mountain mouth road',0,1,-26),('Lower civic avenue',0,-3,-10),('West market',-22,-3,6),('Eastern inn',22,-3,13),('West descent',-35,-3,-4),('East descent',35,-3,-4),('Lower workshop',-23,-15,12),('Lower archive',22,-15,11),('West shrine descent',-21,-15,5),('East shrine descent',21,-15,5),('Buried crown chamber',1,-29,24)]:
         v.goal(label,x,y,z)
     for x in (-21,21):
@@ -286,6 +326,14 @@ def gloamvault_undercity():
         v.box(x-1,-29,19,x+1,-27,21,AIR)
     v.box(-2,1,19,2,1,25,CUT);v.box(-2,2,19,2,4,25,AIR)
     for x in (-19,19):v.box(x-3,0,-19,x+3,2,-19,STONE)
+    for x in (-11,11):
+        v.box(x,-4,-10,x,-4,4,CUT);v.box(x,-3,-10,x,-1,4,AIR)
+    v.box(-11,-4,-1,11,-4,1,CUT);v.box(-11,-3,-1,11,-1,1,AIR)
+    for x,y in ((-5,0),(5,0),(-4,1),(4,1),(-2,2),(2,2),(-1,3),(0,3),(1,3)):v.set(x,y,-10,AIR)
+    v.goal('West atrium overlook',-11,-3,-5)
+    v.goal('East atrium overlook',11,-3,-5)
+    v.goal('Municipal span',0,-3,0)
+    v.goal('Lower lantern court',0,-15,-5)
     v.goal('Upper civic terrace',0,2,23)
     v.goal('Lower covered exchange',0,-15,7)
     for (x,y,z),(name,loot) in CHESTS.items():
