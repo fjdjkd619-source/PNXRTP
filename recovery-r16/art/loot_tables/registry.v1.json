@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 115,
-  "expectedChestCount": 481,
-  "expectedEntryCount": 1451,
+  "expectedFileCount": 117,
+  "expectedChestCount": 489,
+  "expectedEntryCount": 1475,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -926,6 +926,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_black_opal_resonance_cathedral.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/seven_sluices_hydraulic_citadel.v1.authoring.json",
+      "structureId": "fantasy_seven_sluices_hydraulic_citadel",
+      "name": "Seven Sluices Hydraulic Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_seven_sluices_hydraulic_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ochre_amphitheatre_forum.v1.authoring.json",
+      "structureId": "fantasy_ochre_amphitheatre_forum",
+      "name": "Ochre Amphitheatre Trading Forum",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_ochre_amphitheatre_forum.py"
     }
   ]
 }
