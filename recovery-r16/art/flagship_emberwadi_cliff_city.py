@@ -2,6 +2,7 @@
 A single coherent city, not a counted collection of houses. Natural placement open.
 """
 from architecture import *
+from architecture_study08 import supported_spiral
 ROOT="fantasy_emberwadi_cliff_city"
 RED='red_sandstone'; AMBER='orange_stained_glass'; YELLOW='yellow_stained_glass'
 CHESTS={
@@ -299,8 +300,19 @@ def emberwadi_cliff_city():
         v.goal(label,x,y,z)
     v.goal('Crest stair approach',-20,13,19)
     v.goal('Crest public street',2,33,19)
-    v.goal('High civic tower',8,33,24)
+    v.goal('High civic tower',8,33,25)
     v.goal('Crest merchant pavilion',15,33,18)
+    # Civic tower acquires an independently usable high survey level.
+    v.octagon(8,26,41,41,3,CUT)
+    ex,ez=supported_spiral(v,8,26,32,41,2)
+    v.box(ex,42,ez,ex,44,ez,AIR)
+    v.box(7,42,25,9,44,27,AIR);v.box(7,41,25,9,41,27,CUT)
+    v.box(9,41,26,9,41,27,CUT);v.box(9,42,26,9,43,27,BOOK);v.set(9,44,27,LIGHT)
+    cells=[(x,-2) for x in range(-2,3)]+[(2,z) for z in range(-1,3)]+[(x,2) for x in range(1,-3,-1)]+[(-2,z) for z in range(1,-2,-1)]
+    for i,y in enumerate(range(32,42)):
+        dx,dz=cells[i%len(cells)];v.box(8+dx,y+1,26+dz,8+dx,y+3,26+dz,AIR)
+    v.box(8,33,25,8,35,25,AIR)
+    v.goal('High civic survey archive',8,42,26)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
