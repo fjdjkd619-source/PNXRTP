@@ -342,6 +342,11 @@ def aureate_reliquary():
     v.box(ex,43,ez,ex,45,ez,AIR)
     for name,x,y,z in [('Pilgrims road',0,1,-38),('Ground nave',0,1,-8),('West chapel',-20,1,-6),('East chapel',20,1,-6),('Spiral entry',-4,2,-4),('East suspension bridge',16,13,-4),('West suspension bridge',-16,25,5),('Crown stair',ex,43,ez),('Crown reliquary',0,43,1),('Buried descent',0,1,31),('Buried saint chamber',0,-7,16)]:
         v.goal(name,x,y,z)
+    # Functional western pilgrims' record alcove and additional carved lectern.
+    v.box(-23,1,7,-22,3,9,BOOK);v.box(-21,1,9,-20,1,10,WOOD)
+    v.set(-20,2,9,LIGHT);v.box(-22,0,7,-20,0,8,CUT)
+    v.box(-21,1,7,-20,3,8,AIR)
+    v.goal('western pilgrims record alcove',-21,1,8)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
