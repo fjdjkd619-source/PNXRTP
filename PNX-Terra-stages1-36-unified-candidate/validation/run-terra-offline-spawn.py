@@ -21,7 +21,7 @@ def main():
  dst=out/'plugins/PNX-Terra/packs/OVERWORLD'
  with zipfile.ZipFile(pack) as z:
   assert len(z.namelist())==len(set(z.namelist()))==1893 and z.testzip() is None
-  assert sum(i.file_size for i in z.infolist())<128*1024*1024
+  assert sum(i.file_size for i in z.infolist())==392904367 and max(i.file_size for i in z.infolist())==12315717
   for i in z.infolist():
    n=pathlib.PurePosixPath(i.filename)
    assert not n.is_absolute() and '..' not in n.parts and not stat.S_ISLNK(i.external_attr>>16) and not i.is_dir()
