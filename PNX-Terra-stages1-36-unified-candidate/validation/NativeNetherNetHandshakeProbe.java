@@ -42,7 +42,9 @@ public final class NativeNetherNetHandshakeProbe {
     if(discovery.motd().protocol()!=codec.getProtocolVersion())throw new AssertionError("protocol mismatch");
     LibDataChannelArchDetect.initialize();
     var serverKey=OperatorIdentity.fromPem(dir.resolve("keys/identity.pem").toFile(),"localhost").publicKey();
-    // Local generated key only. The supported expiring player-transport identity\n    // supplies the required expiration but no Xbox/player claims and stops at NetworkSettings.\n    var probeIdentity=OperatorIdentity.generate("local-protocol-probe").forPlayer(null,null);
+    // Local generated key only. Supported expiring player-transport identity
+    // provides the expiration without Xbox/player claims. Stops at NetworkSettings.
+    var probeIdentity=OperatorIdentity.generate("local-protocol-probe").forPlayer(null,null);
     var signaling=new NetherNetHTTPClientSignaling(settings);
     var loop=new NioEventLoopGroup(1);
     var received=new CompletableFuture<NetworkSettingsPacket>();
