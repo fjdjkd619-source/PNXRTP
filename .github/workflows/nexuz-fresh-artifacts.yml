@@ -275,6 +275,19 @@ jobs:
             java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK:$CORE" "$test"
           done
 
+      - name: Verify native trial target projection and bounded native geometry cache
+        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
+          CORE="$GITHUB_WORKSPACE/pnx/build/powernukkitx.jar"
+          JDK="$JAVA_HOME_25_X64"
+          WORK="$(mktemp -d "$RUNNER_TEMP/native-trial-contract.XXXXXXXX")"
+          "$JDK/bin/javac" --release 21 -proc:none -cp "$CORE" -d "$WORK" "$CANDIDATE/validation/NativeBoundsCacheContracts.java"
+          "$JDK/bin/java" -Xmx512m -XX:ActiveProcessorCount=2 -cp "$WORK:$CORE" org.powernukkitx.level.generator.object.structures.utils.NativeBoundsCacheContracts
+          python3 "$CANDIDATE/validation/run-native-trial-projection-contract.py" "$CORE" "$JDK" "$WORK/native-trial"
+
       - name: Verify native disk quota and permanent journal failure contracts
         if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
         shell: bash

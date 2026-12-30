@@ -406,6 +406,9 @@ for arg in "${args[@]}"; do
   # Stage234: keep valid optional skin NBT absent on disconnect.
   git -C "$PNX" apply --check "$ROOT/patches/234-core-optional-skin-storage.patch"
   git -C "$PNX" apply "$ROOT/patches/234-core-optional-skin-storage.patch"
+  # Stage257 exact tested native geometry reservation/cache and target-local trial persistence.
+  git -C "$PNX" apply --check "$ROOT/patches/257-core-native-trial-target-durable.patch"
+  git -C "$PNX" apply "$ROOT/patches/257-core-native-trial-target-durable.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

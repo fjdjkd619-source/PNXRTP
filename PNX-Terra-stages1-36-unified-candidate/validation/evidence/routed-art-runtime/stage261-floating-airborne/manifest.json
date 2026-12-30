@@ -1,0 +1,60 @@
+{
+  "scope": "four truly airborne structures: exact physical/actor suffix retained, strict air at every prior guard position +8 bearing layers, fixed one-y locator, no biome attachments/default switch; historical collision still open",
+  "source": "f5857561d5dc21eee63eea6542d0c997bca1bb6aa0691ac9a786b59edd698b87",
+  "tree": "cf613a0e55928dde94f5096236888e1c52652638d880fa93122ab02c1729b60d",
+  "zip": "e4d42922a4529515b9a849ee2a4aacf9a8363e26ee82aec7829dbae15a482c34",
+  "records": {
+    "fantasy_r16_author_aurewind_skyport": {
+      "path": "structures/fantasy/fantasy_r16_author_aurewind_skyport.tesf",
+      "old": "da5a08ec5ffc327a3423c8d3697d46c3725c6af4e6dbfbef77927e3a5d354dac",
+      "new": "e3d4a876d4c6d3dcc81e665ec7dc2de2ae4f4673ac6c49c3209d23f42092ccaf",
+      "suffix": "e9edbcfdf8d13b4b48ebaa2d64cb354c563086b0edd7931960e7f4b4fc8bf33a",
+      "replacedMaterialChecks": 325,
+      "clearanceSupportRows": 147,
+      "addedAirChecks": 1176,
+      "minReadY": -17,
+      "maxReadY": 58,
+      "altitude": 253,
+      "stage": "airborne detached candidate, not active natural route"
+    },
+    "fantasy_r16_author_nimbus_hollow_flying_district": {
+      "path": "structures/fantasy/fantasy_r16_author_nimbus_hollow_flying_district.tesf",
+      "old": "bceb0da0fb561c0faa92aaab2221ff545e6ea5d5e80349b40229ae2165f6adad",
+      "new": "4eb8276660db05969a5e5e9ffb6283cd48a27f1d9c547c000dad433d9672f7ee",
+      "suffix": "b35b1c3a2a42eaba83e52782f139cc97ad1ac51c9ab5099d5b34c1338d1af0a2",
+      "replacedMaterialChecks": 2080,
+      "clearanceSupportRows": 1128,
+      "addedAirChecks": 9024,
+      "minReadY": -42,
+      "maxReadY": 63,
+      "altitude": 248,
+      "stage": "airborne detached candidate, not active natural route"
+    },
+    "fantasy_r16_author_starvine_hanging_vineyard": {
+      "path": "structures/fantasy/fantasy_r16_author_starvine_hanging_vineyard.tesf",
+      "old": "c10ee8eb35bc5c8c80f74ac3900f8f8321218c8b6e45f51880866aeb79bd09dd",
+      "new": "eae83b1c8c6717e1ffc366a6f9a85cb7022eba1d0a03d5d4c8385784ee593d5a",
+      "suffix": "615639925eef4a2dc8f2826fd426710bc1c92d25c229baaa93ff16e50d226a9d",
+      "replacedMaterialChecks": 1246,
+      "clearanceSupportRows": 629,
+      "addedAirChecks": 5032,
+      "minReadY": -33,
+      "maxReadY": 50,
+      "altitude": 261,
+      "stage": "airborne detached candidate, not active natural route"
+    },
+    "fantasy_r16_author_zephyrglass_sky_cloister": {
+      "path": "structures/fantasy/fantasy_r16_author_zephyrglass_sky_cloister.tesf",
+      "old": "4f1170cee95032fd0292847e0aee0c2564669da118452aeeffc73bad1d037cfc",
+      "new": "79ddcb54790aeda94108e74d44e26aee67b03a572042bea360de246a0279aaf3",
+      "suffix": "596dd059cbf01adcb105060695b0aa61397b457942b2b19eda9f607bc242c81f",
+      "replacedMaterialChecks": 85,
+      "clearanceSupportRows": 16,
+      "addedAirChecks": 128,
+      "minReadY": -10,
+      "maxReadY": 67,
+      "altitude": 244,
+      "stage": "airborne detached candidate, not active natural route"
+    }
+  }
+}

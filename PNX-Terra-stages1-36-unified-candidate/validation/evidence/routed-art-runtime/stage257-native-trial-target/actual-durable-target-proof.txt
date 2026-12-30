@@ -1,0 +1,2 @@
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-30, z=223] cells=1040 sha256=215c0c7b276bb89ffd92cec7713bc5b3a975d4db071b9e306c54c39de9ae0c9e
+>   17:18:59 [main] [INFO] [R16SpawnWarmup]: R16_SPAWN_WARMUP_COMPLETE 1/1 allDurableAndLightingReady=true elapsedSeconds=415

@@ -1,0 +1,1 @@
+> ANCIENT_ADAPTATION_EXACT pieces=79 targetChunks=161 marginOnly=24 cells=621849 fullCallbacks=3373233 clippedCallbacks=3265031 maxOriginChunkDistance=9 detached=true

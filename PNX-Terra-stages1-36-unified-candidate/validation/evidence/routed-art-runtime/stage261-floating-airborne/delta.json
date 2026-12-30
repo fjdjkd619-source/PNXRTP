@@ -1,0 +1,18 @@
+{
+  "base": "a385aee0020eb86023509182aea1ac07691ebeeb0649aecddcec2947c677a3d6",
+  "adapter": "2b92fac497261084be618608e02956eb90bc938421331fe6d2192610866f2c05",
+  "addonOld": "42db739d500a4282805300e307f70e9efd6d6efcfe34bf39b967af27dd34686e",
+  "addonNew": "93ba322ce3293da67e6e434a524e4edf6e93cbc1c98308f9162f2ab3b1af397d",
+  "classChanges": [
+    "com/dfsek/terra/addons/terrascript/script/AuthorGuardCompactor$MembershipBuilder$1.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor$Result.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor$CompiledBox.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorGuardCompactor$Result.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor$BatchBuilder$1.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorGuardCompactor.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor$Box.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorCuboidCompactor$BatchBuilder.class",
+    "com/dfsek/terra/addons/terrascript/script/AuthorGuardCompactor$MembershipBuilder.class"
+  ]
+}

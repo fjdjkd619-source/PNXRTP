@@ -1,0 +1,528 @@
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/utils/StructureBoundsCache.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/utils/StructureBoundsCache.java
+@@ -1,32 +1,42 @@
+ package org.powernukkitx.level.generator.object.structures.utils;
+ 
++import com.github.benmanes.caffeine.cache.Cache;
++import com.github.benmanes.caffeine.cache.Caffeine;
+ import com.google.common.base.Preconditions;
+ import org.powernukkitx.level.Level;
+ 
+ import java.util.List;
+-import java.util.concurrent.ConcurrentHashMap;
+ import java.util.function.Supplier;
+ 
+ /**
+- * Caches deterministic structure piece bounds for the lifetime of a generator.
+- *
+- * @author Curse
++ * Cache deterministic piece geometry, not mutable structure starts. A cache miss
++ * re-plans exactly the same origin; eviction never discards world state. Weight
++ * includes both the list entry and its pieces, rather than counting a large city
++ * as one equal to an empty plan. The cache is owned by a single generator.
+  */
+ public final class StructureBoundsCache {
++    // 32,768 weighted slots, 8 per origin plus 1 per box. At 377 boxes
++    // per observed native trial plan this retains ~85 such plans; smaller
++    // plans share the same total budget. Oversized individual plans are returned
++    // intact, not truncated, and aren't retained by Caffeine's weight policy.
++    static final int MAX_WEIGHT = 32768;
++    private record Key(Class<?> type, long chunk) {}
++    private final Cache<Key,List<BoundingBox>> bounds = Caffeine.newBuilder()
++            .maximumWeight(MAX_WEIGHT)
++            .weigher((Key key,List<BoundingBox> value) -> (int)Math.min(Integer.MAX_VALUE,8L+value.size()))
++            .executor(Runnable::run)
++            .build();
+ 
+-    private final ConcurrentHashMap<Class<?>, ConcurrentHashMap<Long, List<BoundingBox>>> bounds = new ConcurrentHashMap<>();
++    /** Geometry consumers must not mutate contained BoundingBox objects. */
++    public List<BoundingBox> getOrCreate(Class<?> type,int chunkX,int chunkZ,Supplier<List<BoundingBox>> factory) {
++        Preconditions.checkNotNull(type);Preconditions.checkNotNull(factory);
++        return bounds.get(new Key(type,Level.chunkHash(chunkX,chunkZ)),
++                ignored->List.copyOf(Preconditions.checkNotNull(factory.get())));
++    }
+ 
+-    /**
+-     * Returns the structure piece bounds for an origin chunk, creating and caching them when absent.
+-     */
+-    public List<BoundingBox> getOrCreate(Class<?> type, int chunkX, int chunkZ, Supplier<List<BoundingBox>> factory) {
+-        Preconditions.checkNotNull(type);
+-        Preconditions.checkNotNull(factory);
+-
+-        ConcurrentHashMap<Long, List<BoundingBox>> byChunk = this.bounds.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>());
+-        return byChunk.computeIfAbsent(
+-                Level.chunkHash(chunkX, chunkZ),
+-                ignored -> List.copyOf(Preconditions.checkNotNull(factory.get()))
+-        );
++    long retainedWeightForTest(){
++        bounds.cleanUp();
++        return bounds.policy().eviction().orElseThrow().weightedSize().orElseThrow();
+     }
++    long retainedOriginsForTest(){bounds.cleanUp();return bounds.estimatedSize();}
+ }
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeReservationGeometry.java
+@@ -0,0 +1,20 @@
++package org.powernukkitx.level.generator.object.structures.utils;
++import java.util.*;
++/** Geometry snapshots are independent of mutable starts used for native placement. */
++public final class NativeReservationGeometry {
++ private NativeReservationGeometry(){}
++ public static void requireSafeChunk(int cx,int cz,int radius){
++  long lo=(Integer.MIN_VALUE>>4)+radius,hi=(Integer.MAX_VALUE>>4)-radius;
++  if(radius<0||cx<lo||cx>hi||cz<lo||cz>hi)throw new IllegalArgumentException("native reservation chunk coordinate out of range");
++ }
++ public static List<BoundingBox> snapshot(StructureStart start){
++  if(!start.isValid())return List.of();
++  var result=new ArrayList<BoundingBox>();
++  for(var piece:start.getPieces())result.add(new BoundingBox(piece.getBoundingBox()));
++  return List.copyOf(result);
++ }
++ public static void copyIntersecting(List<BoundingBox> out,List<BoundingBox> pieces,int cx,int cz){
++  long minX=(long)cx*16,minZ=(long)cz*16;
++  for(var box:pieces)if(box.x0<=minX+15&&box.x1>=minX&&box.z0<=minZ+15&&box.z1>=minZ)out.add(new BoundingBox(box));
++ }
++}
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.java
+@@ -0,0 +1,49 @@
++package org.powernukkitx.level.generator.object.structures.utils;
++
++import com.github.benmanes.caffeine.cache.Cache;
++import com.github.benmanes.caffeine.cache.Caffeine;
++import org.powernukkitx.level.Level;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.populator.normal.*;
++import java.util.ArrayList;
++import java.util.List;
++
++/** Detached reservations of the five native plans whose geometry is deterministic
++ * before native generation. Additional native populators need their own verified
++ * detached planners, not guessed radius boxes. No stateful start or Level is retained. */
++public final class NativeStructureReservations {
++    private NativeStructureReservations(){}
++    static final int MAX_TARGET_WEIGHT=32768;
++    static final int MAX_GENERATORS=8;
++    private static final Cache<Generator,Cache<Long,Target>> TARGETS=Caffeine.newBuilder()
++            .weakKeys().maximumSize(MAX_GENERATORS).executor(Runnable::run).build();
++    private record Piece(String type,int x0,int y0,int z0,int x1,int y1,int z1){
++        boolean contains(int x,int y,int z){return x>=x0&&x<=x1&&y>=y0&&y<=y1&&z>=z0&&z<=z1;}
++    }
++    public static final class Target {
++        private final List<Piece> pieces;
++        private Target(List<Piece> pieces){this.pieces=List.copyOf(pieces);}
++        public String firstHit(int x,int y,int z){for(var p:pieces)if(p.contains(x,y,z))return p.type;return null;}
++        public int pieceCount(){return pieces.size();}
++    }
++    private static void collect(List<Piece> dst,String type,List<BoundingBox> boxes){
++        for(var b:boxes)dst.add(new Piece(type,b.x0,b.y0,b.z0,b.x1,b.y1,b.z1));
++    }
++    private static Target plan(Level level,Generator generator,int cx,int cz){
++        var p=new ArrayList<Piece>();
++        collect(p,"minecraft:trial_chambers",TrialChambersPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:ancient_city",AncientCityPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:mineshaft",MineshaftPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:stronghold",StrongholdPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:monument",OceanMonumentPopulator.protectedPieceBounds(level,generator,cx,cz));
++        return new Target(p);
++    }
++    public static Target forChunk(Level level,Generator generator,int cx,int cz){
++        if(level.getGenerator()!=generator)throw new IllegalArgumentException("native reservation generator/world mismatch");
++        NativeReservationGeometry.requireSafeChunk(cx,cz,9);
++        var perGenerator=TARGETS.get(generator,unused->Caffeine.newBuilder().maximumWeight(MAX_TARGET_WEIGHT)
++                .weigher((Long key,Target value)->(int)Math.min(Integer.MAX_VALUE,8L+value.pieceCount()))
++                .executor(Runnable::run).build());
++        return perGenerator.get(Level.chunkHash(cx,cz),unused->plan(level,generator,cx,cz));
++    }
++}
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.java
+@@ -4,6 +4,8 @@
+ import org.powernukkitx.level.biome.BiomeID;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.biome.BiomePicker;
+ import org.powernukkitx.level.generator.biome.OverworldBiomePicker;
+ import org.powernukkitx.level.generator.object.structures.StructureHelper;
+@@ -15,6 +17,8 @@
+ import org.powernukkitx.level.generator.populator.placement.StructureRandomSpreadPlacement;
+ import org.powernukkitx.level.generator.populator.placement.StructurePlacement;
+ import org.powernukkitx.math.BlockVector3;
++
++import org.powernukkitx.utils.random.Xoroshiro128;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -94,6 +98,22 @@
+         StructureAabbVolumes.replaceDynamic(chunk, STRUCTURE_TYPE, aabbStructures);
+     }
+ 
++    /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
++    public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();var random=new Xoroshiro128(seed);
++        var result=new ArrayList<BoundingBox>();
++        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
++            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++                if(!(PLACEMENT.canGenerate(seed, random, sx, sz, level.getBiomePicker())))continue;
++                final int ox=sx,oz=sz;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(AncientCityStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
++                NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
++            }
++        }
++        return List.copyOf(result);
++    }
++
+     private static List<BoundingBox> createPieceBounds(Level level, int chunkX, int chunkZ) {
+         var random = PLACEMENT.createPostSpreadRandom(level.getSeed(), chunkX, chunkZ);
+         StructureHelper helper = new StructureHelper(level, new BlockVector3(chunkX << 4, GENERATION_Y, chunkZ << 4));
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/MineshaftPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/MineshaftPopulator.java
+@@ -6,6 +6,8 @@
+ import org.powernukkitx.level.biome.BiomeID;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.biome.OverworldBiomePicker;
+ import org.powernukkitx.level.generator.object.BlockManager;
+ import org.powernukkitx.level.generator.object.structures.MineshaftPieces;
+@@ -19,6 +21,8 @@
+ import org.powernukkitx.utils.random.BedrockRandom;
+ import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
+ 
++import org.powernukkitx.utils.random.Xoroshiro128;
++
+ import java.util.ArrayList;
+ import java.util.List;
+ 
+@@ -139,6 +143,22 @@
+         }
+     }
+ 
++    /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
++    public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();var placementCache=PLACEMENT_CACHE.get();placementCache.setLevelSeed(seed);
++        var result=new ArrayList<BoundingBox>();
++        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
++            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++                if(!(placementCache.isStart(sx,sz)))continue;
++                final int ox=sx,oz=sz;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(MineshaftPopulator.class,ox,oz,()->NativeReservationGeometry.snapshot(createStart(level,ox,oz)));
++                NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
++            }
++        }
++        return List.copyOf(result);
++    }
++
+     private static MineshaftStart createStart(Level level, int chunkX, int chunkZ) {
+         BlockManager manager = new BlockManager(level);
+         MineshaftStart start = new MineshaftStart(manager, chunkX, chunkZ);
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/StrongholdPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/StrongholdPopulator.java
+@@ -3,6 +3,8 @@
+ import org.powernukkitx.level.Level;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.object.BlockManager;
+ import org.powernukkitx.level.generator.object.structures.StrongholdPieces;
+ import org.powernukkitx.level.generator.object.structures.utils.BoundingBox;
+@@ -12,6 +14,8 @@
+ import org.powernukkitx.level.generator.populator.Populator;
+ import org.powernukkitx.level.generator.populator.PopulatorStructure;
+ import org.powernukkitx.level.generator.populator.placement.StrongholdPlacement;
++
++import org.powernukkitx.utils.random.Xoroshiro128;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -63,6 +67,22 @@
+ 
+         StructureAabbVolumes.replaceDynamic(chunk, "minecraft:stronghold", aabbStructures);
+         queueObject(chunk, object);
++    }
++
++    /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
++    public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();var random=new Xoroshiro128(seed);
++        var result=new ArrayList<BoundingBox>();
++        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
++            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++                if(!(PLACEMENT.canGenerate(seed, random, sx, sz, level.getBiomePicker())))continue;
++                final int ox=sx,oz=sz;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(StrongholdPopulator.class,ox,oz,()->NativeReservationGeometry.snapshot(createStart(level,ox,oz)));
++                NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
++            }
++        }
++        return List.copyOf(result);
+     }
+ 
+     private static StrongholdStart createStart(Level level, int chunkX, int chunkZ) {
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/OceanMonumentPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/OceanMonumentPopulator.java
+@@ -4,6 +4,8 @@
+ import org.powernukkitx.level.biome.BiomeID;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.object.BlockManager;
+ import org.powernukkitx.level.generator.object.structures.OceanMonumentPieces;
+ import org.powernukkitx.level.generator.object.structures.utils.BoundingBox;
+@@ -82,6 +84,22 @@
+         queueObject(chunk, manager);
+     }
+ 
++    /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
++    public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();var random=new Xoroshiro128(seed);
++        var result=new ArrayList<BoundingBox>();
++        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
++            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++                if(!(PLACEMENT.canGenerate(seed, random, sx, sz, level.getBiomePicker())))continue;
++                final int ox=sx,oz=sz;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(OceanMonumentPopulator.class,ox,oz,()->NativeReservationGeometry.snapshot(createStart(level,ox,oz)));
++                NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
++            }
++        }
++        return List.copyOf(result);
++    }
++
+     private static OceanMonumentStart createStart(Level level, int chunkX, int chunkZ) {
+         BlockManager manager = new BlockManager(level);
+         OceanMonumentStart start = new OceanMonumentStart(manager, chunkX, chunkZ);
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/TrialChambersPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/TrialChambersPopulator.java
+@@ -1,11 +1,17 @@
+ package org.powernukkitx.level.generator.populator.normal;
+ 
+ import org.powernukkitx.level.Level;
++import com.github.benmanes.caffeine.cache.Cache;
++import com.github.benmanes.caffeine.cache.Caffeine;
++import org.powernukkitx.level.generator.object.structures.jigsaw.JigsawStructure.PreparedPlan;
++import org.powernukkitx.level.format.ChunkFinalizationState;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
+ import org.powernukkitx.level.generator.object.structures.StructureHelper;
+ import org.powernukkitx.level.generator.object.structures.jigsaw.trialchambers.TrialChambersStructure;
+ import org.powernukkitx.level.generator.object.structures.utils.BoundingBox;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.object.structures.utils.StructureAabbVolumes;
+ import org.powernukkitx.level.generator.populator.Populator;
+ import org.powernukkitx.level.generator.populator.PopulatorStructure;
+@@ -34,6 +40,22 @@
+     private static final int START_SEARCH_RADIUS = 8;
+     private static final int MIN_START_Y = -40;
+     private static final int MAX_START_Y = -20;
++
++    private static final Cache<Generator,Cache<Long,PreparedPlan>> PLANS=Caffeine.newBuilder()
++            .weakKeys().maximumSize(8).executor(Runnable::run).build();
++
++    private static PreparedPlan createPlan(Level level,int cx,int cz) {
++        Xoroshiro128 random=createStructureRandom(level.getSeed(),cx,cz);
++        int y=getGenerationY(random);
++        return TRIAL_CHAMBERS.prepareDetachedPlan(new StructureHelper(level,new BlockVector3(cx<<4,y,cz<<4)),random);
++    }
++
++    public static PreparedPlan preparedPlan(Level level,Generator generator,int cx,int cz) {
++        if(level.getGenerator()!=generator) throw new IllegalArgumentException("native trial plan generator/world mismatch");
++        var byOrigin=PLANS.get(generator,unused->Caffeine.newBuilder().maximumWeight(32768)
++                .weigher((Long key,PreparedPlan value)->8+value.pieceCount()).executor(Runnable::run).build());
++        return byOrigin.get(Level.chunkHash(cx,cz),unused->createPlan(level,cx,cz));
++    }
+ 
+     @Override
+     public void apply(ChunkGenerateContext context) {
+@@ -68,13 +90,42 @@
+                     aabbStructures.add(StructureAabbVolumes.DynamicStructure.fromPieces(pieceBounds));
+                 }
+ 
+-                if (originChunkX == chunkX && originChunkZ == chunkZ) {
++                if (context.getGenerator().usesScopedPlayerViewStages()) {
++                    int minX=chunkX<<4,minZ=chunkZ<<4;
++                    if (pieceBounds.stream().anyMatch(b->b.x0<=minX+15 && b.x1>=minX && b.z0<=minZ+15 && b.z1>=minZ)) {
++                        if (chunk.getFinalizationState()!=ChunkFinalizationState.NEEDS_POPULATION)
++                            throw new IllegalStateException("trial target must have generated terrain before applying");
++                        var plan=preparedPlan(level,context.getGenerator(),originChunkX,originChunkZ);
++                        TRIAL_CHAMBERS.prepareTrialTarget(level,plan,chunkX,chunkZ).applySubChunkUpdate();
++                    }
++                } else if (originChunkX == chunkX && originChunkZ == chunkZ) {
+                     placeStructure(level, originChunkX, originChunkZ);
+                 }
+             }
+         }
+ 
+         StructureAabbVolumes.replaceDynamic(chunk, STRUCTURE_TYPE, aabbStructures);
++    }
++
++    /** Detached, deterministic piece reservation for an actual native trial-chamber
++     * target chunk. Same candidate radius, spread, seed, piece planner and existing
++     * generator cache as the ordinary native populator. Never place a structure or
++     * request a live chunk. Return copies, not mutable cached BoundingBoxes. */
++    public static List<BoundingBox> protectedPieceBounds(Level level, Generator generator, int chunkX, int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();
++        var result=new ArrayList<BoundingBox>();
++        var random=new Xoroshiro128(seed);
++        int minX=chunkX<<4,minZ=chunkZ<<4;
++        for(int startX=chunkX-START_SEARCH_RADIUS;startX<=chunkX+START_SEARCH_RADIUS;startX++){
++            for(int startZ=chunkZ-START_SEARCH_RADIUS;startZ<=chunkZ+START_SEARCH_RADIUS;startZ++){
++                if(!PLACEMENT.canGenerate(seed,random,startX,startZ,0))continue;
++                final int ox=startX,oz=startZ;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(TrialChambersStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
++                for(var box:pieces)if(box.x0<=minX+15&&box.x1>=minX&&box.z0<=minZ+15&&box.z1>=minZ)result.add(new BoundingBox(box));
++            }
++        }
++        return List.copyOf(result);
+     }
+ 
+     private static List<BoundingBox> createPieceBounds(Level level, int chunkX, int chunkZ) {
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure.java
+@@ -8,6 +8,7 @@
+ import org.powernukkitx.block.BlockStructureVoid;
+ import org.powernukkitx.block.property.CommonBlockProperties;
+ import org.powernukkitx.level.Position;
++import org.powernukkitx.level.Level;
+ import org.powernukkitx.level.generator.object.BlockManager;
+ import org.powernukkitx.level.generator.object.structures.StructureHelper;
+ import org.powernukkitx.level.generator.object.structures.jigsaw.pool.StructurePool;
+@@ -46,17 +47,17 @@
+      * Places the structure and returns its ordered world-space piece bounding boxes.
+      */
+     public final List<BoundingBox> placeWithBounds(StructureHelper manager, RandomSourceProvider randomSourceProvider) {
+-        return assemble(manager, randomSourceProvider, true);
++        return assemble(manager, randomSourceProvider, true, null);
+     }
+ 
+     /**
+      * Builds the structure layout without generating or applying world chunks and returns its ordered world-space piece bounds.
+      */
+     public final List<BoundingBox> collectPieceBounds(StructureHelper manager, RandomSourceProvider randomSourceProvider) {
+-        return assemble(manager, randomSourceProvider, false);
+-    }
+-
+-    private List<BoundingBox> assemble(StructureHelper manager, RandomSourceProvider randomSourceProvider, boolean applyToWorld) {
++        return assemble(manager, randomSourceProvider, false, null);
++    }
++
++    private List<BoundingBox> assemble(StructureHelper manager, RandomSourceProvider randomSourceProvider, boolean applyToWorld, List<PreparedPiece> prepared) {
+         Map<String, String> poolAliases = createPoolAliases(randomSourceProvider);
+         String entryPool = normalizeResourceKey(getEntryPool());
+         StructurePool startPool = getStructurePoolCollection().get(entryPool);
+@@ -81,6 +82,7 @@
+         Set<BlockVector3> connectedJigsaws = new HashSet<>();
+         List<BoundingBox> occupiedBoxes = new ArrayList<>();
+         occupiedBoxes.add(rootPiece.boundingBox());
++        if (prepared != null) prepared.add(prepareDescriptor(manager, rootPiece));
+         List<Beardifier.TerrainAdaptationPiece> terrainAdaptationPieces = new ArrayList<>();
+         if (appliesTerrainAdaptation(rootPiece.structureName())) {
+             terrainAdaptationPieces.add(
+@@ -153,6 +155,7 @@
+                 connectedJigsaws.add(parentWorldPos);
+                 connectedJigsaws.add(candidate.connection().childJigsawWorldPos());
+                 occupiedBoxes.add(childPiece.boundingBox());
++                if (prepared != null) prepared.add(prepareDescriptor(manager, childPiece));
+                 if (appliesTerrainAdaptation(childPiece.structureName())) {
+                     terrainAdaptationPieces.add(new Beardifier.TerrainAdaptationPiece(
+                             childPiece.boundingBox(),
+@@ -177,6 +180,65 @@
+             worldBoxes.add(box.moved(origin.getX(), origin.getY(), origin.getZ()));
+         }
+         return List.copyOf(worldBoxes);
++    }
++
++    /** Detached descriptors contain only registry templates and primitive placement data.
++     * Never retain a world, mutable BlockManager, live hooks or chunks in a cached plan. */
++    public static final class PreparedPlan {
++        private final List<PreparedPiece> pieces;
++        private PreparedPlan(List<PreparedPiece> pieces) { this.pieces = List.copyOf(pieces); }
++        public int pieceCount() { return pieces.size(); }
++        public List<BoundingBox> bounds() {
++            return pieces.stream().map(PreparedPiece::box).toList();
++        }
++    }
++
++    private record PreparedPiece(String structureName, PNXStructure template, Rotation rotation,
++                                 int x, int y, int z, int x0, int y0, int z0, int x1, int y1, int z1) {
++        BoundingBox box() { return new BoundingBox(x0,y0,z0,x1,y1,z1); }
++        boolean intersectsChunk(int cx,int cz) {
++            long minX=(long)cx*16,minZ=(long)cz*16;
++            return x0<=minX+15 && x1>=minX && z0<=minZ+15 && z1>=minZ;
++        }
++    }
++
++    private PreparedPiece prepareDescriptor(StructureHelper manager, PlacedStructurePiece piece) {
++        Vector3 pos=toWorldPosition(manager,piece.position());
++        BlockVector3 origin=manager.getOrigin();
++        BoundingBox b=piece.boundingBox().moved(origin.getX(),origin.getY(),origin.getZ());
++        return new PreparedPiece(piece.structureName(),piece.sourceStructure(),piece.rotation(),
++                pos.getFloorX(),pos.getFloorY(),pos.getFloorZ(),b.x0,b.y0,b.z0,b.x1,b.y1,b.z1);
++    }
++
++    public final PreparedPlan prepareDetachedPlan(StructureHelper manager, RandomSourceProvider random) {
++        List<PreparedPiece> pieces=new ArrayList<>();
++        assemble(manager,random,false,pieces);
++        return new PreparedPlan(pieces);
++    }
++
++    /**
++     * Target-local only. Intended for structures whose post-processing after assembly
++     * is just application of the prepared block/hook manager (Trial Chambers).
++     * Terrain-adapting jigsaws must implement their own clipped terrain post-processing.
++     */
++    protected final StructureHelper prepareTargetBlocks(Level level, PreparedPlan plan, int cx, int cz) {
++        StructureHelper target=new StructureHelper(level,new BlockVector3(0,0,0));
++        for (PreparedPiece p:plan.pieces) {
++            if (!p.intersectsChunk(cx,cz)) continue;
++            StructureHelper clipped=new StructureHelper(level,new BlockVector3(0,0,0)) {
++                @Override public void setBlockStateAt(int x,int y,int z,BlockState state) {
++                    if ((x>>4)==cx && (z>>4)==cz) super.setBlockStateAt(x,y,z,state);
++                }
++            };
++            Vector3 position=new Vector3(p.x,p.y,p.z);
++            p.template.preparePlace(Position.fromObject(position),clipped,p.rotation);
++            PNXStructure.Jigsaw[] jigsaws=java.util.Arrays.stream(toAbsoluteJigsaws(p.template.getJigsaws(p.rotation),position))
++                    .filter(j->(j.getX()>>4)==cx && (j.getZ()>>4)==cz).toArray(PNXStructure.Jigsaw[]::new);
++            postProcessStructurePiece(p.structureName,clipped,jigsaws);
++            replaceJigsawBlocks(clipped,jigsaws);
++            mergeAbsoluteBlocks(target,clipped);
++        }
++        return target;
+     }
+ 
+     private PlacedStructurePiece placeStructurePiece(
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure.java
+@@ -228,6 +228,10 @@
+         helper.applySubChunkUpdate();
+     }
+ 
++    public StructureHelper prepareTrialTarget(Level level, PreparedPlan plan, int cx, int cz) {
++        return prepareTargetBlocks(level,plan,cx,cz);
++    }
++
+     protected RandomSourceProvider createRandom(Level level, BlockVector3 pos) {
+         long seed = level.getSeed();
+         seed ^= 0x9E3779B97F4A7C15L * pos.getX();
+--- a/src/main/java/org/powernukkitx/level/generator/stages/PopulatorStage.java
++++ b/src/main/java/org/powernukkitx/level/generator/stages/PopulatorStage.java
+@@ -21,6 +21,10 @@
+                 populator.setRoot(root);
+                 populator.apply(context);
+             } catch (Exception e) {
++                if (context.getGenerator().usesScopedPlayerViewStages()
++                        && name.equals(org.powernukkitx.level.generator.populator.normal.TrialChambersPopulator.NAME)) {
++                    throw new IllegalStateException("Target-local trial chamber failed",e);
++                }
+                 log.error("Error while applying populator {}", name, e);
+             }
+         }
