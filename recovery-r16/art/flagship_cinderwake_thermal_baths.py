@@ -256,6 +256,13 @@ def thermal_baths():
     v.goal('outer cliff stair',-11,-4,-33)
     for name,x,y,z in [('Spring steps',0,1,-22),('Central hot bath approach',0,1,-8),('West reception',-17,2,-8),('East cooling terrace',15,5,-10),('Pilgrim resting court',16,5,9),('Sealed spring archive',0,-5,6)]:
         v.goal(name,x,y,z)
+    # Functional upper reception apothecary: mineral samples, seating and ledgers.
+    v.box(-22,11,-6,-17,14,-3,AIR)
+    v.box(-22,10,-6,-17,10,-3,WOOD)
+    v.box(-17,11,-6,-17,13,-4,BOOK)
+    v.box(-20,11,-6,-19,11,-6,WOOD);v.set(-19,12,-6,AMETHYST)
+    v.box(-17,11,-2,-17,11,1,WOOD);v.set(-17,12,0,LIGHT)
+    v.goal('reception mineral study',-20,11,-4)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest')
         v.goal(name+' approach',x,y,z-1)
