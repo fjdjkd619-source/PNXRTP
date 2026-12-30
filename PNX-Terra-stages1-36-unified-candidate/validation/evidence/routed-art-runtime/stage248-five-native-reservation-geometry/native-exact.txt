@@ -1,0 +1,6 @@
+> NATIVE_RESERVATION_EXACT TrialChambersPopulator origin=-31,218 nativePieces=377 target=-31,218 exactPieces=4 starts=1 detached=true copy=true seconds=0.311
+NATIVE_RESERVATION_EXACT AncientCityPopulator origin=-280,226 nativePieces=79 target=-282,225 exactPieces=4 starts=1 detached=true copy=true seconds=0.107
+NATIVE_RESERVATION_EXACT MineshaftPopulator origin=-240,198 nativePieces=209 target=-240,198 exactPieces=8 starts=1 detached=true copy=true seconds=0.005
+NATIVE_RESERVATION_EXACT StrongholdPopulator origin=-78,143 nativePieces=100 target=-78,143 exactPieces=9 starts=1 detached=true copy=true seconds=0.003
+NATIVE_RESERVATION_EXACT OceanMonumentPopulator origin=-187,266 nativePieces=1 target=-189,264 exactPieces=1 starts=1 detached=true copy=true seconds=0.006
+NATIVE_RESERVATION_EXACT_5_TYPES_PASS

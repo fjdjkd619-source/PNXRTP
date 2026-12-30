@@ -1,0 +1,1 @@
+NATIVE_BOUNDS_WEIGHTED_CACHE_CONTRACT_PASS weight=32725 origins=85 hugeUntruncated=32769 emptyOrigins=4096 factoryCallsConcurrent=1

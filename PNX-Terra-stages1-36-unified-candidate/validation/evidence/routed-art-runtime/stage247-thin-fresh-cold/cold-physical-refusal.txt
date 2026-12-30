@@ -1,0 +1,5 @@
+>   16:12:07 [ComputeThreadPool-thread-1] [ERROR] Chunk generation task 'Initial Lighting' failed for chunk (0, 0) in level 'world'; rolled back LIGHTING -> NEEDS_LIGHTING
+Caused by: java.io.IOException: Journal FileStore physical disk reservation denied
+> >   16:12:07 [main] [INFO] Stopping the server
+>   16:12:48 [ComputeThreadPool-thread-0] [ERROR] Chunk generation task 'Terra Terrain' failed for chunk (1, 3) in level 'world'; rolled back GENERATING -> NEEDS_GENERATION
+Caused by: java.io.IOException: Journal FileStore physical disk reservation denied

@@ -1,0 +1,2 @@
+1676a9be3feb37ce2bc6d00ce99b7ac52bd1596f2494840653659722d3bb4533  pass82-native/candidate.zip
+8b6849ec54fbb07f23eb45026034dc62a25634ad24720d53156ac1be9bdac826  pass82-native/native-success.zip

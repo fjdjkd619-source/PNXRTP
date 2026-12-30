@@ -1,0 +1,1 @@
+INITIAL_PUBLICATION_WINDOW_CONTRACT_PASS tested=2804 configuredFull=165 initial=4 threshold=56 allowed=81 preservesTick4=true promotionFull=true

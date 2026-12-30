@@ -1,0 +1,73 @@
+--- pnx-tech/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java	2026-12-30 11:39:57.904903946 +0100
++++ stage250-native-reservations/src/PNXServerWorld.java	2026-12-30 16:19:43.938815573 +0100
+@@ -52,6 +52,9 @@
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.HashMap;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import org.powernukkitx.level.generator.object.structures.utils.NativeStructureReservations;
+ import java.util.HashSet;
+ import java.util.Objects;
+ import java.util.concurrent.atomic.AtomicLong;
+@@ -66,7 +69,39 @@
+         return COMMITTED_PLACEMENTS.get();
+     }
+ 
+-    // Per-worker journal delegate, never shared across generator/population sessions.
++    // Per-anchor last lookup; the generator-scoped bounded cache owns immutable
++    // detached target geometry across overlapping anchor sessions.
++    private static final AtomicLong NATIVE_STRUCTURE_REFUSALS = new AtomicLong();
++    private long lastNativeTargetKey;
++    private NativeStructureReservations.Target lastNativeTarget;
++    private String lastNativeCollision;
++    private boolean protectsNativeStructures(){
++        return anchorSession!=null&&generatorWrapper.usesScopedPlayerViewStages()
++                &&generatorWrapper.getDimensionData().getDimensionId()==0
++                &&Boolean.TRUE.equals(generatorWrapper.getSettings().getOrDefault("structures",true));
++    }
++    private boolean overlapsNative(int x,int y,int z){
++        int cx=x>>4,cz=z>>4;long key=Level.chunkHash(cx,cz);
++        if(lastNativeTarget==null||key!=lastNativeTargetKey){
++            lastNativeTarget=NativeStructureReservations.forChunk(level.getLevel(),generatorWrapper,cx,cz);
++            lastNativeTargetKey=key;
++        }
++        String hit=lastNativeTarget.firstHit(x,y,z);
++        if(hit==null)return false;
++        lastNativeCollision=hit;return true;
++    }
++    /** Reject the entire root before staging any journal bytes or local writes.
++     * Preserve the five verified native piece plans; no live chunk read or actor deletion. */
++    private boolean overlapsProtectedNative(PlacementTransaction tx,List<Block> writes){
++        if(!protectsNativeStructures())return false;
++        lastNativeCollision=null;
++        for(var b:writes)if(overlapsNative(b.getFloorX(),b.getFloorY(),b.getFloorZ()))return true;
++        for(var i:tx.tiles.local.values())if(overlapsNative(i.x(),i.y(),i.z()))return true;
++        for(var i:tx.physics)if(overlapsNative(i.x(),i.y(),i.z()))return true;
++        for(var e:tx.entitySpawns){var pos=e.position();if(overlapsNative((int)Math.floor(pos.getX()),(int)Math.floor(pos.getY()),(int)Math.floor(pos.getZ())))return true;}
++        return false;
++    }
++
+     private TerraGenerator.BaseTerrain lastBaseTerrain;
+     private int lastBaseX,lastBaseZ;
+     private boolean stableReads() { return anchorSession!=null && generatorWrapper.usesImmutableBaseTerrain(); }
+@@ -297,6 +332,19 @@
+                 }
+                 if (transaction.journalTicket != null) {
+                     var finalWrites = transaction.staged.getBlocks();
++                    if(overlapsProtectedNative(transaction,finalWrites)){
++                        long refused=NATIVE_STRUCTURE_REFUSALS.incrementAndGet();
++                        if(refused==1||refused%1024==0)log.info("Native structure piece reservation refused Terra root count={} native={} feature={} structure={} origin=({}, {}, {})",
++                                refused,lastNativeCollision,transaction.featureId,transaction.structureId,transaction.originX,transaction.originY,transaction.originZ);
++                        // A deliberate protected-site no-op is a successful transaction
++                        // completion, not a population failure. Exactly the same ticket
++                        // abort/guard completion as an empty ore attempt; no WAL or local
++                        // writes, tile or entity intent can escape the rejected root.
++                        transaction.journalTicket.abort();
++                        transaction.guard.complete();
++                        finish();
++                        return true;
++                    }
+                     var finalIntents = new ArrayList<>(transaction.tiles.local.values());
+                     reconcileTileIntents(finalIntents, finalWrites);
+                     transaction.tiles.local.clear();

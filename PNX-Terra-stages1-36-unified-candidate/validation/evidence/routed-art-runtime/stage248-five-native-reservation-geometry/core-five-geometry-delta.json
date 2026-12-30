@@ -1,0 +1,23 @@
+{
+  "base": "5c0ac9cf66a955a516c1da882509e75e9895afc7947cf4f5485332096b7c2172",
+  "candidate": "49bec83acdae674aa97ada13c161a03ce29a8032ab9cf2059efa61043e479844",
+  "changed": [
+    "org/powernukkitx/level/generator/object/structures/utils/NativeReservationGeometry.class",
+    "org/powernukkitx/level/generator/object/structures/utils/StructureBoundsCache$Key.class",
+    "org/powernukkitx/level/generator/object/structures/utils/StructureBoundsCache.class",
+    "org/powernukkitx/level/generator/populator/normal/AncientCityPopulator$1.class",
+    "org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.class",
+    "org/powernukkitx/level/generator/populator/normal/MineshaftPopulator$MineshaftPlacementCache.class",
+    "org/powernukkitx/level/generator/populator/normal/MineshaftPopulator$MineshaftStart.class",
+    "org/powernukkitx/level/generator/populator/normal/MineshaftPopulator.class",
+    "org/powernukkitx/level/generator/populator/normal/OceanMonumentPopulator$OceanMonumentStart.class",
+    "org/powernukkitx/level/generator/populator/normal/OceanMonumentPopulator.class",
+    "org/powernukkitx/level/generator/populator/normal/StrongholdPopulator$StrongholdStart.class",
+    "org/powernukkitx/level/generator/populator/normal/StrongholdPopulator.class",
+    "org/powernukkitx/level/generator/populator/normal/TrialChambersPopulator.class"
+  ],
+  "new": [
+    "org/powernukkitx/level/generator/object/structures/utils/NativeReservationGeometry.class",
+    "org/powernukkitx/level/generator/object/structures/utils/StructureBoundsCache$Key.class"
+  ]
+}

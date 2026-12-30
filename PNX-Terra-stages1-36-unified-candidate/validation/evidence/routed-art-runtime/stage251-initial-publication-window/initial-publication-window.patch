@@ -1,0 +1,97 @@
+--- stage251-spawn-window/baseline.java	2026-12-30 16:22:46.805077380 +0100
++++ stage251-spawn-window/src/main/java/org/powernukkitx/level/PlayerChunkManager.java	2026-12-30 16:23:15.306981211 +0100
+@@ -74,6 +74,8 @@
+     private final Long2IntOpenHashMap scopedViewRoles = new Long2IntOpenHashMap();
+     private int lastScopedViewDistance=-1;
+     private int lastScopedTickDistance=-1;
++    private long initialWindowStartedNanos;
++    private static final long INITIAL_WINDOW_FALLBACK_NANOS=420_000_000_000L;
+     private final LongOpenHashSet requeueScratch;
+     private final LongOpenHashSet queueScratch;
+     private int lastServerViewChunkX = Integer.MIN_VALUE;
+@@ -182,6 +184,7 @@
+         }
+         scopedViewRoles.clear();
+         lastScopedViewDistance=lastScopedTickDistance=-1;
++        initialWindowStartedNanos=0;
+ 
+         player.level.completeChunkViewAcquisition();
+         serverViewScratch.clear();
+@@ -392,6 +395,7 @@
+         // Loads of chunks that are not in memory yet; capped so a joining player cannot queue its
+         // whole view distance of disk reads in one tick. The queue is nearest first.
+         final int maxNewLoads = player.getServer().getSettings().chunkSettings().maxChunkLoadsPerPlayerTick();
++        final int activeDisplay=activePublicationDistance();
+         int newLoads = 0;
+ 
+         while (!chunkSendQueue.isEmpty()) {
+@@ -407,6 +411,7 @@
+ 
+             int chunkX = Level.getHashX(chunkHash);
+             int chunkZ = Level.getHashZ(chunkHash);
++            if(deferredInitialSend(chunkX,chunkZ,activeDisplay)){enqueue.add(chunkHash);continue;}
+             var chunkTask = chunkLoadingQueue.get(chunkHash);
+ 
+             if (chunkTask == null) {
+@@ -514,6 +519,7 @@
+         if (sendBudget <= 0) return;
+ 
+         final LongArrayList deferred = new LongArrayList();
++        final int activeDisplay=activePublicationDistance();
+         int sent = 0;
+ 
+         try {
+@@ -535,6 +541,7 @@
+ 
+                 final int chunkX = Level.getHashX(chunkHash);
+                 final int chunkZ = Level.getHashZ(chunkHash);
++                if(deferredInitialSend(chunkX,chunkZ,activeDisplay)){deferred.add(chunkHash);continue;}
+ 
+                 if (!PlayerChunkRequestEvent.getHandlers().isEmpty()) {
+                     PlayerChunkRequestEvent event = new PlayerChunkRequestEvent(player, chunkX, chunkZ);
+@@ -615,6 +622,36 @@
+         return Math.max(player.getViewDistance(), tickDistance) + SERVER_VIEW_PADDING;
+     }
+ 
++    /** The smallest genuine visible circle that can satisfy the existing
++     * configured packet-count spawn gate. No change to display distance,
++     * publisher radius, tick radius, or actual spawn threshold. */
++    static int initialPublicationDistance(int display,int required){
++        if(display<0||display>MAX_SERVER_TICK_DISTANCE||required<=0)return display;
++        for(int r=0;r<display;r++){
++            int count=0;
++            for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++)if(isInChunkViewRadius(x,z,r))count++;
++            if(count>=required)return r;
++        }
++        return display;
++    }
++
++    private int activePublicationDistance(){
++        int display=player.getViewDistance();
++        if(!player.level.usesScopedPlayerViewStages()||player.spawned)return display;
++        long now=System.nanoTime();
++        if(initialWindowStartedNanos==0)initialWindowStartedNanos=now==0?1:now;
++        // If a server cannot satisfy the inner phase, return to ordinary full
++        // demand rather than indefinitely withholding outer network chunks.
++        if(now-initialWindowStartedNanos>=INITIAL_WINDOW_FALLBACK_NANOS)return display;
++        return initialPublicationDistance(display,player.getServer().getSettings().chunkSettings().spawnThreshold());
++    }
++
++    private boolean deferredInitialSend(int chunkX,int chunkZ,int display){
++        if(display==player.getViewDistance())return false;
++        long dx=(long)chunkX-player.getChunkX(),dz=(long)chunkZ-player.getChunkZ();
++        return Math.abs(dx)>display||Math.abs(dz)>display||!isInChunkViewRadius((int)dx,(int)dz,display);
++    }
++
+     private int viewRole(long hash){
+         return scopedViewRoles.getOrDefault(hash,ChunkGenerationState.COMPLETE.getNativeId());
+     }
+@@ -635,7 +672,7 @@
+ 
+     private void updateServerViewChunks(int centerX, int centerZ, boolean force) {
+         final int viewDistance = getServerViewDistance();
+-        final int display=player.getViewDistance(),tick=player.level.getChunkTickRadius();
++        final int display=activePublicationDistance(),tick=player.level.getChunkTickRadius();
+         final boolean scoped=player.level.usesScopedPlayerViewStages();
+ 
+         if (!force

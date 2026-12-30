@@ -1,0 +1,43 @@
+--- pnx-tech/src/main/java/org/powernukkitx/level/generator/populator/normal/AncientCityPopulator.java	2026-12-30 11:39:58.226626421 +0100
++++ stage248-native-bounds-cache/src/AncientCityPopulator.java	2026-12-30 16:10:42.009339796 +0100
+@@ -4,6 +4,8 @@
+ import org.powernukkitx.level.biome.BiomeID;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.biome.BiomePicker;
+ import org.powernukkitx.level.generator.biome.OverworldBiomePicker;
+ import org.powernukkitx.level.generator.object.structures.StructureHelper;
+@@ -16,6 +18,8 @@
+ import org.powernukkitx.level.generator.populator.placement.StructurePlacement;
+ import org.powernukkitx.math.BlockVector3;
+ 
++import org.powernukkitx.utils.random.Xoroshiro128;
++
+ import java.util.ArrayList;
+ import java.util.List;
+ 
+@@ -94,6 +98,22 @@
+         StructureAabbVolumes.replaceDynamic(chunk, STRUCTURE_TYPE, aabbStructures);
+     }
+ 
++    /** Detached deterministic candidate geometry; no placement, live chunk load or mutable start cache. */
++    public static List<BoundingBox> protectedPieceBounds(Level level,Generator generator,int chunkX,int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();var random=new Xoroshiro128(seed);
++        var result=new ArrayList<BoundingBox>();
++        for(int sx=chunkX-START_SEARCH_RADIUS;sx<=chunkX+START_SEARCH_RADIUS;sx++){
++            for(int sz=chunkZ-START_SEARCH_RADIUS;sz<=chunkZ+START_SEARCH_RADIUS;sz++){
++                if(!(PLACEMENT.canGenerate(seed, random, sx, sz, level.getBiomePicker())))continue;
++                final int ox=sx,oz=sz;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(AncientCityStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
++                NativeReservationGeometry.copyIntersecting(result,pieces,chunkX,chunkZ);
++            }
++        }
++        return List.copyOf(result);
++    }
++
+     private static List<BoundingBox> createPieceBounds(Level level, int chunkX, int chunkZ) {
+         var random = PLACEMENT.createPostSpreadRandom(level.getSeed(), chunkX, chunkZ);
+         StructureHelper helper = new StructureHelper(level, new BlockVector3(chunkX << 4, GENERATION_Y, chunkZ << 4));

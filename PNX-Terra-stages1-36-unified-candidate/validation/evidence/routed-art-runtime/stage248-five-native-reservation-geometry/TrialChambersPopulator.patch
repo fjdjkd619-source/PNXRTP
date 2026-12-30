@@ -1,0 +1,42 @@
+--- pnx-tech/src/main/java/org/powernukkitx/level/generator/populator/normal/TrialChambersPopulator.java	2026-12-30 11:39:58.226688144 +0100
++++ stage248-native-bounds-cache/src/TrialChambersPopulator.java	2026-12-30 16:10:42.009695461 +0100
+@@ -3,9 +3,11 @@
+ import org.powernukkitx.level.Level;
+ import org.powernukkitx.level.format.IChunk;
+ import org.powernukkitx.level.generator.ChunkGenerateContext;
++import org.powernukkitx.level.generator.Generator;
+ import org.powernukkitx.level.generator.object.structures.StructureHelper;
+ import org.powernukkitx.level.generator.object.structures.jigsaw.trialchambers.TrialChambersStructure;
+ import org.powernukkitx.level.generator.object.structures.utils.BoundingBox;
++import org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry;
+ import org.powernukkitx.level.generator.object.structures.utils.StructureAabbVolumes;
+ import org.powernukkitx.level.generator.populator.Populator;
+ import org.powernukkitx.level.generator.populator.PopulatorStructure;
+@@ -77,6 +79,27 @@
+         StructureAabbVolumes.replaceDynamic(chunk, STRUCTURE_TYPE, aabbStructures);
+     }
+ 
++    /** Detached, deterministic piece reservation for an actual native trial-chamber
++     * target chunk. Same candidate radius, spread, seed, piece planner and existing
++     * generator cache as the ordinary native populator. Never place a structure or
++     * request a live chunk. Return copies, not mutable cached BoundingBoxes. */
++    public static List<BoundingBox> protectedPieceBounds(Level level, Generator generator, int chunkX, int chunkZ) {
++        NativeReservationGeometry.requireSafeChunk(chunkX,chunkZ,START_SEARCH_RADIUS);
++        long seed=level.getSeed();
++        var result=new ArrayList<BoundingBox>();
++        var random=new Xoroshiro128(seed);
++        int minX=chunkX<<4,minZ=chunkZ<<4;
++        for(int startX=chunkX-START_SEARCH_RADIUS;startX<=chunkX+START_SEARCH_RADIUS;startX++){
++            for(int startZ=chunkZ-START_SEARCH_RADIUS;startZ<=chunkZ+START_SEARCH_RADIUS;startZ++){
++                if(!PLACEMENT.canGenerate(seed,random,startX,startZ,0))continue;
++                final int ox=startX,oz=startZ;
++                var pieces=generator.getStructureBoundsCache().getOrCreate(TrialChambersStructure.class,ox,oz,()->createPieceBounds(level,ox,oz));
++                for(var box:pieces)if(box.x0<=minX+15&&box.x1>=minX&&box.z0<=minZ+15&&box.z1>=minZ)result.add(new BoundingBox(box));
++            }
++        }
++        return List.copyOf(result);
++    }
++
+     private static List<BoundingBox> createPieceBounds(Level level, int chunkX, int chunkZ) {
+         Xoroshiro128 random = createStructureRandom(level.getSeed(), chunkX, chunkZ);
+         int originY = getGenerationY(random);
