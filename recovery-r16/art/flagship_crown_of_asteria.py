@@ -3,6 +3,7 @@ Original authored geometry, not an installed/native accepted structure.
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_crown_of_asteria"
 CHESTS={
     (-37,1,-7):("Asteria West Court Treasury",[(4,"gold_ingot",3),(13,"emerald",2),(22,"book",2)]),
@@ -458,6 +459,62 @@ def crown_of_asteria():
     v.box(-5,25,-20,-5,27,-17,BOOK)
     v.box(-3,25,-20,-2,25,-20,WOOD);v.set(-2,26,-20,LIGHT)
     v.goal('Regent treaty map alcove',-3,25,-18)
+    # Two distinct projecting imperial forecourt quarters occupy former
+    # empty margins. West is an enclosed vaulted diplomatic chamber,
+    # east a deep arcaded procession gallery and open sculpture garden.
+    v.box(-49,-2,-51,-31,0,-38,STONE)
+    v.box(-49,1,-50,-32,12,-39,CUT);v.box(-47,1,-48,-34,11,-41,AIR)
+    v.box(-40,1,-39,-36,6,-38,AIR)
+    for x in (-48,-41,-34):
+        pillar(v,x,-50,1,13,COLUMN,GOLD)
+        v.box(x-1,4,-51,x+1,8,-51,PURPLE)
+        v.box(x-2,3,-52,x+2,3,-50,IVORY)
+        v.box(x-2,9,-52,x+2,10,-50,CUT)
+    for x in range(-50,-30):
+        y=14+round(9*(1-abs(x+40.5)/10))
+        v.box(x,y-2,-52,x,y,-37,SLATE)
+        if x%4==0:v.box(x,y+1,-52,x,y+1,-51,COPPER)
+    v.box(-48,13,-50,-32,14,-39,CUT)
+    for z in (-47,-43):
+        v.box(-45,1,z,-42,1,z+1,WOOD);v.set(-44,2,z,LIGHT)
+        v.box(-35,1,z,-34,4,z+1,BOOK)
+    v.box(-40,0,-40,-36,0,-24,CUT);v.box(-40,1,-40,-36,3,-36,AIR)
+    v.box(32,-2,-50,50,0,-38,STONE)
+    for x in (34,48):
+        for z in (-49,-39):pillar(v,x,z,1,11,COLUMN,TEAL)
+    for z in (-49,-39):arch(v,41,1,z,7,10,2,IVORY,GOLD)
+    v.box(33,12,-50,49,12,-38,CUT)
+    for y in range(13,25):
+        rr=max(1,7-(y-13)//2);v.octagon(41,-44,y-1,y,rr,COPPER,max(0,rr-2))
+    finial(v,41,-44,25,GOLD)
+    mosaic(v,41,-44,0,5,CUT,TEAL)
+    v.box(39,1,-46,43,1,-45,WOOD);v.set(41,2,-46,AMETHYST)
+    v.box(33,0,-39,41,0,-26,CUT);v.box(35,1,-39,41,3,-36,AIR)
+    for x,z in ((34,-46),(48,-42)):
+        v.disk(x,z,0,0,2,GARDEN);v.column(x,z,1,5,LOG);v.disk(x,z,5,6,2,LEAF2)
+    # A true upper treasury loggia, with ornate outer bay roof and
+    # supported stair reached from the inner west side. It is not a
+    # purely facade-mounted decorative balustrade.
+    v.box(-29,8,-16,-21,8,2,CUT)
+    for z in (-15,-7,1):
+        v.line((-26,1,z),(-22,7,z),STONE,1)
+        pillar(v,-22,z,9,15,COLUMN,TEAL)
+        v.box(-23,15,z-1,-21,16,z+1,IVORY)
+    for z in (-16,-7,2):arch(v,-25,9,z,3,7,1,IVORY,GOLD)
+    for x in range(-30,-19):
+        yy=17+round(5*(1-abs(x+24.5)/5.5));v.box(x,yy-2,-17,x,yy,3,COPPER)
+    v.box(-28,9,-13,-26,9,-11,WOOD);v.set(-27,10,-12,LIGHT)
+    v.box(-28,9,-2,-27,11,0,BOOK)
+    v.box(-25,0,8,-23,0,10,CUT);v.box(-25,1,8,-23,3,10,AIR)
+    supported_stair(v,-24,8,-24,0,0,8,1,CUT)
+    v.box(-25,8,-1,-23,8,1,CUT);v.box(-25,9,-1,-23,11,1,AIR)
+    supported_stair(v,-24,8,-24,0,0,8,1,CUT)
+    v.goal('West imperial diplomatic chamber',-38,1,-45)
+    v.goal('East sculpture garden gallery',42,1,-43)
+    v.box(-25,8,-7,-24,8,1,CUT);v.box(-25,9,-7,-24,11,1,AIR)
+    v.box(-24,0,9,-20,0,10,CUT);v.box(-24,1,9,-20,3,10,AIR)
+    supported_stair(v,-24,8,-24,0,0,8,1,CUT)
+    v.goal('West raised treasury loggia',-25,9,-6)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
