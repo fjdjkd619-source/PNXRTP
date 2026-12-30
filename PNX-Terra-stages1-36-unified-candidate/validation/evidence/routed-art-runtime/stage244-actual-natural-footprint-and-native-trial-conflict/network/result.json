@@ -1,0 +1,15 @@
+{
+  "scope": "actual local self-signed offline native Bedrock client, ordinary bound immutable Terra (exact clean artifact), no real auth/visual/host/resource pack acceptance",
+  "state": "CLIENT_REFUSED_OR_TIMEOUT",
+  "functionalPass": false,
+  "seconds": 779.08,
+  "spawnElapsedSeconds": null,
+  "strict420": false,
+  "serverExit": 0,
+  "clientExit": 1,
+  "completedAnchors": 1625,
+  "durableRows": 11,
+  "nonemptyChunkMarkers": [
+    "1"
+  ]
+}

@@ -1,0 +1,21 @@
+NATURAL_CHECKPOINT_WATERMARK 450000 checkpointEvents=450000
+COLLISION_INTENT id=4581184d7462bf6f0541827bb3e8fd98ccbf5ec47d4e783ac3654e50f5a63b91 feature=TUFF_DEPOSITS root=com.dfsek.terra.addons.ore.ores.VanillaOre anchor=ChunkPos[x=-30, z=223] origin=-471,-26,3570 state=minecraft:tuff actorsAtCell=0 sequence=452804
+NATURAL_WAL_SCAN frames=823413 ids=817586 started=2895 completed=2895 ack=37 otherMatchingRoots=0
+NATURAL_ROOT_COMMITTED identity=fea61caa7790d4a1f39d24d2a4250a5c98670ef5fc52b1b57d09756467111e5c rotation=0 writes=174680 actors=3 targetChunks=34 origin=-507,71,3647
+NATURAL_ROOT_FOOTPRINT_ACK 31/34 sourceComplete=true
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.powernukkitx.libdeflate.Libdeflate in an unnamed module (file:/workspace/scratch/b80cb01a06ab/ci-stage214/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::invokeCleaner has been called by org.iq80.leveldb.fileenv.ByteBufferSupport (file:/workspace/scratch/b80cb01a06ab/ci-stage214/pnx/powernukkitx.jar)
+WARNING: Please consider reporting this to the maintainers of class org.iq80.leveldb.fileenv.ByteBufferSupport
+WARNING: sun.misc.Unsafe::invokeCleaner will be removed in a future release
+FOOTPRINT_NOT_ACKNOWLEDGED ChunkPos[x=-35, z=229]
+FOOTPRINT_NOT_ACKNOWLEDGED ChunkPos[x=-34, z=230]
+FOOTPRINT_NOT_ACKNOWLEDGED ChunkPos[x=-29, z=229]
+NATURAL_CHEST_STORED x=-487 y=64 z=3634 type=Chest entries=2 intent=bec93fbd4cebe0eff180ef97deab8b780b57900d18e950e28123652fdb089718 dbNbtSHA=32128b928cf54d7e970e0e8c85fae66b454bb7faf048f987b847fd69cea63c5c
+NATURAL_CHEST_STORED x=-529 y=72 z=3630 type=Chest entries=2 intent=7e55802e22f5c6176a166e070db5266425eb3dbe472ca5ac10417f139d8f07b7 dbNbtSHA=14779979ecc73cb9f1873ea80f7440fc1ab009a9aba41e311832ed2dc4a115b2
+NATURAL_CHEST_STORED x=-507 y=86 z=3659 type=Chest entries=3 intent=25915d94952445fbf93fea6ab12ab8d2cd260c7262bd78d57bcd3c1feeba9b31 dbNbtSHA=b2e0ee72722c5ecfbd944fe52c95826204fd2fa51a1fbea7d11e7293e24ce0f2
+NATURAL_PARTIAL_DB_READBACK_PASS acknowledged footprint and actor intents in acknowledged chunks only; NOT complete natural root acceptance

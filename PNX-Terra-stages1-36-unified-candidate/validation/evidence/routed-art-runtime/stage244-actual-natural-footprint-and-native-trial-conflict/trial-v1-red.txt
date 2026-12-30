@@ -1,0 +1,4 @@
+java.lang.IllegalStateException: Guarded Terra feature placement did not commit: IRON_ORE_UNIFORM/com.dfsek.terra.addons.ore.ores.VanillaOre
+Caused by: java.lang.IllegalStateException: Guarded Terra feature placement did not commit: IRON_ORE_UNIFORM/com.dfsek.terra.addons.ore.ores.VanillaOre
+Caused by: java.lang.IllegalStateException: Guarded Terra feature placement did not commit: IRON_ORE_UNIFORM/com.dfsek.terra.addons.ore.ores.VanillaOre
+Caused by: java.lang.IllegalStateException: Guarded Terra feature placement did not commit: IRON_ORE_UNIFORM/com.dfsek.terra.addons.ore.ores.VanillaOre

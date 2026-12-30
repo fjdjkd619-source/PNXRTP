@@ -1,0 +1,11 @@
+{
+  "old": "ceb16662a65ef601448f16f8f34ef910c10362e78a9f06ebf717a7c8835ca49d",
+  "new": "9831159482ea81b24d3a1f4cf6aa1374118add1e196e558b52b8bac1fa0c033a",
+  "changed": [
+    "org/powernukkitx/terra/delegate/PNXServerWorld$2.class",
+    "org/powernukkitx/terra/delegate/PNXServerWorld$PlacementTransaction.class",
+    "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles$Lease.class",
+    "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles.class",
+    "org/powernukkitx/terra/delegate/PNXServerWorld.class"
+  ]
+}

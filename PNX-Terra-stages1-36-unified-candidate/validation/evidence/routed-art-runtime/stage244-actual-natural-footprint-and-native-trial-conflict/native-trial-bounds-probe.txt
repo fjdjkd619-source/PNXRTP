@@ -1,0 +1,2 @@
+> NATIVE_TRIAL_ORIGIN -31,218 pieceCount=377
+NATIVE_TRIAL_PROTECTION_WITNESS_PASS seed=20261228 cell=-472,-28,3571 nativePieces=14 hit=6 neighborPieces=0 identicalNativePlan=true detached=true

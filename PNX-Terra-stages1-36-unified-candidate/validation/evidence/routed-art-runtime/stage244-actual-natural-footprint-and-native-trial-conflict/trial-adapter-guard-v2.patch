@@ -1,0 +1,70 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java
+@@ -52,6 +52,10 @@
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.HashMap;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import org.powernukkitx.level.generator.object.structures.utils.BoundingBox;
++import org.powernukkitx.level.generator.populator.normal.TrialChambersPopulator;
+ import java.util.HashSet;
+ import java.util.Objects;
+ import java.util.concurrent.atomic.AtomicLong;
+@@ -67,6 +71,36 @@
+     }
+ 
+     // Per-worker journal delegate, never shared across generator/population sessions.
++    private static final AtomicLong NATIVE_TRIAL_REFUSALS = new AtomicLong();
++    // Per anchor/session bounded cache; native trial start piece plans use the same
++    // generator-owned deterministic bounds cache as the ordinary native structure stage.
++    private final Map<Long,List<BoundingBox>> nativeTrialBounds=new LinkedHashMap<>(16,0.75f,true){
++        @Override protected boolean removeEldestEntry(Map.Entry<Long,List<BoundingBox>> e){return size()>128;}
++    };
++    private boolean protectsNativeTrialStructures(){
++        return anchorSession!=null&&generatorWrapper.usesScopedPlayerViewStages()
++                &&generatorWrapper.getDimensionData().getDimensionId()==0
++                &&Boolean.TRUE.equals(generatorWrapper.getSettings().getOrDefault("structures",true));
++    }
++    private boolean overlapsNativeTrial(int x,int y,int z){
++        int cx=x>>4,cz=z>>4;
++        var boxes=nativeTrialBounds.computeIfAbsent(Level.chunkHash(cx,cz),unused->
++                TrialChambersPopulator.protectedPieceBounds(level.getLevel(),generatorWrapper,cx,cz));
++        for(var box:boxes)if(x>=box.x0&&x<=box.x1&&y>=box.y0&&y<=box.y1&&z>=box.z0&&z<=box.z1)return true;
++        return false;
++    }
++    /** Reject the entire root before staging any journal bytes or local writes.
++     * Do not compare against mutable live chunks or remove existing native actors.
++     * An actual trial-chamber piece remains intact even against a cross-chunk ore root. */
++    private boolean overlapsProtectedNativeTrial(PlacementTransaction tx,List<Block> writes){
++        if(!protectsNativeTrialStructures())return false;
++        for(var b:writes)if(overlapsNativeTrial(b.getFloorX(),b.getFloorY(),b.getFloorZ()))return true;
++        for(var i:tx.tiles.local.values())if(overlapsNativeTrial(i.x(),i.y(),i.z()))return true;
++        for(var i:tx.physics)if(overlapsNativeTrial(i.x(),i.y(),i.z()))return true;
++        for(var e:tx.entitySpawns){var pos=e.position();if(overlapsNativeTrial((int)Math.floor(pos.getX()),(int)Math.floor(pos.getY()),(int)Math.floor(pos.getZ())))return true;}
++        return false;
++    }
++
+     private TerraGenerator.BaseTerrain lastBaseTerrain;
+     private int lastBaseX,lastBaseZ;
+     private boolean stableReads() { return anchorSession!=null && generatorWrapper.usesImmutableBaseTerrain(); }
+@@ -297,6 +331,19 @@
+                 }
+                 if (transaction.journalTicket != null) {
+                     var finalWrites = transaction.staged.getBlocks();
++                    if(overlapsProtectedNativeTrial(transaction,finalWrites)){
++                        long refused=NATIVE_TRIAL_REFUSALS.incrementAndGet();
++                        if(refused==1||refused%1024==0)log.info("Native trial chamber piece reservation refused Terra root count={} feature={} structure={} origin=({}, {}, {})",
++                                refused,transaction.featureId,transaction.structureId,transaction.originX,transaction.originY,transaction.originZ);
++                        // A deliberate protected-site no-op is a successful transaction
++                        // completion, not a population failure. Exactly the same ticket
++                        // abort/guard completion as an empty ore attempt; no WAL or local
++                        // writes, tile or entity intent can escape the rejected root.
++                        transaction.journalTicket.abort();
++                        transaction.guard.complete();
++                        finish();
++                        return true;
++                    }
+                     var finalIntents = new ArrayList<>(transaction.tiles.local.values());
+                     reconcileTileIntents(finalIntents, finalWrites);
+                     transaction.tiles.local.clear();

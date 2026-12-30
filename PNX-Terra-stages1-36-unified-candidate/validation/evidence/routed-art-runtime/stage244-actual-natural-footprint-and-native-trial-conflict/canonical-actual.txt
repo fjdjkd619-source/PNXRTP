@@ -1,0 +1,8 @@
+Dec 30, 2026 3:28:51 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=933,472 written=48,733
+Dec 30, 2026 3:29:01 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact
+INFO: Canonical ordered history checkpoint published without external sort at watermark 450,000
+ACTUAL_CANONICAL_COMPACTION_BYTE_EXACT watermark=450000 checkpoint=791480f94dd7d4abe947752c2d8cbe203bdb29940f2f4b864298e345f83425bf bytes=18848504 recoverSeconds=122.47 compactSeconds=2.59
+Dec 30, 2026 3:30:43 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=933,472 written=48,733
+ACTUAL_CANONICAL_COLD_PASS watermark=450000 seconds=106.93

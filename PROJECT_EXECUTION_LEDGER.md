@@ -1322,3 +1322,6 @@ Observed actual Stage237 fresh81 cloud physical quota refusal during external so
 
 ### Stage241 — exact clean actual three resource pack transfers
 Local synthetic Bedrock client verified three generated pack files byte-for-byte, exact stack, normal spawn and clean logout, both exits0. CI52769188574 artifact18248458355 SHA/CRC exact. No actual user pack or real mobile/device/auth. Stage240 exact external reference450000 captured, queued actual test after Stage237 resume. Actual thin-pointer estimate based on615765 exact placement rows: 86097215 logical total bytes if history offsets stored, not active/tested; needs CRC identity and atomic pointer remap across fallback compaction.
+
+### Stage244 — natural root partial persisted and native structural collision
+Actual31/34 footprint ACK and all3 exact chest NBT/Items confirmed from copied LevelDB. New native Vault conflict is deterministic trial chamber vs TUFF_DEPOSITS; detached exact native piece query contains failed cell, v2 root collision no-op candidate now fresh25 runtime. Canonical compaction candidate exact450000 output2.59s cold106.93s; actual 7.23MB root pointer primitive roundtrip, no activation. Real local offline Terra CI login/StartGame/first chunk, no spawn at750s; 1625 anchors/11 durable, read-only actual player metrics run queued. All critical host/client/full natural gates remain open.

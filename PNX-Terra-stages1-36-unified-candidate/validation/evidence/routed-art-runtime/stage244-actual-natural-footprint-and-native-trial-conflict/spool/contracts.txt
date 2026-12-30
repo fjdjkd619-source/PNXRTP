@@ -1,0 +1,1 @@
+SPOOL_LOCATION_CONTRACTS_PASS 32-byte location, exact planned batch offsets, raw roundtrip, cross epoch / length / CRC / sequence / corruption / truncation negative, close cleanup

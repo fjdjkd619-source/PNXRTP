@@ -1,0 +1,150 @@
+[36m14:31:11[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(19, 7) pack=overworld
+[36m14:31:11[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(19, 7) stagedBlocks=1278
+[36m14:31:11[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(19, 7)
+[36m14:31:11[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(19, 7)
+[36m14:31:12[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=409600
+[36m14:31:12[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(19, 8) pack=overworld
+[36m14:31:12[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(19, 8) stagedBlocks=1775
+[36m14:31:12[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(19, 8)
+[36m14:31:12[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(19, 8)
+[36m14:31:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(20, 11) pack=overworld
+[36m14:31:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(20, 11) stagedBlocks=1382
+[36m14:31:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(20, 11)
+[36m14:31:12[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(20, 11)
+[36m14:31:13[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(20, 12) pack=overworld
+[36m14:31:13[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(20, 12) stagedBlocks=1258
+[36m14:31:13[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(20, 12)
+[36m14:31:13[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(20, 12)
+[36m14:31:13[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(20, 10) pack=overworld
+[36m14:31:13[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(20, 10) stagedBlocks=2026
+[36m14:31:13[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(20, 10)
+[36m14:31:13[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(20, 10)
+[36m14:31:14[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=410624
+[36m14:31:14[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-22, 12) pack=overworld
+[36m14:31:14[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-22, 12) stagedBlocks=1970
+[36m14:31:14[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-22, 12)
+[36m14:31:14[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-22, 12)
+[36m14:31:15[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-22, 10) pack=overworld
+[36m14:31:15[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-22, 10) stagedBlocks=1571
+[36m14:31:15[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-22, 10)
+[36m14:31:15[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-22, 11) pack=overworld
+[36m14:31:15[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-22, 10)
+[36m14:31:15[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-22, 11) stagedBlocks=2128
+[36m14:31:15[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-22, 11)
+[36m14:31:15[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-22, 11)
+[36m14:31:15[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=411648
+[36m14:31:16[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(21, 12) pack=overworld
+[36m14:31:16[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(21, 12) stagedBlocks=1946
+[36m14:31:16[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(21, 12)
+[36m14:31:16[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(21, 12)
+[36m14:31:16[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(21, 13) pack=overworld
+[36m14:31:16[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(21, 13) stagedBlocks=2767
+[36m14:31:16[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(21, 13)
+[36m14:31:16[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(21, 13)
+[36m14:31:17[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=412672
+[36m14:31:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(21, 16) pack=overworld
+[36m14:31:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(21, 16) stagedBlocks=697
+[36m14:31:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(21, 16)
+[36m14:31:17[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(21, 16)
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(21, 14) pack=overworld
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(21, 14) stagedBlocks=2665
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(21, 14)
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(21, 14)
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-23, 12) pack=overworld
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-23, 12) stagedBlocks=2049
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-23, 12)
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-23, 12)
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(21, 15) pack=overworld
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(21, 15) stagedBlocks=1722
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(21, 15)
+[36m14:31:18[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(21, 15)
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=413696
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-23, 13) pack=overworld
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-23, 13) stagedBlocks=937
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-23, 13)
+[36m14:31:18[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-23, 13)
+[36m14:31:19[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-23, 15) pack=overworld
+[36m14:31:19[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-23, 15) stagedBlocks=1018
+[36m14:31:19[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-23, 15)
+[36m14:31:19[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-23, 15)
+[36m14:31:19[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-23, 16) pack=overworld
+[36m14:31:19[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-23, 16) stagedBlocks=862
+[36m14:31:19[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-23, 16)
+[36m14:31:19[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-23, 16)
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-23, 14) pack=overworld
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-23, 14) stagedBlocks=1104
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-23, 14)
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-23, 14)
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 17) pack=overworld
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 21) pack=overworld
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 17) stagedBlocks=1084
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 17)
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 21) stagedBlocks=605
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 21)
+[36m14:31:20[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 17)
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 21)
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=414720
+[36m14:31:20[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 20) pack=overworld
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 20) stagedBlocks=917
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 20)
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 20)
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 16) pack=overworld
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 16) stagedBlocks=1797
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 16)
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 16)
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 18) pack=overworld
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 18) stagedBlocks=712
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 18)
+[36m14:31:21[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 18)
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(22, 19) pack=overworld
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(22, 19) stagedBlocks=1138
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(22, 19)
+[36m14:31:21[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(22, 19)
+[36m14:31:22[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 17) pack=overworld
+[36m14:31:22[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 17) stagedBlocks=777
+[36m14:31:22[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 17)
+[36m14:31:22[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 17)
+[36m14:31:22[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=415744
+[36m14:31:22[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-19, 1) pack=overworld
+[36m14:31:22[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-19, 1) stagedBlocks=1170
+[36m14:31:22[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-19, 1)
+[36m14:31:22[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-19, 1)
+[36m14:31:23[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 19) pack=overworld
+[36m14:31:23[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 19) stagedBlocks=1597
+[36m14:31:23[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 19)
+[36m14:31:23[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 19)
+[36m14:31:24[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=416768
+[36m14:31:24[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 21) pack=overworld
+[36m14:31:24[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 20) pack=overworld
+[36m14:31:24[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 21) stagedBlocks=1966
+[36m14:31:24[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 21)
+[36m14:31:24[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 20) stagedBlocks=2058
+[36m14:31:24[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 20)
+[36m14:31:24[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 21)
+[36m14:31:24[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 20)
+[36m14:31:25[m [[33mNetty Server IO #1[m] [[m[34mINFO[m[m] R16Fixture[/127.0.0.1:57094] logged out due to Session closed
+[36m14:31:25[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 18) pack=overworld
+[36m14:31:25[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 18) stagedBlocks=784
+[36m14:31:25[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 18)
+[36m14:31:25[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 18)
+[36m14:31:25[m [[33mmain[m] [[m[34mINFO[m[m] Stopping the server
+[36m14:31:25[m [[33mmain[m] [[m[34mINFO[m[m] Disabling PNX-Terra v1.0.0
+[36m14:31:25[m [[33mmain[m] [[m[34mINFO[m[m] [PNX-Terra]: [PNX-Terra] Structure placement total count=417625
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Structure placement progress count=417792
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-20, 4) pack=overworld
+[36m14:31:26[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-20, 3) pack=overworld
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-20, 4) stagedBlocks=1691
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-20, 4)
+[36m14:31:26[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-20, 3) stagedBlocks=1026
+[36m14:31:26[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-20, 3)
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-20, 4)
+[36m14:31:26[m [[33mComputeThreadPool-thread-1[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-20, 3)
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Terra feature stages completed count=13 chunk=(-24, 16) pack=overworld
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applying chunk=(-24, 16) stagedBlocks=1596
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor writes applied chunk=(-24, 16)
+[36m14:31:26[m [[33mComputeThreadPool-thread-0[m] [[m[34mINFO[m[m] [PNX-Terra] Anchor population durably completed chunk=(-24, 16)
+[36m14:31:26[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m14:31:27[m [[33mmain[m] [[m[34mINFO[m[m] Controlled generation shutdown: 188 incomplete stages rolled back in level 'world' (no completion published)
+[36m14:31:27[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m14:31:27[m [[33mmain[m] [[m[34mINFO[m[m] Unloading level "world"
+[36m14:31:27[m [[33mmain[m] [[m[34mINFO[m[m] Stopping other threads
