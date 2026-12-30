@@ -117,5 +117,46 @@ def ochre_amphitheatre_forum():
         v.column(x,z,2,6,LOG);v.disk(x,z,5,7,3,LEAF);v.set(x,8,z,LEAF2)
     v.box(-4,0,17,4,0,29,CUT)
     v.goal('forum approach',0,1,25);v.goal('west spice hall',-26,1,11);v.goal('east potters hall',26,1,11);v.goal('arena',0,1,0);v.goal('upper council balcony',0,12,-19);v.goal('buried archive',0,-7,-11)
+    # Occupied second-level merchant galleries connected by stairs in both
+    # wings, with individual shops, shelves and open balcony railings.
+    for side in (-1,1):
+        cx=side*26
+        v.box(cx-8,6,-2,cx+8,6,15,CUT);v.box(cx-8,7,-2,cx+8,8,15,AIR)
+        for z in (0,6,12):
+            x=cx+side*9
+            v.box(x,7,z-1,x,8,z+1,PURPLE)
+            v.box(x+side,6,z-2,x+side*2,6,z+2,BRICK)
+            for dz in (-2,2):pillar(v,x+side,z+dz,6,10,COLUMN,GOLD)
+            v.box(x+side,9,z-2,x+side*2,9,z+2,CUT)
+            v.box(cx-6,7,z-1,cx-3,7,z+1,WOOD);v.set(cx-4,8,z,LANTERN)
+            v.box(cx+4,7,z-1,cx+6,8,z+1,BOOK)
+        for z in (4,10):
+            v.box(cx-8,7,z,cx-3,8,z,WOOD);v.box(cx+3,7,z,cx+8,8,z,SAND)
+        supported_stair(v,cx-5,14,cx-5,5,0,6,3,CUT)
+        v.box(cx-5,6,5,cx,6,6,CUT);v.box(cx-5,7,5,cx,8,6,AIR)
+        v.box(cx-1,6,3,cx+1,6,6,CUT);v.box(cx-1,7,3,cx+1,8,6,AIR)
+        v.goal('western spice guild upper salon' if side<0 else 'east pottery display gallery',cx,7,3)
+    # Council side reading wings cut into the radial retaining wall, with
+    # deeply recessed stone portals and habitable alcoves along the arena.
+    for side in (-1,1):
+        cx=side*17
+        v.box(cx-5,11,-29,cx+5,11,-17,CUT);v.box(cx-4,12,-28,cx+4,17,-18,AIR)
+        v.box(cx-5,12,-29,cx-5,17,-17,SAND);v.box(cx+5,12,-29,cx+5,17,-17,SAND)
+        v.box(min(cx,side*10),11,-23,max(cx,side*10),11,-20,CUT)
+        v.box(min(cx,side*10),12,-23,max(cx,side*10),14,-20,AIR)
+        for x in (cx-4,cx+4):
+            pillar(v,x,-17,12,20,COLUMN,GOLD);v.box(x-1,20,-18,x+1,21,-16,CUT)
+        arch(v,cx,12,-16,3,6,2,CUT,BRICK)
+        v.box(cx-2,12,-26,cx+2,12,-24,WOOD);v.set(cx,13,-25,LIGHT)
+        v.box(cx-3,12,-27,cx-2,15,-26,BOOK);v.box(cx+3,12,-27,cx+4,15,-26,BOOK)
+        v.box(cx-4,18,-28,cx+4,18,-17,BRICK)
+        v.goal('west council public scroll chamber' if side<0 else 'east tribunal reading chamber',cx,12,-21)
+    # Decorated stone audience seats: actual traversable lateral aisles remain open.
+    for x in (-12,12):
+        for z in (-7,-3,1):
+            v.box(x-3,1,z,x+3,1,z,CUT)
+            v.box(x-3,1,z-1,x+3,2,z-1,SAND)
+    for x in (-15,15):
+        for z in (-8,2):pillar(v,x,z,1,7,COLUMN,GOLD);v.set(x,8,z,LIGHT)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
