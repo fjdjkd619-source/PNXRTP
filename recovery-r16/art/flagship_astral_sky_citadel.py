@@ -172,10 +172,85 @@ def sky_citadel():
         v.box(x,17,5,x,17,7,CUT)
     # The five-wide natural entrance extension reserves its own three air rows.
     v.a[1-v.low:4-v.low,ENTRY+v.radius,-2+v.radius:3+v.radius]=0
+    # Two distinct inhabited high-ring stations, connected directly to the
+    # established orbital deck. Carved corbels descend to the original ring
+    # body; the sky archive and astrolabe gallery are functional interiors.
+    v.box(-8,LIFT+94,-49,8,LIFT+94,-39,CUT)
+    v.box(-6,LIFT+93,-47,6,LIFT+93,-40,SLATE)
+    for x in (-7,7):
+        v.line((x,LIFT+89,-37),(x,LIFT+93,-47),CUT,1)
+        for z in (-48,-40):pillar(v,x,z,LIFT+95,LIFT+105,COLUMN,TEAL)
+    v.box(-7,LIFT+95,-48,7,LIFT+105,-40,DARK)
+    v.box(-6,LIFT+95,-47,6,LIFT+104,-41,AIR)
+    v.box(-3,LIFT+95,-41,3,LIFT+99,-39,AIR)
+    for x in (-5,0,5):
+        v.box(x-1,LIFT+98,-48,x+1,LIFT+102,-48,CYAN)
+        v.box(x-2,LIFT+97,-49,x+2,LIFT+97,-48,IVORY)
+        v.box(x-2,LIFT+103,-49,x+2,LIFT+103,-48,CUT)
+    for x in range(-9,10):
+        y=LIFT+106+round(8*(1-abs(x)/9))
+        v.box(x,y-1,-50,x,y,-39,PURPLE)
+        if x%3==0:v.box(x,y+1,-50,x,y+1,-49,IVORY)
+    for x in (-5,5):
+        v.box(x,LIFT+95,-46,x,LIFT+99,-42,BOOK);v.set(x,LIFT+100,-44,LIGHT)
+    v.box(-2,LIFT+95,-47,2,LIFT+95,-46,WOOD);v.set(0,LIFT+96,-47,AMETHYST)
+    v.box(-2,LIFT+94,-45,2,LIFT+94,-35,IVORY);v.box(-2,LIFT+95,-45,2,LIFT+97,-35,AIR)
+    # Opposite end: open navigable astrolabe station, vaulted arches
+    # around a central instrument, not another enclosed house.
+    v.octagon(0,45,LIFT+94,LIFT+94,8,IVORY)
+    v.octagon(0,45,LIFT+93,LIFT+93,7,SLATE)
+    for x in (-6,6):
+        v.line((x,LIFT+89,37),(x,LIFT+93,46),CUT,1)
+        for z in (41,49):pillar(v,x,z,LIFT+95,LIFT+104,COLUMN,GOLD)
+    for z in (41,49):arch(v,0,LIFT+95,z,6,9,2,IVORY,GOLD)
+    for x in range(-7,8):
+        y=LIFT+106+round(5*(1-abs(x)/7));v.box(x,y-1,40,x,y,50,CYAN if x%2 else IVORY)
+    v.column(0,46,LIFT+95,LIFT+99,AMETHYST)
+    v.disk(0,46,LIFT+100,LIFT+100,3,GOLD,2);v.set(0,LIFT+100,46,LIGHT)
+    v.box(-2,LIFT+94,35,2,LIFT+94,43,IVORY);v.box(-2,LIFT+95,35,2,LIFT+97,43,AIR)
+    # Lower inhabited islands are now real neighborhoods rather than one
+    # archive apiece. Asymmetric buildings with galleries facing the ring.
+    for side in (-1,1):
+        cx=side*75;y=LIFT+60
+        v.box(cx-11,y,-19,cx+11,y,-7,CUT)
+        for z in (-19,-8):
+            for x in (cx-9,cx+9):
+                pillar(v,x,z,y+1,y+10,COLUMN,TEAL if side<0 else GOLD)
+        if side<0:
+            v.box(cx-10,y+1,-18,cx+10,y+9,-8,WHITE)
+            v.box(cx-9,y+1,-17,cx+9,y+8,-9,AIR)
+            for x in (cx-7,cx,cx+7):
+                v.box(x-1,y+4,-18,x+1,y+7,-18,PURPLE)
+                v.box(x-2,y+3,-19,x+2,y+3,-18,CUT)
+            for x in range(cx-12,cx+13):
+                yy=y+10+round(9*(1-abs(x-cx)/12))
+                v.box(x,yy-1,-20,x,yy,-7,SLATE if x%3 else CUT)
+            v.box(cx-8,y+1,-16,cx-7,y+4,-10,BOOK)
+            v.box(cx+5,y+1,-16,cx+8,y+1,-14,WOOD);v.set(cx+6,y+2,-15,AMETHYST)
+        else:
+            for z in (-18,-8):arch(v,cx,y+1,z,9,8,2,IVORY,GOLD)
+            for x in (cx-7,cx+7):
+                v.box(x-1,y+1,-15,x+1,y+1,-11,WOOD);v.set(x,y+2,-13,GOLD)
+            for yy in range(y+10,y+20):
+                rr=max(1,10-(yy-y-10));v.octagon(cx,-13,yy-1,yy,rr,TEAL,max(0,rr-2))
+            v.set(cx,y+20,-13,AMETHYST)
+        v.box(cx-3,y,-13,cx+3,y,0,IVORY);v.box(cx-3,y+1,-13,cx+3,y+3,0,AIR)
+    # Tie the roof bases into the load-bearing wall crowns.
+    v.box(66,LIFT+69,-18,84,LIFT+70,-18,CUT);v.box(66,LIFT+69,-8,84,LIFT+70,-8,CUT)
+    for z in (-18,-8):
+        for x in (67,83):v.box(x,LIFT+61,z,x,LIFT+69,z,COLUMN)
+        v.box(70,LIFT+68,z,80,LIFT+69,z,CUT)
+    v.box(-7,LIFT+105,40,7,LIFT+106,40,CUT);v.box(-7,LIFT+105,50,7,LIFT+106,50,CUT)
+    v.column(0,46,LIFT+95,LIFT+100,AMETHYST)
+    v.box(0,LIFT+100,43,0,LIFT+100,46,GOLD)
     v.goal('ground gate',0,1,12)
     for g,x,y,z in old.goals:v.goal(g,x,y+LIFT,z)
     v.goal('ascent spire top',sx,LIFT-10,sz)
     for name,x,z in [('heart trial west',-12,0),('heart relic east',15,0),('trial key vault',0,8)]:v.goal(name,x,39,z)
+    v.goal('West lower sky scriptorium',-75,LIFT+61,-12)
+    v.goal('East lower star market',75,LIFT+61,-12)
+    v.goal('High north ring archive',0,LIFT+95,-45)
+    v.goal('High south astrolabe balcony',-3,LIFT+95,45)
     for pos in CHESTS:
         x,y,z=pos
         assert v.at(x,y-1,z)>1 and v.at(x,y,z)<=1 or pos in [(a,b+LIFT,c) for a,b,c in OLD_CHESTS],pos
