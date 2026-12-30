@@ -57,7 +57,13 @@ jobs:
           test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
           test "$(git -C author rev-parse 'HEAD:recovery-r16/art/compose_quality_pass30_civic_and_sacred_interiors.py')" = 332b2e8dd354ffdb5c44f5ba690ad005a68e80cd
           test "$(git -C author rev-parse 'HEAD:recovery-r16/art/quality_pass30_civic_and_sacred_interiors.py')" = bc8c49dab8536dabd4dd6ff529fb9c98b1ffcf9a
-          python author/recovery-r16/art/compose_quality_pass30_civic_and_sacred_interiors.py baseline/content-pack/terra-overworld-fantasy raw30 raw-proof30 --archive Fantasy-R16-Pass30-RAW.zip
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('author/recovery-r16/art').resolve()))
+          import compose_quality_pass30_civic_and_sacred_interiors as frozen
+          frozen.compose(Path('baseline/content-pack/terra-overworld-fantasy'),Path('raw30'),Path('raw-proof30'),Path('Fantasy-R16-Pass30-RAW.zip'))
+          PY
           python - <<'PY'
           import json, pathlib, hashlib, zipfile
           root=pathlib.Path('raw30'); m=json.loads(pathlib.Path('raw-proof30/manifest.json').read_text())
