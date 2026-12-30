@@ -26,7 +26,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'steppe_silk_crown_bazaar':('steppe_silk_crown_bazaar',[53,36,47],9310,8793,13,0,'ead5b6b49b96e13649875728ef689f8eeec06c9e','6e5cecc9b2159e2f487b5ccb360130ee9ef0160b3238aad7cad5b9953437abb3'),
-    'gilded_artificer_vault_labyrinth':('gilded_artificer_vault_labyrinth',[87,86,79],101501,74480,16,0,'5498bf3b02df102d1062419fa3c0153bd112e01f','186a5fea446eff848c0832504bf84c03ae582181043aad6c251ab4eaa09d6269'),
+    'gilded_artificer_vault_labyrinth':('gilded_artificer_vault_labyrinth',[87,86,79],106519,78098,20,0,'9acd0c9379e90dcd07f95c8cf77373b892fa0c6e','17e270f684779b443a696d8f42048937accbfdf7aa105fd71d96749b736c77ca'),
 }
 
 def generate(key,module):
