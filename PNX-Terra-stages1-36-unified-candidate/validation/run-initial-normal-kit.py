@@ -14,10 +14,10 @@ def require_strict_stopped(exit_code,output):
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('payload','jdk','output'):p.add_argument(n,type=pathlib.Path)
- p.add_argument('--expected-aliases',type=int,required=True)
+ p.add_argument('--expected-aliases',type=int,required=True);p.add_argument('--immutable-new-world',action='store_true')
  a=p.parse_args();source,jdk,out=(getattr(a,n).resolve() for n in ('payload','jdk','output'))
  assert not out.exists() and source.name=='payload' and not (source/'worlds/world/db').exists() and not (source/'engine').exists()
- m=json.loads((source/'MANIFEST.json').read_text());assert not m.get('isolatedNativeDiagnosticAvailable',False) and not m['productionAcceptance'] and not m['includesExistingWorlds'] and not m['testOnlyEngineFlagsEnabled'] and m['networkBinding']=='127.0.0.1:19132'
+ m=json.loads((source/'MANIFEST.json').read_text());assert bool(m.get('immutableNewWorldProfile',False))==a.immutable_new_world and not m.get('isolatedNativeDiagnosticAvailable',False) and not m['productionAcceptance'] and not m['includesExistingWorlds'] and not m['testOnlyEngineFlagsEnabled'] and m['networkBinding']=='127.0.0.1:19132'
  checks={}
  for l in (source/'SHA256SUMS').read_text().splitlines():
   digest,name=l.split('  ',1);f=(source/name).resolve();assert f.is_relative_to(source) and f.is_file() and not (source/name).is_symlink() and name not in checks and sha(f)==digest;checks[name]=digest
@@ -28,10 +28,19 @@ def main():
  maxpages=(a.expected_aliases+7)//8
  env=os.environ.copy();env['PNX_JAVA']=str(jdk/'bin/java')
  for name in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):env.pop(name,None)
- env['JAVA_TOOL_OPTIONS']='-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnx.terra.smoke.generate-neighbors=true -Dpnx.terra.smoke.target-chunk-x=0 -Dpnx.terra.smoke.target-chunk-z=0 -Dpnxterra.testOnly.verifyDurableProjection=true'
+ harness_flags=['-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true','-Dpnx.terra.smoke.generate-neighbors=true','-Dpnx.terra.smoke.target-chunk-x=0','-Dpnx.terra.smoke.target-chunk-z=0','-Dpnxterra.testOnly.verifyDurableProjection=true']
+ command=['bash',str(source/'start.sh')]
+ if a.immutable_new_world:
+  # Private test harness outside the immutable archive. Inject only when
+  # running the actual server JAR, never prepare or version subprocesses.
+  wrapper=out/'cloud-java-probe'
+  wrapper.write_text('#!/usr/bin/env python3\nimport os,sys\njdk='+repr(str(jdk/'bin/java'))+'\nflags='+repr(harness_flags+['-Dpnxterra.testOnly.verifyImmutableBaseNative=true'])+'\nargs=sys.argv[1:]\nif "-jar" in args and args[args.index("-jar")+1]=="engine/powernukkitx.jar":args=flags+args\nos.execv(jdk,[jdk]+args)\n')
+  wrapper.chmod(0o700);env['PNX_JAVA']=str(wrapper)
+  command=['bash',str(source/'start-immutable-new-world.sh'),'fresh']
+ else:env['JAVA_TOOL_OPTIONS']=' '.join(harness_flags)
  env['PNX_TERRA_ACTIVE_PROCESSORS']='3'
  with log.open('wb') as f:
-  proc=subprocess.Popen(['bash',str(source/'start.sh')],cwd=source,env=env,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
+  proc=subprocess.Popen(command,cwd=source,env=env,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT)
   try:
    phase_time=None
    while time.monotonic()-start<470 and proc.poll() is None:
@@ -61,8 +70,8 @@ def main():
    if proc.poll() is None:proc.kill();proc.wait(timeout=15)
  data=clean(log.read_text(errors='replace'));ids={x.split(':')[-1] for x in re.findall(r'(?:[\w.-]+:)?fantasy_r16_author_[a-z0-9_]+',data)}
  wals=list((source/'plugins/PNX-Terra/journal').glob('*.wal'))
- ok=state=='FRESH_COMPLETE' and proc.returncode==0 and pages==maxpages and len(ids)==a.expected_aliases and order==ports and len(wals)==1
- result={'verdict':'PENDING_STRICT' if ok else 'FAIL','state':state,'seconds':round(time.monotonic()-start,2),'fiveTargetsSeconds':round(target_time-start,2) if target_time else None,'childExit':proc.returncode,'resourcePackServerOrder':order,'authorPages':pages,'authorAliasesListed':len(ids),'placementWalsCreated':len(wals),'phaseToFiveTargetsSeconds':round(target_time-phase_time,2) if target_time and phase_time else None,'scope':'ordinary start.sh with explicit cloud heap-only and five-target smoke harness only; no native/stable/bound fixture mode, no real client or host'}
+ ok=state=='FRESH_COMPLETE' and proc.returncode==0 and pages==maxpages and len(ids)==a.expected_aliases and order==ports and len(wals)==1 and (not a.immutable_new_world or ('IMMUTABLE_BASE_V1_RUNTIME_OPEN world=' in data and all(f'Fresh detached base matches native chunk=({x}, {z}) cellsAndLayers=196608' in data for x,z in [(0,0),(-1,0),(0,-1)])))
+ result={'verdict':'PENDING_STRICT' if ok else 'FAIL','state':state,'seconds':round(time.monotonic()-start,2),'fiveTargetsSeconds':round(target_time-start,2) if target_time else None,'childExit':proc.returncode,'resourcePackServerOrder':order,'authorPages':pages,'authorAliasesListed':len(ids),'placementWalsCreated':len(wals),'phaseToFiveTargetsSeconds':round(target_time-phase_time,2) if target_time and phase_time else None,'scope':('actual immutable-new-world starter, explicit bound policy' if a.immutable_new_world else 'ordinary start.sh')+' with explicit cloud heap-only and five-target smoke harness only; no diagnostic backend, no real client or host'}
  (out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True);assert ok
  cl=out/'verify-classes';cl.mkdir()
  core=source/'powernukkitx.jar';adapter=source/'plugins/PNX-Terra-1.0.0.jar'

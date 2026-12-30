@@ -4,7 +4,8 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
-/** Explicit diagnostic staging only. No chunk writes, durable ticket return or ACK.
+/** Bounded owner-thread anchor staging, explicitly selected by a diagnostic
+ * fixture or receipt-bound new-world immutable policy. No chunk writes, durable ticket return or ACK.
  * The owning scheduler must keep its anchor session alive until the buffer drains. */
 public final class DiagnosticAnchorPlacementBuffer implements AutoCloseable {
     private static final long CAP=8L*1024L*1024L;
@@ -34,6 +35,12 @@ public final class DiagnosticAnchorPlacementBuffer implements AutoCloseable {
         if (!Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS) || Files.size(marker)>8192
                 || !Files.readString(marker).equals("pnxterra-fresh-test-v1\n"+root+"\n"))
             throw new IllegalStateException("Refusing grouped anchor placement outside disposable fixture");
+        return new DiagnosticAnchorPlacementBuffer(journal,world,anchor);
+    }
+    /** Ordinary entry, independent of all diagnostic JVM properties and markers.
+     * The journal has already validated its exact versioned receipt. */
+    public static DiagnosticAnchorPlacementBuffer openBoundImmutable(PlacementJournal journal,String world,ChunkPos anchor)throws IOException{
+        journal.requireNewWorldImmutableGrouping(world);
         return new DiagnosticAnchorPlacementBuffer(journal,world,anchor);
     }
     public void requireAccepting(){open();}

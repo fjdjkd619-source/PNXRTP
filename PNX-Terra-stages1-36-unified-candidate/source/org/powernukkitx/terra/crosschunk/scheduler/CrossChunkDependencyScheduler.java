@@ -496,6 +496,17 @@ public final class CrossChunkDependencyScheduler implements AutoCloseable {
                 diagnosticBuffer=DiagnosticAnchorPlacementBuffer.openFreshFixture(journal,worldKey,anchor);
             }finally{lock.unlock();}
         }
+        /** Bound immutable policy, with the same drain-before-apply and
+         * per-anchor ordinal/retry guarantees as the proven staging path. */
+        public void enableBoundImmutableGrouping() throws IOException {
+            lock.lock();try {
+                CrossChunkDependencyScheduler.this.ensureOpen();
+                ensureOpen();
+                if(nextPlacementOrdinal!=0||inFlight!=0||diagnosticBuffer!=null||populationFinished)
+                    throw new IllegalStateException("Bound grouping must be selected before root placement");
+                diagnosticBuffer=DiagnosticAnchorPlacementBuffer.openBoundImmutable(journal,worldKey,anchor);
+            }finally{lock.unlock();}
+        }
         public void drainDiagnosticGrouping() throws IOException {
             DiagnosticAnchorPlacementBuffer buffer;
             lock.lock();try {

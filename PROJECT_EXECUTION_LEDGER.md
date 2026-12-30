@@ -1171,3 +1171,6 @@ Baseline ordinary 0/5 in420s improved by WAL-owned rebuildable index to actual13
 
 ## 2026-12-30 — Stage150
 Ordinary exact117 cold completed 5/5 141.63s with exact raw and WAL; same ordinary normal packaged fresh repeat5/5 410.86s phase but strict FAIL20 and 3 distinct pre-physics differences from original, proven different magma anchor output. New persisted explicit version-bound immutable-base-v1 new-world operator preparation, no migration, exact loaded runtime open, 3 native equalities and 8 provision refusals. Fresh generation still pending. Evidence Stage150. Independent Luna143 source manifest confirmed. No existing user data modified.
+
+## 2026-12-30 — Stage151
+Actual new-world immutable per-root 0/5 at420s; 1149 anchors, child0, valid partial WAL. Reuse bounded grouped anchor stage only via new verified receipt, no diagnostic JVM flag, correct durable drain and retry. Real killed child32 durable/1 staged then exact prefix, 34 recovered; five existing contracts pass. Actual fresh grouped117 opened and native equality, full fresh/cold/repeat pending. Exact author145 registry independent confirmed. No Nexuz/real client or final artistic acceptance.

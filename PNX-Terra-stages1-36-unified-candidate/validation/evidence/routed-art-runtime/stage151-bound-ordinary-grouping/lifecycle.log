@@ -1,0 +1,3 @@
+2026-12-30T01:34:36Z elapsed=4 phase=server_start pid=138 event=started
+2026-12-30T01:41:56Z elapsed=444 phase=cross_chunk_target_persistence pid=138 event=cleanup_exit_1
+2026-12-30T01:41:56Z elapsed=444 phase=cross_chunk_target_persistence pid=138 event=stop

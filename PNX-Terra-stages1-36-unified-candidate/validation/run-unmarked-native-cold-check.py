@@ -22,7 +22,7 @@ def main():
   assert sha(src/'engine/powernukkitx.jar')==sha(core)
   (work/'engine').mkdir();realcore=work/'engine/powernukkitx.jar';shutil.copyfile(core,realcore)
   receipt_copy=dest/'journal'/receipt.name;shutil.copyfile(receipt,receipt_copy);receipt_hash=sha(receipt);assert sha(receipt_copy)==receipt_hash
- shutil.copyfile(adapter,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copyfile(probe,work/'plugins/ResumeProbe.jar');props=re.sub(r'^server-port=.*$',f'server-port={a.port}',(src/'server.properties').read_text(),flags=re.M);props=re.sub(r'^server-portv6=.*$',f'server-portv6={a.port+1}',props,flags=re.M);(work/'server.properties').write_text(props);(work/'pnx.yml').write_text(re.sub(r'^  port: .*$',f'  port: {a.port}',(src/'pnx.yml').read_text(),flags=re.M))
+ shutil.copyfile(adapter,work/'plugins/PNX-Terra-1.0.0.jar');shutil.copyfile(probe,work/'plugins/ResumeProbe.jar');(work/'plugins/ResumeProbe').mkdir();props=re.sub(r'^server-port=.*$',f'server-port={a.port}',(src/'server.properties').read_text(),flags=re.M);props=re.sub(r'^server-portv6=.*$',f'server-portv6={a.port+1}',props,flags=re.M);(work/'server.properties').write_text(props);(work/'pnx.yml').write_text(re.sub(r'^  port: .*$',f'  port: {a.port}',(src/'pnx.yml').read_text(),flags=re.M))
  env=os.environ.copy()
  for n in ('JDK_JAVA_OPTIONS','JAVA_TOOL_OPTIONS','_JAVA_OPTIONS'):env.pop(n,None)
  start=time.monotonic();state='TIMEOUT';log=out/'server.log'

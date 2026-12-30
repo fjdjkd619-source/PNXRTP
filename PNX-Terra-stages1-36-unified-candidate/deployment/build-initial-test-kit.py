@@ -27,13 +27,14 @@ def main():
  p.add_argument('--evidence',action='append',default=[],type=Path,help='explicit selected test proofs to include in docs/evidence')
  p.add_argument('--isolated-native-preparation',type=Path,help='explicit compiled offline receipt preparer for separate diagnostic starter')
  p.add_argument('--isolated-native-preparation-sha',help='exact preparer SHA256')
+ p.add_argument('--immutable-new-world-profile',action='store_true',help='explicit version-bound new separate world, ordinary engine, no fixture flags')
  p.add_argument('--ordinary-test-profile',action='store_true',help='ordinary unmarked trial config: spawnRadius 2, tickRadius 4, normal entity/random ticking')
  a=p.parse_args();pins=json.loads(a.pins.read_text());out=a.output.absolute();require(not out.exists() and not out.is_symlink(),'fresh private output required')
  expected_keys={'core','adapter','registry','packTree','packFiles','technicalHead','contentHead','status','testEvidence'}
  require(set(pins)==expected_keys and pins['status'] in {'initial-test-only','diagnostic-not-ready'},'explicit scoped evidence/provenance pins required')
  diagnostic=a.isolated_native_preparation is not None
  require(diagnostic==bool(a.isolated_native_preparation_sha),'explicit isolated preparation and SHA required together')
- require(not (diagnostic and a.ordinary_test_profile),'ordinary profile is distinct from explicit isolated diagnostic')
+ require(sum((diagnostic,a.ordinary_test_profile,a.immutable_new_world_profile))<=1,'select at most one explicit trial profile')
  if diagnostic:
   f=a.isolated_native_preparation
   require(f.is_file() and not f.is_symlink() and sha(f)==a.isolated_native_preparation_sha,'wrong exact diagnostic preparer')
@@ -65,17 +66,25 @@ def main():
   text=readme.read_text(encoding='utf-8')
   readme.write_text('**Для этого комплекта проверен отдельный явный изолированный диагностический запуск.** Начинайте с [ISOLATED_NATIVE_DIAGNOSTIC_RU.md](ISOLATED_NATIVE_DIAGNOSTIC_RU.md). Обычный start.sh оставлен для будущей приёмки production; не смешивайте режимы и не добавляйте экспериментальные JVM-флаги вручную.\n\n'+text,encoding='utf-8')
   subprocess.run(['python3',str(HERE.parent/'validation/prepare-bound-fixture-addons.py'),str(a.adapter),str(bundle/'plugins/PNX-Terra')],check=True)
+ if a.immutable_new_world_profile:
+  with zipfile.ZipFile(a.adapter) as z:require('org/powernukkitx/terra/crosschunk/identity/PrepareNewImmutableWorld.class' in z.namelist(),'missing exact native provisioner')
+  copy(HERE/'start-immutable-new-world.sh','start-immutable-new-world.sh');copy(HERE/'IMMUTABLE_NEW_WORLD_RU.md','IMMUTABLE_NEW_WORLD_RU.md')
+  readme=bundle/'README-START-HERE-RU.md';readme.write_text('**Для этой версии выбран явный новый мир immutable-base-v1.** Следуйте [IMMUTABLE_NEW_WORLD_RU.md](IMMUTABLE_NEW_WORLD_RU.md), не запускайте обычный start.sh и не смешивайте с диагностическим режимом.\n\n'+readme.read_text(encoding='utf-8'),encoding='utf-8')
+  subprocess.run(['python3',str(HERE.parent/'validation/prepare-bound-fixture-addons.py'),str(a.adapter),str(bundle/'plugins/PNX-Terra')],check=True)
  for f in a.license:require(f.is_file() and not f.is_symlink(),'invalid license');copy(f,'licenses/'+f.name)
  for f in a.evidence:require(f.is_file() and not f.is_symlink(),'invalid evidence');copy(f,'docs/evidence/'+f.name)
  (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\n  language: eng\nlevel-settings:\n  levelThread: false\ngameplay-settings:\n  viewDistance: 6\n  forceResources: true\n',encoding='utf-8')
  (bundle/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=19132\nwhite-list=true\nxbox-auth=true\nlevel-name=world\nforce-resources=true\n',encoding='utf-8')
  subprocess.run(['bash',str(HERE/'configure-terra-world.sh'),'--server-root',str(bundle),'--world','world','--seed','20261228'],check=True)
- if a.ordinary_test_profile:
+ if a.immutable_new_world_profile:
+  config=bundle/'worlds/world/config.json';data=json.loads(config.read_text());data['generators']['0']['preset']['generation-policy']='immutable-base-v1';config.write_text(json.dumps(data,indent=2)+'\n')
+ if a.ordinary_test_profile or a.immutable_new_world_profile:
   (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  language: eng\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  forceResources: true\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\n',encoding='utf-8')
  if diagnostic:
   (bundle/'pnx.yml').write_text('settings:\n  ip: 127.0.0.1\n  port: 19132\n  defaultLevelName: world\n  language: eng\n  allowList: true\n  xboxAuth: true\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  enableEntitySpawning: false\n  enableBlockRandomTicking: false\n  viewDistance: 6\n  forceResources: true\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\n',encoding='utf-8')
  manifest={**pins,'resourcePacks':pack_meta,'sourceReachDefault':256,'networkBinding':'127.0.0.1:19132','privateOwnerOnly':True,'includesExistingWorlds':False,'productionAcceptance':False,'testOnlyEngineFlagsEnabled':False}
  if a.ordinary_test_profile:manifest['ordinaryTrialProfile']=True
+ if a.immutable_new_world_profile:manifest['immutableNewWorldProfile']=True
  if diagnostic:manifest['isolatedNativeDiagnosticAvailable']=True;manifest['diagnosticPreparationSHA256']=a.isolated_native_preparation_sha
  (bundle/'MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  rows=sorted((f.relative_to(bundle).as_posix(),sha(f))for f in bundle.rglob('*')if f.is_file());(bundle/'SHA256SUMS').write_text(''.join(f'{v}  {n}\n'for n,v in rows))

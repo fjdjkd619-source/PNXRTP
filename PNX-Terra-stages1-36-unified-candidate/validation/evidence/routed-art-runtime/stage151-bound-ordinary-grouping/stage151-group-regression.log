@@ -1,0 +1,10 @@
+TEST DiagnosticSchedulerGroupingTest
+DIAGNOSTIC_SCHEDULER_GROUPING_PASS
+TEST PlacementGroupDurabilityTest
+PLACEMENT_GROUP_DURABILITY_PASS exactWal=1 duplicate=2 rejection=7 postForceRecovery=3
+TEST PolicyBoundJournalTest
+POLICY_BOUND_JOURNAL_PASS exact receipt + exclusive lock + world hash on live, WAL and checkpoint recovery; legacy/mismatch/foreign refuse without WAL mutation
+TEST WalRebuildableLiveIndexTest
+WAL_REBUILDABLE_LIVE_INDEX_PASS SIGKILL durable placements=64 anchors=1 ACK=1 corrupt+deleted derived shards reconstructed; exact WAL unchanged; standalone sync/nonempty refused
+TEST LegacyGenerationPolicyRefusalTest
+LEGACY_POLICY_REFUSAL_PASS malformedExisting=1 boundNew=1 dangling=1 ordinaryUnbound=1 noDataMutation

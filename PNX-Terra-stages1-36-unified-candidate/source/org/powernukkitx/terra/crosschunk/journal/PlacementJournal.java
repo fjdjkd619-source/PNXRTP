@@ -256,6 +256,17 @@ public final class PlacementJournal implements AutoCloseable {
         }
     }
 
+    /** Only an already verified explicit new-world immutable policy can select
+     * anchor-local group staging in ordinary execution. Legacy and diagnostic
+     * receipt paths retain their existing contract. */
+    void requireNewWorldImmutableGrouping(String world)throws IOException{
+        lock.lock();
+        try{
+            ensureOpen();
+            if(boundPolicy==null||!useRebuildableWalLive)throw new IOException("Bound new-world immutable journal required for ordinary grouping");
+            requirePolicyWorld(world);
+        }finally{lock.unlock();}
+    }
     private void verifyPolicyReceipt()throws IOException{
         if(boundPolicy==null)GenerationPolicyReceipt.requireLegacyUnbound(path);
         else GenerationPolicyReceipt.verifyBound(path,boundPolicy);

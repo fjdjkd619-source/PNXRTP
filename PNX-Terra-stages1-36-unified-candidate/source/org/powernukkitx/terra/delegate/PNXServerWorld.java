@@ -330,7 +330,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                         for (int ordinal = 0; ordinal < transaction.entitySpawns.size(); ordinal++) {
                             entityIntents.add(transaction.entitySpawns.get(ordinal).toIntent(transaction.journalKey, ordinal));
                         }
-                        if(generatorWrapper.diagnosticGroupedPlacement()) {
+                        if(generatorWrapper.usesAnchorGrouping()) {
                             PnxPlacementCommitter.stageDiagnostic(transaction.journalTicket, transaction.journalKey,
                                     transaction.staged, List.copyOf(transaction.tiles.local.values()), transaction.physics, entityIntents,
                                     generatorWrapper.dependencyReach());
@@ -375,7 +375,7 @@ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
                         log.info("[PNX-Terra] Structure placement progress count={}", count);
                     }
                     log.debug("[PNX-Terra] Structure placement {} feature={} structure={} origin=({}, {}, {}) writes={} blockEntities={} physics={} entities={}",
-                            generatorWrapper.diagnosticGroupedPlacement() ? "anchor-local staged" : "durably committed", transaction.featureId, transaction.structureId,
+                            generatorWrapper.usesAnchorGrouping() ? "anchor-local staged" : "durably committed", transaction.featureId, transaction.structureId,
                             transaction.originX, transaction.originY, transaction.originZ,
                             committedWrites, transaction.tiles.local.size(),
                             transaction.physics.size(), transaction.entitySpawns.size());
