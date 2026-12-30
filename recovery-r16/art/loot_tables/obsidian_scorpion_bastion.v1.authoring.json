@@ -1,0 +1,527 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_obsidian_scorpion_bastion",
+    "name": "Obsidian Scorpion Bastion",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "obsidian_scorpion_bastion:armorer",
+      "version": 1,
+      "chest": {
+        "name": "Scorpion western armorer",
+        "pos": [
+          -25,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "obsidian_scorpion_bastion-armorer-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-armorer-obsidian",
+          "item": "minecraft:obsidian",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-armorer-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Obsidian Armorer",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "obsidian_scorpion_bastion:armorer:v1",
+        "Entries": [
+          {
+            "Id": "obsidian_scorpion_bastion-armorer-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-armorer-obsidian",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:obsidian",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-armorer-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Obsidian Armorer"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "obsidian_scorpion_bastion:sentries",
+      "version": 1,
+      "chest": {
+        "name": "Scorpion eastern sentries",
+        "pos": [
+          25,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "obsidian_scorpion_bastion-sentries-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-sentries-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-sentries-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Bastion Sentry's Oath",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "obsidian_scorpion_bastion:sentries:v1",
+        "Entries": [
+          {
+            "Id": "obsidian_scorpion_bastion-sentries-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-sentries-emerald",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-sentries-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Bastion Sentry's Oath"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "obsidian_scorpion_bastion:watch",
+      "version": 1,
+      "chest": {
+        "name": "Scorpion carapace watch archive",
+        "pos": [
+          0,
+          20,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "obsidian_scorpion_bastion-watch-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-watch-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-watch-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "obsidian_scorpion_bastion:watch:v1",
+        "Entries": [
+          {
+            "Id": "obsidian_scorpion_bastion-watch-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-watch-paper",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-watch-spyglass",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "obsidian_scorpion_bastion:intelligence",
+      "version": 1,
+      "chest": {
+        "name": "Scorpion upper intelligence vault",
+        "pos": [
+          0,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "obsidian_scorpion_bastion-intelligence-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-intelligence-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-intelligence-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Intelligence Record",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "obsidian_scorpion_bastion:intelligence:v1",
+        "Entries": [
+          {
+            "Id": "obsidian_scorpion_bastion-intelligence-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-intelligence-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-intelligence-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Intelligence Record"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "obsidian_scorpion_bastion:dynasty",
+      "version": 1,
+      "chest": {
+        "name": "Scorpion stinger dynasty cache",
+        "pos": [
+          0,
+          -18,
+          15
+        ]
+      },
+      "entries": [
+        {
+          "id": "obsidian_scorpion_bastion-dynasty-diamond",
+          "item": "minecraft:diamond",
+          "slot": 4,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-dynasty-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "obsidian_scorpion_bastion-dynasty-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Stinger Dynasty",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "obsidian_scorpion_bastion:dynasty:v1",
+        "Entries": [
+          {
+            "Id": "obsidian_scorpion_bastion-dynasty-diamond",
+            "Slot": 4,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-dynasty-echo_shard",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "obsidian_scorpion_bastion-dynasty-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Stinger Dynasty"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
