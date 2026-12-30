@@ -1,0 +1,13 @@
+Picked up JAVA_TOOL_OPTIONS: -Dlog4j.configurationFile=/home/runner/work/PNXRTP/PNXRTP/diagnostic-log4j2.xml
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/baseline/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T13:25:21.562575573Z main WARN Advanced terminal features are not available in this environment
+NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true
+NETHERNET_REQUEST_NETWORK_SETTINGS_SENT
+NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1
+LOCAL_OFFLINE_LOGIN_SENT
+LOCAL_PLAY_STATUS LOGIN_SUCCESS
+LOCAL_OFFLINE_LOGIN_RESOURCE_PACK_INFO_PASS count=0 required=false
