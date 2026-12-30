@@ -1,0 +1,197 @@
+--- /dev/null
++++ b/src/main/java/org/powernukkitx/level/generator/NativeTerrainAccess.java
+@@ -0,0 +1,23 @@
++package org.powernukkitx.level.generator;
++
++import org.powernukkitx.block.BlockState;
++import org.powernukkitx.block.BlockLightProperties;
++
++/** Immutable terrain-only query used by detached native structure plans.
++ * Implementations must not read or load live chunks. */
++public interface NativeTerrainAccess {
++    Terrain nativeTerrainForPlacement(int cx,int cz);
++    interface Terrain {
++        int minY();
++        int maxY();
++        BlockState get(int lx,int y,int lz,int layer);
++        int biome(int lx,int y,int lz);
++        default int height(int lx,int lz){
++            for(int y=maxY();y>=minY();y--)
++                if(BlockLightProperties.contributesToHeightMap(get(lx,y,lz,0),true)
++                        ||BlockLightProperties.contributesToHeightMap(get(lx,y,lz,1),false))
++                    return y+1;
++            return minY();
++        }
++    }
++}
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/ShipwreckPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/ShipwreckPopulator.java
+@@ -183,6 +183,11 @@
+     @Override
+     public void apply(ChunkGenerateContext context) {
+         if(!shouldGenerateStructures(context)) return;
++        if(context.getGenerator().usesScopedPlayerViewStages() && context.getGenerator() instanceof org.powernukkitx.level.generator.NativeTerrainAccess access){
++            applyTargetLocal(context,access);
++            return;
++        }
++
+ 
+         IChunk chunk = context.getChunk();
+         int chunkX = chunk.getX();
+@@ -277,6 +282,109 @@
+         }
+     }
+ 
++    /** Exact detached immutable-base plan shared by native target-local generation
++     * and Terra's pre-WAL native reservation. The cached object contains no world,
++     * live chunk or deferred RNG state. */
++    private record ShipPlan(int ox,int oz,int y,PNXStructure template) {
++        BoundingBox bounds(){return new BoundingBox(ox<<4,y,oz<<4,(ox<<4)+template.getSizeX()-1,
++                y+template.getSizeY()-1,(oz<<4)+template.getSizeZ()-1);}
++    }
++    private static final com.github.benmanes.caffeine.cache.Cache<org.powernukkitx.level.generator.Generator,
++            com.github.benmanes.caffeine.cache.Cache<Long,java.util.Optional<ShipPlan>>> SHIP_PLANS=
++            com.github.benmanes.caffeine.cache.Caffeine.newBuilder().weakKeys().maximumSize(8).executor(Runnable::run).build();
++    private static int maxTemplateRadius(){
++        int width=1;
++        for(var t:STRUCTURE_LOCATION_BEACHED)width=Math.max(width,Math.max(t.getSizeX(),t.getSizeZ()));
++        for(var t:STRUCTURE_LOCATION_OCEAN)width=Math.max(width,Math.max(t.getSizeX(),t.getSizeZ()));
++        return (width-1)/16;
++    }
++    private static java.util.Optional<ShipPlan> plan(Level level,
++            org.powernukkitx.level.generator.Generator generator,
++            org.powernukkitx.level.generator.NativeTerrainAccess access,int ox,int oz){
++        var spread=(StructureRandomSpreadPlacement)PLACEMENT;
++        if(!spread.isCandidateChunk(level.getSeed(),ox,oz))return java.util.Optional.empty();
++        var per=SHIP_PLANS.get(generator,k->com.github.benmanes.caffeine.cache.Caffeine.newBuilder()
++                .maximumSize(128).executor(Runnable::run).build());
++        return per.get(Level.chunkHash(ox,oz),k->createPlan(level,access,ox,oz));
++    }
++    private static java.util.Optional<ShipPlan> createPlan(Level level,
++            org.powernukkitx.level.generator.NativeTerrainAccess access,int ox,int oz){
++        var terrain=access.nativeTerrainForPlacement(ox,oz);
++        int lo=terrain.minY(),hi=terrain.maxY(),sample=terrain.height(5,5);
++        if(sample<=lo)return java.util.Optional.empty();
++        int biome=terrain.biome(5,Math.min(hi,sample),5);
++        long seed=level.getSeed();
++        var rng=new org.powernukkitx.utils.random.Xoroshiro128(seed ^ Level.chunkHash(ox,oz));
++        if(!PLACEMENT.canGenerate(seed,rng,ox,oz,biome))return java.util.Optional.empty();
++        var definition=Registries.BIOME.get(biome).second();
++        boolean beach=Registries.BIOME.containsTag(BiomeTags.BEACH,definition);
++        var choices=beach?STRUCTURE_LOCATION_BEACHED:STRUCTURE_LOCATION_OCEAN;
++        var template=choices[rng.nextInt(choices.length)];
++        var wood=WOOD_PALETTES.get(rng.nextInt(WOOD_PALETTES.size()));
++        template=template.withPalette(state->applyWood(state,wood));
++        long sum=0;int count=0;
++        for(int x=0;x<Math.min(16,template.getSizeX());x++)for(int z=0;z<Math.min(16,template.getSizeZ());z++){
++            int y=Math.min(hi,terrain.height(x,z));
++            for(;y>lo;y--){
++                var state=terrain.get(x,y,z,0);
++                boolean replace=BlockID.SNOW_LAYER.equals(state.getIdentifier())
++                        ?state.getPropertyValue(HEIGHT)<HEIGHT.getMax()&&terrain.get(x,y,z,1).equals(BlockAir.STATE)
++                        :state.toBlock().canBeReplaced();
++                if(!replace)break;
++            }
++            // Never anchor a vessel to the world floor or to an empty/unready column.
++            if(y<=lo||terrain.get(x,y,z,0).equals(BlockAir.STATE))return java.util.Optional.empty();
++            sum+=y;count++;
++        }
++        if(count==0)return java.util.Optional.empty();
++        int y=(int)(sum/count);
++        if(y<=lo||(long)y+template.getSizeY()-1>hi)return java.util.Optional.empty();
++        return java.util.Optional.of(new ShipPlan(ox,oz,y,template));
++    }
++    private static java.util.List<ShipPlan> plans(Level level,org.powernukkitx.level.generator.Generator generator,
++            org.powernukkitx.level.generator.NativeTerrainAccess access,int cx,int cz){
++        int r=maxTemplateRadius();
++        org.powernukkitx.level.generator.object.structures.utils.NativeReservationGeometry.requireSafeChunk(cx,cz,r);
++        var result=new java.util.ArrayList<ShipPlan>();
++        for(int ox=cx-r;ox<=cx;ox++)for(int oz=cz-r;oz<=cz;oz++)
++            plan(level,generator,access,ox,oz).ifPresent(p->{var b=p.bounds();if(b.x0<=(cx<<4)+15&&b.x1>=cx<<4&&b.z0<=(cz<<4)+15&&b.z1>=cz<<4)result.add(p);});
++        return result;
++    }
++    public static java.util.List<BoundingBox> protectedPieceBounds(Level level,org.powernukkitx.level.generator.Generator generator,int cx,int cz){
++        if(!generator.usesScopedPlayerViewStages()||!(generator instanceof org.powernukkitx.level.generator.NativeTerrainAccess access))return java.util.List.of();
++        return plans(level,generator,access,cx,cz).stream().map(ShipPlan::bounds).toList();
++    }
++    private void applyTargetLocal(ChunkGenerateContext context,org.powernukkitx.level.generator.NativeTerrainAccess access){
++        var chunk=context.getChunk();var level=context.getLevel();var generator=context.getGenerator();
++        int cx=chunk.getX(),cz=chunk.getZ();
++        for(var p:plans(level,generator,access,cx,cz)){
++            var templateBlocks=new BlockManager(level);
++            placeInLevel(templateBlocks,p.ox,p.oz,p.template,p.y);
++            var target=new BlockManager(level);
++            for(var block:templateBlocks.getBlocks()){
++                int x=block.getFloorX(),y=block.getFloorY(),z=block.getFloorZ();
++                if(block.getChunkX()!=cx||block.getChunkZ()!=cz||block instanceof BlockAir||block instanceof BlockStructureBlock)continue;
++                target.setBlockStateAt(x,y,z,block.getBlockState());
++                // Both layers are queued target-locally; no cross-chunk live water writes.
++                if(y<SEA_LEVEL)target.setBlockStateAt(x,y,z,1,block.getWaterloggingLevel()>0
++                        ?BlockWater.PROPERTIES.getDefaultState():BlockAir.STATE);
++                if(block instanceof BlockChest chest){
++                    long lootSeed=level.getSeed()^Level.chunkHash(p.ox,p.oz)
++                            ^ (long)x*0x9e3779b97f4a7c15L ^ (long)y*0xbf58476d1ce4e5b9L ^ (long)z*0x94d049bb133111ebL;
++                    target.addHook(()->{
++                        // A retry never rerolls an existing actor.
++                        if(chest.getBlockEntity()!=null)return;
++                        var rng=new org.powernukkitx.utils.random.Xoroshiro128(lootSeed);
++                        RandomizableContainer container=switch(rng.nextInt(6)){case 0->MAP;case 1,2->TREASURE;default->SUPPLY;};
++                        container.create(chest.getOrCreateBlockEntity().getInventory(),rng);
++                    });
++                }
++            }
++            StructureAabbVolumes.addDynamic(chunk,"minecraft:shipwreck",java.util.List.of(p.bounds()));
++            queueObject(chunk,target);
++        }
++    }
++
+     private static boolean isReplaceableSurface(IChunk chunk, int x, int y, int z, BlockState state) {
+         if (BlockID.SNOW_LAYER.equals(state.getIdentifier())) {
+             return state.getPropertyValue(HEIGHT) < HEIGHT.getMax() && chunk.getBlockState(x, y, z, 1).equals(BlockAir.STATE);
+--- a/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.java
++++ b/src/main/java/org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.java
+@@ -36,6 +36,7 @@
+         collect(p,"minecraft:mineshaft",MineshaftPopulator.protectedPieceBounds(level,generator,cx,cz));
+         collect(p,"minecraft:stronghold",StrongholdPopulator.protectedPieceBounds(level,generator,cx,cz));
+         collect(p,"minecraft:monument",OceanMonumentPopulator.protectedPieceBounds(level,generator,cx,cz));
++        collect(p,"minecraft:shipwreck",ShipwreckPopulator.protectedPieceBounds(level,generator,cx,cz));
+         return new Target(p);
+     }
+     public static Target forChunk(Level level,Generator generator,int cx,int cz){
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
+@@ -63,7 +63,7 @@
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate {
++public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate, org.powernukkitx.level.generator.NativeTerrainAccess {
+     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TerraGenerator.class);
+     private final BiomeProvider biomeProvider;
+     private final ConfigPack configPack;
+@@ -608,6 +608,8 @@
+                 });
+             }
+             chunkGenerator.generateChunkData(new PNXProtoChunk(chunk),worldProperties,biomeProvider,chunkX,chunkZ);
++            // Native populators require a valid one-above-surface heightmap before their stage.
++            chunk.recalculateHeightMap();
+             if (usesImmutableBaseTerrain() && (diagnosticStableTerrain || Boolean.getBoolean("pnxterra.testOnly.verifyImmutableBaseNative")) && ((chunkX==0 && (chunkZ==0 || chunkZ==-1)) || (chunkX==-1 && chunkZ==0))) {
+                 // Compare native output on *both* layers before biome/structure/population writes,
+                 // using a small bounded set of columns/chunks incl negative positions and deep caves.
+@@ -776,6 +778,16 @@
+     }
+     /** Only explicit receipt-bound new-world policy or isolated diagnostic. It
+      * reconstructs the immutable native terrain, never reads a mutable Level. */
++    @Override public org.powernukkitx.level.generator.NativeTerrainAccess.Terrain nativeTerrainForPlacement(int cx,int cz){
++        BaseTerrain terrain=immutableBaseTerrainForPlacement(cx,cz);
++        return new org.powernukkitx.level.generator.NativeTerrainAccess.Terrain(){
++            public int minY(){return dimensionData.getMinHeight();}
++            public int maxY(){return dimensionData.getMaxHeight();}
++            public BlockState get(int x,int y,int z,int layer){return terrain.get(x,y,z,layer);}
++            public int biome(int x,int y,int z){return (Integer)biomeProvider.getBiome(cx*16+x,y,cz*16+z,level.getSeed()).getPlatformBiome().getHandle();}
++        };
++    }
++
+     public BaseTerrain immutableBaseTerrainForPlacement(int cx,int cz){
+         if(!usesImmutableBaseTerrain())throw new IllegalStateException("Immutable terrain policy not enabled");
+         if(productionImmutableBase&&journalRuntime==null)throw new IllegalStateException("Immutable terrain read before verified WAL policy open");
