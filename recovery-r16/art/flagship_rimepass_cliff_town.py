@@ -2,6 +2,7 @@
 Author geometry only. Terrain conformity, frequency and player acceptance remain open.
 """
 from architecture import *
+from architecture_study03 import supported_stair
 from architecture_study08 import supported_spiral
 ROOT="fantasy_rimepass_cliff_town"
 CHESTS={
@@ -388,9 +389,14 @@ def rimepass_cliff_town():
                 v.box(x+dx,y,z+dz,x+dx,y+2,z+dz,ICE)
                 v.box(x+dx-1,y-1,z+dz-1,x+dx+1,y-1,z+dz+1,IVORY)
         v.column(x,z,base+21,base+26,COPPER if x>0 else WOOD);v.set(x,base+27,z,LIGHT)
+    # A true upper civic records room with accessible stair and balcony.
+    v.box(-45,29,-2,-36,29,2,WOOD)
+    v.box(-45,30,-2,-36,33,2,AIR)
+    supported_stair(v,-45,-1,-37,-1,24,29,3,CUT)
+    v.box(-42,30,2,-39,30,2,WOOD);v.set(-40,31,2,BOOK)
     for name,x,y,z in [('Valley entrance',0,1,38),('Valley road',0,1,0),('West lower staircase',-15,1,32),('East lower staircase',15,1,32),('West lower market',-30,13,0),('East lower market',30,13,0),('Viaduct summit',0,13,0),('West weaver house',-40,13,20),('East market ward',40,13,-14),('West upper stair',-20,13,-1),('East upper stair',20,13,-1),('High viaduct',0,25,14),('West upper watchhouse',-39,25,-15),('East upper shrine',30,25,12),('Secret descent',0,1,30),('Crypt altar',0,-5,17),('Council hall',36,25,-13)]:
         v.goal(name,x,y,z)
-    v.goal('valley footbridge south',8,2,-22);v.goal('valley footbridge north',8,2,22);v.goal('western civic gallery',-40,25,2);v.goal('west cliff overlook',-51,25,-10);v.goal('east cliff overlook',51,25,15)
+    v.goal('valley footbridge south',8,2,-22);v.goal('valley footbridge north',8,2,22);v.goal('western civic gallery',-40,25,2);v.goal('west cliff overlook',-51,25,-10);v.goal('east cliff overlook',51,25,15);v.goal('western civic records loft',-37,30,-1)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
