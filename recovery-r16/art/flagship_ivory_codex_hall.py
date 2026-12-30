@@ -82,5 +82,45 @@ def ivory_codex_hall():
     supported_stair(v,-14,18,-14,0,0,14,3,IVORY)
     v.box(-13,14,-2,-10,14,2,CUT);v.box(-13,15,-2,-10,18,2,AIR)
     v.goal('codex main entrance',0,1,34);v.goal('calligraphy reading room',-26,1,-4);v.goal('cartography reading room',26,1,-4);v.goal('upper reading bridge',0,15,2);v.goal('forbidden vault',0,-7,-11)
+    # Separate raised reading galleries inside both page volumes, filled
+    # with themed furniture and stacks. A central bridge still joins the wings.
+    for side in (-1,1):
+        cx=side*31
+        v.box(cx-13,10,-19,cx+13,10,19,CUT)
+        v.box(cx-12,11,-18,cx+12,16,18,AIR)
+        for z in (-16,-10,-4,4,10,16):
+            outer=cx+side*10
+            v.box(outer-1,11,z-1,outer+1,15,z+1,BOOK)
+            v.set(outer,16,z,LANTERN)
+            inner=cx-side*5
+            v.box(inner-2,11,z-1,inner+2,11,z+1,WOOD)
+            v.box(inner-2,11,z+3,inner+2,11,z+3,WOOD)
+            v.box(inner-2,12,z+3,inner+2,12,z+3,LOG)
+            v.set(inner,12,z,BOOK if side<0 else AMETHYST)
+        for z in (-18,18):
+            for x in (cx-9,cx,cx+9):pillar(v,x,z,11,16,COLUMN,TEAL)
+        mosaic(v,cx,0,10,4,CUT,PURPLE)
+        supported_stair(v,cx-8,17,cx-8,4,0,10,3,CUT)
+        v.goal('calligraphy illuminated folios loft' if side<0 else 'cartography globe hall loft',cx,11,1)
+    # Central bridge to elevated auxiliary gallery, exact sloping approach.
+    supported_stair(v,18,8,24,8,14,10,3,CUT)
+    v.box(23,10,7,26,10,9,CUT);v.box(23,11,7,26,13,9,AIR)
+    v.goal('east reading bridge lower landing',23,11,8)
+    # Large framed tracery inset on all four book cover faces, not a row
+    # of identical flat color stripes. Each corner has projecting stone ribs.
+    for side in (-1,1):
+        for z in (-18,-9,0,9,18):
+            x=side*46
+            for y in (5,12):
+                v.box(x+side,y-1,z-3,x+side*3,y-1,z+3,COPPER)
+                for dz in (-3,3):pillar(v,x+side*2,z+dz,y,y+4,COLUMN,TEAL)
+                v.box(x+side*2,y+5,z-2,x+side*3,y+5,z+2,CUT)
+                v.set(x+side*3,y+6,z,GOLD)
+        for z in (-23,23):
+            zz=1 if z>0 else -1
+            for x in range(side*25-16,side*25+17,8):
+                for dx in (-3,3):pillar(v,x+dx,z+zz,2,14,COLUMN,GOLD)
+                arch(v,x,3,z+zz*2,3,10,1,IVORY,TEAL)
+                v.box(x-4,13,z+zz*2,x+4,14,z+zz*2,CUT)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
