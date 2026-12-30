@@ -74,6 +74,10 @@ def main(output: Path | None = None):
             "water_faces_open": geometry["exposed_below_or_horizontal_water_faces"],
             "voxel_rows_sha256": hashlib.sha256(rendered.encode()).hexdigest(),
             "source_blob_sha1": git_blob_sha1(Path(importlib.import_module("flagship_" + key).__file__).read_bytes()),
+            "overlay_code_blob_sha1": composer.DETAILS_GIT_BLOB,
+            "prior_composer_blob_sha1": composer.PREVIOUS_COMPOSER_GIT_BLOB,
+            "source_profile_manifest_sha256": composer.previous.PROFILE_SHA256,
+            "author_loot_registry_sha256": composer.previous.REGISTRY_SHA256,
             "acceptance_scope": "synthetic author geometry only; no Terra/native/site/client acceptance",
         }
         result[key] = record
@@ -82,7 +86,6 @@ def main(output: Path | None = None):
             (folder/(key+".tsv")).write_text(rendered, encoding="utf-8")
             render(v, folder/(key+".png"))
             render(v, folder/(key+"-opposite.png"), angle=2)
-            cut=v.copy() if hasattr(v, "copy") else None
             (folder/"metrics.json").write_text(json.dumps(record, indent=2)+"\n", encoding="utf-8")
         print("PASS22_AUTHOR_GEOMETRY", key, record["dimensions"], record["occupied_nonair"], record["route_goals_reachable"], record["voxel_rows_sha256"])
     if output is not None:
