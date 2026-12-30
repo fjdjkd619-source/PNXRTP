@@ -3048,7 +3048,7 @@
     {
       "profileId": "seven_sluices_hydraulic_citadel",
       "sourcePath": "recovery-r16/art/flagship_seven_sluices_hydraulic_citadel.py",
-      "gitBlobSha1": "66e47c9dbacf03c97bf301eae303471b9782adf1",
+      "gitBlobSha1": "92936746147da3edb500dd84331f09b1d9f94e57",
       "featureRootId": "fantasy_seven_sluices_hydraulic_citadel",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/seven_sluices_hydraulic_citadel.v1.authoring.json",
@@ -3057,14 +3057,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=731; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=61",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=135x66x54; explicit_cells=108917; occupied_nonair=83098",
+          "water_cells=731; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=74",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=135x66x54; explicit_cells=109459; occupied_nonair=81745",
           "occupied_bounds=[-67,-9,-25,67,56,28]",
-          "two exact repeated row SHA256 cb9188980b9f60fbd759d9d2bc25462c48d394c90538c33bb97c94471743df81",
+          "two exact repeated row SHA256 8bbfcf46aa3f511b5f3af5a42721ed955c63a7a1769ad4df10003785f814f209",
           "negative disconnected rejected",
-          "Monumental masonry dam nestled in two irregular canyon shoulders; seven separately contained gate chambers and catch pools, carved piers, four crowned towers, graded crown access, two professional workshops, buried blueprint archive. Static hydraulic sculpture, no functioning flow/control claim. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Accessible inspection gallery above arch crowns, separate lockmaster and surveyor lofts, masonry framing and contained water. Static hydraulic architecture only.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3185,7 +3188,7 @@
     {
       "profileId": "mariners_gable_canal_exchange",
       "sourcePath": "recovery-r16/art/flagship_mariners_gable_canal_exchange.py",
-      "gitBlobSha1": "ab3ef576ade6686f26ec654d68c48b0527a9c2b1",
+      "gitBlobSha1": "da10e3ca580deb24aa109455261a2a225addf83e",
       "featureRootId": "fantasy_mariners_gable_canal_exchange",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mariners_gable_canal_exchange.v1.authoring.json",
@@ -3194,14 +3197,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=1035; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=82",
-          "route_goals=20/20 walkable and reachable",
-          "dimensions=87x48x89; explicit_cells=89434; occupied_nonair=54002",
+          "water_cells=1035; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=200",
+          "route_goals=24/24 walkable and reachable",
+          "dimensions=87x48x89; explicit_cells=96363; occupied_nonair=57226",
           "occupied_bounds=[-43,-9,-44,43,38,44]",
-          "two exact repeated row SHA256 ee1d6d9248d6636ce1c57080762873b115cfb015813d05b3e026bb10d0b4cd05",
+          "two exact repeated row SHA256 72224348d9e3ea39f04c5c9cc324cdc8250afbfb6fddd1d98f1d2a6a591ef438",
           "negative disconnected rejected",
-          "Six merchant rowhouses with varied gables, timber rear facades and reachable upper lofts, continuous lined canal with two graded bridges, decorated quays, static dock cranes, civic council building and buried dry charter archive. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Two distinct rear trading houses with varied roof forms, real ground workshops and lofts, connected to the existing canal quays.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3294,7 +3300,7 @@
     {
       "profileId": "obsidian_scorpion_bastion",
       "sourcePath": "recovery-r16/art/flagship_obsidian_scorpion_bastion.py",
-      "gitBlobSha1": "c0d4c7ee565950d278126407f1228a732cdb0200",
+      "gitBlobSha1": "9cadd351506be8681df7c9f958a87dc76a16563d",
       "featureRootId": "fantasy_obsidian_scorpion_bastion",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/obsidian_scorpion_bastion.v1.authoring.json",
@@ -3303,14 +3309,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=16",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=97x90x87; explicit_cells=95622; occupied_nonair=74042",
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=97x90x87; explicit_cells=96486; occupied_nonair=74879",
           "occupied_bounds=[-48,-21,-43,48,68,43]",
-          "two exact repeated row SHA256 103e32423b58a15f574ba915277f6d99f6e5a119643d4376c35c87360e23aa21",
+          "two exact repeated row SHA256 89431ac1f7cc678bce18bdb7283ed022c83aae75ad81de0c75698eeb8e62403d",
           "negative disconnected rejected",
-          "Ancient dark scorpion-shaped fortress with articulated legs and split claws, towering curled segmented stinger, contrasted shell ribs, accessible flank armory and sentry wings, two guard towers, elevated watch archive and two underground intelligence levels. Static sculpture, no functioning weapon or combat claim. Exterior and section inspected."
+          "Fortified flank lofts with recessed stained glass and a hidden memorial chapel; sculpted scorpion retained.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern,light_blue_stained_glass; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
