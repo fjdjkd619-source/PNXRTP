@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'serpentcoil_canal_citadel':('serpentcoil_canal_citadel',[83,67,89],85260,54862,9,320,'c3238932fe1d3a8fba14606a07710e69333722ea','99874b7297eec4e4dface1a5a2f13b91f2d1de67147b34775f179e28c6574ebf'),
+    'serpentcoil_canal_citadel':('serpentcoil_canal_citadel',[83,67,90],87775,57018,11,320,'e7e74daf923bf49368a93c80ffe98ff4982d524a','ef8b6e62a13d7b78c1025d3f6f36da13bd30a2b01db7c7c16081c1eec48fac5a'),
     'heliodor_lantern_citadel':('heliodor_lantern_citadel',[78,86,86],95973,59593,13,0,'7bdaac937dd25187ceb3fb240c2463b7eeef8af2','8ffdd3f4355b73daab043f8291734004810c72677a28ac8577c4c5af842af591'),
 }
 
