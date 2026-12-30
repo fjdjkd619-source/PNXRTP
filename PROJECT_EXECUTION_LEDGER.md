@@ -1165,3 +1165,6 @@ Same exact passing native117 kit directory resumes via packaged starter and read
 
 ### Stage148 — ordinary 117 actual baseline and redundant derived fsync removal candidate
 Unmarked ordinary baseline 0/5 at 420s (581 anchors; 585 graceful, independently CRC valid WAL). Rebuildable live WAL-derived index atomic CRC publication without redundant shard fsync under exclusive WAL lock, authoritative force and recovery barrier retained. Actual SIGKILL and corrupted/deleted derived reconstruction64/64+ACK unchanged WAL; ten existing contracts passed, final two controls repeated. Matched new ordinary full runtime pending; no invented performance gain.
+
+### Stage149 — actual ordinary unmarked strict117 functional pass
+Baseline ordinary 0/5 in420s improved by WAL-owned rebuildable index to actual1365 anchors322815 placements,5/5 durable370s persistence/386s from start, strict stopped raw6567 exact,0 diagnostics/child0, HWM2203496KiB. No stable/native receipt diagnostic; explicit cloud heap-only cgroup admission. Normal mutable vs immutable separate policy two differing hashes; same-policy repeat and cold pending. New actual crash reconstruction added to CI.
