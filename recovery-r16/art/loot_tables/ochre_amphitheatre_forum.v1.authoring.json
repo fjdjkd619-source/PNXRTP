@@ -1,0 +1,424 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_ochre_amphitheatre_forum",
+    "name": "Ochre Amphitheatre Trading Forum",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "ochre_amphitheatre_forum:spice",
+      "version": 1,
+      "chest": {
+        "name": "Forum spice traders",
+        "pos": [
+          -24,
+          1,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "ochre_amphitheatre_forum-spice-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 7000,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-spice-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-spice-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Spice Merchant Ledger",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ochre_amphitheatre_forum:spice:v1",
+        "Entries": [
+          {
+            "Id": "ochre_amphitheatre_forum-spice-emerald",
+            "Slot": 4,
+            "Chance": 7000,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-spice-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-spice-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Spice Merchant Ledger"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ochre_amphitheatre_forum:potters",
+      "version": 1,
+      "chest": {
+        "name": "Forum potters guild",
+        "pos": [
+          24,
+          1,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "ochre_amphitheatre_forum-potters-clay_ball",
+          "item": "minecraft:clay_ball",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-potters-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-potters-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ochre_amphitheatre_forum:potters:v1",
+        "Entries": [
+          {
+            "Id": "ochre_amphitheatre_forum-potters-clay_ball",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:clay_ball",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-potters-copper_ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-potters-emerald",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ochre_amphitheatre_forum:council",
+      "version": 1,
+      "chest": {
+        "name": "Forum council balcony",
+        "pos": [
+          0,
+          12,
+          -21
+        ]
+      },
+      "entries": [
+        {
+          "id": "ochre_amphitheatre_forum-council-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-council-paper",
+          "item": "minecraft:paper",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Forum Charter",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ochre_amphitheatre_forum:council:v1",
+        "Entries": [
+          {
+            "Id": "ochre_amphitheatre_forum-council-gold_ingot",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-council-paper",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-council-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Forum Charter"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ochre_amphitheatre_forum:archive",
+      "version": 1,
+      "chest": {
+        "name": "Forum buried legal archive",
+        "pos": [
+          0,
+          -7,
+          -13
+        ]
+      },
+      "entries": [
+        {
+          "id": "ochre_amphitheatre_forum-archive-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-archive-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "ochre_amphitheatre_forum-archive-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Forgotten Judgments",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "ochre_amphitheatre_forum:archive:v1",
+        "Entries": [
+          {
+            "Id": "ochre_amphitheatre_forum-archive-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-archive-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "ochre_amphitheatre_forum-archive-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Forgotten Judgments"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
