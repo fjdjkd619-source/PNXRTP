@@ -87,5 +87,64 @@ def violet_geode_mountain_academy():
     for cx in(-27,27):v.box(cx-4,0,8,cx+4,0,20,CUT);v.box(cx-4,1,8,cx+4,7,20,AIR)
     for side in (-1,1):v.box(side*17-2,0,18,side*17+2,0,25,CUT)
     v.goal('academy road',0,1,30);v.goal('lapidary classroom',-26,1,-4);v.goal('cartography classroom',26,1,-4);v.goal('faculty gallery',0,15,-15);v.goal('secret crystal vault',0,-7,-11)
+    # Two inhabited upper cliff guilds, cut into the violet mountain.
+    # Their whole load-bearing benches and connecting sky galleries
+    # are explicit. West lapidary hall and east geomancy observatory
+    # have deliberately different silhouettes and furnishings.
+    v.box(-39,12,-16,-15,14,2,SLATE)
+    v.box(-37,15,-14,-18,25,0,AIR)
+    v.box(-38,14,-15,-17,14,1,CUT)
+    v.box(-38,15,1,-17,24,2,CUT)
+    for x in (-34,-28,-22):
+        pillar(v,x,2,15,24,COLUMN,AMETHYST)
+        v.box(x-1,18,3,x+1,22,3,PURPLE)
+        v.box(x-2,17,3,x+2,17,4,IVORY)
+        v.box(x-2,23,3,x+2,24,4,CUT)
+    for x in range(-39,-15):
+        y=25+round(7*(1-abs(x+27)/12))
+        v.box(x,y-2,0,x,y,3,SLATE)
+        if x%4==0:v.box(x,y+1,1,x,y+1,3,AMETHYST)
+    v.box(-35,15,-12,-30,15,-10,WOOD);v.set(-32,16,-11,AMETHYST)
+    v.box(-35,15,-3,-33,19,-2,BOOK)
+    v.box(-23,15,-12,-20,16,-10,CUT);v.set(-21,17,-11,GOLD)
+    v.box(-21,14,-8,-11,14,-5,CUT);v.box(-21,15,-8,-11,17,-5,AIR)
+    # The east school has a curved projecting glazed observatory, with
+    # radial supports and a visible mineral analysis table.
+    v.box(15,12,-17,39,14,3,SLATE)
+    v.octagon(28,-6,14,14,10,CUT)
+    v.octagon(28,-6,15,25,10,IVORY,8)
+    v.octagon(28,-6,15,24,8,AIR)
+    v.box(17,15,-9,20,19,-4,AIR)
+    for x,z in circle_points(28,-6,10)[::4]:
+        pillar(v,x,z,15,25,COLUMN,TEAL)
+        v.box(x,18,z,x,22,z,CYAN)
+        v.box(x-1,17,z-1,x+1,17,z+1,CUT)
+        v.box(x-1,23,z-1,x+1,24,z+1,AMETHYST)
+    for y in range(26,39):
+        r=max(1,10-(y-26)//2);v.octagon(28,-6,y-1,y,r,AMETHYST,max(0,r-2))
+    finial(v,28,-6,39,GOLD)
+    v.box(25,15,-11,31,15,-9,WOOD);v.set(28,16,-10,LIGHT)
+    v.box(31,15,-4,33,18,-2,BOOK)
+    v.box(13,14,-8,22,14,-5,CUT);v.box(13,15,-8,22,17,-5,AIR)
+    # Higher faculty floor inside central crystalline mountain, reachable
+    # by its own stair and actual space behind a high facade window.
+    v.box(-12,25,-20,12,25,3,SLATE);v.box(-11,26,-19,11,34,2,AIR)
+    for x in (-10,10):
+        for z in (-18,-8,1):pillar(v,x,z,26,34,COLUMN,AMETHYST)
+    for x in (-7,0,7):
+        v.box(x-1,29,3,x+1,32,4,PURPLE)
+        v.box(x-2,28,4,x+2,28,5,IVORY)
+        v.box(x-2,33,4,x+2,34,5,CUT)
+    v.box(-10,26,-15,-8,30,-12,BOOK);v.box(7,26,-15,10,26,-12,WOOD);v.set(8,27,-13,AMETHYST)
+    supported_stair(v,7,3,7,-8,14,25,3,CUT)
+    v.box(6,25,-9,8,25,-8,CUT);v.box(6,26,-9,8,28,-8,AIR)
+    supported_stair(v,7,3,7,-8,14,25,3,CUT)
+    for x in (-7,0,7):v.box(x,25,3,x,28,3,COLUMN)
+    supported_stair(v,-12,7,-12,-12,0,14,3,IVORY)
+    v.box(-13,14,-13,-11,14,-12,CUT);v.box(-13,15,-13,-11,17,-12,AIR)
+    supported_stair(v,-12,7,-12,-12,0,14,3,IVORY)
+    v.goal('West upper lapidary workshop',-27,15,-6)
+    v.goal('East upper geomancy observatory',28,15,-6)
+    v.goal('High faculty crystal lecture chamber',0,26,-5)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
