@@ -1,0 +1,18 @@
+=== geometry.log ===
+NATIVE_AUTHORED_GEOMETRY_PASS roots=151 exactReads=31280468 exactWrites=15124486 exactActorIntents=708 rejectedSites=151
+=== loot.log ===
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=151 tables=654 entries=1970 instances=41856 variableTables=654 stacks=67662 exact20SwordEntries=16 exact20SwordSelections=226
+=== sixty-base.log ===
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+=== natural-site-panel.log ===
+NATIVE_AUTHOR_SITE_PANEL_COMPLETE roots=58 accepted=5 eligible=319 attempted=505 baseChunks=1784 no distributor/world/client
+=== distinctness.log ===
+=== registry.log ===
+ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=151 naturalRoutes=58 labOnly=93 historicalRouted=169 previousBiomeWitnesses=30+30 reach=256 stages=13 no placement/client
+=== addon-compiler.log ===
+=== AuthorNativePreflightContracts.log ===
+AUTHOR_NATIVE_PREFLIGHT_CONTRACT_PASS scripts=151 exactGuardCuboids=326439 exactReads=16155982 inputChars=38797165 outputChars=1713335 nativeCases=28 refused=5
+=== AuthorGuardCompactorContracts.log ===
+AUTHOR_GUARD_COMPACTOR_CONTRACT_PASS scripts=151 exactGuards=160642 originalChars=392196934 compactChars=108311476 nativeCases=12 refused=5
+=== AuthorCuboidCompactorContracts.log ===
+AUTHOR_CUBOID_COMPACTOR_CONTRACT_PASS scripts=151 exactCuboids=885134 exactCells=15123778 actorLinesUnchanged=2688 inputChars=108311476 outputChars=38797165 nativeCases=8 refused=5
