@@ -110,7 +110,58 @@ def starvine_hanging_vineyard():
     supported_stair(v,0,20,0,4,8,24,3,WOOD)
     v.box(-1,24,3,1,24,5,WOOD);v.box(-1,25,3,1,28,5,AIR)
     supported_stair(v,0,20,0,4,8,24,3,WOOD)
+    # Dedicated viticulture terraces around distinct islands: real
+    # walkable paths, trellis canopies and cultivated beds, not identical
+    # hut silhouettes. Each outward garden has a grounded stone corbel.
+    for cx,cy,cz,side in ((-31,0,-13,-1),(31,12,-13,1)):
+        v.box(cx-8,cy-2,cz-5,cx+8,cy,cz+4,ANDESITE)
+        v.box(cx-7,cy,cz-4,cx+7,cy,cz+4,WOOD)
+        for x in (cx-6,cx+6):
+            v.line((x,cy-5,cz+5),(x,cy-1,cz-4),STONE,2)
+            v.box(x-1,cy+1,cz-3,x+1,cy+1,cz+2,GARDEN)
+            for z in range(cz-3,cz+3,2):
+                v.column(x,z,cy+2,cy+4,LOG)
+                v.box(x-1,cy+4,z-1,x+1,cy+4,z+1,vine)
+                v.set(x,cy+3,z,LEAF2)
+            v.box(x-1,cy+4,cz-4,x+1,cy+4,cz+4,WOOD)
+        v.box(cx-3,cy,cz-4,cx+3,cy,cz+6,WOOD)
+        v.box(cx-3,cy+1,cz-4,cx+3,cy+3,cz+6,AIR)
+        v.box(cx-3,cy+1,-8,cx+3,cy+4,-8,AIR)
+    # Western elevated wine tasting loft with a steep asymmetric
+    # timber roof and deep balcony, accessible from orchard lodge.
+    v.box(-43,6,6,-34,6,15,WOOD)
+    for x in (-42,-35):
+        for z in (7,14):
+            v.line((x,0,6),(x,5,z),LOG,1);pillar(v,x,z,7,13,LOG,IVORY)
+    v.box(-43,7,6,-34,13,15,bark);v.box(-42,7,7,-35,12,14,AIR)
+    v.box(-34,7,9,-33,10,12,AIR)
+    for z in (8,13):
+        v.box(-43,9,z-1,-43,11,z+1,glass);v.box(-44,8,z-1,-43,8,z+1,WOOD)
+    for x in range(-44,-32):
+        y=14+round(6*(1-abs(x+38.5)/6));v.box(x,y-2,5,x,y,16,purple if x%3 else timber)
+    v.box(-41,7,13,-37,7,14,WOOD);v.set(-39,8,14,LANTERN)
+    v.box(-36,7,7,-35,9,8,BOOK)
+    supported_stair(v,-33,17,-33,11,0,6,1,WOOD)
+    v.box(-35,6,10,-33,6,12,WOOD);v.box(-35,7,10,-33,9,12,AIR)
+    v.box(-33,0,10,-31,0,17,WOOD);v.box(-33,1,15,-31,3,17,AIR)
+    supported_stair(v,-33,17,-33,11,0,6,1,WOOD)
+    # Eastern terrace press: open stone arches with visible press beam,
+    # barrels and an irregular canopy, distinct from enclosed tasting loft.
+    v.box(37,12,8,45,12,17,WOOD);v.box(37,10,8,45,11,17,STONE)
+    for x in (38,44):
+        for z in (9,16):pillar(v,x,z,13,20,LOG,IVORY)
+    for z in (9,16):arch(v,41,13,z,3,7,2,IVORY,purple)
+    v.box(37,21,8,45,21,17,timber)
+    for x in range(36,47):
+        yy=22+round(4*(1-abs(x-41)/5));v.box(x,yy-1,7,x,yy,18,purple)
+    v.column(43,14,13,19,LOG);v.box(39,18,14,43,19,14,LOG)
+    v.box(42,13,13,44,13,15,WOOD);v.set(43,14,13,COPPER)
+    v.box(36,12,9,41,12,12,WOOD);v.box(36,13,9,41,15,12,AIR)
     v.goal('central island court',0,9,20);v.goal('west orchard lodging',-31,1,4);v.goal('east merchant lodge',31,13,4);v.goal('central vintner hall',0,9,1);v.goal('upper wind ledger',0,25,0);v.goal('west root cellar',-30,-7,5)
+    v.goal('west vineyard lower trellis',-31,1,-14)
+    v.goal('east vineyard lower trellis',31,13,-14)
+    v.goal('west wine tasting loft',-39,7,11)
+    v.goal('east open cider press',41,13,12)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,WOOD);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
