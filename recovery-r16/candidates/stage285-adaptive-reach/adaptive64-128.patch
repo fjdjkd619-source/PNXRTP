@@ -1,0 +1,344 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/PNXPlatform.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/PNXPlatform.java
+@@ -185,6 +185,22 @@
+         verifiedPack = new VerifiedPack(pack, before.orElseThrow());
+     }
+ 
++    int dependencyReach(ConfigPack pack, boolean immutableBase) {
++        // Candidate only: exact loaded input binding precedes selection; immutable
++        // new-world runtime receipt revalidates the same identity before journal open.
++        if (immutableBase) {
++            var witness = verifiedGenerationInputs;
++            if (witness == null || witness.pack() != pack)
++                throw new IllegalStateException("Candidate requires independently verified immutable generation inputs");
++            if ("08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(witness.evidence().packSha256())) {
++                if (!org.powernukkitx.terra.crosschunk.bounds.P121ReachCertificate.certifiedP121(witness.evidence(), pack.getStages()))
++                    throw new IllegalStateException("Exact P121 reach candidate proof refused");
++                return 128;
++            }
++        }
++        return dependencyReach(pack);
++    }
++
+     int dependencyReach(ConfigPack pack) {
+         var selection = verifiedPack;
+         return PinnedPackReach.forPack(selection != null && selection.pack() == pack ? selection.snapshot() : null);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
+@@ -46,7 +46,7 @@
+ import com.dfsek.terra.api.world.chunk.generation.ChunkGenerator;
+ import com.dfsek.terra.api.world.chunk.generation.util.GeneratorWrapper;
+ import com.dfsek.terra.api.world.info.WorldProperties;
+-import lombok.extern.slf4j.Slf4j;
++
+ import org.powernukkitx.utils.random.NukkitRandom;
+ 
+ import java.io.IOException;
+@@ -63,11 +63,12 @@
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-@Slf4j
+ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate {
++    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TerraGenerator.class);
+     private final BiomeProvider biomeProvider;
+     private final ConfigPack configPack;
+     private final int dependencyReach;
++    private final org.powernukkitx.terra.crosschunk.bounds.P121AdaptiveReach adaptiveReach;
+     private final WorldProperties worldProperties;
+     private final ChunkGenerator chunkGenerator;
+     private final String packName;
+@@ -142,7 +143,8 @@
+         this.configPack = createConfigPack(this.packName);
+         this.chunkGenerator = createGenerator(this.configPack);
+         this.biomeProvider = this.configPack.getBiomeProvider();
+-        this.dependencyReach = PNXPlatform.getInstance().dependencyReach(configPack);
++        this.dependencyReach = PNXPlatform.getInstance().dependencyReach(configPack, productionImmutableBase);
++        this.adaptiveReach = productionImmutableBase && dependencyReach==128 ? org.powernukkitx.terra.crosschunk.bounds.P121AdaptiveReach.create(configPack) : null;
+         log.info("[PNX-Terra] ConfigPack ready: id={} generationStages={} dependencyReach={}",
+                 this.packName, this.configPack.getStages().size(), dependencyReach);
+         this.worldProperties = new WorldProperties() {
+@@ -267,6 +269,14 @@
+ 
+     public ConfigPack getConfigPack() { return configPack; }
+     public int dependencyReach() { return dependencyReach; }
++    public boolean hasAdaptiveReach(){return adaptiveReach!=null;}
++    public int generationReachForTarget(Level current,ChunkPos target){
++        return adaptiveReach==null?dependencyReach:adaptiveReach.reach(current.getSeed(),target.x(),target.z());
++    }
++    public void verifyAdaptiveTarget(Level current,ChunkPos anchor,int tx,int tz){
++        if(adaptiveReach!=null)adaptiveReach.verifyTarget(current.getSeed(),anchor,tx,tz);
++    }
++
+ 
+     private synchronized PnxGenerationJournalRuntime getJournalRuntime(Level currentLevel) {
+         String expectedWorldKey = currentLevel.getName() + "|" + currentLevel.getSeed() + "|dimension=" + dimensionData.getDimensionId();
+@@ -648,7 +658,7 @@
+             ChunkPos target = new ChunkPos(context.getChunk().getX(), context.getChunk().getZ());
+             log.info("[PNX-Terra] Cross-chunk apply waiting chunk={}", target);
+             PnxGenerationJournalRuntime runtime = getJournalRuntime(context.getLevel());
+-            return runtime.registerTarget(target, dependencyReach, true)
++            return runtime.registerTarget(target, generationReachForTarget(context.getLevel(),target), true)
+                     .thenCompose(ignored -> PnxCrossChunkFinalizer.projectTarget(runtime, context.getLevel(), context.getChunk()))
+                     .whenComplete((ignored, failure) -> {
+                         if (failure == null) log.info("[PNX-Terra] Cross-chunk apply ready chunk={}", target);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/delegate/PNXServerWorld.java
+@@ -59,8 +59,8 @@
+ import java.util.Objects;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-@lombok.extern.slf4j.Slf4j
+ public class PNXServerWorld implements ServerWorld, PlacementGuardHost {
++    private static final org.slf4j.Logger log=org.slf4j.LoggerFactory.getLogger(PNXServerWorld.class);
+ 
+     // Shared across short-lived world delegates. This counts loggable placements, not WAL records.
+     private static final AtomicLong COMMITTED_PLACEMENTS = new AtomicLong();
+@@ -92,6 +92,17 @@
+     }
+     /** Reject the entire root before staging any journal bytes or local writes.
+      * Preserve the five verified native piece plans; no live chunk read or actor deletion. */
++    /** Check every actual target before WAL staging; no pruned write is silently clipped. */
++    private void verifyAdaptiveTargets(PlacementTransaction tx,List<Block> writes){
++        if(!generatorWrapper.hasAdaptiveReach())return;
++        var anchor=new ChunkPos(tx.originX>>4,tx.originZ>>4);
++        var targets=new HashSet<ChunkPos>();
++        for(var b:writes)targets.add(ChunkPos.fromBlock(b.getFloorX(),b.getFloorZ()));
++        for(var i:tx.tiles.local.values())targets.add(ChunkPos.fromBlock(i.x(),i.z()));
++        for(var i:tx.physics)targets.add(ChunkPos.fromBlock(i.x(),i.z()));
++        for(var e:tx.entitySpawns){var pos=e.position();targets.add(ChunkPos.fromBlock((int)Math.floor(pos.getX()),(int)Math.floor(pos.getZ())));}
++        for(var t:targets)generatorWrapper.verifyAdaptiveTarget(level.getLevel(),anchor,t.x(),t.z());
++    }
+     private boolean overlapsProtectedNative(PlacementTransaction tx,List<Block> writes){
+         if(!protectsNativeStructures())return false;
+         lastNativeCollision=null;
+@@ -332,6 +343,7 @@
+                 }
+                 if (transaction.journalTicket != null) {
+                     var finalWrites = transaction.staged.getBlocks();
++                    verifyAdaptiveTargets(transaction,finalWrites);
+                     if(overlapsProtectedNative(transaction,finalWrites)){
+                         long refused=NATIVE_STRUCTURE_REFUSALS.incrementAndGet();
+                         if(refused==1||refused%1024==0)log.info("Native structure piece reservation refused Terra root count={} native={} feature={} structure={} origin=({}, {}, {})",
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.java
+@@ -0,0 +1,85 @@
++package org.powernukkitx.terra.crosschunk.bounds;
++
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.security.*;
++import java.util.HexFormat;
++
++/** Exact P121 candidate, isolated from the existing PinnedPackReach implementation. */
++public final class P121ReachCertificate {
++    private P121ReachCertificate() {}
++    /**
++     * Isolated candidate: exact P121 immutable read policy only. Caller binds the live
++     * ConfigPack and journal receipt; this checks current catalog rows and actual loaded
++     * stage classes, including positive divisor-of-16 resolutions. Legacy worlds never
++     * inherit this optimization. Stage278 independently reviewed all dynamic root closures.
++     */
++    public static boolean certifiedP121(
++            org.powernukkitx.terra.crosschunk.identity.LoadedGenerationInputs.Evidence e,
++            java.util.Collection<?> stages) {
++        if (e == null || stages.size() != 13
++                || !"08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(e.packSha256())
++                || !"2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e".equals(e.addonsSha256())
++                || !"c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0".equals(e.configSha256())
++                || !"archive-sha256:08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(OrigenBoundsCatalog.PACK_SOURCE)
++                || !"7ead8e928dab133f6a5c064f5d1f46e2573d784d169de610f6e06174fd1f8955".equals(rowsDigest()))
++            return false;
++        try {
++            Class<?> exact = null;
++            java.lang.reflect.Field resolution = null;
++            for (Object stage : stages) {
++                if (stage == null) return false;
++                Class<?> c = stage.getClass();
++                if (exact == null) {
++                    if (!"com.dfsek.terra.addons.generation.feature.FeatureGenerationStage".equals(c.getName())) return false;
++                    try (var in = c.getResourceAsStream("FeatureGenerationStage.class")) {
++                        if (in == null || !"4318412abb98d80f84b3139180b739dc64f6912824f1f34cc6821b502e5d1c96".equals(
++                                HexFormat.of().formatHex(sha256().digest(in.readAllBytes())))) return false;
++                    }
++                    resolution = c.getDeclaredField("resolution");
++                    if (!resolution.trySetAccessible()) return false;
++                    exact = c;
++                }
++                if (c != exact) return false;
++                int n = resolution.getInt(stage);
++                if (n <= 0 || 16 % n != 0) return false;
++            }
++            return true;
++        } catch (IOException | ReflectiveOperationException | RuntimeException unavailable) {
++            return false;
++        }
++    }
++
++    private static String rowsDigest() {
++        var md = sha256();
++        for (var entry : new java.util.TreeMap<>(OrigenBoundsCatalog.allProfiles()).entrySet()) {
++            var p = entry.getValue(); field(md, entry.getKey()); field(md, p.packId()); field(md, p.structureId());
++            for (var b : java.util.List.of(p.writeBounds(), p.readBounds())) {
++                for (int n : new int[]{b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()})
++                    field(md, Integer.toString(n));
++            }
++            for (int n : new int[]{p.maxBlockWrites(), p.maxBlockReads(), p.maxEntitySpawns(), p.transitiveDependencies().size()})
++                field(md, Integer.toString(n));
++            for (var dep : p.transitiveDependencies()) field(md, dep);
++            field(md, p.evidence());
++        }
++        return hex(md);
++    }
++
++    private static void field(MessageDigest digest, String value) {
++        digest.update(value.getBytes(StandardCharsets.UTF_8));
++        digest.update((byte) 0);
++    }
++
++    private static String hex(MessageDigest digest) {
++        return HexFormat.of().formatHex(digest.digest());
++    }
++
++    private static MessageDigest sha256() {
++        try {
++            return MessageDigest.getInstance("SHA-256");
++        } catch (NoSuchAlgorithmException impossible) {
++            throw new AssertionError(impossible);
++        }
++    }
++}
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121AdaptiveReach.java
+@@ -0,0 +1,131 @@
++package org.powernukkitx.terra.crosschunk.bounds;
++
++import com.dfsek.terra.api.config.ConfigPack;
++import com.dfsek.terra.api.structure.IdentifiedStructure;
++import com.dfsek.terra.api.structure.Structure;
++import com.dfsek.terra.api.structure.feature.Feature;
++import com.dfsek.terra.api.structure.feature.Distributor;
++import com.dfsek.terra.api.registry.key.StringIdentifiable;
++import com.dfsek.terra.api.properties.PropertyKey;
++import com.dfsek.terra.api.util.collection.ProbabilityCollection;
++import com.dfsek.terra.api.util.MathUtil;
++import org.powernukkitx.terra.crosschunk.journal.ChunkPos;
++import java.lang.reflect.Field;
++import java.security.MessageDigest;
++import java.util.*;
++
++/** Isolated exact-P121 candidate after P121ReachCertificate. Every potentially
++ * large root remains admitted according to its exact pure grid distributor.
++ * No biome, locator, structure selector or terrain result is assumed absent.
++ * Unknown/changed proof fails before constructing the policy. */
++public final class P121AdaptiveReach {
++    private static final String FEATURE="com.dfsek.terra.addons.feature.ConfiguredFeature";
++    private static final String GRID="com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor";
++    private static final int SHORT=64, LONG=128;
++    private static final int CACHE_CAP=4096;
++    private final List<Grid> grids;
++    private record Key(long seed,int x,int z){}
++    private final LinkedHashMap<Key,Integer> cache=new LinkedHashMap<>(256,.75f,true);
++    private P121AdaptiveReach(List<Grid> grids){this.grids=List.copyOf(grids);}
++    private static String id(Structure s) {
++        if(s instanceof IdentifiedStructure i) return i.getID();
++        if(s instanceof StringIdentifiable i) return i.getID();
++        return s.getClass().getName();
++    }
++    private static int horiz(Bounds3i b) {
++        return Math.max(Math.max(Math.abs(b.minX()),Math.abs(b.maxX())),Math.max(Math.abs(b.minZ()),Math.abs(b.maxZ())));
++    }
++    private static int radius(String f,Structure s) {
++        var key=id(s);var p=OrigenBoundsCatalog.resolveRuntimeProfile(f,key);
++        if (!p.evidence().contains("RUNTIME_BOUNDED_FALLBACK")) return horiz(p.writeBounds());
++        if (p==OrigenBoundsCatalog.boundedFallbackProfile()) throw new IllegalStateException("unknown P121 root "+f+"/"+key);
++        if (key.equalsIgnoreCase("fantasy_floating_island_giant")||p.structureId().equalsIgnoreCase("fantasy_floating_island_giant")) return 108;
++        if (key.equalsIgnoreCase("fantasy_elder_tree")||p.structureId().equalsIgnoreCase("fantasy_elder_tree")) return 28;
++        return 62; // Stage278: every other exact dynamic legacy root is covered.
++    }
++    private static boolean exactClass(Object x,String name,String sha) throws Exception {
++        if(!x.getClass().getName().equals(name))return false;
++        try(var in=x.getClass().getResourceAsStream(x.getClass().getSimpleName()+".class")){
++            return in!=null&&HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes())).equals(sha);
++        }
++    }
++    private static Field field(Class<?> c,String n)throws ReflectiveOperationException{
++        var f=c.getDeclaredField(n);if(!f.trySetAccessible())throw new IllegalStateException("inaccessible proof field "+n);return f;
++    }
++    @SuppressWarnings({"rawtypes","unchecked"})
++    public static P121AdaptiveReach create(ConfigPack pack) {
++        try {
++            var features=pack.getCheckedRegistry(Feature.class).entries();
++            var identities=Collections.newSetFromMap(new IdentityHashMap<Feature,Boolean>());
++            var grids=new ArrayList<Grid>();int leafChoices=0;
++            for(var f:features){
++                if(!exactClass(f,FEATURE,"6b784398f54410b5a58b9b96712a471f0092829e3f372ef11e6145bb8c9d1e3a"))throw new IllegalStateException("unknown feature implementation "+f.getID());
++                identities.add(f);
++                var collection=(ProbabilityCollection<?>)field(f.getClass(),"structures").get(f);
++                if(collection.getContents().isEmpty())throw new IllegalStateException("empty choices "+f.getID());
++                int max=0;
++                for(Object root:collection.getContents()){max=Math.max(max,radius(f.getID(),(Structure)root));leafChoices++;}
++                if(max>SHORT){
++                    var d=f.getDistributor();
++                    if(max>LONG||!exactClass(d,GRID,"8d4c58822c7dc65b7ed2cdda115998cf2dd1621775788f6e366631613ab17e0b"))throw new IllegalStateException("unproved long distributor "+f.getID());
++                    Class<?> c=d.getClass();int w=field(c,"width").getInt(d),cell=field(c,"cellWidth").getInt(d),salt=field(c,"salt").getInt(d);
++                    if(w<=0||cell<w)throw new IllegalStateException("invalid grid "+f.getID());
++                    grids.add(new Grid(w,cell,salt,max));
++                }
++            }
++            if(features.size()!=638||leafChoices!=842||grids.size()!=23)throw new IllegalStateException("exact native feature inventory drift");
++            // Cross-check actual provider's complete declared biome set and every
++            // stage list against exact registered Feature object identity.
++            int biomeCount=0,stageRefs=0;
++            for(var biome:pack.getBiomeProvider().getBiomes()){
++                biomeCount++;
++                for(var stage:pack.getStages()){
++                    var key=(PropertyKey)field(stage.getClass(),"biomeFeaturesKey").get(stage);
++                    Object props=biome.getContext().get(key);
++                    var map=(Map<?,?>)props.getClass().getMethod("getFeatures").invoke(props);
++                    Object value=map.get(stage);
++                    if(value==null)continue;
++                    if(!(value instanceof List<?> list))throw new IllegalStateException("unknown biome feature list");
++                    for(Object v:list){if(!(v instanceof Feature f)||!identities.contains(f))throw new IllegalStateException("non-registry stage feature");stageRefs++;}
++                }
++            }
++            if(biomeCount<60||stageRefs<60)throw new IllegalStateException("incomplete provider/stage witness");
++            System.out.printf("P121_ADAPTIVE_REACH_READY features=%d choices=%d longGrids=%d providerBiomes=%d stageRefs=%d%n",features.size(),leafChoices,grids.size(),biomeCount,stageRefs);
++            return new P121AdaptiveReach(grids);
++        }catch(Exception e){throw new IllegalStateException("P121 variable reach proof refused",e);}
++    }
++
++    /** Exact PaddedGrid bytecode: floorDiv, murmur(squash)^seed+salt,
++     * Random.nextInt(width) independently on each axis. Overflow never narrows. */
++    record Grid(int width,int cellWidth,int salt,int radius) {
++        boolean possible(long seed,long minX,long minZ,long maxX,long maxZ){
++            if(minX<Integer.MIN_VALUE||minZ<Integer.MIN_VALUE||maxX>Integer.MAX_VALUE||maxZ>Integer.MAX_VALUE)return true;
++            int x0=Math.floorDiv((int)minX,cellWidth),x1=Math.floorDiv((int)maxX,cellWidth);
++            int z0=Math.floorDiv((int)minZ,cellWidth),z1=Math.floorDiv((int)maxZ,cellWidth);
++            for(long x=x0;x<=x1;x++)for(long z=z0;z<=z1;z++){
++                long bx=x*cellWidth,bz=z*cellWidth;
++                if(bx<Integer.MIN_VALUE||bz<Integer.MIN_VALUE||bx+width-1>Integer.MAX_VALUE||bz+width-1>Integer.MAX_VALUE)return true;
++                var random=new Random((MathUtil.murmur64(MathUtil.squash((int)x,(int)z))^seed)+salt);
++                long ox=bx+random.nextInt(width),oz=bz+random.nextInt(width);
++                if(ox>=minX&&ox<=maxX&&oz>=minZ&&oz<=maxZ)return true;
++            }
++            return false;
++        }
++    }
++    int compute(long seed,int cx,int cz){
++        long x=(long)cx*16,z=(long)cz*16;
++        for(var g:grids){int r=g.radius;if(g.possible(seed,x-r,z-r,x+15+r,z+15+r))return LONG;}
++        return SHORT;
++    }
++    public synchronized int reach(long seed,int cx,int cz){
++        var k=new Key(seed,cx,cz);Integer hit=cache.get(k);if(hit!=null)return hit;
++        int value=compute(seed,cx,cz);cache.put(k,value);if(cache.size()>CACHE_CAP)cache.remove(cache.firstEntry().getKey());return value;
++    }
++    /** Pre-WAL defense: a source outside the exact target's selected envelope
++     * is a correctness violation, never clipped or accepted. */
++    public void verifyTarget(long seed,ChunkPos anchor,int tx,int tz){
++        int r=(reach(seed,tx,tz)+15)/16;
++        if(Math.abs((long)anchor.x()-tx)>r||Math.abs((long)anchor.z()-tz)>r)
++            throw new IllegalStateException("Adaptive source exclusion contradicted by actual placement: anchor="+anchor+" target="+tx+","+tz+" radius="+r);
++    }
++}
