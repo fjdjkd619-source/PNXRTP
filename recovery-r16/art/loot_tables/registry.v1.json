@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 109,
-  "expectedChestCount": 457,
-  "expectedEntryCount": 1379,
+  "expectedFileCount": 111,
+  "expectedChestCount": 465,
+  "expectedEntryCount": 1403,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -878,6 +878,22 @@
       "tableCount": 4,
       "entryCount": 12,
       "sourcePath": "recovery-r16/art/flagship_northwind_longship_mead_palace.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/rosewood_root_maze_sanctuary.v1.authoring.json",
+      "structureId": "fantasy_rosewood_root_maze_sanctuary",
+      "name": "Rosewood Root-Maze Sanctuary",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_rosewood_root_maze_sanctuary.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/duskglass_star_compass_citadel.v1.authoring.json",
+      "structureId": "fantasy_duskglass_star_compass_citadel",
+      "name": "Duskglass Star Compass Citadel",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_duskglass_star_compass_citadel.py"
     }
   ]
 }
