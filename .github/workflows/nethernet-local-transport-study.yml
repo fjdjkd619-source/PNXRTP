@@ -1,4 +1,4 @@
-name: Exact clean local NetherNet transport probe
+name: Exact clean local NetherNet refusal diagnosis
 on:
   push:
     branches: [work/r16-nethernet-transport-study-20261230]
@@ -32,6 +32,16 @@ jobs:
         run: |
           set -euo pipefail
           echo 'edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4  baseline/pnx/powernukkitx.jar' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('baseline/pnx/powernukkitx.jar') as z:
+              config=z.read('log4j2.xml').decode()
+          assert config.count('<Loggers>')==1
+          config=config.replace('<Loggers>', '<Loggers>\n        <Logger name="org.cloudburstmc.netty.channel.nethernet.signaling.NetherNetHTTPServerSignaling" level="debug"/>')
+          Path('diagnostic-log4j2.xml').write_text(config)
+          PY
+          export JAVA_TOOL_OPTIONS="-Dlog4j.configurationFile=$GITHUB_WORKSPACE/diagnostic-log4j2.xml"
           python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-nethernet-handshake.py baseline/pnx/powernukkitx.jar "$JAVA_HOME" local-probe
       - name: Collect only scoped diagnostic logs, not keys or world
         if: always()
@@ -40,9 +50,23 @@ jobs:
           if test -f local-probe/client.log; then cp local-probe/client.log evidence/; fi
           if test -f local-probe/client.exit; then cp local-probe/client.exit evidence/; fi
           if test -f local-probe/server.exit; then cp local-probe/server.exit evidence/; fi
-          if test -f local-probe/server.log; then grep -E 'Opening server on|Done \(|Login Warmup|NetherNet|[Ss]ignaling|[Aa]uthentication|[Ee]xception' local-probe/server.log > evidence/server-summary.log || true; fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          src=Path('local-probe/server.log')
+          if src.exists():
+              lines=[]
+              for line in src.read_text(errors='replace').splitlines():
+                  if not any(k in line for k in ('Opening server on','Done (','Login Warmup','Refused the offer','Failed to register HTTP signaling')):
+                      continue
+                  # No raw SDP, generated key, JWT, or opaque token is published.
+                  line=re.sub(r'eyJ[A-Za-z0-9_=-]+(?:\\.[A-Za-z0-9_=-]+)+','[redacted-jwt]',line)
+                  line=re.sub(r'[A-Za-z0-9_+/=-]{48,}','[redacted-opaque]',line)
+                  lines.append(line[:800])
+              Path('evidence/server-summary.log').write_text('\n'.join(lines)+'\n')
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-clean-nethernet-local-prelogin
+          name: r16-clean-nethernet-refusal-diagnosis
           path: evidence/
