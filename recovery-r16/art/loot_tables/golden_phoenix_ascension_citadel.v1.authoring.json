@@ -1,0 +1,630 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_golden_phoenix_ascension_citadel",
+    "name": "Golden Phoenix Ascension Citadel",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "golden_phoenix_ascension_citadel:ember",
+      "version": 1,
+      "chest": {
+        "name": "West Ember Guard Chest",
+        "pos": [
+          -30,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-ember-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-ember-coal",
+          "item": "minecraft:coal",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-ember-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Ember Guard",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:ember:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-ember-iron_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-ember-coal",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-ember-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Ember Guard"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_phoenix_ascension_citadel:sunrise",
+      "version": 1,
+      "chest": {
+        "name": "East Sunrise Scribe Chest",
+        "pos": [
+          30,
+          1,
+          7
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-sunrise-paper",
+          "item": "minecraft:paper",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-sunrise-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 12,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-sunrise-spyglass",
+          "item": "minecraft:spyglass",
+          "slot": 23,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:sunrise:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-sunrise-paper",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 3,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-sunrise-gold_ingot",
+            "Slot": 12,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-sunrise-spyglass",
+            "Slot": 23,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:spyglass",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_phoenix_ascension_citadel:council",
+      "version": 1,
+      "chest": {
+        "name": "Phoenix Council Treasury",
+        "pos": [
+          0,
+          17,
+          -4
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-council-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-council-emerald",
+          "item": "minecraft:emerald",
+          "slot": 14,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 24,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Phoenix Council",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:council:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-council-gold_ingot",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-council-emerald",
+            "Slot": 14,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-council-enchanted_book",
+            "Slot": 24,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Phoenix Council"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_phoenix_ascension_citadel:flame",
+      "version": 1,
+      "chest": {
+        "name": "High Flame Reliquary",
+        "pos": [
+          0,
+          33,
+          -6
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-flame-blaze_powder",
+          "item": "minecraft:blaze_powder",
+          "slot": 2,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-flame-amethyst_shard",
+          "item": "minecraft:amethyst_shard",
+          "slot": 10,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-flame-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "High Flame Reliquary",
+          "enchantments": [
+            {
+              "id": 0,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:flame:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-flame-blaze_powder",
+            "Slot": 2,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:blaze_powder",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-flame-amethyst_shard",
+            "Slot": 10,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:amethyst_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-flame-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "High Flame Reliquary"
+                },
+                "ench": [
+                  {
+                    "id": "0s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_phoenix_ascension_citadel:censer",
+      "version": 1,
+      "chest": {
+        "name": "Secret Censer Vault",
+        "pos": [
+          0,
+          -11,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-censer-coal",
+          "item": "minecraft:coal",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-censer-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-censer-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Secret Censer",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:censer:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-censer-coal",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:coal",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-censer-copper_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-censer-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Secret Censer"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "golden_phoenix_ascension_citadel:ash",
+      "version": 1,
+      "chest": {
+        "name": "Immortal Ash Treasury",
+        "pos": [
+          0,
+          -23,
+          14
+        ]
+      },
+      "entries": [
+        {
+          "id": "golden_phoenix_ascension_citadel-ash-blaze_powder",
+          "item": "minecraft:blaze_powder",
+          "slot": 3,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-ash-ender_pearl",
+          "item": "minecraft:ender_pearl",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "golden_phoenix_ascension_citadel-ash-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Immortal Ash",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                4,
+                4
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "golden_phoenix_ascension_citadel:ash:v1",
+        "Entries": [
+          {
+            "Id": "golden_phoenix_ascension_citadel-ash-blaze_powder",
+            "Slot": 3,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:blaze_powder",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-ash-ender_pearl",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:ender_pearl",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "golden_phoenix_ascension_citadel-ash-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Immortal Ash"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "4s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
