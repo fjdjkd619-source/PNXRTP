@@ -1,0 +1,66 @@
+name: Exact pass87 canonicalization and finite bounds proposals
+on:
+  push:
+    branches: [work/r16-native-pass87-canonical-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pass87-native
+  cancel-in-progress: true
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18252416863
+          run-id: 52776746171
+          github-token: ${{ github.token }}
+          path: raw87
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18247750599
+          run-id: 52763969851
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify raw source and exact finite canonical bounds proposals
+        run: |
+          set -euo pipefail
+          python -m pip install pyyaml==6.0.3 numpy==2.3.5
+          python - <<'PY2'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat,json
+          raw=Path('raw87/Fantasy-R16-Pass87-RAW.zip')
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='47f07f6253167855facee980e83e1ee321937bcc47d18510bc273890248ef304'
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('raw-pack')
+          expected=json.loads(Path('raw87/pass87-source-paths.json').read_text())
+          got={p.relative_to('raw-pack').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('raw-pack').rglob('*') if p.is_file()}
+          assert got==expected
+          PY2
+          P=candidate/PNX-Terra-stages1-36-unified-candidate
+          python "$P/validation/compose_canonical_material_alias_overlay.py" raw-pack raw87/raw-proof87 pack87 proof87 --archive Fantasy-R16-Pass87-CANONICAL.zip --expected-base-tree dc7debea52a2afc8a677d86cd38f515bb563fa09e6817edbbf18aa99f9d914f6
+          TREE="$(python -c 'import json;print(json.load(open("proof87/manifest.json"))["output_tree"])')"
+          python "$P/validation/generate-author-revision-pins.py" "$P/tools" previous/Fantasy-R16-Pass65-CANONICAL.zip Fantasy-R16-Pass87-CANONICAL.zip proof87/manifest.json pass87-pins.json --expected-prior-tree 293b53fbdc941c923f95e3d66be77c87cb801ebae6b4a5950b602a20de9e3bf6 --expected-candidate-tree "$TREE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-pass87-canonical-proposal
+          path: |
+            Fantasy-R16-Pass87-CANONICAL.zip
+            pass87-pins.json
+            proof87/
