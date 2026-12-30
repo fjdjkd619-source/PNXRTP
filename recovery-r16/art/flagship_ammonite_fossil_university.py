@@ -82,7 +82,81 @@ def ammonite_fossil_university():
         for z in (4,18):
             pillar(v,x,z,-23,-14,stone,band);v.box(x-2,-23,z-1,x+2,-22,z+1,BOOK);v.set(x,-21,z,LIGHT)
     v.disk(0,20,-23,-20,3,WHITE);v.set(0,-19,20,GOLD)
+    # Shell is a genuinely volumetric fossil: a continuous secondary
+    # helical rib, transverse cambers and a carved outward rear profile.
+    prev=None
+    for i in range(291):
+        t=i/290*math.tau*2.15;r=27*(1-i/330)+3
+        x=round(r*math.cos(t));y=34+round(r*math.sin(t));z=-16+round(2*math.cos(t))
+        thick=max(1,5-i//85);q=(x,y,z-thick-2)
+        if prev is not None:v.line(prev,q,stone,1)
+        if i%18==0:
+            v.box(x-1,y-1,q[2]-1,x+1,y+1,z-thick,band)
+            v.box(x-1,y-1,z+thick,x+1,y+1,z+thick+2,stone)
+        prev=q
+    # Lateral lecture buildings no longer share a flat roof profile:
+    # west scholar gallery is a high serrated gable with an inhabited
+    # projecting gallery. East restoration lab gets an uneven ribbed dome.
+    for x in range(-31,-5):
+        y=18+round(8*(1-abs(x+18)/13))
+        v.box(x,y-2,-9,x,y,15,stone if x%3 else band)
+        if x%4==0:v.box(x,y+1,-9,x,y+1,-8,band)
+    v.box(-30,17,-8,-6,18,15,fossil)
+    for x in (-27,-21,-15,-9):
+        pillar(v,x,15,1,16,stone,band)
+        v.box(x-1,4,16,x+1,8,16,'yellow_stained_glass')
+        v.box(x-2,3,16,x+2,3,17,fossil);v.box(x-2,9,16,x+2,10,17,band)
+    # A true external library balcony overlooking the excavation courtyard.
+    v.box(-29,10,16,-12,10,20,stone)
+    v.box(-29,11,16,-12,13,20,AIR)
+    for x in (-28,-23,-17,-13):
+        v.line((x,3,15),(x,9,20),stone,1)
+        pillar(v,x,20,11,16,COLUMN,band)
+        v.box(x-1,16,19,x+1,16,21,stone)
+    for x in range(-29,-11):
+        y=17+round(5*(1-abs(x+20.5)/9))
+        v.box(x,y-1,16,x,y,21,band)
+    v.box(-28,11,17,-25,11,18,WOOD);v.set(-27,12,17,BOOK)
+    v.box(-17,11,17,-14,11,18,WOOD);v.set(-16,12,17,LIGHT)
+    supported_stair(v,-24,30,-24,20,0,10,3,STONE)
+    v.box(-25,10,19,-23,10,21,CUT);v.box(-25,11,19,-23,13,21,AIR)
+    supported_stair(v,-24,30,-24,20,0,10,3,STONE)
+    # East side: ribbed glazed rotunda above the original lecture hall.
+    v.box(8,17,-7,28,17,13,fossil)
+    for y in range(18,30):
+        rr=max(1,10-round(9*(y-18)/12));v.octagon(18,3,y-1,y,rr,stone,max(0,rr-2))
+        for dx,dz in ((rr,0),(-rr,0),(0,rr),(0,-rr)):
+            v.set(18+dx,y,3+dz,band)
+    v.box(17,29,2,19,30,4,fossil);v.set(18,31,3,GOLD)
+    for z in (-4,3,10):
+        pillar(v,29,z,1,16,stone,band)
+        v.box(30,5,z-1,30,10,z+1,'orange_stained_glass')
+        v.box(29,4,z-2,31,4,z+2,fossil);v.box(29,11,z-2,31,12,z+2,band)
+    # Open fossil dig at the north-east shoulder: actual stair down to
+    # a visible restoration trench, linked to the existing lower lecture
+    # floor. Stepped irregular geological perimeter and embedded specimens.
+    v.box(15,-13,-23,32,-1,-10,SLATE)
+    v.box(17,-11,-21,30,0,-12,AIR);v.box(17,-12,-21,30,-12,-12,stone)
+    for x in (17,30):
+        for z in (-21,-16,-12):
+            pillar(v,x,z,-11,-1,stone,band)
+            v.box(x-1,-1,z-1,x+1,0,z+1,fossil)
+    for x in range(20,29):
+        y=-10+round(3*(1-abs(x-24)/4))
+        v.box(x,y-1,-21,x,y,-20,fossil);v.set(x,y+1,-21,band)
+    v.box(24,-11,-18,28,-11,-17,WOOD);v.set(26,-10,-18,BOOK)
+    v.box(19,-12,-12,23,-12,-7,STONE);v.box(19,-11,-12,23,-9,-7,AIR)
+    supported_stair(v,30,-9,30,-21,0,-12,3,STONE)
+    v.box(27,-12,-21,30,-12,-18,CUT);v.box(27,-11,-21,30,-9,-18,AIR)
+    supported_stair(v,30,-9,30,-21,0,-12,3,STONE)
+    v.box(-24,0,27,-19,0,30,CUT);v.box(-24,1,29,-19,3,30,AIR)
+    v.box(-19,0,19,-17,0,30,CUT);v.box(-19,1,19,-17,3,30,AIR)
+    supported_stair(v,-24,30,-24,20,0,10,3,STONE)
+    v.box(-22,10,19,-22,16,20,stone)
+    v.box(29,0,-13,31,0,-13,AIR)
     v.goal('university entrance',0,1,19);v.goal('west restoration lecture',-17,1,10);v.goal('east antiquarian lecture',17,1,10);v.goal('upper shell archive',0,17,-4);v.goal('excavation ledger',0,-11,9);v.goal('petrified pearl treasury',0,-23,16)
+    v.goal('West carved scholar balcony',-20,11,18)
+    v.goal('Open fossil excavation bench',25,-11,-16)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,STONE);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
