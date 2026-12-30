@@ -1,0 +1,39 @@
+{
+  "scope": "actual packaged ordinary resume, isolated cloud heap-only, read-only clientless probe",
+  "verdict": "PASS",
+  "state": "COMPLETE",
+  "seconds": 34.54,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "walSHA256": "6597b1c8ceab416ae7c4a32f99da2b9e864723850935b1f4ec811328e95dcaa6",
+  "receiptSHA256": "9e3e4342f792a3b70a3afa48a98bbe436f897db5d3662e1c6c57be99d0f5ee58",
+  "strictBeforeAfter": true,
+  "matchingTerrainFingerprints": true
+}META -1 0 VERSION equal=true
+META -1 0 DATA_3D equal=true
+META -1 0 CHUNK_FINALIZED_STATE equal=true
+META -1 0 PNX_EXTRA_DATA equal=true
+META 0 -1 VERSION equal=true
+META 0 -1 DATA_3D equal=true
+META 0 -1 CHUNK_FINALIZED_STATE equal=true
+META 0 -1 PNX_EXTRA_DATA equal=true
+META 0 0 VERSION equal=true
+META 0 0 DATA_3D equal=true
+META 0 0 CHUNK_FINALIZED_STATE equal=true
+META 0 0 PNX_EXTRA_DATA equal=true
+META 0 1 VERSION equal=true
+META 0 1 DATA_3D equal=true
+META 0 1 CHUNK_FINALIZED_STATE equal=true
+META 0 1 PNX_EXTRA_DATA equal=true
+META 1 0 VERSION equal=true
+META 1 0 DATA_3D equal=true
+META 1 0 CHUNK_FINALIZED_STATE equal=true
+META 1 0 PNX_EXTRA_DATA equal=true
+TOTAL chunks=5 checked=983040 changed=0
+PASS 5/5 matching before/after LevelDB terrain fingerprints
+
+Actual fresh combined five-target phase34.03s, 74.65s process, child0, strict physical differences0. Five spawn targets adaptive before height fix vs combined after height fix full983040 layer cells unchanged, all metadata rows as logged. Same-directory cold actual strict5/5 pre/post raw, terrain fingerprints exact and unchanged receipt/WAL; no target repeat. No real Xbox/host acceptance.
