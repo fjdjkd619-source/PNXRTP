@@ -1,0 +1,20 @@
+{
+  "verdict": "FAIL",
+  "state": "FRESH_COMPLETE",
+  "seconds": 229.05,
+  "fiveTargetsSeconds": 208.39,
+  "childExit": 0,
+  "resourcePackServerOrder": [
+    "00-PastelCuteWorld.mcpack",
+    "10-PNXRTP-Luminara-Atelier.mcpack",
+    "20-PNXRTP-Hearthglass.mcpack"
+  ],
+  "authorPages": 15,
+  "authorAliasesListed": 117,
+  "placementWalsCreated": 1,
+  "scope": "explicit isolated native diagnostic full pack, server pack stack and five durable targets; no real client or host; strict stopped comparison failed, exact prior historical gravel-pattern matches but no same-run trace. Prephysics receipt all five exact.",
+  "offlineStrictPhysicalPass": false,
+  "offlineVerifierExit": 1,
+  "physicalMismatchRows": 20,
+  "priorHistoricalExactMismatchCoordinatesMatch": true
+}

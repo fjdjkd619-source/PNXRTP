@@ -7,6 +7,9 @@ HERE=pathlib.Path(__file__).resolve().parent
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def clean(s):return re.sub(r'\x1b\[[0-9;]*m','',s)
+def require_strict_stopped(exit_code,output):
+ if exit_code!=0 or 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' not in output or len(re.findall(r'^Physical WAL/LevelDB .* differences=0$',output,re.M))!=5 or re.search(r'^PHYSICAL_MISMATCH ',output,re.M):
+  raise AssertionError('Strict stopped WAL/LevelDB physical verification did not pass; no complete kit acceptance')
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('payload','jdk','output'):p.add_argument(n,type=pathlib.Path)
@@ -52,13 +55,18 @@ def main():
  data=clean(log.read_text(errors='replace'));ids={x.split(':')[-1] for x in re.findall(r'(?:[\w.-]+:)?fantasy_r16_author_[a-z0-9_]+',data)}
  wals=list((source/'plugins/PNX-Terra/journal').glob('*.wal'))
  ok=state=='FRESH_COMPLETE' and proc.returncode==0 and pages==maxpages and len(ids)==a.expected_aliases and order==ports and len(wals)==1
- result={'verdict':'PASS' if ok else 'FAIL','state':state,'seconds':round(time.monotonic()-start,2),'fiveTargetsSeconds':round(target_time-start,2) if target_time else None,'childExit':proc.returncode,'resourcePackServerOrder':order,'authorPages':pages,'authorAliasesListed':len(ids),'placementWalsCreated':len(wals),'scope':'explicit isolated native diagnostic full pack, server pack stack and five durable targets; no real client or host'}
+ result={'verdict':'PENDING_STRICT' if ok else 'FAIL','state':state,'seconds':round(time.monotonic()-start,2),'fiveTargetsSeconds':round(target_time-start,2) if target_time else None,'childExit':proc.returncode,'resourcePackServerOrder':order,'authorPages':pages,'authorAliasesListed':len(ids),'placementWalsCreated':len(wals),'scope':'explicit isolated native diagnostic full pack, server pack stack and five durable targets; no real client or host'}
  (out/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True);assert ok
  cl=out/'verify-classes';cl.mkdir()
  core=source/'engine/powernukkitx.jar';adapter=source/'plugins/PNX-Terra-1.0.0.jar'
- subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-cp',str(core)+os.pathsep+str(adapter),'-d',str(cl),str(HERE/'VerifySmokePersistence.java')],check=True)
- with (out/'offline-persistence.txt').open('wb') as outlog:
-  subprocess.run([str(jdk/'bin/java'),'-Xmx1800m','-XX:ActiveProcessorCount=1','-Dpnx.verify.physicalBlocks=true','-Dpnx.verify.legacyWithoutProjection=false','-cp',os.pathsep.join(map(str,(cl,core,adapter))),'org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence',str(wals[0]),'world|20261228|dimension=0','0','0','256',str(source/'worlds/world/db')],stdout=outlog,check=True)
- d=(out/'offline-persistence.txt').read_text();assert 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' in d and len(re.findall(r'^Physical WAL/LevelDB .* differences=0$',d,re.M))==5
- result['offlineStrictPhysicalPass']=True;result['walSHA256']=sha(wals[0]);(out/'result.json').write_text(json.dumps(result,indent=2));print('ACTUAL_NATIVE_INITIAL_KIT_STRICT_PASS',result['walSHA256'])
+ try:
+  subprocess.run([str(jdk/'bin/javac'),'--release','21','-proc:none','-cp',str(core)+os.pathsep+str(adapter),'-d',str(cl),str(HERE/'VerifySmokePersistence.java')],check=True)
+  with (out/'offline-persistence.txt').open('wb') as outlog,(out/'offline-persistence.err').open('wb') as errlog:
+   proof=subprocess.run([str(jdk/'bin/java'),'-Xmx1800m','-XX:ActiveProcessorCount=1','-Dpnx.verify.physicalBlocks=true','-Dpnx.verify.verbosePhysicalFailures=true','-Dpnx.verify.legacyWithoutProjection=false','-cp',os.pathsep.join(map(str,(cl,core,adapter))),'org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence',str(wals[0]),'world|20261228|dimension=0','0','0','256',str(source/'worlds/world/db')],stdout=outlog,stderr=errlog,check=False)
+  d=(out/'offline-persistence.txt').read_text(); result['offlineVerifierExit']=proof.returncode
+  result['physicalMismatchRows']=sum(l.startswith('PHYSICAL_MISMATCH ') for l in d.splitlines());result['walSHA256']=sha(wals[0])
+  require_strict_stopped(proof.returncode,d)
+ except BaseException as e:
+  result['verdict']='FAIL';result['offlineStrictPhysicalPass']=False;result['offlineError']=str(e);(out/'result.json').write_text(json.dumps(result,indent=2));raise
+ result['verdict']='PASS';result['offlineStrictPhysicalPass']=True;(out/'result.json').write_text(json.dumps(result,indent=2));print('ACTUAL_NATIVE_INITIAL_KIT_STRICT_PASS',result['walSHA256'])
 if __name__=='__main__':main()

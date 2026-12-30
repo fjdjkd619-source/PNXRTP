@@ -1153,3 +1153,6 @@ Full native compiler/registry/geometry 117/117, 489 tables, 1475 independent pro
 
 ### Stage144 — actual strict fresh/cold expanded117, current exact 60 biomes
 5/5 durable295s from persistence phase,1365 anchors325410 placements, 6567 physical blocks exact, cold48s COMPLETE5 unchanged WAL and full terrain hashes. 60/60 actual provider and base-chunk generation (59 seed-chunks because one vertical biome pair). Separate 117 provisional kit produced; direct standalone launcher acceptance pending. Real player/host and natural/visual acceptance remain open.
+
+### Stage145 — natural eligibility panel, native visual templates, strict stopped test report repair
+All43 current dry biome IDs observed; 380 bounded natural terrain attempts, only1 complete native strict eligibility guard, no partial writes on refusal. 117 exact native visual preview templates all geometry and NBT serialized+read back (not gameplay loot or world placement). Actual kit first5/5 durable +3 pack stack, strict stopped raw mismatch20; prephysics five pass, historical pattern same exact cells but no same-run proof. Correct runner false-intermediate PASS; retry current exact ZIP. No change to generator data or acceptance criteria.
