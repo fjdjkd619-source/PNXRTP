@@ -1,0 +1,15 @@
+Dec 30, 2026 3:17:31 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact
+INFO: Canonical ordered history checkpoint published without external sort at watermark 4
+EXTERNAL_CHECKPOINT_BYTE_EXACT watermark=4 fast=true
+EXTERNAL_CHECKPOINT_BYTE_EXACT watermark=6 fast=false
+Dec 30, 2026 3:17:31 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=4 written=3
+Dec 30, 2026 3:17:31 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=4 written=3
+EXTERNAL_CHECKPOINT_BYTE_EXACT watermark=7 fast=false
+Dec 30, 2026 3:17:31 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=4 written=3
+Dec 30, 2026 3:17:32 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact
+INFO: Canonical ordered history checkpoint published without external sort at watermark 7
+EXTERNAL_CHECKPOINT_BYTE_EXACT watermark=7 fast=true
+CANONICAL_COMPACTION_CONTRACTS_PASS live unique, changed ACK fallback, duplicate WAL fallback, repeated cold readback and byte-exact external oracle

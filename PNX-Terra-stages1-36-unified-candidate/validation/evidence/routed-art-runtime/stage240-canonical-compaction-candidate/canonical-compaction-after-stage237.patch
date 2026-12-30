@@ -1,0 +1,116 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java
+@@ -65,6 +65,10 @@
+     private int completedAnchorCount;
+     private int appliedChunkCount;
+     private long nextSequence = 1;
++    // The spool is ordered by authoritative sequence. Live append deduplicates
++    // placement/start/completion identity and grouped settled ACKs; legacy or
++    // recovered repeated identities retain the external-sort fallback.
++    private boolean historyNeedsIdentityDedup;
+     private long retainedTargetIndexEntries;
+     private long retainedIdentityBytes;
+     private long checkpointWatermark;
+@@ -576,6 +580,7 @@
+             byte[] payload = encodeCurrentEvent(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
+             appendFrame(payload);
+             appendEncodedToHistory(payload);
++            if (existing != null) historyNeedsIdentityDedup = true;
+             try {
+                 writeAppliedChunkState(id, new AppliedChunkState(digest, sequence));
+                 if (newIdentity) appliedChunkCount++;
+@@ -844,8 +849,25 @@
+             lock.lock();
+             try {
+                 ensureOpen();
++                long watermark = nextSequence - 1;
++                // Exact bound immutable history without repeated logical identities
++                // is already the sorted compactor's output. Stream the verified
++                // CRC-checked spool directly, keep its existing ownership and
++                // never create identity/sequence sort runs in this case.
++                if (boundPolicy != null && useRebuildableWalLive && !historyNeedsIdentityDedup) {
++                    writeCompressedCheckpointWithAdmission(checkpointPath, watermark, history);
++                    rotateCheckpoint(watermark);
++                    checkpointWatermark = watermark;
++                    reconcileCommittedDiskUsage();
++                    JournalDiskBudget.releaseRetainedFor(path);
++                    JournalDiskBudget.releaseRetainedFor(checkpointPath);
++                    JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
++                    automaticCompactionFailure = null;
++                    System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
++                            "Canonical ordered history checkpoint published without external sort at watermark {0}", watermark);
++                    return;
++                }
+                 Path compactedSpoolPath = createScratchSpoolPath();
+-                long watermark = nextSequence - 1;
+                 JournalEventSpool previousHistory = history;
+                 JournalEventSpool compacted = JournalEventExternalCompactor.compact(
+                         previousHistory, scratchDirectory, compactedSpoolPath);
+@@ -857,15 +879,9 @@
+                     if(boundPolicy!=null && useRebuildableWalLive)
+                         writeCompressedCheckpointWithAdmission(checkpointPath,watermark,compacted);
+                     else writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
+-                    runCompactionRotation(() -> {
+-                        writeCompactionMarkerWithAdmission(watermark);
+-                        channel.truncate(0);
+-                        channel.position(0);
+-                        channel.force(true);
+-                        Files.delete(compactionMarkerPath);
+-                        forceDirectory(path.toAbsolutePath().getParent());
+-                    });
++                    rotateCheckpoint(watermark);
+                     history = compacted;
++                    historyNeedsIdentityDedup = false;
+                     checkpointWatermark = watermark;
+                     installed = true;
+                     try {
+@@ -895,6 +911,17 @@
+         } finally {
+             maintenanceLease.close();
+         }
++    }
++
++    private void rotateCheckpoint(long watermark) throws IOException {
++        runCompactionRotation(() -> {
++            writeCompactionMarkerWithAdmission(watermark);
++            channel.truncate(0);
++            channel.position(0);
++            channel.force(true);
++            Files.delete(compactionMarkerPath);
++            forceDirectory(path.toAbsolutePath().getParent());
++        });
+     }
+ 
+     @FunctionalInterface
+@@ -1953,6 +1980,7 @@
+             worldKeyBytes(p.record().key().worldKey());
+             String id = p.record().key().stableId();
+             PlacementRecord previous = loadPlacement(id);
++            if (previous != null) historyNeedsIdentityDedup = true;
+             if (previous != null && !sameRecord(previous, p.record()))
+                 throw new IOException("Duplicate placement key collision in WAL");
+             if (previous == null) {
+@@ -1971,6 +1999,7 @@
+             int identityBytes = worldKeyBytes(a.worldKey());
+             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
+             Long existingSequence = readAnchorSequence("started-anchors", id);
++            if (existingSequence != null) historyNeedsIdentityDedup = true;
+             boolean newIdentity = existingSequence == null;
+             ensureAnchorCapacity(id);
+             if (newIdentity) {
+@@ -1987,6 +2016,7 @@
+             ensureAnchorCapacity(id);
+             if (newIdentity) ensureIdentityCapacity(identityBytes);
+             Long completedSequence = readAnchorSequence("completed-anchors", id);
++            if (completedSequence != null) historyNeedsIdentityDedup = true;
+             if (completedSequence == null && completedAnchorCount >= MAX_RETAINED_ANCHORS)
+                 throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
+             if (newIdentity) {
+@@ -2002,6 +2032,7 @@
+             int identityBytes = worldKeyBytes(a.worldKey());
+             ChunkId id = new ChunkId(a.worldKey(), a.target());
+             AppliedChunkState previous = readAppliedChunkState(id);
++            if (previous != null) historyNeedsIdentityDedup = true;
+             boolean newIdentity = previous == null;
+             if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
+                 throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);

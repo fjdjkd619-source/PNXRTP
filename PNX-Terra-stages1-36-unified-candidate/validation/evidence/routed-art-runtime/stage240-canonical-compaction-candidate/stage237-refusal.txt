@@ -1,0 +1,10 @@
+	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation(CrossChunkDependencyScheduler.java:707)
+	... 28 more
+Caused by: java.io.IOException: Journal FileStore physical disk reservation denied
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.ensurePhysicalCapacity(JournalDiskBudget.java:191)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserveInternal(JournalDiskBudget.java:141)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserveTransient(JournalDiskBudget.java:34)
+	at org.powernukkitx.terra.crosschunk.journal.JournalDiskBudget.reserve(JournalDiskBudget.java:30)
+	at org.powernukkitx.terra.crosschunk.journal.JournalEventExternalCompactor.flushRun(JournalEventExternalCompactor.java:191)
+	at org.powernukkitx.terra.crosschunk.journal.JournalEventExternalCompactor.lambda$buildRuns$0(JournalEventExternalCompactor.java:155)
+	at org.powernukkitx.terra.crosschunk.journal.JournalEventSpool.forEach(JournalEventSpool.java:233)

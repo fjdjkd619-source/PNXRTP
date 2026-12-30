@@ -1316,3 +1316,6 @@ Exact 59 source revisions independently pinned; 151 distinct native authored roo
 
 ### Stage239 — clean full build and repeat normal native offline logout
 Exact clean CI52761770605 and actual normal local offline CI52767131082 PASS, clean artifact and readback CRC/SHA exact. Actual 50 nonempty chunks before PLAYER_SPAWN, 125 observed afterwards, client decoder clean, both exits0, exact persisted player mapping/data/logout sidecar. Actual ordinary Terra offline hosted probe CI52767384706 underway. Real auth, resource-pack transfer, target host, simultaneous two actual players all open.
+
+### Stage240 — canonical-only compaction candidate
+Observed actual Stage237 fresh81 cloud physical quota refusal during external sort, child0 after1596 anchors; selective index did not hit inner cap. Same exact receipt resume active. Isolated candidate avoids redundant sort only for proven unique sequence-ordered canonical history, all duplicate/legacy fallbacks retained. Four compressed checkpoint outputs exact against existing external-sort oracle with cold readback; actual large and fresh verification pending. No new release.
