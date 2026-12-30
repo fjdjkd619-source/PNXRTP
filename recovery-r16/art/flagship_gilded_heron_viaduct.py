@@ -160,6 +160,61 @@ def gilded_heron_viaduct():
     v.box(-2,-10,-2,2,-7,3,AIR)
     v.box(-2,-11,-2,2,-11,5,STONE);v.box(-3,-11,-3,-3,-10,-1,ash)
     for x in (-2,2):v.column(x,4,-10,-8,BOOK)
+    # West toll hall is now a different silhouette: asymmetrical stone
+    # clock turret and raised customs balcony, not a second mirrored dome.
+    v.box(-46,-2,-7,-43,0,7,ash)
+    v.box(-47,1,-7,-43,19,7,ash)
+    v.box(-46,1,-6,-44,18,6,AIR)
+    v.box(-43,1,-3,-43,6,3,AIR)
+    for z in (-6,0,6):
+        pillar(v,-47,z,1,20,ash,rust)
+        v.box(-48,5,z-1,-47,10,z+1,'yellow_stained_glass')
+        v.box(-49,4,z-2,-47,4,z+2,white)
+        v.box(-48,11,z-2,-47,12,z+2,rust)
+    v.box(-48,20,-8,-42,21,8,CUT)
+    for y in range(22,33):
+        rr=max(1,4-(y-22)//3);v.octagon(-45,0,y-1,y,rr,green,max(0,rr-2))
+    finial(v,-45,0,33,GOLD)
+    v.box(-42,6,-6,-31,6,-1,CUT);v.box(-42,7,-6,-31,9,-1,AIR)
+    for x in (-40,-36,-32):
+        v.box(x-1,7,-6,x+1,7,-5,WOOD);v.set(x,8,-6,BOOK if x!= -36 else LANTERN)
+    for x in (-41,-38,-34,-31):v.set(x,7,-1,white)
+    supported_stair(v,-31,3,-37,3,0,6,1,CUT)
+    v.box(-38,6,0,-36,6,3,CUT);v.box(-38,7,0,-36,9,3,AIR)
+    v.box(-38,6,-2,-36,6,1,CUT);v.box(-38,7,-2,-36,9,1,AIR)
+    supported_stair(v,-31,3,-37,3,0,6,1,CUT)
+    # A true external maintenance landing beside the central arch. It is
+    # held by sculpted braces tied to the pier and reachable on a recessed
+    # stepped route, without removing the main deck lane.
+    v.box(-28,-7,7,-19,-6,12,ash)
+    for x in (-27,-23,-20):
+        v.line((x,-15,6),(x,-7,11),rust,1)
+        v.box(x-1,-6,10,x+1,-6,12,CUT)
+    for x in range(-28,-18):
+        v.set(x,-5,12,white)
+        if x%3==0:v.set(x,-4,12,green)
+    v.box(-26,-6,8,-23,-6,10,WOOD);v.set(-24,-5,9,LANTERN)
+    supported_stair(v,-18,9,-24,9,0,-6,1,CUT)
+    v.box(-19,0,7,-17,0,9,CUT);v.box(-19,1,7,-17,3,9,AIR)
+    v.box(-25,-6,8,-23,-6,10,CUT);v.box(-25,-5,8,-23,-3,10,AIR)
+    supported_stair(v,-18,9,-24,9,0,-6,1,CUT)
+    # Continuous sculptural spandrel frames, individually articulated
+    # triangular reliefs along every outer bridge arch, left and right.
+    for cx in (-36,-12,12,36):
+        for side in (-1,1):
+            z=side*8
+            for offset in (-8,-5,5,8):
+                x=cx+offset
+                bottom=round(-19+16*math.sqrt(max(0,1-(abs(offset)/12)**2)))
+                v.box(x-1,bottom+3,z,x+1,bottom+5,z+side,rust)
+                v.box(x,bottom+4,z+side,x,bottom+5,z+side,white)
+                v.box(x-1,bottom+6,z,x+1,bottom+6,z+side,ash)
+    v.box(-49,0,-2,-42,0,2,CUT);v.box(-49,1,-2,-42,3,2,AIR)
+    v.box(-18,0,5,-18,0,9,CUT);v.box(-18,1,5,-18,3,9,AIR)
+    v.box(-24,-6,9,-23,-6,10,CUT);v.box(-24,-5,9,-23,-3,10,AIR)
+    supported_stair(v,-18,9,-24,9,0,-6,1,CUT)
+    v.goal('West raised clock tower customs balcony',-37,7,-3)
+    v.goal('West lower arch maintenance landing',-23,-5,10)
     for x in (-52,52):v.goal('abutment '+str(x),x,1,0)
     for (x,y,z),(name,_) in CHESTS.items():
         v.set(x,y-1,z,ash);v.set(x,y,z,'chest');v.goal(name,x,y,z-1)
