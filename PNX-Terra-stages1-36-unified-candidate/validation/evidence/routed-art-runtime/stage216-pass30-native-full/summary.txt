@@ -1,0 +1,13 @@
+=== geometry.log ===
+NATIVE_AUTHORED_GEOMETRY_PASS roots=151 exactReads=31404970 exactWrites=15185400 exactActorIntents=708 rejectedSites=151
+=== sixty-base.log ===
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+=== loot.log ===
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=151 tables=654 entries=1970 instances=41856 variableTables=654 stacks=67662 exact20SwordEntries=16 exact20SwordSelections=226
+=== natural-site-panel.log ===
+NATIVE_AUTHOR_SITE_PANEL_COMPLETE roots=58 accepted=5 eligible=319 attempted=505 baseChunks=1784 no distributor/world/client
+=== preview.log ===
+NATIVE_AUTHOR_PREVIEW_PASS roots=151 exactWrites=15185400 actors=708 secondaryWater=0 rawBytes=371974017 no world/client mutation
+=== distinctness.log ===
+=== registry.log ===
+ACTUAL_AUTHOR_OVERLAY_REGISTRY_PASS aliases=151 naturalRoutes=58 labOnly=93 historicalRouted=169 previousBiomeWitnesses=30+30 reach=256 stages=13 no placement/client
