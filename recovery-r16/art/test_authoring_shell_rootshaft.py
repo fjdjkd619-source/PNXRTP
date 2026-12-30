@@ -26,7 +26,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'pearlescent_tide_shell_theatre':('pearlescent_tide_shell_theatre',[59,38,38],13941,8549,10,0,'e893ede8136e8ddbbd21ad7b79ecd478b2367a90','6ad6929b2125ee4a22aebe1a7a36b098d52817b92ad45edd627724d57058589d'),
-    'amethyst_rootshaft_mining_city':('amethyst_rootshaft_mining_city',[97,79,85],117830,84384,17,0,'31921784d629b9f115dd38901682f7bc5976d7a9','a8d0c61339bb8bf6e4b01bf38e826f353021a2a35c100d40f8804114170908c7'),
+    'amethyst_rootshaft_mining_city':('amethyst_rootshaft_mining_city',[97,79,85],125695,88755,20,0,'54fb999f7d3a48f9abc4329e606141efb817c2e9','6fecec3ba257b6c2b097d8d13a1d835b79d9930ea4a41e1ca81fc3c8e71e05cf'),
 }
 
 def generate(key,module):
