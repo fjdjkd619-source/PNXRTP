@@ -131,5 +131,31 @@ def obsidian_scorpion_bastion():
     v.box(-8,-19,17,-6,-19,20,CUT);v.box(-8,-18,17,-6,-16,20,AIR)
     v.goal('bastion avenue',0,1,27);v.goal('west armory',-26,1,13);v.goal('east sentries',26,1,13);v.goal('command courtyard',0,1,0);v.goal('high watch archive',0,20,-5);v.goal('upper intelligence vault',0,-7,-11);v.goal('deep dynasty cache',0,-18,18)
     for side in (-1,1):v.goal('forward guard tower '+str(side),side*19,1,25)
+    # Inhabited armoury mezzanines, contrasting observatory and heraldic lofts.
+    for side in (-1,1):
+        cx=side*26
+        v.box(cx-6,7,-2,cx+6,7,16,CUT)
+        v.box(cx-6,8,-2,cx+6,10,16,AIR)
+        v.box(cx-7,8,-2,cx-7,10,16,DARK);v.box(cx+7,8,-2,cx+7,10,16,DARK)
+        for z in (0,7,14):
+            x=cx+side*8
+            v.box(x,8,z-1,x,10,z+1,PURPLE if side<0 else ICE)
+            v.box(x+side,7,z-2,x+side*2,7,z+2,COPPER)
+            for dz in (-2,2):pillar(v,x+side,z+dz,7,12,COLUMN,COPPER)
+            v.box(x+side,11,z-2,x+side*2,11,z+2,CUT)
+            v.set(x+side,12,z,GOLD)
+        for y in range(13,20):
+            r=max(1,8-(y-13))
+            v.box(cx-r-1,y,17,cx-r,y,18,CUT);v.box(cx+r,y,17,cx+r+1,y,18,CUT)
+        v.box(cx-5,8,-1,cx-3,8,2,WOOD);v.set(cx-4,9,0,LANTERN)
+        v.box(cx+3,8,12,cx+5,9,14,BOOK)
+        supported_stair(v,cx-5,15,cx-5,5,0,7,3,CUT)
+        v.goal('armoury heraldic loft' if side<0 else 'sentry observation loft',cx,8,3)
+    # Subterranean memorial alcove off the lower dynastic cache.
+    v.box(12,-21,14,20,-11,25,SLATE);v.box(13,-18,15,19,-12,24,AIR)
+    v.box(12,-19,16,19,-19,23,CUT);v.box(12,-18,18,14,-14,21,AIR)
+    for z in (15,24):pillar(v,19,z,-18,-12,COLUMN,COPPER)
+    v.box(18,-18,18,19,-17,21,IVORY);v.set(19,-16,20,AMETHYST)
+    v.goal('hidden memorial chapel',16,-18,20)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
