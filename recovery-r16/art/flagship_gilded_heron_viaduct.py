@@ -1,4 +1,5 @@
 from architecture import *
+from architecture_study03 import supported_stair
 ROOT='fantasy_gilded_heron_viaduct'
 CHESTS={(-37,1,3):('West Toll Chest',[(0,'emerald',3)]),(34,1,3):('East Survey Chest',[(0,'compass',1)]),(0,-10,4):('Heron Maintenance Vault',[(0,'iron_ingot',4)])}
 SPAWNERS={}
@@ -67,6 +68,16 @@ def gilded_heron_viaduct():
         v.box(cx-2,18,-2,cx+2,18,2,ash);v.column(cx,0,19,23,GOLD)
         v.box(cx-5,1,5,cx+4,1,6,WOOD);v.set(cx-4,2,6,BOOK)
         v.goal('toll hall '+str(cx),cx,1,0)
+    # East customs hall: true elevated survey gallery, glazed cabinet and supported access.
+    v.box(31,5,1,41,5,6,CUT)
+    v.box(31,6,1,41,8,6,AIR)
+    v.box(32,6,5,35,7,5,BOOK);v.box(38,6,4,40,6,5,WOOD)
+    v.set(39,7,5,LANTERN)
+    for x in (31,34,37,40):v.set(x,6,1,COLUMN)
+    v.box(35,6,1,37,6,1,AIR)
+    supported_stair(v,30,0,36,0,0,5,1,CUT)
+    v.box(36,5,0,36,5,2,CUT);v.box(36,6,0,36,8,3,AIR)
+    v.goal('east elevated survey ledger',36,6,3)
     # central open belvedere with twin high heron neck silhouettes
     for x in (-6,6):
         for z in (-7,7):pillar(v,x,z,1,15,ash,rust)
