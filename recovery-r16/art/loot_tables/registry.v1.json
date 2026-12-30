@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 119,
-  "expectedChestCount": 498,
-  "expectedEntryCount": 1502,
+  "expectedFileCount": 121,
+  "expectedChestCount": 508,
+  "expectedEntryCount": 1532,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -958,6 +958,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_golden_scarab_tomb_city.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/amber_honeycomb_fortress.v1.authoring.json",
+      "structureId": "fantasy_amber_honeycomb_fortress",
+      "name": "Amber Honeycomb Fortress",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_amber_honeycomb_fortress.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/mariners_gable_canal_exchange.v1.authoring.json",
+      "structureId": "fantasy_mariners_gable_canal_exchange",
+      "name": "Mariner's Gable Canal Exchange",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_mariners_gable_canal_exchange.py"
     }
   ]
 }
