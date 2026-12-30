@@ -17,7 +17,7 @@ import java.util.zip.CRC32C;
 final class SealedRegionalWal {
     private static final int MAGIC=0x50584A31, MANIFEST_MAGIC=0x50585231;
     private static final int MAX_FRAME=64*1024*1024, SOFT_SEGMENT=8*1024*1024;
-    private static final int MAX_SEGMENTS=4096, MAX_REGIONS=4096;
+    private static final int MAX_SEGMENTS=4096, MAX_REGIONS=4096, MAX_MANIFEST_REGIONS=262144;
     record Root(String manifestSha,String sourceSha,long bytes,long frames){}
     record Segment(long first,long last,long bytes,String sha,SortedSet<RegionalEventRouting.Region> regions){
         Segment{regions=Collections.unmodifiableSortedSet(new TreeSet<>(regions));}
@@ -96,7 +96,7 @@ final class SealedRegionalWal {
             var lock=authority.tryLock()){
             require(lock!=null&&lock.isValid()&&!lock.isShared(),"Exclusive stopped authority lock required");
             long declared=authority.size();
-            try(var in=new DataInputStream(new BufferedInputStream(new FilterInputStream(Channels.newInputStream(authority)){@Override public void close(){}})))){
+            try(var in=new DataInputStream(new BufferedInputStream(new FilterInputStream(Channels.newInputStream(authority)){@Override public void close(){}}))){
                 Builder current=null;
                 try{
                     for(Frame f;(f=next(in,seq+1,world))!=null;){
@@ -111,6 +111,7 @@ final class SealedRegionalWal {
                 require(authority.size()==bytes,"Input length changed");
             }
         }
+        require(desc.stream().mapToLong(s->s.regions.size()).sum()<=MAX_MANIFEST_REGIONS,"Manifest region references exceed bounded prototype");
         var m=new Manifest(world,bytes,seq,hex(sourceHash.digest()),desc);
         Path tmp=output.resolve("manifest.tmp"),dest=output.resolve("manifest.bin");
         try(var out=new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(tmp,StandardOpenOption.CREATE_NEW)))){
@@ -128,19 +129,20 @@ final class SealedRegionalWal {
     static Manifest open(Path dir,Root trusted)throws IOException{
         Path p=dir.resolve("manifest.bin");
         require(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"Unpublished segment set");
-        require(Files.size(p)<=160L*1024*1024,"Manifest too large");
+        require(Files.size(p)<=8L*1024*1024,"Manifest too large");
         require(sha(p).equals(trusted.manifestSha),"Untrusted manifest");
         try(var in=new DataInputStream(new BufferedInputStream(Files.newInputStream(p,LinkOption.NOFOLLOW_LINKS)))){
             require(in.readInt()==MANIFEST_MAGIC&&in.readInt()==1,"Manifest format");
             String world=in.readUTF();long bytes=in.readLong(),frames=in.readLong();String hash=in.readUTF();
             require(bytes==trusted.bytes&&frames==trusted.frames&&hash.equals(trusted.sourceSha),"Source binding mismatch");
             int count=in.readInt();require(count>=0&&count<=MAX_SEGMENTS,"Segment count");
-            var list=new ArrayList<Segment>();long last=0,sum=0;
+            var list=new ArrayList<Segment>();long last=0,sum=0,regionRefs=0;
             for(int i=0;i<count;i++){
                 long first=in.readLong(),end=in.readLong(),len=in.readLong();String h=in.readUTF();
                 require(first==last+1&&end>=first&&len>0&&len<=MAX_FRAME+12L,"Invalid segment sequence/bytes");
                 require(h.matches("[0-9a-f]{64}"),"Segment hash");
                 int n=in.readInt();require(n>0&&n<=MAX_REGIONS,"Invalid region count");
+                regionRefs+=n;require(regionRefs<=MAX_MANIFEST_REGIONS,"Manifest region references exceed bound");
                 var regions=new TreeSet<RegionalEventRouting.Region>();
                 for(int j=0;j<n;j++)require(regions.add(new RegionalEventRouting.Region(world,in.readInt(),in.readInt())),"Duplicate region");
                 Path f=segmentPath(dir,i);
