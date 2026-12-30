@@ -415,6 +415,9 @@ for arg in "${args[@]}"; do
   # Stage274 exact native detached reservation mask with signed halo and weighted cache.
   git -C "$PNX" apply --check "$ROOT/patches/274-core-native-reservation-bitmask.patch"
   git -C "$PNX" apply "$ROOT/patches/274-core-native-reservation-bitmask.patch"
+  # Stage277 actual remote native outpost signed-height safety; full target-local outpost deferred.
+  git -C "$PNX" apply --check "$ROOT/patches/277-core-native-outpost-signed-height.patch"
+  git -C "$PNX" apply "$ROOT/patches/277-core-native-outpost-signed-height.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

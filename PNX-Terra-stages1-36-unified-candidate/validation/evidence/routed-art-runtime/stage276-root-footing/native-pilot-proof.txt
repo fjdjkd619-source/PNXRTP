@@ -1,0 +1,34 @@
+FOOTING_SITE_REFUSED seed=-1 origin=14594,66,15390 reason=no natural bearing within depth Cell[x=14604, y=56, z=15398]
+FOOTING_SITE_REFUSED seed=-1 origin=14594,64,15390 reason=no natural bearing within depth Cell[x=14603, y=54, z=15400]
+FOOTING_SITE_REFUSED seed=-1 origin=14594,68,15390 reason=non-natural bearing cell Cell[x=14574, y=67, z=15393] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=-1 origin=14594,70,15390 reason=non-natural bearing cell Cell[x=14557, y=66, z=15404] minecraft:sand
+FOOTING_SITE_REFUSED seed=-1 origin=14594,72,15390 reason=non-natural bearing cell Cell[x=14557, y=68, z=15404] minecraft:sand
+FOOTING_SITE_REFUSED seed=-1 origin=14594,74,15390 reason=non-natural bearing cell Cell[x=14557, y=70, z=15404] minecraft:sand
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,85,-10743 reason=no natural bearing within depth Cell[x=-4617, y=81, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,83,-10743 reason=no natural bearing within depth Cell[x=-4617, y=79, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,87,-10743 reason=no natural bearing within depth Cell[x=-4617, y=83, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,81,-10743 reason=no natural bearing within depth Cell[x=-4617, y=77, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,89,-10743 reason=no natural bearing within depth Cell[x=-4617, y=85, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,79,-10743 reason=no natural bearing within depth Cell[x=-4607, y=75, z=-10769]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,91,-10743 reason=no natural bearing within depth Cell[x=-4617, y=87, z=-10729]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,77,-10743 reason=no natural bearing within depth Cell[x=-4607, y=73, z=-10769]
+FOOTING_SITE_REFUSED seed=20261229 origin=-4580,93,-10743 reason=no natural bearing within depth Cell[x=-4617, y=89, z=-10729]
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,82,522 reason=non-natural bearing cell Cell[x=3597, y=77, z=518] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,80,522 reason=non-natural bearing cell Cell[x=3600, y=78, z=535] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,84,522 reason=non-natural bearing cell Cell[x=3595, y=79, z=518] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,78,522 reason=non-natural bearing cell Cell[x=3604, y=77, z=539] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,86,522 reason=non-natural bearing cell Cell[x=3595, y=81, z=523] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,76,522 reason=non-natural bearing cell Cell[x=3612, y=75, z=543] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,88,522 reason=non-natural bearing cell Cell[x=3598, y=78, z=515] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,74,522 reason=non-natural bearing cell Cell[x=3626, y=73, z=539] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=9223372036854775807 origin=3612,90,522 reason=no natural bearing within depth Cell[x=3596, y=89, z=514]
+FOOTING_SITE_REFUSED seed=1 origin=9488,76,-11261 reason=no natural bearing within depth Cell[x=9472, y=71, z=-11268]
+FOOTING_SITE_REFUSED seed=1 origin=9488,74,-11261 reason=no natural bearing within depth Cell[x=9472, y=69, z=-11268]
+FOOTING_SITE_REFUSED seed=1 origin=9488,78,-11261 reason=no natural bearing within depth Cell[x=9474, y=68, z=-11268]
+FOOTING_SITE_REFUSED seed=1 origin=9488,72,-11261 reason=no natural bearing within depth Cell[x=9472, y=71, z=-11269]
+FOOTING_SITE_REFUSED seed=1 origin=9488,80,-11261 reason=non-natural bearing cell Cell[x=9474, y=77, z=-11280] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=1 origin=9488,70,-11261 reason=no natural bearing within depth Cell[x=9472, y=69, z=-11269]
+FOOTING_SITE_REFUSED seed=1 origin=9488,82,-11261 reason=non-natural bearing cell Cell[x=9465, y=78, z=-11283] minecraft:mossy_cobblestone
+FOOTING_SITE_REFUSED seed=1 origin=9488,68,-11261 reason=no natural bearing within depth Cell[x=9472, y=65, z=-11274]
+FOOTING_SITE_REFUSED seed=1 origin=9488,84,-11261 reason=non-natural bearing cell Cell[x=9461, y=80, z=-11287] minecraft:mossy_cobblestone
+FOOTING_NATIVE_PILOT plans=33 accepted=0 notActivated=true

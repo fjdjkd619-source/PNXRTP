@@ -1,0 +1,5 @@
+root	mode	category	biomes	feature	minY	maxY	readBox	writeBox	writes	actors
+fantasy_r16_author_hollow_star_abyss	excavation_lab	underground	FANTASY_DEEPSLATE_ABYSS,ANCIENT_CAVES	R16_AUTHOR_HOLLOW_STAR_ABYSS	64	260	-61,-58,-59,61,39,61	-61,-57,-59,61,39,61	464949	11
+fantasy_r16_author_everbloom_city	historic_variant_lab	surface+rooted_airborne	OLD_GROWTH_SEQUOIA_FOREST,THUNDERROOT_WOODLAND	R16_AUTHOR_EVERBLOOM_CITY	64	161	-86,-10,-80,88,158,75	-86,-9,-80,88,158,75	354376	8
+fantasy_r16_author_hourglass_gardens	historic_variant_lab	surface+subterranean	FANTASY_WHISPERING_VALLEYS,AZALEA_FOREST	R16_AUTHOR_HOURGLASS_GARDENS	64	201	-73,-17,-67,73,118,75	-73,-16,-67,73,118,75	386191	11
+fantasy_r16_author_sable_tide_sanctuary	wet_lab	underwater	SUNKEN_KELP_CATHEDRAL,DEEP_OCEAN	R16_AUTHOR_SABLE_TIDE_SANCTUARY	64	260	-43,-15,-31,42,46,37	-43,-14,-31,42,46,36	91758	3

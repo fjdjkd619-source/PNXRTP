@@ -1,0 +1,2 @@
+# Stage276 isolated Everbloom footing planner diagnostic
+1897 mandatory authored exact bearing points, 415 source guard lines and original35 material whitelist. Bounded max6 depth and16384 cells, all-or-none no fluid/foreign/budget overrun, unit PASS. Actual native 33 candidate plans all refused:18 no bearing within depth,12 mossy cobblestone disallowed in source,3 sand; no physical writes or source guard change. Do not mask unsuitable terrain, no promotion.

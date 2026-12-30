@@ -1,0 +1,25 @@
+>   18:22:01 [ComputeThreadPool-thread-1] [ERROR] Error while applying populator normal_pillager_outpost
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 24
+	at org.powernukkitx.level.format.Chunk.getSectionInternal(Chunk.java:326)
+	at org.powernukkitx.level.format.Chunk.getBlockStateInternal(Chunk.java:892)
+	at org.powernukkitx.level.format.Chunk.getBlockState(Chunk.java:882)
+	at org.powernukkitx.level.format.IChunk.getBlockState(IChunk.java:118)
+	at org.powernukkitx.level.generator.populator.normal.PillagerOutpostPopulator.fillBase(PillagerOutpostPopulator.java:179)
+	at org.powernukkitx.level.generator.populator.normal.PillagerOutpostPopulator.placeFeatureWithBounds(PillagerOutpostPopulator.java:253)
+	at org.powernukkitx.level.generator.populator.normal.PillagerOutpostPopulator.tryPlaceFeatureWithBounds(PillagerOutpostPopulator.java:215)
+	at org.powernukkitx.level.generator.populator.normal.PillagerOutpostPopulator.apply(PillagerOutpostPopulator.java:139)
+	at org.powernukkitx.level.generator.stages.PopulatorStage.apply(PopulatorStage.java:22)
+	at org.powernukkitx.level.generator.GenerateStage.applyAsync(GenerateStage.java:17)
+	at org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0(Generator.java:161)
+	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1208)
+	at java.base/java.util.concurrent.CompletableFuture.thenCompose(CompletableFuture.java:2368)
+	at org.powernukkitx.level.generator.Generator.runGenerationTaskAsync(Generator.java:161)
+	at org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync(ChunkGenerationManager.java:1395)
+	at org.powernukkitx.level.generator.ChunkGenerationManager.runTask(ChunkGenerationManager.java:1257)
+	at org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0(ChunkGenerationManager.java:1229)
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753)
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745)
+	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)

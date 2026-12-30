@@ -1,0 +1,4 @@
+> NATIVE_OUTPOST_TOWER_SIZE pillager_outpost/watchtower 15x21x15
+NATIVE_OUTPOST_TOWER_SIZE pillager_outpost/watchtower_overgrown 15x23x15
+NATIVE_OUTPOST_ACTUAL_TEMPLATE_ENTRY_PASS empty rejected, valid negative-Y template blocks=126
+NATIVE_OUTPOST_HEIGHT_CONTRACT_PASS empty min/max signed groundwater/void no OOB no partial column

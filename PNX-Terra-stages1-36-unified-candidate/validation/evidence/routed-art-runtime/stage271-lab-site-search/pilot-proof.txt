@@ -1,0 +1,5 @@
+LAB_SITE_RESULT root=fantasy_r16_author_hollow_star_abyss mode=excavation_lab observed=true attempted=4 eligible=3 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_everbloom_city mode=historic_variant_lab observed=true attempted=4 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_hourglass_gardens mode=historic_variant_lab observed=true attempted=4 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_sable_tide_sanctuary mode=wet_lab observed=true attempted=4 eligible=0 accepted=false
+LAB_NATIVE_GUARD_ALTITUDE_PANEL roots=4 observed=4 accepted=0 grid=163840 biomeChecks=15736 terrainChunks=297 noNaturalRouteActivation=true

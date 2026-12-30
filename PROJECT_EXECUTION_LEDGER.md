@@ -1339,3 +1339,6 @@ Thin actual fresh25/25 projection PASS314.82s, same-directory cold retry132.8s a
 
 ### Stage270–274 — final P121 integrated isolated fresh/cold and native reservation mask
 Stage270 actual25/25 331.01s, cold102.82s all4915200+100 exact; raw RED60 same prior causal trace signature, independent cross-settled equality; private initial-test archive verified and delivered, no production or host claim. Stage272/273 actual native mask normal five types and Terra deep-dark 1625832 exact cells each. Stage274 exact source promoted, new clean CI contract. Remaining lab site routing, real client, Nexuz, strict raw and complete acceptance open.
+
+### Stage275–277 — natural site diagnostics and native outpost boundary
+Exact P121 Cypress actual native distributor/attached biome/locator and complete native script guard detached PASS, actual remote20 ordinary footprint test active. Stage269 2/89 detached lab candidates; Stage271 altitude pilot0/4 and Stage276 bounded bearing pilot0/33 safe refusal; no route/default changes. Stage275 actual native pillager outpost height index -1 exposed, Stage277 signed bounds and real native template safety contract PASS; full target-local native outpost placement/loot remains open.

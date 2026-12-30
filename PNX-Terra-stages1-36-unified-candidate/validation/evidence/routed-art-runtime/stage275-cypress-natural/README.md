@@ -1,0 +1,2 @@
+# Stage275 final P121 native Cypress candidate
+154 exact exclusive shared slot distributors from Stage266, only one additional Bamboo Jungle Cypress feature route. All 1893 paths and authored scripts/loot unchanged; candidate manifest exact. Actual native P121 feature stage attachment, provider, column, locator [68], full exact guard 165196 reads/81345 writes/5 actors on real terrain at seed20261227(-10992,68,-11245), 19 terrain chunks. Ordinary separate actual exact20 target runtime active; no natural live success asserted until stopped WAL+DB proof, no default activation.

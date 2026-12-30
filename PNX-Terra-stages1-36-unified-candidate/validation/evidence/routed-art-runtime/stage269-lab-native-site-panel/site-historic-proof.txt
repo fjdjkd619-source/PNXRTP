@@ -1,0 +1,27 @@
+LAB_SITE_RESULT root=fantasy_r16_author_prism_colossus mode=historic_variant_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_boreal_crown mode=historic_variant_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_eclipse_necropolis mode=historic_variant_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_worldheart_forge mode=historic_variant_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_everbloom_city mode=historic_variant_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_dragon_oath mode=historic_variant_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_astral_sky_citadel mode=floating_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_hourglass_gardens mode=historic_variant_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_obsidian_crown mode=historic_variant_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_stormglass_observatory mode=historic_variant_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_worldheart_suspended mode=floating_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_dawnwater_capital mode=historic_variant_lab observed=true attempted=1 eligible=1 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_amber_span mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_rimepass_cliff_town mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_runebound_liftworks mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_gilded_heron_viaduct mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_orichalcum_orrery mode=site_specific_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_siltreed_canal_gateworks mode=site_specific_lab observed=true attempted=2 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_windlace_crane_court mode=site_specific_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_starfall_shard_sanctuary mode=site_specific_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_valewine_estate mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_ashenbell_foundry mode=site_specific_lab observed=true attempted=1 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_zephyra_singing_arch mode=site_specific_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_opaline_shell_court mode=site_specific_lab observed=true attempted=4 eligible=4 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_moonlit_aqueduct_gardens mode=site_specific_lab observed=false attempted=0 eligible=0 accepted=false
+LAB_SITE_RESULT root=fantasy_r16_author_sablefire_caldera_fortress mode=site_specific_lab observed=true attempted=1 eligible=0 accepted=false
+LAB_NATIVE_SITE_PANEL roots=26 observed=18 accepted=0 grid=163840 biomeChecks=144754 terrainChunks=282 noNaturalRouteActivation=true

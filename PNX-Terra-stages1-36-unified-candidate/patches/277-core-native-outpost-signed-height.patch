@@ -1,0 +1,119 @@
+--- a/src/main/java/org/powernukkitx/level/generator/populator/normal/PillagerOutpostPopulator.java
++++ b/src/main/java/org/powernukkitx/level/generator/populator/normal/PillagerOutpostPopulator.java
+@@ -100,15 +100,13 @@
+         int chunkX = chunk.getX();
+         int chunkZ = chunk.getZ();
+         Level level = chunk.getLevel();
+-        int biome = chunk.getBiomeId(7, chunk.getHeightMap(7, 7) - 1, 7);
++        int biomeY = boundedTopY(chunk, 7, 7);
++        if (biomeY == Integer.MIN_VALUE) return;
++        int biome = chunk.getBiomeId(7, biomeY, 7);
+         if (PLACEMENT.canGenerate(level.getSeed(), random, chunkX, chunkZ, biome)) {
+             random.setSeed(level.getSeed() ^ Level.chunkHash(chunkX, chunkZ));
+-            int y = chunk.getHeightMap(0, 0);
+-
+-            BlockState state = chunk.getBlockState(0, y, 0);
+-            while (isReplaceableSurface(chunk, 0, y, 0, state) && y > 1) {
+-                state = chunk.getBlockState(0, --y, 0);
+-            }
++            int y = findBearingSurface(chunk, 0, 0);
++            if (y == Integer.MIN_VALUE || !templateFits(chunk, y + 1, WATCHTOWER, 0, 0) || !templateFits(chunk, y + 1, WATCHTOWER_OVERGROWN, 0, 0)) return;
+             Position vec = new Position(chunkX << 4, y+1, chunkZ << 4);
+             List<BoundingBox> structurePieces = new ArrayList<>(6);
+             StructureHelper helper = new StructureHelper(level, vec.asBlockVector3());
+@@ -136,16 +134,16 @@
+             fillBase(chunk, y, 0, 0, size.getX(), size.getZ());
+             random.setSeed(level.getSeed() ^ Level.chunkHash(chunkX, chunkZ) ^ 0x5DEECE66DL);
+             if (random.nextBoolean()) {
+-                structurePieces.add(this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX - 1, chunkZ - 1), random, manager));
++                addFeatureBounds(structurePieces, this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX - 1, chunkZ - 1), random, manager));
+             }
+             if (random.nextBoolean()) {
+-                structurePieces.add(this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX - 1, chunkZ + 1), random, manager));
++                addFeatureBounds(structurePieces, this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX - 1, chunkZ + 1), random, manager));
+             }
+             if (random.nextBoolean()) {
+-                structurePieces.add(this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX + 1, chunkZ - 1), random, manager));
++                addFeatureBounds(structurePieces, this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX + 1, chunkZ - 1), random, manager));
+             }
+             if (random.nextBoolean()) {
+-                structurePieces.add(this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX + 1, chunkZ + 1), random, manager));
++                addFeatureBounds(structurePieces, this.tryPlaceFeatureWithBounds(level.getOrGenerateChunk(chunkX + 1, chunkZ + 1), random, manager));
+             }
+             for(Block block1 : manager.getBlocks()) {
+                 if(block1.isAir()) manager.unsetBlockStateAt(block1);
+@@ -170,29 +168,46 @@
+         }
+     }
+ 
+-    protected static void fillBase(IChunk chunk, int baseY, int startX, int startZ, int sizeX, int sizeZ) {
+-        if (chunk == null) {
+-            return;
++    // Height maps are one-above-surface and may equal minHeight in an empty/unready
++    // chunk. Never evaluate a block access before validating the signed dimension bounds.
++    static int boundedTopY(IChunk chunk, int x, int z) {
++        if (chunk == null || x < 0 || x >= 16 || z < 0 || z >= 16) return Integer.MIN_VALUE;
++        int lo=chunk.getDimensionData().getMinHeight(), hi=chunk.getDimensionData().getMaxHeight();
++        long top=(long)chunk.getHeightMap(x,z)-1;
++        return top < lo ? Integer.MIN_VALUE : (int)Math.min(top,hi);
++    }
++
++    static int findBearingSurface(IChunk chunk,int x,int z) {
++        int y=boundedTopY(chunk,x,z);
++        if(y==Integer.MIN_VALUE)return y;
++        int low=chunk.getDimensionData().getMinHeight();
++        for(;y>=low;y--){
++            BlockState st=chunk.getBlockState(x,y,z);
++            if(isLiquid(st)||isLiquid(chunk.getBlockState(x,y,z,1)))return Integer.MIN_VALUE;
++            if(!isReplaceableSurface(chunk,x,y,z,st))return y;
+         }
++        return Integer.MIN_VALUE;
++    }
++    private static boolean isLiquid(BlockState s){String id=s.getIdentifier();return WATER.equals(id)||FLOWING_WATER.equals(id)||LAVA.equals(id)||FLOWING_LAVA.equals(id);}
++    private static boolean templateFits(IChunk c,int y,PNXStructure t,int x,int z){return c!=null&&x>=0&&z>=0&&(long)x+t.getSizeX()<=16&&(long)z+t.getSizeZ()<=16&&y>=c.getDimensionData().getMinHeight()&&(long)y+t.getSizeY()-1<=c.getDimensionData().getMaxHeight();}
++    private static void addFeatureBounds(List<BoundingBox> bounds,BoundingBox value){if(value!=null)bounds.add(value);}
++
++    protected static void fillBase(IChunk chunk, int baseY, int startX, int startZ, int sizeX, int sizeZ) {
++        if (chunk == null || startX<0 || startZ<0 || sizeX<1 || sizeZ<1 || (long)startX+sizeX>16 || (long)startZ+sizeZ>16) return;
++        int low=chunk.getDimensionData().getMinHeight(),high=chunk.getDimensionData().getMaxHeight();
++        if(baseY<=low||baseY>high)return;
+         for (int x = startX; x < startX + sizeX; x++) {
+             for (int z = startZ; z < startZ + sizeZ; z++) {
+                 String baseId = chunk.getBlockState(x, baseY, z).getIdentifier();
+-
+                 switch (baseId) {
+-                    case COBBLESTONE:
+-                    case MOSSY_COBBLESTONE:
+-                    case OAK_LOG:
+-                    case DARK_OAK_LOG:
+-                    case OAK_PLANKS:
+-                    case DARK_OAK_PLANKS:
+-                    case OAK_FENCE:
+-                    case DARK_OAK_FENCE:
+-                        int y = baseY - 1;
+-                        BlockState state = chunk.getBlockState(x, y, z);
+-                        while (isReplaceableSurface(chunk, x, y, z, state) && y > 1) {
+-                            chunk.setBlockState(x, y, z, Registries.BLOCK.get(baseId).getBlockState());
+-                            state = chunk.getBlockState(x, --y, z);
+-                        }
++                    case COBBLESTONE, MOSSY_COBBLESTONE, OAK_LOG, DARK_OAK_LOG, OAK_PLANKS, DARK_OAK_PLANKS, OAK_FENCE, DARK_OAK_FENCE -> {
++                        int y=baseY-1;
++                        // Scan the full signed column before writing. Never construct
++                        // an ungrounded column on void or fluid, and never read below minY.
++                        boolean bearing=false;
++                        for(;y>=low;y--){BlockState state=chunk.getBlockState(x,y,z);if(isLiquid(state)||isLiquid(chunk.getBlockState(x,y,z,1)))break;if(!isReplaceableSurface(chunk,x,y,z,state)){bearing=true;break;}}
++                        if(bearing){BlockState material=Registries.BLOCK.get(baseId).getBlockState();for(int k=baseY-1;k>y;k--)chunk.setBlockState(x,k,z,material);}
++                    }
+                 }
+             }
+         }
+@@ -225,7 +240,8 @@
+         BlockVector3 size = new BlockVector3(template.getSizeX(), template.getSizeY(), template.getSizeZ());
+         int x = random.nextBoundedInt(16 - size.getX());
+         int z = random.nextBoundedInt(16 - size.getZ());
+-        int y = chunk.getHeightMap(x, z) - 1;
++        int y = findBearingSurface(chunk,x,z);
++        if (y == Integer.MIN_VALUE || !templateFits(chunk,y,template,x,z)) return null;
+ 
+         Position base = new Position((chunk.getX() << 4) + x, y, (chunk.getZ() << 4) + z, manager.getLevel());
+         template.preparePlace(base, manager);
