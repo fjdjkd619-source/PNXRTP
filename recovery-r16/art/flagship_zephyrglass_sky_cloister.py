@@ -263,6 +263,11 @@ def zephyrglass_cloister():
     v.goal('Orchard greenhouse',-33,25,0)
     v.goal('Cliff refectory',12,19,9)
     v.goal('Star balcony',38,31,8)
+    # Accessible second star-chart station under the roofed balcony alcove.
+    v.box(35,30,9,38,30,11,CUT);v.box(35,31,9,36,33,10,AIR)
+    v.box(37,31,10,39,31,11,WOOD);v.set(38,32,11,BOOK)
+    v.set(39,32,10,LIGHT)
+    v.goal('Star balcony chart station',36,31,10)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
