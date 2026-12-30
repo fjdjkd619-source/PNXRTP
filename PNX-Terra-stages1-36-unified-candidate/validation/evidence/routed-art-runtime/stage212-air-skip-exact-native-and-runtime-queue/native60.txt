@@ -1,0 +1,12 @@
+== base ==
+EXACT_AIR_SKIP_CLASS_LOADED=false
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+real 21.92
+user 54.47
+sys 5.35
+== candidate ==
+EXACT_AIR_SKIP_CLASS_LOADED=true
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+real 24.37
+user 64.03
+sys 3.45

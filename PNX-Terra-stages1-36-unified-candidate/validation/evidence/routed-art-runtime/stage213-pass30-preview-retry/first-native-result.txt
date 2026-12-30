@@ -1,0 +1,36 @@
+        - structure-mutator@0.1.0-BETA+016961c19
+        - structure-sponge-loader@1.0.0-BETA+016961c19
+        - structure-terrascript-loader@1.2.0-BETA+016961c19
+        - terra@1.0.0
+        - terrascript-function-sampler@1.0.0-BETA+016961c19
+11:43:59 [main] [INFO] Terra addons successfully loaded.
+11:43:59 [main] [INFO] Finished initialization.
+11:43:59 [main] [INFO] Loading config packs...
+11:44:08 [main] [INFO] Loading config pack "overworld:overworld"
+11:44:14 [main] [INFO] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 14127.300946ms.
+11:44:14 [main] [INFO] Loaded packs.
+NATIVE_AUTHORED_GEOMETRY_PASS roots=151 exactReads=31404970 exactWrites=15185400 exactActorIntents=708 rejectedSites=151
+        - structure-mutator@0.1.0-BETA+016961c19
+        - structure-sponge-loader@1.0.0-BETA+016961c19
+        - structure-terrascript-loader@1.2.0-BETA+016961c19
+        - terra@1.0.0
+        - terrascript-function-sampler@1.0.0-BETA+016961c19
+11:44:36 [main] [INFO] Terra addons successfully loaded.
+11:44:36 [main] [INFO] Finished initialization.
+11:44:36 [main] [INFO] Loading config packs...
+11:44:45 [main] [INFO] Loading config pack "overworld:overworld"
+11:44:50 [main] [INFO] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 13989.219019ms.
+11:44:50 [main] [INFO] Loaded packs.
+NATIVE FULL NATURAL BASE PASS observed=60 ordinary=30 rare=30 generatedAtWitness=60 distinctBaseDigests=59 no population/events/client
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newFileChannel(UnixFileSystemProvider.java:213)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:244)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:357)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:399)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:371)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:154)
+	at java.base/java.nio.file.Files.newBufferedReader(Files.java:2645)
+	at java.base/java.nio.file.Files.readAllLines(Files.java:3085)
+	at java.base/java.nio.file.Files.readAllLines(Files.java:3122)
+	at org.powernukkitx.terra.ExportAuthorNativePreviews.main(ExportAuthorNativePreviews.java:49)

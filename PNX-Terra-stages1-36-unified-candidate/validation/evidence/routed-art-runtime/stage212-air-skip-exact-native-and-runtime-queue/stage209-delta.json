@@ -1,0 +1,8 @@
+{
+  "base": "759d389356169ba38ac5670b712ecd68b99f46c2c4e3129af878ef251448db03",
+  "candidate": "a978bca30f4ec83c5828f6d8364acebe378b8c7ed50d190e014fd21215226524",
+  "exactChangedClasses": [],
+  "nestedAddon": "addons/Terra-chunk-generator-noise-3d-1.2.1-BETA+016961c19-all.jar",
+  "nestedAddonSHA256": "281bf32b5acef82d81d54e09771ec8db2504a150cf63407ba000073c98ad6b95",
+  "scope": "isolated exact Stage209 high air candidate, only one embedded addon differs, disk addon matched"
+}
