@@ -14,7 +14,7 @@ public final class LocalSkinLogoutReadback {
         must(args.length==1,"marked disposable fixture root");
         Path root=Path.of(args[0]).toRealPath();
         must(Files.readString(root.resolve(".pnxterra-local-protocol-fixture")).equals("pnxterra-local-protocol-fixture-v1\n"+root+"\n"),"marked fixture only");
-        must(!Files.exists(root.resolve("server.lock")),"closed server required");
+        must(Files.readString(root.resolve("server.exit")).trim().equals("0") && Files.readString(root.resolve("client.exit")).trim().equals("0"),"fixture runner observed both child processes stopped successfully");
         Path db=root.resolve("server_data");Path copy=Files.createTempDirectory("pnx-local-skin-save-");
         try{
             try(var entries=Files.list(db)){for(Path p:entries.toList()){must(Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS),"unexpected database entry");Files.copy(p,copy.resolve(p.getFileName()));}}
