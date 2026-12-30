@@ -1,0 +1,143 @@
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/PNXPlatform.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/PNXPlatform.java
+@@ -185,6 +185,22 @@
+         verifiedPack = new VerifiedPack(pack, before.orElseThrow());
+     }
+ 
++    int dependencyReach(ConfigPack pack, boolean immutableBase) {
++        // Candidate only: exact loaded input binding precedes selection; immutable
++        // new-world runtime receipt revalidates the same identity before journal open.
++        if (immutableBase) {
++            var witness = verifiedGenerationInputs;
++            if (witness == null || witness.pack() != pack)
++                throw new IllegalStateException("Candidate requires independently verified immutable generation inputs");
++            if ("08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(witness.evidence().packSha256())) {
++                if (!org.powernukkitx.terra.crosschunk.bounds.P121ReachCertificate.certifiedP121(witness.evidence(), pack.getStages()))
++                    throw new IllegalStateException("Exact P121 reach candidate proof refused");
++                return 128;
++            }
++        }
++        return dependencyReach(pack);
++    }
++
+     int dependencyReach(ConfigPack pack) {
+         var selection = verifiedPack;
+         return PinnedPackReach.forPack(selection != null && selection.pack() == pack ? selection.snapshot() : null);
+--- a/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/TerraGenerator.java
+@@ -46,7 +46,7 @@
+ import com.dfsek.terra.api.world.chunk.generation.ChunkGenerator;
+ import com.dfsek.terra.api.world.chunk.generation.util.GeneratorWrapper;
+ import com.dfsek.terra.api.world.info.WorldProperties;
+-import lombok.extern.slf4j.Slf4j;
++
+ import org.powernukkitx.utils.random.NukkitRandom;
+ 
+ import java.io.IOException;
+@@ -63,8 +63,8 @@
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-@Slf4j
+ public class TerraGenerator extends PopulatedGenerator implements GeneratorWrapper, BiomedGenerator, Chunk.RegionalClimate {
++    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TerraGenerator.class);
+     private final BiomeProvider biomeProvider;
+     private final ConfigPack configPack;
+     private final int dependencyReach;
+@@ -142,7 +142,7 @@
+         this.configPack = createConfigPack(this.packName);
+         this.chunkGenerator = createGenerator(this.configPack);
+         this.biomeProvider = this.configPack.getBiomeProvider();
+-        this.dependencyReach = PNXPlatform.getInstance().dependencyReach(configPack);
++        this.dependencyReach = PNXPlatform.getInstance().dependencyReach(configPack, productionImmutableBase);
+         log.info("[PNX-Terra] ConfigPack ready: id={} generationStages={} dependencyReach={}",
+                 this.packName, this.configPack.getStages().size(), dependencyReach);
+         this.worldProperties = new WorldProperties() {
+--- /dev/null
++++ b/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.java
+@@ -0,0 +1,85 @@
++package org.powernukkitx.terra.crosschunk.bounds;
++
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.security.*;
++import java.util.HexFormat;
++
++/** Exact P121 candidate, isolated from the existing PinnedPackReach implementation. */
++public final class P121ReachCertificate {
++    private P121ReachCertificate() {}
++    /**
++     * Isolated candidate: exact P121 immutable read policy only. Caller binds the live
++     * ConfigPack and journal receipt; this checks current catalog rows and actual loaded
++     * stage classes, including positive divisor-of-16 resolutions. Legacy worlds never
++     * inherit this optimization. Stage278 independently reviewed all dynamic root closures.
++     */
++    public static boolean certifiedP121(
++            org.powernukkitx.terra.crosschunk.identity.LoadedGenerationInputs.Evidence e,
++            java.util.Collection<?> stages) {
++        if (e == null || stages.size() != 13
++                || !"08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(e.packSha256())
++                || !"2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e".equals(e.addonsSha256())
++                || !"c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0".equals(e.configSha256())
++                || !"archive-sha256:08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed".equals(OrigenBoundsCatalog.PACK_SOURCE)
++                || !"7ead8e928dab133f6a5c064f5d1f46e2573d784d169de610f6e06174fd1f8955".equals(rowsDigest()))
++            return false;
++        try {
++            Class<?> exact = null;
++            java.lang.reflect.Field resolution = null;
++            for (Object stage : stages) {
++                if (stage == null) return false;
++                Class<?> c = stage.getClass();
++                if (exact == null) {
++                    if (!"com.dfsek.terra.addons.generation.feature.FeatureGenerationStage".equals(c.getName())) return false;
++                    try (var in = c.getResourceAsStream("FeatureGenerationStage.class")) {
++                        if (in == null || !"4318412abb98d80f84b3139180b739dc64f6912824f1f34cc6821b502e5d1c96".equals(
++                                HexFormat.of().formatHex(sha256().digest(in.readAllBytes())))) return false;
++                    }
++                    resolution = c.getDeclaredField("resolution");
++                    if (!resolution.trySetAccessible()) return false;
++                    exact = c;
++                }
++                if (c != exact) return false;
++                int n = resolution.getInt(stage);
++                if (n <= 0 || 16 % n != 0) return false;
++            }
++            return true;
++        } catch (IOException | ReflectiveOperationException | RuntimeException unavailable) {
++            return false;
++        }
++    }
++
++    private static String rowsDigest() {
++        var md = sha256();
++        for (var entry : new java.util.TreeMap<>(OrigenBoundsCatalog.allProfiles()).entrySet()) {
++            var p = entry.getValue(); field(md, entry.getKey()); field(md, p.packId()); field(md, p.structureId());
++            for (var b : java.util.List.of(p.writeBounds(), p.readBounds())) {
++                for (int n : new int[]{b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()})
++                    field(md, Integer.toString(n));
++            }
++            for (int n : new int[]{p.maxBlockWrites(), p.maxBlockReads(), p.maxEntitySpawns(), p.transitiveDependencies().size()})
++                field(md, Integer.toString(n));
++            for (var dep : p.transitiveDependencies()) field(md, dep);
++            field(md, p.evidence());
++        }
++        return hex(md);
++    }
++
++    private static void field(MessageDigest digest, String value) {
++        digest.update(value.getBytes(StandardCharsets.UTF_8));
++        digest.update((byte) 0);
++    }
++
++    private static String hex(MessageDigest digest) {
++        return HexFormat.of().formatHex(digest.digest());
++    }
++
++    private static MessageDigest sha256() {
++        try {
++            return MessageDigest.getInstance("SHA-256");
++        } catch (NoSuchAlgorithmException impossible) {
++            throw new AssertionError(impossible);
++        }
++    }
++}
