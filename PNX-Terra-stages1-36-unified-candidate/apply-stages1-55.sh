@@ -39,7 +39,8 @@ for patch in \
   "$ROOT/patches/63-fixed-terra-addon-build-identity.patch" \
   "$ROOT/patches/65-biome-tag-query-identity-cache.patch" \
   "$ROOT/patches/66-extrusion-height-first.patch" \
-  "$ROOT/patches/135-compact-exact-authored-preflight.patch"; do
+  "$ROOT/patches/135-compact-exact-authored-preflight.patch" \
+  "$ROOT/patches/138-compact-exact-authored-cuboid-writes.patch"; do
   echo "Applying $(basename "$patch")"
   git -C "$TERRA" apply --check "$patch"
   git -C "$TERRA" apply "$patch"

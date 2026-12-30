@@ -1135,3 +1135,6 @@ Actual unmodified native95 OOM at same 2560MiB. Exact compiler-bound 85258 gener
 
 ### Stage137 — actual owned-family native read reservations
 10197 actual native derived GETs max111196B instead of134283264B; tight2MiB and uncertain512KiB post-sync native controls. Actual expanded95 generated5 anchors then group plan91,574,112B reservation failed at49MB remaining due large live parser heap; target0/5, graceful own stop0. Next source-faithful native cuboid AST reduction, not lower group budget.
+
+### Stage138 — exact authored cuboid write compiler
+598225 exact cuboids/10451766 cells, actor1664 lines byte untouched; native rotation/ordered read write/physics equivalent. Actual expanded95 1100 anchors in420s without heap denial but 0/5 persisted, graceful stop0. Nonzero strict deadline preserved. Next exact native preflight folding and repeat.

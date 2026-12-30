@@ -1,0 +1,6 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/r16-ci/stage131b/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+AUTHOR_CUBOID_COMPACTOR_CONTRACT_PASS scripts=95 exactCuboids=598225 exactCells=10451766 actorLinesUnchanged=1664 inputChars=72381954 outputChars=25661594 nativeCases=8 refused=5

@@ -1,0 +1,3 @@
+completedAnchors=1100
+persistedTargets=0
+heapDenials=0

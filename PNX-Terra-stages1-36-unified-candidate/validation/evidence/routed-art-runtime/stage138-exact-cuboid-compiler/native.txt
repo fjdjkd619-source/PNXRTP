@@ -1,0 +1,4 @@
+>   00:57:46 [main] [INFO] Done (13.964s)! For help, type "help" or "?"
+  00:57:47 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RESUME_RUNTIME_OPEN world=world|20261228|dimension=0 pack=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a engine=4fff774486996c19ae01b853e63d081e0b93d36adc1bc7c3fb0b8f8aa8ff8c96
+> GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=10667 rows=789351 keys=275378 logical=131997153 peakSampledPhysical=89043368 reusedPlans=8467
+GROUPED_NATIVE_OWNED_READ_WEIGHTS reads=789266 maxReservation=547632 familyMaximum=[241048, 0, 4100, 68, 8, 8, 0]
