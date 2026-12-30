@@ -1,0 +1,48 @@
+name: Exact clean local NetherNet transport probe
+on:
+  push:
+    branches: [work/r16-nethernet-transport-study-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: r16-native-nethernet-transport
+  cancel-in-progress: true
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18240667154
+          run-id: 52745754087
+          github-token: ${{ github.token }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Exact clean local pre-login transport (no real authentication)
+        run: |
+          set -euo pipefail
+          echo 'edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4  baseline/pnx/powernukkitx.jar' | sha256sum -c
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-nethernet-handshake.py baseline/pnx/powernukkitx.jar "$JAVA_HOME" local-probe
+      - name: Collect only scoped diagnostic logs, not keys or world
+        if: always()
+        run: |
+          mkdir -p evidence
+          if test -f local-probe/client.log; then cp local-probe/client.log evidence/; fi
+          if test -f local-probe/client.exit; then cp local-probe/client.exit evidence/; fi
+          if test -f local-probe/server.exit; then cp local-probe/server.exit evidence/; fi
+          if test -f local-probe/server.log; then grep -E 'Opening server on|Done \(|Login Warmup|NetherNet|[Ss]ignaling|[Aa]uthentication|[Ee]xception' local-probe/server.log > evidence/server-summary.log || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-clean-nethernet-local-prelogin
+          path: evidence/
