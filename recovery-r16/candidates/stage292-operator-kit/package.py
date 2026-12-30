@@ -13,7 +13,7 @@ m=json.loads((p/'MANIFEST.json').read_text())
 m.update(core=sha(p/'powernukkitx.jar'),adapter=sha(p/'plugins/PNX-Terra-1.0.0.jar'),
  pregenPlugin=sha(p/'plugins/PNXRTP-1.2.0-P121.jar'),texturePack=sha(next((p/'resource_packs').glob('*.mcpack'))),
  status='initial-test-only',productionAcceptance=False,privateOwnerOnly=False,includesExistingWorlds=False,testOnlyEngineFlagsEnabled=False,
- technicalHead=os.environ.get('GITHUB_SHA','operator-candidate'),networkBinding='0.0.0.0:27052')
+ technicalHead=os.environ.get('GITHUB_SHA','operator-candidate'),networkBinding='0.0.0.0:27052',networkDefaults={'enableQuery':False,'signalingPort':27052,'udpPort':27052})
 pack=next((p/'resource_packs').glob('*.mcpack'))
 with zipfile.ZipFile(pack) as spec:
  header=json.loads(spec.read('manifest.json'))['header']
@@ -26,7 +26,15 @@ m['testEvidence']={'sourceCandidateFresh':'Stage291 phase 24.02s all five durabl
  'operatorKit':'Fresh initial test candidate; no final Nexuz or artistic acceptance claim'}
 (p/'MANIFEST.json').write_text(json.dumps(m,indent=2)+'\n')
 # User's allocated Nexuz port, preserve Xbox Authentication and allowlist.
-pf=p/'pnx.yml';pf.write_text(pf.read_text().replace('ip: 127.0.0.1','ip: 0.0.0.0').replace('port: 19132','port: 27052'))
+pf=p/'pnx.yml'
+pnx=pf.read_text()
+# The pinned ready template has no network-settings section. Fail rather than create duplicate keys
+# if the input schema changes; the operator can edit all three values after extraction.
+assert not any(line.strip().split(':',1)[0] in ('network-settings','enableQuery','nethernet','signalingPort','udpPort') for line in pnx.splitlines()), 'Unexpected existing network configuration: merge deliberately'
+pnx=pnx.replace('ip: 127.0.0.1','ip: 0.0.0.0').replace('port: 19132','port: 27052')
+assert '  ip: 0.0.0.0\n' in pnx and '  port: 27052\n' in pnx
+pnx=pnx.rstrip()+'\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    signalingPort: 27052\n    udpPort: 27052\n'
+pf.write_text(pnx)
 pf=p/'server.properties';pf.write_text(pf.read_text().replace('server-ip=127.0.0.1','server-ip=0.0.0.0').replace('server-port=19132','server-port=27052'))
 files=[p/'powernukkitx.jar',p/'plugins/PNX-Terra-1.0.0.jar',p/'plugins/PNXRTP-1.2.0-P121.jar',p/'plugins/PNX-Terra/config.yml']+list((p/'plugins/PNX-Terra/packs').rglob('*'))+list((p/'plugins/PNX-Terra/addons').rglob('*'))
 (p/'ENGINE_SHA256SUMS').write_text(''.join(f'{sha(f)}  {f.relative_to(p)}\n' for f in sorted(files) if f.is_file()))
