@@ -65,6 +65,10 @@ public final class PlacementJournal implements AutoCloseable {
     private int completedAnchorCount;
     private int appliedChunkCount;
     private long nextSequence = 1;
+    // The spool is ordered by authoritative sequence. Live append deduplicates
+    // placement/start/completion identity and grouped settled ACKs; legacy or
+    // recovered repeated identities retain the external-sort fallback.
+    private boolean historyNeedsIdentityDedup;
     private long retainedTargetIndexEntries;
     private long retainedIdentityBytes;
     private long checkpointWatermark;
@@ -173,6 +177,8 @@ public final class PlacementJournal implements AutoCloseable {
             // every unopened sibling WAL while excluding this world's active scratch tree.
             JournalCommittedDiskUsage.reconcileRoot();
             boolean group = groupedDerivedRecovery && !empty;
+            // The bound immutable candidate stores only validated 32-byte spool locations.
+            // Raw legacy and standalone index formats remain unchanged.
             placementStore = group ? JournalShardedIndex.createUnpublished(indexDirectory)
                                    : useRebuildableWalLive ? JournalShardedIndex.openRebuildableWalLive(indexDirectory,processLock)
                                    : new JournalShardedIndex(indexDirectory);
@@ -321,6 +327,7 @@ public final class PlacementJournal implements AutoCloseable {
             long sequence = nextSequence;
             byte[] payload;
             List<JournalShardedIndex.Mutation> indexMutations;
+            byte[] storedValue;
             long encodingWeight = JournalHeapBudget.estimateWeight(
                     MAX_FRAME, 3L, 64L * 1024L);
             JournalHeapBudget.Lease encodingReservation = JournalHeapBudget.reserve(encodingWeight);
@@ -331,7 +338,8 @@ public final class PlacementJournal implements AutoCloseable {
                 long frameBytes = HEADER_BYTES + (long) payload.length + TRAILER_BYTES;
                 JournalDiskBudget.Lease walAdmission = JournalDiskBudget.reserveCommitted(path, frameBytes);
                 try {
-                    indexMutations = preflightPlacementIndexes(id, payload, record, targets);
+                    storedValue = planPlacementValue(payload,history.bytesWritten());
+                    indexMutations = preflightPlacementIndexes(id, storedValue, record, targets);
                     appendFrame(payload, walAdmission); // durable before visible in memory / return
                     walAdmission = null; // appendFrame owns and releases or retains the lease
                 } finally {
@@ -339,11 +347,11 @@ public final class PlacementJournal implements AutoCloseable {
                 }
                 // The exact current-format bytes are still covered by the encoding lease.
                 // Reuse them rather than counting and serializing the same immutable record again.
-                appendEncodedToHistory(payload);
+                storedValue = appendPlacementToHistory(payload,storedValue);
             } finally {
                 encodingReservation.close();
             }
-            appendToPlacementStore(id, payload);
+            appendToPlacementStore(id, storedValue);
             placementCount++;
             try {
                 publishEntitySpawnOwners(id, record);
@@ -370,7 +378,7 @@ public final class PlacementJournal implements AutoCloseable {
         GroupPlanLimitException(String message,Throwable cause){super(message,cause);}
     }
     private record GroupIndexKey(String family,String key) {}
-    private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,
+    private record PreparedPlacement(long sequence,PlacementRecord record,byte[] payload,byte[] storedValue,
                                      List<JournalShardedIndex.Mutation> mutations) {}
 
     /** Package-private, unselected experiment for a later explicitly staged anchor API.
@@ -402,7 +410,7 @@ public final class PlacementJournal implements AutoCloseable {
                 List<JournalShardedIndex.Mutation> ordered=new ArrayList<>();
                 List<Long> results=new ArrayList<>();
                 List<byte[]> frames=new ArrayList<>();
-                long sequence=nextSequence,weight=0,frameBytes=0;
+                long sequence=nextSequence,weight=0,frameBytes=0,spoolOffset=history.bytesWritten();
                 int projectedOwnerCount=retainedEntityOwnerCount;
                 var projectedTargets=new JournalTargetIndex((family,key)->{
                     byte[] value=pendingRows.get(new GroupIndexKey(family,key));
@@ -428,7 +436,9 @@ public final class PlacementJournal implements AutoCloseable {
                     catch(JournalCapacityException bounded){throw new GroupPlanLimitException("Placement group encoded payload limit",bounded);}
                     weight=Math.addExact(weight,payload.length);
                     List<JournalShardedIndex.Mutation> mutations=new ArrayList<>();
-                    mutations.add(new JournalShardedIndex.Mutation("placements",id,payload,false));
+                    byte[] storedValue=planPlacementValue(payload,spoolOffset);
+                    spoolOffset=Math.addExact(spoolOffset,8L+payload.length-1L);
+                    mutations.add(new JournalShardedIndex.Mutation("placements",id,storedValue,false));
                     for(var spawn:record.entitySpawns()) {
                         String previous=pendingOwners.putIfAbsent(spawn.stableUuid(),id);
                         if(previous!=null&&!previous.equals(id))throw new IOException("Group entity UUID ownership collision");
@@ -445,7 +455,7 @@ public final class PlacementJournal implements AutoCloseable {
                         if(rowBytes>TEST_GROUP_BYTES-weight)throw new GroupPlanLimitException("Placement group encoded plan limit");
                         weight+=rowBytes;pendingRows.put(new GroupIndexKey(mutation.family(),mutation.key()),value);
                     }
-                    var item=new PreparedPlacement(sequence,record,payload,List.copyOf(mutations));
+                    var item=new PreparedPlacement(sequence,record,payload,storedValue,List.copyOf(mutations));
                     staged.put(id,item);prepared.add(item);ordered.addAll(mutations);frames.add(payload);results.add(sequence);
                     sequence=Math.incrementExact(sequence);frameBytes=Math.addExact(frameBytes,HEADER_BYTES+(long)payload.length+TRAILER_BYTES);
                 }
@@ -472,7 +482,7 @@ public final class PlacementJournal implements AutoCloseable {
                 try {
                     for(var item:prepared) {
                         String id=item.record.key().stableId();
-                        appendEncodedToHistory(item.payload);appendToPlacementStore(id,item.payload);
+                        appendToPlacementStore(id,appendPlacementToHistory(item.payload,item.storedValue));
                         placementCount++;
                         publishEntitySpawnOwners(id,item.record);
                         if (finalTargets == null) publishTargetPlacementIndexes(item.mutations);
@@ -573,6 +583,7 @@ public final class PlacementJournal implements AutoCloseable {
             byte[] payload = encodeCurrentEvent(new JournalEvent.ChunkApplied(sequence, worldKey, target, digest));
             appendFrame(payload);
             appendEncodedToHistory(payload);
+            if (existing != null) historyNeedsIdentityDedup = true;
             try {
                 writeAppliedChunkState(id, new AppliedChunkState(digest, sequence));
                 if (newIdentity) appliedChunkCount++;
@@ -841,8 +852,25 @@ public final class PlacementJournal implements AutoCloseable {
             lock.lock();
             try {
                 ensureOpen();
-                Path compactedSpoolPath = createScratchSpoolPath();
                 long watermark = nextSequence - 1;
+                // Exact bound immutable history without repeated logical identities
+                // is already the sorted compactor's output. Stream the verified
+                // CRC-checked spool directly, keep its existing ownership and
+                // never create identity/sequence sort runs in this case.
+                if (boundPolicy != null && useRebuildableWalLive && !historyNeedsIdentityDedup) {
+                    writeCompressedCheckpointWithAdmission(checkpointPath, watermark, history);
+                    rotateCheckpoint(watermark);
+                    checkpointWatermark = watermark;
+                    reconcileCommittedDiskUsage();
+                    JournalDiskBudget.releaseRetainedFor(path);
+                    JournalDiskBudget.releaseRetainedFor(checkpointPath);
+                    JournalDiskBudget.releaseRetainedFor(compactionMarkerPath);
+                    automaticCompactionFailure = null;
+                    System.getLogger(PlacementJournal.class.getName()).log(System.Logger.Level.INFO,
+                            "Canonical ordered history checkpoint published without external sort at watermark {0}", watermark);
+                    return;
+                }
+                Path compactedSpoolPath = createScratchSpoolPath();
                 JournalEventSpool previousHistory = history;
                 JournalEventSpool compacted = JournalEventExternalCompactor.compact(
                         previousHistory, scratchDirectory, compactedSpoolPath);
@@ -854,15 +882,31 @@ public final class PlacementJournal implements AutoCloseable {
                     if(boundPolicy!=null && useRebuildableWalLive)
                         writeCompressedCheckpointWithAdmission(checkpointPath,watermark,compacted);
                     else writeCheckpointWithAdmission(checkpointPath, watermark, compacted);
-                    runCompactionRotation(() -> {
-                        writeCompactionMarkerWithAdmission(watermark);
-                        channel.truncate(0);
-                        channel.position(0);
-                        channel.force(true);
-                        Files.delete(compactionMarkerPath);
-                        forceDirectory(path.toAbsolutePath().getParent());
-                    });
+                    rotateCheckpoint(watermark);
+                    if(spoolLocations()){
+                        // Old spool stays alive until every stable key has a verified
+                        // new-generation location. Any partial remap poisons this
+                        // instance; the next open rebuilds from durable authority.
+                        try(var scope=maintenanceLease.borrowForRecovery()){
+                            long[] remapped={0};
+                            compacted.forEachIndexedPlacement((id,location)->{
+                                PlacementRecord previous=loadPlacement(id);
+                                byte[] raw=compacted.readIndexedCurrentPlacement(location);
+                                long weight=JournalHeapBudget.estimateWeight(raw.length,2L,64L*1024L);
+                                try(var checked=JournalHeapBudget.reserve(weight)){
+                                    var decoded=decode(raw);
+                                    if(previous==null||!(decoded instanceof JournalEvent.PlacementCommitted event)||!event.record().key().stableId().equals(id)
+                                            ||!sameRecord(previous,event.record()))
+                                        throw new IOException("Compaction placement pointer identity/content mismatch: "+id);
+                                }
+                                placementStore.put("placements",id,location.encode());
+                                remapped[0]++;
+                            });
+                            if(remapped[0]!=placementCount)throw new IOException("Compaction placement pointer count mismatch");
+                        }catch(IOException|RuntimeException|Error remapFailure){poisoned=true;throw remapFailure;}
+                    }
                     history = compacted;
+                    historyNeedsIdentityDedup = false;
                     checkpointWatermark = watermark;
                     installed = true;
                     try {
@@ -892,6 +936,17 @@ public final class PlacementJournal implements AutoCloseable {
         } finally {
             maintenanceLease.close();
         }
+    }
+
+    private void rotateCheckpoint(long watermark) throws IOException {
+        runCompactionRotation(() -> {
+            writeCompactionMarkerWithAdmission(watermark);
+            channel.truncate(0);
+            channel.position(0);
+            channel.force(true);
+            Files.delete(compactionMarkerPath);
+            forceDirectory(path.toAbsolutePath().getParent());
+        });
     }
 
     @FunctionalInterface
@@ -970,7 +1025,7 @@ public final class PlacementJournal implements AutoCloseable {
     }
 
     private PlacementRecord loadPlacementForDigest(String placementId) throws IOException {
-        byte[] placement = placementStore.get("placements", placementId);
+        byte[] placement = readPlacementBytes(placementId);
         if (placement == null) return null;
         long heapWeight = JournalHeapBudget.estimateWeight(placement.length, 2L, 64L * 1024L);
         JournalHeapBudget.Lease reservation = JournalHeapBudget.reserve(heapWeight);
@@ -1007,15 +1062,41 @@ public final class PlacementJournal implements AutoCloseable {
         return List.copyOf(result);
     }
 
+    private boolean spoolLocations(){return boundPolicy!=null&&useRebuildableWalLive;}
+
+    private byte[] readPlacementBytes(String id)throws IOException {
+        byte[] value=placementStore.get("placements",id);
+        if(value==null||!spoolLocations())return value;
+        return history.readIndexedCurrentPlacement(JournalEventSpool.PlacementLocation.decode(value));
+    }
+
+    private byte[] planPlacementValue(byte[] raw,long offset)throws IOException {
+        return spoolLocations()?history.planCurrentPlacement(raw,offset).encode():raw;
+    }
+
+    /** Caller owns the already-durable WAL frame and verified preflight value. */
+    private byte[] appendPlacementToHistory(byte[] raw,byte[] planned)throws IOException {
+        try{
+            if(!spoolLocations()){appendEncodedToHistory(raw);return raw;}
+            byte[] actual=history.appendIndexedCurrentPlacement(raw).encode();
+            if(!Arrays.equals(actual,planned))throw new IOException("Placement spool location differs from exact preflight");
+            return actual;
+        }catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}
+    }
+
     private PlacementRecord loadPlacement(String placementId) throws IOException {
-        byte[] encoded = placementStore.get("placements", placementId);
+        byte[] encoded = readPlacementBytes(placementId);
         if (encoded == null) return null;
-        JournalEvent event = decode(encoded);
-        if (!(event instanceof JournalEvent.PlacementCommitted committed)
-                || !committed.record().key().stableId().equals(placementId)) {
-            throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
+        // A thin location can expand far beyond the derived shard row. The
+        // read path admits the encoded bytes and this separate decode envelope.
+        try(var reservation=spoolLocations()?JournalHeapBudget.reserve(JournalHeapBudget.estimateWeight(encoded.length,2L,64L*1024L)):null){
+            JournalEvent event = decode(encoded);
+            if (!(event instanceof JournalEvent.PlacementCommitted committed)
+                    || !committed.record().key().stableId().equals(placementId)) {
+                throw new IOException("Disk-backed placement index identity mismatch: " + placementId);
+            }
+            return committed.record();
         }
-        return committed.record();
     }
 
     private List<JournalShardedIndex.Mutation> preflightPlacementIndexes(String placementId, byte[] encoded,
@@ -1946,10 +2027,12 @@ public final class PlacementJournal implements AutoCloseable {
             case JournalEvent.AnchorCompleted a -> a.worldKey();
             case JournalEvent.ChunkApplied a -> a.worldKey();
         });
+        boolean indexedHistoryAppended = false;
         if (event instanceof JournalEvent.PlacementCommitted p) {
             worldKeyBytes(p.record().key().worldKey());
             String id = p.record().key().stableId();
             PlacementRecord previous = loadPlacement(id);
+            if (previous != null) historyNeedsIdentityDedup = true;
             if (previous != null && !sameRecord(previous, p.record()))
                 throw new IOException("Duplicate placement key collision in WAL");
             if (previous == null) {
@@ -1959,7 +2042,12 @@ public final class PlacementJournal implements AutoCloseable {
                         ? validatedFrame : encodePlacement(p.sequence(), p.record());
                 Set<ChunkPos> targets = checkedTargets(p.record());
                 validateEntitySpawnOwnership(id, p.record());
-                placementStore.put("placements", id, encoded);
+                byte[] storedValue=encoded;
+                if(spoolLocations()){
+                    storedValue=history.appendIndexedCurrentPlacement(encoded).encode();
+                    indexedHistoryAppended=true;
+                }
+                placementStore.put("placements", id, storedValue);
                 placementCount++;
                 publishEntitySpawnOwners(id, p.record());
                 indexPlacement(id, targets);
@@ -1968,6 +2056,7 @@ public final class PlacementJournal implements AutoCloseable {
             int identityBytes = worldKeyBytes(a.worldKey());
             AnchorId id = new AnchorId(a.worldKey(), a.anchor());
             Long existingSequence = readAnchorSequence("started-anchors", id);
+            if (existingSequence != null) historyNeedsIdentityDedup = true;
             boolean newIdentity = existingSequence == null;
             ensureAnchorCapacity(id);
             if (newIdentity) {
@@ -1984,6 +2073,7 @@ public final class PlacementJournal implements AutoCloseable {
             ensureAnchorCapacity(id);
             if (newIdentity) ensureIdentityCapacity(identityBytes);
             Long completedSequence = readAnchorSequence("completed-anchors", id);
+            if (completedSequence != null) historyNeedsIdentityDedup = true;
             if (completedSequence == null && completedAnchorCount >= MAX_RETAINED_ANCHORS)
                 throw capacityExceeded("completed-anchor index", completedAnchorCount, MAX_RETAINED_ANCHORS);
             if (newIdentity) {
@@ -1999,6 +2089,7 @@ public final class PlacementJournal implements AutoCloseable {
             int identityBytes = worldKeyBytes(a.worldKey());
             ChunkId id = new ChunkId(a.worldKey(), a.target());
             AppliedChunkState previous = readAppliedChunkState(id);
+            if (previous != null) historyNeedsIdentityDedup = true;
             boolean newIdentity = previous == null;
             if (newIdentity && appliedChunkCount >= MAX_RETAINED_APPLIED_CHUNKS)
                 throw capacityExceeded("applied-chunk index", appliedChunkCount, MAX_RETAINED_APPLIED_CHUNKS);
@@ -2009,7 +2100,7 @@ public final class PlacementJournal implements AutoCloseable {
                 retainedIdentityBytes += identityBytes;
             }
         }
-        history.append(event);
+        if(!indexedHistoryAppended)history.append(event);
     }
 
     // Shared with the offline smoke verifier. Does not open a journal or rebuild derived files.
@@ -2168,7 +2259,7 @@ public final class PlacementJournal implements AutoCloseable {
         return ((JournalEvent.ChunkApplied)e).sequence();
     }
     private long sequenceOfPlacement(String id) throws IOException {
-        byte[] encoded = placementStore.get("placements", id);
+        byte[] encoded = readPlacementBytes(id);
         if (encoded == null)
             throw new IOException("Missing disk-backed placement sequence: " + id);
         JournalEvent event = decode(encoded);

@@ -6,7 +6,7 @@ name: Nexuz fresh adapter + R16StructureRegistry artifacts
 
 on:
   push:
-    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228, work/r16-full-20261228]
+    branches: [work/nexuz-runtime-20261227, work/r16-unified-20261228, work/r16-thin-index-clean-20261230]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
           path: adapter
 
       - name: Checkout pinned TerraOverworldConfig
-        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-thin-index-clean-20261230'
         uses: actions/checkout@v4
         with:
           repository: PolyhedralDev/TerraOverworldConfig
@@ -76,7 +76,7 @@ jobs:
           cache-read-only: false
 
       - name: Migrate R4 ConfigPack and generate the complete bounds catalog
-        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-full-20261228'
+        if: github.ref != 'refs/heads/work/r16-unified-20261228' && github.ref != 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -115,7 +115,7 @@ jobs:
             "$CANDIDATE/source/org/powernukkitx/terra/crosschunk/bounds/OrigenBoundsCatalog.java"
 
       - name: Restore exact R16 bench sources and generate bounded catalog (staging only)
-        if: github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228'
+        if: github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -136,7 +136,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/bench/restore_pack.py" \
             --source "$RUNNER_TEMP/r16-source" --destination "$PACK_DIR"
           PACK_MANIFEST="$GITHUB_WORKSPACE/candidate/recovery-r16/bench/pack-manifest.json"
-          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-thin-index-clean-20261230 ]]; then
             python3 -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0 Pillow
             mv "$PACK_DIR" "$RUNNER_TEMP/bench-OVERWORLD"
             python3 "$GITHUB_WORKSPACE/candidate/recovery-r16/art/compose.py" \
@@ -163,7 +163,7 @@ jobs:
           echo "PNX_R16_STAGING_PACK_DIR=$PACK_DIR" >> "$GITHUB_ENV"
 
       - name: Verify exact generation-input identity and replacement controls
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -208,7 +208,7 @@ jobs:
             --pnx-ref 94366754702c88cdeea4a2f6316a6785c1099251
 
       - name: Refuse unsafe new-world immutable policy provisioning
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -219,14 +219,14 @@ jobs:
             --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
 
       - name: Verify native registry for exact R16 staging pack and paired-bed candidate
-        if: success() && (github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-full-20261228')
+        if: success() && (github.ref == 'refs/heads/work/r16-unified-20261228' || github.ref == 'refs/heads/work/r16-thin-index-clean-20261230')
         shell: bash
         run: |
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           export JAVA_HOME="$JAVA_HOME_25_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
-          if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-thin-index-clean-20261230 ]]; then
             python3 "$CANDIDATE/validation/validate-exact-r16-input.py" "$PNX_R16_STAGING_PACK_DIR" --routed-art \
               --adapter "$GITHUB_WORKSPACE/adapter/build/libs/PNX-Terra-1.0.0.jar"
           fi
@@ -237,7 +237,7 @@ jobs:
             | tee "$RUNNER_TEMP/r16-native-states.log"
 
       - name: Verify native biome query pack-identity cache
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -255,7 +255,7 @@ jobs:
           java -Xmx256m -XX:ActiveProcessorCount=2 -cp "$WORK/classes:$CP" BiomeExtrusionHeightGateTest
 
       - name: Verify scoped ordinary view geometry, readiness priority and controlled cancellation
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -270,7 +270,7 @@ jobs:
           done
 
       - name: Verify native disk quota and permanent journal failure contracts
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -303,7 +303,7 @@ jobs:
           done
 
       - name: Verify bounded checkpoint v2, physical quota and abrupt process recovery
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -343,13 +343,21 @@ jobs:
           grep -Fx 'RECEIPT=87df0cd695050b846908370af5ca534dddf8d773cacfae7871219fd39d874603' "$WORK/live-target-group.txt"
           python - "$WORK/live-target-group.txt" <<'PY'
           import hashlib,sys
-          rows=sorted(x for x in open(sys.argv[1]).read().splitlines() if x.startswith("INDEX="))
-          assert len(rows)==535 and hashlib.sha256("\n".join(rows).encode()).hexdigest()=="d463dca23f90eb8f19333ef367379e1e245e75a9196232bc9a3c116c7dd8fa13"
+          lines=open(sys.argv[1]).read().splitlines()
+          rows=sorted(x for x in lines if x.startswith("INDEX=") and not x.startswith("INDEX=placements/"))
+          assert len(rows)==53 and hashlib.sha256("\n".join(rows).encode()).hexdigest()=="fd2de116b4d52e8f55b5d222b3e4ceb49f13a3a4cecaa63b11e947661fdda314"
+          assert len([x for x in lines if x.startswith("INDEX=placements/")])==482
+          assert sorted(x for x in lines if x.startswith("TARGET="))==sorted([
+              "TARGET=ChunkPos[x=-2, z=0] d5f5a3e0bbbe2d76bc6be55a87c101c4fc19772969bab8457e13ea8dcb97d387",
+              "TARGET=ChunkPos[x=0, z=0] b9faa9d067ef78d26482f79faa07cb35bd948246bdde94b8ba1aac8222b7af1f",
+              "TARGET=ChunkPos[x=1, z=0] c132e55ad66e60afb5e539a9d61bd66e246f0fec7214b4cf00172f610372f6ea"])
           PY
           "${J[@]}" "$C.LiveTargetCoalesceFaultContracts" "$WORK/live-target-fault"
+          javac -proc:none --release 21 -cp "$CP" -d "$WORK/classes" "$TESTS/ThinPlacementIndexContracts.java"
+          "${J[@]}" "$C.ThinPlacementIndexContracts" "$WORK/thin-slot-contract"
 
       - name: Verify native gravel physics and durable prephysics readback
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -366,7 +374,7 @@ jobs:
           java -Xmx1g -XX:ActiveProcessorCount=2 -cp "$WORK/witness:$CORE:$ADAPTER" org.powernukkitx.terra.crosschunk.finalize.NativeProjectionReadbackWitness "$WORK/native"
 
       - name: Verify native liquid queue sealing and restart while held
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -415,7 +423,7 @@ jobs:
             "$(find "$WORK/native/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$(find "$WORK/waterlogged/seed/fixture-wal" -maxdepth 1 -name '*.wal')" "$WORK/waterlogged/seed/native-envelope-pending.tsv"
 
       - name: Re-run native geometry on the exact composed art pack
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -426,7 +434,7 @@ jobs:
             "$JAVA_HOME_25_X64" "$RUNNER_TEMP/art-native" --verify-routed-features --verify-provider-recovery --verify-current-route-sites
 
       - name: Verify actual loaded generation identity without activating policy
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -463,7 +471,7 @@ jobs:
             cp "$PNX_R16_STAGING_PACK_MANIFEST" artifact-output/content-pack/manifest.json
             cp "$RUNNER_TEMP/r16-native-states.log" artifact-output/content-pack/
             printf '%s\n' 'STAGING ONLY: exact restored or composed R16 pack, not production/client/Nexuz acceptance. Native actor placement, full content and player checks remain open.' > artifact-output/STAGING-ONLY.txt
-            if [[ "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then
+            if [[ "$GITHUB_REF" == refs/heads/work/r16-thin-index-clean-20261230 ]]; then
               cp -a candidate/resource_packs artifact-output/
               cp -a candidate/optional_resource_packs artifact-output/
               cp "$RUNNER_TEMP/art-native/"{native.tsv,inputs.json,native.log,feature-routes.log,provider-recovery.tsv,provider-recovery.log,natural-route-gate.tsv,natural-route-gate.log} artifact-output/content-pack/
@@ -517,13 +525,13 @@ jobs:
           set -euo pipefail
           CANDIDATE="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate"
           minimum=228
-          if [[ "$GITHUB_REF" == refs/heads/work/r16-unified-20261228 || "$GITHUB_REF" == refs/heads/work/r16-full-20261228 ]]; then minimum=391; fi
+          if [[ "$GITHUB_REF" == refs/heads/work/r16-unified-20261228 || "$GITHUB_REF" == refs/heads/work/r16-thin-index-clean-20261230 ]]; then minimum=391; fi
           bash "$CANDIDATE/validation/check-bounds-catalog-jar.sh" \
             --adapter-jar "$GITHUB_WORKSPACE/artifact-output/adapter/PNX-Terra-1.0.0.jar" \
             --minimum-profiles "$minimum"
 
       - name: Compose and verify exact canonical-alias expanded author staging (151)
-        if: success() && github.ref == 'refs/heads/work/r16-full-20261228'
+        if: success() && github.ref == 'refs/heads/work/r16-thin-index-clean-20261230'
         shell: bash
         run: |
           set -euo pipefail
@@ -578,10 +586,10 @@ jobs:
           )
 
       - name: Upload fresh artifacts
-        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != '' && (github.ref != 'refs/heads/work/r16-full-20261228' || success())
+        if: always() && hashFiles('artifact-output/pnx/powernukkitx.jar') != '' && (github.ref != 'refs/heads/work/r16-thin-index-clean-20261230' || success())
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.ref == 'refs/heads/work/r16-full-20261228' && 'r16-full-staging-artifacts' || github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
+          name: ${{ github.ref == 'refs/heads/work/r16-thin-index-clean-20261230' && 'r16-thin-index-clean-artifacts' || github.ref == 'refs/heads/work/r16-unified-20261228' && 'r16-unified-staging-artifacts' || 'nexuz-fresh-artifacts' }}
           path: artifact-output/
           if-no-files-found: error
           include-hidden-files: true
