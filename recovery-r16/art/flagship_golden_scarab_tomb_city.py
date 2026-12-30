@@ -128,5 +128,43 @@ def golden_scarab_tomb_city():
     for x in (-7,7):v.box(x,-18,24,x,-14,25,BOOK)
     v.box(-8,-19,17,-6,-19,20,CUT);v.box(-8,-18,17,-6,-16,20,AIR)
     v.goal('processional road',0,1,26);v.goal('embalmer workshop',-26,1,12);v.goal('offering hall',26,1,12);v.goal('central nave',0,1,-3);v.goal('solar observatory',0,20,5);v.goal('upper crypt',0,-7,-11);v.goal('deep burial hall',0,-18,18)
+    # An external mortuary temple at the west leg and open eastern funerary garden.
+    v.box(-39,0,-12,-29,0,1,CUT);v.box(-39,1,-12,-29,9,1,SAND)
+    v.box(-38,1,-11,-30,8,0,AIR);v.box(-36,1,1,-32,5,3,AIR)
+    v.box(-35,0,1,-33,0,19,CUT);v.box(-35,1,1,-33,3,19,AIR)
+    for x in (-39,-35,-29):
+        pillar(v,x,1,1,10,COLUMN,GOLD)
+        v.box(x-1,10,0,x+1,11,2,CUT)
+    for z in (-10,-6,-2):
+        v.box(-39,4,z-1,-39,7,z+1,BLUE)
+        v.box(-40,3,z-2,-38,3,z+2,GOLD)
+        for zz in (z-2,z+2):pillar(v,-40,zz,3,9,COLUMN,GOLD)
+    for y in range(10,18):
+        r=max(1,6-(y-10)//2);v.box(-34-r,y,-13,-34+r,y,2,TEAL if y%2 else CUT)
+    v.box(-37,1,-10,-35,1,-7,WOOD);v.set(-36,2,-9,LIGHT)
+    v.box(-32,1,-9,-31,3,-7,BOOK)
+    v.box(29,0,-13,39,0,0,CUT)
+    for x,z,h in ((30,-11,11),(37,-11,8),(30,-3,6),(37,-3,9)):
+        pillar(v,x,z,1,h,COLUMN,GOLD)
+        v.box(x-1,h,z-1,x+1,h,z+1,TEAL)
+    v.box(29,8,-11,38,8,-10,CUT)
+    v.box(29,8,-4,38,8,-3,CUT)
+    v.box(30,0,1,35,0,19,CUT);v.box(30,1,1,35,3,19,AIR)
+    for z in (-9,-5):
+        v.box(32,0,z-1,35,0,z+1,GARDEN);v.set(33,1,z,LEAF)
+    # Radial funerary chapels added on the deepest stratum; no new identical chest.
+    for side in (-1,1):
+        cx=side*20
+        v.box(cx-6,-21,10,cx+6,-11,23,SLATE)
+        v.box(cx-5,-18,11,cx+5,-12,22,AIR)
+        v.box(cx-5,-19,11,cx+5,-19,22,CUT)
+        v.box(min(side*12,side*17),-18,15,max(side*12,side*17),-14,18,AIR)
+        for z in (12,21):
+            pillar(v,cx+side*4,z,-18,-12,COLUMN,GOLD)
+            v.box(cx-2,-18,z-1,cx+2,-17,z+1,CUT)
+            v.set(cx,-16,z,AMETHYST if side<0 else BLUE)
+        v.box(cx+side*3,-18,15,cx+side*4,-16,18,BOOK)
+    v.goal('western mortuary chapel',-34,1,-4);v.goal('eastern sunset garden',34,1,-7)
+    v.goal('deep funerary inscription chapel',-20,-18,17);v.goal('deep offering chapel',20,-18,17)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
