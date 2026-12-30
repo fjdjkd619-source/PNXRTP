@@ -32,7 +32,7 @@
     {
       "profileId": "hollow_star_abyss",
       "sourcePath": "recovery-r16/art/flagship_hollow_star_abyss.py",
-      "gitBlobSha1": "7ee988ed539b559ac650b233d60ec1a11bb53ba8",
+      "gitBlobSha1": "fd042df450a6cf525007fa8339590b9d32702f03",
       "featureRootId": "fantasy_echo_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/hollow_star_abyss.v1.authoring.json",
@@ -41,12 +41,15 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=8",
-          "route_goals=25/25 walkable and reachable",
-          "dimensions=123x97x121; explicit_cells=452566; occupied_nonair=168803",
-          "new sculpted north cavern gate with asymmetric pylons, layered archivolts and raised star relief, rooted flying ribs; differentiated midlevel maze memorial, armory and cartographer niches; previous chests/route coordinates preserved",
-          "actual opposite-view exterior and isolated middle/lower stratum rendered and inspected before final furnishing pass; native/client/final artistic acceptance remains open"
+          "route_goals=28/28 walkable and reachable",
+          "dimensions=123x97x121; explicit_cells=453038; occupied_nonair=169792",
+          "occupied_bounds=[-61,-57,-59,61,39,61]",
+          "two exact repeated row SHA256 4f142321c62f39d7621395d2c6e26551700ae51ca024f3e3b45f13502f2f66fe",
+          "negative disconnected rejected",
+          "A three-level north-east memorial chasm, exposed vaulted ribs, two actual skybridges and a deep memorial chamber. Original spawner/trial/vault/chest identities and fourth stratum remain.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1127,7 +1130,7 @@
     {
       "profileId": "emberwadi_cliff_city",
       "sourcePath": "recovery-r16/art/flagship_emberwadi_cliff_city.py",
-      "gitBlobSha1": "cb7ad4a65c305ab2a7486758f23354e92b0722b6",
+      "gitBlobSha1": "58cdfaf80f5a58f589613dc87feb4a7844a54b50",
       "featureRootId": "fantasy_emberwadi_cliff_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/emberwadi_cliff_city.v1.authoring.json",
@@ -1136,14 +1139,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=149; zero side/bottom leaks",
+          "water_cells=149; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=447",
-          "route_goals=22/22 walkable and reachable",
-          "dimensions=132x67x81; explicit_cells=149864; occupied_nonair=112447",
+          "route_goals=25/25 walkable and reachable",
+          "dimensions=132x67x81; explicit_cells=153644; occupied_nonair=115136",
           "occupied_bounds=[-66,-11,-35,65,55,45]",
-          "two exact repeated row SHA256 be7e5ea75089d3f79559fb57962ca9c8f1a133275d0d6033b64d412d488254bf",
+          "two exact repeated row SHA256 aec47715d23bcdf1e09df7311958cbb6f4c0007ed1d5d37fa1801d16b2d989a2",
           "negative disconnected rejected",
-          "New actual reachable elevated civic survey archive inside high watchtower with a supported spiral and books; original civic tower access adjusted to clear adjacent tread, 5 unchanged chest identities and all 149 contained water unchanged. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Previously decorative rear galleries are connected via actual raised street to inhabited rear sandstone village and higher scholar chamber; eastern crest observatory and rocky ledges. 149 water coordinates exact.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3927,7 +3932,7 @@
     {
       "profileId": "amber_seven_gate_labyrinth",
       "sourcePath": "recovery-r16/art/flagship_amber_seven_gate_labyrinth.py",
-      "gitBlobSha1": "e2c5392090a94823952e46e2cdd6b7ecdc6bad9b",
+      "gitBlobSha1": "30e370ddcce472d0a0ad7d02cd87763d26edeb3f",
       "featureRootId": "fantasy_amber_seven_gate_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amber_seven_gate_labyrinth.v1.authoring.json",
@@ -3936,14 +3941,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=115; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=249",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=86x75x79; explicit_cells=101830; occupied_nonair=60289",
-          "occupied_bounds=[-43,-25,-39,42,49,39]",
-          "two exact repeated row SHA256 59af5cd7306e4657ebcfc20d9e13389f239d9b10206b4b3fd438ab9ee74b7a0b",
+          "water_cells=115; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=391",
+          "route_goals=21/21 walkable and reachable",
+          "dimensions=86x75x83; explicit_cells=108457; occupied_nonair=64909",
+          "occupied_bounds=[-43,-25,-41,42,49,41]",
+          "two exact repeated row SHA256 9108e9439821513755ee285c5ea8f9d3f6f5e3d09a8f9a9dcfb86dba047205a4",
           "negative disconnected rejected",
-          "Three concentric octagonal stone maze walls with seven separately cut gate penetrations, layered amber niches, white stone buttress/rib relief and pinnacles, four differing inhabited gate neighborhoods and two sheltered shrine structures, contained 115 water, central tower archive and two connected buried map/heart vaults. Excavation lab only. Exterior and section inspected."
+          "negative leaking water rejected",
+          "Distinct outer gate pylons and crowns, middle western rampart archive loft, eastern octagonal portal canopy, inner relief gateways; new route goals explicitly witness five old gate positions and one loft; 115 water exact.",
+          "exact previous chest and spawner identities preserved"
         ],
         "claims": [
           "synthetic author geometry only",
