@@ -1,0 +1,3 @@
+[36m13:18:52[m [[33mmain[m] [[m[34mINFO[m[m] Opening server on 127.0.0.1:38735
+[36m13:18:52[m [[33mmain[m] [[m[34mINFO[m[m] Done (6.084s)! For help, type "help" or "?"
+[36m13:18:54[m [[33mNetty Server IO #0[m] [[m[mDEBUG[m[m] Refused the offer from /127.0.0.1:46936: the identity token is not trusted here (org.jose4j.jwt.consumer.InvalidJwtException: JWT (claims->{"cpk":"[redacted-opaque]","iat":1798636733,"iss":"local-protocol-probe"}) rejected due to invalid claims or other invalid content. Additional details: [[2] No Expiration Time (exp) claim present.])

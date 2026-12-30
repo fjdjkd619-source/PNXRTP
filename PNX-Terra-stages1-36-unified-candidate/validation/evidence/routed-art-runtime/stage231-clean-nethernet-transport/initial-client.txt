@@ -1,0 +1,20 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/baseline/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T13:14:59.471124592Z main WARN Advanced terminal features are not available in this environment
+NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true
+Exception in thread "main" java.util.concurrent.ExecutionException: java.net.ConnectException: Signaling to localhost/127.0.0.1:54811 failed: HTTP 401
+	at io.netty.util.concurrent.DefaultPromise.get(DefaultPromise.java:388)
+	at NativeNetherNetHandshakeProbe.main(NativeNetherNetHandshakeProbe.java:77)
+Caused by: java.net.ConnectException: Signaling to localhost/127.0.0.1:54811 failed: HTTP 401
+	at org.cloudburstmc.netty.channel.nethernet.NetherNetClientChannel.lambda$startHandshake$0(NetherNetClientChannel.java:158)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:547)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:229)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
