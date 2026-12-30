@@ -1195,7 +1195,7 @@
     {
       "profileId": "gloamvault_undercity",
       "sourcePath": "recovery-r16/art/flagship_gloamvault_undercity.py",
-      "gitBlobSha1": "405f55aa7990ee5036b345d9768230e35e6fa559",
+      "gitBlobSha1": "c69d3f82c799781d603cdfc97cc1b892326f0467",
       "featureRootId": "fantasy_gloamvault_undercity",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/gloamvault_undercity.v1.authoring.json",
@@ -1206,11 +1206,13 @@
           "connected_components_6=1",
           "water_cells=80; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=20/20 walkable and reachable; original 5 chests and both spawner coordinates/types unchanged",
-          "dimensions=98x60x67; explicit_cells=178867; occupied_nonair=127749",
-          "two exact repeated row SHA256 99a7887d29264634be27ff7852b5ca6d89f48a3d92ba422969b4318c8c9d89e0",
-          "negative disconnected and water breach rejected",
-          "visual revision: differentiated actual role-specific market/archive/workshop facades, accessible raised civic terrace, independent lower covered exchange and ore alcoves, ornamented basalt mountain mouth, shrine masonry away from unchanged two guard spawners; three preserved strata and original loot; actual exterior and section inspected; earlier version preserved at 154250a0a2898e5e09169a000d1addbea4e66c3e"
+          "route_goals=24/24 walkable and reachable",
+          "dimensions=98x60x67; explicit_cells=179030; occupied_nonair=124687",
+          "occupied_bounds=[-48,-34,-29,49,25,37]",
+          "two exact repeated row SHA256 3d6c38f36c53f0bd2108ced330403b3791b065c4f5c1f6ef66e4f22d228b22cf",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Excavated tall municipal lantern atrium across inhabited strata with two overlooks, upper bridge, ribbed daylight dome, carved galleries and lower court; four new supported goals."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -1563,7 +1565,7 @@
     {
       "profileId": "umbral_choir_labyrinth",
       "sourcePath": "recovery-r16/art/flagship_umbral_choir_labyrinth.py",
-      "gitBlobSha1": "5b9e1c6613700a21a88a2297b1985d47c537864c",
+      "gitBlobSha1": "00a7a67d41175ed14c177d03508ae0efd02b4cc9",
       "featureRootId": "fantasy_umbral_choir_labyrinth",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/umbral_choir_labyrinth.v1.authoring.json",
@@ -1578,11 +1580,13 @@
           "connected_components_6=1",
           "water_cells=25; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=19/19 walkable and reachable; new chest identities and coordinates matched companion",
-          "dimensions=62x50x64; explicit_cells=80506; occupied_nonair=66118",
-          "two exact repeated row SHA256 3b694821237a357562092d19fbbecee2b951a15431d9aad6044686ee2c884635",
-          "negative disconnected and water breach rejected",
-          "visual revision: new independent multi-level underground choir labyrinth: broken surface basilica and layered rock shell, actual 3-level descending supported stairs, upper hidden library, branching echo gallery and contained echo basin, deep radial crypt and offset concealed hymn chamber, crafted sarcophagi, relief, patterned floors and memorial archive; no active traps/boss/live spawners claimed; actual exterior and section inspected; new independent author design, not an installed root"
+          "route_goals=22/22 walkable and reachable",
+          "dimensions=62x50x64; explicit_cells=80905; occupied_nonair=65559",
+          "occupied_bounds=[-31,-30,-32,30,19,31]",
+          "two exact repeated row SHA256 12a42ac5445cecd32a452b4fe235af5971695c3042fc107dbd99667026f58935",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Opened a soaring ritual nave across three strata, ribbed arches and two actual skybridges, sunken ceremonial chamber; three new supported goals."
         ]
       }
     },
@@ -2632,7 +2636,7 @@
     {
       "profileId": "aurelia_hanging_cliff_city",
       "sourcePath": "recovery-r16/art/flagship_aurelia_hanging_cliff_city.py",
-      "gitBlobSha1": "3144e22ec713e9126e1a6577a173bf7bb749a6a4",
+      "gitBlobSha1": "e6ed3883c07758e2b58bc08603f51821d69256a4",
       "featureRootId": "fantasy_aurelia_hanging_cliff_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/aurelia_hanging_cliff_city.v1.authoring.json",
@@ -2642,13 +2646,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=13/13 walkable and reachable",
-          "dimensions=126x76x52; explicit_cells=125949; occupied_nonair=97640",
-          "occupied_bounds=[-62,-16,-29,63,59,22]",
-          "two exact repeated row SHA256 2a8f70940044bdb3031cba4d0210293667a76126e42369d004a0f8dccb413b69",
+          "terrain_clearance_applied=true; failed=[]; added=4",
+          "route_goals=19/19 walkable and reachable",
+          "dimensions=127x76x64; explicit_cells=142695; occupied_nonair=112161",
+          "occupied_bounds=[-63,-16,-29,63,59,34]",
+          "two exact repeated row SHA256 1b061377fbe4e2d3f10f8e19b678d80dd4a5d142ef1c60026633a2a57b025e99",
           "negative disconnected rejected",
-          "Wide multilevel cliff settlement across actual ascending bridge streets, several differentiated occupied market/guild/council/inn/watcher and civic store/residence buildings, carved rock roots, courtyard and subgrade bridge archive. Exterior and section inspected."
+          "Expanded independent inhabited city quarters, civic customs pavilion, guild loft, differentiated potter and weaver homes, garden civic annex and raised walk, relief and foliage; 6 new supported goals."
         ],
         "claims": [
           "synthetic author geometry only",
