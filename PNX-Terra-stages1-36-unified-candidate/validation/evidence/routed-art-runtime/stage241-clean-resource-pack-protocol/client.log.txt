@@ -1,0 +1,28 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/clean/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T14:23:33.167590177Z main WARN Advanced terminal features are not available in this environment
+NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true
+NETHERNET_REQUEST_NETWORK_SETTINGS_SENT
+NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1
+LOCAL_OFFLINE_LOGIN_SENT
+LOCAL_PLAY_STATUS LOGIN_SUCCESS
+LOCAL_OFFLINE_LOGIN_RESOURCE_PACK_INFO_PASS count=3 required=true
+LOCAL_PACK_INFO3
+LOCAL_PACK_BYTES_EXACT 59380501-41f5-5325-bf68-64f532137d26 bytes=3149217
+LOCAL_PACK_BYTES_EXACT a4e2ca4a-156f-5a9a-9e14-6b9e2bbb75f8 bytes=1333
+LOCAL_PACK_BYTES_EXACT 02fd1b44-3df5-5d23-bf50-56ae14b3c5f7 bytes=1331
+LOCAL_STACK3_EXACT
+LOCAL_START_GAME
+LOCAL_ITEM_REGISTRY count=2078
+LOCAL_LEVEL_CHUNK unique=1 totalPayload=55291
+LOCAL_LEVEL_CHUNK unique=25 totalPayload=1414347
+LOCAL_LEVEL_CHUNK unique=50 totalPayload=2833729
+LOCAL_PLAY_STATUS PLAYER_SPAWN
+LOCAL_INITIALIZED_SENT
+LOCAL_PACK_SPAWN_PACKET_PASS distinctChunks=53
+LOCAL_LEVEL_CHUNK unique=75 totalPayload=4271925
+LOCAL_LEVEL_CHUNK unique=100 totalPayload=5717900
+LOCAL_CLIENT_DECODE_GATE_PASS

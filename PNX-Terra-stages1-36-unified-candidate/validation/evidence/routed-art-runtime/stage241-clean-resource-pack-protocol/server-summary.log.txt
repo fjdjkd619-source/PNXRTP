@@ -1,0 +1,7 @@
+[36m14:23:31[m [[33mmain[m] [[m[34mINFO[m[m] Resource pack loaded successfully: "fixture-0.mcpack"
+[36m14:23:31[m [[33mmain[m] [[m[34mINFO[m[m] Resource pack loaded successfully: "fixture-1.mcpack"
+[36m14:23:31[m [[33mmain[m] [[m[34mINFO[m[m] Resource pack loaded successfully: "fixture-2.mcpack"
+[36m14:23:31[m [[33mmain[m] [[m[34mINFO[m[m] Successfully loaded 3 resource packs
+[36m14:23:32[m [[33mmain[m] [[m[34mINFO[m[m] Done (5.181s)! For help, type "help" or "?"
+[36m14:23:41[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture joined the game
+[36m14:23:42[m [[33mmain[m] [[m[34mINFO[m[m] R16Fixture left the game

@@ -1319,3 +1319,6 @@ Exact clean CI52761770605 and actual normal local offline CI52767131082 PASS, cl
 
 ### Stage240 — canonical-only compaction candidate
 Observed actual Stage237 fresh81 cloud physical quota refusal during external sort, child0 after1596 anchors; selective index did not hit inner cap. Same exact receipt resume active. Isolated candidate avoids redundant sort only for proven unique sequence-ordered canonical history, all duplicate/legacy fallbacks retained. Four compressed checkpoint outputs exact against existing external-sort oracle with cold readback; actual large and fresh verification pending. No new release.
+
+### Stage241 — exact clean actual three resource pack transfers
+Local synthetic Bedrock client verified three generated pack files byte-for-byte, exact stack, normal spawn and clean logout, both exits0. CI52769188574 artifact18248458355 SHA/CRC exact. No actual user pack or real mobile/device/auth. Stage240 exact external reference450000 captured, queued actual test after Stage237 resume. Actual thin-pointer estimate based on615765 exact placement rows: 86097215 logical total bytes if history offsets stored, not active/tested; needs CRC identity and atomic pointer remap across fallback compaction.
