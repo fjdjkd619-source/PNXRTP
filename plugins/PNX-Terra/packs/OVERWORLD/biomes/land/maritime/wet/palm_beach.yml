@@ -1,0 +1,39 @@
+id: PALM_BEACH
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_MARITIME_WET
+  - EQ_FLAT_ERODED
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:PALM_BEACH
+
+vanilla: minecraft:beach
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER_COASTAL_TROPICAL_SWAMP
+
+palette:
+  - BLOCK:minecraft:stone: $meta.yml:top-y
+  - SANDY_BEACH: ${meta.yml:ocean-level} + 14
+  - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - SMALL_BOULDER_PATCHES
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  trees:
+    - PALM_TREES
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES
+    - FANTASY_COASTAL_BEACONS
+    - FANTASY_BEACHED_CUTTERS

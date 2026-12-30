@@ -1,0 +1,12 @@
+id: FROZEN_OCEAN_SLOPES
+type: BIOME
+extends:
+  - FROZEN_OCEAN
+  - EQ_SUBMERGED_SPIKES
+color: $biomes/colors.yml:FROZEN_OCEAN_SLOPES
+
+vanilla: minecraft:frozen_ocean
+
+features:
+  structures:
+    - FANTASY_ICE_FANG_RINGS

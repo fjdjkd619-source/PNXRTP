@@ -1,0 +1,37 @@
+id: DRY_TEMPERATE_WHITE_MOUNTAINS
+type: BIOME
+extends: DRY_TEMPERATE_MOUNTAINS
+color: $biomes/colors.yml:DRY_TEMPERATE_WHITE_MOUNTAINS
+
+tags:
+  - DEEP_DARK
+
+slant:
+  - threshold: 0.8
+    palette:
+      - GRASS: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+  - threshold: 0.4
+    palette:
+      - WHITE_ROCKY_SLANT: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - WHITE_FLOWER_COVER
+    - GRASS
+    - DENSE_DRY_GRASS
+  landforms:
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES

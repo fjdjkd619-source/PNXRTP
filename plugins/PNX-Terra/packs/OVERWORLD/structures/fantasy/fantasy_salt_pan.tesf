@@ -1,0 +1,31 @@
+// R16 redesign: extensive salt works with four evaporation basins,
+// brine channels, pump tower, kiln, storehouse and workers' quarters.
+for (num x=-16; x <= 16; x=x+1) { for (num z=-16; z <= 16; z=z+1) { block(x,0,z,"minecraft:sandstone",true); } }
+// Four raised evaporation basins.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num x=0; x <= 11; x=x+1) { for (num z=0; z <= 10; z=z+1) { if ((x == 0) || (x == 11) || (z == 0) || (z == 10)) { block(sx*(2+x),1,sz*(2+z),"minecraft:cut_sandstone",true); } else { block(sx*(2+x),1,sz*(2+z),"minecraft:water",true); } } }
+} }
+// Brine channels connect the basins to the pump tower.
+for (num z=-15; z <= 15; z=z+1) { block(0,1,z,"minecraft:blue_ice",true); }
+for (num x=-15; x <= 15; x=x+1) { block(x,1,0,"minecraft:blue_ice",true); }
+// Central pump tower and upper platform.
+for (num y=1; y <= 12; y=y+1) {
+  for (num x=-2; x <= 2; x=x+1) { block(x,y,-2,"minecraft:cut_sandstone",true); block(x,y,2,"minecraft:cut_sandstone",true); }
+  for (num z=-1; z <= 1; z=z+1) { block(-2,y,z,"minecraft:cut_sandstone",true); block(2,y,z,"minecraft:cut_sandstone",true); }
+}
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,13,z,"minecraft:cut_sandstone",true); } }
+block(0,14,0,"minecraft:sea_lantern",true);
+// Salt kiln to the west.
+for (num x=-15; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 7; y=y+1) {
+  for (num x=-15; x <= -9; x=x+1) { block(x,y,-5,"minecraft:stone_bricks",true); block(x,y,5,"minecraft:stone_bricks",true); }
+  for (num z=-4; z <= 4; z=z+1) { block(-15,y,z,"minecraft:stone_bricks",true); block(-9,y,z,"minecraft:stone_bricks",true); }
+}
+for (num x=-14; x <= -10; x=x+1) { block(x,2,0,"minecraft:bricks",true); }
+// Storehouse and workers' hall to the east.
+for (num x=9; x <= 15; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:sandstone",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num z=-6; z <= 6; z=z+1) { block(9,y,z,"minecraft:cut_sandstone",true); block(15,y,z,"minecraft:cut_sandstone",true); }
+  for (num x=10; x <= 14; x=x+1) { block(x,y,-6,"minecraft:cut_sandstone",true); block(x,y,6,"minecraft:cut_sandstone",true); }
+}
+for (num x=9; x <= 15; x=x+1) { block(x,9,-6,"minecraft:cut_sandstone",true); block(x,9,6,"minecraft:cut_sandstone",true); }

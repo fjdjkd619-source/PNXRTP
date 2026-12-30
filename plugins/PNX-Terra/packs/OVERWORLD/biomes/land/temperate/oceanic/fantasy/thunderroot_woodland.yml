@@ -1,0 +1,46 @@
+id: THUNDERROOT_WOODLAND
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+- EQ_OVERHANGS
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:THUNDERROOT_WOODLAND
+vanilla: minecraft:old_growth_spruce_taiga
+tags:
+- LAND_CAVES
+- USE_RIVER
+palette:
+- R16_ART_THUNDERROOT_FOREST_FLOOR: $meta.yml:top-y
+- MOSS_STONE: ${meta.yml:top-y} - 1
+- << meta.yml:palette-underwater
+- << meta.yml:palette-bottom
+attributes:
+  minecraft:visual/fog_color: '#667f7f'
+  terra:biome/water_color: '#3c697a'
+  minecraft:visual/water_fog_color: '#3c697a'
+  minecraft:visual/sky_color: '#9abcc3'
+  terra:biome/grass_color: '#719680'
+  terra:biome/foliage_color: '#4d7b6e'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.75
+  terra:biome/downfall: 0.95
+features:
+  landforms:
+  - MOSSY_BOULDERS
+  - PALE_MOSSY_BOULDERS
+  flora:
+  - TALL_GRASS
+  - BUSH
+  - FERNS_DENSE
+  - MOSS_CARPET
+  trees:
+  - SEQUOIA_FOREST_TREES
+  - SPARSE_FALLEN_OAK_TREES
+  - WEEPING_WILLOW_TREES
+  structures:
+  - FANTASY_TREE_FORTS
+  - FANTASY_WOODLAND_SCHOOLS
+  - FANTASY_ROOT_LIBRARIES
+  - FANTASY_RAIN_COURTS
+  - FANTASY_ORCHID_CLOISTERS

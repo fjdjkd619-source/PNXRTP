@@ -1,0 +1,23 @@
+R5 continental rebalance + R4 terrain tuning applied to Terra 6.6.1 checkout.
+terrain-base-y-level: 65
+terrain-height: 230
+terrain-ocean-base-y-level: 60
+terrain-ocean-depth: 100
+continental-offset: 0
+continental-spread: 1
+continental-scale: 2
+elevation-scale: 1.05
+flatness-scale: 1.05
+flatness-percent: 0.26
+flatness-blend: 0.35
+flatness-factor: 0.95
+temperature-scale: 1.01
+temperature-min: -1.04
+temperature-max: 1.025
+temperature-altitude-lapse-rate: 0.8
+temperature-altitude-lapse-start: 0.2
+ocean-shallow-threshold: -0.15
+ocean-deep-threshold: -0.8
+spot-spread: 2150
+large-spot-spawn-radius-offset: 4000
+large-spot-spread: 4150

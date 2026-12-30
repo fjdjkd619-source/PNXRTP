@@ -1,0 +1,42 @@
+id: R16_ART_ASPEN_AMBER_FLOOR
+type: PALETTE
+layers:
+- materials:
+  - minecraft:grass_block: 10
+  - minecraft:coarse_dirt: 5
+  - minecraft:podzol: 16
+  - minecraft:moss_block: 2
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264663
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264664
+- materials:
+  - minecraft:dirt: 16
+  - minecraft:rooted_dirt: 5
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264665
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264666
+- materials:
+  - minecraft:stone: 1
+  layers: 1

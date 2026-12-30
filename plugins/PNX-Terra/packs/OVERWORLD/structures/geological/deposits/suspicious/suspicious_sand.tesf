@@ -1,0 +1,4 @@
+num random = randomInt(3);
+if (random == 0) block(0, 0, 0, "minecraft:suspicious_sand[dusted=0]");
+if (random == 1) block(0, 0, 0, "minecraft:suspicious_sand[dusted=0]");
+if (random == 2) block(0, 0, 0, "minecraft:suspicious_sand[dusted=0]");

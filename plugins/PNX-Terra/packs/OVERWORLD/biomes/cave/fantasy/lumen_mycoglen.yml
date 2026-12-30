@@ -1,0 +1,35 @@
+id: LUMEN_MYCOGLEN
+type: BIOME
+extends:
+- CAVE
+- BASE
+color: $biomes/colors.yml:LUMEN_MYCOGLEN
+vanilla: minecraft:lush_caves
+palette:
+- R16_ART_LUMEN_SPOREWOOD: $meta.yml:top-y
+- R16_ART_LUMEN_SPOREWOOD_DEEP: $meta.yml:deepslate-top
+- << meta.yml:palette-bedrock
+attributes:
+  minecraft:visual/fog_color: '#342448'
+  terra:biome/water_color: '#4d527e'
+  minecraft:visual/water_fog_color: '#4d527e'
+  minecraft:visual/sky_color: '#21172e'
+  terra:biome/grass_color: '#8260a3'
+  terra:biome/foliage_color: '#a47ac0'
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 0.45
+  terra:biome/downfall: 0.0
+features:
+  flora:
+  - CAVE_MEDIUM_MUSHROOMS
+  - CAVE_SMALL_MUSHROOMS
+  - CAVE_SPORE_BLOSSOMS
+  - MUSHROOM_DISK_PATCHES
+  landforms:
+  - FANTASY_CRYSTAL_CLUSTERS
+  structures:
+  - FANTASY_SPORE_GARDENS
+  - FANTASY_SPORE_BELLS
+  - FANTASY_SPORE_TERRACES
+  - FANTASY_UNDERGROUND_HALLS
+  - FANTASY_CRYSTAL_CHOIRS

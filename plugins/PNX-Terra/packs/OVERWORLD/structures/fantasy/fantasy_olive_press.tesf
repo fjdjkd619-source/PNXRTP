@@ -1,0 +1,32 @@
+// R16 redesign: Mediterranean olive estate with a 31x31 walled yard,
+// press hall, stone crushing court, storage wing and stepped grove terraces.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num y=1; y <= 4; y=y+1) {
+  for (num x=-15; x <= 15; x=x+1) { if ((x < -2) || (x > 2)) { block(x,y,-15,"minecraft:stone_bricks",true); block(x,y,15,"minecraft:stone_bricks",true); } }
+  for (num z=-14; z <= 14; z=z+1) { if ((z < -2) || (z > 2)) { block(-15,y,z,"minecraft:stone_bricks",true); block(15,y,z,"minecraft:stone_bricks",true); } }
+}
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=1; y <= 7; y=y+1) { block(sx*14,y,sz*14,"minecraft:chiseled_stone_bricks",true); } } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:polished_andesite",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:stone_bricks",true); block(x,y,6,"minecraft:stone_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:stone_bricks",true); block(7,y,z,"minecraft:stone_bricks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,6,"minecraft:air",true); } }
+for (num x=-7; x <= 7; x=x+1) { block(x,9,-6,"minecraft:spruce_log",true); block(x,9,6,"minecraft:spruce_log",true); }
+for (num z=-5; z <= 5; z=z+1) { block(-7,9,z,"minecraft:spruce_log",true); block(7,9,z,"minecraft:spruce_log",true); }
+for (num y=10; y <= 13; y=y+1) { block(0,y,-5,"minecraft:spruce_log",true); block(0,y,5,"minecraft:spruce_log",true); }
+for (num x=-5; x <= 5; x=x+1) { for (num z=8; z <= 13; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num x=-3; x <= 3; x=x+1) { for (num z=9; z <= 12; z=z+1) { block(x,2,z,"minecraft:polished_andesite",true); } }
+for (num y=3; y <= 5; y=y+1) { block(0,y,10,"minecraft:stone_bricks",true); }
+block(0,6,10,"minecraft:chiseled_stone_bricks",true);
+for (num x=9; x <= 14; x=x+1) { for (num z=-6; z <= 5; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 6; y=y+1) {
+  for (num z=-6; z <= 5; z=z+1) { block(9,y,z,"minecraft:stone_bricks",true); block(14,y,z,"minecraft:stone_bricks",true); }
+  for (num x=10; x <= 13; x=x+1) { block(x,y,-6,"minecraft:stone_bricks",true); block(x,y,5,"minecraft:stone_bricks",true); }
+}
+for (num row=0; row < 4; row=row+1) { for (num col=-2; col <= 2; col=col+1) {
+  num x=col*5;
+  num z=-12+row*7;
+  block(x,1,z,"minecraft:oak_log",true);
+  for (num dx=-2; dx <= 2; dx=dx+1) { for (num dz=-2; dz <= 2; dz=dz+1) { block(x+dx,4,z+dz,"minecraft:oak_leaves",true); } }
+} }

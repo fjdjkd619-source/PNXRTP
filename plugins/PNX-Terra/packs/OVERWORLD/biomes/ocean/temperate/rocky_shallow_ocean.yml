@@ -1,0 +1,17 @@
+id: ROCKY_SHALLOW_OCEAN
+type: BIOME
+extends:
+  - OCEAN
+  - EQ_GLOBAL_OCEAN
+color: $biomes/colors.yml:ROCKY_SHALLOW_OCEAN
+
+vanilla: minecraft:ocean
+
+features:
+  landforms:
+    - UNDERWATER_STONE_SPIKES
+    - RIVER_BOULDERS
+  postprocessors:
+    - COASTAL_WATER_POOLS
+  structures:
+    - FANTASY_DROWNED_COLONNADES

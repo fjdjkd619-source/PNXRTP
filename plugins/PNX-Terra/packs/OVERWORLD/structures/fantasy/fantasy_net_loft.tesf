@@ -1,0 +1,21 @@
+// R16 redesign: coastal net-loft compound with a 31x27 dock court,
+// main loft hall, raised drying frames, storehouse and two landing piers.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+// Main loft hall.
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:spruce_planks",true); } }
+for (num y=2; y <= 9; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:spruce_planks",true); block(x,y,6,"minecraft:spruce_planks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:spruce_planks",true); block(7,y,z,"minecraft:spruce_planks",true); }
+}
+for (num x=-8; x <= 8; x=x+1) { block(x,10,-7,"minecraft:spruce_log",true); block(x,10,7,"minecraft:spruce_log",true); }
+// Drying frames and raised walkways.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(8+x),1,z,"minecraft:stone_bricks",true); } }
+  for (num y=2; y <= 11; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*8,y,z,"minecraft:spruce_fence",true); block(sx*13,y,z,"minecraft:spruce_fence",true); } }
+  for (num x=9; x <= 12; x=x+1) { block(sx*x,12,-5,"minecraft:spruce_log",true); block(sx*x,12,5,"minecraft:spruce_log",true); }
+}
+// Storehouse and landing piers.
+for (num x=-14; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num y=2; y <= 6; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(-14,y,z,"minecraft:oak_planks",true); block(-9,y,z,"minecraft:oak_planks",true); } }
+for (num x=-4; x <= 4; x=x+1) { for (num z=8; z <= 13; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num x=-4; x <= 4; x=x+4) { for (num y=2; y <= 8; y=y+1) { block(x,y,13,"minecraft:spruce_log",true); } }

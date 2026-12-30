@@ -1,0 +1,38 @@
+id: TRAVERTINE_TERRACES
+type: BIOME
+extends:
+  - EQ_TRAVERTINE_TERRACES
+  - ENVIRONMENT_LAND_TEMPERATE_OCEANIC
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:TRAVERTINE_TERRACES
+
+vanilla: minecraft:river
+
+tags:
+  - USE_RIVER
+
+palette:
+  - BLOCK:minecraft:calcite: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - TRAVERTINE_WATER
+  postprocessors:
+    - TRAVERTINE_WATERFALLS
+  landforms:
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES
+    - FANTASY_SPRING_BATHHOUSES

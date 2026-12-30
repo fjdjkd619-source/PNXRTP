@@ -1,0 +1,14 @@
+// R16 redesign: monumental underground ossuary with a 31x27 hall,
+// paired burial galleries, central memorial chamber and rib-vault supports.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-13; z <= 13; z=z+1) { block(x,0,z,"minecraft:deepslate_bricks",true); } }
+for (num y=1; y <= 12; y=y+1) {
+  for (num x=-15; x <= 15; x=x+1) { block(x,y,-13,"minecraft:deepslate_bricks",true); block(x,y,13,"minecraft:deepslate_bricks",true); }
+  for (num z=-12; z <= 12; z=z+1) { block(-15,y,z,"minecraft:deepslate_bricks",true); block(15,y,z,"minecraft:deepslate_bricks",true); }
+}
+for (num x=-11; x <= 11; x=x+4) { for (num y=2; y <= 16; y=y+1) { block(x,y,-10,"minecraft:bone_block",true); block(x,y,10,"minecraft:bone_block",true); } }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-8; z <= 8; z=z+1) { block(sx*(8+x),1,z,"minecraft:polished_deepslate",true); } }
+  for (num y=2; y <= 8; y=y+1) { for (num z=-8; z <= 8; z=z+1) { block(sx*8,y,z,"minecraft:deepslate_bricks",true); block(sx*13,y,z,"minecraft:deepslate_bricks",true); } }
+}
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,2,z,"minecraft:chiseled_deepslate",true); } }
+for (num y=3; y <= 17; y=y+1) { block(0,y,0,"minecraft:sea_lantern",true); }

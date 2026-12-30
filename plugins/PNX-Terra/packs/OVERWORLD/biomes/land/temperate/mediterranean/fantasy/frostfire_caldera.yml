@@ -1,0 +1,46 @@
+id: FROSTFIRE_CALDERA
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_UNIQUE_VOLCANIC
+- EQ_VOLCANO
+- CARVING_LAND
+- BASE
+color: $biomes/colors.yml:FROSTFIRE_CALDERA
+vanilla: minecraft:stony_peaks
+tags:
+- LAND_CAVES
+palette:
+- LAVA_CRACKS_TUFF: $meta.yml:top-y
+- SMOOTH_BASALT_STONE: ${meta.yml:top-y} - 1
+- << meta.yml:palette-bottom
+attributes:
+  minecraft:visual/fog_color: '#4b302e'
+  terra:biome/water_color: '#5b3736'
+  minecraft:visual/water_fog_color: '#5b3736'
+  minecraft:visual/sky_color: '#6a4337'
+  terra:biome/grass_color: '#6b5945'
+  terra:biome/foliage_color: '#66503c'
+  terra:biome/has_precipitation: false
+  terra:biome/temperature: 1.2
+  terra:biome/downfall: 0.1
+features:
+  preprocessors:
+  - VOLCANO_LAVA
+  postprocessors:
+  - VOLCANO_WATER
+  landforms:
+  - FANTASY_MAGMA_CONDUITS
+  - TUFF_BOULDERS
+  - FANTASY_CRYSTAL_CLUSTERS
+  flora:
+  - DEAD_BUSHES
+  - DRY_GRASS
+  trees:
+  - DEAD_TREES_SPARSE
+  structures:
+  - FANTASY_FORGES
+  - FANTASY_VENT_FOUNDRIES
+  - FANTASY_DARK_CITADELS
+  - FANTASY_DRAGON_ROOSTS
+  - FANTASY_ANCIENT_SANCTUARIES
+  - FANTASY_ASHEN_SKY_OBSERVATORIES

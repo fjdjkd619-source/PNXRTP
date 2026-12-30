@@ -1,0 +1,30 @@
+// R16 redesign: monumental frost-seal sanctuary with a 29x29 precinct,
+// four ice obelisks, a central seal dais, gallery walls and northern shrine.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:snow_block",true); } }
+// Raised outer precinct.
+for (num x=-12; x <= 12; x=x+1) { for (num z=-12; z <= 12; z=z+1) { block(x,1,z,"minecraft:packed_ice",true); } }
+for (num y=2; y <= 5; y=y+1) {
+  for (num x=-12; x <= 12; x=x+1) { block(x,y,-12,"minecraft:blue_ice",true); block(x,y,12,"minecraft:blue_ice",true); }
+  for (num z=-11; z <= 11; z=z+1) { block(-12,y,z,"minecraft:blue_ice",true); block(12,y,z,"minecraft:blue_ice",true); }
+}
+// Processional cross and seal ring.
+for (num n=-11; n <= 11; n=n+1) { for (num w=-2; w <= 2; w=w+1) { block(w,2,n,"minecraft:packed_ice",true); block(n,2,w,"minecraft:packed_ice",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-7; z <= 7; z=z+1) { num d=x*x+z*z; if ((d >= 36) && (d <= 49)) { block(x,3,z,"minecraft:blue_ice",true); } } }
+// Central seal dais and crystalline marker.
+for (num x=-4; x <= 4; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,3,z,"minecraft:packed_ice",true); } }
+for (num y=4; y <= 12; y=y+1) { block(0,y,0,"minecraft:blue_ice",true); }
+for (num x=-3; x <= 3; x=x+1) { block(x,13,0,"minecraft:sea_lantern",true); block(0,13,x,"minecraft:sea_lantern",true); }
+block(0,14,0,"minecraft:sea_lantern",true);
+// Four tall obelisks.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) {
+  for (num y=2; y <= 18; y=y+1) { block(sx*9,y,sz*9,"minecraft:blue_ice",true); block(sx*10,y,sz*9,"minecraft:packed_ice",true); }
+  block(sx*9,19,sz*9,"minecraft:sea_lantern",true);
+} }
+// Northern shrine and entry stairs.
+for (num x=-6; x <= 6; x=x+1) { for (num z=-14; z <= -10; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-6; x <= 6; x=x+1) { block(x,y,-14,"minecraft:stone_bricks",true); block(x,y,-10,"minecraft:stone_bricks",true); }
+  for (num z=-13; z <= -11; z=z+1) { block(-6,y,z,"minecraft:stone_bricks",true); block(6,y,z,"minecraft:stone_bricks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,-10,"minecraft:air",true); } }
+for (num i=0; i <= 5; i=i+1) { for (num x=-3; x <= 3; x=x+1) { block(x,1+i,10+i,"minecraft:packed_ice",true); } }

@@ -1,0 +1,18 @@
+// R16 redesign: winter festival arena with a 31x31 ice court,
+// stepped spectator galleries, four entry pavilions and warming halls.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-15; z <= 15; z=z+1) { block(x,0,z,"minecraft:snow_block",true); } }
+for (num x=-10; x <= 10; x=x+1) { for (num z=-10; z <= 10; z=z+1) { block(x,1,z,"minecraft:packed_ice",true); } }
+// Tiered spectator galleries.
+for (num tier=0; tier < 4; tier=tier+1) {
+  num r=14-tier*2;
+  num y=2+tier*2;
+  for (num n=-14; n <= 14; n=n+1) { if ((n >= (0-r)) && (n <= r)) { block(n,y,-r,"minecraft:spruce_planks",true); block(n,y,r,"minecraft:spruce_planks",true); block(-r,y,n,"minecraft:spruce_planks",true); block(r,y,n,"minecraft:spruce_planks",true); } }
+}
+// Central festival stage.
+for (num x=-5; x <= 5; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,2,z,"minecraft:blue_ice",true); } }
+for (num y=3; y <= 8; y=y+1) { block(-5,y,0,"minecraft:packed_ice",true); block(5,y,0,"minecraft:packed_ice",true); }
+for (num x=-5; x <= 5; x=x+1) { block(x,9,-5,"minecraft:sea_lantern",true); }
+// Four entry pavilions.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num sz=-1; sz <= 1; sz=sz+2) { for (num y=2; y <= 10; y=y+1) { block(sx*12,y,sz*12,"minecraft:stone_bricks",true); block(sx*14,y,sz*12,"minecraft:stone_bricks",true); block(sx*12,y,sz*14,"minecraft:stone_bricks",true); block(sx*14,y,sz*14,"minecraft:stone_bricks",true); } } }
+// Warming halls.
+for (num sx=-1; sx <= 1; sx=sx+2) { for (num x=0; x <= 5; x=x+1) { for (num z=0; z <= 5; z=z+1) { block(sx*(8+x),1,5+z,"minecraft:spruce_planks",true); } } }

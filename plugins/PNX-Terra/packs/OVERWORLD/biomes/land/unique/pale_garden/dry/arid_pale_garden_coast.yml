@@ -1,0 +1,34 @@
+id: ARID_PALE_GARDEN_COAST
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_DRY_WARM_SEMI_ARID
+  - ARID_PALE_GARDEN
+color: $biomes/colors.yml:ARID_PALE_GARDEN_COAST
+
+vanilla: minecraft:pale_garden
+
+tags:
+  - RESIN_ROOTS
+  - USE_ARID_PALE_GARDEN_RIVER
+
+palette:
+  - SAND: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+
+features:
+  structures:
+    - FANTASY_COASTAL_BEACONS
+    - FANTASY_TIDE_CHART_HOUSES
+    - FANTASY_BEACHED_CUTTERS
+    - FANTASY_PEARL_DIVER_CAMPS
+
+attributes:
+  minecraft:visual/fog_color: '#b8c2b9'
+  terra:biome/water_color: '#5d9da5'
+  minecraft:visual/water_fog_color: '#5d9da5'
+  minecraft:visual/sky_color: '#d1d6c3'
+  terra:biome/grass_color: '#b3ba99'
+  terra:biome/foliage_color: '#a7bba7'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 1.45
+  terra:biome/downfall: 0.08

@@ -1,0 +1,66 @@
+id: BOREAL_SHRUBLAND
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_CONTINENTAL_HUMID
+  - EQ_LAND
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:BOREAL_SHRUBLAND
+
+tags:
+  - LAND_CAVES
+  - USE_COLD_RIVER
+
+vanilla: minecraft:meadow
+
+palette:
+  - STONY_GRASS: $meta.yml:top-y
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.8
+    palette:
+      - GRASS: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+  - threshold: 0.45
+    palette:
+      - COARSE_DIRT: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+  - threshold: 0.4
+    palette:
+      - << meta.yml:palette-slant-generic
+      - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - SWEET_BERRY_BUSH_PATCHES
+    - POPPY_PATCH
+    - DANDELION_PATCH
+    - ROSE_BUSH_PATCH
+    - PEONY_PATCH
+    - LILAC_PATCH
+    - LILY_OF_THE_VALLEY_PATCH
+    - GRASS
+    - FERNS
+  trees:
+    - SPARSE_FALLEN_SPRUCE_TREES
+    - MIXED_BUSHES
+  structures:
+    - FANTASY_SNOW_SHELTERS
+    - FANTASY_HUNTING_LODGES
+    - FANTASY_RANGER_OUTPOSTS
+    - FANTASY_FROST_SEALS
+
+attributes:
+  minecraft:visual/fog_color: '#b2c4cd'
+  terra:biome/water_color: '#57859e'
+  minecraft:visual/water_fog_color: '#57859e'
+  minecraft:visual/sky_color: '#d3e2e8'
+  terra:biome/grass_color: '#859e8a'
+  terra:biome/foliage_color: '#719789'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: -0.35
+  terra:biome/downfall: 0.42

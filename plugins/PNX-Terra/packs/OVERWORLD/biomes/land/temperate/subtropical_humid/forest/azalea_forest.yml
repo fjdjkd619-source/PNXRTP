@@ -1,0 +1,75 @@
+id: AZALEA_FOREST
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_TEMPERATE_SUBTROPICAL_HUMID
+  - EQ_MULTI_TERRACED_LAND
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:AZALEA_FOREST
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+vanilla: minecraft:forest
+
+palette:
+  - GRASS: $meta.yml:top-y
+  - GRASS_MOSSY: 90
+  - << meta.yml:palette-underwater
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.8
+    palette:
+      - GRASS: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+  - threshold: 0.6
+    palette:
+      - CALCITE_DIORITE_MIX: $meta.yml:top-y
+      - << meta.yml:palette-underwater
+      - << meta.yml:palette-bottom
+  - threshold: 0.3
+    palette:
+      - << meta.yml:palette-slant-generic
+      - << meta.yml:palette-bottom
+
+features:
+  flora:
+    - TALL_GRASS
+    - DRY_GRASS
+    - POPPY_PATCH
+    - DANDELION_PATCH
+    - ROSE_BUSH_PATCH
+    - PEONY_PATCH
+    - LILAC_PATCH
+    - LILY_OF_THE_VALLEY_PATCH
+    - BUSH
+    - AZALEA_BLOCK
+  trees:
+    - DENSE_AZALEA_TREE_PATCHES
+    - SUBTROPICAL_BUSHES
+    - SPARSE_DARK_OAK_TREE_PATCHES
+    - SPARSE_FALLEN_DARK_OAK_TREES
+  landforms:
+    - MOSSY_BOULDERS
+    - SMALL_MOSSY_BOULDER_PATCHES
+  structures:
+    - FANTASY_APOTHECARY_HALLS
+    - FANTASY_ORCHID_CLOISTERS
+    - FANTASY_TREE_FORTS
+    - FANTASY_WOODLAND_SCHOOLS
+    - FANTASY_VILLAGES
+    - R16_AUTHOR_NACRE_CANOPY_CONSERVATORY
+
+attributes:
+  minecraft:visual/fog_color: '#9eb6a1'
+  terra:biome/water_color: '#539596'
+  minecraft:visual/water_fog_color: '#539596'
+  minecraft:visual/sky_color: '#c1d9cb'
+  terra:biome/grass_color: '#78b389'
+  terra:biome/foliage_color: '#6ea483'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.88
+  terra:biome/downfall: 0.92

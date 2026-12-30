@@ -1,0 +1,19 @@
+id: KELP_FOREST_GRAVEL
+type: BIOME
+extends:
+  - PALETTE_GRAVEL_OCEAN
+  - ENVIRONMENT_MARINE_OCEAN
+  - EQ_GLOBAL_OCEAN
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:KELP_FOREST_GRAVEL
+
+vanilla: minecraft:ocean
+
+tags:
+  - USE_TRENCH
+
+features:
+  underwater-flora:
+    - DENSE_KELP
+    - SEAGRASS

@@ -1,0 +1,27 @@
+id: FANTASY_PEAT_CUTTINGS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 1088
+  padding: 128
+  salt: 51092
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: $meta.yml:top-y
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_peat_cutting

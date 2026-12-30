@@ -1,0 +1,17 @@
+settings:
+  ip: 127.0.0.1
+  port: 19132
+  defaultLevelName: world
+  language: eng
+  allowList: true
+  xboxAuth: true
+  maxPlayers: 2
+player-settings:
+  spawnRadius: 2
+gameplay-settings:
+  viewDistance: 6
+  forceResources: true
+level-settings:
+  levelThread: false
+chunk-settings:
+  tickRadius: 4

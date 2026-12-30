@@ -1,0 +1,32 @@
+id: FANTASY_ROOTWOUND_HOLLOW
+type: PALETTE
+
+layers:
+  - materials:
+      - minecraft:stone: 2
+      - minecraft:rooted_dirt: 7
+      - minecraft:coarse_dirt: 4
+      - minecraft:podzol: 3
+      - minecraft:mud: 3
+      - minecraft:clay: 2
+
+    layers: 3
+  - materials:
+      - minecraft:stone: 2
+      - minecraft:rooted_dirt: 6
+      - minecraft:podzol: 4
+      - minecraft:mud: 3
+
+    layers: 1
+
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

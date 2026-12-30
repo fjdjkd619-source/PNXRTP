@@ -1,0 +1,66 @@
+id: DESERT_SPIKES
+type: BIOME
+extends:
+  - COLOR_XERIC
+  - ENVIRONMENT_LAND_DRY_WHITE_DESERT
+  - EQ_SPIKES
+  - CARVING_LAND
+  - BASE
+color: $biomes/colors.yml:DESERT_SPIKES
+
+vanilla: minecraft:desert
+
+tags:
+  - LAND_CAVES
+  - USE_DESERT_RIVER
+
+palette:
+  - SAND: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.55
+    palette:
+      - BLOCK:minecraft:smooth_sandstone: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.5
+    palette:
+      - BLOCK:minecraft:white_terracotta: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.45
+    palette:
+      - BLOCK:minecraft:light_gray_terracotta: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+  - threshold: 0.4
+    palette:
+      - TERRACOTTA_STRATA: $meta.yml:top-y
+      - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - DEL_FLOATING_BLOCKS
+  flora:
+    - CACTUS_SPARSE
+    - DEAD_BUSHES
+    - DRY_GRASS
+  structures:
+    - MOB_ROOMS
+    - DESERT_WELLS
+    - SPARSE_FOSSILS
+    - FANTASY_SUNDIAL_PLAZAS
+    - FANTASY_SUN_TOMBS
+    - FANTASY_SAND_ORACLES
+    - FANTASY_CARAVANSERAIS
+    - FANTASY_RUINED_WATCHTOWERS
+  landforms:
+
+attributes:
+  minecraft:visual/fog_color: '#d4bb9b'
+  terra:biome/water_color: '#648f9c'
+  minecraft:visual/water_fog_color: '#648f9c'
+  minecraft:visual/sky_color: '#efd6ae'
+  terra:biome/grass_color: '#b4aa72'
+  terra:biome/foliage_color: '#a49f69'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 1.45
+  terra:biome/downfall: 0.08

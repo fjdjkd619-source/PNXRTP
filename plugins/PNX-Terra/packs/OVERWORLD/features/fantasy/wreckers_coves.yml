@@ -1,0 +1,27 @@
+id: FANTASY_WRECKERS_COVES
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 1088
+  padding: 128
+  salt: 51153
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 1
+        max: ${meta.yml:ocean-level} + 18
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_wreckers_cove

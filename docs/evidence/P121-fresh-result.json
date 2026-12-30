@@ -1,0 +1,19 @@
+{
+  "scope": "actual isolated Stage264 core+Stage254 priority and Stage250 adapter+P121 catalog exact derivative, explicit console 25 target no diagnostic flag, isolated cloud only",
+  "core": "0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f",
+  "adapter": "55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361",
+  "packTree": "08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed",
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 375.81,
+  "commandElapsedSeconds": 331.01,
+  "duplicateStartRejected": true,
+  "prephysics25": true,
+  "cells": 34425,
+  "strict420": true,
+  "verdict": "PREPHYSICS_25_PASS_RAW_RED",
+  "strictRaw": false,
+  "physicalMismatchRows": 60,
+  "walSHA256": "408e419f890a47ceeabb6862d95aa4c6f437dce77558bad977aafb9f2670e158",
+  "receiptSHA256": "b0e53849fbddf517bf6eab42b3a5f7ceccf4dd8761a40c68f336a605952a2789"
+}

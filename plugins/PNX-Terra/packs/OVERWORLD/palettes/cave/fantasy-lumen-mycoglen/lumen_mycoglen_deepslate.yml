@@ -1,0 +1,32 @@
+id: FANTASY_LUMEN_MYCOGLEN_DEEPSLATE
+type: PALETTE
+
+layers:
+  - materials:
+      - minecraft:deepslate: 4
+      - minecraft:mycelium: 4
+      - minecraft:mushroom_stem: 3
+      - minecraft:brown_mushroom_block: 2
+      - minecraft:red_mushroom_block: 1
+      - minecraft:tuff: 3
+
+    layers: 3
+  - materials:
+      - minecraft:deepslate: 5
+      - minecraft:tuff: 4
+      - minecraft:mycelium: 3
+      - minecraft:mushroom_stem: 2
+
+    layers: 1
+
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

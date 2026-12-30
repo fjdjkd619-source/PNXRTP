@@ -1,0 +1,30 @@
+id: RED_ARID_PALE_GARDEN_COAST
+type: BIOME
+extends:
+  - PALE_GARDEN_COAST
+color: $biomes/colors.yml:RED_ARID_PALE_GARDEN_COAST
+
+vanilla: minecraft:pale_garden
+
+tags:
+  - RESIN_ROOTS
+  - USE_ARID_PALE_GARDEN_RIVER
+
+palette:
+  - RED_SAND: $meta.yml:top-y
+  - << meta.yml:palette-bottom
+
+features:
+  landforms:
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES

@@ -1,0 +1,2208 @@
+// Original Fantasy R16 architecture: deterministic, disjoint cells; authoring source recovery-r16/art/architecture.py.
+for(num x=-38;x<=38;x=x+1){for(num y=-6;y<=0;y=y+1){for(num z=-32;z<=32;z=z+1){block(x,y,z,"minecraft:stone_bricks",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num z=-39;z<=-35;z=z+1){block(x,-1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-2;x<=2;x=x+1){for(num z=-39;z<=-33;z=z+1){block(x,0,z,"minecraft:quartz_bricks",true);}}
+for(num x=-2;x<=2;x=x+1){for(num z=-39;z<=-35;z=z+1){block(x,1,z,"minecraft:air",true);}}
+for(num x=-2;x<=2;x=x+1){for(num z=-34;z<=-31;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-36;x<=-7;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-6;x<=-4;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=6;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=7;x<=36;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-36;x<=36;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-36;x<=-20;x=x+1){for(num z=-24;z<=-15;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-24;z<=-17;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=20;x<=36;x=x+1){for(num z=-24;z<=-15;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=-16;x=x+1){block(x,1,-16,"minecraft:quartz_bricks",true);}
+block(-15,1,-16,"minecraft:stone_bricks",true);
+for(num x=-14;x<=14;x=x+1){block(x,1,-16,"minecraft:quartz_bricks",true);}
+block(15,1,-16,"minecraft:stone_bricks",true);
+for(num x=16;x<=19;x=x+1){block(x,1,-16,"minecraft:quartz_bricks",true);}
+block(-19,1,-15,"minecraft:quartz_bricks",true);
+for(num x=-18;x<=-16;x=x+1){block(x,1,-15,"minecraft:stone_bricks",true);}
+block(-15,1,-15,"minecraft:moss_block",true);
+for(num x=-14;x<=-12;x=x+1){block(x,1,-15,"minecraft:stone_bricks",true);}
+for(num x=-11;x<=11;x=x+1){block(x,1,-15,"minecraft:quartz_bricks",true);}
+for(num x=12;x<=14;x=x+1){block(x,1,-15,"minecraft:stone_bricks",true);}
+block(15,1,-15,"minecraft:moss_block",true);
+for(num x=16;x<=18;x=x+1){block(x,1,-15,"minecraft:stone_bricks",true);}
+block(19,1,-15,"minecraft:quartz_bricks",true);
+for(num x=-36;x<=-18;x=x+1){block(x,1,-14,"minecraft:stone_bricks",true);}
+for(num x=-17;x<=-13;x=x+1){block(x,1,-14,"minecraft:moss_block",true);}
+for(num x=-12;x<=-11;x=x+1){block(x,1,-14,"minecraft:stone_bricks",true);}
+for(num x=-10;x<=10;x=x+1){for(num z=-14;z<=-12;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=11;x<=12;x=x+1){block(x,1,-14,"minecraft:stone_bricks",true);}
+for(num x=13;x<=17;x=x+1){block(x,1,-14,"minecraft:moss_block",true);}
+for(num x=18;x<=36;x=x+1){block(x,1,-14,"minecraft:stone_bricks",true);}
+for(num x=-36;x<=-19;x=x+1){for(num z=-13;z<=-12;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-12;x=x+1){for(num z=-13;z<=-12;z=z+1){block(x,1,z,"minecraft:moss_block",true);}}
+for(num z=-13;z<=-12;z=z+1){block(-11,1,z,"minecraft:stone_bricks",true);}
+for(num z=-13;z<=-12;z=z+1){block(11,1,z,"minecraft:stone_bricks",true);}
+for(num x=12;x<=18;x=x+1){for(num z=-13;z<=-12;z=z+1){block(x,1,z,"minecraft:moss_block",true);}}
+for(num x=19;x<=36;x=x+1){for(num z=-13;z<=-12;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-36;x<=-20;x=x+1){block(x,1,-11,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-11;x=x+1){block(x,1,-11,"minecraft:moss_block",true);}
+block(-10,1,-11,"minecraft:stone_bricks",true);
+for(num x=-9;x<=9;x=x+1){block(x,1,-11,"minecraft:quartz_bricks",true);}
+block(10,1,-11,"minecraft:stone_bricks",true);
+for(num x=11;x<=19;x=x+1){block(x,1,-11,"minecraft:moss_block",true);}
+for(num x=20;x<=36;x=x+1){block(x,1,-11,"minecraft:stone_bricks",true);}
+for(num x=-36;x<=-19;x=x+1){for(num z=-10;z<=-9;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-12;x=x+1){for(num z=-10;z<=-9;z=z+1){block(x,1,z,"minecraft:moss_block",true);}}
+for(num z=-10;z<=-9;z=z+1){block(-11,1,z,"minecraft:stone_bricks",true);}
+for(num x=-10;x<=10;x=x+1){for(num z=-10;z<=-8;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num z=-10;z<=-9;z=z+1){block(11,1,z,"minecraft:stone_bricks",true);}
+for(num x=12;x<=18;x=x+1){for(num z=-10;z<=-9;z=z+1){block(x,1,z,"minecraft:moss_block",true);}}
+for(num x=19;x<=36;x=x+1){for(num z=-10;z<=-9;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-36;x<=-18;x=x+1){block(x,1,-8,"minecraft:stone_bricks",true);}
+for(num x=-17;x<=-13;x=x+1){block(x,1,-8,"minecraft:moss_block",true);}
+for(num x=-12;x<=-11;x=x+1){block(x,1,-8,"minecraft:stone_bricks",true);}
+for(num x=11;x<=12;x=x+1){block(x,1,-8,"minecraft:stone_bricks",true);}
+for(num x=13;x<=17;x=x+1){block(x,1,-8,"minecraft:moss_block",true);}
+for(num x=18;x<=36;x=x+1){block(x,1,-8,"minecraft:stone_bricks",true);}
+for(num x=-36;x<=-20;x=x+1){for(num z=-7;z<=7;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+block(-19,1,-7,"minecraft:quartz_bricks",true);
+for(num x=-18;x<=-16;x=x+1){block(x,1,-7,"minecraft:stone_bricks",true);}
+block(-15,1,-7,"minecraft:moss_block",true);
+for(num x=-14;x<=-12;x=x+1){block(x,1,-7,"minecraft:stone_bricks",true);}
+for(num x=-11;x<=11;x=x+1){block(x,1,-7,"minecraft:quartz_bricks",true);}
+for(num x=12;x<=14;x=x+1){block(x,1,-7,"minecraft:stone_bricks",true);}
+block(15,1,-7,"minecraft:moss_block",true);
+for(num x=16;x<=18;x=x+1){block(x,1,-7,"minecraft:stone_bricks",true);}
+block(19,1,-7,"minecraft:quartz_bricks",true);
+for(num x=20;x<=36;x=x+1){for(num z=-7;z<=7;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=-16;x=x+1){block(x,1,-6,"minecraft:quartz_bricks",true);}
+block(-15,1,-6,"minecraft:stone_bricks",true);
+for(num x=-14;x<=-1;x=x+1){block(x,1,-6,"minecraft:quartz_bricks",true);}
+block(0,1,-6,"minecraft:dark_prismarine",true);
+for(num x=1;x<=14;x=x+1){block(x,1,-6,"minecraft:quartz_bricks",true);}
+block(15,1,-6,"minecraft:stone_bricks",true);
+for(num x=16;x<=19;x=x+1){block(x,1,-6,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-4;x=x+1){block(x,1,-5,"minecraft:quartz_bricks",true);}
+for(num x=-3;x<=3;x=x+1){block(x,1,-5,"minecraft:dark_prismarine",true);}
+for(num x=4;x<=19;x=x+1){block(x,1,-5,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-5;x=x+1){block(x,1,-4,"minecraft:quartz_bricks",true);}
+for(num x=-4;x<=4;x=x+1){block(x,1,-4,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=19;x=x+1){block(x,1,-4,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-6;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-3;x=x+1){block(x,1,-3,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=-1;x=x+1){block(x,1,-3,"minecraft:smooth_quartz",true);}
+block(0,1,-3,"minecraft:dark_prismarine",true);
+for(num x=1;x<=2;x=x+1){block(x,1,-3,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,1,-3,"minecraft:dark_prismarine",true);}
+for(num x=6;x<=19;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-4;x=x+1){for(num z=-2;z<=-1;z=z+1){block(x,1,z,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){block(x,1,-2,"minecraft:stone_bricks",true);}
+for(num x=4;x<=5;x=x+1){for(num z=-2;z<=-1;z=z+1){block(x,1,z,"minecraft:dark_prismarine",true);}}
+block(-3,1,-1,"minecraft:smooth_quartz",true);
+block(-2,1,-1,"minecraft:dark_prismarine",true);
+for(num x=-1;x<=1;x=x+1){for(num z=-1;z<=1;z=z+1){block(x,1,z,"minecraft:sea_lantern",true);}}
+block(2,1,-1,"minecraft:dark_prismarine",true);
+block(3,1,-1,"minecraft:smooth_quartz",true);
+for(num x=-19;x<=-7;x=x+1){block(x,1,0,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,1,0,"minecraft:dark_prismarine",true);}
+block(-2,1,0,"minecraft:gold_block",true);
+block(2,1,0,"minecraft:gold_block",true);
+for(num x=3;x<=6;x=x+1){block(x,1,0,"minecraft:dark_prismarine",true);}
+for(num x=7;x<=19;x=x+1){block(x,1,0,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-6;x=x+1){for(num z=1;z<=3;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-4;x=x+1){for(num z=1;z<=2;z=z+1){block(x,1,z,"minecraft:dark_prismarine",true);}}
+for(num z=1;z<=2;z=z+1){block(-3,1,z,"minecraft:smooth_quartz",true);}
+block(-2,1,1,"minecraft:dark_prismarine",true);
+block(2,1,1,"minecraft:dark_prismarine",true);
+for(num z=1;z<=2;z=z+1){block(3,1,z,"minecraft:smooth_quartz",true);}
+for(num x=4;x<=5;x=x+1){for(num z=1;z<=2;z=z+1){block(x,1,z,"minecraft:dark_prismarine",true);}}
+for(num x=6;x<=19;x=x+1){for(num z=1;z<=3;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-2;x<=-1;x=x+1){block(x,1,2,"minecraft:dark_prismarine",true);}
+block(0,1,2,"minecraft:gold_block",true);
+for(num x=1;x<=2;x=x+1){block(x,1,2,"minecraft:dark_prismarine",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,1,3,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=-1;x=x+1){block(x,1,3,"minecraft:smooth_quartz",true);}
+block(0,1,3,"minecraft:dark_prismarine",true);
+for(num x=1;x<=2;x=x+1){block(x,1,3,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,1,3,"minecraft:dark_prismarine",true);}
+for(num x=-19;x<=-5;x=x+1){block(x,1,4,"minecraft:quartz_bricks",true);}
+for(num x=-4;x<=4;x=x+1){block(x,1,4,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=19;x=x+1){block(x,1,4,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-4;x=x+1){block(x,1,5,"minecraft:quartz_bricks",true);}
+for(num x=-3;x<=3;x=x+1){block(x,1,5,"minecraft:dark_prismarine",true);}
+for(num x=4;x<=19;x=x+1){block(x,1,5,"minecraft:quartz_bricks",true);}
+for(num x=-19;x<=-16;x=x+1){block(x,1,6,"minecraft:quartz_bricks",true);}
+block(-15,1,6,"minecraft:stone_bricks",true);
+for(num x=-14;x<=-1;x=x+1){block(x,1,6,"minecraft:quartz_bricks",true);}
+block(0,1,6,"minecraft:dark_prismarine",true);
+for(num x=1;x<=14;x=x+1){block(x,1,6,"minecraft:quartz_bricks",true);}
+block(15,1,6,"minecraft:stone_bricks",true);
+for(num x=16;x<=19;x=x+1){block(x,1,6,"minecraft:quartz_bricks",true);}
+block(-19,1,7,"minecraft:quartz_bricks",true);
+for(num x=-18;x<=-16;x=x+1){block(x,1,7,"minecraft:stone_bricks",true);}
+block(-15,1,7,"minecraft:moss_block",true);
+for(num x=-14;x<=-12;x=x+1){block(x,1,7,"minecraft:stone_bricks",true);}
+for(num x=-11;x<=11;x=x+1){block(x,1,7,"minecraft:quartz_bricks",true);}
+for(num x=12;x<=14;x=x+1){block(x,1,7,"minecraft:stone_bricks",true);}
+block(15,1,7,"minecraft:moss_block",true);
+for(num x=16;x<=18;x=x+1){block(x,1,7,"minecraft:stone_bricks",true);}
+block(19,1,7,"minecraft:quartz_bricks",true);
+for(num x=-36;x<=-18;x=x+1){block(x,1,8,"minecraft:stone_bricks",true);}
+for(num x=-17;x<=-13;x=x+1){block(x,1,8,"minecraft:moss_block",true);}
+for(num x=-12;x<=-11;x=x+1){block(x,1,8,"minecraft:stone_bricks",true);}
+for(num x=-10;x<=10;x=x+1){block(x,1,8,"minecraft:quartz_bricks",true);}
+for(num x=11;x<=12;x=x+1){block(x,1,8,"minecraft:stone_bricks",true);}
+for(num x=13;x<=17;x=x+1){block(x,1,8,"minecraft:moss_block",true);}
+for(num x=18;x<=36;x=x+1){block(x,1,8,"minecraft:stone_bricks",true);}
+for(num x=-36;x<=-19;x=x+1){for(num z=9;z<=10;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num y=1;y<=6;y=y+1){for(num z=9;z<=33;z=z+1){block(x,y,z,"minecraft:polished_deepslate",true);}}}
+for(num x=19;x<=36;x=x+1){for(num z=9;z<=10;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-36;x<=-20;x=x+1){block(x,1,11,"minecraft:stone_bricks",true);}
+block(-19,1,11,"minecraft:moss_block",true);
+block(19,1,11,"minecraft:moss_block",true);
+for(num x=20;x<=36;x=x+1){block(x,1,11,"minecraft:stone_bricks",true);}
+for(num x=-36;x<=-19;x=x+1){for(num z=12;z<=14;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=19;x<=36;x=x+1){for(num z=12;z<=14;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-36;x<=-20;x=x+1){for(num z=15;z<=24;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num z=15;z<=24;z=z+1){block(-19,1,z,"minecraft:quartz_bricks",true);}
+for(num z=15;z<=24;z=z+1){block(19,1,z,"minecraft:quartz_bricks",true);}
+for(num x=20;x<=36;x=x+1){for(num z=15;z<=24;z=z+1){block(x,1,z,"minecraft:stone_bricks",true);}}
+for(num x=-36;x<=-19;x=x+1){for(num z=25;z<=30;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=19;x<=36;x=x+1){for(num z=25;z<=30;z=z+1){block(x,1,z,"minecraft:quartz_bricks",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=2;y<=3;y=y+1){for(num z=-39;z<=-31;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=2;y<=4;y=y+1){block(-5,y,-29,"minecraft:polished_deepslate",true);}
+for(num y=2;y<=4;y=y+1){block(5,y,-29,"minecraft:polished_deepslate",true);}
+for(num x=-34;x<=34;x=x+1){block(x,2,-28,"minecraft:air",true);}
+for(num x=-34;x<=-28;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-27;x<=-25;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=-24;x<=-20;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-19;x<=-17;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=-16;x<=-12;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-11;x<=-9;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=-4;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-3;x<=-1;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=0;x<=4;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=5;x<=7;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=8;x<=12;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=13;x<=15;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=16;x<=20;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=21;x<=23;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=24;x<=34;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-34;x<=-32;x=x+1){block(x,2,-25,"minecraft:air",true);}
+for(num x=-31;x<=-29;x=x+1){block(x,2,-25,"minecraft:quartz_bricks",true);}
+block(-28,2,-25,"minecraft:air",true);
+for(num x=24;x<=28;x=x+1){block(x,2,-25,"minecraft:air",true);}
+for(num x=29;x<=31;x=x+1){block(x,2,-25,"minecraft:quartz_bricks",true);}
+for(num x=32;x<=34;x=x+1){block(x,2,-25,"minecraft:air",true);}
+for(num x=-37;x<=-31;x=x+1){block(x,2,-24,"minecraft:stone_bricks",true);}
+for(num x=-30;x<=-26;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,-24,"minecraft:air",true);}}
+for(num x=-25;x<=-19;x=x+1){block(x,2,-24,"minecraft:stone_bricks",true);}
+for(num x=-18;x<=18;x=x+1){for(num z=-24;z<=-22;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=19;x<=25;x=x+1){block(x,2,-24,"minecraft:stone_bricks",true);}
+for(num x=26;x<=30;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,-24,"minecraft:air",true);}}
+for(num x=31;x<=37;x=x+1){block(x,2,-24,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num z=-21;z<=-19;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-21;z<=-20;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(-20,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-21;z<=-19;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(20,2,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-21;z<=-20;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-34;x=x+1){block(x,2,-19,"minecraft:air",true);}
+for(num x=-33;x<=-31;x=x+1){for(num z=-19;z<=-17;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-30;x<=-21;x=x+1){block(x,2,-19,"minecraft:air",true);}
+for(num x=21;x<=30;x=x+1){block(x,2,-19,"minecraft:air",true);}
+for(num x=31;x<=33;x=x+1){for(num z=-19;z<=-17;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=34;x<=35;x=x+1){block(x,2,-19,"minecraft:air",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num z=-18;z<=-17;z=z+1){block(-34,2,z,"minecraft:air",true);}
+for(num x=-30;x<=-20;x=x+1){for(num z=-18;z<=-17;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-18;z<=-16;z=z+1){block(-19,2,z,"minecraft:stone_bricks",true);}
+for(num x=-18;x<=18;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-18;z<=-16;z=z+1){block(19,2,z,"minecraft:stone_bricks",true);}
+for(num x=20;x<=30;x=x+1){for(num z=-18;z<=-17;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-18;z<=-17;z=z+1){block(34,2,z,"minecraft:air",true);}
+for(num x=35;x<=37;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-20;x=x+1){block(x,2,-16,"minecraft:air",true);}
+for(num x=20;x<=34;x=x+1){block(x,2,-16,"minecraft:air",true);}
+for(num z=-15;z<=-13;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-15;z<=-13;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(-20,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-15;z<=-14;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(20,2,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-15;z<=-13;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-18;x=x+1){block(x,2,-13,"minecraft:air",true);}
+block(-17,2,-13,"minecraft:flowering_azalea_leaves",true);
+for(num x=-16;x<=-14;x=x+1){block(x,2,-13,"minecraft:air",true);}
+block(-13,2,-13,"minecraft:flowering_azalea_leaves",true);
+for(num x=-12;x<=12;x=x+1){block(x,2,-13,"minecraft:air",true);}
+block(13,2,-13,"minecraft:flowering_azalea_leaves",true);
+for(num x=14;x<=16;x=x+1){block(x,2,-13,"minecraft:air",true);}
+block(17,2,-13,"minecraft:flowering_azalea_leaves",true);
+for(num x=18;x<=19;x=x+1){block(x,2,-13,"minecraft:air",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){block(x,2,-12,"minecraft:air",true);}
+for(num x=19;x<=21;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-16;x=x+1){block(x,2,-11,"minecraft:air",true);}
+for(num y=2;y<=3;y=y+1){block(-15,y,-11,"minecraft:stripped_dark_oak_log",true);}
+for(num x=-14;x<=14;x=x+1){for(num y=2;y<=3;y=y+1){block(x,y,-11,"minecraft:air",true);}}
+for(num y=2;y<=3;y=y+1){block(15,y,-11,"minecraft:stripped_dark_oak_log",true);}
+for(num x=16;x<=18;x=x+1){block(x,2,-11,"minecraft:air",true);}
+for(num x=-18;x<=18;x=x+1){block(x,2,-10,"minecraft:air",true);}
+for(num z=-9;z<=-7;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){block(x,2,-9,"minecraft:air",true);}
+for(num z=-9;z<=-8;z=z+1){block(-20,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-18;x=x+1){block(x,2,-9,"minecraft:air",true);}
+block(-17,2,-9,"minecraft:flowering_azalea_leaves",true);
+for(num x=-16;x<=-14;x=x+1){block(x,2,-9,"minecraft:air",true);}
+block(-13,2,-9,"minecraft:flowering_azalea_leaves",true);
+for(num x=-12;x<=12;x=x+1){block(x,2,-9,"minecraft:air",true);}
+block(13,2,-9,"minecraft:flowering_azalea_leaves",true);
+for(num x=14;x<=16;x=x+1){block(x,2,-9,"minecraft:air",true);}
+block(17,2,-9,"minecraft:flowering_azalea_leaves",true);
+for(num x=18;x<=19;x=x+1){block(x,2,-9,"minecraft:air",true);}
+for(num z=-9;z<=-8;z=z+1){block(20,2,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){block(x,2,-9,"minecraft:air",true);}
+for(num z=-9;z<=-7;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-34;x=x+1){for(num z=-8;z<=-7;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-33;x<=-31;x=x+1){for(num z=-8;z<=-6;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-30;x<=-21;x=x+1){block(x,2,-8,"minecraft:air",true);}
+for(num x=-19;x<=19;x=x+1){block(x,2,-8,"minecraft:air",true);}
+for(num x=21;x<=30;x=x+1){block(x,2,-8,"minecraft:air",true);}
+for(num x=31;x<=33;x=x+1){for(num z=-8;z<=-6;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=34;x<=35;x=x+1){for(num z=-8;z<=-7;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-30;x<=30;x=x+1){block(x,2,-7,"minecraft:air",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+block(-34,2,-6,"minecraft:air",true);
+for(num x=-30;x<=-20;x=x+1){block(x,2,-6,"minecraft:air",true);}
+for(num z=-6;z<=-5;z=z+1){block(-19,2,z,"minecraft:stone_bricks",true);}
+for(num x=-18;x<=18;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-6;z<=-5;z=z+1){block(19,2,z,"minecraft:stone_bricks",true);}
+for(num x=20;x<=30;x=x+1){block(x,2,-6,"minecraft:air",true);}
+block(34,2,-6,"minecraft:air",true);
+for(num x=35;x<=37;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-20;x=x+1){block(x,2,-5,"minecraft:air",true);}
+for(num x=20;x<=34;x=x+1){block(x,2,-5,"minecraft:air",true);}
+for(num x=-34;x<=-22;x=x+1){block(x,2,-4,"minecraft:air",true);}
+for(num x=-21;x<=-19;x=x+1){block(x,2,-4,"minecraft:stone_bricks",true);}
+for(num x=19;x<=21;x=x+1){block(x,2,-4,"minecraft:stone_bricks",true);}
+for(num x=22;x<=34;x=x+1){block(x,2,-4,"minecraft:air",true);}
+for(num z=-3;z<=-1;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(-20,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-3;z<=-2;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(20,2,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-4;x=x+1){block(x,2,-1,"minecraft:air",true);}
+for(num x=-3;x<=3;x=x+1){for(num z=-1;z<=2;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=19;x=x+1){block(x,2,-1,"minecraft:air",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-4;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=4;x<=18;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=0;z<=2;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num z=3;z<=5;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-34;x=x+1){for(num z=3;z<=5;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-33;x<=-31;x=x+1){for(num z=3;z<=5;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-30;x<=-21;x=x+1){block(x,2,3,"minecraft:air",true);}
+block(-20,2,3,"minecraft:stone_bricks",true);
+for(num x=-19;x<=19;x=x+1){block(x,2,3,"minecraft:air",true);}
+block(20,2,3,"minecraft:stone_bricks",true);
+for(num x=21;x<=30;x=x+1){block(x,2,3,"minecraft:air",true);}
+for(num x=31;x<=33;x=x+1){for(num z=3;z<=5;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=34;x<=35;x=x+1){for(num z=3;z<=5;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=3;z<=5;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-30;x<=30;x=x+1){for(num z=4;z<=5;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-37;x<=-35;x=x+1){for(num z=6;z<=8;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-20;x=x+1){block(x,2,6,"minecraft:air",true);}
+block(-19,2,6,"minecraft:stone_bricks",true);
+for(num x=-18;x<=18;x=x+1){for(num z=6;z<=8;z=z+1){block(x,2,z,"minecraft:air",true);}}
+block(19,2,6,"minecraft:stone_bricks",true);
+for(num x=20;x<=34;x=x+1){block(x,2,6,"minecraft:air",true);}
+for(num x=35;x<=37;x=x+1){for(num z=6;z<=8;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=7;z<=8;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=7;z<=8;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=7;z<=8;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=7;z<=8;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=9;z<=11;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(-20,2,z,"minecraft:stone_bricks",true);}
+for(num z=9;z<=11;z=z+1){block(-19,2,z,"minecraft:air",true);}
+for(num z=9;z<=11;z=z+1){block(19,2,z,"minecraft:air",true);}
+for(num z=9;z<=11;z=z+1){block(20,2,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=9;z<=11;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=12;z<=14;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=12;z<=13;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=12;z<=14;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=12;z<=14;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=12;z<=13;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=12;z<=14;z=z+1){block(x,2,z,"minecraft:stone_bricks",true);}}
+block(-34,2,14,"minecraft:air",true);
+for(num x=-33;x<=-31;x=x+1){for(num z=14;z<=16;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-30;x<=-22;x=x+1){block(x,2,14,"minecraft:air",true);}
+for(num x=22;x<=30;x=x+1){block(x,2,14,"minecraft:air",true);}
+for(num x=31;x<=33;x=x+1){for(num z=14;z<=16;z=z+1){block(x,2,z,"minecraft:dark_oak_planks",true);}}
+block(34,2,14,"minecraft:air",true);
+for(num z=15;z<=23;z=z+1){block(-36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-34;x=x+1){for(num z=15;z<=16;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-30;x<=-19;x=x+1){for(num z=15;z<=16;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=19;x<=30;x=x+1){for(num z=15;z<=16;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=34;x<=35;x=x+1){for(num z=15;z<=16;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=15;z<=23;z=z+1){block(36,2,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-19;x=x+1){block(x,2,17,"minecraft:air",true);}
+for(num x=19;x<=35;x=x+1){block(x,2,17,"minecraft:air",true);}
+for(num x=-35;x<=-21;x=x+1){for(num y=2;y<=5;y=y+1){for(num z=18;z<=23;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=2;y<=9;y=y+1){for(num z=18;z<=23;z=z+1){block(-20,y,z,"minecraft:stone_bricks",true);}}
+for(num y=2;y<=5;y=y+1){for(num z=18;z<=24;z=z+1){block(-19,y,z,"minecraft:air",true);}}
+for(num y=2;y<=5;y=y+1){for(num z=18;z<=24;z=z+1){block(19,y,z,"minecraft:air",true);}}
+for(num y=2;y<=9;y=y+1){for(num z=18;z<=23;z=z+1){block(20,y,z,"minecraft:stone_bricks",true);}}
+for(num x=21;x<=35;x=x+1){for(num y=2;y<=5;y=y+1){for(num z=18;z<=23;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-36;x<=-31;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=-30;x<=-26;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:air",true);}}
+for(num x=-25;x<=-20;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=20;x<=25;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=26;x<=30;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:air",true);}}
+for(num x=31;x<=36;x=x+1){for(num y=2;y<=7;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-32;x=x+1){block(x,2,25,"minecraft:air",true);}
+for(num x=-31;x<=-29;x=x+1){block(x,2,25,"minecraft:quartz_bricks",true);}
+block(-28,2,25,"minecraft:air",true);
+for(num x=-27;x<=-25;x=x+1){for(num z=25;z<=27;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=-24;x<=-20;x=x+1){for(num z=25;z<=27;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num z=25;z<=27;z=z+1){block(-19,2,z,"minecraft:quartz_bricks",true);}
+for(num x=19;x<=20;x=x+1){for(num z=25;z<=27;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=21;x<=23;x=x+1){for(num z=25;z<=27;z=z+1){block(x,2,z,"minecraft:quartz_bricks",true);}}
+for(num x=24;x<=28;x=x+1){block(x,2,25,"minecraft:air",true);}
+for(num x=29;x<=31;x=x+1){block(x,2,25,"minecraft:quartz_bricks",true);}
+for(num x=32;x<=34;x=x+1){block(x,2,25,"minecraft:air",true);}
+for(num x=-34;x<=-28;x=x+1){for(num z=26;z<=27;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=24;x<=34;x=x+1){for(num z=26;z<=27;z=z+1){block(x,2,z,"minecraft:air",true);}}
+for(num x=-34;x<=-19;x=x+1){block(x,2,28,"minecraft:air",true);}
+for(num x=19;x<=34;x=x+1){block(x,2,28,"minecraft:air",true);}
+for(num x=-34;x<=34;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-34;x<=-27;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(-26,3,-26,"minecraft:quartz_bricks",true);
+for(num x=-25;x<=-19;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(-18,3,-26,"minecraft:quartz_bricks",true);
+for(num x=-17;x<=-11;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(-10,3,-26,"minecraft:quartz_bricks",true);
+for(num x=-9;x<=-3;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(-2,3,-26,"minecraft:quartz_bricks",true);
+for(num x=-1;x<=5;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(6,3,-26,"minecraft:quartz_bricks",true);
+for(num x=7;x<=13;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(14,3,-26,"minecraft:quartz_bricks",true);
+for(num x=15;x<=21;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+block(22,3,-26,"minecraft:quartz_bricks",true);
+for(num x=23;x<=34;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+for(num x=-34;x<=34;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,-25,"minecraft:air",true);}}
+for(num x=-36;x<=-31;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=-25;x<=-20;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=19;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-24;z<=-19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=20;x<=25;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=31;x<=36;x=x+1){for(num y=3;y<=7;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num z=-23;z<=23;z=z+1){block(-36,3,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-23;z<=-19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=-23;z<=-19;z=z+1){block(-20,3,z,"minecraft:stone_bricks",true);}
+for(num z=-23;z<=-19;z=z+1){block(20,3,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-23;z<=-19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=-23;z<=23;z=z+1){block(36,3,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-18;z<=-16;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-35;x<=-21;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-15;z<=-8;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=-15;z<=-8;z=z+1){block(-20,3,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-15;z<=-12;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num z=-15;z<=-8;z=z+1){block(20,3,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-15;z<=-8;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-19;x<=-16;x=x+1){block(x,3,-11,"minecraft:air",true);}
+for(num x=16;x<=19;x=x+1){block(x,3,-11,"minecraft:air",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-10;z<=-8;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num x=-35;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-7;z<=-5;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-35;x<=-21;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-4;z<=3;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=-4;z<=3;z=z+1){block(-20,3,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-4;z<=0;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num z=-4;z<=3;z=z+1){block(20,3,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=-4;z<=3;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-19;x<=-4;x=x+1){for(num z=1;z<=3;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=1;z<=4;z=z+1){block(x,3,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=19;x=x+1){for(num z=1;z<=3;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num x=-35;x<=-4;x=x+1){block(x,3,4,"minecraft:air",true);}
+for(num x=4;x<=35;x=x+1){block(x,3,4,"minecraft:air",true);}
+for(num x=-35;x<=35;x=x+1){for(num z=5;z<=6;z=z+1){block(x,3,z,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=7;z<=14;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=7;z<=14;z=z+1){block(-20,3,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num y=3;y<=4;y=y+1){for(num z=7;z<=8;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=7;z<=14;z=z+1){block(20,3,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=7;z<=14;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=3;y<=5;y=y+1){for(num z=9;z<=14;z=z+1){block(-19,y,z,"minecraft:air",true);}}
+for(num y=3;y<=5;y=y+1){for(num z=9;z<=14;z=z+1){block(19,y,z,"minecraft:air",true);}}
+for(num x=-35;x<=-19;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=15;z<=17;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=19;x<=35;x=x+1){for(num y=3;y<=5;y=y+1){for(num z=15;z<=17;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-34;x<=-19;x=x+1){for(num y=3;y<=8;y=y+1){block(x,y,25,"minecraft:air",true);}}
+for(num x=19;x<=34;x=x+1){for(num y=3;y<=8;y=y+1){block(x,y,25,"minecraft:air",true);}}
+for(num x=-34;x<=-27;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,26,"minecraft:air",true);}}
+block(-26,3,26,"minecraft:quartz_bricks",true);
+for(num x=-25;x<=-19;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,26,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num y=3;y<=8;y=y+1){block(x,y,26,"minecraft:air",true);}}
+block(22,3,26,"minecraft:quartz_bricks",true);
+for(num x=23;x<=34;x=x+1){for(num y=3;y<=10;y=y+1){block(x,y,26,"minecraft:air",true);}}
+for(num x=-34;x<=-19;x=x+1){for(num y=3;y<=8;y=y+1){for(num z=27;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=19;x<=34;x=x+1){for(num y=3;y<=8;y=y+1){for(num z=27;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num z=-34;z<=-31;z=z+1){block(x,4,z,"minecraft:air",true);}}
+for(num y=4;y<=10;y=y+1){block(-26,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=10;y=y+1){block(-18,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=10;y=y+1){block(-10,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-2,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=7;y=y+1){block(6,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=10;y=y+1){block(14,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=10;y=y+1){block(22,y,-26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-23,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-23,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,-23,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-23,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-22,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-22,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,-22,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-22,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=-21;z<=-19;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-21;z<=-19;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-21;z<=-19;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-21;z<=-19;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,-18,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-18,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-17,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-17,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-16,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-16,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=-15;z<=-13;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-15;z<=-13;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-19;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){for(num z=-15;z<=-14;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=4;y<=9;y=y+1){for(num z=-15;z<=-13;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-15;z<=-13;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-19;x<=-16;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-13,"minecraft:air",true);}}
+for(num y=4;y<=5;y=y+1){block(-15,y,-13,"minecraft:flowering_azalea_leaves",true);}
+for(num x=-14;x<=14;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-13,"minecraft:air",true);}}
+for(num y=4;y<=5;y=y+1){block(15,y,-13,"minecraft:flowering_azalea_leaves",true);}
+for(num x=16;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-13,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,-12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-12,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-17;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-12,"minecraft:air",true);}}
+for(num x=-16;x<=-14;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-12,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=-13;x<=13;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-12,"minecraft:air",true);}}
+for(num x=14;x<=16;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-12,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=17;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-12,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(20,y,-12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-11,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-11,"minecraft:smooth_quartz",true);}
+for(num x=-19;x<=-18;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-11,"minecraft:air",true);}}
+for(num x=-17;x<=-13;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-11,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=-12;x<=12;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-11,"minecraft:air",true);}}
+for(num x=13;x<=17;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-11,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=18;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-11,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(20,y,-11,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-11,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-10,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-10,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-17;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-10,"minecraft:air",true);}}
+for(num x=-16;x<=-14;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-10,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=-13;x<=13;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-10,"minecraft:air",true);}}
+for(num x=14;x<=16;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-10,"minecraft:flowering_azalea_leaves",true);}}
+for(num x=17;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-10,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(20,y,-10,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-10,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=-9;z<=-7;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=5;y=y+1){for(num z=-9;z<=-8;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-19;x<=-16;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-9,"minecraft:air",true);}}
+for(num y=4;y<=5;y=y+1){block(-15,y,-9,"minecraft:flowering_azalea_leaves",true);}
+for(num x=-14;x<=14;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-9,"minecraft:air",true);}}
+for(num y=4;y<=5;y=y+1){block(15,y,-9,"minecraft:flowering_azalea_leaves",true);}
+for(num x=16;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-9,"minecraft:air",true);}}
+for(num y=4;y<=5;y=y+1){for(num z=-9;z<=-8;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-9;z<=-7;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-19;x<=19;x=x+1){for(num y=4;y<=5;y=y+1){block(x,y,-8,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,-6,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-6,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-5,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-5,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,-4,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,-4,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-4;z<=2;z=z+1){block(x,4,z,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(20,y,-4,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,-4,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=-3;z<=-1;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-3;z<=-1;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-3;z<=-1;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=-3;z<=-1;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,0,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,0,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,0,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,0,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,1,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,1,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,1,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,1,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,2,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,2,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,2,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,2,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=3;z<=5;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=5;y=y+1){block(-20,y,3,"minecraft:light_blue_stained_glass",true);}
+for(num x=-19;x<=-4;x=x+1){block(x,4,3,"minecraft:air",true);}
+for(num x=-3;x<=3;x=x+1){for(num z=3;z<=5;z=z+1){block(x,4,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=19;x=x+1){block(x,4,3,"minecraft:air",true);}
+for(num y=4;y<=5;y=y+1){block(20,y,3,"minecraft:light_blue_stained_glass",true);}
+for(num y=4;y<=9;y=y+1){for(num z=3;z<=5;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-35;x<=-4;x=x+1){for(num z=4;z<=5;z=z+1){block(x,4,z,"minecraft:air",true);}}
+for(num x=4;x<=35;x=x+1){for(num z=4;z<=5;z=z+1){block(x,4,z,"minecraft:air",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,6,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=35;x=x+1){block(x,4,6,"minecraft:air",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,6,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,7,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,7,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,7,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,7,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,8,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,8,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,8,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,8,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=9;z<=11;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=9;z<=11;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=9;z<=11;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=9;z<=11;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){block(-36,y,12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,12,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,13,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,13,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,13,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,13,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=9;y=y+1){block(-36,y,14,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(-20,y,14,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(20,y,14,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){block(36,y,14,"minecraft:stone_bricks",true);}
+for(num y=4;y<=9;y=y+1){for(num z=15;z<=17;z=z+1){block(-36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=15;z<=17;z=z+1){block(36,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=18;z<=23;z=z+1){block(-36,y,z,"minecraft:stone_bricks",true);}}
+for(num y=4;y<=9;y=y+1){for(num z=18;z<=23;z=z+1){block(36,y,z,"minecraft:stone_bricks",true);}}
+for(num y=4;y<=10;y=y+1){block(-26,y,26,"minecraft:smooth_quartz",true);}
+for(num y=4;y<=10;y=y+1){block(22,y,26,"minecraft:smooth_quartz",true);}
+block(-5,5,-29,"minecraft:sea_lantern",true);
+block(5,5,-29,"minecraft:sea_lantern",true);
+for(num x=-19;x<=19;x=x+1){for(num z=-4;z<=3;z=z+1){block(x,5,z,"minecraft:air",true);}}
+for(num x=-35;x<=35;x=x+1){block(x,5,4,"minecraft:air",true);}
+for(num x=-35;x<=-4;x=x+1){for(num z=5;z<=6;z=z+1){block(x,5,z,"minecraft:air",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=5;z<=7;z=z+1){block(x,5,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=35;x=x+1){for(num z=5;z<=6;z=z+1){block(x,5,z,"minecraft:air",true);}}
+for(num x=-19;x<=-4;x=x+1){block(x,5,7,"minecraft:air",true);}
+for(num x=4;x<=19;x=x+1){block(x,5,7,"minecraft:air",true);}
+for(num x=-19;x<=19;x=x+1){block(x,5,8,"minecraft:air",true);}
+for(num x=-6;x<=-4;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,6,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=6;x=x+1){for(num z=-30;z<=-28;z=z+1){block(x,6,z,"minecraft:quartz_bricks",true);}}
+for(num x=-34;x<=-7;x=x+1){block(x,6,-28,"minecraft:air",true);}
+for(num x=-3;x<=3;x=x+1){block(x,6,-28,"minecraft:air",true);}
+for(num x=7;x<=34;x=x+1){block(x,6,-28,"minecraft:air",true);}
+for(num x=-34;x<=34;x=x+1){block(x,6,-27,"minecraft:air",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-24;z<=-13;z=z+1){block(x,6,z,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-23;z<=-18;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=21;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-23;z<=-18;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=9;y=y+1){block(-20,y,-18,"minecraft:stone_bricks",true);}
+for(num y=6;y<=9;y=y+1){block(20,y,-18,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-26;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-17,"minecraft:air",true);}}
+block(-25,6,-17,"minecraft:sea_lantern",true);
+for(num x=-24;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-17,"minecraft:air",true);}}
+for(num y=6;y<=9;y=y+1){block(-20,y,-17,"minecraft:smooth_quartz",true);}
+for(num y=6;y<=9;y=y+1){block(20,y,-17,"minecraft:smooth_quartz",true);}
+for(num x=21;x<=24;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-17,"minecraft:air",true);}}
+block(25,6,-17,"minecraft:sea_lantern",true);
+for(num x=26;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-17,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-16;z<=-7;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=9;y=y+1){block(-20,y,-16,"minecraft:stone_bricks",true);}
+for(num y=6;y<=9;y=y+1){block(20,y,-16,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-16;z<=-7;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-19;x<=-16;x=x+1){block(x,6,-12,"minecraft:air",true);}
+block(-15,6,-12,"minecraft:azalea_leaves",true);
+for(num x=-14;x<=14;x=x+1){block(x,6,-12,"minecraft:air",true);}
+block(15,6,-12,"minecraft:azalea_leaves",true);
+for(num x=16;x<=19;x=x+1){block(x,6,-12,"minecraft:air",true);}
+for(num x=-19;x<=-17;x=x+1){block(x,6,-11,"minecraft:air",true);}
+for(num x=-16;x<=-14;x=x+1){block(x,6,-11,"minecraft:azalea_leaves",true);}
+for(num x=-13;x<=13;x=x+1){block(x,6,-11,"minecraft:air",true);}
+for(num x=14;x<=16;x=x+1){block(x,6,-11,"minecraft:azalea_leaves",true);}
+for(num x=17;x<=19;x=x+1){block(x,6,-11,"minecraft:air",true);}
+for(num x=-19;x<=-16;x=x+1){block(x,6,-10,"minecraft:air",true);}
+block(-15,6,-10,"minecraft:azalea_leaves",true);
+for(num x=-14;x<=14;x=x+1){block(x,6,-10,"minecraft:air",true);}
+block(15,6,-10,"minecraft:azalea_leaves",true);
+for(num x=16;x<=19;x=x+1){block(x,6,-10,"minecraft:air",true);}
+for(num y=6;y<=9;y=y+1){for(num z=-9;z<=-7;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-9;z<=5;z=z+1){block(x,6,z,"minecraft:air",true);}}
+for(num y=6;y<=9;y=y+1){for(num z=-9;z<=-7;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-35;x<=-26;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-6,"minecraft:air",true);}}
+block(-25,6,-6,"minecraft:sea_lantern",true);
+for(num x=-24;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-6,"minecraft:air",true);}}
+for(num y=6;y<=9;y=y+1){block(-20,y,-6,"minecraft:stone_bricks",true);}
+for(num y=6;y<=9;y=y+1){block(20,y,-6,"minecraft:stone_bricks",true);}
+for(num x=21;x<=24;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-6,"minecraft:air",true);}}
+block(25,6,-6,"minecraft:sea_lantern",true);
+for(num x=26;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){block(x,y,-6,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-5;z<=4;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=9;y=y+1){block(-20,y,-5,"minecraft:smooth_quartz",true);}
+for(num y=6;y<=9;y=y+1){block(20,y,-5,"minecraft:smooth_quartz",true);}
+for(num x=21;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=-5;z<=4;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=9;y=y+1){for(num z=3;z<=5;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=6;y<=9;y=y+1){for(num z=3;z<=5;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-35;x<=-26;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,5,"minecraft:air",true);}}
+block(-25,6,5,"minecraft:sea_lantern",true);
+for(num x=-24;x<=-21;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,5,"minecraft:air",true);}}
+for(num x=21;x<=24;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,5,"minecraft:air",true);}}
+block(25,6,5,"minecraft:sea_lantern",true);
+for(num x=26;x<=35;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,5,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=6;z<=15;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=9;y=y+1){block(-20,y,6,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-4;x=x+1){for(num z=6;z<=8;z=z+1){block(x,6,z,"minecraft:air",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=6;z<=8;z=z+1){block(x,6,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=19;x=x+1){for(num z=6;z<=8;z=z+1){block(x,6,z,"minecraft:air",true);}}
+for(num y=6;y<=9;y=y+1){block(20,y,6,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num y=6;y<=9;y=y+1){for(num z=6;z<=15;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=6;y<=8;y=y+1){for(num z=9;z<=24;z=z+1){block(-19,y,z,"minecraft:air",true);}}
+for(num y=6;y<=8;y=y+1){for(num z=9;z<=24;z=z+1){block(19,y,z,"minecraft:air",true);}}
+for(num y=6;y<=9;y=y+1){for(num z=15;z<=17;z=z+1){block(-20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=6;y<=9;y=y+1){for(num z=15;z<=17;z=z+1){block(20,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-35;x<=-26;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,16,"minecraft:air",true);}}
+block(-25,6,16,"minecraft:sea_lantern",true);
+for(num x=-24;x<=-21;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,16,"minecraft:air",true);}}
+for(num x=21;x<=24;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,16,"minecraft:air",true);}}
+block(25,6,16,"minecraft:sea_lantern",true);
+for(num x=26;x<=35;x=x+1){for(num y=6;y<=10;y=y+1){block(x,y,16,"minecraft:air",true);}}
+for(num x=-35;x<=-21;x=x+1){for(num y=6;y<=10;y=y+1){for(num z=17;z<=23;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=21;x<=35;x=x+1){for(num y=6;y<=10;y=y+1){for(num z=17;z<=23;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+block(-5,7,-29,"minecraft:dark_prismarine",true);
+block(5,7,-29,"minecraft:dark_prismarine",true);
+for(num x=-34;x<=34;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,7,z,"minecraft:air",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-24;z<=7;z=z+1){block(x,7,z,"minecraft:air",true);}}
+for(num y=7;y<=10;y=y+1){block(-25,y,-17,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(25,y,-17,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(-25,y,-6,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(25,y,-6,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(-25,y,5,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(25,y,5,"minecraft:dark_oak_planks",true);}
+for(num x=-19;x<=-4;x=x+1){block(x,7,8,"minecraft:air",true);}
+for(num x=-3;x<=3;x=x+1){for(num z=8;z<=9;z=z+1){block(x,7,z,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=19;x=x+1){block(x,7,8,"minecraft:air",true);}
+for(num x=-18;x<=-4;x=x+1){block(x,7,9,"minecraft:polished_deepslate",true);}
+for(num x=4;x<=18;x=x+1){block(x,7,9,"minecraft:polished_deepslate",true);}
+for(num x=-18;x<=18;x=x+1){for(num z=10;z<=33;z=z+1){block(x,7,z,"minecraft:polished_deepslate",true);}}
+for(num y=7;y<=10;y=y+1){block(-25,y,16,"minecraft:dark_oak_planks",true);}
+for(num y=7;y<=10;y=y+1){block(25,y,16,"minecraft:dark_oak_planks",true);}
+for(num x=-34;x<=-7;x=x+1){for(num y=8;y<=9;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-6;x<=-3;x=x+1){for(num y=8;y<=9;y=y+1){for(num z=-28;z<=-26;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num y=8;y<=9;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=3;x<=6;x=x+1){for(num y=8;y<=9;y=y+1){for(num z=-28;z<=-26;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=7;x<=34;x=x+1){for(num y=8;y<=9;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-9;x<=-7;x=x+1){for(num y=8;y<=9;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+for(num x=-1;x<=2;x=x+1){for(num y=8;y<=9;y=y+1){block(x,y,-26,"minecraft:air",true);}}
+for(num x=-36;x<=-20;x=x+1){for(num y=8;y<=9;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-24;z<=8;z=z+1){block(x,8,z,"minecraft:air",true);}}
+for(num x=20;x<=36;x=x+1){for(num y=8;y<=9;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-4;x=x+1){for(num z=9;z<=11;z=z+1){block(x,8,z,"minecraft:polished_deepslate",true);}}
+for(num x=-3;x<=3;x=x+1){block(x,8,9,"minecraft:air",true);}
+for(num x=4;x<=18;x=x+1){for(num z=9;z<=11;z=z+1){block(x,8,z,"minecraft:polished_deepslate",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=10;z<=11;z=z+1){block(x,8,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=12;z<=32;z=z+1){block(x,8,z,"minecraft:polished_deepslate",true);}}
+for(num x=-36;x<=-20;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=20;x<=36;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-4;x=x+1){block(x,8,33,"minecraft:polished_deepslate",true);}
+for(num x=-3;x<=3;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,33,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=18;x=x+1){block(x,8,33,"minecraft:polished_deepslate",true);}
+for(num x=-4;x<=4;x=x+1){block(x,8,34,"minecraft:stone_bricks",true);}
+for(num x=-5;x<=5;x=x+1){block(x,8,35,"minecraft:stone_bricks",true);}
+for(num x=-6;x<=6;x=x+1){block(x,8,36,"minecraft:stone_bricks",true);}
+for(num x=-7;x<=7;x=x+1){for(num z=37;z<=43;z=z+1){block(x,8,z,"minecraft:stone_bricks",true);}}
+for(num x=-6;x<=6;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,44,"minecraft:stone_bricks",true);}}
+for(num x=-5;x<=5;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,45,"minecraft:stone_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,46,"minecraft:stone_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num y=8;y<=10;y=y+1){block(x,y,47,"minecraft:stone_bricks",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-24;z<=9;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=-19;x<=-18;x=x+1){for(num z=10;z<=24;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=-17;x<=-4;x=x+1){for(num z=10;z<=12;z=z+1){block(x,9,z,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=10;z<=11;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=4;x<=17;x=x+1){for(num z=10;z<=12;z=z+1){block(x,9,z,"minecraft:quartz_bricks",true);}}
+for(num x=18;x<=19;x=x+1){for(num z=10;z<=24;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=-3;x<=3;x=x+1){block(x,9,12,"minecraft:stone_bricks",true);}
+for(num x=-17;x<=17;x=x+1){for(num z=13;z<=32;z=z+1){block(x,9,z,"minecraft:quartz_bricks",true);}}
+for(num x=-34;x<=-18;x=x+1){block(x,9,25,"minecraft:air",true);}
+for(num x=18;x<=34;x=x+1){block(x,9,25,"minecraft:air",true);}
+for(num y=9;y<=10;y=y+1){block(-18,y,26,"minecraft:smooth_quartz",true);}
+for(num x=18;x<=21;x=x+1){block(x,9,26,"minecraft:air",true);}
+for(num x=-34;x<=-18;x=x+1){for(num z=27;z<=28;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=18;x<=34;x=x+1){for(num z=27;z<=28;z=z+1){block(x,9,z,"minecraft:air",true);}}
+for(num x=-15;x<=15;x=x+1){for(num y=9;y<=10;y=y+1){for(num z=34;z<=43;z=z+1){block(x,y,z,"minecraft:stone_bricks",true);}}}
+for(num x=-34;x<=-6;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-5;x<=-2;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=-1;x<=1;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=2;x<=5;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=6;x<=34;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-9;x<=-6;x=x+1){block(x,10,-26,"minecraft:air",true);}
+block(6,10,-26,"minecraft:smooth_quartz",true);
+for(num x=-37;x<=-19;x=x+1){block(x,10,-24,"minecraft:stone_bricks",true);}
+for(num x=-18;x<=18;x=x+1){for(num z=-24;z<=-22;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=37;x=x+1){block(x,10,-24,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=-23;z<=-22;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num z=-21;z<=-19;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-21;z<=-19;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-21;z<=-19;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-21;z<=-19;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-21;z<=-19;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){block(x,10,-18,"minecraft:air",true);}
+for(num x=-21;x<=-19;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){block(x,10,-18,"minecraft:air",true);}
+for(num x=35;x<=37;x=x+1){for(num z=-18;z<=-16;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-26;x=x+1){block(x,10,-17,"minecraft:air",true);}
+for(num x=-24;x<=-22;x=x+1){block(x,10,-17,"minecraft:air",true);}
+for(num x=22;x<=24;x=x+1){block(x,10,-17,"minecraft:air",true);}
+for(num x=26;x<=34;x=x+1){block(x,10,-17,"minecraft:air",true);}
+for(num x=-34;x<=-22;x=x+1){block(x,10,-16,"minecraft:air",true);}
+for(num x=22;x<=34;x=x+1){block(x,10,-16,"minecraft:air",true);}
+for(num z=-15;z<=-13;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-15;z<=-13;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-15;z<=-13;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-15;z<=-13;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-15;z<=-13;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=-12;z<=-10;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num z=-9;z<=-7;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-9;z<=-7;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-9;z<=-7;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-9;z<=-7;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-9;z<=-7;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-9;z<=-7;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-9;z<=-7;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-26;x=x+1){block(x,10,-6,"minecraft:air",true);}
+for(num x=-24;x<=-22;x=x+1){block(x,10,-6,"minecraft:air",true);}
+for(num x=-21;x<=-19;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=24;x=x+1){block(x,10,-6,"minecraft:air",true);}
+for(num x=26;x<=34;x=x+1){block(x,10,-6,"minecraft:air",true);}
+for(num x=35;x<=37;x=x+1){for(num z=-6;z<=-4;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=-5;z<=-4;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=-5;z<=-4;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=-3;z<=-1;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=-3;z<=-1;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=0;z<=2;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num z=3;z<=5;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=3;z<=4;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=3;z<=5;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=3;z<=5;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=3;z<=5;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=3;z<=4;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=3;z<=5;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=19;x<=21;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=6;z<=8;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num z=9;z<=11;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){for(num z=9;z<=11;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=9;z<=11;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){for(num z=9;z<=11;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=9;z<=11;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-37;x<=-35;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-34;x<=-22;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-21;x<=-19;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){block(x,10,12,"minecraft:air",true);}
+for(num x=19;x<=21;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=22;x<=34;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=35;x<=37;x=x+1){for(num z=12;z<=14;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-16;x=x+1){for(num z=13;z<=14;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-15;x<=-3;x=x+1){block(x,10,13,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){for(num y=10;y<=15;y=y+1){block(x,y,13,"minecraft:air",true);}}
+for(num x=3;x<=15;x=x+1){block(x,10,13,"minecraft:quartz_bricks",true);}
+for(num x=16;x<=18;x=x+1){for(num z=13;z<=14;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-15;x<=-13;x=x+1){for(num z=14;z<=15;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=-12;x<=12;x=x+1){for(num z=14;z<=15;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=13;x<=15;x=x+1){for(num z=14;z<=15;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num z=15;z<=23;z=z+1){block(-36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-35;x<=-21;x=x+1){block(x,10,15,"minecraft:air",true);}
+for(num z=15;z<=23;z=z+1){block(-20,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-16;x=x+1){block(x,10,15,"minecraft:air",true);}
+for(num x=16;x<=19;x=x+1){block(x,10,15,"minecraft:air",true);}
+for(num z=15;z<=23;z=z+1){block(20,10,z,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){block(x,10,15,"minecraft:air",true);}
+for(num z=15;z<=23;z=z+1){block(36,10,z,"minecraft:stone_bricks",true);}
+for(num x=-19;x<=-15;x=x+1){for(num z=16;z<=18;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=16;z<=18;z=z+1){block(-14,10,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=13;x=x+1){block(x,10,16,"minecraft:air",true);}
+for(num z=16;z<=18;z=z+1){block(14,10,z,"minecraft:quartz_bricks",true);}
+for(num x=15;x<=19;x=x+1){for(num z=16;z<=18;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-13;x<=-12;x=x+1){for(num z=17;z<=18;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-11;x<=-9;x=x+1){for(num z=17;z<=19;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=8;x=x+1){for(num z=17;z<=19;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=9;x<=11;x=x+1){for(num z=17;z<=19;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num z=17;z<=18;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-19;x<=-16;x=x+1){for(num z=19;z<=21;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-15;x<=-13;x=x+1){for(num z=19;z<=21;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+block(-12,10,19,"minecraft:air",true);
+block(12,10,19,"minecraft:air",true);
+for(num x=13;x<=15;x=x+1){for(num z=19;z<=21;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=16;x<=19;x=x+1){for(num z=19;z<=21;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-12;x<=12;x=x+1){for(num z=20;z<=21;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-19;x<=-15;x=x+1){for(num z=22;z<=24;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=22;z<=31;z=z+1){block(-14,10,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=13;x=x+1){for(num z=22;z<=23;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num z=22;z<=31;z=z+1){block(14,10,z,"minecraft:quartz_bricks",true);}
+for(num x=15;x<=19;x=x+1){for(num z=22;z<=24;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-13;x<=-12;x=x+1){for(num z=24;z<=26;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-11;x<=-9;x=x+1){for(num z=24;z<=26;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=8;x=x+1){for(num z=24;z<=26;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=9;x<=11;x=x+1){for(num z=24;z<=26;z=z+1){block(x,10,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num z=24;z<=26;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-34;x<=-15;x=x+1){block(x,10,25,"minecraft:air",true);}
+for(num x=15;x<=34;x=x+1){block(x,10,25,"minecraft:air",true);}
+for(num x=-17;x<=-15;x=x+1){block(x,10,26,"minecraft:air",true);}
+for(num x=15;x<=21;x=x+1){block(x,10,26,"minecraft:air",true);}
+for(num x=-34;x<=-15;x=x+1){for(num z=27;z<=28;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-13;x<=13;x=x+1){block(x,10,27,"minecraft:air",true);}
+for(num x=15;x<=34;x=x+1){for(num z=27;z<=28;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-13;x<=-5;x=x+1){for(num z=28;z<=30;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=28;z<=30;z=z+1){block(x,10,z,"minecraft:stone_bricks",true);}}
+for(num x=5;x<=13;x=x+1){for(num z=28;z<=30;z=z+1){block(x,10,z,"minecraft:air",true);}}
+for(num x=-13;x<=13;x=x+1){for(num y=10;y<=13;y=y+1){block(x,y,31,"minecraft:air",true);}}
+for(num x=-14;x<=-5;x=x+1){for(num y=10;y<=15;y=y+1){block(x,y,32,"minecraft:quartz_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){block(x,10,32,"minecraft:air",true);}
+for(num x=5;x<=14;x=x+1){for(num y=10;y<=15;y=y+1){block(x,y,32,"minecraft:quartz_bricks",true);}}
+block(-4,10,33,"minecraft:air",true);
+block(4,10,33,"minecraft:air",true);
+for(num x=-34;x<=-6;x=x+1){block(x,11,-28,"minecraft:air",true);}
+for(num x=-5;x<=-1;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num z=-28;z<=-26;z=z+1){block(0,11,z,"minecraft:air",true);}
+for(num x=1;x<=5;x=x+1){block(x,11,-28,"minecraft:quartz_bricks",true);}
+for(num x=6;x<=34;x=x+1){block(x,11,-28,"minecraft:air",true);}
+for(num x=-34;x<=-28;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-27;x<=-25;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=-24;x<=-20;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-19;x<=-17;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=-16;x<=-12;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-11;x<=-9;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=-6;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=1;x<=7;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=8;x<=12;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=13;x<=15;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=16;x<=20;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=21;x<=23;x=x+1){for(num z=-27;z<=-25;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=24;x<=34;x=x+1){for(num z=-27;z<=-26;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num y=11;y<=12;y=y+1){for(num z=-25;z<=25;z=z+1){block(-37,y,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-34;x<=-32;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num x=-31;x<=-29;x=x+1){block(x,11,-25,"minecraft:quartz_bricks",true);}
+block(-28,11,-25,"minecraft:air",true);
+for(num y=11;y<=12;y=y+1){for(num z=-25;z<=25;z=z+1){block(-19,y,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-18;x<=-17;x=x+1){block(x,11,-25,"minecraft:quartz_bricks",true);}
+for(num x=-8;x<=-4;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num x=-3;x<=-1;x=x+1){block(x,11,-25,"minecraft:quartz_bricks",true);}
+for(num x=0;x<=4;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num x=5;x<=7;x=x+1){block(x,11,-25,"minecraft:quartz_bricks",true);}
+for(num x=16;x<=18;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num y=11;y<=12;y=y+1){for(num z=-25;z<=25;z=z+1){block(19,y,z,"minecraft:dark_oak_planks",true);}}
+block(20,11,-25,"minecraft:air",true);
+for(num x=24;x<=28;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num x=29;x<=31;x=x+1){block(x,11,-25,"minecraft:quartz_bricks",true);}
+for(num x=32;x<=34;x=x+1){block(x,11,-25,"minecraft:air",true);}
+for(num y=11;y<=12;y=y+1){for(num z=-25;z<=25;z=z+1){block(37,y,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-36;x<=-20;x=x+1){for(num z=-24;z<=24;z=z+1){block(x,11,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-24;z<=12;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=20;x<=36;x=x+1){for(num z=-24;z<=24;z=z+1){block(x,11,z,"minecraft:stone_bricks",true);}}
+for(num x=-18;x<=-15;x=x+1){for(num z=13;z<=24;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-14;x<=-3;x=x+1){for(num y=11;y<=15;y=y+1){block(x,y,13,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=14;x=x+1){for(num y=11;y<=15;y=y+1){block(x,y,13,"minecraft:quartz_bricks",true);}}
+for(num x=15;x<=18;x=x+1){for(num z=13;z<=24;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num z=14;z<=31;z=z+1){block(-14,11,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=13;x=x+1){for(num y=11;y<=19;y=y+1){for(num z=14;z<=17;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=14;z<=24;z=z+1){block(14,11,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=-11;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,18,"minecraft:air",true);}}
+block(-10,11,18,"minecraft:quartz_bricks",true);
+for(num x=-9;x<=9;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,18,"minecraft:air",true);}}
+block(10,11,18,"minecraft:quartz_bricks",true);
+for(num x=11;x<=13;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,18,"minecraft:air",true);}}
+for(num x=-13;x<=13;x=x+1){for(num y=11;y<=19;y=y+1){for(num z=19;z<=24;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-34;x<=-32;x=x+1){block(x,11,25,"minecraft:air",true);}
+for(num x=-31;x<=-29;x=x+1){block(x,11,25,"minecraft:quartz_bricks",true);}
+block(-28,11,25,"minecraft:air",true);
+for(num x=-27;x<=-25;x=x+1){for(num z=25;z<=27;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=-24;x<=-20;x=x+1){for(num z=25;z<=27;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-18;x<=-17;x=x+1){block(x,11,25,"minecraft:quartz_bricks",true);}
+for(num x=-16;x<=-15;x=x+1){for(num z=25;z<=27;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-13;x<=-11;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,25,"minecraft:air",true);}}
+block(-10,11,25,"minecraft:quartz_bricks",true);
+for(num x=-9;x<=9;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,25,"minecraft:air",true);}}
+block(10,11,25,"minecraft:quartz_bricks",true);
+for(num x=11;x<=13;x=x+1){for(num y=11;y<=19;y=y+1){block(x,y,25,"minecraft:air",true);}}
+for(num x=14;x<=15;x=x+1){for(num z=25;z<=27;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=16;x<=18;x=x+1){block(x,11,25,"minecraft:air",true);}
+block(20,11,25,"minecraft:air",true);
+for(num x=21;x<=23;x=x+1){for(num z=25;z<=27;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=24;x<=28;x=x+1){block(x,11,25,"minecraft:air",true);}
+for(num x=29;x<=31;x=x+1){block(x,11,25,"minecraft:quartz_bricks",true);}
+for(num x=32;x<=34;x=x+1){block(x,11,25,"minecraft:air",true);}
+for(num x=-34;x<=-28;x=x+1){for(num z=26;z<=27;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-19;x<=-17;x=x+1){for(num z=26;z<=27;z=z+1){block(x,11,z,"minecraft:quartz_bricks",true);}}
+for(num x=-13;x<=13;x=x+1){for(num y=11;y<=13;y=y+1){for(num z=26;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=16;x<=20;x=x+1){for(num z=26;z<=27;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=24;x<=34;x=x+1){for(num z=26;z<=27;z=z+1){block(x,11,z,"minecraft:air",true);}}
+for(num x=-34;x<=-15;x=x+1){block(x,11,28,"minecraft:air",true);}
+for(num z=28;z<=31;z=z+1){block(14,11,z,"minecraft:quartz_bricks",true);}
+for(num x=15;x<=34;x=x+1){block(x,11,28,"minecraft:air",true);}
+for(num x=-13;x<=-3;x=x+1){for(num y=11;y<=13;y=y+1){for(num z=29;z<=30;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num y=11;y<=13;y=y+1){for(num z=29;z<=30;z=z+1){block(x,y,z,"minecraft:amethyst_block",true);}}}
+for(num x=3;x<=13;x=x+1){for(num y=11;y<=13;y=y+1){for(num z=29;z<=30;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-4;x<=4;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=32;z<=33;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-16;x<=-5;x=x+1){block(x,11,34,"minecraft:stone_bricks",true);}
+for(num y=11;y<=12;y=y+1){block(-4,y,34,"minecraft:air",true);}
+for(num x=-3;x<=-2;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,34,"minecraft:quartz_bricks",true);}}
+for(num x=-1;x<=1;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=34;z<=35;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=2;x<=3;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,34,"minecraft:quartz_bricks",true);}}
+for(num y=11;y<=12;y=y+1){block(4,y,34,"minecraft:air",true);}
+for(num x=5;x<=16;x=x+1){block(x,11,34,"minecraft:stone_bricks",true);}
+for(num x=-16;x<=-14;x=x+1){for(num z=35;z<=36;z=z+1){block(x,11,z,"minecraft:stone_bricks",true);}}
+block(-13,11,35,"minecraft:air",true);
+for(num x=-12;x<=-10;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,35,"minecraft:bookshelf",true);}}
+for(num x=-9;x<=-6;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,35,"minecraft:air",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=35;z<=36;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num y=11;y<=14;y=y+1){block(-2,y,35,"minecraft:quartz_bricks",true);}
+for(num y=11;y<=14;y=y+1){block(2,y,35,"minecraft:quartz_bricks",true);}
+for(num x=3;x<=5;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=6;x<=9;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,35,"minecraft:air",true);}}
+for(num x=10;x<=12;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,35,"minecraft:bookshelf",true);}}
+block(13,11,35,"minecraft:air",true);
+for(num x=14;x<=16;x=x+1){for(num z=35;z<=36;z=z+1){block(x,11,z,"minecraft:stone_bricks",true);}}
+for(num x=-13;x<=-6;x=x+1){block(x,11,36,"minecraft:air",true);}
+for(num x=-2;x<=2;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,36,"minecraft:air",true);}}
+for(num x=6;x<=13;x=x+1){block(x,11,36,"minecraft:air",true);}
+for(num z=37;z<=42;z=z+1){block(-15,11,z,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,37,"minecraft:air",true);}}
+for(num y=11;y<=12;y=y+1){block(-6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-4;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,37,"minecraft:smooth_quartz",true);}}
+for(num x=-3;x<=-2;x=x+1){block(x,11,37,"minecraft:stone_bricks",true);}
+for(num x=-1;x<=2;x=x+1){block(x,11,37,"minecraft:air",true);}
+for(num y=11;y<=12;y=y+1){block(6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=7;x<=14;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,37,"minecraft:air",true);}}
+for(num z=37;z<=42;z=z+1){block(15,11,z,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-13;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-12;x<=-10;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,38,"minecraft:bookshelf",true);}}
+for(num x=-9;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-6;x<=-5;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-4;x<=4;x=x+1){for(num y=11;y<=16;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=5;x<=6;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=7;x<=9;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=10;x<=12;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,38,"minecraft:bookshelf",true);}}
+for(num x=13;x<=14;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-14;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=7;x<=14;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-14;x<=-13;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=-12;x<=-10;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,41,"minecraft:bookshelf",true);}}
+for(num x=-9;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=7;x<=9;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=10;x<=12;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,41,"minecraft:bookshelf",true);}}
+for(num x=13;x<=14;x=x+1){for(num y=11;y<=16;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=-14;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,42,"minecraft:air",true);}}
+for(num x=7;x<=14;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,42,"minecraft:air",true);}}
+for(num x=-15;x<=-7;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,43,"minecraft:stone_bricks",true);}}
+for(num y=11;y<=12;y=y+1){block(-6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num y=11;y<=22;y=y+1){for(num z=43;z<=44;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=3;x<=5;x=x+1){for(num y=11;y<=12;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num y=11;y<=12;y=y+1){block(6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=7;x<=15;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,43,"minecraft:stone_bricks",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=11;y<=32;y=y+1){block(x,y,45,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num y=11;y<=12;y=y+1){block(x,y,46,"minecraft:quartz_bricks",true);}}
+for(num x=-28;x<=28;x=x+1){for(num y=12;y<=13;y=y+1){block(x,y,-29,"minecraft:dark_prismarine",true);}}
+for(num x=-34;x<=-29;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-28;x<=-5;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,12,z,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,12,z,"minecraft:quartz_bricks",true);}}
+for(num x=5;x<=28;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,12,z,"minecraft:dark_prismarine",true);}}
+for(num x=29;x<=34;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=-28;z<=-27;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=12;y<=13;y=y+1){for(num z=-26;z<=-25;z=z+1){block(-34,y,z,"minecraft:air",true);}}
+for(num x=-33;x<=-5;x=x+1){block(x,12,-26,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=33;x=x+1){block(x,12,-26,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=13;y=y+1){for(num z=-26;z<=-25;z=z+1){block(34,y,z,"minecraft:air",true);}}
+for(num y=12;y<=13;y=y+1){for(num z=-25;z<=25;z=z+1){block(-36,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-33;x<=-21;x=x+1){block(x,12,-25,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=13;y=y+1){for(num z=-25;z<=25;z=z+1){block(-20,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-25;z<=-23;z=z+1){block(x,12,z,"minecraft:dark_prismarine",true);}}
+for(num y=12;y<=13;y=y+1){for(num z=-25;z<=25;z=z+1){block(20,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=21;x<=33;x=x+1){block(x,12,-25,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=13;y=y+1){for(num z=-25;z<=25;z=z+1){block(36,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-35;x<=-21;x=x+1){block(x,12,-24,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){block(x,12,-24,"minecraft:stone_bricks",true);}
+for(num y=12;y<=13;y=y+1){for(num z=-23;z<=23;z=z+1){block(-34,y,z,"minecraft:air",true);}}
+for(num x=-33;x<=-21;x=x+1){block(x,12,-23,"minecraft:dark_prismarine",true);}
+for(num x=21;x<=33;x=x+1){block(x,12,-23,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=13;y=y+1){for(num z=-23;z<=23;z=z+1){block(34,y,z,"minecraft:air",true);}}
+for(num x=-33;x<=-27;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=-22;z<=22;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=-26;x<=-21;x=x+1){for(num z=-22;z<=22;z=z+1){block(x,12,z,"minecraft:air",true);}}
+for(num x=-18;x<=18;x=x+1){for(num z=-22;z<=12;z=z+1){block(x,12,z,"minecraft:air",true);}}
+for(num x=21;x<=26;x=x+1){for(num z=-22;z<=22;z=z+1){block(x,12,z,"minecraft:air",true);}}
+for(num x=27;x<=33;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=-22;z<=22;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=-18;x<=-15;x=x+1){for(num z=13;z<=22;z=z+1){block(x,12,z,"minecraft:air",true);}}
+for(num x=15;x<=18;x=x+1){for(num z=13;z<=22;z=z+1){block(x,12,z,"minecraft:air",true);}}
+for(num y=12;y<=22;y=y+1){block(-14,y,14,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){block(14,y,14,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){block(-14,y,15,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){block(14,y,15,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){for(num z=16;z<=18;z=z+1){block(-14,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=12;y<=22;y=y+1){for(num z=16;z<=18;z=z+1){block(14,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=12;y<=19;y=y+1){block(-10,y,18,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=19;y=y+1){block(10,y,18,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){block(-14,y,19,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){block(14,y,19,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){block(-14,y,20,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){block(14,y,20,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){block(-14,y,21,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){block(14,y,21,"minecraft:quartz_bricks",true);}
+for(num y=12;y<=22;y=y+1){for(num z=22;z<=24;z=z+1){block(-14,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num y=12;y<=22;y=y+1){for(num z=22;z<=24;z=z+1){block(14,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-33;x<=-21;x=x+1){block(x,12,23,"minecraft:dark_prismarine",true);}
+for(num x=-18;x<=-15;x=x+1){for(num z=23;z<=25;z=z+1){block(x,12,z,"minecraft:dark_prismarine",true);}}
+for(num x=15;x<=18;x=x+1){for(num z=23;z<=25;z=z+1){block(x,12,z,"minecraft:dark_prismarine",true);}}
+for(num x=21;x<=33;x=x+1){block(x,12,23,"minecraft:dark_prismarine",true);}
+for(num x=-35;x<=-21;x=x+1){block(x,12,24,"minecraft:stone_bricks",true);}
+for(num x=21;x<=35;x=x+1){block(x,12,24,"minecraft:stone_bricks",true);}
+for(num y=12;y<=13;y=y+1){for(num z=25;z<=26;z=z+1){block(-34,y,z,"minecraft:air",true);}}
+for(num x=-33;x<=-21;x=x+1){block(x,12,25,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=22;y=y+1){for(num z=25;z<=31;z=z+1){block(-14,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=12;y<=19;y=y+1){block(-10,y,25,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=19;y=y+1){block(10,y,25,"minecraft:smooth_quartz",true);}
+for(num y=12;y<=22;y=y+1){for(num z=25;z<=31;z=z+1){block(14,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=21;x<=33;x=x+1){block(x,12,25,"minecraft:dark_prismarine",true);}
+for(num y=12;y<=13;y=y+1){for(num z=25;z<=26;z=z+1){block(34,y,z,"minecraft:air",true);}}
+for(num x=-33;x<=-15;x=x+1){for(num y=12;y<=13;y=y+1){block(x,y,26,"minecraft:dark_prismarine",true);}}
+for(num x=15;x<=33;x=x+1){for(num y=12;y<=13;y=y+1){block(x,y,26,"minecraft:dark_prismarine",true);}}
+for(num x=-34;x<=-29;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=27;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-28;x<=-15;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=27;z<=29;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=15;x<=28;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=27;z<=29;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=29;x<=34;x=x+1){for(num y=12;y<=13;y=y+1){for(num z=27;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-15;x<=-5;x=x+1){for(num y=12;y<=15;y=y+1){block(x,y,34,"minecraft:stone_bricks",true);}}
+for(num x=5;x<=15;x=x+1){for(num y=12;y<=15;y=y+1){block(x,y,34,"minecraft:stone_bricks",true);}}
+for(num z=35;z<=42;z=z+1){block(-15,12,z,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-13;x=x+1){for(num y=12;y<=16;y=y+1){block(x,y,35,"minecraft:air",true);}}
+for(num x=13;x<=14;x=x+1){for(num y=12;y<=16;y=y+1){block(x,y,35,"minecraft:air",true);}}
+for(num z=35;z<=42;z=z+1){block(15,12,z,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-6;x=x+1){block(x,12,36,"minecraft:air",true);}
+for(num x=6;x<=14;x=x+1){block(x,12,36,"minecraft:air",true);}
+block(-3,12,37,"minecraft:air",true);
+for(num x=-2;x<=-1;x=x+1){block(x,12,37,"minecraft:stone_bricks",true);}
+for(num x=0;x<=2;x=x+1){block(x,12,37,"minecraft:air",true);}
+for(num x=-28;x<=-4;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,13,z,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,13,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=28;x=x+1){for(num z=-28;z<=-27;z=z+1){block(x,13,z,"minecraft:dark_prismarine",true);}}
+for(num x=-33;x<=-4;x=x+1){block(x,13,-26,"minecraft:dark_prismarine",true);}
+for(num x=4;x<=33;x=x+1){block(x,13,-26,"minecraft:dark_prismarine",true);}
+for(num z=-25;z<=25;z=z+1){block(-35,13,z,"minecraft:dark_oak_planks",true);}
+for(num x=-33;x<=-22;x=x+1){block(x,13,-25,"minecraft:dark_prismarine",true);}
+for(num z=-25;z<=25;z=z+1){block(-21,13,z,"minecraft:dark_oak_planks",true);}
+for(num x=-19;x<=19;x=x+1){for(num z=-25;z<=-23;z=z+1){block(x,13,z,"minecraft:dark_prismarine",true);}}
+for(num z=-25;z<=25;z=z+1){block(21,13,z,"minecraft:dark_oak_planks",true);}
+for(num x=22;x<=33;x=x+1){block(x,13,-25,"minecraft:dark_prismarine",true);}
+for(num z=-25;z<=25;z=z+1){block(35,13,z,"minecraft:dark_oak_planks",true);}
+for(num x=-34;x<=-22;x=x+1){block(x,13,-24,"minecraft:stone_bricks",true);}
+for(num x=22;x<=34;x=x+1){block(x,13,-24,"minecraft:stone_bricks",true);}
+for(num x=-33;x<=-22;x=x+1){block(x,13,-23,"minecraft:dark_prismarine",true);}
+for(num x=22;x<=33;x=x+1){block(x,13,-23,"minecraft:dark_prismarine",true);}
+for(num x=-26;x<=-22;x=x+1){for(num z=-22;z<=22;z=z+1){block(x,13,z,"minecraft:air",true);}}
+for(num x=-19;x<=19;x=x+1){for(num z=-22;z<=12;z=z+1){block(x,13,z,"minecraft:air",true);}}
+for(num x=22;x<=26;x=x+1){for(num z=-22;z<=22;z=z+1){block(x,13,z,"minecraft:air",true);}}
+for(num x=-19;x<=-15;x=x+1){for(num z=13;z<=22;z=z+1){block(x,13,z,"minecraft:air",true);}}
+for(num x=15;x<=19;x=x+1){for(num z=13;z<=22;z=z+1){block(x,13,z,"minecraft:air",true);}}
+for(num x=-33;x<=-22;x=x+1){block(x,13,23,"minecraft:dark_prismarine",true);}
+for(num x=-19;x<=-15;x=x+1){for(num z=23;z<=25;z=z+1){block(x,13,z,"minecraft:dark_prismarine",true);}}
+for(num x=15;x<=19;x=x+1){for(num z=23;z<=25;z=z+1){block(x,13,z,"minecraft:dark_prismarine",true);}}
+for(num x=22;x<=33;x=x+1){block(x,13,23,"minecraft:dark_prismarine",true);}
+for(num x=-34;x<=-22;x=x+1){block(x,13,24,"minecraft:stone_bricks",true);}
+for(num x=22;x<=34;x=x+1){block(x,13,24,"minecraft:stone_bricks",true);}
+for(num x=-33;x<=-22;x=x+1){block(x,13,25,"minecraft:dark_prismarine",true);}
+for(num x=22;x<=33;x=x+1){block(x,13,25,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){for(num y=13;y<=15;y=y+1){block(x,y,32,"minecraft:air",true);}}
+block(-4,13,33,"minecraft:air",true);
+for(num x=-3;x<=-2;x=x+1){block(x,13,33,"minecraft:smooth_quartz",true);}
+for(num x=-1;x<=1;x=x+1){for(num y=13;y<=14;y=y+1){for(num z=33;z<=35;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=2;x<=3;x=x+1){block(x,13,33,"minecraft:smooth_quartz",true);}
+block(4,13,33,"minecraft:air",true);
+for(num x=-4;x<=-2;x=x+1){block(x,13,34,"minecraft:smooth_quartz",true);}
+for(num x=2;x<=4;x=x+1){block(x,13,34,"minecraft:smooth_quartz",true);}
+for(num y=13;y<=17;y=y+1){block(-15,y,35,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,13,35,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,13,35,"minecraft:smooth_quartz",true);}
+for(num y=13;y<=17;y=y+1){block(15,y,35,"minecraft:smooth_quartz",true);}
+for(num y=13;y<=17;y=y+1){block(-15,y,36,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-7;x=x+1){block(x,13,36,"minecraft:air",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,13,36,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=6;x=x+1){block(x,13,36,"minecraft:smooth_quartz",true);}
+for(num x=7;x<=14;x=x+1){block(x,13,36,"minecraft:air",true);}
+for(num y=13;y<=17;y=y+1){block(15,y,36,"minecraft:stone_bricks",true);}
+for(num y=13;y<=17;y=y+1){for(num z=37;z<=39;z=z+1){block(-15,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-14;x<=-8;x=x+1){block(x,13,37,"minecraft:air",true);}
+for(num x=-7;x<=-4;x=x+1){block(x,13,37,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=-2;x=x+1){block(x,13,37,"minecraft:air",true);}
+for(num x=-1;x<=0;x=x+1){block(x,13,37,"minecraft:stone_bricks",true);}
+for(num x=1;x<=2;x=x+1){block(x,13,37,"minecraft:air",true);}
+for(num x=3;x<=7;x=x+1){block(x,13,37,"minecraft:smooth_quartz",true);}
+for(num x=8;x<=14;x=x+1){block(x,13,37,"minecraft:air",true);}
+for(num y=13;y<=17;y=y+1){for(num z=37;z<=39;z=z+1){block(15,y,z,"minecraft:light_blue_stained_glass",true);}}
+for(num x=-9;x<=-8;x=x+1){for(num y=13;y<=16;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-7;x<=-6;x=x+1){for(num z=38;z<=42;z=z+1){block(x,13,z,"minecraft:smooth_quartz",true);}}
+for(num y=13;y<=19;y=y+1){for(num z=38;z<=42;z=z+1){block(-5,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=13;y<=19;y=y+1){for(num z=38;z<=42;z=z+1){block(5,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=6;x<=7;x=x+1){for(num z=38;z<=42;z=z+1){block(x,13,z,"minecraft:smooth_quartz",true);}}
+for(num x=8;x<=9;x=x+1){for(num y=13;y<=16;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-14;x<=-8;x=x+1){for(num y=13;y<=14;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=8;x<=14;x=x+1){for(num y=13;y<=14;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=13;y<=17;y=y+1){for(num z=40;z<=42;z=z+1){block(-15,y,z,"minecraft:stone_bricks",true);}}
+for(num y=13;y<=17;y=y+1){for(num z=40;z<=42;z=z+1){block(15,y,z,"minecraft:stone_bricks",true);}}
+for(num x=-9;x<=-8;x=x+1){for(num y=13;y<=14;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=8;x<=9;x=x+1){for(num y=13;y<=14;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num x=-14;x<=-8;x=x+1){for(num y=13;y<=18;y=y+1){block(x,y,42,"minecraft:air",true);}}
+for(num x=8;x<=14;x=x+1){for(num y=13;y<=18;y=y+1){block(x,y,42,"minecraft:air",true);}}
+for(num x=-15;x<=-8;x=x+1){block(x,13,43,"minecraft:stone_bricks",true);}
+for(num x=-7;x<=-3;x=x+1){block(x,13,43,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=7;x=x+1){block(x,13,43,"minecraft:smooth_quartz",true);}
+for(num x=8;x<=15;x=x+1){block(x,13,43,"minecraft:stone_bricks",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,13,44,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=6;x=x+1){block(x,13,44,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,13,45,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,13,45,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){block(x,13,46,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,13,47,"minecraft:smooth_quartz",true);}
+for(num x=-34;x<=-3;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=-2;x<=2;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,14,z,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=34;x=x+1){for(num z=-28;z<=-26;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=-35;x<=-34;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,14,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-33;x<=-23;x=x+1){block(x,14,-25,"minecraft:air",true);}
+for(num x=-22;x<=-21;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,14,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-20;x<=20;x=x+1){for(num z=-25;z<=12;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=21;x<=22;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,14,z,"minecraft:dark_oak_planks",true);}}
+for(num x=23;x<=33;x=x+1){block(x,14,-25,"minecraft:air",true);}
+for(num x=34;x<=35;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,14,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-33;x<=-23;x=x+1){block(x,14,-24,"minecraft:stone_bricks",true);}
+for(num x=23;x<=33;x=x+1){block(x,14,-24,"minecraft:stone_bricks",true);}
+for(num x=-33;x<=-23;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=23;x<=33;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=-20;x<=-15;x=x+1){for(num z=13;z<=25;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=15;x<=20;x=x+1){for(num z=13;z<=25;z=z+1){block(x,14,z,"minecraft:air",true);}}
+for(num x=-33;x<=-23;x=x+1){block(x,14,24,"minecraft:stone_bricks",true);}
+for(num x=23;x<=33;x=x+1){block(x,14,24,"minecraft:stone_bricks",true);}
+for(num x=-33;x<=-23;x=x+1){block(x,14,25,"minecraft:air",true);}
+for(num x=23;x<=33;x=x+1){block(x,14,25,"minecraft:air",true);}
+for(num x=-34;x<=-15;x=x+1){for(num y=14;y<=16;y=y+1){for(num z=26;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-13;x<=13;x=x+1){for(num y=14;y<=19;y=y+1){for(num z=26;z<=31;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=15;x<=34;x=x+1){for(num y=14;y<=16;y=y+1){for(num z=26;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-4;x<=-3;x=x+1){for(num y=14;y<=15;y=y+1){block(x,y,33,"minecraft:air",true);}}
+for(num y=14;y<=18;y=y+1){block(-2,y,33,"minecraft:smooth_quartz",true);}
+for(num y=14;y<=18;y=y+1){block(2,y,33,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=4;x=x+1){for(num y=14;y<=15;y=y+1){block(x,y,33,"minecraft:air",true);}}
+for(num y=14;y<=15;y=y+1){block(-4,y,34,"minecraft:air",true);}
+for(num y=14;y<=18;y=y+1){block(-3,y,34,"minecraft:quartz_bricks",true);}
+for(num y=14;y<=18;y=y+1){block(-2,y,34,"minecraft:polished_deepslate",true);}
+for(num y=14;y<=18;y=y+1){block(2,y,34,"minecraft:polished_deepslate",true);}
+for(num y=14;y<=18;y=y+1){block(3,y,34,"minecraft:quartz_bricks",true);}
+for(num y=14;y<=15;y=y+1){block(4,y,34,"minecraft:air",true);}
+for(num x=-5;x<=-3;x=x+1){for(num z=35;z<=36;z=z+1){block(x,14,z,"minecraft:smooth_quartz",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=14;y<=16;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=-14;x<=-6;x=x+1){for(num y=14;y<=16;y=y+1){block(x,y,36,"minecraft:air",true);}}
+for(num x=6;x<=14;x=x+1){for(num y=14;y<=16;y=y+1){block(x,y,36,"minecraft:air",true);}}
+for(num x=-14;x<=-7;x=x+1){for(num y=14;y<=18;y=y+1){block(x,y,37,"minecraft:air",true);}}
+for(num y=14;y<=18;y=y+1){block(-6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-4;x=x+1){block(x,14,37,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=-1;x=x+1){block(x,14,37,"minecraft:air",true);}
+for(num x=0;x<=1;x=x+1){block(x,14,37,"minecraft:stone_bricks",true);}
+block(2,14,37,"minecraft:air",true);
+for(num y=14;y<=18;y=y+1){block(6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=7;x<=14;x=x+1){for(num y=14;y<=18;y=y+1){block(x,y,37,"minecraft:air",true);}}
+for(num z=38;z<=42;z=z+1){block(-7,14,z,"minecraft:smooth_quartz",true);}
+for(num z=38;z<=42;z=z+1){block(-6,14,z,"minecraft:polished_deepslate",true);}
+for(num z=38;z<=42;z=z+1){block(6,14,z,"minecraft:polished_deepslate",true);}
+for(num z=38;z<=42;z=z+1){block(7,14,z,"minecraft:smooth_quartz",true);}
+for(num x=-15;x<=-7;x=x+1){for(num y=14;y<=18;y=y+1){block(x,y,43,"minecraft:stone_bricks",true);}}
+for(num y=14;y<=18;y=y+1){block(-6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=14;y<=18;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=3;x<=5;x=x+1){for(num y=14;y<=18;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num y=14;y<=18;y=y+1){block(6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=7;x<=15;x=x+1){for(num y=14;y<=18;y=y+1){block(x,y,43,"minecraft:stone_bricks",true);}}
+for(num y=14;y<=18;y=y+1){block(-3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,14,46,"minecraft:polished_deepslate",true);}
+for(num y=14;y<=18;y=y+1){block(3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,14,47,"minecraft:smooth_quartz",true);}
+for(num x=-34;x<=34;x=x+1){for(num y=15;y<=16;y=y+1){for(num z=-28;z<=-26;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-34;x<=-33;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,15,z,"minecraft:dark_oak_planks",true);}}
+block(-32,15,-25,"minecraft:quartz_bricks",true);
+for(num x=-31;x<=-25;x=x+1){block(x,15,-25,"minecraft:air",true);}
+block(-24,15,-25,"minecraft:quartz_bricks",true);
+for(num x=-23;x<=-22;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,15,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-21;x<=21;x=x+1){for(num z=-25;z<=12;z=z+1){block(x,15,z,"minecraft:air",true);}}
+for(num x=22;x<=23;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,15,z,"minecraft:dark_oak_planks",true);}}
+block(24,15,-25,"minecraft:quartz_bricks",true);
+for(num x=25;x<=31;x=x+1){block(x,15,-25,"minecraft:air",true);}
+block(32,15,-25,"minecraft:quartz_bricks",true);
+for(num x=33;x<=34;x=x+1){for(num z=-25;z<=25;z=z+1){block(x,15,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-32;x<=-24;x=x+1){block(x,15,-24,"minecraft:stone_bricks",true);}
+for(num x=24;x<=32;x=x+1){block(x,15,-24,"minecraft:stone_bricks",true);}
+for(num z=-23;z<=23;z=z+1){block(-32,15,z,"minecraft:quartz_bricks",true);}
+for(num x=-31;x<=-25;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,15,z,"minecraft:air",true);}}
+for(num z=-23;z<=23;z=z+1){block(-24,15,z,"minecraft:quartz_bricks",true);}
+for(num z=-23;z<=23;z=z+1){block(24,15,z,"minecraft:quartz_bricks",true);}
+for(num x=25;x<=31;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,15,z,"minecraft:air",true);}}
+for(num z=-23;z<=23;z=z+1){block(32,15,z,"minecraft:quartz_bricks",true);}
+for(num x=-21;x<=-15;x=x+1){for(num z=13;z<=25;z=z+1){block(x,15,z,"minecraft:air",true);}}
+for(num x=15;x<=21;x=x+1){for(num z=13;z<=25;z=z+1){block(x,15,z,"minecraft:air",true);}}
+for(num x=-32;x<=-24;x=x+1){block(x,15,24,"minecraft:stone_bricks",true);}
+for(num x=24;x<=32;x=x+1){block(x,15,24,"minecraft:stone_bricks",true);}
+block(-32,15,25,"minecraft:quartz_bricks",true);
+for(num x=-31;x<=-25;x=x+1){block(x,15,25,"minecraft:air",true);}
+block(-24,15,25,"minecraft:quartz_bricks",true);
+block(24,15,25,"minecraft:quartz_bricks",true);
+for(num x=25;x<=31;x=x+1){block(x,15,25,"minecraft:air",true);}
+block(32,15,25,"minecraft:quartz_bricks",true);
+for(num x=-1;x<=1;x=x+1){block(x,15,33,"minecraft:air",true);}
+for(num y=15;y<=18;y=y+1){block(-1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(0,y,34,"minecraft:cyan_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=15;y<=18;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=-2;x<=2;x=x+1){for(num y=15;y<=32;y=y+1){block(x,y,35,"minecraft:quartz_bricks",true);}}
+for(num x=-2;x<=0;x=x+1){block(x,15,37,"minecraft:air",true);}
+for(num x=1;x<=2;x=x+1){block(x,15,37,"minecraft:stone_bricks",true);}
+for(num y=15;y<=19;y=y+1){block(-7,y,38,"minecraft:smooth_quartz",true);}
+for(num y=15;y<=18;y=y+1){block(-6,y,38,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=18;y=y+1){block(6,y,38,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=19;y=y+1){block(7,y,38,"minecraft:smooth_quartz",true);}
+for(num x=-14;x<=-7;x=x+1){for(num y=15;y<=16;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=15;y<=18;y=y+1){block(-6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num x=7;x<=14;x=x+1){for(num y=15;y<=16;y=y+1){for(num z=39;z<=40;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=15;y<=18;y=y+1){block(-6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num x=-9;x<=-7;x=x+1){for(num y=15;y<=16;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num y=15;y<=18;y=y+1){block(-6,y,41,"minecraft:light_blue_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(6,y,41,"minecraft:light_blue_stained_glass",true);}
+for(num x=7;x<=9;x=x+1){for(num y=15;y<=16;y=y+1){block(x,y,41,"minecraft:air",true);}}
+for(num y=15;y<=19;y=y+1){block(-7,y,42,"minecraft:smooth_quartz",true);}
+for(num y=15;y<=18;y=y+1){block(-6,y,42,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=18;y=y+1){block(6,y,42,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=19;y=y+1){block(7,y,42,"minecraft:smooth_quartz",true);}
+for(num y=15;y<=18;y=y+1){block(-2,y,46,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=18;y=y+1){block(-1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(0,y,46,"minecraft:cyan_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=15;y<=18;y=y+1){block(2,y,46,"minecraft:polished_deepslate",true);}
+for(num y=15;y<=18;y=y+1){block(-2,y,47,"minecraft:smooth_quartz",true);}
+for(num y=15;y<=18;y=y+1){block(2,y,47,"minecraft:smooth_quartz",true);}
+for(num z=-25;z<=25;z=z+1){block(-34,16,z,"minecraft:air",true);}
+for(num z=-25;z<=25;z=z+1){block(-33,16,z,"minecraft:dark_oak_planks",true);}
+for(num z=-25;z<=25;z=z+1){block(-32,16,z,"minecraft:quartz_bricks",true);}
+block(-31,16,-25,"minecraft:dark_oak_planks",true);
+for(num x=-30;x<=-26;x=x+1){block(x,16,-25,"minecraft:air",true);}
+block(-25,16,-25,"minecraft:dark_oak_planks",true);
+for(num z=-25;z<=25;z=z+1){block(-24,16,z,"minecraft:quartz_bricks",true);}
+for(num z=-25;z<=25;z=z+1){block(-23,16,z,"minecraft:dark_oak_planks",true);}
+for(num x=-22;x<=22;x=x+1){for(num z=-25;z<=12;z=z+1){block(x,16,z,"minecraft:air",true);}}
+for(num z=-25;z<=25;z=z+1){block(23,16,z,"minecraft:dark_oak_planks",true);}
+for(num z=-25;z<=25;z=z+1){block(24,16,z,"minecraft:quartz_bricks",true);}
+block(25,16,-25,"minecraft:dark_oak_planks",true);
+for(num x=26;x<=30;x=x+1){block(x,16,-25,"minecraft:air",true);}
+block(31,16,-25,"minecraft:dark_oak_planks",true);
+for(num z=-25;z<=25;z=z+1){block(32,16,z,"minecraft:quartz_bricks",true);}
+for(num z=-25;z<=25;z=z+1){block(33,16,z,"minecraft:dark_oak_planks",true);}
+for(num z=-25;z<=25;z=z+1){block(34,16,z,"minecraft:air",true);}
+for(num x=-31;x<=-25;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num x=25;x<=31;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,-24,"minecraft:stone_bricks",true);}}
+for(num z=-23;z<=23;z=z+1){block(-31,16,z,"minecraft:dark_oak_planks",true);}
+for(num x=-30;x<=-26;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,16,z,"minecraft:air",true);}}
+for(num z=-23;z<=23;z=z+1){block(-25,16,z,"minecraft:dark_oak_planks",true);}
+for(num z=-23;z<=23;z=z+1){block(25,16,z,"minecraft:dark_oak_planks",true);}
+for(num x=26;x<=30;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,16,z,"minecraft:air",true);}}
+for(num z=-23;z<=23;z=z+1){block(31,16,z,"minecraft:dark_oak_planks",true);}
+for(num x=-22;x<=-15;x=x+1){for(num z=13;z<=25;z=z+1){block(x,16,z,"minecraft:air",true);}}
+for(num x=-14;x<=14;x=x+1){for(num y=16;y<=22;y=y+1){block(x,y,13,"minecraft:quartz_bricks",true);}}
+for(num x=15;x<=22;x=x+1){for(num z=13;z<=25;z=z+1){block(x,16,z,"minecraft:air",true);}}
+for(num x=-31;x<=-25;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+for(num x=25;x<=31;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,24,"minecraft:stone_bricks",true);}}
+block(-31,16,25,"minecraft:dark_oak_planks",true);
+for(num x=-30;x<=-26;x=x+1){block(x,16,25,"minecraft:air",true);}
+block(-25,16,25,"minecraft:dark_oak_planks",true);
+block(25,16,25,"minecraft:dark_oak_planks",true);
+for(num x=26;x<=30;x=x+1){block(x,16,25,"minecraft:air",true);}
+block(31,16,25,"minecraft:dark_oak_planks",true);
+for(num x=-14;x<=14;x=x+1){for(num y=16;y<=23;y=y+1){block(x,y,32,"minecraft:quartz_bricks",true);}}
+for(num x=-15;x<=-4;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,34,"minecraft:stone_bricks",true);}}
+for(num x=4;x<=15;x=x+1){for(num y=16;y<=17;y=y+1){block(x,y,34,"minecraft:stone_bricks",true);}}
+for(num x=-2;x<=1;x=x+1){block(x,16,37,"minecraft:air",true);}
+block(2,16,37,"minecraft:stone_bricks",true);
+for(num x=-31;x<=-30;x=x+1){block(x,17,-25,"minecraft:dark_oak_planks",true);}
+for(num x=-26;x<=-25;x=x+1){block(x,17,-25,"minecraft:dark_oak_planks",true);}
+for(num x=25;x<=26;x=x+1){block(x,17,-25,"minecraft:dark_oak_planks",true);}
+for(num x=30;x<=31;x=x+1){block(x,17,-25,"minecraft:dark_oak_planks",true);}
+for(num x=-31;x<=-30;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,17,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-26;x<=-25;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,17,z,"minecraft:dark_oak_planks",true);}}
+for(num x=25;x<=26;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,17,z,"minecraft:dark_oak_planks",true);}}
+for(num x=30;x<=31;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,17,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-31;x<=-30;x=x+1){block(x,17,25,"minecraft:dark_oak_planks",true);}
+for(num x=-26;x<=-25;x=x+1){block(x,17,25,"minecraft:dark_oak_planks",true);}
+for(num x=25;x<=26;x=x+1){block(x,17,25,"minecraft:dark_oak_planks",true);}
+for(num x=30;x<=31;x=x+1){block(x,17,25,"minecraft:dark_oak_planks",true);}
+for(num x=-14;x<=-6;x=x+1){for(num z=35;z<=36;z=z+1){block(x,17,z,"minecraft:air",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=17;y<=18;y=y+1){for(num z=35;z<=36;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=6;x<=14;x=x+1){for(num z=35;z<=36;z=z+1){block(x,17,z,"minecraft:air",true);}}
+for(num x=-2;x<=2;x=x+1){for(num z=36;z<=37;z=z+1){block(x,17,z,"minecraft:air",true);}}
+for(num z=37;z<=38;z=z+1){block(3,17,z,"minecraft:stone_bricks",true);}
+for(num x=4;x<=5;x=x+1){for(num y=17;y<=18;y=y+1){block(x,y,37,"minecraft:smooth_quartz",true);}}
+for(num x=-14;x<=-8;x=x+1){for(num y=17;y<=18;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-4;x<=2;x=x+1){block(x,17,38,"minecraft:air",true);}
+block(4,17,38,"minecraft:air",true);
+for(num x=8;x<=14;x=x+1){for(num y=17;y<=18;y=y+1){block(x,y,38,"minecraft:air",true);}}
+for(num x=-14;x<=-7;x=x+1){for(num y=17;y<=18;y=y+1){for(num z=39;z<=41;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-4;x<=4;x=x+1){for(num z=39;z<=42;z=z+1){block(x,17,z,"minecraft:air",true);}}
+for(num x=7;x<=14;x=x+1){for(num y=17;y<=18;y=y+1){for(num z=39;z<=41;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-30;x<=-29;x=x+1){block(x,18,-25,"minecraft:dark_oak_planks",true);}
+for(num x=-27;x<=-26;x=x+1){block(x,18,-25,"minecraft:dark_oak_planks",true);}
+for(num x=26;x<=27;x=x+1){block(x,18,-25,"minecraft:dark_oak_planks",true);}
+for(num x=29;x<=30;x=x+1){block(x,18,-25,"minecraft:dark_oak_planks",true);}
+for(num x=-30;x<=-26;x=x+1){block(x,18,-24,"minecraft:stone_bricks",true);}
+for(num x=26;x<=30;x=x+1){block(x,18,-24,"minecraft:stone_bricks",true);}
+for(num x=-30;x<=-29;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,18,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-27;x<=-26;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,18,z,"minecraft:dark_oak_planks",true);}}
+for(num x=26;x<=27;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,18,z,"minecraft:dark_oak_planks",true);}}
+for(num x=29;x<=30;x=x+1){for(num z=-23;z<=23;z=z+1){block(x,18,z,"minecraft:dark_oak_planks",true);}}
+for(num x=-30;x<=-26;x=x+1){block(x,18,24,"minecraft:stone_bricks",true);}
+for(num x=26;x<=30;x=x+1){block(x,18,24,"minecraft:stone_bricks",true);}
+for(num x=-30;x<=-29;x=x+1){block(x,18,25,"minecraft:dark_oak_planks",true);}
+for(num x=-27;x<=-26;x=x+1){block(x,18,25,"minecraft:dark_oak_planks",true);}
+for(num x=26;x<=27;x=x+1){block(x,18,25,"minecraft:dark_oak_planks",true);}
+for(num x=29;x<=30;x=x+1){block(x,18,25,"minecraft:dark_oak_planks",true);}
+for(num x=-16;x<=-4;x=x+1){block(x,18,34,"minecraft:stone_bricks",true);}
+for(num x=4;x<=16;x=x+1){block(x,18,34,"minecraft:stone_bricks",true);}
+for(num x=-16;x<=-14;x=x+1){for(num z=35;z<=36;z=z+1){block(x,18,z,"minecraft:stone_bricks",true);}}
+for(num x=-13;x<=-6;x=x+1){for(num z=35;z<=36;z=z+1){block(x,18,z,"minecraft:air",true);}}
+for(num x=6;x<=13;x=x+1){for(num z=35;z<=36;z=z+1){block(x,18,z,"minecraft:air",true);}}
+for(num x=14;x<=16;x=x+1){for(num z=35;z<=36;z=z+1){block(x,18,z,"minecraft:stone_bricks",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=18;y<=20;y=y+1){block(x,y,36,"minecraft:air",true);}}
+for(num z=37;z<=42;z=z+1){block(-15,18,z,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=3;x=x+1){for(num y=18;y<=20;y=y+1){block(x,y,37,"minecraft:air",true);}}
+for(num z=37;z<=42;z=z+1){block(15,18,z,"minecraft:stone_bricks",true);}
+for(num x=-4;x<=2;x=x+1){for(num z=38;z<=39;z=z+1){block(x,18,z,"minecraft:air",true);}}
+for(num z=38;z<=39;z=z+1){block(3,18,z,"minecraft:stone_bricks",true);}
+for(num z=38;z<=39;z=z+1){block(4,18,z,"minecraft:air",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=40;z<=42;z=z+1){block(x,18,z,"minecraft:air",true);}}
+block(-29,19,-25,"minecraft:dark_oak_planks",true);
+for(num y=19;y<=20;y=y+1){block(-28,y,-25,"minecraft:quartz_bricks",true);}
+block(-27,19,-25,"minecraft:dark_oak_planks",true);
+block(27,19,-25,"minecraft:dark_oak_planks",true);
+for(num y=19;y<=20;y=y+1){block(28,y,-25,"minecraft:quartz_bricks",true);}
+block(29,19,-25,"minecraft:dark_oak_planks",true);
+for(num x=-29;x<=-27;x=x+1){block(x,19,-24,"minecraft:stone_bricks",true);}
+for(num x=27;x<=29;x=x+1){block(x,19,-24,"minecraft:stone_bricks",true);}
+for(num z=-23;z<=23;z=z+1){block(-29,19,z,"minecraft:dark_oak_planks",true);}
+for(num y=19;y<=20;y=y+1){for(num z=-23;z<=23;z=z+1){block(-28,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=-23;z<=23;z=z+1){block(-27,19,z,"minecraft:dark_oak_planks",true);}
+for(num z=-23;z<=23;z=z+1){block(27,19,z,"minecraft:dark_oak_planks",true);}
+for(num y=19;y<=20;y=y+1){for(num z=-23;z<=23;z=z+1){block(28,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=-23;z<=23;z=z+1){block(29,19,z,"minecraft:dark_oak_planks",true);}
+for(num x=-29;x<=-27;x=x+1){block(x,19,24,"minecraft:stone_bricks",true);}
+for(num x=27;x<=29;x=x+1){block(x,19,24,"minecraft:stone_bricks",true);}
+block(-29,19,25,"minecraft:dark_oak_planks",true);
+for(num y=19;y<=20;y=y+1){block(-28,y,25,"minecraft:quartz_bricks",true);}
+block(-27,19,25,"minecraft:dark_oak_planks",true);
+block(27,19,25,"minecraft:dark_oak_planks",true);
+for(num y=19;y<=20;y=y+1){block(28,y,25,"minecraft:quartz_bricks",true);}
+block(29,19,25,"minecraft:dark_oak_planks",true);
+for(num y=19;y<=20;y=y+1){for(num z=33;z<=44;z=z+1){block(-16,y,z,"minecraft:quartz_bricks",true);}}
+block(-15,19,33,"minecraft:dark_prismarine",true);
+for(num x=-3;x<=-2;x=x+1){block(x,19,33,"minecraft:smooth_quartz",true);}
+for(num x=-1;x<=1;x=x+1){block(x,19,33,"minecraft:dark_prismarine",true);}
+for(num x=2;x<=3;x=x+1){block(x,19,33,"minecraft:smooth_quartz",true);}
+block(15,19,33,"minecraft:dark_prismarine",true);
+for(num y=19;y<=20;y=y+1){for(num z=33;z<=44;z=z+1){block(16,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-15;x<=-5;x=x+1){block(x,19,34,"minecraft:stone_bricks",true);}
+for(num x=-4;x<=-3;x=x+1){block(x,19,34,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){block(x,19,34,"minecraft:polished_deepslate",true);}
+for(num x=3;x<=4;x=x+1){block(x,19,34,"minecraft:smooth_quartz",true);}
+for(num x=5;x<=15;x=x+1){block(x,19,34,"minecraft:stone_bricks",true);}
+for(num z=35;z<=42;z=z+1){block(-15,19,z,"minecraft:dark_prismarine",true);}
+for(num x=-14;x<=-6;x=x+1){block(x,19,35,"minecraft:stone_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,19,35,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,19,35,"minecraft:smooth_quartz",true);}
+for(num x=6;x<=14;x=x+1){block(x,19,35,"minecraft:stone_bricks",true);}
+for(num z=35;z<=42;z=z+1){block(15,19,z,"minecraft:dark_prismarine",true);}
+for(num x=-14;x<=-7;x=x+1){block(x,19,36,"minecraft:stone_bricks",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,19,36,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=6;x=x+1){block(x,19,36,"minecraft:smooth_quartz",true);}
+for(num x=7;x<=14;x=x+1){block(x,19,36,"minecraft:stone_bricks",true);}
+for(num x=-14;x<=-8;x=x+1){for(num z=37;z<=42;z=z+1){block(x,19,z,"minecraft:stone_bricks",true);}}
+for(num x=-7;x<=-3;x=x+1){block(x,19,37,"minecraft:smooth_quartz",true);}
+for(num x=4;x<=7;x=x+1){block(x,19,37,"minecraft:smooth_quartz",true);}
+for(num x=8;x<=14;x=x+1){for(num z=37;z<=42;z=z+1){block(x,19,z,"minecraft:stone_bricks",true);}}
+for(num z=38;z<=42;z=z+1){block(-6,19,z,"minecraft:polished_deepslate",true);}
+for(num x=-4;x<=4;x=x+1){block(x,19,38,"minecraft:air",true);}
+for(num z=38;z<=42;z=z+1){block(6,19,z,"minecraft:polished_deepslate",true);}
+for(num z=39;z<=41;z=z+1){block(-7,19,z,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=2;x=x+1){for(num z=39;z<=40;z=z+1){block(x,19,z,"minecraft:air",true);}}
+for(num z=39;z<=40;z=z+1){block(3,19,z,"minecraft:stone_bricks",true);}
+for(num z=39;z<=40;z=z+1){block(4,19,z,"minecraft:air",true);}
+for(num z=39;z<=41;z=z+1){block(7,19,z,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=41;z<=42;z=z+1){block(x,19,z,"minecraft:air",true);}}
+for(num x=-15;x<=-8;x=x+1){block(x,19,43,"minecraft:stone_bricks",true);}
+for(num x=-7;x<=-3;x=x+1){block(x,19,43,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=7;x=x+1){block(x,19,43,"minecraft:smooth_quartz",true);}
+for(num x=8;x<=15;x=x+1){block(x,19,43,"minecraft:stone_bricks",true);}
+block(-15,19,44,"minecraft:dark_prismarine",true);
+for(num x=-6;x<=-3;x=x+1){block(x,19,44,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=6;x=x+1){block(x,19,44,"minecraft:smooth_quartz",true);}
+block(15,19,44,"minecraft:dark_prismarine",true);
+for(num x=-5;x<=-3;x=x+1){block(x,19,45,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,19,45,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-3;x=x+1){block(x,19,46,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){block(x,19,46,"minecraft:polished_deepslate",true);}
+for(num x=3;x<=4;x=x+1){block(x,19,46,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=-2;x=x+1){block(x,19,47,"minecraft:smooth_quartz",true);}
+for(num x=-1;x<=1;x=x+1){block(x,19,47,"minecraft:dark_prismarine",true);}
+for(num x=2;x<=3;x=x+1){block(x,19,47,"minecraft:smooth_quartz",true);}
+block(-28,20,-24,"minecraft:stone_bricks",true);
+block(28,20,-24,"minecraft:stone_bricks",true);
+for(num x=-13;x<=13;x=x+1){for(num y=20;y<=22;y=y+1){for(num z=14;z<=16;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-13;x<=-12;x=x+1){for(num y=20;y<=22;y=y+1){for(num z=17;z<=19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-11;x<=-8;x=x+1){for(num z=17;z<=19;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=7;x=x+1){for(num z=17;z<=19;z=z+1){block(x,20,z,"minecraft:air",true);}}
+for(num x=8;x<=11;x=x+1){for(num z=17;z<=19;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num y=20;y<=22;y=y+1){for(num z=17;z<=19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-13;x<=13;x=x+1){for(num y=20;y<=22;y=y+1){for(num z=20;z<=23;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+block(-28,20,24,"minecraft:stone_bricks",true);
+for(num x=-13;x<=-12;x=x+1){for(num y=20;y<=23;y=y+1){for(num z=24;z<=26;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-11;x<=-8;x=x+1){for(num z=24;z<=26;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=7;x=x+1){for(num z=24;z<=26;z=z+1){block(x,20,z,"minecraft:air",true);}}
+for(num x=8;x<=11;x=x+1){for(num z=24;z<=26;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num y=20;y<=23;y=y+1){for(num z=24;z<=26;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+block(28,20,24,"minecraft:stone_bricks",true);
+for(num x=-13;x<=13;x=x+1){for(num y=20;y<=23;y=y+1){for(num z=27;z<=28;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-13;x<=-12;x=x+1){for(num y=20;y<=21;y=y+1){for(num z=29;z<=31;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-11;x<=-8;x=x+1){for(num z=29;z<=31;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=7;x=x+1){for(num z=29;z<=31;z=z+1){block(x,20,z,"minecraft:air",true);}}
+for(num x=8;x<=11;x=x+1){for(num z=29;z<=31;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num y=20;y<=21;y=y+1){for(num z=29;z<=31;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=-15;x<=-14;x=x+1){block(x,20,33,"minecraft:dark_prismarine",true);}
+block(0,20,33,"minecraft:sea_lantern",true);
+for(num x=14;x<=15;x=x+1){block(x,20,33,"minecraft:dark_prismarine",true);}
+block(-15,20,34,"minecraft:dark_prismarine",true);
+for(num x=-14;x<=-4;x=x+1){block(x,20,34,"minecraft:stone_bricks",true);}
+for(num x=-3;x<=3;x=x+1){block(x,20,34,"minecraft:quartz_bricks",true);}
+for(num x=4;x<=14;x=x+1){block(x,20,34,"minecraft:stone_bricks",true);}
+block(15,20,34,"minecraft:dark_prismarine",true);
+for(num x=-15;x<=-14;x=x+1){for(num z=35;z<=42;z=z+1){block(x,20,z,"minecraft:dark_prismarine",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num y=20;y<=29;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=3;x<=5;x=x+1){for(num z=35;z<=36;z=z+1){block(x,20,z,"minecraft:smooth_quartz",true);}}
+for(num x=14;x<=15;x=x+1){for(num z=35;z<=42;z=z+1){block(x,20,z,"minecraft:dark_prismarine",true);}}
+for(num y=20;y<=29;y=y+1){block(-6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=4;x<=5;x=x+1){block(x,20,37,"minecraft:smooth_quartz",true);}
+for(num y=20;y<=29;y=y+1){block(6,y,37,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-5;x=x+1){for(num z=38;z<=42;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=39;z=z+1){block(x,20,z,"minecraft:air",true);}}
+for(num x=5;x<=6;x=x+1){for(num z=38;z<=42;z=z+1){block(x,20,z,"minecraft:quartz_bricks",true);}}
+block(-7,20,40,"minecraft:sea_lantern",true);
+for(num x=-4;x<=2;x=x+1){for(num z=40;z<=41;z=z+1){block(x,20,z,"minecraft:air",true);}}
+for(num z=40;z<=41;z=z+1){block(3,20,z,"minecraft:stone_bricks",true);}
+for(num z=40;z<=41;z=z+1){block(4,20,z,"minecraft:air",true);}
+block(7,20,40,"minecraft:sea_lantern",true);
+for(num x=-4;x<=4;x=x+1){block(x,20,42,"minecraft:air",true);}
+block(-15,20,43,"minecraft:dark_prismarine",true);
+for(num x=-14;x<=-7;x=x+1){block(x,20,43,"minecraft:stone_bricks",true);}
+for(num y=20;y<=29;y=y+1){block(-6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=20;y<=28;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=3;x<=5;x=x+1){for(num y=20;y<=22;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num y=20;y<=29;y=y+1){block(6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=7;x<=14;x=x+1){block(x,20,43,"minecraft:stone_bricks",true);}
+block(15,20,43,"minecraft:dark_prismarine",true);
+for(num x=-15;x<=-14;x=x+1){block(x,20,44,"minecraft:dark_prismarine",true);}
+for(num x=14;x<=15;x=x+1){block(x,20,44,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,20,46,"minecraft:quartz_bricks",true);}
+block(0,20,47,"minecraft:sea_lantern",true);
+for(num x=-11;x<=-7;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=17;z<=19;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-6;x<=6;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=17;z<=19;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=7;x<=11;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=17;z<=19;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-11;x<=-7;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=24;z<=26;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-6;x<=6;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=24;z<=26;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=7;x<=11;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=24;z<=26;z=z+1){block(x,y,z,"minecraft:quartz_bricks",true);}}}
+for(num x=-11;x<=-7;x=x+1){for(num z=29;z<=31;z=z+1){block(x,21,z,"minecraft:quartz_bricks",true);}}
+for(num x=-6;x<=6;x=x+1){for(num y=21;y<=22;y=y+1){for(num z=29;z<=31;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num x=7;x<=11;x=x+1){for(num z=29;z<=31;z=z+1){block(x,21,z,"minecraft:quartz_bricks",true);}}
+for(num x=-14;x<=-13;x=x+1){for(num z=33;z<=44;z=z+1){block(x,21,z,"minecraft:dark_prismarine",true);}}
+block(-12,21,33,"minecraft:quartz_bricks",true);
+block(-11,21,33,"minecraft:dark_prismarine",true);
+for(num x=-2;x<=2;x=x+1){block(x,21,33,"minecraft:smooth_quartz",true);}
+block(11,21,33,"minecraft:dark_prismarine",true);
+block(12,21,33,"minecraft:quartz_bricks",true);
+for(num x=13;x<=14;x=x+1){for(num z=33;z<=44;z=z+1){block(x,21,z,"minecraft:dark_prismarine",true);}}
+for(num x=-12;x<=-4;x=x+1){block(x,21,34,"minecraft:stone_bricks",true);}
+for(num y=21;y<=26;y=y+1){block(-3,y,34,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,21,34,"minecraft:polished_deepslate",true);}
+for(num y=21;y<=26;y=y+1){block(3,y,34,"minecraft:quartz_bricks",true);}
+for(num x=4;x<=12;x=x+1){block(x,21,34,"minecraft:stone_bricks",true);}
+for(num z=35;z<=42;z=z+1){block(-12,21,z,"minecraft:quartz_bricks",true);}
+for(num z=35;z<=42;z=z+1){block(-11,21,z,"minecraft:dark_prismarine",true);}
+for(num x=3;x<=5;x=x+1){for(num y=21;y<=29;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num z=35;z<=42;z=z+1){block(11,21,z,"minecraft:dark_prismarine",true);}
+for(num z=35;z<=42;z=z+1){block(12,21,z,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){for(num y=21;y<=32;y=y+1){for(num z=36;z<=37;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num z=38;z<=42;z=z+1){block(-7,21,z,"minecraft:smooth_quartz",true);}
+for(num z=38;z<=42;z=z+1){block(-6,21,z,"minecraft:polished_deepslate",true);}
+for(num y=21;y<=26;y=y+1){for(num z=38;z<=42;z=z+1){block(-5,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=40;z=z+1){block(x,21,z,"minecraft:air",true);}}
+for(num y=21;y<=26;y=y+1){for(num z=38;z<=42;z=z+1){block(5,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=38;z<=42;z=z+1){block(6,21,z,"minecraft:polished_deepslate",true);}
+for(num z=38;z<=42;z=z+1){block(7,21,z,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=2;x=x+1){for(num z=41;z<=42;z=z+1){block(x,21,z,"minecraft:air",true);}}
+for(num z=41;z<=42;z=z+1){block(3,21,z,"minecraft:stone_bricks",true);}
+for(num z=41;z<=42;z=z+1){block(4,21,z,"minecraft:air",true);}
+for(num x=-12;x<=-7;x=x+1){block(x,21,43,"minecraft:stone_bricks",true);}
+for(num x=7;x<=12;x=x+1){block(x,21,43,"minecraft:stone_bricks",true);}
+block(-12,21,44,"minecraft:quartz_bricks",true);
+block(-11,21,44,"minecraft:dark_prismarine",true);
+block(11,21,44,"minecraft:dark_prismarine",true);
+block(12,21,44,"minecraft:quartz_bricks",true);
+for(num y=21;y<=26;y=y+1){block(-3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,21,46,"minecraft:polished_deepslate",true);}
+for(num y=21;y<=26;y=y+1){block(3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,21,47,"minecraft:smooth_quartz",true);}
+for(num x=-13;x<=-11;x=x+1){for(num z=29;z<=31;z=z+1){block(x,22,z,"minecraft:air",true);}}
+for(num x=-10;x<=-7;x=x+1){for(num z=29;z<=31;z=z+1){block(x,22,z,"minecraft:quartz_bricks",true);}}
+for(num x=7;x<=10;x=x+1){for(num z=29;z<=31;z=z+1){block(x,22,z,"minecraft:quartz_bricks",true);}}
+for(num x=11;x<=13;x=x+1){for(num z=29;z<=31;z=z+1){block(x,22,z,"minecraft:air",true);}}
+for(num z=33;z<=44;z=z+1){block(-13,22,z,"minecraft:dark_prismarine",true);}
+for(num z=33;z<=44;z=z+1){block(-12,22,z,"minecraft:quartz_bricks",true);}
+for(num x=-11;x<=-10;x=x+1){block(x,22,33,"minecraft:dark_prismarine",true);}
+for(num y=22;y<=25;y=y+1){block(-2,y,33,"minecraft:smooth_quartz",true);}
+for(num y=22;y<=25;y=y+1){block(2,y,33,"minecraft:smooth_quartz",true);}
+for(num x=10;x<=11;x=x+1){block(x,22,33,"minecraft:dark_prismarine",true);}
+for(num z=33;z<=44;z=z+1){block(12,22,z,"minecraft:quartz_bricks",true);}
+for(num z=33;z<=44;z=z+1){block(13,22,z,"minecraft:dark_prismarine",true);}
+block(-11,22,34,"minecraft:dark_prismarine",true);
+for(num x=-10;x<=-4;x=x+1){block(x,22,34,"minecraft:stone_bricks",true);}
+for(num y=22;y<=25;y=y+1){block(-2,y,34,"minecraft:polished_deepslate",true);}
+for(num y=22;y<=25;y=y+1){block(-1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(0,y,34,"minecraft:cyan_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(2,y,34,"minecraft:polished_deepslate",true);}
+for(num x=4;x<=10;x=x+1){block(x,22,34,"minecraft:stone_bricks",true);}
+block(11,22,34,"minecraft:dark_prismarine",true);
+for(num x=-11;x<=-10;x=x+1){for(num z=35;z<=42;z=z+1){block(x,22,z,"minecraft:dark_prismarine",true);}}
+for(num x=10;x<=11;x=x+1){for(num z=35;z<=42;z=z+1){block(x,22,z,"minecraft:dark_prismarine",true);}}
+for(num y=22;y<=25;y=y+1){block(-7,y,38,"minecraft:smooth_quartz",true);}
+for(num y=22;y<=25;y=y+1){block(-6,y,38,"minecraft:polished_deepslate",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=41;z=z+1){block(x,22,z,"minecraft:air",true);}}
+for(num y=22;y<=25;y=y+1){block(6,y,38,"minecraft:polished_deepslate",true);}
+for(num y=22;y<=25;y=y+1){block(7,y,38,"minecraft:smooth_quartz",true);}
+for(num y=22;y<=25;y=y+1){block(-6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(-6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(-6,y,41,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(6,y,41,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(-7,y,42,"minecraft:smooth_quartz",true);}
+for(num y=22;y<=25;y=y+1){block(-6,y,42,"minecraft:polished_deepslate",true);}
+for(num x=-4;x<=2;x=x+1){block(x,22,42,"minecraft:air",true);}
+block(3,22,42,"minecraft:stone_bricks",true);
+block(4,22,42,"minecraft:air",true);
+for(num y=22;y<=25;y=y+1){block(6,y,42,"minecraft:polished_deepslate",true);}
+for(num y=22;y<=25;y=y+1){block(7,y,42,"minecraft:smooth_quartz",true);}
+block(-11,22,43,"minecraft:dark_prismarine",true);
+for(num x=-10;x<=-7;x=x+1){block(x,22,43,"minecraft:stone_bricks",true);}
+for(num x=7;x<=10;x=x+1){block(x,22,43,"minecraft:stone_bricks",true);}
+block(11,22,43,"minecraft:dark_prismarine",true);
+for(num x=-11;x<=-10;x=x+1){block(x,22,44,"minecraft:dark_prismarine",true);}
+for(num x=10;x<=11;x=x+1){block(x,22,44,"minecraft:dark_prismarine",true);}
+for(num y=22;y<=25;y=y+1){block(-2,y,46,"minecraft:polished_deepslate",true);}
+for(num y=22;y<=25;y=y+1){block(-1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(0,y,46,"minecraft:cyan_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=22;y<=25;y=y+1){block(2,y,46,"minecraft:polished_deepslate",true);}
+for(num y=22;y<=25;y=y+1){block(-2,y,47,"minecraft:smooth_quartz",true);}
+for(num y=22;y<=25;y=y+1){block(2,y,47,"minecraft:smooth_quartz",true);}
+for(num x=-15;x<=15;x=x+1){block(x,23,13,"minecraft:quartz_bricks",true);}
+for(num x=-15;x<=-13;x=x+1){for(num z=14;z<=15;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-12;x<=12;x=x+1){for(num z=14;z<=15;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=13;x<=15;x=x+1){for(num z=14;z<=15;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num z=16;z<=18;z=z+1){block(-14,23,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=13;x=x+1){block(x,23,16,"minecraft:air",true);}
+for(num z=16;z<=18;z=z+1){block(14,23,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=-12;x=x+1){for(num z=17;z<=18;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=-11;x<=-6;x=x+1){for(num z=17;z<=19;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=5;x=x+1){for(num z=17;z<=19;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=6;x<=11;x=x+1){for(num z=17;z<=19;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=12;x<=13;x=x+1){for(num z=17;z<=18;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=-15;x<=-13;x=x+1){for(num z=19;z<=21;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+block(-12,23,19,"minecraft:air",true);
+block(12,23,19,"minecraft:air",true);
+for(num x=13;x<=15;x=x+1){for(num z=19;z<=21;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-12;x<=12;x=x+1){for(num z=20;z<=21;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num z=22;z<=31;z=z+1){block(-14,23,z,"minecraft:quartz_bricks",true);}
+for(num x=-13;x<=13;x=x+1){for(num z=22;z<=23;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num z=22;z<=31;z=z+1){block(14,23,z,"minecraft:quartz_bricks",true);}
+for(num x=-11;x<=-6;x=x+1){for(num z=24;z<=26;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=5;x=x+1){for(num z=24;z<=26;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=6;x<=11;x=x+1){for(num z=24;z<=26;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-13;x<=-10;x=x+1){for(num z=29;z<=31;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=-9;x<=-6;x=x+1){for(num z=29;z<=31;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=5;x=x+1){for(num z=29;z<=31;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=6;x<=9;x=x+1){for(num z=29;z<=31;z=z+1){block(x,23,z,"minecraft:quartz_bricks",true);}}
+for(num x=10;x<=13;x=x+1){for(num z=29;z<=31;z=z+1){block(x,23,z,"minecraft:air",true);}}
+for(num x=-10;x<=-9;x=x+1){block(x,23,33,"minecraft:dark_prismarine",true);}
+block(-8,23,33,"minecraft:quartz_bricks",true);
+block(-7,23,33,"minecraft:dark_prismarine",true);
+block(7,23,33,"minecraft:dark_prismarine",true);
+block(8,23,33,"minecraft:quartz_bricks",true);
+for(num x=9;x<=10;x=x+1){block(x,23,33,"minecraft:dark_prismarine",true);}
+block(-10,23,34,"minecraft:dark_prismarine",true);
+for(num x=-9;x<=-4;x=x+1){block(x,23,34,"minecraft:stone_bricks",true);}
+for(num x=4;x<=9;x=x+1){block(x,23,34,"minecraft:stone_bricks",true);}
+block(10,23,34,"minecraft:dark_prismarine",true);
+for(num x=-10;x<=-9;x=x+1){for(num z=35;z<=42;z=z+1){block(x,23,z,"minecraft:dark_prismarine",true);}}
+for(num z=35;z<=42;z=z+1){block(-8,23,z,"minecraft:quartz_bricks",true);}
+for(num z=35;z<=37;z=z+1){block(-7,23,z,"minecraft:dark_prismarine",true);}
+for(num z=35;z<=37;z=z+1){block(7,23,z,"minecraft:dark_prismarine",true);}
+for(num z=35;z<=42;z=z+1){block(8,23,z,"minecraft:quartz_bricks",true);}
+for(num x=9;x<=10;x=x+1){for(num z=35;z<=42;z=z+1){block(x,23,z,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=4;x=x+1){for(num y=23;y<=28;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:air",true);}}}
+for(num y=23;y<=24;y=y+1){for(num z=39;z<=41;z=z+1){block(-7,y,z,"minecraft:dark_prismarine",true);}}
+for(num y=23;y<=24;y=y+1){for(num z=39;z<=41;z=z+1){block(7,y,z,"minecraft:dark_prismarine",true);}}
+block(-10,23,43,"minecraft:dark_prismarine",true);
+for(num x=-9;x<=-7;x=x+1){block(x,23,43,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=1;x=x+1){block(x,23,43,"minecraft:air",true);}
+for(num x=2;x<=3;x=x+1){block(x,23,43,"minecraft:stone_bricks",true);}
+for(num x=4;x<=5;x=x+1){for(num y=23;y<=26;y=y+1){block(x,y,43,"minecraft:smooth_quartz",true);}}
+for(num x=7;x<=9;x=x+1){block(x,23,43,"minecraft:stone_bricks",true);}
+block(10,23,43,"minecraft:dark_prismarine",true);
+for(num x=-10;x<=-9;x=x+1){block(x,23,44,"minecraft:dark_prismarine",true);}
+block(-8,23,44,"minecraft:quartz_bricks",true);
+block(-7,23,44,"minecraft:dark_prismarine",true);
+for(num x=-2;x<=2;x=x+1){for(num y=23;y<=28;y=y+1){block(x,y,44,"minecraft:air",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=23;y<=26;y=y+1){for(num z=44;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+block(7,23,44,"minecraft:dark_prismarine",true);
+block(8,23,44,"minecraft:quartz_bricks",true);
+for(num x=9;x<=10;x=x+1){block(x,23,44,"minecraft:dark_prismarine",true);}
+for(num z=12;z<=33;z=z+1){block(-15,24,z,"minecraft:dark_prismarine",true);}
+for(num z=12;z<=33;z=z+1){block(15,24,z,"minecraft:dark_prismarine",true);}
+for(num x=-14;x<=14;x=x+1){for(num z=13;z<=32;z=z+1){block(x,24,z,"minecraft:quartz_bricks",true);}}
+for(num z=33;z<=44;z=z+1){block(-9,24,z,"minecraft:dark_prismarine",true);}
+for(num z=33;z<=44;z=z+1){block(-8,24,z,"minecraft:quartz_bricks",true);}
+for(num x=-7;x<=-6;x=x+1){block(x,24,33,"minecraft:dark_prismarine",true);}
+for(num x=6;x<=7;x=x+1){block(x,24,33,"minecraft:dark_prismarine",true);}
+for(num z=33;z<=44;z=z+1){block(8,24,z,"minecraft:quartz_bricks",true);}
+for(num z=33;z<=44;z=z+1){block(9,24,z,"minecraft:dark_prismarine",true);}
+for(num x=-7;x<=-4;x=x+1){block(x,24,34,"minecraft:stone_bricks",true);}
+for(num x=4;x<=7;x=x+1){block(x,24,34,"minecraft:stone_bricks",true);}
+for(num x=-7;x<=-6;x=x+1){for(num z=35;z<=36;z=z+1){block(x,24,z,"minecraft:dark_prismarine",true);}}
+for(num x=6;x<=7;x=x+1){for(num z=35;z<=36;z=z+1){block(x,24,z,"minecraft:dark_prismarine",true);}}
+block(-7,24,37,"minecraft:dark_prismarine",true);
+block(7,24,37,"minecraft:dark_prismarine",true);
+block(-7,24,43,"minecraft:stone_bricks",true);
+for(num x=-2;x<=0;x=x+1){block(x,24,43,"minecraft:air",true);}
+for(num x=1;x<=2;x=x+1){block(x,24,43,"minecraft:stone_bricks",true);}
+block(3,24,43,"minecraft:air",true);
+block(7,24,43,"minecraft:stone_bricks",true);
+for(num x=-7;x<=-6;x=x+1){block(x,24,44,"minecraft:dark_prismarine",true);}
+for(num x=6;x<=7;x=x+1){block(x,24,44,"minecraft:dark_prismarine",true);}
+for(num x=-15;x<=-14;x=x+1){for(num z=12;z<=33;z=z+1){block(x,25,z,"minecraft:dark_prismarine",true);}}
+for(num x=14;x<=15;x=x+1){for(num z=12;z<=33;z=z+1){block(x,25,z,"minecraft:dark_prismarine",true);}}
+for(num x=-13;x<=13;x=x+1){block(x,25,13,"minecraft:quartz_bricks",true);}
+for(num x=-8;x<=-4;x=x+1){for(num z=17;z<=19;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=8;x=x+1){for(num z=17;z<=19;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=-4;x=x+1){for(num z=24;z<=26;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=8;x=x+1){for(num z=24;z<=26;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=-4;x=x+1){for(num z=29;z<=31;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=4;x<=8;x=x+1){for(num z=29;z<=31;z=z+1){block(x,25,z,"minecraft:quartz_bricks",true);}}
+for(num x=-13;x<=13;x=x+1){block(x,25,32,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-5;x=x+1){block(x,25,33,"minecraft:dark_prismarine",true);}
+for(num y=25;y<=26;y=y+1){block(-4,y,33,"minecraft:quartz_bricks",true);}
+block(-3,25,33,"minecraft:dark_prismarine",true);
+block(3,25,33,"minecraft:dark_prismarine",true);
+for(num y=25;y<=26;y=y+1){block(4,y,33,"minecraft:quartz_bricks",true);}
+for(num x=5;x<=6;x=x+1){block(x,25,33,"minecraft:dark_prismarine",true);}
+for(num z=34;z<=36;z=z+1){block(-6,25,z,"minecraft:dark_prismarine",true);}
+for(num x=-5;x<=-4;x=x+1){block(x,25,34,"minecraft:stone_bricks",true);}
+for(num x=4;x<=5;x=x+1){block(x,25,34,"minecraft:stone_bricks",true);}
+for(num z=34;z<=36;z=z+1){block(6,25,z,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=-1;x=x+1){block(x,25,43,"minecraft:air",true);}
+for(num x=0;x<=1;x=x+1){block(x,25,43,"minecraft:stone_bricks",true);}
+for(num x=2;x<=3;x=x+1){block(x,25,43,"minecraft:air",true);}
+block(-6,25,44,"minecraft:dark_prismarine",true);
+block(6,25,44,"minecraft:dark_prismarine",true);
+for(num x=-14;x<=-13;x=x+1){for(num z=12;z<=33;z=z+1){block(x,26,z,"minecraft:dark_prismarine",true);}}
+for(num x=13;x<=14;x=x+1){for(num z=12;z<=33;z=z+1){block(x,26,z,"minecraft:dark_prismarine",true);}}
+for(num x=-12;x<=12;x=x+1){for(num y=26;y<=27;y=y+1){block(x,y,13,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=-3;x=x+1){for(num z=17;z<=19;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=7;x=x+1){for(num z=17;z<=19;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=-3;x=x+1){for(num z=24;z<=26;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=7;x=x+1){for(num z=24;z<=26;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=-7;x<=-3;x=x+1){for(num z=29;z<=31;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=7;x=x+1){for(num z=29;z<=31;z=z+1){block(x,26,z,"minecraft:quartz_bricks",true);}}
+for(num x=-12;x<=12;x=x+1){for(num y=26;y<=27;y=y+1){block(x,y,32,"minecraft:quartz_bricks",true);}}
+for(num z=33;z<=34;z=z+1){block(-5,26,z,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,26,33,"minecraft:dark_prismarine",true);}
+for(num z=33;z<=34;z=z+1){block(5,26,z,"minecraft:dark_prismarine",true);}
+block(-4,26,34,"minecraft:stone_bricks",true);
+for(num x=-2;x<=2;x=x+1){block(x,26,34,"minecraft:polished_deepslate",true);}
+block(4,26,34,"minecraft:stone_bricks",true);
+for(num z=38;z<=42;z=z+1){block(-6,26,z,"minecraft:polished_deepslate",true);}
+for(num z=38;z<=42;z=z+1){block(6,26,z,"minecraft:polished_deepslate",true);}
+for(num z=39;z<=41;z=z+1){block(-7,26,z,"minecraft:dark_prismarine",true);}
+for(num z=39;z<=41;z=z+1){block(7,26,z,"minecraft:dark_prismarine",true);}
+block(-2,26,43,"minecraft:air",true);
+for(num x=-1;x<=0;x=x+1){block(x,26,43,"minecraft:stone_bricks",true);}
+for(num x=1;x<=3;x=x+1){block(x,26,43,"minecraft:air",true);}
+for(num x=-2;x<=2;x=x+1){block(x,26,46,"minecraft:polished_deepslate",true);}
+for(num x=-1;x<=1;x=x+1){block(x,26,47,"minecraft:dark_prismarine",true);}
+for(num z=12;z<=33;z=z+1){block(-13,27,z,"minecraft:dark_prismarine",true);}
+block(-12,27,12,"minecraft:quartz_bricks",true);
+block(12,27,12,"minecraft:quartz_bricks",true);
+for(num z=12;z<=33;z=z+1){block(13,27,z,"minecraft:dark_prismarine",true);}
+for(num z=14;z<=31;z=z+1){block(-12,27,z,"minecraft:quartz_bricks",true);}
+for(num z=14;z<=31;z=z+1){block(12,27,z,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-2;x=x+1){for(num z=17;z<=19;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=2;x<=6;x=x+1){for(num z=17;z<=19;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=-6;x<=-2;x=x+1){for(num z=24;z<=26;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=2;x<=6;x=x+1){for(num z=24;z<=26;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=-6;x<=-2;x=x+1){for(num z=29;z<=31;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=2;x<=6;x=x+1){for(num z=29;z<=31;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+block(-12,27,33,"minecraft:quartz_bricks",true);
+for(num x=-2;x<=-1;x=x+1){block(x,27,33,"minecraft:dark_prismarine",true);}
+block(0,27,33,"minecraft:sea_lantern",true);
+for(num x=1;x<=2;x=x+1){block(x,27,33,"minecraft:dark_prismarine",true);}
+block(12,27,33,"minecraft:quartz_bricks",true);
+for(num x=-3;x<=3;x=x+1){block(x,27,34,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-5;x=x+1){for(num z=38;z<=42;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+for(num x=5;x<=6;x=x+1){for(num z=38;z<=42;z=z+1){block(x,27,z,"minecraft:quartz_bricks",true);}}
+block(-7,27,40,"minecraft:sea_lantern",true);
+block(7,27,40,"minecraft:sea_lantern",true);
+for(num x=-2;x<=-1;x=x+1){block(x,27,43,"minecraft:stone_bricks",true);}
+for(num x=0;x<=2;x=x+1){block(x,27,43,"minecraft:air",true);}
+for(num x=3;x<=5;x=x+1){for(num y=27;y<=29;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:smooth_quartz",true);}}}
+for(num x=-3;x<=3;x=x+1){block(x,27,46,"minecraft:quartz_bricks",true);}
+block(0,27,47,"minecraft:sea_lantern",true);
+for(num z=12;z<=33;z=z+1){block(-12,28,z,"minecraft:quartz_bricks",true);}
+for(num z=12;z<=33;z=z+1){block(-11,28,z,"minecraft:dark_prismarine",true);}
+for(num z=12;z<=33;z=z+1){block(11,28,z,"minecraft:dark_prismarine",true);}
+for(num z=12;z<=33;z=z+1){block(12,28,z,"minecraft:quartz_bricks",true);}
+for(num x=-10;x<=10;x=x+1){block(x,28,13,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-1;x=x+1){for(num z=17;z<=19;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=1;x<=5;x=x+1){for(num z=17;z<=19;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-1;x=x+1){for(num z=24;z<=26;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=1;x<=5;x=x+1){for(num z=24;z<=26;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-1;x=x+1){for(num z=29;z<=31;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=1;x<=5;x=x+1){for(num z=29;z<=31;z=z+1){block(x,28,z,"minecraft:quartz_bricks",true);}}
+for(num x=-10;x<=10;x=x+1){block(x,28,32,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,28,33,"minecraft:smooth_quartz",true);}
+for(num y=28;y<=29;y=y+1){block(-3,y,34,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,28,34,"minecraft:polished_deepslate",true);}
+for(num y=28;y<=29;y=y+1){block(3,y,34,"minecraft:quartz_bricks",true);}
+for(num z=38;z<=42;z=z+1){block(-7,28,z,"minecraft:smooth_quartz",true);}
+for(num z=38;z<=42;z=z+1){block(-6,28,z,"minecraft:polished_deepslate",true);}
+for(num y=28;y<=32;y=y+1){for(num z=38;z<=42;z=z+1){block(-5,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=28;y<=32;y=y+1){for(num z=38;z<=42;z=z+1){block(5,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=38;z<=42;z=z+1){block(6,28,z,"minecraft:polished_deepslate",true);}
+for(num z=38;z<=42;z=z+1){block(7,28,z,"minecraft:smooth_quartz",true);}
+block(-2,28,43,"minecraft:stone_bricks",true);
+for(num x=-1;x<=2;x=x+1){block(x,28,43,"minecraft:air",true);}
+for(num y=28;y<=29;y=y+1){block(-3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,28,46,"minecraft:polished_deepslate",true);}
+for(num y=28;y<=29;y=y+1){block(3,y,46,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,28,47,"minecraft:smooth_quartz",true);}
+for(num x=-11;x<=-10;x=x+1){for(num z=12;z<=33;z=z+1){block(x,29,z,"minecraft:dark_prismarine",true);}}
+for(num x=10;x<=11;x=x+1){for(num z=12;z<=33;z=z+1){block(x,29,z,"minecraft:dark_prismarine",true);}}
+for(num x=-9;x<=9;x=x+1){block(x,29,13,"minecraft:quartz_bricks",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=17;z<=19;z=z+1){block(x,29,z,"minecraft:quartz_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=24;z<=26;z=z+1){block(x,29,z,"minecraft:quartz_bricks",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=29;z<=31;z=z+1){block(x,29,z,"minecraft:quartz_bricks",true);}}
+for(num x=-9;x<=9;x=x+1){block(x,29,32,"minecraft:quartz_bricks",true);}
+block(-2,29,33,"minecraft:smooth_quartz",true);
+block(2,29,33,"minecraft:smooth_quartz",true);
+for(num y=29;y<=32;y=y+1){block(-2,y,34,"minecraft:polished_deepslate",true);}
+for(num y=29;y<=32;y=y+1){block(-1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(0,y,34,"minecraft:cyan_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(1,y,34,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(2,y,34,"minecraft:polished_deepslate",true);}
+block(-7,29,38,"minecraft:smooth_quartz",true);
+for(num y=29;y<=32;y=y+1){block(-6,y,38,"minecraft:polished_deepslate",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=41;z=z+1){block(x,29,z,"minecraft:air",true);}}
+for(num y=29;y<=32;y=y+1){block(6,y,38,"minecraft:polished_deepslate",true);}
+block(7,29,38,"minecraft:smooth_quartz",true);
+for(num y=29;y<=32;y=y+1){block(-6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(6,y,39,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(-6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(6,y,40,"minecraft:cyan_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(-6,y,41,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(6,y,41,"minecraft:light_blue_stained_glass",true);}
+block(-7,29,42,"minecraft:smooth_quartz",true);
+for(num y=29;y<=32;y=y+1){block(-6,y,42,"minecraft:polished_deepslate",true);}
+block(-4,29,42,"minecraft:air",true);
+for(num z=42;z<=43;z=z+1){block(-3,29,z,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=4;x=x+1){block(x,29,42,"minecraft:air",true);}
+for(num y=29;y<=32;y=y+1){block(6,y,42,"minecraft:polished_deepslate",true);}
+block(7,29,42,"minecraft:smooth_quartz",true);
+for(num x=-5;x<=-4;x=x+1){block(x,29,43,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){for(num z=43;z<=44;z=z+1){block(x,29,z,"minecraft:air",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num z=44;z<=45;z=z+1){block(x,29,z,"minecraft:smooth_quartz",true);}}
+for(num y=29;y<=32;y=y+1){block(-2,y,46,"minecraft:polished_deepslate",true);}
+for(num y=29;y<=32;y=y+1){block(-1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(0,y,46,"minecraft:cyan_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(1,y,46,"minecraft:light_blue_stained_glass",true);}
+for(num y=29;y<=32;y=y+1){block(2,y,46,"minecraft:polished_deepslate",true);}
+block(-2,29,47,"minecraft:smooth_quartz",true);
+block(2,29,47,"minecraft:smooth_quartz",true);
+for(num x=-10;x<=-9;x=x+1){for(num z=12;z<=33;z=z+1){block(x,30,z,"minecraft:dark_prismarine",true);}}
+for(num x=9;x<=10;x=x+1){for(num z=12;z<=33;z=z+1){block(x,30,z,"minecraft:dark_prismarine",true);}}
+for(num x=-8;x<=8;x=x+1){for(num y=30;y<=32;y=y+1){block(x,y,13,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=17;z<=19;z=z+1){block(x,30,z,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=24;z<=26;z=z+1){block(x,30,z,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){for(num z=29;z<=31;z=z+1){block(x,30,z,"minecraft:quartz_bricks",true);}}
+for(num x=-8;x<=8;x=x+1){for(num y=30;y<=32;y=y+1){block(x,y,32,"minecraft:quartz_bricks",true);}}
+for(num x=-3;x<=3;x=x+1){block(x,30,33,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-3;x=x+1){block(x,30,34,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=4;x=x+1){block(x,30,34,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,30,35,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,30,35,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,30,36,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=6;x=x+1){block(x,30,36,"minecraft:smooth_quartz",true);}
+for(num x=-7;x<=-3;x=x+1){block(x,30,37,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=7;x=x+1){block(x,30,37,"minecraft:smooth_quartz",true);}
+for(num z=38;z<=42;z=z+1){block(-7,30,z,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=40;z=z+1){block(x,30,z,"minecraft:air",true);}}
+for(num z=38;z<=42;z=z+1){block(7,30,z,"minecraft:smooth_quartz",true);}
+for(num z=41;z<=42;z=z+1){block(-4,30,z,"minecraft:air",true);}
+for(num z=41;z<=42;z=z+1){block(-3,30,z,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=4;x=x+1){for(num z=41;z<=42;z=z+1){block(x,30,z,"minecraft:air",true);}}
+for(num x=-7;x<=-4;x=x+1){block(x,30,43,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=2;x=x+1){for(num y=30;y<=32;y=y+1){block(x,y,43,"minecraft:air",true);}}
+for(num x=3;x<=7;x=x+1){block(x,30,43,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=-3;x=x+1){block(x,30,44,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){for(num y=30;y<=32;y=y+1){block(x,y,44,"minecraft:air",true);}}
+for(num x=3;x<=6;x=x+1){block(x,30,44,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,30,45,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,30,45,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-3;x=x+1){block(x,30,46,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=4;x=x+1){block(x,30,46,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,30,47,"minecraft:smooth_quartz",true);}
+for(num z=12;z<=33;z=z+1){block(-9,31,z,"minecraft:dark_prismarine",true);}
+for(num y=31;y<=32;y=y+1){block(-8,y,12,"minecraft:quartz_bricks",true);}
+block(-7,31,12,"minecraft:dark_prismarine",true);
+block(7,31,12,"minecraft:dark_prismarine",true);
+for(num y=31;y<=32;y=y+1){block(8,y,12,"minecraft:quartz_bricks",true);}
+for(num z=12;z<=33;z=z+1){block(9,31,z,"minecraft:dark_prismarine",true);}
+for(num y=31;y<=32;y=y+1){for(num z=14;z<=31;z=z+1){block(-8,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=14;z<=31;z=z+1){block(-7,31,z,"minecraft:dark_prismarine",true);}
+for(num z=14;z<=31;z=z+1){block(7,31,z,"minecraft:dark_prismarine",true);}
+for(num y=31;y<=32;y=y+1){for(num z=14;z<=31;z=z+1){block(8,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=31;y<=32;y=y+1){block(-8,y,33,"minecraft:quartz_bricks",true);}
+block(-7,31,33,"minecraft:dark_prismarine",true);
+for(num y=31;y<=32;y=y+1){block(-2,y,33,"minecraft:smooth_quartz",true);}
+for(num y=31;y<=32;y=y+1){block(2,y,33,"minecraft:smooth_quartz",true);}
+block(7,31,33,"minecraft:dark_prismarine",true);
+for(num y=31;y<=32;y=y+1){block(8,y,33,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(-3,y,34,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(3,y,34,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=31;y<=32;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=3;x<=5;x=x+1){for(num y=31;y<=32;y=y+1){for(num z=35;z<=37;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num y=31;y<=32;y=y+1){block(-6,y,37,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(6,y,37,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(-7,y,38,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){for(num z=38;z<=39;z=z+1){block(x,31,z,"minecraft:air",true);}}
+for(num y=31;y<=32;y=y+1){block(7,y,38,"minecraft:smooth_quartz",true);}
+for(num z=40;z<=41;z=z+1){block(-4,31,z,"minecraft:air",true);}
+for(num z=40;z<=41;z=z+1){block(-3,31,z,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=4;x=x+1){for(num z=40;z<=41;z=z+1){block(x,31,z,"minecraft:air",true);}}
+for(num y=31;y<=32;y=y+1){block(-7,y,42,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){block(x,31,42,"minecraft:air",true);}
+for(num y=31;y<=32;y=y+1){block(7,y,42,"minecraft:smooth_quartz",true);}
+for(num y=31;y<=32;y=y+1){block(-6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-4;x=x+1){for(num y=31;y<=32;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=31;y<=32;y=y+1){for(num z=43;z<=45;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num y=31;y<=32;y=y+1){block(6,y,43,"minecraft:quartz_bricks",true);}
+for(num x=-5;x<=-3;x=x+1){for(num y=31;y<=32;y=y+1){for(num z=44;z<=45;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num y=31;y<=32;y=y+1){block(-3,y,46,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(3,y,46,"minecraft:quartz_bricks",true);}
+for(num y=31;y<=32;y=y+1){block(-2,y,47,"minecraft:smooth_quartz",true);}
+for(num y=31;y<=32;y=y+1){block(2,y,47,"minecraft:smooth_quartz",true);}
+for(num x=-7;x<=-6;x=x+1){block(x,32,12,"minecraft:dark_prismarine",true);}
+for(num x=6;x<=7;x=x+1){block(x,32,12,"minecraft:dark_prismarine",true);}
+for(num x=-7;x<=-6;x=x+1){for(num z=14;z<=31;z=z+1){block(x,32,z,"minecraft:dark_prismarine",true);}}
+for(num x=6;x<=7;x=x+1){for(num z=14;z<=31;z=z+1){block(x,32,z,"minecraft:dark_prismarine",true);}}
+for(num x=-7;x<=-6;x=x+1){block(x,32,33,"minecraft:dark_prismarine",true);}
+for(num x=6;x<=7;x=x+1){block(x,32,33,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){block(x,32,38,"minecraft:air",true);}
+for(num z=39;z<=40;z=z+1){block(-4,32,z,"minecraft:air",true);}
+for(num z=39;z<=40;z=z+1){block(-3,32,z,"minecraft:stone_bricks",true);}
+for(num x=-2;x<=4;x=x+1){for(num z=39;z<=40;z=z+1){block(x,32,z,"minecraft:air",true);}}
+for(num x=-4;x<=4;x=x+1){for(num z=41;z<=42;z=z+1){block(x,32,z,"minecraft:air",true);}}
+for(num x=-6;x<=-5;x=x+1){block(x,33,12,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=6;x=x+1){block(x,33,12,"minecraft:dark_prismarine",true);}
+for(num x=-6;x<=6;x=x+1){block(x,33,13,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-5;x=x+1){for(num z=14;z<=31;z=z+1){block(x,33,z,"minecraft:dark_prismarine",true);}}
+for(num x=5;x<=6;x=x+1){for(num z=14;z<=31;z=z+1){block(x,33,z,"minecraft:dark_prismarine",true);}}
+for(num x=-6;x<=6;x=x+1){block(x,33,32,"minecraft:quartz_bricks",true);}
+for(num x=-6;x<=-5;x=x+1){block(x,33,33,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,33,33,"minecraft:smooth_quartz",true);}
+for(num x=5;x<=6;x=x+1){block(x,33,33,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){block(x,33,34,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=5;x=x+1){block(x,33,35,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=6;x=x+1){block(x,33,36,"minecraft:smooth_quartz",true);}
+for(num x=-7;x<=7;x=x+1){for(num z=37;z<=38;z=z+1){block(x,33,z,"minecraft:smooth_quartz",true);}}
+for(num x=-7;x<=-4;x=x+1){for(num z=39;z<=42;z=z+1){block(x,33,z,"minecraft:smooth_quartz",true);}}
+block(-3,33,39,"minecraft:stone_bricks",true);
+for(num x=-2;x<=7;x=x+1){for(num z=39;z<=42;z=z+1){block(x,33,z,"minecraft:smooth_quartz",true);}}
+for(num z=40;z<=42;z=z+1){block(-3,33,z,"minecraft:air",true);}
+for(num x=-7;x<=7;x=x+1){block(x,33,43,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=6;x=x+1){block(x,33,44,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=5;x=x+1){block(x,33,45,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){block(x,33,46,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,33,47,"minecraft:smooth_quartz",true);}
+block(-5,34,12,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){block(-4,y,12,"minecraft:quartz_bricks",true);}
+for(num y=34;y<=35;y=y+1){block(4,y,12,"minecraft:quartz_bricks",true);}
+block(5,34,12,"minecraft:dark_prismarine",true);
+for(num x=-5;x<=5;x=x+1){block(x,34,13,"minecraft:quartz_bricks",true);}
+for(num z=14;z<=31;z=z+1){block(-5,34,z,"minecraft:dark_prismarine",true);}
+for(num y=34;y<=35;y=y+1){for(num z=14;z<=31;z=z+1){block(-4,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=34;y<=35;y=y+1){for(num z=14;z<=31;z=z+1){block(4,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=14;z<=31;z=z+1){block(5,34,z,"minecraft:dark_prismarine",true);}
+for(num x=-5;x<=5;x=x+1){block(x,34,32,"minecraft:quartz_bricks",true);}
+block(-5,34,33,"minecraft:dark_prismarine",true);
+for(num x=-4;x<=-3;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,33,"minecraft:quartz_bricks",true);}}
+block(-2,34,33,"minecraft:dark_prismarine",true);
+for(num x=-1;x<=0;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,33,"minecraft:quartz_bricks",true);}}
+block(1,34,33,"minecraft:dark_prismarine",true);
+for(num x=2;x<=4;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,33,"minecraft:quartz_bricks",true);}}
+block(5,34,33,"minecraft:dark_prismarine",true);
+block(-4,34,34,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){block(-3,y,34,"minecraft:quartz_bricks",true);}
+block(3,34,34,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){for(num z=34;z<=35;z=z+1){block(4,y,z,"minecraft:quartz_bricks",true);}}
+for(num x=-5;x<=-4;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,35,"minecraft:quartz_bricks",true);}}
+block(5,34,35,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){for(num z=36;z<=37;z=z+1){block(-6,y,z,"minecraft:quartz_bricks",true);}}
+block(-5,34,36,"minecraft:dark_prismarine",true);
+for(num x=5;x<=6;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,36,"minecraft:quartz_bricks",true);}}
+block(-7,34,37,"minecraft:dark_prismarine",true);
+block(6,34,37,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){for(num z=37;z<=38;z=z+1){block(7,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=34;y<=35;y=y+1){for(num z=38;z<=41;z=z+1){block(-7,y,z,"minecraft:quartz_bricks",true);}}
+for(num z=39;z<=41;z=z+1){block(-3,34,z,"minecraft:air",true);}
+block(7,34,39,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){for(num z=40;z<=41;z=z+1){block(7,y,z,"minecraft:quartz_bricks",true);}}
+block(-7,34,42,"minecraft:dark_prismarine",true);
+block(7,34,42,"minecraft:dark_prismarine",true);
+for(num x=-7;x<=-6;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,43,"minecraft:quartz_bricks",true);}}
+for(num x=6;x<=7;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,43,"minecraft:quartz_bricks",true);}}
+block(-6,34,44,"minecraft:dark_prismarine",true);
+for(num y=34;y<=35;y=y+1){for(num z=44;z<=45;z=z+1){block(-5,y,z,"minecraft:quartz_bricks",true);}}
+for(num y=34;y<=35;y=y+1){for(num z=44;z<=45;z=z+1){block(5,y,z,"minecraft:quartz_bricks",true);}}
+block(6,34,44,"minecraft:dark_prismarine",true);
+block(-4,34,45,"minecraft:dark_prismarine",true);
+block(4,34,45,"minecraft:dark_prismarine",true);
+for(num x=-4;x<=-3;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,46,"minecraft:quartz_bricks",true);}}
+for(num x=3;x<=4;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,46,"minecraft:quartz_bricks",true);}}
+block(-3,34,47,"minecraft:dark_prismarine",true);
+for(num x=-2;x<=-1;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,47,"minecraft:quartz_bricks",true);}}
+block(0,34,47,"minecraft:dark_prismarine",true);
+for(num x=1;x<=2;x=x+1){for(num y=34;y<=35;y=y+1){block(x,y,47,"minecraft:quartz_bricks",true);}}
+block(3,34,47,"minecraft:dark_prismarine",true);
+block(-3,35,12,"minecraft:dark_prismarine",true);
+block(3,35,12,"minecraft:dark_prismarine",true);
+for(num x=-4;x<=4;x=x+1){block(x,35,13,"minecraft:quartz_bricks",true);}
+for(num z=14;z<=31;z=z+1){block(-3,35,z,"minecraft:dark_prismarine",true);}
+for(num z=14;z<=31;z=z+1){block(3,35,z,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){block(x,35,32,"minecraft:quartz_bricks",true);}
+for(num z=39;z<=40;z=z+1){block(-3,35,z,"minecraft:air",true);}
+for(num x=-3;x<=-2;x=x+1){block(x,36,12,"minecraft:dark_prismarine",true);}
+for(num x=2;x<=3;x=x+1){block(x,36,12,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,36,13,"minecraft:quartz_bricks",true);}
+for(num x=-3;x<=-2;x=x+1){for(num z=14;z<=31;z=z+1){block(x,36,z,"minecraft:dark_prismarine",true);}}
+for(num x=2;x<=3;x=x+1){for(num z=14;z<=31;z=z+1){block(x,36,z,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){block(x,36,32,"minecraft:quartz_bricks",true);}
+for(num x=-3;x<=3;x=x+1){block(x,36,33,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){block(x,36,34,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,36,35,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,36,35,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=-4;x=x+1){block(x,36,36,"minecraft:smooth_quartz",true);}
+for(num x=4;x<=6;x=x+1){block(x,36,36,"minecraft:smooth_quartz",true);}
+for(num x=-7;x<=-5;x=x+1){block(x,36,37,"minecraft:smooth_quartz",true);}
+for(num x=5;x<=7;x=x+1){block(x,36,37,"minecraft:smooth_quartz",true);}
+for(num x=-7;x<=-6;x=x+1){for(num z=38;z<=42;z=z+1){block(x,36,z,"minecraft:smooth_quartz",true);}}
+for(num x=6;x<=7;x=x+1){for(num z=38;z<=42;z=z+1){block(x,36,z,"minecraft:smooth_quartz",true);}}
+block(-3,36,39,"minecraft:air",true);
+for(num x=-7;x<=-5;x=x+1){block(x,36,43,"minecraft:smooth_quartz",true);}
+for(num x=5;x<=7;x=x+1){block(x,36,43,"minecraft:smooth_quartz",true);}
+for(num x=-6;x<=-4;x=x+1){block(x,36,44,"minecraft:smooth_quartz",true);}
+for(num x=4;x<=6;x=x+1){block(x,36,44,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,36,45,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,36,45,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=4;x=x+1){block(x,36,46,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,36,47,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=-1;x=x+1){block(x,37,12,"minecraft:dark_prismarine",true);}
+for(num x=1;x<=2;x=x+1){block(x,37,12,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=2;x=x+1){block(x,37,13,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=-1;x=x+1){for(num z=14;z<=31;z=z+1){block(x,37,z,"minecraft:dark_prismarine",true);}}
+for(num x=1;x<=2;x=x+1){for(num z=14;z<=31;z=z+1){block(x,37,z,"minecraft:dark_prismarine",true);}}
+for(num x=-2;x<=2;x=x+1){block(x,37,32,"minecraft:quartz_bricks",true);}
+for(num x=-3;x<=3;x=x+1){block(x,37,33,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){block(x,37,34,"minecraft:dark_prismarine",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,37,35,"minecraft:dark_prismarine",true);}
+for(num x=3;x<=5;x=x+1){block(x,37,35,"minecraft:dark_prismarine",true);}
+for(num x=-6;x<=-4;x=x+1){block(x,37,36,"minecraft:dark_prismarine",true);}
+for(num x=4;x<=6;x=x+1){block(x,37,36,"minecraft:dark_prismarine",true);}
+for(num x=-7;x<=-5;x=x+1){block(x,37,37,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=7;x=x+1){block(x,37,37,"minecraft:dark_prismarine",true);}
+for(num x=-7;x<=-6;x=x+1){for(num z=38;z<=42;z=z+1){block(x,37,z,"minecraft:dark_prismarine",true);}}
+for(num x=6;x<=7;x=x+1){for(num z=38;z<=42;z=z+1){block(x,37,z,"minecraft:dark_prismarine",true);}}
+for(num x=-7;x<=-5;x=x+1){block(x,37,43,"minecraft:dark_prismarine",true);}
+for(num x=5;x<=7;x=x+1){block(x,37,43,"minecraft:dark_prismarine",true);}
+for(num x=-6;x<=-4;x=x+1){block(x,37,44,"minecraft:dark_prismarine",true);}
+for(num x=4;x<=6;x=x+1){block(x,37,44,"minecraft:dark_prismarine",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,37,45,"minecraft:dark_prismarine",true);}
+for(num x=3;x<=5;x=x+1){block(x,37,45,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=4;x=x+1){block(x,37,46,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,37,47,"minecraft:dark_prismarine",true);}
+block(-1,38,12,"minecraft:dark_prismarine",true);
+block(0,38,12,"minecraft:quartz_bricks",true);
+block(1,38,12,"minecraft:dark_prismarine",true);
+for(num x=-1;x<=1;x=x+1){block(x,38,13,"minecraft:quartz_bricks",true);}
+for(num z=14;z<=31;z=z+1){block(-1,38,z,"minecraft:dark_prismarine",true);}
+for(num z=14;z<=31;z=z+1){block(0,38,z,"minecraft:quartz_bricks",true);}
+for(num z=14;z<=31;z=z+1){block(1,38,z,"minecraft:dark_prismarine",true);}
+for(num x=-1;x<=1;x=x+1){block(x,38,32,"minecraft:quartz_bricks",true);}
+block(-1,38,33,"minecraft:dark_prismarine",true);
+block(0,38,33,"minecraft:quartz_bricks",true);
+block(1,38,33,"minecraft:dark_prismarine",true);
+for(num x=-3;x<=3;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,34,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=4;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,35,"minecraft:dark_prismarine",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,36,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,36,"minecraft:dark_prismarine",true);}}
+for(num x=-6;x<=-4;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,37,"minecraft:dark_prismarine",true);}}
+for(num x=4;x<=6;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,37,"minecraft:dark_prismarine",true);}}
+for(num x=-6;x<=-5;x=x+1){for(num y=38;y<=39;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=5;x<=6;x=x+1){for(num y=38;y<=39;y=y+1){for(num z=38;z<=42;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=-6;x<=-4;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=4;x<=6;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,44,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,44,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=4;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,45,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){for(num y=38;y<=39;y=y+1){block(x,y,46,"minecraft:dark_prismarine",true);}}
+for(num z=12;z<=33;z=z+1){block(0,39,z,"minecraft:quartz_bricks",true);}
+for(num x=-2;x<=2;x=x+1){block(x,40,35,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,40,36,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-2;x=x+1){block(x,40,37,"minecraft:smooth_quartz",true);}
+for(num x=2;x<=4;x=x+1){block(x,40,37,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-3;x=x+1){block(x,40,38,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,40,38,"minecraft:smooth_quartz",true);}
+for(num x=-5;x<=-4;x=x+1){for(num z=39;z<=41;z=z+1){block(x,40,z,"minecraft:smooth_quartz",true);}}
+for(num x=4;x<=5;x=x+1){for(num z=39;z<=41;z=z+1){block(x,40,z,"minecraft:smooth_quartz",true);}}
+for(num x=-5;x<=-3;x=x+1){block(x,40,42,"minecraft:smooth_quartz",true);}
+for(num x=3;x<=5;x=x+1){block(x,40,42,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-2;x=x+1){block(x,40,43,"minecraft:smooth_quartz",true);}
+for(num x=2;x<=4;x=x+1){block(x,40,43,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,40,44,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){block(x,40,45,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,35,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,36,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=-2;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,37,"minecraft:dark_prismarine",true);}}
+for(num x=2;x<=4;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,37,"minecraft:dark_prismarine",true);}}
+for(num x=-5;x<=-3;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,38,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,38,"minecraft:dark_prismarine",true);}}
+for(num x=-5;x<=-4;x=x+1){for(num y=41;y<=42;y=y+1){for(num z=39;z<=41;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=4;x<=5;x=x+1){for(num y=41;y<=42;y=y+1){for(num z=39;z<=41;z=z+1){block(x,y,z,"minecraft:dark_prismarine",true);}}}
+for(num x=-5;x<=-3;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,42,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=5;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,42,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=-2;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=2;x<=4;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=3;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,44,"minecraft:dark_prismarine",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=41;y<=42;y=y+1){block(x,y,45,"minecraft:dark_prismarine",true);}}
+for(num x=-2;x<=2;x=x+1){block(x,43,36,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,43,37,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=-2;x=x+1){block(x,43,38,"minecraft:dark_prismarine",true);}
+for(num x=2;x<=4;x=x+1){block(x,43,38,"minecraft:dark_prismarine",true);}
+for(num x=-4;x<=-3;x=x+1){for(num z=39;z<=41;z=z+1){block(x,43,z,"minecraft:dark_prismarine",true);}}
+for(num x=3;x<=4;x=x+1){for(num z=39;z<=41;z=z+1){block(x,43,z,"minecraft:dark_prismarine",true);}}
+for(num x=-4;x<=-2;x=x+1){block(x,43,42,"minecraft:dark_prismarine",true);}
+for(num x=2;x<=4;x=x+1){block(x,43,42,"minecraft:dark_prismarine",true);}
+for(num x=-3;x<=3;x=x+1){block(x,43,43,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=2;x=x+1){block(x,43,44,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=2;x=x+1){block(x,44,36,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,44,37,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-2;x=x+1){block(x,44,38,"minecraft:smooth_quartz",true);}
+for(num x=2;x<=4;x=x+1){block(x,44,38,"minecraft:smooth_quartz",true);}
+for(num x=-4;x<=-3;x=x+1){for(num z=39;z<=41;z=z+1){block(x,44,z,"minecraft:smooth_quartz",true);}}
+for(num x=3;x<=4;x=x+1){for(num z=39;z<=41;z=z+1){block(x,44,z,"minecraft:smooth_quartz",true);}}
+for(num x=-4;x<=-2;x=x+1){block(x,44,42,"minecraft:smooth_quartz",true);}
+for(num x=2;x<=4;x=x+1){block(x,44,42,"minecraft:smooth_quartz",true);}
+for(num x=-3;x<=3;x=x+1){block(x,44,43,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){block(x,44,44,"minecraft:smooth_quartz",true);}
+for(num x=-1;x<=1;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,37,"minecraft:dark_prismarine",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,38,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=-1;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,39,"minecraft:dark_prismarine",true);}}
+for(num x=1;x<=3;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,39,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=-2;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,40,"minecraft:dark_prismarine",true);}}
+for(num x=2;x<=3;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,40,"minecraft:dark_prismarine",true);}}
+for(num x=-3;x<=-1;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,41,"minecraft:dark_prismarine",true);}}
+for(num x=1;x<=3;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,41,"minecraft:dark_prismarine",true);}}
+for(num x=-2;x<=2;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,42,"minecraft:dark_prismarine",true);}}
+for(num x=-1;x<=1;x=x+1){for(num y=45;y<=46;y=y+1){block(x,y,43,"minecraft:dark_prismarine",true);}}
+for(num x=-1;x<=1;x=x+1){block(x,47,38,"minecraft:dark_prismarine",true);}
+for(num x=-2;x<=2;x=x+1){for(num z=39;z<=41;z=z+1){block(x,47,z,"minecraft:dark_prismarine",true);}}
+for(num x=-1;x<=1;x=x+1){block(x,47,42,"minecraft:dark_prismarine",true);}
+for(num x=-1;x<=1;x=x+1){block(x,48,38,"minecraft:smooth_quartz",true);}
+for(num x=-2;x<=2;x=x+1){for(num z=39;z<=41;z=z+1){block(x,48,z,"minecraft:smooth_quartz",true);}}
+for(num x=-1;x<=1;x=x+1){block(x,48,42,"minecraft:smooth_quartz",true);}
+for(num y=49;y<=51;y=y+1){block(0,y,39,"minecraft:dark_prismarine",true);}
+for(num x=-1;x<=1;x=x+1){for(num y=49;y<=51;y=y+1){block(x,y,40,"minecraft:dark_prismarine",true);}}
+for(num y=49;y<=51;y=y+1){block(0,y,41,"minecraft:dark_prismarine",true);}
+for(num x=-1;x<=1;x=x+1){for(num z=39;z<=41;z=z+1){block(x,52,z,"minecraft:smooth_quartz",true);}}
+block(0,53,40,"minecraft:dark_prismarine",true);
+block(0,54,40,"minecraft:sea_lantern",true);
+block(0,55,40,"minecraft:gold_block",true);

@@ -1,0 +1,45 @@
+id: BLACK_SAND_BEACH
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_MARITIME_DRY
+  - EQ_FLAT_BUMPY
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:BLACK_SAND_BEACH
+
+vanilla: minecraft:stony_shore
+
+tags:
+  - LAND_CAVES
+
+palette:
+  - R16_ART_BLACK_SAND_SHINGLE: $meta.yml:top-y
+  - BLACKSTONE: $meta.yml:ocean-level
+  - SAND: ${meta.yml:ocean-level} - 1
+  - << meta.yml:palette-bottom
+
+slant:
+  - threshold: 0.4
+    palette:
+      - R16_ART_BLACK_SAND_SHINGLE: $meta.yml:top-y
+      - BLACKSTONE: $meta.yml:ocean-level
+      - SAND: ${meta.yml:ocean-level} - 1
+      - << meta.yml:palette-bottom
+
+features:
+  structures:
+    - FANTASY_BASALT_FURNACES
+    - FANTASY_CLIFF_SIGNALS
+    - FANTASY_COASTAL_BEACONS
+    - FANTASY_BEACHED_CUTTERS
+
+attributes:
+  minecraft:visual/fog_color: '#8a9eae'
+  terra:biome/water_color: '#396b90'
+  minecraft:visual/water_fog_color: '#396b90'
+  minecraft:visual/sky_color: '#b0cad7'
+  terra:biome/grass_color: '#849d89'
+  terra:biome/foliage_color: '#6c8984'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 1.45
+  terra:biome/downfall: 0.08

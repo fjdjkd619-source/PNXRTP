@@ -1,0 +1,34 @@
+// R16 redesign: subterranean root library with a 33x33 archive hall,
+// two reading wings, upper gallery, central living-root column and side vaults.
+for (num x=-16; x <= 16; x=x+1) { for (num z=-16; z <= 16; z=z+1) { block(x,0,z,"minecraft:mossy_stone_bricks",true); } }
+// Outer chamber walls.
+for (num y=1; y <= 12; y=y+1) {
+  for (num x=-16; x <= 16; x=x+1) { block(x,y,-16,"minecraft:mossy_stone_bricks",true); block(x,y,16,"minecraft:mossy_stone_bricks",true); }
+  for (num z=-15; z <= 15; z=z+1) { block(-16,y,z,"minecraft:mossy_stone_bricks",true); block(16,y,z,"minecraft:mossy_stone_bricks",true); }
+}
+// Main archive floor and upper gallery.
+for (num x=-14; x <= 14; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,1,z,"minecraft:polished_deepslate",true); block(x,7,z,"minecraft:spruce_planks",true); } }
+// Reading wings and bookshelf walls.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 8; x=x+1) { for (num z=-12; z <= 12; z=z+1) { block(sx*(5+x),2,z,"minecraft:bookshelf",true); } }
+  for (num y=3; y <= 6; y=y+1) {
+    for (num z=-12; z <= 12; z=z+1) { block(sx*5,y,z,"minecraft:bookshelf",true); block(sx*13,y,z,"minecraft:mossy_stone_bricks",true); }
+  }
+}
+// Upper gallery railings and crosswalks.
+for (num x=-14; x <= 14; x=x+1) { block(x,8,-14,"minecraft:mossy_stone_brick_wall",true); block(x,8,14,"minecraft:mossy_stone_brick_wall",true); }
+for (num z=-13; z <= 13; z=z+1) { block(-14,8,z,"minecraft:mossy_stone_brick_wall",true); block(14,8,z,"minecraft:mossy_stone_brick_wall",true); }
+for (num z=-2; z <= 2; z=z+1) { for (num x=-14; x <= 14; x=x+1) { block(x,8,z,"minecraft:spruce_planks",true); } }
+// Central root column and canopy.
+for (num y=2; y <= 18; y=y+1) { block(0,y,0,"minecraft:oak_log",true); block(-1,y,0,"minecraft:oak_log",true); block(1,y,0,"minecraft:oak_log",true); }
+for (num x=-5; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { if ((((x*x+z*z))) <= 25) { block(x,18,z,"minecraft:oak_leaves",true); } } }
+// Side archive vaults and entry vestibule.
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(9+x),1,z,"minecraft:deepslate_bricks",true); } }
+  for (num y=2; y <= 9; y=y+1) {
+    for (num z=-5; z <= 5; z=z+1) { block(sx*9,y,z,"minecraft:deepslate_bricks",true); block(sx*14,y,z,"minecraft:deepslate_bricks",true); }
+    for (num x=10; x <= 13; x=x+1) { block(sx*x,y,-5,"minecraft:deepslate_bricks",true); block(sx*x,y,5,"minecraft:deepslate_bricks",true); }
+  }
+}
+for (num x=-4; x <= 4; x=x+1) { for (num z=12; z <= 16; z=z+1) { block(x,1,z,"minecraft:polished_deepslate",true); } }
+block(0,13,0,"minecraft:sea_lantern",true);

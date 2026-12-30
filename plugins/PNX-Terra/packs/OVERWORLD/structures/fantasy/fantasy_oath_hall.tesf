@@ -1,0 +1,15 @@
+// R16 redesign: monumental oath hall with a 27x23 ceremonial court,
+// central nave, paired side galleries, upper balcony and high entrance tower.
+for (num x=-13; x <= 13; x=x+1) { for (num z=-11; z <= 11; z=z+1) { block(x,0,z,"minecraft:stone_bricks",true); } }
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:polished_andesite",true); } }
+for (num y=2; y <= 12; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:stone_bricks",true); block(x,y,6,"minecraft:stone_bricks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:stone_bricks",true); block(7,y,z,"minecraft:stone_bricks",true); }
+}
+for (num x=-8; x <= 8; x=x+1) { block(x,13,-7,"minecraft:polished_andesite",true); block(x,13,7,"minecraft:polished_andesite",true); }
+for (num sx=-1; sx <= 1; sx=sx+2) {
+  for (num x=0; x <= 5; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*(8+x),1,z,"minecraft:stone_bricks",true); } }
+  for (num y=2; y <= 8; y=y+1) { for (num z=-5; z <= 5; z=z+1) { block(sx*8,y,z,"minecraft:stone_bricks",true); block(sx*13,y,z,"minecraft:stone_bricks",true); } }
+}
+for (num y=1; y <= 21; y=y+1) { block(-11,y,-9,"minecraft:chiseled_stone_bricks",true); block(-9,y,-9,"minecraft:chiseled_stone_bricks",true); block(-11,y,-7,"minecraft:chiseled_stone_bricks",true); block(-9,y,-7,"minecraft:chiseled_stone_bricks",true); }
+for (num x=-11; x <= -9; x=x+1) { for (num z=-9; z <= -7; z=z+1) { block(x,22,z,"minecraft:sea_lantern",true); } }

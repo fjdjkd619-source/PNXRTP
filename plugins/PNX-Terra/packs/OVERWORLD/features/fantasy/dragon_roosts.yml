@@ -1,0 +1,27 @@
+id: FANTASY_DRAGON_ROOSTS
+type: FEATURE
+
+distributor:
+  type: PADDED_GRID
+  width: 2048
+  padding: 160
+  salt: 51041
+
+locator:
+  type: AND
+  locators:
+    - type: SURFACE
+      range: &surface_range
+        min: ${meta.yml:ocean-level} + 3
+        max: 265
+    - type: ADJACENT_PATTERN
+      range: *surface_range
+      match-all: true
+      pattern:
+        type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: fantasy_dragon_roost

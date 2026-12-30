@@ -1,0 +1,42 @@
+id: R16_ART_SKYFALL_PALE_ALPINE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:pale_moss_block: 16
+  - minecraft:grass_block: 21
+  - minecraft:calcite: 3
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264656
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264657
+- materials:
+  - minecraft:dirt: 12
+  - minecraft:rooted_dirt: 4
+  - minecraft:calcite: 2
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264658
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264659
+- materials:
+  - minecraft:stone: 1
+  layers: 1

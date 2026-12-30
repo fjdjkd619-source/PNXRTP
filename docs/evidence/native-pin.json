@@ -1,0 +1,37 @@
+{
+  "scope": "Initial-test-only exact author acquisition; no final natural/art/host/client acceptance",
+  "contentHead": "82f2e2839cd3dcadbdeb19f998795c0621273e6a",
+  "composer": "compose_quality_scorpion_mariner_sluices_author_overlay.py",
+  "composerSHA256": "5f1fffb6d3a8ef3c1bf50f9cda1518cb3930dea2c8fd65975f655964a23bada6",
+  "baseTree": "74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8",
+  "packTree": "137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b",
+  "packFiles": 1893,
+  "authorCount": 151,
+  "chestTables": 654,
+  "lootEntries": 1970,
+  "dryNaturalCandidates": 58,
+  "labAliases": 93,
+  "baseQualityTree": "2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da",
+  "canonicalAliasOverlay": {
+    "scope": "exact physical-material alias correction only; no natural admission, original authored geometry/actor suffix byte-exact",
+    "baseQualityTree": "2cdc995f165d5635a9f65e029af0cb1391a9674510e7c16aa8763154228b60da",
+    "candidateTree": "137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b",
+    "packFiles": 1893,
+    "scriptChanges": 151,
+    "guardOccurrences": 145964
+  },
+  "changedSourcePins": {
+    "fantasy_r16_author_sablefire_caldera_fortress": "a4f7022daec8148ce23a3b336898077c17d22189c8496199951237c397a7eb15",
+    "fantasy_r16_author_silver_crescent_moon_palace": "a485644aaee328b0b094e7aca1fd5edf1ff9db3fd81fef0f718637453874357d",
+    "fantasy_r16_author_morrowveil_labyrinth_castle": "3f96e1fe9cf76ca850f7aed1a1e581cf99330ddf3b25e3f2ee683dcb7683b76e",
+    "fantasy_r16_author_violet_geode_mountain_academy": "dd34d294c6a682534947596f15a05dd83956597f766d508d772145f600be7969",
+    "fantasy_r16_author_heliodor_lantern_citadel": "13bbb2ee6e73cfdbb039013939be58eba2647f0b053667dbaa8fb539141fcd8c",
+    "fantasy_r16_author_rosewood_root_maze_sanctuary": "741e63bb373a40f6d95f659c6d2d02620c25278c76c18fbe386f1bedf8c17e0c",
+    "fantasy_r16_author_seven_sluices_hydraulic_citadel": "0f22064e8aad72faf7076e1e6037f033890b87d2a189505976cc273d79cffaf6",
+    "fantasy_r16_author_staghorn_crown_monastery": "e2ee470452618d81d89019df085ced7f1aeecca3be5f77189e7be2f961d450c4",
+    "fantasy_r16_author_mariners_gable_canal_exchange": "ba8ef399a8366b58cfa51c53ae4cecf093bb567e6cd790ce36d5cd15e7cfb888",
+    "fantasy_r16_author_obsidian_scorpion_bastion": "e5301946601ad4fd00b9dc81ed90580bad44d0b23759a2fb2b3aa418fc520c20",
+    "fantasy_r16_author_gilded_artificer_vault_labyrinth": "05c46d265da1968f6deb04c1d9d5d05cc0b8d0547781ced501ca9819499fbf7b",
+    "fantasy_r16_author_mycelial_alchemy_undercity": "df80a80ae46077ec0b9170a1eb208ff1559ae0a2ad0efbff3c1372e13f6103bb"
+  }
+}

@@ -1,0 +1,52 @@
+id: R16_ART_MOSS_GROTTO_JADE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:stone: 3
+  - minecraft:moss_block: 19
+  - minecraft:clay: 15
+  - minecraft:rooted_dirt: 3
+  - minecraft:calcite: 2
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264733
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264734
+- materials:
+  - minecraft:stone: 3
+  - minecraft:moss_block: 18
+  - minecraft:rooted_dirt: 3
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264735
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264736
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

@@ -1,0 +1,29 @@
+id: FANTASY_CRYSTAL_CAVERNS
+type: PALETTE
+
+layers:
+  - materials:
+      - minecraft:stone: 2
+      - minecraft:calcite: 8
+      - minecraft:amethyst_block: 5
+      - minecraft:smooth_basalt: 3
+      - minecraft:tuff: 4
+    layers: 3
+  - materials:
+      - minecraft:stone: 2
+      - minecraft:calcite: 7
+      - minecraft:amethyst_block: 3
+      - minecraft:dripstone_block: 2
+    layers: 1
+
+sampler:
+  dimensions: 2
+  type: DOMAIN_WARP
+  amplitude: 4
+  warp:
+    type: OPEN_SIMPLEX_2
+    frequency: 0.1
+  sampler:
+    type: CELLULAR
+    return: CellValue
+    frequency: 0.08

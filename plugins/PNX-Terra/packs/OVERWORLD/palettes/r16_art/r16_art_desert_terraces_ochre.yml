@@ -1,0 +1,42 @@
+id: R16_ART_DESERT_TERRACES_OCHRE
+type: PALETTE
+layers:
+- materials:
+  - minecraft:sand: 34
+  - minecraft:smooth_sandstone: 2
+  - minecraft:sandstone: 1
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264810
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264811
+- materials:
+  - minecraft:sandstone: 17
+  - minecraft:smooth_sandstone: 5
+  - minecraft:terracotta: 2
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264812
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264813
+- materials:
+  - minecraft:stone: 1
+  layers: 1

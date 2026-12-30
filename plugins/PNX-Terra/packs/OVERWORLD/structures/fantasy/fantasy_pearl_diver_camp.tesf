@@ -1,0 +1,36 @@
+// R16 redesign: pearl-diver harbour compound with a substantial diving lodge,
+// gear store, drying platforms, pier, watchtower and protected pearl pool.
+for (num x=-15; x <= 15; x=x+1) { for (num z=-14; z <= 14; z=z+1) { block(x,0,z,"minecraft:oak_planks",true); } }
+// Main diving lodge.
+for (num x=-7; x <= 7; x=x+1) { for (num z=-6; z <= 6; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 8; y=y+1) {
+  for (num x=-7; x <= 7; x=x+1) { block(x,y,-6,"minecraft:oak_planks",true); block(x,y,6,"minecraft:oak_planks",true); }
+  for (num z=-5; z <= 5; z=z+1) { block(-7,y,z,"minecraft:oak_planks",true); block(7,y,z,"minecraft:oak_planks",true); }
+}
+for (num x=-2; x <= 2; x=x+1) { for (num y=2; y <= 5; y=y+1) { block(x,y,6,"minecraft:air",true); } }
+for (num x=-8; x <= 8; x=x+1) { block(x,9,-7,"minecraft:spruce_planks",true); block(x,9,7,"minecraft:spruce_planks",true); }
+for (num z=-6; z <= 6; z=z+1) { block(-8,9,z,"minecraft:spruce_planks",true); block(8,9,z,"minecraft:spruce_planks",true); }
+// Upper sleeping loft and roof supports.
+for (num x=-6; x <= 6; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,5,z,"minecraft:dark_oak_planks",true); } }
+for (num y=10; y <= 13; y=y+1) { block(-6,y,-5,"minecraft:spruce_log",true); block(6,y,-5,"minecraft:spruce_log",true); block(-6,y,5,"minecraft:spruce_log",true); block(6,y,5,"minecraft:spruce_log",true); }
+// Gear store to the west.
+for (num x=-14; x <= -9; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:stone_bricks",true); } }
+for (num y=2; y <= 6; y=y+1) {
+  for (num z=-5; z <= 5; z=z+1) { block(-14,y,z,"minecraft:stone_bricks",true); block(-9,y,z,"minecraft:stone_bricks",true); }
+  for (num x=-13; x <= -10; x=x+1) { block(x,y,-5,"minecraft:stone_bricks",true); block(x,y,5,"minecraft:stone_bricks",true); }
+}
+// Pearl sorting tables and drying racks.
+for (num x=9; x <= 14; x=x+1) { for (num z=-5; z <= 5; z=z+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num x=10; x <= 13; x=x+1) { for (num z=-4; z <= 4; z=z+1) { block(x,2,z,"minecraft:oak_planks",true); } }
+for (num x=-12; x <= 12; x=x+6) {
+  for (num y=2; y <= 5; y=y+1) { block(x,y,-11,"minecraft:oak_fence",true); block(x,y,-13,"minecraft:oak_fence",true); }
+  for (num z=-13; z <= -11; z=z+1) { block(x,5,z,"minecraft:oak_planks",true); }
+}
+// Pier and mooring posts.
+for (num z=7; z <= 14; z=z+1) { for (num x=-3; x <= 3; x=x+1) { block(x,1,z,"minecraft:oak_planks",true); } }
+for (num x=-3; x <= 3; x=x+3) { for (num y=2; y <= 5; y=y+1) { block(x,y,14,"minecraft:oak_log",true); } }
+// Raised lookout tower.
+for (num y=1; y <= 17; y=y+1) { block(-12,y,10,"minecraft:spruce_log",true); block(-8,y,10,"minecraft:spruce_log",true); block(-12,y,14,"minecraft:spruce_log",true); block(-8,y,14,"minecraft:spruce_log",true); }
+for (num x=-12; x <= -8; x=x+1) { for (num z=10; z <= 14; z=z+1) { block(x,18,z,"minecraft:oak_planks",true); } }
+for (num y=19; y <= 22; y=y+1) { block(-10,y,12,"minecraft:spruce_log",true); }
+block(-10,23,12,"minecraft:sea_lantern",true);

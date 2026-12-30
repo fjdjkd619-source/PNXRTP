@@ -1,0 +1,39 @@
+id: TIDAL_GROTTO_CLIFFS
+type: BIOME
+extends:
+- ENVIRONMENT_LAND_MARITIME_DRY
+- EQ_SEA_CAVES
+- CARVING_OCEAN
+- BASE
+color: $biomes/colors.yml:TIDAL_GROTTO_CLIFFS
+vanilla: minecraft:stony_shore
+tags:
+- LAND_CAVES
+- USE_RIVER
+palette:
+- R16_ART_TIDAL_CHALK_CLIFF: $meta.yml:top-y
+- SHALE_BEACH: ${meta.yml:ocean-level} + 14
+- << meta.yml:palette-bottom
+features:
+  landforms:
+  - RIVER_BOULDERS
+  postprocessors:
+  - COASTAL_WATER_POOLS
+  structures:
+  - FANTASY_TIDAL_CLOCKS
+  - FANTASY_COASTAL_BEACONS
+  - FANTASY_TIDE_CHART_HOUSES
+  - FANTASY_TIDE_TEMPLES
+  - FANTASY_ROPE_BRIDGES
+  - FANTASY_CLIFF_DWELLINGS
+  - FANTASY_FISHING_BLINDS
+attributes:
+  minecraft:visual/fog_color: '#8babb3'
+  terra:biome/water_color: '#367d92'
+  minecraft:visual/water_fog_color: '#367d92'
+  minecraft:visual/sky_color: '#c3d6d7'
+  terra:biome/grass_color: '#86aa99'
+  terra:biome/foliage_color: '#6c9893'
+  terra:biome/has_precipitation: true
+  terra:biome/temperature: 0.72
+  terra:biome/downfall: 0.28

@@ -1,0 +1,7 @@
+if (check(0, 0, 0) != "AIR") fail;
+
+str blockBelow = getBlock(0, -1, 0);
+if (blockBelow != "minecraft:sand" &&
+    blockBelow != "minecraft:red_sand") {
+    fail;
+}

@@ -1,0 +1,41 @@
+id: R16_ART_BIRCH_LITTER_FLOOR
+type: PALETTE
+layers:
+- materials:
+  - minecraft:grass_block: 37
+  - minecraft:podzol: 2
+  - minecraft:coarse_dirt: 1
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264824
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264825
+- materials:
+  - minecraft:dirt: 17
+  - minecraft:rooted_dirt: 5
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264826
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264827
+- materials:
+  - minecraft:stone: 1
+  layers: 1

@@ -1,0 +1,34 @@
+target ChunkPos[x=-1, z=0] placements=144 digest=4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1 acknowledged=true
+target ChunkPos[x=0, z=-1] placements=211 digest=dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4 acknowledged=true
+target ChunkPos[x=0, z=0] placements=121 digest=23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98 acknowledged=true
+target ChunkPos[x=0, z=1] placements=365 digest=dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268 acknowledged=true
+target ChunkPos[x=1, z=0] placements=289 digest=646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f acknowledged=true
+Physical WAL/LevelDB ChunkPos[x=-1, z=0] cells=1176 layer0=1176 layer1=0 differences=0
+LevelDB ChunkPos[x=-1, z=0] sections=9 terrain=fa0ce458a0e2060e967004bdd8484a355143c1be33e54bdc97b1346a2c2498a6
+Physical WAL/LevelDB ChunkPos[x=0, z=-1] cells=1623 layer0=1623 layer1=0 differences=0
+LevelDB ChunkPos[x=0, z=-1] sections=10 terrain=d41a5ae651ee49b87f943425866d515db624199fd2309ab8a2275ed1a8d006ea
+Physical WAL/LevelDB ChunkPos[x=0, z=0] cells=972 layer0=972 layer1=0 differences=0
+LevelDB ChunkPos[x=0, z=0] sections=9 terrain=78a128de2213ae26642287c928f102a1223c542cc86af7b756b4a124bec7b204
+Physical WAL/LevelDB ChunkPos[x=0, z=1] cells=1157 layer0=1157 layer1=0 differences=0
+LevelDB ChunkPos[x=0, z=1] sections=9 terrain=a44e9f9218db4045b25fe031e870c3277bb2335b646b6e2d2caf310b8e40c1ab
+PHYSICAL_MISMATCH x=17 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=17 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=18 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=14 z=14 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=6 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=15 z=14 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=5 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=16 z=15 layer=0 expected=minecraft:air actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=1 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=17 z=14 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=17 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=18 z=14 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=19 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=14 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=4 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=15 z=15 layer=0 expected=minecraft:water actual=minecraft:gravel root=large_underground_water_lake feature=UNDERGROUND_WATER_LAKES key=271a5f6265491a12c8f8a8c17c7a4387cae3088cefe077f1a5038771753c9901 adjacentPhysics=3 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=18 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+PHYSICAL_MISMATCH x=20 y=19 z=15 layer=0 expected=minecraft:gravel actual=minecraft:air root=com.dfsek.terra.addons.ore.ores.VanillaOre feature=GRAVEL_DEPOSITS key=3da01e04964afe288de35d9de71ac1f77cd0aa73eeadcd8f69998a80f118c7c6 adjacentPhysics=0 columnPhysics=2
+Physical WAL/LevelDB ChunkPos[x=1, z=0] cells=1639 layer0=1639 layer1=0 differences=20

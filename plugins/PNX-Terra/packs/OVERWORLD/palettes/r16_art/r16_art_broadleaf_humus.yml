@@ -1,0 +1,41 @@
+id: R16_ART_BROADLEAF_HUMUS
+type: PALETTE
+layers:
+- materials:
+  - minecraft:grass_block: 36
+  - minecraft:moss_block: 3
+  - minecraft:podzol: 1
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264796
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264797
+- materials:
+  - minecraft:dirt: 17
+  - minecraft:rooted_dirt: 5
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264798
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264799
+- materials:
+  - minecraft:stone: 1
+  layers: 1

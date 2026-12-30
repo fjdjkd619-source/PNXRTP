@@ -1,0 +1,43 @@
+id: R16_ART_CRYSTAL_GLACIAL
+type: PALETTE
+layers:
+- materials:
+  - minecraft:tuff: 18
+  - minecraft:calcite: 8
+  - minecraft:diorite: 3
+  - minecraft:amethyst_block: 1
+  layers: 2
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264614
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.075
+      salt: 264615
+- materials:
+  - minecraft:tuff: 8
+  - minecraft:stone: 6
+  - minecraft:calcite: 3
+  layers: 1
+  sampler:
+    dimensions: 2
+    type: DOMAIN_WARP
+    amplitude: 4
+    warp:
+      type: OPEN_SIMPLEX_2
+      frequency: 0.1
+      salt: 264616
+    sampler:
+      type: CELLULAR
+      return: CellValue
+      frequency: 0.045
+      salt: 264617
+- materials:
+  - minecraft:stone: 1
+  layers: 1

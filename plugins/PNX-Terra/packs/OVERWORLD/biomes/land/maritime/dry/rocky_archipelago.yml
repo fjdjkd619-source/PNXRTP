@@ -1,0 +1,37 @@
+id: ROCKY_ARCHIPELAGO
+type: BIOME
+extends:
+  - ENVIRONMENT_LAND_MARITIME_DRY
+  - EQ_BUTTES_ARCHIPELAGO
+  - CARVING_OCEAN
+  - BASE
+color: $biomes/colors.yml:ROCKY_ARCHIPELAGO
+
+vanilla: minecraft:stony_shore
+
+tags:
+  - LAND_CAVES
+  - USE_RIVER
+
+palette:
+  - BLOCK:minecraft:stone: $meta.yml:top-y
+  - GRAVEL: ${meta.yml:ocean-level} + 1
+  - << meta.yml:palette-bottom
+
+features:
+  preprocessors:
+    - COASTAL_WATER_POOLS
+  landforms:
+    - FANTASY_FLOATING_ISLANDS
+    - FANTASY_FLOATING_ISLANDS_SMALL
+    - FANTASY_FLOATING_ISLANDS_GIANT
+  structures:
+    - FANTASY_RUINED_WATCHTOWERS
+    - FANTASY_CASTLE_KEEPS
+    - FANTASY_ANCIENT_SANCTUARIES
+    - FANTASY_VILLAGES
+    - FANTASY_HOMESTEADS
+    - FANTASY_ANCIENT_CITIES
+    - FANTASY_LAKES
+    - FANTASY_WATER_BRIDGES
+    - FANTASY_CLIFF_SIGNALS

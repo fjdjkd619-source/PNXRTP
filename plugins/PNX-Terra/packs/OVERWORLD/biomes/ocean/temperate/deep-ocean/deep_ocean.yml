@@ -1,0 +1,8 @@
+id: DEEP_OCEAN
+type: BIOME
+extends:
+  - EQ_GLOBAL_OCEAN
+  - OCEAN
+color: $biomes/colors.yml:DEEP_OCEAN
+
+vanilla: minecraft:deep_ocean
