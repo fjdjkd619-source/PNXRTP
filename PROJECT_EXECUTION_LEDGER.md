@@ -1150,3 +1150,6 @@ Actual independent complete95 kit fresh with all3 packs, loopback, native alias 
 
 ### Stage143 — exact 117 native geometry, loot and registry
 Full native compiler/registry/geometry 117/117, 489 tables, 1475 independent probabilities, 60/60 provider witnesses; actual 12514439 ordered voxel writes and 543 actor intents. Disk admission refusal confirmed, retry after safe duplicate cleanup. No claim of natural placement or player/host.
+
+### Stage144 — actual strict fresh/cold expanded117, current exact 60 biomes
+5/5 durable295s from persistence phase,1365 anchors325410 placements, 6567 physical blocks exact, cold48s COMPLETE5 unchanged WAL and full terrain hashes. 60/60 actual provider and base-chunk generation (59 seed-chunks because one vertical biome pair). Separate 117 provisional kit produced; direct standalone launcher acceptance pending. Real player/host and natural/visual acceptance remain open.
