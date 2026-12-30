@@ -499,7 +499,7 @@
     {
       "profileId": "cloudbarley_pass",
       "sourcePath": "recovery-r16/art/flagship_cloudbarley_pass.py",
-      "gitBlobSha1": "6268df085b9e747b47136d621df2b1d0ad92e029",
+      "gitBlobSha1": "d965f1b861b83b880f42648c2f55dae4bac7325f",
       "featureRootId": "fantasy_cloudbarley_pass",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/cloudbarley_pass.v1.authoring.json",
@@ -508,14 +508,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=362",
-          "route_goals=16/16 walkable and reachable",
-          "dimensions=114x60x84; explicit_cells=112099; occupied_nonair=88872",
+          "route_goals=18/18 walkable and reachable",
+          "dimensions=114x60x84; explicit_cells=112514; occupied_nonair=89657",
           "occupied_bounds=[-58,-4,-46,55,55,37]",
-          "two exact repeated row SHA256 af93a3e5e08e394b2d80f61a39c11e275ba7f25caaca3a2a3acf2d928f2a1e29",
+          "two exact repeated row SHA256 db3894c6045207787648c093552333586b885f2f702b121903ce2466509c4749",
           "negative disconnected rejected",
-          "New real spiral-accessible upper mill room and furnishing, covered communal market gallery and timber balconies, additional irregular connected rocky spurs and alpine hostel deep eaves. Actual exterior/cut viewed."
+          "Real private upper lodging annex, weaver residential loft, newly inhabited main upper inn dining gallery and carved timber exterior bays.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -801,7 +803,7 @@
     {
       "profileId": "moonrift_cliff_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_moonrift_cliff_sanctuary.py",
-      "gitBlobSha1": "25d28ef14c93dfc0a5369c912a4c4d09417d1f00",
+      "gitBlobSha1": "4985a25fe3a73550e4b2187c438f0e8399020e63",
       "featureRootId": "fantasy_moonrift_cliff_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonrift_cliff_sanctuary.v1.authoring.json",
@@ -810,12 +812,17 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=77; zero side/bottom leaks",
+          "water_cells=77; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=178",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=71x82x74; explicit_cells=108361; occupied_nonair=92329",
-          "two exact repeated row SHA256 77159a57bed3eedaaafab52b8205de93a656a287d5c95259225348927e8b09e2",
-          "Negative disconnected and deliberate pool breach rejected. Existing Moonrift cliff, nave, upper chapel, pools and three original chest identities preserved; added an accessible upper hermitage study and private reading balcony."
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=71x82x74; explicit_cells=111205; occupied_nonair=94483",
+          "occupied_bounds=[-35,-14,-29,35,67,44]",
+          "two exact repeated row SHA256 3f7febc836adb2a6742d5cf9bf712c1519768df0dda59cb023aa1d51caa4d7b1",
+          "negative disconnected rejected",
+          "negative leaking water rejected",
+          "Additional west scripture archive at cliff ridge, connected high chapel reading balcony and stone facade niches, exact all 77 contained water positions.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -881,7 +888,7 @@
     {
       "profileId": "sunring_trials",
       "sourcePath": "recovery-r16/art/flagship_sunring_trials.py",
-      "gitBlobSha1": "28ad399672d43bf30a6177058ce2802583cc8a2c",
+      "gitBlobSha1": "f975121c483c4c4767f53b571051a0270abe4c98",
       "featureRootId": "fantasy_sunring_trials",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/sunring_trials.v1.authoring.json",
@@ -890,12 +897,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=350",
-          "route_goals=20/20 walkable and reachable",
-          "dimensions=75x56x76; explicit_cells=80150; occupied_nonair=71670",
-          "two exact repeated row SHA256 b62ae421d2bb798e2874863da4f26d5af92f0c49ede6090e20ca336fd91e9cef",
-          "Negative disconnected rejected. Two independently reachable north rotunda chambers: audience judges' archive and athletes' preparation room; old three chest identities retained. Exterior/section reviewed."
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=291",
+          "route_goals=24/24 walkable and reachable",
+          "dimensions=75x56x76; explicit_cells=81461; occupied_nonair=72684",
+          "occupied_bounds=[-37,-12,-39,37,43,36]",
+          "two exact repeated row SHA256 f9a878ae14d23eb57bc08b3f597163939670d649028cce0cd1d1325799f64393",
+          "negative disconnected rejected",
+          "Actual upper grandstand spectator level and separately occupied judges/athletes upper rotundas, support stair routes and physical audience furniture; original entrances retained.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
