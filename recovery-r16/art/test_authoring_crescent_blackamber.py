@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'silver_crescent_moon_palace':('silver_crescent_moon_palace',[83,58,72],85184,44904,9,0,'44c4babb252a31c0d8306dfdd1546975695878ff','cc239f0c55e4c44201abac5a5f16f8c32a1d4e73454fc2ac19d2df9fa93fc4ea'),
+    'silver_crescent_moon_palace':('silver_crescent_moon_palace',[83,58,75],93377,52682,13,0,'3aeeaff50a1a6e9a75265b903fffb2925ae29f27','2f8887190324cf03b4927c71f656fb28e745adb6938b6b1cf3670829d05e3d14'),
     'blackamber_cliff_mausoleum':('blackamber_cliff_mausoleum',[90,62,71],130285,92013,9,0,'b5da540500db117d2c5cd2a4b5577d4bdddaa0f6','7ad97c437b7970768ded105a9f569d0d17ad7e7e12f05f71e8f9dbf1365e5423'),
 }
 
