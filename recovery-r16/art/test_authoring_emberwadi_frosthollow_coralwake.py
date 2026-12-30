@@ -10,7 +10,7 @@ PALETTE.update({'red_sandstone':(173,104,57),'orange_stained_glass':(229,135,44)
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'emberwadi_cliff_city':('emberwadi_cliff_city',[132,67,81],149864,112392,21,149,'7bc154b2b8c7cf88a92cdb78774ed424a5441d18','6ed3089a3d1dcb1c98d92ead6d4e655641e2dc287523cb87e18fbc70cc6b3fb9'),
+    'emberwadi_cliff_city':('emberwadi_cliff_city',[132,67,81],149864,112447,22,149,'cb7ad4a65c305ab2a7486758f23354e92b0722b6','be7e5ea75089d3f79559fb57962ca9c8f1a133275d0d6033b64d412d488254bf'),
     'frosthollow_clan_hall':('frosthollow_clan_hall',[67,43,59],37749,29189,14,0,'c845ae0e46c29e4c0133becb0ed227bb4b92c143','9013cc45c0cb596cc1afc960e563c56b34156188faab0477892b38823c67b032'),
     'coralwake_tidal_archive':('coralwake_archive',[65,36,61],32564,26509,12,319,'2f519533c5dd9a746a95217c69c488424b94e680','39367cb7aa137e89b7a1ae0a52c8277775230a8416826bf0f8b766ed7e57874f'),
     'siltreed_canal_gateworks':('siltreed_gateworks',[75,43,82],58298,52807,18,832,'965e6587bd8a05c4f191eebccfeb6152f74d9bc8','20f7dc217bcd5ed60f8e44a3fbc10f0eeddf55fb75134c528b970ebd59939743'),
