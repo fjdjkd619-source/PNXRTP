@@ -1,0 +1,13 @@
+{
+  "verdict": "PASS",
+  "originalArchiveSHA256": "ab5278793fd51c4ca593aec990eff9cc6616f6e4d8736908cd705c90b8199c6f",
+  "originalMembers": 1974,
+  "changedOriginalFiles": [
+    "pnx.yml",
+    "server.properties"
+  ],
+  "addedReceipt": true,
+  "authAndAllowlistUnchanged": true,
+  "noServerStarted": true,
+  "testPort": 19432
+}

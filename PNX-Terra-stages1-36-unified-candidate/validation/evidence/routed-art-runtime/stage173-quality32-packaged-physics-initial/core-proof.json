@@ -1,0 +1,10 @@
+{
+  "untracedCore": "f3e5bb2aaa5bbd5564c6d82c7f76dfac24e5291b0695edfabe8729910ab30b1f",
+  "traceCore": "213309cdda0d339b6cefb75c13e2a2b8328b7d0283db39034680e38d38f60105",
+  "changedClasses": [
+    "org/powernukkitx/block/BlockFallable.class",
+    "org/powernukkitx/entity/item/EntityFallingBlock.class"
+  ],
+  "sourceInstrumentedTraceCore": "8bbbcca0013aa2c7f694432e44ddc455941f536faf6642dd3e331a2d7813c9c1",
+  "scope": "trace-only disposable diagnostic derivative, never shipped"
+}
