@@ -3143,7 +3143,7 @@
     {
       "profileId": "golden_scarab_tomb_city",
       "sourcePath": "recovery-r16/art/flagship_golden_scarab_tomb_city.py",
-      "gitBlobSha1": "793577a43dbf132a2a69bd99217b4bf506a0f588",
+      "gitBlobSha1": "7e901550373848b3e0e7bd8ab9d29a0aa29136de",
       "featureRootId": "fantasy_golden_scarab_tomb_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/golden_scarab_tomb_city.v1.authoring.json",
@@ -3152,14 +3152,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=146",
-          "route_goals=12/12 walkable and reachable",
-          "dimensions=93x73x79; explicit_cells=95046; occupied_nonair=76342",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=270",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=93x73x79; explicit_cells=100987; occupied_nonair=79593",
           "occupied_bounds=[-46,-21,-39,46,51,39]",
-          "two exact repeated row SHA256 7c3d9505325d3435717b755703ff60e40889c92ab0ebc6f16868a2d393079053",
+          "two exact repeated row SHA256 d6b9b3c0bf92c5fcad0b9e413d21202f4cd6dd1a43b1b04c1542b575c52d40a4",
           "negative disconnected rejected",
-          "Colossal enamel and gold scarab carapace with six articulated legs, eye inlays, solar disk, carved bands, exterior obelisks, two guild chambers, genuinely reachable observatory and two distinct subterranean burial levels. Exterior and section inspected."
+          "Distinct mortuary temple, open sunset garden and two separate deeply excavated chapels: four actual routes.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=azalea_leaves,moss_block; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3170,7 +3172,7 @@
     {
       "profileId": "amber_honeycomb_fortress",
       "sourcePath": "recovery-r16/art/flagship_amber_honeycomb_fortress.py",
-      "gitBlobSha1": "b89ae3c485b8ee01a81f23b45fab5662b3117e46",
+      "gitBlobSha1": "f41a114c8bab8208c8e266beeba221d946efa44f",
       "featureRootId": "fantasy_amber_honeycomb_fortress",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amber_honeycomb_fortress.v1.authoring.json",
@@ -3179,14 +3181,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=100",
-          "route_goals=14/14 walkable and reachable",
-          "dimensions=87x67x79; explicit_cells=121572; occupied_nonair=63548",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=117",
+          "route_goals=18/18 walkable and reachable",
+          "dimensions=87x67x79; explicit_cells=122143; occupied_nonair=65222",
           "occupied_bounds=[-43,-9,-39,43,57,39]",
-          "two exact repeated row SHA256 464728e7e4d1084248eac291f280898a422ed48f53f0e54a787ff318ee07dd8b",
+          "two exact repeated row SHA256 c75f3247e18646881e638d0ca13161d624419819b3a4d31157aaf2dd2ada4807",
           "negative disconnected rejected",
-          "Six interconnected inhabitable hexagon cells of differing sizes and heights with glazed amber central lantern, deep portal reliefs, functional workshops and all six accessible cells, elevated queen gallery and concealed archive. Exterior and section inspected."
+          "Three independent elevated hive professions and an additional connected upper bridge, varied facade relief and glazed tracery; original royal route retained.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=blue_stained_glass; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3529,7 +3533,7 @@
     {
       "profileId": "amethyst_rootshaft_mining_city",
       "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py",
-      "gitBlobSha1": "31921784d629b9f115dd38901682f7bc5976d7a9",
+      "gitBlobSha1": "54fb999f7d3a48f9abc4329e606141efb817c2e9",
       "featureRootId": "fantasy_amethyst_rootshaft_mining_city",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/amethyst_rootshaft_mining_city.v1.authoring.json",
@@ -3538,14 +3542,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=134",
-          "route_goals=17/17 walkable and reachable",
-          "dimensions=97x79x85; explicit_cells=117830; occupied_nonair=84384",
+          "route_goals=20/20 walkable and reachable",
+          "dimensions=97x79x85; explicit_cells=125695; occupied_nonair=88755",
           "occupied_bounds=[-48,-32,-42,48,46,42]",
-          "two exact repeated row SHA256 a8d0c61339bb8bf6e4b01bf38e826f353021a2a35c100d40f8804114170908c7",
+          "two exact repeated row SHA256 6fecec3ba257b6c2b097d8d13a1d835b79d9930ea4a41e1ca81fc3c8e71e05cf",
           "negative disconnected rejected",
-          "Asymmetric crystal-bearing mountain spires, two inhabited ore/crystal guild quarters, upper survey deck, three independently traversable underground levels with branching mining quarters and assay rooms, actual open 2-by-2 shaft of 124 continuous air cells with separate guarded gallery overlooks, hidden third level heart archive. Excavation lab only. Exterior and section inspected. Exact published-source drift corrected and rerun twice."
+          "Excavated west residential lane, east assay exchange, lower geode research shrine and carved crystalline exterior trim; three existing strata and shaft preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
