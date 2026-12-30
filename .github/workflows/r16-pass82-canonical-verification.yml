@@ -1,0 +1,65 @@
+name: Exact pass82 canonicalization and finite bounds proposals
+on:
+  push:
+    branches: [work/r16-native-pass82-canonical-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pass82-native
+  cancel-in-progress: true
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18250920525
+          run-id: 52772500798
+          github-token: ${{ github.token }}
+          path: raw82
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18247750599
+          run-id: 52763969851
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify raw source and exact finite canonical bounds proposals
+        run: |
+          set -euo pipefail
+          python -m pip install pyyaml==6.0.3 numpy==2.3.5
+          python - <<'PY2'
+          from pathlib import Path,PurePosixPath
+          import zipfile,hashlib,stat,json
+          raw=Path('raw82/Fantasy-R16-Pass82-RAW.zip')
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('raw-pack')
+          expected=json.loads(Path('raw82/pass82-source-paths.json').read_text())
+          got={p.relative_to('raw-pack').as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('raw-pack').rglob('*') if p.is_file()}
+          assert got==expected
+          PY2
+          P=candidate/PNX-Terra-stages1-36-unified-candidate
+          python "$P/validation/compose_canonical_material_alias_overlay.py" raw-pack raw82/raw-proof82 pack82 proof82 --archive Fantasy-R16-Pass82-CANONICAL.zip --expected-base-tree f793ec1b6b4e44af9376225a586a463d67b6dd8c96221a2193a55273226ea9f9
+          TREE="$(python -c 'import json;print(json.load(open("proof82/manifest.json"))["output_tree"])')"
+          python "$P/validation/generate-author-revision-pins.py" "$P/tools" previous/Fantasy-R16-Pass65-CANONICAL.zip Fantasy-R16-Pass82-CANONICAL.zip proof82/manifest.json pass82-pins.json --expected-prior-tree 293b53fbdc941c923f95e3d66be77c87cb801ebae6b4a5950b602a20de9e3bf6 --expected-candidate-tree "$TREE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-pass82-canonical-proposal
+          path: |
+            Fantasy-R16-Pass82-CANONICAL.zip
+            pass82-pins.json
+            proof82/
