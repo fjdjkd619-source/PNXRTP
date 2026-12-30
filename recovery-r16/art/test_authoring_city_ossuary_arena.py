@@ -11,7 +11,7 @@ PALETTE.update({'spruce_planks':(115,82,53),'stripped_spruce_log':(155,113,70),'
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'rimepass_cliff_town':('rimepass_cliff_town',[128,69,81],222169,182259,27,207,'0b82b49d9f759ae76bbb6bf40b1d69c47b070cf4','dcfc9c1a56cd4ff2152942543ad549d27a58256d197a6f6c4f17099931915d34'),
+    'rimepass_cliff_town':('rimepass_cliff_town',[128,69,81],222169,182167,28,207,'b4c38d29d2568e7d52efdb4bab9cdc188ed3675c','e515c6e44308ace0ed7af809d62e6220b7185aba4572588923ef4a061e0db4a0'),
     'wyrmjaw_ossuary':('wyrmjaw_ossuary',[65,66,60],68272,56914,15,18,'92122bff5fde0224678980ef36f03e9084f63de2','445e06638f91cefb787b0415aea1807bf783a118cd702cd0964833cd1685d245'),
     'sunring_trials':('sunring_trials',[75,56,76],80143,71628,18,0,'01a8b7afff11647031863d95c3eddb385e099758','b0b93a3b8bb5d4d478e1f55c4009cd8c1e6d2a668f567641d565794f8e738688'),
 }
