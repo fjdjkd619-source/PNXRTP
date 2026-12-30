@@ -107,6 +107,50 @@ def cobalt_octopus_archive():
     v.box(-1,16,8,1,16,10,CUT);v.box(-1,17,8,1,20,10,AIR)
     v.set(2,13,13,PRISM)
     v.goal('archive approach',0,1,26);v.goal('west coral charts',-20,1,1);v.goal('east tidal scribe',20,1,1);v.goal('upper crown archive',0,17,0);v.goal('secret submarine chart',0,-11,9);v.goal('abyssal ink treasury',0,-23,9)
+    # Crown learns two actual higher reading levels instead of a hollow sculpture.
+    v.disk(0,0,26,26,10,CUT);v.disk(0,0,27,34,9,AIR)
+    supported_stair(v,-7,7,-7,-5,16,26,3,CUT)
+    v.box(-8,26,-6,-6,26,-5,CUT);v.box(-8,27,-6,-6,29,-5,AIR)
+    v.disk(0,0,36,36,9,CUT);v.disk(0,0,37,42,8,AIR)
+    supported_stair(v,6,-5,6,7,26,36,3,CUT)
+    v.box(5,36,6,7,36,8,CUT);v.box(5,37,6,7,39,8,AIR)
+    for y in (27,37):
+        for x,z in ((-5,-5),(5,-5),(-5,4),(5,4)):
+            v.box(x-1,y,z-1,x+1,y,z+1,WOOD);v.set(x,y+1,z,LIGHT)
+            v.box(x+1,y,z-1,x+1,y+3,z+1,BOOK)
+        mosaic(v,0,0,y-1,3,PRISM,AMETHYST if y==37 else cyan)
+    v.goal('mantle navigators collection',0,27,2);v.goal('upper mantle celestial chart chamber',0,37,2)
+    # Two distinct chambers cut in the archive's existing below-world strata.
+    v.box(-36,-13,-6,-25,-1,12,deep);v.box(-34,-11,-4,-26,-2,10,AIR)
+    v.box(-34,-12,-4,-26,-12,10,CUT);v.box(-27,-11,2,-24,-8,5,AIR)
+    v.box(-27,-12,2,-24,-12,5,CUT)
+    for z in (-2,4,8):
+        pillar(v,-33,z,-11,-2,COLUMN,PRISM)
+        v.box(-33,-11,z-1,-31,-9,z+1,BOOK);v.set(-32,-8,z,LANTERN)
+        v.box(-29,-11,z-1,-28,-11,z+1,WOOD);v.set(-28,-10,z,LIGHT)
+    v.goal('western coral specimen chamber',-30,-11,3)
+    v.box(22,-25,6,33,-13,18,deep);v.box(23,-23,7,31,-14,17,AIR)
+    v.box(23,-24,7,31,-24,17,CUT)
+    v.box(20,-23,10,25,-20,13,AIR);v.box(20,-24,10,25,-24,13,CUT)
+    for z in (8,13,16):
+        pillar(v,30,z,-23,-14,COLUMN,AMETHYST)
+        v.box(28,-23,z-1,29,-21,z+1,BOOK);v.set(29,-20,z,LIGHT)
+    v.box(25,-23,8,26,-23,10,WOOD);v.set(26,-22,9,LANTERN)
+    v.goal('eastern abyssal pigment conservatory',27,-23,12)
+    # Mantle relief panels contrast the round shell with upward carved ribs.
+    for i in range(8):
+        a=i*math.pi/4
+        for y in (25,33,40):
+            r=max(3,round(14*math.sqrt(max(.035,1-((y-28)/21)**2))))
+            x=round(r*math.cos(a));z=round(r*math.sin(a))
+            v.box(x-2,y,z-2,x+2,y+1,z+2,PRISM)
+            v.box(x-1,y+2,z-1,x+1,y+3,z+1,shell)
+            v.set(x,y+4,z,GOLD)
+    # Connect the two new upper stair landings without overwriting the final treads.
+    v.box(5,26,-6,9,26,-4,CUT);v.box(5,27,-6,9,29,-4,AIR)
+    supported_stair(v,6,-5,6,7,26,36,3,CUT)
+    v.box(4,36,7,7,36,8,CUT);v.box(4,37,7,7,39,8,AIR)
+    v.box(6,30,-6,6,30,-5,AIR)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
