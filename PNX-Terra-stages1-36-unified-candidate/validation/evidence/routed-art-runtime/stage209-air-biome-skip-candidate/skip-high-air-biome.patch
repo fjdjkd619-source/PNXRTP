@@ -1,0 +1,68 @@
+--- a/common/addons/chunk-generator-noise-3d/src/main/java/com/dfsek/terra/addons/chunkgenerator/generation/NoiseChunkGenerator3D.java
++++ b/common/addons/chunk-generator-noise-3d/src/main/java/com/dfsek/terra/addons/chunkgenerator/generation/NoiseChunkGenerator3D.java
+@@ -94,6 +94,11 @@
+         Sampler3D sampler = samplerCache.getChunk(chunkX, chunkZ, world, biomeProvider);
+ 
+         long seed = world.getSeed();
++        // BiomeProvider.getBiomes() is required to contain every possible output.
++        // Recompute the conservative maximum locally for this generation call;
++        // never retain across pack/world changes. Unknown palette data leaves
++        // the original per-voxel path in place.
++        int maxSea = maximumSeaLevel(biomeProvider);
+ 
+         LazilyEvaluatedInterpolator carver = new LazilyEvaluatedInterpolator(biomeProvider,
+             chunkX,
+@@ -113,6 +118,18 @@
+                 BlockState data;
+                 Column<Biome> biomeColumn = biomeProvider.getColumn(cx, cz, world);
+                 for(int y = world.getMaxHeight() - 1; y >= world.getMinHeight(); y--) {
++                    // Above every biome's possible sea level, a non-positive
++                    // density cannot place terrain or water regardless of
++                    // extrusions/palette. Preserve palette depth reset.
++                    boolean sampled = y > maxSea;
++                    double density = 0;
++                    if(sampled) {
++                        density = sampler.sample(x, y, z);
++                        if(!(density > 0)) {
++                            paletteLevel = 0;
++                            continue;
++                        }
++                    }
+                     Biome biome = biomeColumn.get(y);
+ 
+                     BiomePaletteInfo paletteInfo = biome.getContext().get(paletteInfoPropertyKey);
+@@ -120,7 +137,7 @@
+                     int sea = paletteInfo.seaLevel();
+                     Palette seaPalette = paletteInfo.ocean();
+ 
+-                    if(sampler.sample(x, y, z) > 0) {
++                    if((sampled ? density : sampler.sample(x, y, z)) > 0) {
+                         if(carver.sample(x, y, z) <= 0) {
+                             data = paletteAt(x, y, z, sampler, paletteInfo, paletteLevel)
+                                 .get(paletteLevel, cx, y, cz, seed);
+@@ -143,6 +160,25 @@
+         platform.getProfiler().pop("chunk_base_3d");
+     }
+ 
++    private int maximumSeaLevel(BiomeProvider provider) {
++        int max = Integer.MIN_VALUE;
++        boolean any = false;
++        for(Biome biome : provider.getBiomes()) {
++            BiomePaletteInfo info;
++            try {
++                info = biome.getContext().get(paletteInfoPropertyKey);
++            } catch(IndexOutOfBoundsException missingProperty) {
++                // Older/custom contexts may not expose every property slot.
++                // Keep the original algorithm for such providers.
++                return Integer.MAX_VALUE;
++            }
++            if(info == null) return Integer.MAX_VALUE;
++            max = Math.max(max, info.seaLevel());
++            any = true;
++        }
++        return any ? max : Integer.MAX_VALUE;
++    }
++
+     @Override
+     public BlockState getBlock(WorldProperties world, int x, int y, int z, BiomeProvider biomeProvider) {
+         Biome biome = biomeProvider.getBiome(x, y, z, world.getSeed());
