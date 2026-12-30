@@ -12,7 +12,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'pearlbreak_shipyard':([79,55,78],85424,65232,14,'577bbc47b6d05d844d4c71dfa0ecc6b169296ba1'),
-    'deepglass_mine_exchange':([79,77,78],208775,80415,13,'2630bd0c899ac261db581a8d22ebda4fa4fa84fa'),
+    'deepglass_mine_exchange':([79,77,78],209313,82410,16,'7e3a1c64dc5b5acabf7b92e203443f03b921b88a'),
     'cloudbarley_pass':([114,60,84],112099,88872,16,'6268df085b9e747b47136d621df2b1d0ad92e029'),
 }
 def generate(key,module):
@@ -25,6 +25,7 @@ def generate(key,module):
     for p in module.CHESTS:assert v.names[v.at(*p)]=='chest'
     rows=''.join(f'{x}\t{y}\t{z}\t{m}\n' for x,y,z,m in sorted(v.entries()))
     r.update(routes=routes,clearance=clear,rows_sha256=hashlib.sha256(rows.encode()).hexdigest())
+    if key=='deepglass_mine_exchange':assert r['rows_sha256']=='d20ef87c910444979f4f8b376d52341a4c3d9bf583e4004e6eb211ae9ce68105'
     return v,rows,r
 
 def main(output=None):
