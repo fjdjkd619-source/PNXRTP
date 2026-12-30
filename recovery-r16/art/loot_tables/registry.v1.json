@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 125,
-  "expectedChestCount": 527,
-  "expectedEntryCount": 1589,
+  "expectedFileCount": 127,
+  "expectedChestCount": 535,
+  "expectedEntryCount": 1613,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1006,6 +1006,22 @@
       "tableCount": 5,
       "entryCount": 15,
       "sourcePath": "recovery-r16/art/flagship_obsidian_scorpion_bastion.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/sunstone_kiln_district.v1.authoring.json",
+      "structureId": "fantasy_sunstone_kiln_district",
+      "name": "Sunstone Kiln District",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_sunstone_kiln_district.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/cloudseed_arboreal_repository.v1.authoring.json",
+      "structureId": "fantasy_cloudseed_arboreal_repository",
+      "name": "Cloudseed Arboreal Repository",
+      "tableCount": 4,
+      "entryCount": 12,
+      "sourcePath": "recovery-r16/art/flagship_cloudseed_arboreal_repository.py"
     }
   ]
 }
