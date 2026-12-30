@@ -1345,7 +1345,7 @@
     {
       "profileId": "safflower_court",
       "sourcePath": "recovery-r16/art/flagship_safflower_court.py",
-      "gitBlobSha1": "578147fd1b8f92b4a998377714f90eb85eb975d2",
+      "gitBlobSha1": "1145cc2915563e456d568cf6a81c4d8387de99c9",
       "featureRootId": "fantasy_safflower_court",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/safflower_court.v1.authoring.json",
@@ -1356,11 +1356,10 @@
           "connected_components_6=1",
           "water_cells=60; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=694",
-          "route_goals=24/24 walkable and reachable",
-          "dimensions=117x53x101; explicit_cells=147218; occupied_nonair=126431",
-          "two exact repeated row SHA256 016fdb5d9bdda0503e6995ff16d50e14f9bc2f81649cc78c52a0f2bb9da0fe4a",
-          "negative disconnected rejected; water breach control applicable only on Safflower",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged"
+          "route_goals=25/25 walkable and reachable",
+          "dimensions=117x53x101; explicit_cells=147218; occupied_nonair=126016",
+          "two exact repeated row SHA256 ab829892a618391fc02ab5d3dc96ec4fc13b9806f695ef41fe348fa1960b61d1",
+          "Negative disconnected and water breach rejected. New actual reachable western artisan upper ledger loft, supported independent stair, furniture; original four chest identities unchanged; 60 water cells retained. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3425,6 +3424,60 @@
           "two exact repeated row SHA256 186a5fea446eff848c0832504bf84c03ae582181043aad6c251ab4eaa09d6269",
           "negative disconnected rejected",
           "Colossal static carved gear gate, distinct two-faced radial reliefs and layered axle, two accessible gear archives and workshops, an elevated inspections gallery, three independently reachable underground chambers with graded stairs and hidden third treasury. Mechanical sculpture only, no functioning contraption claim. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "pearlescent_tide_shell_theatre",
+      "sourcePath": "recovery-r16/art/flagship_pearlescent_tide_shell_theatre.py",
+      "gitBlobSha1": "66afb5c0662c4f56798ae8c2c2c9913f0933c7cb",
+      "featureRootId": "fantasy_pearlescent_tide_shell_theatre",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/pearlescent_tide_shell_theatre.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=114",
+          "route_goals=10/10 walkable and reachable",
+          "dimensions=59x38x38; explicit_cells=13042; occupied_nonair=7650",
+          "occupied_bounds=[-29,0,-15,29,37,22]",
+          "two exact repeated row SHA256 b68a861f8185fd61575f4c0568bdc7963ef66b484986ee0b686f2b0a8f5eede1",
+          "negative disconnected rejected",
+          "Monumental open pearlescent shell theatre with sculpted radial ribs and inset sea-glass and gold accents, curved audience terraces, two accessible prop/patron halls, actual raised rehearsal loft and stage archive. Sparse dry PEARLESCENT_DESERT candidate: 162 direct bearing cells y=-1, 1316 shell coordinates, 15419 exact read union, no terrain slab and every write y>=0. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "amethyst_rootshaft_mining_city",
+      "sourcePath": "recovery-r16/art/flagship_amethyst_rootshaft_mining_city.py",
+      "gitBlobSha1": "ee1a49a320a96f7b5d109e4469f70d95cb5f400e",
+      "featureRootId": "fantasy_amethyst_rootshaft_mining_city",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/amethyst_rootshaft_mining_city.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=134",
+          "route_goals=14/14 walkable and reachable",
+          "dimensions=97x79x85; explicit_cells=117730; occupied_nonair=84240",
+          "occupied_bounds=[-48,-32,-42,48,46,42]",
+          "two exact repeated row SHA256 424359bc35cf15604acab1df2ff27bea7ffeafdde4d8cfc12d0a5cf8e5500ab2",
+          "negative disconnected rejected",
+          "Asymmetric crystal-bearing mountain spires, two inhabited ore/crystal guild quarters, upper survey deck, three independently traversable underground levels with branching mining quarters and assay rooms, actual open 2-by-2 shaft of 124 continuous air cells with separate guarded gallery overlooks, hidden third level heart archive. Excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
