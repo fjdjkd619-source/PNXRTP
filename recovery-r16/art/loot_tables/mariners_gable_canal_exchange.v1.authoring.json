@@ -1,0 +1,630 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_mariners_gable_canal_exchange",
+    "name": "Mariner's Gable Canal Exchange",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "mariners_gable_canal_exchange:spice",
+      "version": 1,
+      "chest": {
+        "name": "Gable spice factor",
+        "pos": [
+          -19,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-spice-emerald",
+          "item": "minecraft:emerald",
+          "slot": 4,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-spice-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-spice-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Spice Ledger",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:spice:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-spice-emerald",
+            "Slot": 4,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-spice-gold_ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-spice-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Spice Ledger"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mariners_gable_canal_exchange:shipwright",
+      "version": 1,
+      "chest": {
+        "name": "Gable shipwright factor",
+        "pos": [
+          19,
+          1,
+          -17
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-shipwright-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-shipwright-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 8000,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-shipwright-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Shipwright Charter",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:shipwright:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-shipwright-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-shipwright-iron_ingot",
+            "Slot": 13,
+            "Chance": 8000,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-shipwright-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Shipwright Charter"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mariners_gable_canal_exchange:cloth",
+      "version": 1,
+      "chest": {
+        "name": "Gable cloth factor",
+        "pos": [
+          -19,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-cloth-string",
+          "item": "minecraft:string",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-cloth-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-cloth-emerald",
+          "item": "minecraft:emerald",
+          "slot": 22,
+          "chance": 4000,
+          "count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:cloth:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-cloth-string",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:string",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-cloth-gold_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-cloth-emerald",
+            "Slot": 22,
+            "Chance": 4000,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mariners_gable_canal_exchange:tavern",
+      "version": 1,
+      "chest": {
+        "name": "Gable tavern factor",
+        "pos": [
+          19,
+          1,
+          16
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-tavern-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-tavern-honey_bottle",
+          "item": "minecraft:honey_bottle",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-tavern-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Sea Inn Charter",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:tavern:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-tavern-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-tavern-honey_bottle",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:honey_bottle",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-tavern-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Sea Inn Charter"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mariners_gable_canal_exchange:council",
+      "version": 1,
+      "chest": {
+        "name": "Gable council register",
+        "pos": [
+          0,
+          13,
+          -24
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-council-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-council-book",
+          "item": "minecraft:book",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-council-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "City Council Register",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:council:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-council-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-council-book",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:book",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-council-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "City Council Register"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mariners_gable_canal_exchange:charter",
+      "version": 1,
+      "chest": {
+        "name": "Gable hidden trade charter",
+        "pos": [
+          0,
+          -7,
+          22
+        ]
+      },
+      "entries": [
+        {
+          "id": "mariners_gable_canal_exchange-charter-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-charter-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "mariners_gable_canal_exchange-charter-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Lost Maritime Charter",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "mariners_gable_canal_exchange:charter:v1",
+        "Entries": [
+          {
+            "Id": "mariners_gable_canal_exchange-charter-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-charter-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "mariners_gable_canal_exchange-charter-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Lost Maritime Charter"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
