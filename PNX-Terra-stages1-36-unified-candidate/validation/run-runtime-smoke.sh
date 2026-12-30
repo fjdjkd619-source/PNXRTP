@@ -82,7 +82,7 @@ done
   echo "Post-receipt observation must be 0..60 seconds" >&2; exit 2;
 }
 if [[ "$PRODUCTION_IMMUTABLE" == true ]]; then
-  [[ "$R16_INPUT_PROFILE" == routed-art && "$STABLE_TERRAIN" == false && "$BOUND_IMMUTABLE" == false && "$GROUPED_ANCHOR" == false && "$GROUPED_NATIVE" == false && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$VALIDATE_CONFIG_ONLY" == false && "$POST_RECEIPT_SETTLE" == 0 ]] || { echo "Explicit new-world immutable policy must use ordinary non-fixture backend" >&2;exit 2; }
+  [[ "$R16_INPUT_PROFILE" == routed-art && "$STABLE_TERRAIN" == false && "$BOUND_IMMUTABLE" == false && "$GROUPED_ANCHOR" == false && "$GROUPED_NATIVE" == false && "$DERIVED_BATCH_FIXTURE" == false && "$WET_TERRAIN" == false && "$VALIDATE_CONFIG_ONLY" == false ]] || { echo "Explicit new-world immutable policy must use ordinary non-fixture backend" >&2;exit 2; }
   case "${JDK_JAVA_OPTIONS:-} ${JAVA_TOOL_OPTIONS:-} ${_JAVA_OPTIONS:-}" in
     *boundImmutablePolicy*|*boundImmutableOptimized*|*stableAnchorTerrain*|*groupedNative*|*groupedAnchorPlacement*|*realEnvelope*|*captureGenerationIdentity*|*exactR16WriteReach*) echo "New-world policy refuses inherited fixture/backend flags" >&2;exit 2 ;;
   esac
@@ -124,7 +124,7 @@ if [[ "$NATIVE_DERIVED_ONLY" == true ]]; then
   esac
 fi
 if (( POST_RECEIPT_SETTLE > 0 )); then
-  [[ "$GROUPED_NATIVE" == true && "$R16_INPUT_PROFILE" == routed-art \
+  [[ ( "$GROUPED_NATIVE" == true || "$PRODUCTION_IMMUTABLE" == true ) && "$R16_INPUT_PROFILE" == routed-art \
      && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true* \
      && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.testOnly.verifyDurableProjection=true* \
      && "${JAVA_TOOL_OPTIONS:-}" == *-Dpnxterra.testOnly.traceNativeGravel=true* ]] || {
@@ -1373,7 +1373,7 @@ if [[ "$EXACT_R16" == true ]]; then
   read -r target_x target_z <<<"${centers[0]}"
   offline_dir="$OUTPUT_DIR/offline-verify"; mkdir -p "$offline_dir"
   javac -proc:none -J-XX:ActiveProcessorCount=1 -d "$offline_dir" -cp "$SERVER_JAR:$ADAPTER_JAR" "$ROOT/validation/VerifySmokePersistence.java"
-  java -Xmx1800m -XX:ActiveProcessorCount=1 "-Djava.io.tmpdir=$offline_dir" -Dpnx.verify.physicalBlocks=true -Dpnx.verify.legacyWithoutProjection=false \
+  java -Xmx1800m -XX:ActiveProcessorCount=1 "-Djava.io.tmpdir=$offline_dir" -Dpnx.verify.physicalBlocks=true -Dpnx.verify.verbosePhysicalFailures=true -Dpnx.verify.legacyWithoutProjection=false \
     -cp "$offline_dir:$SERVER_JAR:$ADAPTER_JAR" org.powernukkitx.terra.crosschunk.journal.VerifySmokePersistence \
     "${wals[0]}" "${world_keys[0]}" "$target_x" "$target_z" "${reaches[0]}" "$WORK/worlds/world/db" > "$OUTPUT_DIR/offline-persistence.txt"
   grep -Fxq 'PASS 5/5 complete LevelDB targets and matching WAL projection acknowledgements' "$OUTPUT_DIR/offline-persistence.txt" || {

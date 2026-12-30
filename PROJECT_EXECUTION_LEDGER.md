@@ -1174,3 +1174,6 @@ Ordinary exact117 cold completed 5/5 141.63s with exact raw and WAL; same ordina
 
 ## 2026-12-30 — Stage151
 Actual new-world immutable per-root 0/5 at420s; 1149 anchors, child0, valid partial WAL. Reuse bounded grouped anchor stage only via new verified receipt, no diagnostic JVM flag, correct durable drain and retry. Real killed child32 durable/1 staged then exact prefix, 34 recovered; five existing contracts pass. Actual fresh grouped117 opened and native equality, full fresh/cold/repeat pending. Exact author145 registry independent confirmed. No Nexuz/real client or final artistic acceptance.
+
+## 2026-12-30 — Stage152
+Actual ordinary bound immutable grouped five durable283s, all1365 source histories and21 projections/5 ACKs exact to marked immutable reference; five prephysics digests exact, no old magma/tuff drift. Strict raw RED20 east after native physics; trace-only repeat running, no waiver. New exact retained-view bound harness prepared; source staging omission fixed Stage151b. Independent author147 confirmed.

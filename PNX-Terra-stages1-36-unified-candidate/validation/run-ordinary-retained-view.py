@@ -41,12 +41,15 @@ def main():
  ap.add_argument('--port',required=True,type=int);ap.add_argument('--test-only-heap-admission',action='store_true')
  ap.add_argument("--diagnostic-native-priority-centers",action="store_true",help="exact fixture-only Core; pass two read-only ViewSource score centers, not player objects or packets")
  ap.add_argument("--author117-rebuildable",action="store_true",help="exact current normal unmarked full-reach117 candidate; no synthetic centers, native backend or immutable flags")
+ ap.add_argument("--author117-immutable-bound",action="store_true",help="exact new-world immutable-base-v1 ordinary grouped backend, no synthetic centers or headless requests")
  ap.add_argument("--diagnostic-closure-order",action="store_true",help="isolated score-only source/lighting closure preference with oldest-first fairness")
  ap.add_argument('--request-priority-mode',choices=['off','control','active'],default='off',help='exact candidate artifacts; control/active both use immutable fresh reads and neither fabricates priority centers')
  ap.add_argument('--reverse-visible-order',action='store_true',help='reverse ordinary request order, keeping the native two view sets unchanged')
  ap.add_argument("--observe-after-deadline",type=int,default=0,help="diagnostic extra seconds; late readiness always fails the strict 420s verdict")
  a=ap.parse_args();
- if a.author117_rebuildable and (a.request_priority_mode!='off' or a.diagnostic_native_priority_centers or a.diagnostic_closure_order or a.reverse_visible_order or not a.test_only_heap_admission):raise ValueError("full reach ordinary117 test requires only explicit cloud heap admission and no other diagnostic modes")
+ if a.author117_rebuildable and a.author117_immutable_bound:raise ValueError('select one full reach policy')
+ full_author=a.author117_rebuildable or a.author117_immutable_bound
+ if full_author and (a.request_priority_mode!='off' or a.diagnostic_native_priority_centers or a.diagnostic_closure_order or a.reverse_visible_order or not a.test_only_heap_admission):raise ValueError("full reach ordinary117 test requires only explicit cloud heap admission and no other diagnostic modes")
  if a.request_priority_mode!='off' and (a.diagnostic_closure_order or a.diagnostic_native_priority_centers) or a.reverse_visible_order and a.request_priority_mode=='off':raise ValueError('real request mode excludes synthetic centers')
  if not 0<=a.observe_after_deadline<=600 or (a.diagnostic_closure_order and not a.diagnostic_native_priority_centers):raise ValueError("invalid bounded observation/scoring")
  a.core=a.core.resolve();a.adapter=a.adapter.resolve();a.pack=a.pack.resolve();d=a.out.resolve();d.mkdir(exist_ok=False,parents=True)
@@ -55,9 +58,10 @@ def main():
  wanted_adapter='fd9b5ecacf97a376e776ce0fb199d5c35fb40c9bb98c379201186919fc72c7bf'
  if a.request_priority_mode!='off':wanted_core='bd415aab4eb68e1dba250155236fa0a9d1be429a8257a175de520e894319496d';wanted_adapter='273a266df31d0b1af628b015ce5eb0f982e41289154617c8f4e9bfbc2813ee7f'
  if a.author117_rebuildable:wanted_core='0e190366832290b73efdd8c4c16c4fcdda6c062e19ef30106a30788d4d2eeebd';wanted_adapter='f1092a016e877184aab9644f6d3716267f0e6e4253373f9fc7b28343043898e5'
+ if a.author117_immutable_bound:wanted_core='d1825fcd43caec68da618cbff020eb790287b89b3bfb9af339aacc42ae610256';wanted_adapter='de42ab2c40ac7c801a88786c74d3a57c2a22697f02b2ffdf987bd34152cfa216'
  if sha(a.core)!=wanted_core or sha(a.adapter)!=wanted_adapter:raise ValueError('unsupported engine/adapter fingerprints')
  if any(os.environ.get(k,'') for k in ('JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS')):raise ValueError('refuse inherited JVM flags for this witness')
- subprocess.run([sys.executable,H/'validate-exact-r16-input.py',a.pack,'--adapter',a.adapter]+(['--routed-art'] if a.author117_rebuildable else []),check=True)
+ subprocess.run([sys.executable,H/'validate-exact-r16-input.py',a.pack,'--adapter',a.adapter]+(['--routed-art'] if full_author else []),check=True)
  subprocess.run([sys.executable,H/'verify-pinned-addon-bundle.py',a.adapter],check=True)
  w=d/'world-fixture';w.mkdir();(w/'.pnxterra-ordinary-view-fixture').write_text('private-ordinary-view-v1\n'+str(w.resolve())+'\n')
  plugin=w/'plugins';plugin.mkdir();shutil.copyfile(a.adapter,plugin/'PNX-Terra-1.0.0.jar');shutil.copytree(a.pack,plugin/'PNX-Terra/packs/OVERWORLD')
@@ -69,7 +73,7 @@ def main():
  (cl/'plugin.yml').write_text('name: OrdinaryRetainedViewProbe\nversion: "1.0.0"\nmain: org.powernukkitx.terra.validation.OrdinaryRetainedViewProbe\napi: 3.0.0\nload: POSTWORLD\ndepend: [PNX-Terra]\n')
  subprocess.run(['jar','cf',plugin/'OrdinaryRetainedViewProbe.jar','-C',cl,'.'],check=True)
  args=['java','-Xms512m','-Xmx2560m','-XX:+UseG1GC','-XX:ActiveProcessorCount=3','-Djava.awt.headless=true']
- if not a.author117_rebuildable:args+=['-Dpnxterra.testOnly.exactR16WriteReach=true']
+ if not full_author:args+=['-Dpnxterra.testOnly.exactR16WriteReach=true']
  if a.request_priority_mode!='off':
   # This is created on a new directory only. Never enable the separate headless neighbor trigger.
   (w/'.pnxterra-fresh-world-diagnostic').write_text('pnxterra-fresh-test-v1\n'+str(w.resolve())+'\n');args+=['-Dpnxterra.testOnly.stableAnchorTerrain=true','-Dpnxterra.testOnly.ordinaryStableView=true']
@@ -79,7 +83,15 @@ def main():
  if a.diagnostic_closure_order:args+=['-Dpnxterra.testOnly.ordinaryViewClosureOrder=true']
  if a.diagnostic_native_priority_centers:args+=['-Dpnxterra.testOnly.ordinaryViewPriority=true']
  if a.test_only_heap_admission:args+=['-Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true']
- args+=['-jar',str(a.core)]
+ realcore=a.core
+ if a.author117_immutable_bound:
+  (w/'engine').mkdir();realcore=w/'engine/powernukkitx.jar';shutil.copyfile(a.core,realcore)
+  (plugin/'OrdinaryRetainedViewProbe').mkdir()
+  config=w/'worlds/world/config.json';j=json.loads(config.read_text());j['generators']['0']['preset']['generation-policy']='immutable-base-v1';config.write_text(json.dumps(j,indent=2)+'\n')
+  subprocess.run([sys.executable,H/'prepare-bound-fixture-addons.py',plugin/'PNX-Terra-1.0.0.jar',plugin/'PNX-Terra'],check=True)
+  with (d/'new-world-provision.txt').open('w') as f:subprocess.run(['java','-cp',str(realcore)+os.pathsep+str(plugin/'PNX-Terra-1.0.0.jar'),'org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld','new-world-immutable-base-v1',w,'20261227'],stdout=f,check=True)
+  args+=['-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.testOnly.verifyImmutableBaseNative=true']
+ args+=['-jar',str(realcore)]
  start=time.monotonic();log=d/'server.log';seen=[];status='server exited without verdict';explicit=False;pos=0;peak=0;last=0;stop='none'
  with log.open('wb') as f:
   proc=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=f,stderr=subprocess.STDOUT,cwd=w)
@@ -111,7 +123,7 @@ def main():
  raw=log.read_text(errors='replace');closedVerdict=verify_closed_log(raw,a.port)
  if explicit or closedVerdict not in ('missing or repeated ordinary view verdict','missing or repeated ordinary view start'):status=closedVerdict
  reach={int(v) for v in re.findall(r'ConfigPack ready: id=overworld generationStages=13 dependencyReach=(\d+)',raw)}
- if reach!=({256} if a.author117_rebuildable else {80}):status='wrong exact physical-source radius '+str(reach)
+ if reach!=({256} if full_author else {80}):status='wrong exact physical-source radius '+str(reach)
  if raw.count('TEST-ONLY NORMAL VIEW PRIORITY two synthetic scoring centers')!=int(a.diagnostic_native_priority_centers):status='synthetic view-priority source activation mismatch'
  if raw.count('TEST-ONLY NORMAL VIEW CLOSURE ORDER known radius')!=int(a.diagnostic_closure_order):status='synthetic closure order activation mismatch'
  if a.request_priority_mode!='off':
@@ -120,7 +132,10 @@ def main():
   if raw.count('ORDINARY_HINT_LIFECYCLE_PASS physicalOnlyNoHint=true twoHolders=true movedOldRetired=true newRetained=true finalReleased=true noForcedComplete=true')!=int(a.request_priority_mode=='active'):status='ordinary movement/release not verified'
   detached={(int(x),int(z),int(n)) for x,z,n in re.findall(r'Fresh detached base matches native chunk=\((-?\d+), (-?\d+)\) cellsAndLayers=(\d+)',raw)}
   if detached!={(0,0,196608),(0,-1,196608),(-1,0,196608)}:status='missing actual stable terrain equality witnesses'
+ if a.author117_immutable_bound:
+  if raw.count('IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|20261227|dimension=0')!=1:status='missing actual version-bound ordinary runtime open'
+  if not all(f'Fresh detached base matches native chunk=({x}, {z}) cellsAndLayers=196608' in raw for x,z in [(0,0),(-1,0),(0,-1)]):status='missing actual version-bound native terrain equality witnesses'
  samples=[l for l in seen if l.startswith('ORDINARY_VIEW_PROGRESS ')]
- out={'scope':'real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result','verdict':status,'worldSeed':20261227,'startedFresh':True,'headlessTargetsTriggered':'Runtime smoke requesting target neighborhood' in raw,'closedLogVerdict':closedVerdict,'closureOrderingTestOnly':a.diagnostic_closure_order,'ordinaryNativeRequestPriorityMode':a.request_priority_mode,'immutableReadsEnabled':a.request_priority_mode!='off','reversedOrdinaryRequestOrder':a.reverse_visible_order,'extraObservationSeconds':a.observe_after_deadline,'strictDeadlineSeconds':420,'targetVerified':False,'prioritySource':('native requestView coordinate hints only; no synthetic centers' if a.request_priority_mode=='active' else ('two synthetic native ViewSource scoring inputs; not Player/session' if a.diagnostic_native_priority_centers else 'no player ViewSource; neutral FIFO among equal scores')),'allowHeapOnlyDiagnostic':a.test_only_heap_admission,'sourceReach':sorted(reach),'ordinary117Rebuildable':a.author117_rebuildable,'childExit':proc.returncode,'stop':stop,'processVmHWMKiB':peak,'elapsedSeconds':round(time.monotonic()-start,1),'start':[l for l in seen if l.startswith('ORDINARY_VIEW_START ')],'firstAndLastProgress':samples[:1]+samples[-1:],'terminal':[l for l in seen if not l.startswith(('ORDINARY_VIEW_START ','ORDINARY_VIEW_PROGRESS '))],'coreSHA256':sha(a.core),'adapterSHA256':sha(a.adapter),'probeSHA256':sha(plugin/'OrdinaryRetainedViewProbe.jar')}
+ out={'scope':'real Level physical view hooks and normal async/lighting methods; no actual Bedrock sessions, network packets, client auth, client visuals or Player.isInitialSpawnReady result','verdict':status,'worldSeed':20261227,'startedFresh':True,'headlessTargetsTriggered':'Runtime smoke requesting target neighborhood' in raw,'closedLogVerdict':closedVerdict,'closureOrderingTestOnly':a.diagnostic_closure_order,'ordinaryNativeRequestPriorityMode':a.request_priority_mode,'immutableReadsEnabled':a.request_priority_mode!='off' or a.author117_immutable_bound,'reversedOrdinaryRequestOrder':a.reverse_visible_order,'extraObservationSeconds':a.observe_after_deadline,'strictDeadlineSeconds':420,'targetVerified':False,'prioritySource':('native requestView coordinate hints only; no synthetic centers' if a.request_priority_mode=='active' else ('two synthetic native ViewSource scoring inputs; not Player/session' if a.diagnostic_native_priority_centers else 'no player ViewSource; neutral FIFO among equal scores')),'allowHeapOnlyDiagnostic':a.test_only_heap_admission,'sourceReach':sorted(reach),'ordinary117Rebuildable':a.author117_rebuildable,'ordinary117ImmutableBound':a.author117_immutable_bound,'childExit':proc.returncode,'stop':stop,'processVmHWMKiB':peak,'elapsedSeconds':round(time.monotonic()-start,1),'start':[l for l in seen if l.startswith('ORDINARY_VIEW_START ')],'firstAndLastProgress':samples[:1]+samples[-1:],'terminal':[l for l in seen if not l.startswith(('ORDINARY_VIEW_START ','ORDINARY_VIEW_PROGRESS '))],'coreSHA256':sha(a.core),'adapterSHA256':sha(a.adapter),'probeSHA256':sha(plugin/'OrdinaryRetainedViewProbe.jar')}
  (d/'ordinary-view.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2));sys.exit(0 if status=='ORDINARY_VIEW_PASS' and proc.returncode==0 and stop=='console stop' else 1)
 if __name__=='__main__':main()

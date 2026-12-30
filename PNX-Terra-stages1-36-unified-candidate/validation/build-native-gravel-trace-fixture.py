@@ -28,9 +28,14 @@ def main():
     for key in ("core", "source", "jdk", "output"):
         p.add_argument("--"+key, required=True,type=Path)
     p.add_argument("--stage70",action="store_true",help="exact newer clean Stage70 Core, same two pinned source bytes")
+    p.add_argument("--stage142",action="store_true",help="exact clean Stage142 Core, same two pinned source bytes")
     a=p.parse_args(); core,source,jdk,out=[getattr(a,k).resolve() for k in ("core","source","jdk","output")]
     require(not out.exists(), "existing output refused")
-    if a.stage70:
+    require(not (a.stage70 and a.stage142), "select one exact clean core pin")
+    if a.stage142:
+        require(sha(core)=="d1825fcd43caec68da618cbff020eb790287b89b3bfb9af339aacc42ae610256", "unexpected clean Stage142 binary")
+        require(subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip()==CORE_PIN,"unexpected Core pin")
+    elif a.stage70:
         require(sha(core)=="84867ac7440a250ae897dc9115df08aae9d377b6910eecced937587dee46ed6a", "unexpected Stage70 clean binary")
         require(subprocess.run(["git","-C",str(source),"merge-base","--is-ancestor","3bebe8d22ea9b460ca3026eef55c77cde86f46e8","HEAD"],check=False).returncode==0,"unexpected Stage70 source ancestry")
     else:
