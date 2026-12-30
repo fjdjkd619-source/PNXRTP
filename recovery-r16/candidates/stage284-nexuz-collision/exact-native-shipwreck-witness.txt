@@ -1,0 +1,26 @@
+> R16_SHIP_PLAN origin=12,0 y=-64 biome=45 beach=false size=9,21,28
+R16_SHIP_PLANNED_CHEST 196,-62,9
+R16_SHIP_PLANNED_CHEST 198,-60,24
+R16_SHIP_PLANNED_CHEST 197,-62,18
+R16_SHIP_CHEST_CREATED_AT_EXACT_WITNESS
+> R16_SHIP_ORIGIN_ANCHOR state=NEEDS_POPULATION biome=45 height=-64
+R16_COLLISION_AABB type=minecraft:shipwreck full=true bounds=BoundingBox[id=1, minX=192, minY=-64, minZ=16, maxX=200, maxY=-44, maxZ=27] hit=true
+R16_COLLISION_AABB type=minecraft:shipwreck full=false bounds=BoundingBox[id=2, minX=192, minY=-64, minZ=16, maxX=200, maxY=-44, maxZ=27] hit=true
+R16_SHIP_TRACE_DONE
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+NEXUZ_WINNING_ID_MATCH origin=199,-57,24 anchor=ChunkPos[x=12, z=1] feature=REDSTONE_ORE_UNIFORM root=com.dfsek.terra.addons.ore.ores.VanillaOre id=19520861862ac26624733f7eb66aaa678c649c5b7aa0f8861cd2136f3bf81a00
+NEXUZ_CELL_WRITE state=minecraft:deepslate_redstone_ore anchor=ChunkPos[x=12, z=1] feature=REDSTONE_ORE_UNIFORM root=com.dfsek.terra.addons.ore.ores.VanillaOre id=19520861862ac26624733f7eb66aaa678c649c5b7aa0f8861cd2136f3bf81a00
+NEXUZ_CELL_SCAN records=376559 sequence=376559 matchingId=1 writes=1 ack=false
+{
+  "state": "FAIL",
+  "childExit": 0,
+  "seconds": 367.02,
+  "scope": "exact public P121 native seed20261228 target12,1 isolated cloud heap-only, actual anchor and COMPLETE"
+}{
+  "state": "COMPLETE",
+  "childExit": 0,
+  "seconds": 59.48,
+  "scope": "exact public P121 native seed20261228 target12,1 isolated cloud heap-only, actual anchor and COMPLETE"
+}
+Trace-only BlockEntityChest constructor stack identifies ShipwreckPopulator.lambda$apply$1. Target(12,1) anchor inspection before origin native anchor: exact ore at (198,-60,24), no detached five-type reservation. Origin(12,0) native heightmap was -64, shipwreck template9x21x28 starts y=-64 and creates two neighbor chests incl exact user coordinate. Target after origin has chest and native shipwreck AABB. No user world read or edits. Root cause Terra TerrainStage never recalculates heightmap before native structure anchor stage; remaining shipwreck cross-target placement also not protected. Fix both, not deletion/suppression.
