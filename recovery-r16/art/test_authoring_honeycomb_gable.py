@@ -24,7 +24,7 @@ PALETTE.update({'calcite':(225,219,198),'purple_terracotta':(107,67,103),'oxidiz
 from validate_source_profiles import git_blob_sha1
 
 CASES={
-    'amber_honeycomb_fortress':('amber_honeycomb_fortress',[87,67,79],121572,63548,14,0,'b89ae3c485b8ee01a81f23b45fab5662b3117e46','464728e7e4d1084248eac291f280898a422ed48f53f0e54a787ff318ee07dd8b'),
+    'amber_honeycomb_fortress':('amber_honeycomb_fortress',[87,67,79],122143,65222,18,0,'f41a114c8bab8208c8e266beeba221d946efa44f','c75f3247e18646881e638d0ca13161d624419819b3a4d31157aaf2dd2ada4807'),
     'mariners_gable_canal_exchange':('mariners_gable_canal_exchange',[87,48,89],96363,57226,24,1035,'da10e3ca580deb24aa109455261a2a225addf83e','72224348d9e3ea39f04c5c9cc324cdc8250afbfb6fddd1d98f1d2a6a591ef438'),
 }
 
