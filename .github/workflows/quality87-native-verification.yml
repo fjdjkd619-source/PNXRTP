@@ -1,0 +1,104 @@
+name: Exact pass87 native compatibility
+on:
+  push:
+    branches: [work/r16-native-pass87-full-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pass87-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a32f0dad6c94129c4eba55a1cd8b0ebae4e383a9
+          path: author
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18214374392
+          run-id: 52683993338
+          github-token: ${{ github.token }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18252288832
+          run-id: 52778456720
+          github-token: ${{ github.token }}
+          path: pass87raw
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify canonical source and complete exact proof
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 pyyaml==6.0.3 pillow==13.0.0
+          test "$(git -C author rev-parse HEAD)" = a32f0dad6c94129c4eba55a1cd8b0ebae4e383a9
+          test "$(git -C author rev-parse 'HEAD^{tree}')" = 2d91cd4ca8581c56049143c130ef52fb231ce513
+          test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
+          python - <<'PY2'
+          import pathlib,hashlib,zipfile,json,stat,shutil
+          root=pathlib.Path('baseline')
+          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+              h,n=line.split(maxsplit=1);assert hashlib.sha256((root/n.lstrip('*').removeprefix('./')).read_bytes()).hexdigest()==h,n
+          raw=pathlib.Path('pass87raw/Fantasy-R16-Pass87-CANONICAL.zip')
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='52024c9534b99a83301237bb6ff7029ca6946bebf47d34406184767294b57c8e'
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==1893 and len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=pathlib.PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('pack87')
+          shutil.copyfile(raw,'Fantasy-R16-Pass87-CANONICAL.zip');shutil.copytree('pass87raw/proof87','proof87')
+          m=json.loads(pathlib.Path('proof87/manifest.json').read_text());assert m['output_tree']=='35764f68836a6574772d26ff28961c85e0564e35e12c946106d15b0b00272980' and m['output_files']==1893 and len(list(pathlib.Path('proof87').glob('*.tsv.gz')))==151
+          PY2
+      - name: Full native compiler/catalog/geometry/loot/biome and natural candidate panel
+        run: |
+          set -euo pipefail
+          P=candidate/PNX-Terra-stages1-36-unified-candidate/validation
+          python "$P/run-author-expanded-staging.py" baseline/pnx/powernukkitx.jar baseline/author-expanded/PNX-Terra-1.0.0.jar pack87 proof87 author pnx "$JAVA_HOME" pass87-native \
+            --expected-tree 35764f68836a6574772d26ff28961c85e0564e35e12c946106d15b0b00272980 \
+            --expected-count 151 --expected-natural 58 --expected-tables 654 --expected-entries 1970 \
+            --expected-core edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4 \
+            --expected-adapter 6c4d6ab43643360ab7150352a100613d3749dce65980b87eb5f9dc662f85c24f --native-site-panel
+      - name: Archive result and native preview (no live server)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-pass87-native-verification
+          path: |
+            pass87-native/result.json
+            pass87-native/*.log
+            pass87-native/*.tsv
+            pass87-native/*.json
+            pass87-native/PNX-Terra-1.0.0.jar
+            pass87-native/OrigenBoundsCatalog.java
+            pass87-native/PNXRTP-author-native-previews.zip
+            pass87-native/loot/native-loot.tsv
+            pass87-native/registry/result.json
+            pass87-native/registry/native.log
+            pass87-native/registry/native-routes.tsv
+            proof87/manifest.json
+            proof87/bounds.tsv
+            proof87/profiles.tsv
+            proof87/alias-delta.json
+            proof87/*.tsv.gz
+            Fantasy-R16-Pass87-CANONICAL.zip
