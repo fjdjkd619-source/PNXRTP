@@ -114,5 +114,38 @@ def seven_sluices_hydraulic_citadel():
     v.box(6,-8,-10,8,-8,2,CUT);v.box(6,-7,-10,8,-5,2,AIR)
     for x in (-8,8):v.box(x,-7,-16,x,-4,-11,BOOK);v.set(x,-3,-13,LIGHT)
     v.goal('downstream terrace',0,1,18);v.goal('west lockmaster',-48,1,10);v.goal('east surveyor',48,1,10);v.goal('crown promenade',0,25,3);v.goal('blueprint archive',0,-7,-11)
+    # Inspection loggia above the gate arch crowns, reachable from the main promenade.
+    v.box(-29,19,-5,29,19,5,CUT);v.box(-28,20,-4,28,23,4,AIR)
+    for x in (-27,-21,-15,-9,9,15,21,27):
+        for z in (-6,6):
+            v.box(x-1,20,z,x+1,22,z,ICE)
+            v.box(x-2,19,z-1,x+2,19,z+1,COPPER)
+            pillar(v,x-2,z,19,23,COLUMN,SLATE);pillar(v,x+2,z,19,23,COLUMN,SLATE)
+        v.box(x,20,-3,x,20,-2,WOOD);v.set(x,21,-2,LIGHT)
+    supported_stair(v,-10,2,-4,2,24,19,3,CUT)
+    v.goal('west hydraulic inspection gallery',-25,20,0)
+    v.goal('east hydraulic inspection gallery',25,20,0)
+    # Distinct shoulder lofts, recessed windows, terraced arch framing.
+    for side in (-1,1):
+        cx=side*48
+        v.box(cx-6,7,-3,cx+6,7,13,CUT)
+        v.box(cx-6,8,-3,cx+6,10,13,AIR)
+        for z in (0,6,12):
+            x=cx+side*7
+            v.box(x,8,z-1,x,10,z+1,ICE)
+            v.box(x+side,7,z-2,x+side*2,7,z+2,COPPER)
+            for dz in (-2,2):pillar(v,x+side,z+dz,2,12,COLUMN,SLATE)
+        v.box(cx-3,8,-2,cx-1,8,1,WOOD);v.set(cx-2,9,0,LIGHT)
+        v.box(cx+4,8,8,cx+5,10,11,BOOK)
+        supported_stair(v,cx-5,12,cx-5,3,0,7,3,CUT)
+        v.goal('lockmaster records loft' if side<0 else 'surveyors instrument loft',cx,8,2)
+    for cx in range(-36,37,12):
+        for z in (-9,9):
+            zz=1 if z>0 else -1
+            for y in range(15,19):
+                v.box(cx-5,y,z,cx-4,y,z+zz,CUT)
+                v.box(cx+4,y,z,cx+5,y,z+zz,CUT)
+            v.box(cx-4,18,z,cx+4,18,z+zz,SLATE)
+            for x in (cx-3,cx,cx+3):v.set(x,19,z,COPPER)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
