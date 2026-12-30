@@ -983,7 +983,7 @@
     {
       "profileId": "zephyrglass_sky_cloister",
       "sourcePath": "recovery-r16/art/flagship_zephyrglass_sky_cloister.py",
-      "gitBlobSha1": "3868d9e13cffb0b41e9e8d311bf4d7f55dc50b44",
+      "gitBlobSha1": "30ca2d9dd3f3c17b4aafb5c53232628908528559",
       "featureRootId": "fantasy_zephyrglass_sky_cloister",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/zephyrglass_sky_cloister.v1.authoring.json",
@@ -994,11 +994,10 @@
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
           "terrain_clearance_applied=true; failed=[]; added=223",
-          "route_goals=16/16 walkable and reachable; original chest coordinates/name/loot unchanged",
-          "dimensions=82x69x37; explicit_cells=32898; occupied_nonair=28361",
-          "two exact repeated row SHA256 a0cf439e8125ee6e7d3a62d8cb57ccbee019439811d93a04dfd7d5628714c501",
-          "negative disconnected rejected",
-          "visual revision: four uneven floating rock spurs and crooked hanging roots, traversable lantern refectory, greenhouse, and star-viewing observatory side balcony, connected open bronze armillary, no moving or native effects claimed; actual exterior and section inspected; earlier version preserved at 2825529b62547662cb339d75b5405dffff0fe5a0"
+          "route_goals=17/17 walkable and reachable",
+          "dimensions=82x69x37; explicit_cells=32901; occupied_nonair=28364",
+          "two exact repeated row SHA256 1e5d502d860c50695a94d61d020630b4f64801e76874752047a3e16f9223e9aa",
+          "Negative disconnected rejected. New reachable star chart cabinet on observatory balcony, reading desk, book and lantern; original four chest identities unchanged. Exterior/section reviewed."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3372,6 +3371,60 @@
           "two exact repeated row SHA256 d1f200250ac998cda4aaca7993e1009a0a3edcb08e4a74f87144d677bf31fabc",
           "negative disconnected rejected",
           "Elevated caravan council halls on narrow timber pier pairs, articulated carved falcon crest, decorated oriels, graded entry, saddle/route workshops, upper signal register and a concealed safe room. Sparse-footprint COLD_STEPPE dry natural candidate: only 110 direct bearing cells y=-1, 387 exact shell, 25454 guard read union. All authored writes y>=0 and no artificial terrain slab. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "steppe_silk_crown_bazaar",
+      "sourcePath": "recovery-r16/art/flagship_steppe_silk_crown_bazaar.py",
+      "gitBlobSha1": "ead5b6b49b96e13649875728ef689f8eeec06c9e",
+      "featureRootId": "fantasy_steppe_silk_crown_bazaar",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/steppe_silk_crown_bazaar.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=334",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=53x36x47; explicit_cells=9310; occupied_nonair=8793",
+          "occupied_bounds=[-26,0,-23,26,35,23]",
+          "two exact repeated row SHA256 6e5cecc9b2159e2f487b5ccb360130ee9ef0160b3238aad7cad5b9953437abb3",
+          "negative disconnected rejected",
+          "Tall broad woven red-gold-cream canopy with decorated hanging tassels, six individually decorated and independently reachable ground kiosks, suspended upper guild gallery and hidden dye cabinet. Dry natural STEPPE candidate: sparse clustered posts and narrow paths, only 351 direct bearing y=-1 cells (versus 2491 bounding XZ cells), 921 shell, 10582 guard read union. Writes y>=0, no terrain slab or invented terrain. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "gilded_artificer_vault_labyrinth",
+      "sourcePath": "recovery-r16/art/flagship_gilded_artificer_vault_labyrinth.py",
+      "gitBlobSha1": "5498bf3b02df102d1062419fa3c0153bd112e01f",
+      "featureRootId": "fantasy_gilded_artificer_vault_labyrinth",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/gilded_artificer_vault_labyrinth.v1.authoring.json",
+      "expectedChestCount": 6,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=336",
+          "route_goals=16/16 walkable and reachable",
+          "dimensions=87x86x79; explicit_cells=101501; occupied_nonair=74480",
+          "occupied_bounds=[-43,-32,-39,43,53,39]",
+          "two exact repeated row SHA256 186a5fea446eff848c0832504bf84c03ae582181043aad6c251ab4eaa09d6269",
+          "negative disconnected rejected",
+          "Colossal static carved gear gate, distinct two-faced radial reliefs and layered axle, two accessible gear archives and workshops, an elevated inspections gallery, three independently reachable underground chambers with graded stairs and hidden third treasury. Mechanical sculpture only, no functioning contraption claim. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
