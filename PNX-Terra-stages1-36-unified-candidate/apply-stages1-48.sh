@@ -504,10 +504,10 @@ cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/PlacementRecord.java
 cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java" \
   "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java"
 
-# Stage 67 identity and receipt helpers are candidate-owned production sources,
-# although policy activation remains intentionally unwired. Stage exactly the
-# reviewed bytes rather than weakening the adapter source parity audit.
-for identity_class in GenerationInputFingerprint.java GenerationPolicyReceipt.java LoadedGenerationInputs.java; do
+# Identity, receipt and explicit new-world preparation are candidate-owned
+# production sources. Stage exactly the reviewed bytes rather than weakening
+# the adapter source parity audit.
+for identity_class in GenerationInputFingerprint.java GenerationPolicyReceipt.java LoadedGenerationInputs.java PrepareNewImmutableWorld.java; do
   install -D "$ROOT/source/org/powernukkitx/terra/crosschunk/identity/$identity_class" \
     "$ADAPTER/src/main/java/org/powernukkitx/terra/crosschunk/identity/$identity_class"
   cmp "$ROOT/source/org/powernukkitx/terra/crosschunk/identity/$identity_class" \
