@@ -158,9 +158,78 @@ def ivory_ninefold_bridge_city():
     for z in (-26,-10):v.box(27,4,z,27,6,z,AIR)
     for x in (-6,6):v.column(x,26,1,4,PRISM)
     v.box(6,0,15,6,0,17,IVORY)
+    # Nine crossings receive individually readable stone arch ribs and
+    # carved archivolts ABOVE their side rails. No water cell is filled
+    # and the original grade/headroom and route goals stay exact.
+    for zz,lev in ((-28,3),(-22,3),(-17,2),(17,2),(28,3)):
+        for sg in (-1,1):
+            z=zz+sg*2
+            for x in range(-7,8):
+                y=lev+2+round(4*(1-abs(x)/7))
+                v.box(x,y-1,z,x,y,z,IVORY)
+                if x%3==0:v.set(x,y+1,z,PRISM)
+            for x in (-7,7):
+                v.column(x,z,1,lev+3,COLUMN)
+                v.box(x-1,lev+3,z,x+1,lev+3,z,PRISM)
+    for xx,lev in ((-36,3),(-19,2),(19,2),(36,3)):
+        for sg in (-1,1):
+            x=xx+sg*2
+            for z in range(-7,8):
+                y=lev+2+round(4*(1-abs(z)/7))
+                v.box(x,y-1,z,x,y,z,IVORY)
+                if z%3==0:v.set(x,y+1,z,PRISM)
+            for z in (-7,7):
+                v.column(x,z,1,lev+3,COLUMN);v.box(x,lev+3,z-1,x,lev+3,z+1,PRISM)
+    # South-west waterfront gallery has a distinctive crescent-shaped rear
+    # arcade and an occupied raised merchant archive; north-east becomes a
+    # narrow asymmetrical waterside watch lodge, not another square keep.
+    v.box(-26,0,29,-12,0,38,CUT);v.box(-26,-2,31,-12,-1,38,SLATE)
+    v.box(-24,1,34,-14,8,39,white);v.box(-23,1,35,-15,7,38,AIR)
+    v.box(-21,1,34,-18,4,34,AIR)
+    for x in (-24,-19,-14):
+        pillar(v,x,39,1,9,COLUMN,PRISM);v.box(x-1,8,39,x+1,9,40,IVORY)
+    for x in (-22,-16):v.box(x-1,4,39,x+1,6,39,azure)
+    for x in range(-25,-12):
+        y=10+round(6*(1-abs(x+19)/6));v.box(x,y-2,33,x,y,40,jade)
+    v.box(-23,1,37,-21,1,38,BOOK);v.box(-17,1,36,-15,1,38,WOOD);v.set(-16,2,37,LANTERN)
+    v.box(-25,7,31,-13,7,34,IVORY)
+    for x in (-24,-19,-14):
+        pillar(v,x,31,1,6,COLUMN,blue);v.box(x-1,6,30,x+1,7,32,CUT)
+    v.box(-24,8,31,-14,10,32,AIR)
+    supported_stair(v,-26,24,-26,31,0,7,1,CUT)
+    v.box(-26,7,30,-23,7,32,CUT);v.box(-26,8,30,-23,10,32,AIR)
+    supported_stair(v,-26,24,-26,31,0,7,1,CUT)
+    v.box(-21,0,25,-18,0,35,CUT);v.box(-21,1,25,-18,3,35,AIR)
+    v.box(12,0,-38,24,0,-30,CUT);v.box(12,-2,-37,24,-1,-31,SLATE)
+    v.box(13,1,-37,23,11,-31,white);v.box(14,1,-36,22,10,-32,AIR)
+    v.box(18,1,-31,20,4,-31,AIR)
+    for z in (-36,-32):
+        pillar(v,13,z,1,11,COLUMN,PRISM);v.box(12,4,z-1,13,7,z+1,azure)
+        v.box(12,3,z-1,13,3,z+1,COPPER)
+    for y in range(12,21):
+        rr=max(1,5-(y-12)//2);v.octagon(18,-34,y-1,y,rr,blue,max(0,rr-2))
+    finial(v,18,-34,21,GOLD)
+    v.box(20,1,-36,22,1,-33,WOOD);v.set(21,2,-35,BOOK)
+    v.box(18,0,-31,20,0,-23,CUT);v.box(18,1,-31,20,3,-23,AIR)
+    # Quay overlook deep balustrade on the district banks, rather than a
+    # full slab concealing the canal. Each block is above dry bank.
+    for z in (-32,-25,-14,14,22,32):
+        for x in (-7,7):
+            if v.at(x,0,z)>1:
+                v.box(x,1,z,x,2,z,CUT);v.set(x,3,z,GOLD)
+    # Restore the actual central council stair and exact nine crossing lanes after facade ribs.
+    supported_stair(v,0,25,0,9,0,16,3,CUT)
+    v.box(-1,16,7,1,16,9,CUT);v.box(-1,17,7,1,20,9,AIR)
+    for xx,lev in ((-36,3),(-19,2),(19,2),(36,3)):
+        for z in range(-9,10):
+            yy=min(lev,max(0,9-abs(z)))
+            v.box(xx-1,yy-1,z,xx+1,yy,z,CUT);v.box(xx-1,yy+1,z,xx+1,yy+3,z,AIR)
     v.goal('ninefold city court',0,1,25);v.goal('west canal merchant',-28,1,20);v.goal('east bridge architect',28,1,20);v.goal('northwest scholar',-28,1,-16);v.goal('northeast harbor guard',28,1,-16);v.goal('upper mapmaker',-30,9,-17);v.goal('high ninefold council',0,17,0);v.goal('secret canal survey',0,-11,9);v.goal('ivory city treasury',0,-23,13)
     for z,lev in ((-28,3),(-22,3),(-17,2),(17,2),(28,3)):v.goal('North/south bridge '+str(z),0,lev+1,z)
     for x,lev in ((-36,3),(-19,2),(19,2),(36,3)):v.goal('East/west bridge '+str(x),x,lev+1,0)
+    v.goal('Southwest quay merchant archive',-20,1,36)
+    v.goal('Southwest raised quay loggia',-19,8,32)
+    v.goal('Northeast canal watch lodge',19,1,-35)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
