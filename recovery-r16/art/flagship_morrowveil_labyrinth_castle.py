@@ -95,5 +95,66 @@ def morrowveil_labyrinth_castle():
     supported_stair(v,7,3,7,-12,0,-8,3,CUT)
     for x in (-7,7):v.box(x-1,-7,-18,x+1,-4,-16,BOOK);v.box(x-1,-7,-11,x+1,-7,-9,WOOD)
     v.goal('outer approach',0,1,45);v.goal('west guard hall',-26,1,-4);v.goal('east warden hall',26,1,-4);v.goal('maze junction',0,1,14);v.goal('royal gallery',0,15,-19);v.goal('secret crypt',0,-7,-11)
+    # A true inhabited battlement route instead of flat perimeter
+    # scenery. West watch gallery traverses the inner wall at y=15,
+    # with a real staircase from the ground court and usable sentry room.
+    v.box(-38,14,-9,-31,15,24,CUT)
+    v.box(-36,16,-7,-31,20,22,AIR)
+    for z in (-6,2,10,18):
+        pillar(v,-37,z,16,24,COLUMN,TEAL)
+        v.box(-38,24,z-2,-30,25,z+2,IVORY)
+        v.box(-37,18,z-1,-37,21,z+1,ICE)
+        v.box(-38,17,z-2,-37,17,z+2,CUT)
+    v.box(-37,25,-8,-30,25,23,SLATE)
+    for x in range(-39,-28):
+        y=26+round(5*(1-abs(x+34)/5));v.box(x,y-2,-9,x,y,24,SLATE if x%3 else COPPER)
+    v.box(-34,16,-5,-31,16,-3,WOOD);v.set(-33,17,-4,LANTERN)
+    v.box(-35,16,16,-34,19,19,BOOK)
+    supported_stair(v,-31,30,-31,15,0,15,1,CUT)
+    v.box(-32,15,14,-30,15,15,CUT);v.box(-32,16,14,-30,18,15,AIR)
+    supported_stair(v,-31,30,-31,15,0,15,1,CUT)
+    # Opposite inner courtyard has a different open rose-garden arcade
+    # and elevated hedge warden survey bridge, with working access.
+    v.box(20,0,19,35,0,30,CUT)
+    for x in (21,34):
+        for z in (20,29):pillar(v,x,z,1,8,COLUMN,COPPER)
+    for z in (20,29):arch(v,27,1,z,6,7,2,IVORY,GOLD)
+    v.box(20,9,19,35,9,30,CUT)
+    for x in range(19,37):
+        y=10+round(6*(1-abs(x-27.5)/9));v.box(x,y-2,18,x,y,31,COPPER)
+    for cx,cz in ((23,24),(31,25)):
+        v.box(cx-1,1,cz-1,cx+1,1,cz+1,GARDEN);v.set(cx,2,cz,LEAF2)
+    v.box(25,1,27,29,1,28,WOOD);v.set(27,2,28,BOOK)
+    v.box(24,0,15,29,0,23,CUT);v.box(24,1,15,29,3,23,AIR)
+    # Monumental guard gatehouse with a new deep layered facade,
+    # nonidentical squared and octagonal towers; the original bridge
+    # road remains clear through the central throat.
+    v.box(-13,0,32,-7,0,41,CUT);v.box(-13,1,32,-7,21,41,DARK)
+    v.box(-12,1,33,-8,20,40,AIR);v.box(-7,1,35,-6,6,39,AIR)
+    for z in (33,40):pillar(v,-13,z,1,22,COLUMN,TEAL)
+    v.box(-14,22,31,-6,23,42,IVORY)
+    for z in range(32,42,3):v.box(-14,24,z,-13,27,z+1,SLATE)
+    for y in range(24,34):
+        rr=max(1,5-(y-24)//2);v.octagon(-10,36,y-1,y,rr,SLATE,max(0,rr-2))
+    finial(v,-10,36,34,AMETHYST)
+    v.octagon(10,36,0,0,5,CUT);v.octagon(10,36,1,24,4,DARK,2)
+    v.octagon(10,36,1,23,2,AIR)
+    for x,z in circle_points(10,36,4)[::3]:pillar(v,x,z,1,24,COLUMN,COPPER)
+    for y in range(25,37):
+        rr=max(1,4-(y-25)//3);v.octagon(10,36,y-1,y,rr,TEAL,max(0,rr-2))
+    finial(v,10,36,37,GOLD)
+    for z in (35,39):
+        arch(v,0,1,z,7,13,2,IVORY,GOLD)
+        v.box(-4,1,z-1,4,8,z+1,AIR)
+    v.box(-12,1,34,-10,1,35,WOOD);v.set(-11,2,35,LANTERN)
+    v.box(-12,0,36,-4,0,38,CUT);v.box(-12,1,36,-4,3,38,AIR)
+    # Irregular adjacent rocky garden feet instead of uniform platform.
+    for cx,cz,r in ((-40,19,5),(40,-15,6),(-16,40,4),(20,38,5)):
+        for y in range(-2,1):v.disk(cx,cz,y,y,max(2,r-(y+2)//2),STONE if y<0 else MOSS)
+        v.column(cx,cz,1,5,LOG);v.disk(cx,cz,5,6,2,LEAF2)
+    v.column(-29,27,0,24,SLATE);v.box(-31,24,27,-29,26,27,CUT)
+    v.goal('West inhabited battlement watch room',-33,16,2)
+    v.goal('East warden botanical arcade',27,1,24)
+    v.goal('West gatehouse sentry',-10,1,37)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
