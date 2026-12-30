@@ -1397,7 +1397,7 @@
     {
       "profileId": "moonmoth_hatchery",
       "sourcePath": "recovery-r16/art/flagship_moonmoth_hatchery.py",
-      "gitBlobSha1": "0174826bb34a9ef6b13ff82aedf3b783a5b5d6fb",
+      "gitBlobSha1": "89c94b1097ae9bb32f5a259aae6c001ea932c6d4",
       "featureRootId": "fantasy_moonmoth_hatchery",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/moonmoth_hatchery.v1.authoring.json",
@@ -1407,13 +1407,13 @@
         "checks": [
           "connected_components_6=1",
           "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=86",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=55x45x53; explicit_cells=37576; occupied_nonair=25542",
-          "two exact repeated row SHA256 d6fa70da97df7b7f8eb9b384505192c2f4a115c4131b7dedf11047eaf355ce7f",
-          "negative disconnected rejected; water breach control applicable only on Safflower",
-          "deep revised exterior and cutaway inspected from exact generated cell geometry; all companion names/coordinates unchanged",
-          "6220 white stained glass, 599 pink stained glass cells"
+          "terrain_clearance_applied=true; failed=[]; added=101",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=55x45x53; explicit_cells=37793; occupied_nonair=25586",
+          "occupied_bounds=[-27,-10,-26,27,34,26]",
+          "two exact repeated row SHA256 16dd6386917ec53dfd57f2a4f69449dd8123e25751da9f80001f4b648d2c27c9",
+          "negative disconnected rejected",
+          "Reachable elevated keeper silk-chart gallery with shelves, new connected supported stair, original glass pods, gardens, 4 chest identities and one spider-spawner holder preserved. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3533,6 +3533,60 @@
           "two exact repeated row SHA256 4fb3aac5e90d96ed46f630d2fafa890ef915a8b61c443d2d31ba5e691e1bc3f2",
           "negative disconnected rejected",
           "Asymmetric colossal fungi, separate two guild halls and four individually reachable artisan cap-houses, whole upper canopy library, distillery and deeper codex research floor with connected routes. Excavation lab only. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "savanna_sundial_caravan_court",
+      "sourcePath": "recovery-r16/art/flagship_savanna_sundial_caravan_court.py",
+      "gitBlobSha1": "421fc3671a08a4d4af9d87ee7912a5b16d934da9",
+      "featureRootId": "fantasy_savanna_sundial_caravan_court",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/savanna_sundial_caravan_court.v1.authoring.json",
+      "expectedChestCount": 4,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=164",
+          "route_goals=9/9 walkable and reachable",
+          "dimensions=47x32x35; explicit_cells=5790; occupied_nonair=4344",
+          "occupied_bounds=[-23,0,-20,23,31,14]",
+          "two exact repeated row SHA256 ddddc579af193c915e66a2d61b59a27ac9d50386fb389fa7892054f12a66549b",
+          "negative disconnected rejected",
+          "Open sundial courtyard with actual spoke-shaped ground dial, elevated shaded merchant wings and patterned awnings, monumental static angled bronze gnomon, accessible rear signal archivist's loft. Dry GRASS_SAVANNA: 87 direct bearing cells y=-1, 468 shell, 6345 exact guard read union, no subgrade writes. Exterior and section inspected."
+        ],
+        "claims": [
+          "synthetic author geometry only",
+          "unregistered concept; no TerraScript/native/natural-placement/client visual acceptance"
+        ]
+      }
+    },
+    {
+      "profileId": "ammonite_fossil_university",
+      "sourcePath": "recovery-r16/art/flagship_ammonite_fossil_university.py",
+      "gitBlobSha1": "d3cb12fc7639539e0403d07d83f240b7dee4ff46",
+      "featureRootId": "fantasy_ammonite_fossil_university",
+      "customNameTransform": "none",
+      "lootCompanionPath": "recovery-r16/art/loot_tables/ammonite_fossil_university.v1.authoring.json",
+      "expectedChestCount": 5,
+      "evidence": {
+        "status": "synthetic_author_geometry_passed",
+        "checks": [
+          "connected_components_6=1",
+          "water_cells=0; zero side/bottom leaks",
+          "terrain_clearance_applied=true; failed=[]; added=87",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=72x92x79; explicit_cells=102861; occupied_nonair=65109",
+          "occupied_bounds=[-35,-25,-37,36,66,41]",
+          "two exact repeated row SHA256 dd0bc4ab3b4e0e361bfcc512283ff2f433a8633a089c815d4749f22d106945b7",
+          "negative disconnected rejected",
+          "Colossal carved standing fossil spiral/limestone ribs with raised orange and copper ornament, two lecture/restoration halls with projecting carved facade relief, reachable upper archive, two independent connected subterranean excavation/research strata and hidden pearl treasury. Static central shell sculpture, not a hollow passage; excavation lab only. Exterior and section inspected."
         ],
         "claims": [
           "synthetic author geometry only",
