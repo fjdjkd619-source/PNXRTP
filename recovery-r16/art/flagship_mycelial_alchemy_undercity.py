@@ -85,6 +85,61 @@ def mycelial_alchemy_undercity():
     v.box(15,-23,11,19,-22,13,AMETHYST)
     v.goal('mycelial market',0,1,18);v.goal('west pharmacy',-20,1,1);v.goal('east merchant',20,1,1);v.goal('canopy library',0,17,0);v.goal('distillery guild',-15,-11,10);v.goal('lower hidden research',15,-23,10)
     for i,(cx,cz) in enumerate(((-13,15),(11,19),(-32,-2),(30,2))):v.goal('fungal artisan home '+str(i),cx,2,cz+1)
+    # Dense fungal settlements occupy the lower stems rather than
+    # a handful of repeated circular huts. West has a woven infusion
+    # loft; east has an open cap-shaped communal market and storage bay.
+    v.box(-30,7,-4,-15,8,7,WOOD)
+    for x in (-29,-16):
+        for z in (-3,6):
+            v.line((x,1,z),(x,7,z),stem,1);pillar(v,x,z,9,16,LOG,AMETHYST)
+    v.box(-29,9,-3,-16,16,6,bark);v.box(-28,9,-2,-17,15,5,AIR)
+    v.box(-16,9,1,-15,12,4,AIR)
+    for x in (-27,-23,-19):
+        v.box(x-1,12,-3,x+1,14,-3,'magenta_stained_glass')
+        v.box(x-2,11,-4,x+2,11,-3,WOOD)
+        v.box(x-2,15,-4,x+2,16,-3,stem)
+    for x in range(-31,-14):
+        y=17+round(5*(1-abs(x+23)/8));v.box(x,y-2,-4,x,y,7,cap)
+        if x%4==0:v.box(x,y+1,-4,x,y+1,-3,stem)
+    v.box(-28,9,-2,-25,9,-1,WOOD);v.set(-26,10,-2,BOOK)
+    v.box(-20,9,4,-18,9,5,WOOD);v.set(-19,10,5,LANTERN)
+    supported_stair(v,-15,15,-15,7,0,8,1,WOOD)
+    v.box(-16,8,5,-14,8,7,WOOD);v.box(-16,9,5,-14,11,7,AIR)
+    supported_stair(v,-15,15,-15,7,0,8,1,WOOD)
+    # East open mycelial pavilion, staggered narrow supporting stems,
+    # open stained petal arches and functional shelves, unlike west.
+    v.box(15,9,-1,31,10,11,WOOD)
+    for x in (16,30):
+        for z in (0,10):
+            v.line((x,0,z),(x,9,z),stem,1);pillar(v,x,z,11,18,stem,AMETHYST)
+    for z in (0,10):arch(v,23,11,z,7,7,2,stem,AMETHYST)
+    v.box(15,19,-1,31,19,11,stem)
+    for y in range(20,29):
+        r=max(1,8-(y-20));v.octagon(23,5,y-1,y,r,goldcap,max(0,r-2))
+    finial(v,23,5,29,LIGHT)
+    for x in (18,28):
+        v.box(x-1,11,7,x+1,11,9,WOOD);v.set(x,12,8,AMETHYST if x<23 else BOOK)
+    supported_stair(v,15,20,15,10,0,10,1,WOOD)
+    v.box(15,10,9,17,10,10,WOOD);v.box(15,11,9,17,13,10,AIR)
+    supported_stair(v,15,20,15,10,0,10,1,WOOD)
+    # Deep vertical laboratory shaft opens between the two buried guilds,
+    # with a real upper crossing and lower specimen shelf. Surface
+    # market floor stays intact, no artificial cave openings.
+    v.box(-4,-23,3,4,-2,9,AIR)
+    v.box(-5,-24,2,5,-24,10,CUT)
+    for x in (-5,5):
+        for z in (2,10):
+            pillar(v,x,z,-23,-2,COLUMN,AMETHYST)
+            for y in (-19,-13,-7):v.box(x-1,y,z-1,x+1,y+1,z+1,stem)
+    v.box(-5,-12,5,5,-12,7,CUT);v.box(-5,-11,6,5,-9,6,AIR)
+    for x in (-4,-1,2,4):v.set(x,-11,5,AMETHYST)
+    v.box(-2,-23,3,2,-23,4,WOOD);v.set(0,-22,4,LANTERN)
+    v.box(-4,-24,8,4,-24,11,STONE);v.box(-4,-23,8,4,-21,11,AIR)
+    v.goal('West raised infusion loft',-23,9,2)
+    v.box(17,10,5,23,10,10,WOOD);v.box(17,11,5,23,13,10,AIR)
+    v.goal('East upper fungal market',23,11,5)
+    v.goal('Distillery shaft bridge',0,-11,6)
+    v.goal('Lower spore specimen chamber',0,-23,8)
     for x,y,z in CHESTS:
         v.set(x,y-1,z,STONE);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
