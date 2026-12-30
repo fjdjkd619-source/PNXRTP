@@ -548,9 +548,21 @@ jobs:
           python3 "$CANDIDATE/validation/run-author-expanded-staging.py" "$CORE" "$ADAPTER" "$AUTHOR/pack" "$AUTHOR/proof" "$BASE_AUTHOR/source" "$GITHUB_WORKSPACE/pnx" "$JAVA_HOME_25_X64" "$VERIFY" \
             --expected-tree "${EXPECTED[0]}" --expected-count "${EXPECTED[1]}" --expected-natural "${EXPECTED[2]}" --expected-tables "${EXPECTED[3]}" --expected-entries "${EXPECTED[4]}" \
             --expected-core "$(sha256sum "$CORE" | cut -d' ' -f1)" --expected-adapter "$(sha256sum "$ADAPTER" | cut -d' ' -f1)" --native-site-panel
+          # Exact current Quality32 terrain baseline only; future legitimate
+          # pack changes need their own explicit equivalence evidence.
+          if [[ "${EXPECTED[0]}" == "137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b" ]]; then
+            test "$(sha256sum "$VERIFY/sixty-base.tsv" | cut -d' ' -f1)" = 7f9cf2beee3aa7217edf94bbbb0f9170742bad7d43b9af8632753cfeff5a54b0
+            CP="$VERIFY/classes:$CORE:$VERIFY/PNX-Terra-1.0.0.jar"
+            "$JAVA_HOME_25_X64/bin/javac" --release 21 -proc:none -cp "$CP" -d "$VERIFY/classes" "$CANDIDATE/validation/NativeAirSkipBenchmark.java"
+            echo candidate > "$VERIFY/registry/fixture/AIR_SKIP_EXPECT"
+            (cd "$VERIFY/registry/fixture"; "$JAVA_HOME_25_X64/bin/java" -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$CP" org.powernukkitx.terra.NativeAirSkipBenchmark "$CANDIDATE/validation/evidence/exact-r16-biomes/sixty-natural-sites.tsv" "$VERIFY/air-skip-terrain177.tsv") > "$VERIFY/air-skip-native.log" 2>&1
+            cat "$VERIFY/air-skip-native.log"
+            test "$(sha256sum "$VERIFY/air-skip-terrain177.tsv" | cut -d' ' -f1)" = 9c2fdee08a39c16c3717223a57af25e3e153d205c98c35017d2ded9f2346f68d
+          fi
           DEST="$GITHUB_WORKSPACE/artifact-output/author-expanded"
           mkdir "$DEST" "$DEST/evidence"
           cp "$VERIFY/PNX-Terra-1.0.0.jar" "$AUTHOR/Fantasy-R16-author-expanded.zip" "$VERIFY/PNXRTP-author-native-previews.zip" "$DEST/"
+          if [[ -f "$VERIFY/air-skip-terrain177.tsv" ]]; then cp "$VERIFY/air-skip-terrain177.tsv" "$VERIFY/air-skip-native.log" "$DEST/evidence/"; fi
           cp "$PIN" "$DEST/source-pin.json"
           cp "$BASE_PIN" "$DEST/base-quality-source-pin.json"
           cp "$AUTHOR/proof/alias-delta.json" "$DEST/evidence/alias-delta.json"

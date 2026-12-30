@@ -39,6 +39,7 @@ for patch in \
   "$ROOT/patches/63-fixed-terra-addon-build-identity.patch" \
   "$ROOT/patches/65-biome-tag-query-identity-cache.patch" \
   "$ROOT/patches/66-extrusion-height-first.patch" \
+  "$ROOT/patches/209-terra-skip-high-air-biome.patch" \
   "$ROOT/patches/135-compact-exact-authored-preflight.patch" \
   "$ROOT/patches/138-compact-exact-authored-cuboid-writes.patch" \
   "$ROOT/patches/139-compact-exact-authored-native-preflight.patch"; do
