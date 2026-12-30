@@ -1,5 +1,0 @@
-CURRENT_WAL_SPOOL_CODEC_PASS frames=5 wal=48ab2496b9b857e4c250de3aabf3bf34ea3cba053dd2ab25367740896f397c8f spool=84a54fbc2369f348dcb74b9a3ff310aab5af567443516ed0d5c27f7e4e14b50e bytes=1114802/1114777
-Exception in thread "main" java.lang.AssertionError: durable WAL/spool mismatch allowed stale journal read
-	at org.powernukkitx.terra.crosschunk.journal.CurrentWalSpoolCodecTest.require(CurrentWalSpoolCodecTest.java:127)
-	at org.powernukkitx.terra.crosschunk.journal.CurrentWalSpoolCodecTest.verifyFailureAfterDurability(CurrentWalSpoolCodecTest.java:98)
-	at org.powernukkitx.terra.crosschunk.journal.CurrentWalSpoolCodecTest.main(CurrentWalSpoolCodecTest.java:69)

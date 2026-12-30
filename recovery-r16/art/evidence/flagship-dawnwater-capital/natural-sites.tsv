@@ -1,3 +1,0 @@
-seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read
-20261227	-5162	71	-3616	GRASS_SAVANNA	GUARD_AND_ROUTE_PASS	0	39	569836	283763	0	156	-
-20261228	3688	67	2524	WET_SAVANNA	GUARD_AND_ROUTE_PASS	0	39	569875	283776	13	154	-

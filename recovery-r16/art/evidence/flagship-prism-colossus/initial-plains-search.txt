@@ -1,4 +1,0 @@
-PRISM_REGISTERED_SEARCH seed=0 grid=5236 exactLocatorSites=5 acceptedRotations=4
-PRISM_REGISTERED_SEARCH seed=1 grid=102 exactLocatorSites=2 acceptedRotations=4
-PRISM_REGISTERED_SEARCH seed=20261227 grid=80 exactLocatorSites=2 acceptedRotations=4
-PRISM_REGISTERED_SEARCH seed=20261228 grid=5304 exactLocatorSites=4 acceptedRotations=4

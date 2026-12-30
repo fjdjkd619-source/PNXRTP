@@ -1,6 +1,0 @@
-ordinary-red child_exit=137 seconds=11.56
-ordinary-green child_exit=137 seconds=13.36
-ordinary-release child_exit=137 seconds=10.61
->   11:42:34 [main] [INFO] [NativeHeldOrdinaryUpdatesProbe]: HELD_ORDINARY_RED ordinary gravel moved before RUNNING, normal queue drained, chunk tick advanced
->   11:43:55 [main] [INFO] [NativeHeldOrdinaryUpdatesProbe]: HELD_ORDINARY_GREEN ordinary deferred and scheduler unchanged; owned native gravity executed after durable RUNNING
->   11:44:27 [main] [INFO] [NativeHeldOrdinaryUpdatesProbe]: HELD_ORDINARY_RELEASE deferred ordinary native gravity resumed after durable release

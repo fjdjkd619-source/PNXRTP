@@ -1,7 +1,0 @@
-REGIONAL_SUSPENDED_FORGE_DRY_PASS mode=flat original=179569 support=97 reads=361703 total=179666 actors=8
-REGIONAL_SUSPENDED_FORGE_DRY_PASS mode=dry-gap original=179569 support=1714 reads=368188 total=181283 actors=8
-REGIONAL_SUSPENDED_FORGE_DRY_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
-REGIONAL_SUSPENDED_FORGE_DRY_REFUSAL mode=void reads=10 writes=0 baseChunks=0
-REGIONAL_SUSPENDED_FORGE_DRY_REFUSAL mode=slope reads=142271 writes=0 baseChunks=0
-REGIONAL_SUSPENDED_FORGE_DRY_REFUSAL mode=natural-glasswind-1 reads=10 writes=0 baseChunks=1
-REGIONAL_SUSPENDED_FORGE_DRY_REFUSAL mode=natural-glasswind-2 reads=1 writes=0 baseChunks=1

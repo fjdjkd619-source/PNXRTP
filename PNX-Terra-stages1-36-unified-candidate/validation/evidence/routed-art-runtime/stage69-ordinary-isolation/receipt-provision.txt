@@ -1,7 +1,0 @@
-BOUND_IMMUTABLE_FIXTURE_PREPARED world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 addons=c5f055ea67bb67dd41f0c013a81c7d6541365014f6dd14c60205b107a3288400 config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=6574e7d0e57ba6c23e42a2022b58a4624de73ba5244fa630f05ab9144f70cd91; no WAL
-wrong-marker REFUSED no journal
-old-world REFUSED no journal
-wrong-seed REFUSED no journal
-repeat REFUSED
-actual positive child=0, WAL bytes=0
-actual changed config negative child=0, NO_WAL_CREATED, receipt SHA256 remained 4802a4935b757a21f879baf2186644f0ea37bf2c62df034a18f098c7291cba47

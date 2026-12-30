@@ -1,8 +1,0 @@
-controlled_crash_before_ack=true
-observed_completed_anchors=350
-phase=cross_chunk_target_persistence
-child_pid=139
-utc=2026-12-29T03:46:53Z
-runner_exit=1
-child_exit=137
-faab501a995eb8cd22b520f569183c29c72c6d300281bec0ea0fa6a27fdbd728  stopped-isolated-original.wal

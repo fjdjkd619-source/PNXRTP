@@ -1,5 +1,0 @@
-RED: ERROR: fantasy structure roots must have generated static interval proofs: fantasy_snow_labyrinth
-GREEN: {'feature_roots': 391, 'profiles_generated': 391, 'static_profiles': 276, 'runtime_bounded_profiles': 115, 'unverified_deny_all_profiles': 0}
-catalog SHA256 c0f341d9e8d8e56ac7fcb3110198006bd7464689bfc06eadfa3dbf112c9d7e20
-active Study11 generated catalog SHA256 81cc1a83060f85ea64e5d4f3d2a2f3c66586235bc876955648ff2f4238552053
-active summary exact unchanged

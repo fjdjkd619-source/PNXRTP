@@ -1,3 +1,0 @@
-CONSTRUCTOR_READY
-CONSTRUCTOR_DONE	595230995355	JournalStats[walBytes=60834632, eventCount=603063, placementCount=598759, startedAnchorCount=2092, completedAnchorCount=2092, appliedChunkCount=120, lastSequence=603063, recoveryDurationNanos=174282923797, recoveredTailBytes=0]
-VALIDATION_DONE

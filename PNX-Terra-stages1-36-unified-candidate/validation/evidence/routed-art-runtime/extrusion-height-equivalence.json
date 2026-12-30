@@ -1,9 +1,0 @@
-{
-  "scope": "native final biome coordinate digests and terrain-only block state hashes, not decorated placement or host",
-  "baseline_adapter": "76ae2685a28245610932e3e7436b5b5ee716d039b17d1aa90653afa3bc740673",
-  "candidate_adapter": "57f7677ba7c282ba94396aa62edac418df4f63b975c696870b3c947291a71154",
-  "core": "5c6feb78e6e9b372b5e4dbfa95a9fde157f180c3e45712c8ce900a799363fbdc",
-  "provider_coordinates": 51200,
-  "terrain_chunks": 16,
-  "identical_output_sha256": "d3d111b6a6484b33a095a66812999d47512a10fa359e3670d50bd1a34006f92d"
-}

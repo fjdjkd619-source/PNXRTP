@@ -1,4 +1,0 @@
-prepared-wal-seed child_exit=137 seconds=18.37
-
-INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=0 events=0 placements=0 startedAnchors=0 completedAnchors=0 appliedChunks=0 lastSequence=0 recoveryMillis=0 recoveredTailBytes=0
-15:56:31 [main] [INFO] [NativePreparedGroupWalProbe]: PREPARED_WAL_NATIVE_PENDING owners=4 roots=3 ticks=18 nativeTerrain+WAL v3, ACK=0

@@ -1,8 +1,0 @@
-pending-cold inspect-held child_exit=0 seconds=6.93
-NATIVE_HOLD_COLD_QUARANTINE four COMPLETE requests rejected; four public lookups hidden; no actor initialization; exact raw markers
-pending-killed seed-hold child_exit=137 seconds=9.05
-NATIVE_HOLD_PENDING_RAW four exact holds; single/subset/foreign rejected
-released-cold inspect-released child_exit=0 seconds=10.00
-NATIVE_HOLD_COLD_RELEASE four ordinary COMPLETE owners; four gold markers; zero durable holds
-released-killed fresh-release child_exit=137 seconds=9.58
-NATIVE_HOLD_SETTLED_RAW four hold markers removed in one native batch; transient fence remains

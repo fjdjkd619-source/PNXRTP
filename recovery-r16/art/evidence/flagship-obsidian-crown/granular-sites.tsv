@@ -1,3 +1,0 @@
-seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read
-20261227	21718	69	-36823	WRAITHBONE_STEPPE	REFUSED	0	0	164	0	0	4	Pos[x=-9, y=-35, z=-13]:minecraft:air
-20261227	52254	77	-57926	WRAITHBONE_STEPPE	REFUSED	0	0	1193	0	0	14	Pos[x=-9, y=-15, z=-76]:minecraft:water

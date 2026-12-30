@@ -1,3 +1,0 @@
-frozen-group-seed child_exit=137 seconds=11.31
-
-15:33:12 [main] [INFO] [NativeFrozenTickCheckpointProbe]: FROZEN_TICK_SEED actual held normal owners=4 nativeNaturalScheduled=18 nativeNaturalRandom=0 total=26 gravity=true

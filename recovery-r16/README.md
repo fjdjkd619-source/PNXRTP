@@ -1,1 +1,0 @@
-Актуальное восстановление и принятый изолированный P0: [bench/README.md](bench/README.md). Старый runtime.patch — только аудит, для восстановления использовать byte-exact overlay и manifest. Nexuz этим checkpoint не менялся.

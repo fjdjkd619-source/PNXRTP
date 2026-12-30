@@ -1,8 +1,0 @@
-STRICT_WORLDHEART_BEARING_PASS mode=flat original=179569 support=97 reads=361383 total=179666 actors=8
-STRICT_WORLDHEART_BEARING_PASS mode=dry-gap original=179569 support=1714 reads=366234 total=181283 actors=8
-STRICT_WORLDHEART_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
-STRICT_WORLDHEART_BEARING_REFUSAL mode=void reads=9 writes=0 baseChunks=0
-STRICT_WORLDHEART_BEARING_REFUSAL mode=slope reads=142111 writes=0 baseChunks=0
-STRICT_WORLDHEART_BEARING_REFUSAL mode=isolated-foot reads=9 writes=0 baseChunks=0
-STRICT_WORLDHEART_BEARING_PASS mode=natural-steppe-1 original=179569 support=116 reads=361440 total=179685 actors=8
-STRICT_WORLDHEART_BEARING_PASS mode=natural-steppe-2 original=179569 support=357 reads=362163 total=179926 actors=8

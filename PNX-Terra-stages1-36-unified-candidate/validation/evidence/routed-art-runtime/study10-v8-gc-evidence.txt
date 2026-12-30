@@ -1,8 +1,0 @@
-[426.622s][info][gc             ] GC(2299) Pause Full (System.gc()) 417M->360M(1134M) 178.704ms
-[426.631s][info][gc,start       ] GC(2300) Pause Full (System.gc())
-[426.797s][info][gc             ] GC(2300) Pause Full (System.gc()) 418M->360M(1134M) 166.217ms
-[426.804s][info][gc,start       ] GC(2301) Pause Full (System.gc())
-[426.975s][info][gc             ] GC(2301) Pause Full (System.gc()) 417M->360M(1134M) 170.949ms
-[426.982s][info][gc,start       ] GC(2302) Pause Full (System.gc())
-[427.152s][info][gc             ] GC(2302) Pause Full (System.gc()) 417M->361M(1134M) 170.008ms
-[427.160s][info][gc,start       ] GC(2303) Pause Full (System.gc())

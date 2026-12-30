@@ -1,4 +1,0 @@
-NATIVE_TRIAL_VAULT_LOOT_DRAW 14,10 [minecraft:iron_ingot:1, minecraft:honey_bottle:2]
-NATIVE_TRIAL_VAULT_LOOT_DRAW 42,50 [minecraft:iron_axe:1, minecraft:arrow:4]
-NATIVE_TRIAL_VAULT_LOOT_DRAW 114,54 [minecraft:enchanted_book:1, minecraft:wind_charge:2, minecraft:music_disc_precipice:1]
-NATIVE_TRIAL_VAULT_LOOT_DRAW 150,14 [minecraft:emerald:2, minecraft:arrow:3, minecraft:bolt_armor_trim_smithing_template:1]

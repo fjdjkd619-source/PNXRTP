@@ -1,6 +1,0 @@
-PnxGenerationJournalRuntimeLifecycleTest: PASS
-PREPARED_GROUP_OWNERSHIP_PASS checks=46 actual WAL + prepared ownership only; no native publication
-POLICY_BOUND_JOURNAL_PASS exact receipt + exclusive lock + world hash on live, WAL and checkpoint recovery; legacy/mismatch/foreign refuse without WAL mutation
-POLICY_BOUND_RUNTIME_LIFECYCLE_PASS exact receipt, cold reopen, mismatched and legacy refusal; synthetic Level/evidence only
-INITIAL_PHYSICS_GROUP_RECEIPT_PASS checks=46 metadata only
-INITIAL_PHYSICS_OWNER_CLOSURE_PASS checks=22 direct geometry only

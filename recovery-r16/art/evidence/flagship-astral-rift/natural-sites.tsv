@@ -1,9 +1,0 @@
-root	seed	x	y	z	biome	quarter	occupied_overlap	authored_air_solid_overlap	foundation_columns	unsupported_columns	maxGap	goal_pass	goal_total	reachable_cells	failed_goals	base_chunks
-fantasy_astral_gate	20261227	-9517	85	-1351	ENCHANTED_GROVE	0	0	0	8817	4887	32	16	16	18121		74
-fantasy_astral_gate	20261227	-9517	85	-1351	ENCHANTED_GROVE	1	0	0	8817	4887	31	16	16	18121		93
-fantasy_astral_gate	20261227	-9517	85	-1351	ENCHANTED_GROVE	2	0	0	8817	4887	32	16	16	18121		93
-fantasy_astral_gate	20261227	-9517	85	-1351	ENCHANTED_GROVE	3	0	0	8817	4849	31	16	16	18121		93
-fantasy_astral_gate	20261228	-4141	77	4787	ENCHANTED_GROVE	0	5138	810	8817	342	4	16	16	30214		108
-fantasy_astral_gate	20261228	-4141	77	4787	ENCHANTED_GROVE	1	4040	800	8817	342	7	16	16	32137		146
-fantasy_astral_gate	20261228	-4141	77	4787	ENCHANTED_GROVE	2	5043	716	8817	500	4	16	16	29317		150
-fantasy_astral_gate	20261228	-4141	77	4787	ENCHANTED_GROVE	3	3851	260	8817	342	7	16	16	32966		153

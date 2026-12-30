@@ -1,5 +1,0 @@
-06:56:47 [main] [INFO] Done (11.885s)! For help, type "help" or "?"
-INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=0 events=0 placements=0 startedAnchors=0 completedAnchors=0 appliedChunks=0 lastSequence=0 recoveryMillis=0 recoveredTailBytes=0
-06:56:47 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=6574e7d0e57ba6c23e42a2022b58a4624de73ba5244fa630f05ab9144f70cd91
-06:56:48 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=3653
-06:56:48 [main] [INFO] Stopping the server

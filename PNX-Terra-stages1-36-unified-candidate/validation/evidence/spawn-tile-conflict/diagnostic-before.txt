@@ -1,9 +1,0 @@
-WARNING: A restricted method in java.lang.System has been called
-WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/tmp/spawn-input/v2/powernukkitx-permanent-journal-fix.jar)
-WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
-WARNING: Restricted methods will be blocked in a future release unless native access is enabled
-
-2026-12-28T01:26:26.968302301Z main WARN Advanced terminal features are not available in this environment
-Exception in thread "main" java.lang.AssertionError: Missing diagnostic field: existingTileClass=org.powernukkitx.blockentity.BlockEntityBed; actual=Existing tile incompatible with winning base at 32,68,41; refusing mutation/ack
-	at org.powernukkitx.terra.crosschunk.finalize.ProjectionConflictDiagnosticsTest.check(ProjectionConflictDiagnosticsTest.java:24)
-	at org.powernukkitx.terra.crosschunk.finalize.ProjectionConflictDiagnosticsTest.main(ProjectionConflictDiagnosticsTest.java:78)

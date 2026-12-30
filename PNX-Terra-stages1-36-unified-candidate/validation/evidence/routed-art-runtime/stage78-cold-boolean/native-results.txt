@@ -1,12 +1,0 @@
-seed-hold child_exit=137 seconds=11.56
-inspect-held-boolean-red child_exit=0 seconds=7.48
-fresh-release child_exit=137 seconds=9.56
-BOOLEAN_BOUNDARY_RED actual false success 12/12; held data not published
-inspect-held-boolean-green child_exit=0 seconds=8.68
-inspect-released child_exit=0 seconds=10.55
-BOOLEAN_BOUNDARY_GREEN actual cold held refusal 12/12; released 12/12 normal; raw/physical four intact
->   11:26:35 [main] [INFO] [NativePersistentGenerationHoldProbe]: NATIVE_HOLD_COLD_QUARANTINE four COMPLETE requests rejected; four public lookups hidden; no actor initialization; exact raw markers
->   11:26:35 [main] [INFO] [NativePersistentGenerationHoldProbe]: NATIVE_HOLD_BOOLEAN_RED falseSuccess=12/12 physical=4 raw=4
->   11:27:23 [main] [INFO] [NativePersistentGenerationHoldProbe]: NATIVE_HOLD_COLD_QUARANTINE four COMPLETE requests rejected; four public lookups hidden; no actor initialization; exact raw markers
->   11:27:23 [main] [INFO] [NativePersistentGenerationHoldProbe]: NATIVE_HOLD_BOOLEAN_GREEN refused=12/12 physical=4 raw=4
->   11:27:33 [main] [INFO] [NativePersistentGenerationHoldProbe]: NATIVE_HOLD_COLD_RELEASE four ordinary COMPLETE owners; four gold markers; zero durable holds

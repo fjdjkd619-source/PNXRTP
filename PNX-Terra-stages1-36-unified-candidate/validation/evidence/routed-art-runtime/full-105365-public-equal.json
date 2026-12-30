@@ -1,8 +1,0 @@
-{
-  "sourceShards": 9302,
-  "candidateShards": 9302,
-  "sourceBytes": 56924570,
-  "candidateBytes": 56924570,
-  "sourceTree": "c12406e3cb6cd1285a7abc999231b18d5b2362e969150b78d97aba0ea1c08a06",
-  "allShardPathsAndBytesMatch": true
-}

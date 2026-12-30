@@ -1,4 +1,0 @@
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261228 quarter=0 grid=1692 exactLocatorSites=1 accepted=1
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261228 quarter=1 grid=1692 exactLocatorSites=1 accepted=1
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261228 quarter=2 grid=1692 exactLocatorSites=1 accepted=1
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261228 quarter=3 grid=1692 exactLocatorSites=1 accepted=1

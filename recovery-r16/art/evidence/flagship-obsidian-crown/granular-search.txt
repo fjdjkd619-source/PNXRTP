@@ -1,2 +1,0 @@
-REGISTERED_OBSIDIAN_GRANULAR_SEARCH seed=20261227 grid=2 exactLocatorSites=2 accepted=0
-REGISTERED_OBSIDIAN_GRANULAR_SEARCH seed=20261228 grid=0 exactLocatorSites=0 accepted=0

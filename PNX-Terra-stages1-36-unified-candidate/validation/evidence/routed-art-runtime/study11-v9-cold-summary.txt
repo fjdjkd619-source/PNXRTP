@@ -1,6 +1,0 @@
-complete_seconds=47
-stop_seconds=1
-INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=137,699,893 events=328,145 placements=325,410 startedAnchors=1,365 completedAnchors=1,365 appliedChunks=5 lastSequence=328,145 recoveryMillis=33,642 recoveredTailBytes=0
-> GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=424 rows=1009261 keys=351742 logical=168915081 peakSampledPhysical=93248789 reusedPlans=10811
-full_gc_count=4
-PASS restart: identical WAL, five matching on-disk targets, no repeat population

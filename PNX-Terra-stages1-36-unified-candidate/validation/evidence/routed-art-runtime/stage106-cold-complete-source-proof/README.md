@@ -1,8 +1,0 @@
-# Stage106: cold complete-source envelope, scoped native diagnostics
-Stage105 native V4 receipt remains pending. The new independent WAL verifier derives the exact four-face exterior and all conservative source donors for each target via expectedAnchors, limits reach to 256, 40 targets and 65536 donors; checks completed anchor indices, world/provenance and placement digest, rejects ACK, verifies unchanged journal sequence. Recheck after raw observation. Caller independently supplies the reach; the receipt does not yet attest the loaded policy.
-- 14 actual WAL neutral cases passed; runtime contract and Java25 source launch passed.
-- Clean Core 5132d5dc0943216fc94325b3bf84b8c61657c85465b520c5a6987af2e92ddf45, Stage105 adapter overlay f534b5e38e46b0090481f97c6ef3a8a1003f66daaa228b048813804a19447888 (2 members).
-- Actual warm controlled137 20.10s / cold137 15.36s: exact 4 owners + 8 exterior, reach0 donors12, wider16 refused, 786432 raw/live cells and held receipt/ticks exact, ACK0, V3 bridge refused.
-- Changed cold exterior actual warm137 15.85s / cold137 13.84s: refused without native mutation, ACK0, V3 refused. Source unchanged. WAL fbd2c8d4ad86d9da3bd256cf82dbe9f4b4b999f828ed0e1b10a8446e7190911c. Raw tick clocks independent, not byte-identical receipt claim.
-- Private archive 85603 bytes SHA256 16a34ec9ba5eaa5797a610d8b3556c72702aa0c4d39f133455a013fbfae963bc, 39 checksums CRC, Library libfile_fde3_f-58eb6b9efb5881918a3d03a5a804d5ae_ec12372c978881918cff54d7d509809c.
-Open: actual cold physical frontier lease and bound policy/reach, overlap/reverse arbitration, V4 native dispatch/settlement/activation/shutdown. No production caller, Nexuz, or client acceptance.

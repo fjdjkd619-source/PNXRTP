@@ -1,7 +1,0 @@
->   14:50:17 [main] [INFO] [NativeFrozenTickCheckpointProbe]: FROZEN_TICK_COLD native raw/live independently bound records=26 owners=4
-> FROZEN_TICK_REFUSED raw-order-tamper independent raw native tick checkpoint differs ChunkPos[x=18, z=18]
-FROZEN_TICK_REFUSED missing-owner incomplete exact tick owner set
-FROZEN_TICK_REFUSED wrong-independent-receipt independent raw native tick checkpoint differs ChunkPos[x=18, z=18]
-FROZEN_TICK_REFUSED live-extra-tick cold live native tick checkpoint differs ChunkPos[x=18, z=18]
-  14:50:17 [main] [INFO] [NativeFrozenTickCheckpointProbe]: FROZEN_TICK_COLD_PASS actual raw/timing/metadata proof; 4 negatives; no effects
-frozen-cold child_exit=137 seconds=6.80

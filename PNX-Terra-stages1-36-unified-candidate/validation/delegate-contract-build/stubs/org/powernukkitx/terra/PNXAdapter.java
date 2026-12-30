@@ -1,1 +1,0 @@
-package org.powernukkitx.terra; import org.powernukkitx.block.BlockState; import org.powernukkitx.terra.delegate.PNXBlockStateDelegate; public final class PNXAdapter{public static PNXBlockStateDelegate adapt(BlockState s){return new PNXBlockStateDelegate(s);}}

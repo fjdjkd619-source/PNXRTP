@@ -1,9 +1,0 @@
-DERIVED_INDEX_BATCH_DIAGNOSTIC placements=512 mutations=1582 bytes=364741 keys=606 multiTarget=21 shardPreflightMs=158.869 shardWriteMs=2232.076 candidateSyncBatchMs=208.101
-EXACT_KEY_VALUE_REOPEN_PASS negative_value_mutation_rejected=true; candidate batch has no production quota, crash/admission or target host proof; authoritative WAL unchanged; do not activate
-DERIVED_INDEX_BATCH_DIAGNOSTIC placements=1024 mutations=3202 bytes=853005 keys=1146 multiTarget=58 shardPreflightMs=198.175 shardWriteMs=3584.938 candidateSyncBatchMs=345.446
-EXACT_KEY_VALUE_REOPEN_PASS negative_value_mutation_rejected=true; candidate batch has no production quota, crash/admission or target host proof; authoritative WAL unchanged; do not activate
-DERIVED_INDEX_BATCH_DIAGNOSTIC placements=512 mutations=1582 bytes=364741 keys=606 multiTarget=21 shardPreflightMs=173.197 shardWriteMs=1890.053 candidateSyncBatchMs=133.937
-EXACT_KEY_VALUE_REOPEN_PASS negative_value_mutation_rejected=true; candidate batch has no production quota, crash/admission or target host proof; authoritative WAL unchanged; do not activate
-NATIVE_BATCH_CRASH_BEFORE_PASS keys=10 mutations=5
-NATIVE_BATCH_CRASH_AFTER_PASS keys=14 mutations=5
-NATIVE_BATCH_ATOMIC_CRASH_WITNESS_PASS; exact two boundaries only; no live journal integration or quota proof

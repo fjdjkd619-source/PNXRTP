@@ -1,7 +1,0 @@
-Exception in thread "main" java.lang.IllegalStateException: injected WAL rollback failure
-	at org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest$FaultChannel.truncate(WalAppendRollbackFailureTest.java:55)
-	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendFrame(PlacementJournal.java:1183)
-	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendFrame(PlacementJournal.java:1149)
-	at org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted(PlacementJournal.java:294)
-	at org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest.run(WalAppendRollbackFailureTest.java:28)
-	at org.powernukkitx.terra.crosschunk.journal.WalAppendRollbackFailureTest.main(WalAppendRollbackFailureTest.java:16)

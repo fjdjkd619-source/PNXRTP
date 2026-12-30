@@ -1,2 +1,0 @@
-REGISTERED_STORMGLASS_SEARCH seed=20261227 grid=5041 exactLocatorSites=0 accepted=0
-REGISTERED_STORMGLASS_SEARCH seed=20261228 grid=5041 exactLocatorSites=0 accepted=0

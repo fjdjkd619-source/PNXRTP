@@ -1,1 +1,0 @@
-raw vault facing Cell[x=14, y=88, z=10, trial=false, facing=west] actual=NORTH

@@ -1,5 +1,0 @@
-seed	x	y	z	biome	verdict	unstable_or_unsupported_below_final_foot	goals	reads	writes	support	base_chunks	last_guard_read	outer_approach_lanes
-20261227	36525	71	-63173	COLD_STEPPE	REFUSED	0	0	19	0	0	2	Pos[x=-1, y=3, z=72]:minecraft:air	0
-20261228	27243	71	-7245	COLD_STEPPE	REFUSED	0	0	22	0	0	2	Pos[x=-1, y=3, z=72]:minecraft:air	0
-20261228	27243	71	-7245	COLD_STEPPE	REFUSED	0	0	22	0	0	2	Pos[x=-72, y=3, z=-1]:minecraft:air	0
-20261228	27243	71	-7245	COLD_STEPPE	REFUSED	0	0	21	0	0	2	Pos[x=1, y=3, z=-72]:minecraft:air	0

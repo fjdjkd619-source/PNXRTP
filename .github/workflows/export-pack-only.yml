@@ -1,0 +1,81 @@
+name: Publish exact Fantasy R16 config pack
+on:
+  push:
+    branches: [work/r16-config-pack-only-20261230]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  export:
+    if: github.event.head_commit.message == 'Build isolated Fantasy R16 config-pack branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout isolated publishing branch
+        uses: actions/checkout@v4
+        with:
+          path: publisher
+      - name: Checkout exact latest Luna author source read-only
+        uses: actions/checkout@v4
+        with:
+          ref: 8af0e803ed56e144e7fc5c9483cf09926892afd6
+          path: art-source
+          persist-credentials: false
+      - name: Fetch immutable Quality32 source for exact reused files
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18214374392
+          run-id: 52683993338
+          github-token: ${{ github.token }}
+          path: ci-artifact
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the exact clean base and cache
+        run: |
+          python -m pip install numpy pyyaml
+          python - <<'PY'
+          import pathlib,hashlib,zipfile
+          root=pathlib.Path('ci-artifact'); checks={}
+          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+              h,n=line.split(maxsplit=1);checks[n.lstrip('*').removeprefix('./')]=h
+          def tree(base):
+              h=hashlib.sha256(); files=sorted(p for p in base.rglob('*') if p.is_file())
+              for p in files:h.update(p.relative_to(base).as_posix().encode()+b'\0'+hashlib.sha256(p.read_bytes()).digest())
+              return len(files),h.hexdigest()
+          base=root/'content-pack/terra-overworld-fantasy'
+          for p in base.rglob('*'):
+              if p.is_file():assert hashlib.sha256(p.read_bytes()).hexdigest()==checks[p.relative_to(root).as_posix()]
+          assert tree(base)==(1591,'74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8')
+          for n in ('author-expanded/Fantasy-R16-author-expanded.zip','author-expanded/composed-manifest.json','author-expanded/evidence/alias-delta.json'):
+              assert hashlib.sha256((root/n).read_bytes()).hexdigest()==checks[n]
+          with zipfile.ZipFile(root/'author-expanded/Fantasy-R16-author-expanded.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==1893
+              z.extractall('quality32-cache')
+          assert tree(pathlib.Path('quality32-cache'))==(1893,'137642f6c24a8a4c551092b05d15e4f1d5012b829f267b398d0dbcff5f01345b')
+          PY
+          git -C art-source fetch --depth 1 origin 82f2e2839cd3dcadbdeb19f998795c0621273e6a
+      - name: Compose latest thirty changed structures and exact unchanged source
+        run: |
+          python publisher/fast-compose.py
+          python publisher/canonicalize-and-verify.py
+          cat pack-export-result.json
+      - name: Publish config pack files only, no core, adapter or tooling
+        env:
+          TARGET: work/r16-config-pack-only-20261230
+          EXPECTED_PARENT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          cd publisher
+          test "$(git rev-parse HEAD)" = "$EXPECTED_PARENT"
+          git rm -rf .
+          cp -a ../final-pack/. .
+          git add -A
+          test "$(git ls-files | wc -l)" = 1893
+          test -f pack.yml
+          test ! -d .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Fantasy R16 standalone config pack from Luna 8af0e80; 151 models, latest 62 revisions'
+          git push origin "HEAD:refs/heads/$TARGET"
+          git rev-parse HEAD

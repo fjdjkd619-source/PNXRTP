@@ -1,3 +1,0 @@
-world=world|20261228|dimension=0
-target=1,0
-digest=646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f

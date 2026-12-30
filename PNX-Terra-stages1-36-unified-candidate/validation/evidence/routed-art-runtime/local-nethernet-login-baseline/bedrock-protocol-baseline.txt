@@ -1,7 +1,0 @@
-client_exit=4 server_exit=0
->   10:14:23 [main] [INFO] Opening server on 127.0.0.1:19911
->   10:14:23 [main] [INFO] Done (5.503s)! For help, type "help" or "?"
->   10:14:23 [Login Warmup] [WARN] Unable to initialise login authentication, logins will fail until the Minecraft auth service is reachable and the server is restarted
-{"ms":20410,"event":"error","message":"Connect timed out"}
-{"ms":20412,"event":"closed","chunks":0,"spawned":false,"code":4}
-Server closed connection: undefined

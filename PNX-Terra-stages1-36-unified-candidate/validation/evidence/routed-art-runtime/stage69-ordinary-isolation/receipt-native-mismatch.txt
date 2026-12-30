@@ -1,3 +1,0 @@
-java.util.concurrent.CompletionException: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
-Caused by: java.lang.IllegalStateException: Cannot open durable Terra cross-chunk journal at plugins/PNX-Terra/journal
-Caused by: java.io.IOException: incompatible generation policy receipt; refusing world/journal mutation

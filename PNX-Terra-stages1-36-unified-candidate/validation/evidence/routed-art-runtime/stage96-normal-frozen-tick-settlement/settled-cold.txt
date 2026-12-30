@@ -1,4 +1,0 @@
-cold-private-settled-frozen child_exit=137 seconds=19.09
-
-15:34:00 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_FROZEN_RAW_TICK_BYTES_PASS owners=4 scheduled/random keys=8
-15:34:01 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_ATOMIC_SETTLED_COLD_PASS owners=4 cells=786432 callbacks={ChunkPos[x=18, z=18]=1, ChunkPos[x=18, z=19]=1, ChunkPos[x=19, z=18]=1, ChunkPos[x=19, z=19]=1} effects=35de6952a0cf805c04688f3d946f0307db270603d35388508f21d5488815b45f

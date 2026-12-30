@@ -1,8 +1,0 @@
-INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=137,699,765 events=328,144 placements=325,410 startedAnchors=1,365 completedAnchors=1,365 appliedChunks=4 lastSequence=328,144 recoveryMillis=31,793 recoveredTailBytes=0
-05:49:13 [ComputeThreadPool-thread-1] [INFO] [PublicationProbe]: PUBLICATION_READY 0,1 dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
-05:49:13 [ComputeThreadPool-thread-0] [INFO] [PublicationProbe]: PUBLICATION_READY 0,-1 dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4
-05:49:13 [ComputeThreadPool-thread-1] [INFO] [PublicationProbe]: PUBLICATION_READY -1,0 4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
-05:49:13 [ComputeThreadPool-thread-0] [INFO] [PublicationProbe]: PUBLICATION_READY 0,0 23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98
-05:49:13 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=0]
-05:49:13 [main] [INFO] [PublicationProbe]: PUBLICATION_READY 1,0 646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f
-05:49:13 [main] [INFO] [PublicationProbe]: PUBLICATION COMPLETE 5/5

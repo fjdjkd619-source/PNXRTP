@@ -1,6 +1,0 @@
-STRICT_EVERBLOOM_BEARING_PASS mode=flat original=279734 support=0 reads=563262 total=279734 actors=8
-STRICT_EVERBLOOM_BEARING_PASS mode=dry-gap original=279734 support=1638 reads=568176 total=281372 actors=8
-STRICT_EVERBLOOM_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
-STRICT_EVERBLOOM_BEARING_REFUSAL mode=void reads=13 writes=0 baseChunks=0
-STRICT_EVERBLOOM_BEARING_REFUSAL mode=slope reads=177868 writes=0 baseChunks=0
-STRICT_EVERBLOOM_BEARING_REFUSAL mode=isolated-foot reads=13 writes=0 baseChunks=0

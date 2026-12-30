@@ -1,4 +1,0 @@
-  07:24:05 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=9704904377193cbe793fd1fc59ca199ea7abb890edf6cdaddcb718b6b907054a
-  07:24:06 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=3653
->   07:24:06 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5376
->   07:24:06 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=2346

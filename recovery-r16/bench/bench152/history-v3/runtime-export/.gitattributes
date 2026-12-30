@@ -1,4 +1,0 @@
-# Preserve original text evidence bytes, including CRLF telemetry.
-* -text whitespace=cr-at-eol
-# Exact captured console output contains a trailing space in two map summaries.
-*.log whitespace=cr-at-eol,-blank-at-eol

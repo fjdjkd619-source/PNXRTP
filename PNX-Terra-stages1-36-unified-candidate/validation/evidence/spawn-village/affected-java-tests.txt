@@ -1,3 +1,0 @@
-SpawnVillageBoundsProfileTest: PASS
-RuntimeBoundedPlacementGuardTest: PASS
-Stage31BoundsCatalogValidatorTest: PASS

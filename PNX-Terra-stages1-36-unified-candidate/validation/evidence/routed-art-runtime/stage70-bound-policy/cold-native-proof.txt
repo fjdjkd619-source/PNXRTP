@@ -1,4 +1,0 @@
-GROUPED_NATIVE_COLD_RECOVERY_COMPLETE syncs=424
-  07:44:06 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=1721b942f69ff10bb509c46b3b6cc02cda8772eaa437ccf2346bfbb0aaee939d
->   07:44:08 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5
->   07:44:08 [main] [INFO] [PNX-Terra]: [PNX-Terra] Structure placement total count=0

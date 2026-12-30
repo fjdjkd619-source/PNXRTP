@@ -1,2 +1,0 @@
-FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=8 chests=6 lootStacks=18 spawners=2 unchanged WAL
-Exception in thread "main" java.io.IOException: raw loot stack differs Cell[x=-80, y=157, z=15] {2=minecraft:compass:2, 11=minecraft:book:3, 21=minecraft:emerald:2} != {2=minecraft:compass:1, 11=minecraft:book:3, 21=minecraft:emerald:2}
