@@ -2,9 +2,9 @@
   "schema": "pnxterra.author-side-loot-registry",
   "schemaVersion": 1,
   "status": "author-side companions only; not wired into active SNBT/feature packs; fixed fixtures preserved",
-  "expectedFileCount": 149,
-  "expectedChestCount": 640,
-  "expectedEntryCount": 1928,
+  "expectedFileCount": 151,
+  "expectedChestCount": 654,
+  "expectedEntryCount": 1970,
   "validator": "recovery-r16/art/loot_tables/validate_authoring.py",
   "files": [
     {
@@ -1198,6 +1198,22 @@
       "tableCount": 7,
       "entryCount": 21,
       "sourcePath": "recovery-r16/art/flagship_amber_seven_gate_labyrinth.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/golden_phoenix_ascension_citadel.v1.authoring.json",
+      "structureId": "fantasy_golden_phoenix_ascension_citadel",
+      "name": "Golden Phoenix Ascension Citadel",
+      "tableCount": 6,
+      "entryCount": 18,
+      "sourcePath": "recovery-r16/art/flagship_golden_phoenix_ascension_citadel.py"
+    },
+    {
+      "path": "recovery-r16/art/loot_tables/ivory_ninefold_bridge_city.v1.authoring.json",
+      "structureId": "fantasy_ivory_ninefold_bridge_city",
+      "name": "Ivory Ninefold Bridge City",
+      "tableCount": 8,
+      "entryCount": 24,
+      "sourcePath": "recovery-r16/art/flagship_ivory_ninefold_bridge_city.py"
     }
   ]
 }
