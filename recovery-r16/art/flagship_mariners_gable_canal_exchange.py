@@ -135,5 +135,33 @@ def mariners_gable_canal_exchange():
     v.goal('western quay',-10,1,31);v.goal('west spice factor',-19,1,-16);v.goal('east shipwright factor',19,1,-16);v.goal('west cloth factor',-19,1,15);v.goal('east tavern factor',19,1,15);v.goal('upper civic chamber',0,13,-27);v.goal('trade charter archive',0,-7,24);v.goal('crossing crown',0,5,-11)
     for i,(cx,cz,rx,rz,h,mat) in enumerate(houses):
         v.goal('merchant upper loft '+str(i),cx,8,cz)
+    # Two distinct secondary merchant houses, rear street connections and working lofts.
+    for side in (-1,1):
+        cx=side*35;cz=0;h=13 if side<0 else 17
+        v.box(cx-5,0,-8,cx+5,0,8,CUT)
+        v.box(cx-5,1,-8,cx+5,h,8,BRICK if side<0 else WOOD)
+        v.box(cx-4,1,-7,cx+4,h-1,7,AIR)
+        v.box(cx-2,1,7,cx+2,5,8,AIR)
+        v.box(cx-4,7,-7,cx+4,7,7,WOOD)
+        for z in (-6,0,6):
+            for x in (cx-6,cx+6):
+                pillar(v,x,z,1,h-1,LOG,CUT)
+                v.box(x,4,z-1,x,6,z+1,ICE)
+                v.box(x,10,z-1,x,12,z+1,ICE)
+            v.box(cx-6,7,z-2,cx+6,7,z-2,LOG)
+        for x in range(cx-6,cx+7):
+            yy=h+1+(6-abs(x-cx) if side<0 else round(4*math.sqrt(max(0,1-((x-cx)/6)**2))))
+            v.box(x,yy-1,-9,x,yy,9,SLATE if side<0 else COPPER)
+            if side>0 and abs(x-cx)>=4:v.box(x,h-1,-8,x,yy,8,WOOD)
+            for z in (-9,9):v.box(x,yy-1,z,x,yy,z,CUT)
+        v.box(cx-3,1,-6,cx-1,1,-4,WOOD);v.set(cx-2,2,-5,LIGHT)
+        v.box(cx+2,8,1,cx+3,10,5,BOOK);v.set(cx+2,11,3,LIGHT)
+        v.box(min(cx,side*27),0,8,max(cx,side*27),0,10,CUT)
+        v.box(min(cx,side*27),1,8,max(cx,side*27),3,10,AIR)
+        v.box(min(cx,side*10),0,10,max(cx,side*10),0,12,CUT)
+        v.box(min(cx,side*10),1,10,max(cx,side*10),3,12,AIR)
+        supported_stair(v,cx-3,5,cx-3,-3,0,7,3,CUT)
+        v.goal('dyers rear workshop' if side<0 else 'shipwright assembly',cx,1,3)
+        v.goal('dyers cloth loft' if side<0 else 'shipwright cargo office',cx,8,-4)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
