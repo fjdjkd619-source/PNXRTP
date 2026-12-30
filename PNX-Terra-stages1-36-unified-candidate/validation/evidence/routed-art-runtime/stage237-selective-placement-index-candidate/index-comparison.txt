@@ -1,0 +1,1 @@
+EXACT_INDEX_TREE samePaths 13465 nonPlacementShardsByteExact 9369 placementValuesByteExact 615765 compressed 15092 oldPlacementBytes 307146562 newPlacementBytes 226464988 savings 80681574

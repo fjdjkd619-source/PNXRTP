@@ -1,0 +1,30 @@
+{
+  "old": "8f69e106ce938591367834e97421cb72bf4aa448e7413425529411f4afebf043",
+  "new": "b32e7cc9ac7a54d366b9327658d760fa3b28e03b481c24ad1673fc936cc967f9",
+  "changed": [
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$1.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$2.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$3.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$4.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$5.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$EntryConsumer.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$Mutation.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex$RecoveryBarrierObserver.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$1.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$2.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AnchorId.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$BoundedOutputStream.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$CloseAction.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$CompactionRotation.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$GroupIndexKey.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$GroupPlanLimitException.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$JournalStats.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$PreparedPlacement.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$TornTailEvidenceSummary.class",
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class",
+    "org/powernukkitx/terra/crosschunk/journal/JournalPlacementValueCodec.class"
+  ]
+}

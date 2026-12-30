@@ -1,0 +1,14 @@
+PLACEMENT_VALUE_CODEC_PASS cases=42 bounded, deterministic, raw fallback, CRC/trailing/truncated/expansion refusal
+COMPRESSED_DERIVED_INDEX_PASS scope, preflight, exact read and scan, duplicate, inner corruption independent of outer CRC
+AUTHORITY 450028 620194 615765:30fa71b6401c930687e54fddba4970b8aab1a116296191328b43b3d016697f9c:c5d6a2b243b8374f79fa300b427b46c9707d9bbb2e72e357f23b094b0bcdfdc6
+Dec 30, 2026 3:06:09 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal <init>
+INFO: Recovery target projection rows planned=1,285,670 written=67,686
+SELECTIVE_INDEX_OPEN seconds=186.347538538
+SELECTIVE_INDEX_LOGICAL_EXACT 615765:30fa71b6401c930687e54fddba4970b8aab1a116296191328b43b3d016697f9c:c5d6a2b243b8374f79fa300b427b46c9707d9bbb2e72e357f23b094b0bcdfdc6
+NATURAL_ROOT_READBACK fea61caa7790d4a1f39d24d2a4250a5c98670ef5fc52b1b57d09756467111e5c 174680 writes 3 actors 34 target chunks
+SELECTIVE_INDEX_BYTES total=248440723 placements=226464988 exactCap=335544320
+SELECTIVE_ACTUAL_REPLAY_PASS 615765 placements; unmodified receipt, tail, checkpoint
+
+real	3m13.264s
+user	1m29.868s
+sys	1m36.856s
