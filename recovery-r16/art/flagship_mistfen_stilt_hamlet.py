@@ -251,6 +251,11 @@ def mistfen_hamlet():
     for label,x,y,z in [('Marsh road',0,1,-34),('Main boardwalk',0,5,-8),('Market',2,5,0),('Weaver cottage',-18,5,9),('Fisher cottage',18,5,-2),('Herbalist cottage',-17,5,-10),('South dwelling',17,5,15),('North dwelling',6,5,-13),('Offering descent',0,5,25),('Buried rain shrine',0,-5,10)]:
         v.goal(label,x,y,z)
     v.goal('Boatwright workshop',-27,5,7)
+    # Accessible boatwright chart bench and spare oar rack on raised jetty.
+    v.box(-30,5,8,-29,5,10,WOOD);v.set(-29,6,9,LIGHT)
+    v.box(-28,5,10,-25,5,10,BOOK)
+    v.box(-29,4,7,-26,4,9,WOOD);v.box(-28,5,7,-26,7,9,AIR)
+    v.goal('boatwright chart and repair alcove',-28,5,8)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
