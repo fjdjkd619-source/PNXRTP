@@ -159,8 +159,40 @@ def winters_crown_ice_palace():
     for z in range(25,19,-1):
         y=z-25
         v.box(-2,-8,z,2,y,z,STONE);v.box(-2,y+1,z,2,y+3,z,AIR)
+    # Additional inhabited mezzanines independently articulated in the two wings.
+    from architecture_study03 import supported_stair
+    for side in (-1,1):
+        cx=side*29
+        v.box(cx-7,7,1,cx+7,7,13,SILVER)
+        v.box(cx-7,8,1,cx+7,9 if side<0 else 13,13,AIR)
+        for z in (2,7,12):
+            x=cx+side*9
+            v.box(x,8,z-1,x,10,z+1,GLASSICE)
+            v.box(x+side,7,z-2,x+side*2,7,z+2,BLUEICE)
+            for dz in (-2,2):pillar(v,x+side,z+dz,7,12,COLUMN,FROST)
+        v.box(cx-6,8,2,cx-4,8,4,SPRUCE)
+        v.set(cx-5,9,3,LANTERN)
+        v.box(cx+4,8,10,cx+6,9,12,BOOK)
+        supported_stair(v,cx-4,12,cx-4,3,0,7,3,SILVER)
+    # Deep carved external crown arcade and crystalline shoulder reliefs.
+    for side in (-1,1):
+        x=side*17
+        for z in (-25,-18,-11):
+            for y in (6,20):
+                v.box(x+side,y-1,z-2,x+side*3,y-1,z+2,SILVER)
+                v.box(x+side,y+9,z-2,x+side*2,y+9,z+2,BLUEICE)
+                for dz in (-2,2):
+                    pillar(v,x+side*2,z+dz,y,y+8,COLUMN,BLUEICE)
+                for k in range(3):v.box(x+side*2,y+8+k,z-k,x+side*2,y+8+k,z+k,SILVER)
+    # Hidden adjoining chamber below the forecourt, reachable from the original vault.
+    v.box(6,-8,6,15,-1,15,FROST)
+    v.box(7,-5,7,14,-2,14,AIR);v.box(7,-6,7,14,-6,14,SILVER)
+    v.box(5,-5,10,8,-2,12,AIR);v.box(5,-6,10,8,-6,12,SILVER)
+    for z in (8,13):pillar(v,13,z,-5,-2,COLUMN,BLUEICE)
+    v.box(12,-5,9,13,-5,11,AMETHYST);v.set(13,-4,10,LIGHT)
     for label,x,y,z in [('Glacier road',5,1,37),('Ice court',5,1,17),('Frost guard hall',-29,1,10),('Crystal archive',29,1,11),('Royal stair',0,1,8),('Throne balcony',0,15,-13),('Crown spiral entry',6,15,-22),('High crown balcony',0,29,-17),('Secret descent',0,1,25),('Hidden ice vault',0,-5,13)]:
         v.goal(label,x,y,z)
+    v.goal('frostwarden barrack loft',-29,8,5);v.goal('crystal scholars reading loft',29,8,5);v.goal('hidden crystalline memorial',10,-5,11)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
