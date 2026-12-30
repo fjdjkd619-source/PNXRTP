@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.IllegalStateException: No statically verified Terra bounds profile for structure: fantasy_r16_author_amber_honeycomb_fortress
+	at org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.lambda$requireVerified$1(OrigenBoundsCatalog.java:639)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at org.powernukkitx.terra.crosschunk.bounds.OrigenBoundsCatalog.requireVerified(OrigenBoundsCatalog.java:639)
+	at org.powernukkitx.terra.InitialAuthorOverlayRegistryWitness.main(InitialAuthorOverlayRegistryWitness.java:26)
