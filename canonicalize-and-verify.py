@@ -13,5 +13,6 @@ for r in m['records'].values():
   assert new not in prefix;p.write_bytes(prefix.replace(old,new)+suffix);assert p.read_bytes().endswith(suffix);total+=n
 files=[p for p in dest.rglob('*') if p.is_file()];assert len(files)==1893 and len(list((dest/'structures/fantasy').glob('fantasy_r16_author_*.tesf')))==151 and len(list((dest/'features/fantasy').glob('fantasy_r16_author_*.yml')))==151
 assert (dest/'pack.yml').is_file() and all(not p.is_symlink() and p.suffix not in ('.jar','.java','.mcpack') for p in files)
+assert tree(dest)=='1374fd73cb00a24bd7a009d51a3ecea3476252362379d8a4a855fbee56da7b8b'
 print('R16_CONFIG_PACK_SHA256_TREE',tree(dest),'FILES',len(files),'ALIAS_GUARDS',total)
 (root/'pack-export-result.json').write_text(json.dumps({'tree':tree(dest),'files':len(files),'author_source':'8af0e803ed56e144e7fc5c9483cf09926892afd6','aliases':151,'chests':654,'entries':1970,'natural_candidates':58,'lab_only':93,'native_new_content':'not tested'},indent=2))

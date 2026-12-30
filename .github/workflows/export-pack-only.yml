@@ -28,12 +28,13 @@ jobs:
           run-id: 52683993338
           github-token: ${{ github.token }}
           path: ci-artifact
+          merge-multiple: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify the exact clean base and cache
         run: |
-          python -m pip install numpy pyyaml
+          python -m pip install numpy==2.3.5 pyyaml==6.0.3
           python - <<'PY'
           import pathlib,hashlib,zipfile
           root=pathlib.Path('ci-artifact'); checks={}
@@ -70,7 +71,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_PARENT"
           git rm -rf .
           cp -a ../final-pack/. .
+          git config core.autocrlf false
           git add -A
+          test "$(git write-tree)" = c45d4d8bff948e2812d63f6795a87cbd92959e98
           test "$(git ls-files | wc -l)" = 1893
           test -f pack.yml
           test ! -d .github
