@@ -1,0 +1,14 @@
+{
+  "scope": "same-directory recovery after controlled Stage250 timeout, five native reservations and thin index, actual Pass40 natural distributor witness seed20261228 origin(-507,71,3647), radius4 center(-32,227), only ordinary COMPLETE requests, isolated cloud",
+  "state": "COMPLETE",
+  "core": "9dcc5a1f159081b768586b5a998859bb5128e2d5cabd94ee8f637488bfa25429",
+  "adapter": "a385aee0020eb86023509182aea1ac07691ebeeb0649aecddcec2947c677a3d6",
+  "packTree": "c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9",
+  "childExit": 0,
+  "seconds": 297.09,
+  "commandElapsedSeconds": 254.16,
+  "duplicateStartRejected": true,
+  "centerConfirmed": true,
+  "durablePrephysicsRows": 34,
+  "anchorCompletionRows": 59
+}

@@ -1,0 +1,1 @@
+TRUE_TERRA_ANCHOR_PRIORITY_PASS state2 before state0, state4 only existing local finalization, unchanged full reach and fairness

@@ -1,0 +1,112 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/baseline/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T15:26:02.108435944Z main WARN Advanced terminal features are not available in this environment
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Initializing Terra...
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Loading config.yml
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Loading config values from config.yml
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Loading 36 Terra addons:
+        - biome-provider-extrusion@1.0.0-BETA+016961c19
+        - biome-provider-image@1.0.1-BETA+016961c19
+        - biome-provider-image-v2@1.0.1-BETA+016961c19
+        - biome-provider-pipeline@1.0.2-BETA+016961c19
+        - biome-provider-pipeline-v2@1.0.1-BETA+016961c19
+        - biome-provider-single@1.0.0-BETA+016961c19
+        - biome-query-api@1.0.0-BETA+016961c19
+        - chunk-generator-noise-3d@1.2.1-BETA+016961c19
+        - command-addons@1.0.0-BETA+016961c19
+        - command-packs@1.0.0-BETA+016961c19
+        - command-profiler@1.0.0-BETA+016961c19
+        - command-structures@1.0.0-BETA+016961c19
+        - config-biome@1.0.0-BETA+016961c19
+        - config-distributors@1.0.1-BETA+016961c19
+        - config-feature@1.0.0-BETA+016961c19
+        - config-flora@1.0.1-BETA+016961c19
+        - config-locators@1.1.1-BETA+016961c19
+        - config-noise-function@1.2.0-BETA+016961c19
+        - config-number-predicate@1.0.0-BETA+016961c19
+        - config-ore@1.1.1-BETA+016961c19
+        - config-palette@1.0.0-BETA+016961c19
+        - config-structure@1.0.1-BETA+016961c19
+        - generation-stage-feature@1.1.0-BETA+016961c19
+        - generation-stage-structure@1.0.0-BETA+016961c19
+        - language-yaml@1.0.0-BETA+016961c19
+        - library-image@1.1.0-BETA+016961c19
+        - locator-slant-noise-3d@1.0.0-BETA+016961c19
+        - palette-block-shortcut@1.0.0-BETA+016961c19
+        - pipeline-image@1.0.0-BETA+016961c19
+        - structure-block-shortcut@1.0.0-BETA+016961c19
+        - structure-function-check-noise-3d@1.0.1-BETA+016961c19
+        - structure-mutator@0.1.0-BETA+016961c19
+        - structure-sponge-loader@1.0.0-BETA+016961c19
+        - structure-terrascript-loader@1.2.0-BETA+016961c19
+        - terra@1.0.0
+        - terrascript-function-sampler@1.0.0-BETA+016961c19
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Terra addons successfully loaded.
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Finished initialization.
+[36m15:26:04[m [[33mmain[m] [[m[34mINFO[m[m] Loading config packs...
+[36m15:26:14[m [[33mmain[m] [[m[34mINFO[m[m] Loading config pack "overworld:overworld"
+[36m15:26:20[m [[33mmain[m] [[m[34mINFO[m[m] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 15860.524335ms.
+[36m15:26:20[m [[33mmain[m] [[m[34mINFO[m[m] Loaded packs.
+NATIVE_AUTHOR_PROVIDER_PANEL desired=58 missing=[] additionalQueries=44853
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_aureate_reliquary biome=GOLDEN_ASPEN_SANCTUM accepted=false baseChunks=31
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_bamboo_rainleaf_tea_academy biome=BAMBOO_JUNGLE accepted=true baseChunks=17
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_blackthorn_cathedral biome=PALE_GARDEN accepted=false baseChunks=41
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_blueglass_icehouse biome=LAND_GLACIER accepted=false baseChunks=14
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_celadon_rice_shrine_village biome=MONSOON_FOREST accepted=true baseChunks=34
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_cinderwake_thermal_baths biome=YELLOWSTONE accepted=false baseChunks=79
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_cloudbarley_pass biome=HIGHLANDS accepted=false baseChunks=18
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_cloudseed_arboreal_repository biome=CLOUD_FOREST accepted=false baseChunks=14
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_copperleaf_royal_mint biome=YELLOW_MAPLE_GROVE accepted=false baseChunks=16
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_crown_of_asteria biome=SKYFALL_MEADOW accepted=false baseChunks=19
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_diksam_windglass_beacon biome=DIKSAM_PLATEAU accepted=false baseChunks=15
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_duskpetal_lantern_district biome=MAPLE_GROVE accepted=false baseChunks=72
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_emberwadi_cliff_city biome=FANTASY_CANYONLANDS accepted=false baseChunks=13
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_fablecap_canopy_hamlet biome=MUSHROOM_FIELDS accepted=false baseChunks=44
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_frostclock_guild_market biome=SNOWY_MEADOW accepted=false baseChunks=29
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_frosthollow_clan_hall biome=SNOWY_TAIGA accepted=false baseChunks=11
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_gossamer_spire_silk_guild biome=GALLERY_FOREST accepted=false baseChunks=9
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_hearthroot_feast_hall biome=ASPEN_FOREST accepted=false baseChunks=28
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_honeyveil_apiary biome=SUNFLOWER_PRAIRIE accepted=false baseChunks=36
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_inkspire_arcane_academy biome=OAK_FOREST accepted=false baseChunks=36
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_jadefall_ruins biome=JUNGLE accepted=false baseChunks=39
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_kintsugi_ledger_vault biome=SAKURA_GROVE accepted=false baseChunks=39
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_mirrorwater_abbey biome=ENCHANTED_GROVE accepted=false baseChunks=14
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_moonmoth_hatchery biome=FANTASY_WHISPERING_PLAINS accepted=true baseChunks=42
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_moonrift_cliff_sanctuary biome=ANCIENT_HIGHLANDS accepted=false baseChunks=30
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_nacre_canopy_conservatory biome=AZALEA_FOREST accepted=false baseChunks=23
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_oathglass_tribunal biome=ANCIENT_HIGHLANDS_MEDITERRANEAN accepted=false baseChunks=26
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_ochre_falcon_stair_sanctuary biome=BADLANDS accepted=false baseChunks=73
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_onyx_ivory_stratagem_court biome=FANTASY_WHISPERING_VALLEYS accepted=false baseChunks=28
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_orange_desert_mosaic_guild biome=ORANGE_DESERT accepted=false baseChunks=13
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_pearlescent_tide_shell_theatre biome=PEARLESCENT_DESERT accepted=false baseChunks=20
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_petalmoon_tea_pavilion biome=ENCHANTED_GROVE_SUBTROPICAL accepted=false baseChunks=47
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_pine_barrens_sawyer_guild biome=PINE_BARRENS accepted=true baseChunks=16
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_rainspoke_mill biome=TEMPERATE_GRASSLAND accepted=false baseChunks=53
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_ravencrag_fortress biome=SNOWY_BLACKSTONE_MOUNTAINS accepted=false baseChunks=21
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_red_desert_ruby_gate_bazaar biome=RED_DESERT accepted=false baseChunks=18
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_rocky_desert_camel_hospice biome=ROCKY_DESERT accepted=false baseChunks=15
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_rookscar_bastion biome=ROCKY_GRASSLAND accepted=false baseChunks=39
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_roseglass_herbal_cloister biome=RED_MAPLE_GROVE accepted=false baseChunks=17
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_rosethorn_labyrinth biome=BIRCH_FOREST accepted=true baseChunks=49
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_safflower_court biome=XERIC_SHRUBLAND accepted=false baseChunks=91
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_saffron_sandglass_works biome=GLASSWIND_BADLANDS accepted=false baseChunks=20
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_saltglass_caravanserai biome=DESERT accepted=false baseChunks=50
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_savanna_sundial_caravan_court biome=GRASS_SAVANNA accepted=false baseChunks=26
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_silversong_lyric_house biome=FLOWERING_FOREST accepted=false baseChunks=53
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_sleeping_stone_warden biome=OBSIDIAN_CROWN_RANGE accepted=false baseChunks=18
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_snowy_badlands_icebound_rampart biome=SNOWY_BADLANDS accepted=false baseChunks=15
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_steppe_falcon_caravan_belfry biome=COLD_STEPPE accepted=false baseChunks=13
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_steppe_silk_crown_bazaar biome=STEPPE accepted=false baseChunks=20
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_sunring_trials biome=PRAIRIE accepted=false baseChunks=31
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_sunscar_pilgrimage biome=DESERT_TERRACES accepted=false baseChunks=11
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_sunstone_kiln_district biome=SAVANNA accepted=false baseChunks=12
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_thornsorrow_gaol biome=WRAITHBONE_STEPPE accepted=false baseChunks=14
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_thornveil_courier_aerie biome=TEMPERATE_ALPHA_MOUNTAINS accepted=false baseChunks=13
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_tundra_aurora_sled_refuge biome=TUNDRA accepted=false baseChunks=23
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_velvetstar_marionette_theatre biome=BROADLEAF_FOREST accepted=false baseChunks=29
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_vesper_loom_archive biome=DARK_FOREST accepted=false baseChunks=58
+NATIVE_NATURAL_PANEL root=fantasy_r16_author_winters_crown_ice_palace biome=SNOWY_PLAINS accepted=false baseChunks=89
+NATIVE_AUTHOR_SITE_PANEL_COMPLETE roots=58 accepted=5 eligible=319 attempted=505 baseChunks=1784 no distributor/world/client

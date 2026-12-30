@@ -1,0 +1,7 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.jline.nativ.JLineNativeLoader in an unnamed module (file:/home/runner/work/PNXRTP/PNXRTP/baseline/pnx/powernukkitx.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-30T15:25:29.251281885Z main WARN Advanced terminal features are not available in this environment
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=151 tables=654 entries=1970 instances=41856 variableTables=654 stacks=67662 exact20SwordEntries=16 exact20SwordSelections=226

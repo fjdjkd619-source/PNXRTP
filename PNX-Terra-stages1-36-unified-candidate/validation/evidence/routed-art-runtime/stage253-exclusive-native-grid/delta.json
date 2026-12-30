@@ -1,0 +1,243 @@
+{
+  "oldCell": 4352,
+  "candidateCell": 416,
+  "densityMultiplier": 109.44378698224853,
+  "minAxisGap": 161,
+  "minPairReadWriteGap": 29,
+  "maxDryRadius": 66,
+  "changes": {
+    "features/fantasy/fantasy_r16_author_aureate_reliquary.yml": {
+      "old": "48a83861650e2a27ff29a064d7f687c0feb6adc5ca64bf45106446817041ca4c",
+      "new": "2ae02d6032939c84d9d7c0395a7a5cbe1271ae671eff0313c18d1232d6fc926a"
+    },
+    "features/fantasy/fantasy_r16_author_bamboo_rainleaf_tea_academy.yml": {
+      "old": "2f97ddf9d9f177b5b8826e7303f932cbc99ae02b8f097369db742ebaf9265e1e",
+      "new": "5470557731481c53917553492f9da39be379bc00f8fb6dca1c9a56de25962e82"
+    },
+    "features/fantasy/fantasy_r16_author_blackthorn_cathedral.yml": {
+      "old": "48621f2a101b378dba80725bfb66f3c82ce60a5ac8049ca37173e02db27ada1f",
+      "new": "06600c7026e5a6b9079f2008bb48ba9007eead42c49dc9b9819cebed617aec2a"
+    },
+    "features/fantasy/fantasy_r16_author_blueglass_icehouse.yml": {
+      "old": "9fbbf1eafb40f404e971078c206e728258736f757c57590de848bc7cf4341922",
+      "new": "fc3cdc7b582a29caa2db4e994f7d532440b09c44adc7eba294f2238ececca3ba"
+    },
+    "features/fantasy/fantasy_r16_author_celadon_rice_shrine_village.yml": {
+      "old": "8bec734356805076b3cd6aecefc2a0d191a970bd1e44dcb6d306486f14b28585",
+      "new": "2657cadeb30920a0f66aa5a38a456f0b37f6c52773ae0f7507a7536d5adb174e"
+    },
+    "features/fantasy/fantasy_r16_author_cinderwake_thermal_baths.yml": {
+      "old": "0a8c2d5be4d1c38c91dd1da1561de19986d08072bb9925acc003bbf3b461df29",
+      "new": "911576230b0ee1e1171b7f0e53d50bd0264040d9b8ebbaaf1d1f122b759b2c22"
+    },
+    "features/fantasy/fantasy_r16_author_cloudbarley_pass.yml": {
+      "old": "31ef4451ef856b03bd0c153009a6147db5ad9677621b6b3a2791a5465f01b2be",
+      "new": "b3e3dc848e57cbdc658f1fc528e9d908dd686bcd1ee2fac3de8a5e33fe06b2bc"
+    },
+    "features/fantasy/fantasy_r16_author_cloudseed_arboreal_repository.yml": {
+      "old": "df0029fb219e0fe2bc5c4cff513940cb0cd9370a7525ddc4b7bad7fc8e01bbb2",
+      "new": "5e9e56675e5631183e487840926a6b3e1a148d647ed336cafb4f4faa4e63bb66"
+    },
+    "features/fantasy/fantasy_r16_author_copperleaf_royal_mint.yml": {
+      "old": "f45eac63c2a6a6697bb1e42e8323b97b67dccf781caca6ab324137ae71f6e9f9",
+      "new": "a5db4f199ace5d4d88e21da5ffe059ca8631812a63f88f0118e5bff84032d4cf"
+    },
+    "features/fantasy/fantasy_r16_author_crown_of_asteria.yml": {
+      "old": "0e62adbf1388d6fb49c1cefb852f322a1b4524828160642bbf19a4786f25796e",
+      "new": "c78284362d235138ea59d93b9ab1d9896d6162d4a1368a54d37b277b9710f96f"
+    },
+    "features/fantasy/fantasy_r16_author_diksam_windglass_beacon.yml": {
+      "old": "d9929b0338b67266665ff2e2ac3f8a3c6697d170c0a45912514c4dac1eba5f58",
+      "new": "49e543fa69cf49167bb22836dfed266feff14c801148b899f844cd62542343b5"
+    },
+    "features/fantasy/fantasy_r16_author_duskpetal_lantern_district.yml": {
+      "old": "6641ca7570103655955a4892c0dca404ccf16288c82190119cb156ab0d15d0c6",
+      "new": "5a098bed5329be4718f283bbb9117e3be4952569fa83cf54d4001a4eccd82d97"
+    },
+    "features/fantasy/fantasy_r16_author_emberwadi_cliff_city.yml": {
+      "old": "be9f858eebddb6ee211359f88c792147d65d6cead0f96a23086ad23e95935d8b",
+      "new": "08e8cf7ea43a25a15523a8869a03fd8af5cbe1f601a8ae06ba932116af75e264"
+    },
+    "features/fantasy/fantasy_r16_author_fablecap_canopy_hamlet.yml": {
+      "old": "dc8b8c8e6da427e8acc83d7d1d73d0195532cbeeb51ff1424d6e0fece1e89f69",
+      "new": "de786e72d164d446306e41df9bc82760473847ee95e11bc1c876c632476458cd"
+    },
+    "features/fantasy/fantasy_r16_author_frostclock_guild_market.yml": {
+      "old": "3851bef53a3d42b681213a5a294c8993e4f605474d6e2c9c05400e1ecbabfa3c",
+      "new": "219a3b5f2f28ff2278de7248dd3f55e452eb152f6283f3ac38c1ba650226fd01"
+    },
+    "features/fantasy/fantasy_r16_author_frosthollow_clan_hall.yml": {
+      "old": "92e50eefa01b1714a354540994cb87997c869b78838c4174f7b4b48efdec0501",
+      "new": "d84a0397e36b455ca547f1cec74ae0cc3fbe4e26c28c7b9f46cc5f216ae4fada"
+    },
+    "features/fantasy/fantasy_r16_author_gossamer_spire_silk_guild.yml": {
+      "old": "05990008726b24d703d18ec03080f4787e8422b83d9b9e448df66fef1b17668d",
+      "new": "a56abeba1ae641fe413bf940ffc657c8ebbd4bf405aa3cbef958e120ddbdd9fe"
+    },
+    "features/fantasy/fantasy_r16_author_hearthroot_feast_hall.yml": {
+      "old": "5486c34bee9ecf46a9c16a046627a8ad1c26ab1fc813bb864920f74e45be7304",
+      "new": "96c1c1066ecd17d61dddeab503117fbdc0843db767da8f9c1e68d1f4b31cc734"
+    },
+    "features/fantasy/fantasy_r16_author_honeyveil_apiary.yml": {
+      "old": "d72b66496fd88f3f3c96778223608c7aef801a9e00c16e02c1aab1e708d4db2c",
+      "new": "c26944c69e4efa2553fef96f723bb47b8aeefc58b93ce8057c3e1a41c7b1e0cc"
+    },
+    "features/fantasy/fantasy_r16_author_inkspire_arcane_academy.yml": {
+      "old": "8104aed369301a2379eab1dce58a4ff7aeca79fc75691c02cf31f5abcedfeead",
+      "new": "e8bbfd20b1f0ac214e1db7e34a6523d3e9a3c14efc17b540c22e828dcbbddc5d"
+    },
+    "features/fantasy/fantasy_r16_author_jadefall_ruins.yml": {
+      "old": "b8f006c66be9cd4805db78cffb808be1c5dba7421d8843e3ac143bafb831fdac",
+      "new": "6b936ae3d7530afc04d0bdfdee5a733c6a98eceb6ee5b359baa0e9a1d8bb5e19"
+    },
+    "features/fantasy/fantasy_r16_author_kintsugi_ledger_vault.yml": {
+      "old": "56e612a5f184df16c990a607bb1e7353bb898513f5db77c98126605b6634bf76",
+      "new": "1ea378466164e0895fb17aa61d3e52cb437c61550352df116b8a51fb0a11a920"
+    },
+    "features/fantasy/fantasy_r16_author_mirrorwater_abbey.yml": {
+      "old": "4630bba46ad374ac16315937d0654cf1332271add4c5184a6601b5114e046eb1",
+      "new": "1cefba423bbd45fc09c2840cc1e138efc605d5a6250ec4f3724fcadee05e21e3"
+    },
+    "features/fantasy/fantasy_r16_author_moonmoth_hatchery.yml": {
+      "old": "8211fd3c76c239265e946f6ba92fa17a538e085691670d86caeb2216d44a1d56",
+      "new": "8bd295377206e382c27364c67460ba57f991ab69e474987053041aab4ede6c7f"
+    },
+    "features/fantasy/fantasy_r16_author_moonrift_cliff_sanctuary.yml": {
+      "old": "35acd6844ac29f60846788a51b2123f48569abc54320aba3a203433acfcc7137",
+      "new": "e7a5eafa128b923c3e1d501bf16c95cdef5da95375700856b5d83ffca9762929"
+    },
+    "features/fantasy/fantasy_r16_author_nacre_canopy_conservatory.yml": {
+      "old": "9929df4a6cb46055f1a16a43c9603dc355c00c8d2152109b00faa97110a4d542",
+      "new": "3d4495f7761f86e3463e5adb1a78087e8274c77a564284fc861d15a31924951a"
+    },
+    "features/fantasy/fantasy_r16_author_oathglass_tribunal.yml": {
+      "old": "21f39f2d9780aa24a70defacd1f056d93c3804d4d7cd91c380a0cb761702bf06",
+      "new": "7679cfb5931ebd9afb4bccfa4eb716a3e11a5110d221b7761afdb00251b6f596"
+    },
+    "features/fantasy/fantasy_r16_author_ochre_falcon_stair_sanctuary.yml": {
+      "old": "6c39c24393a96c867b6e1b43ce3c32154c7d9f18ba7480647f170689ef16e18a",
+      "new": "cb2fed7cc2438743554d1e07fd272c0d13c88514633f9e3e3c6d7e27fc369d96"
+    },
+    "features/fantasy/fantasy_r16_author_onyx_ivory_stratagem_court.yml": {
+      "old": "d7b8d689002ae9f85d566bc1fa0badc9f98455ed400d0c503393aaeab93db665",
+      "new": "92ec2781864f13c721225f32e972df7489207f51ebe2497c7af8c3a787f3e68f"
+    },
+    "features/fantasy/fantasy_r16_author_orange_desert_mosaic_guild.yml": {
+      "old": "0f925ba48d27444c327799f882569e34e660af6728b34c0cd1aa4afc12158511",
+      "new": "e3737eec1cb5fc2b1b3ec4dcb47f5ef7c909d58db5e3a49c9f649a054c885a7b"
+    },
+    "features/fantasy/fantasy_r16_author_pearlescent_tide_shell_theatre.yml": {
+      "old": "9b8dff7944c1aa906285fdba7198332c8edee33452a4390f77663cac3caaf214",
+      "new": "579b9adaa255f446121ecbecf3e894dc64c8d6c3a65820ae5fc706a6b1ae85b9"
+    },
+    "features/fantasy/fantasy_r16_author_petalmoon_tea_pavilion.yml": {
+      "old": "5a5d6cf119c9ce38625dd5342367f686f84ae8386a47014313e08349d7ebac9b",
+      "new": "efd804ab5b16dd0abd7273d1474da8bc7a9f05cada84d06e624be1d858f729d2"
+    },
+    "features/fantasy/fantasy_r16_author_pine_barrens_sawyer_guild.yml": {
+      "old": "43e8fb8e6e4910c8de159b413969a4e197a32823073721cd08549a3c7e831592",
+      "new": "232ffdaf96931df5c5b1a4a7954d318bf79e3690bfa6801b163cf23b36e3f116"
+    },
+    "features/fantasy/fantasy_r16_author_rainspoke_mill.yml": {
+      "old": "12313ce8bc27e92ae770873cad0736eac4a0c41eb922251f762dd3680936d8ac",
+      "new": "80b8d342b4ee99a4789b263a490c20e58f32c9eacfecb23437a733e943b99754"
+    },
+    "features/fantasy/fantasy_r16_author_ravencrag_fortress.yml": {
+      "old": "cbd893c0a983de89ffad4d7d56d3f8d0b032ec70c152a7f43cba95030a4a9f66",
+      "new": "ec5f286ecbab5ff602ccc0825326a0cf925b843702872b38fb0be1a12b1916bd"
+    },
+    "features/fantasy/fantasy_r16_author_red_desert_ruby_gate_bazaar.yml": {
+      "old": "9410f36c40d235316bcc61099e3fdba6efeb97e734217580e68007ca0bc47bfd",
+      "new": "5c27c74f753d06949f059a0585eba4b213d97013782208d352bd639babf5ea7d"
+    },
+    "features/fantasy/fantasy_r16_author_rocky_desert_camel_hospice.yml": {
+      "old": "c93104ff7d3928c796a572d075805554d7e9b269796beb83c2d675bf97d753a5",
+      "new": "3f3dd4706283392586a07162d70f637425d0848fef22050ee6e3d3da92dcea04"
+    },
+    "features/fantasy/fantasy_r16_author_rookscar_bastion.yml": {
+      "old": "93cdfbbdb21b2cc98341c348303151e980acb6b94e2b0a976dc7f97c5e59f670",
+      "new": "a668b68185da795ab7f22c6b96893fce5d955a7c83a40f653ab75837ab1901f1"
+    },
+    "features/fantasy/fantasy_r16_author_roseglass_herbal_cloister.yml": {
+      "old": "2877abdf5deb460dc210d41b485e953624c7220c9fe28581bff3eea9149bd4c2",
+      "new": "25cc8657813fc0d1037c3b40f35a8e4cf89ab1fd86dd31289368cafcd14d0a28"
+    },
+    "features/fantasy/fantasy_r16_author_rosethorn_labyrinth.yml": {
+      "old": "2c64f771a81cdd37e4ba00ca3d9ce86f2c09b87074c551cfc3ade1fb893f952c",
+      "new": "3c2108c963ab39dec3226d0a6c5ac460755f6d9412d5fd010dfcefb10bea7a09"
+    },
+    "features/fantasy/fantasy_r16_author_safflower_court.yml": {
+      "old": "c563dc6bfb03d1078a87647bdd58db062b88feda48c40e88ef192877534c9062",
+      "new": "c0ea9407966f7ce80c26c7f55750ba101c7c336b28907cccf405134bbdfa6e07"
+    },
+    "features/fantasy/fantasy_r16_author_saffron_sandglass_works.yml": {
+      "old": "96bf892fe4e7ebe50d6c028a8eacc03902e870a28ec531509fd5d6feacce8dd6",
+      "new": "e45afb04e7a9899dd324afaf2411824c89cda26b8a69616bf99c5b53b722fbf8"
+    },
+    "features/fantasy/fantasy_r16_author_saltglass_caravanserai.yml": {
+      "old": "119fd591294ec55e73d7930307d9f2f7d5bee3e5bb25ce3b0a8bd0315cd9d596",
+      "new": "fea67db412369dea2fe5b68ad92cc082e338553d99546c340de7228357e4373b"
+    },
+    "features/fantasy/fantasy_r16_author_savanna_sundial_caravan_court.yml": {
+      "old": "956ad672b913a0a151e0e434fa762d42bda05b991ec0b3288495a669e2d62166",
+      "new": "7913ca14f0a096152f53addf3c82cd5479448722cc63a63396188e3424e9518d"
+    },
+    "features/fantasy/fantasy_r16_author_silversong_lyric_house.yml": {
+      "old": "dadb85a80c07b40a740253721570ba9ca290c15b4367b01051477aed4d238e96",
+      "new": "a63def375a859d4f7827b5e0d8b28611c9d9b6f989b13ab8452c2cf081b54d24"
+    },
+    "features/fantasy/fantasy_r16_author_sleeping_stone_warden.yml": {
+      "old": "3d31d8e64620feafe8fd8e53fde47396e077cc230aab8c8c2ff435c14b5d7acc",
+      "new": "48826e619a74ebbf3c81d9883372cdc65a74a5a3ac45150023709c6e6c81d7b8"
+    },
+    "features/fantasy/fantasy_r16_author_snowy_badlands_icebound_rampart.yml": {
+      "old": "bfcba63872f21602e7e75456d4723e8ccc34240f02554a038e1f8b42d80040b7",
+      "new": "cc8d666c9393c6dc76593420370a405dedced6a52c13bf20fd65f0e642e657ea"
+    },
+    "features/fantasy/fantasy_r16_author_steppe_falcon_caravan_belfry.yml": {
+      "old": "3c7d014fae7050d807dcec8b8eaf3daf24d9c816dea68f793d8719011f1bfd33",
+      "new": "91133bd789baf59ce3e57fb8dc03eddc14254f614e0d77dc13be9ae2676ebcac"
+    },
+    "features/fantasy/fantasy_r16_author_steppe_silk_crown_bazaar.yml": {
+      "old": "52e3fb7b1315ab6013f57a0c0486323b182599984151685a555fc8820aad4efd",
+      "new": "7b26011534beaf38fa7b1490d7ec13992fda73f280cda2077e3427df5ac1ee48"
+    },
+    "features/fantasy/fantasy_r16_author_sunring_trials.yml": {
+      "old": "9d1781dc4fb567ed9e1276fbb72f47943e5131f2934be371c59445d09ed6a2e3",
+      "new": "2532e5b81535797c6cafadd94f3d225be91b58c637d92e92eaff65c19763d410"
+    },
+    "features/fantasy/fantasy_r16_author_sunscar_pilgrimage.yml": {
+      "old": "88586035108c6fd88c05f06e9c018960acc26d40f1f90e85ff75534e53e75bf0",
+      "new": "785ba5c0fd00a6d2f295b2f0266d60b4234a88e24af273b10453a28a7228318f"
+    },
+    "features/fantasy/fantasy_r16_author_sunstone_kiln_district.yml": {
+      "old": "f15f29b9ce5c037566a455fa37e77211404f1166641cc5c633c23e77c4095180",
+      "new": "da6fec4372da05f0a4efab10831afce080c31f65745372ce2fa3122403ad6832"
+    },
+    "features/fantasy/fantasy_r16_author_thornsorrow_gaol.yml": {
+      "old": "35a2fa8c7045c945a2ed54b4a0b4736a5c0cf79c6781500c0c6ce94532fdf72a",
+      "new": "fdcd0d44bd8285ffb22c76b0aa3e10bfe552a1646e7df1971979f510c4c237ab"
+    },
+    "features/fantasy/fantasy_r16_author_thornveil_courier_aerie.yml": {
+      "old": "6561485c01a3c813674566a5b1f7d5c88242034952401084254462fdbf4ad001",
+      "new": "599505b6b4da6197d5f07c7f854acb52f168d8dc25463ba1ced84ec970fbb0b6"
+    },
+    "features/fantasy/fantasy_r16_author_tundra_aurora_sled_refuge.yml": {
+      "old": "de0e0299c1666a2041e9cd8adcd3f2ee157f4804ebbd6b2198be88db5bcc948b",
+      "new": "9602ef8b09c70e73abf3aa8992683b295d6f9772e2fb635d82d549b53cb7e2ed"
+    },
+    "features/fantasy/fantasy_r16_author_velvetstar_marionette_theatre.yml": {
+      "old": "72dd56822bb30d829844a717b3a203472f9a5a1e7424d49beda8b26ebc990d9e",
+      "new": "2666f1b9180c1669d42defa18c3cfd99ac7733afb50579f82276e5c1a6de7499"
+    },
+    "features/fantasy/fantasy_r16_author_vesper_loom_archive.yml": {
+      "old": "a5aabeb84e5983610588b325f915d17efad5c813325292b2fed0f178305fe09f",
+      "new": "65dac9cb392aefb2138e695659c4ace4a5fbef0dc02887dceac2c0c48c9bf406"
+    },
+    "features/fantasy/fantasy_r16_author_winters_crown_ice_palace.yml": {
+      "old": "d6fa1c45a3d15e71883638ac4b359c225acdc7722367549d8f91747fff86dffa",
+      "new": "6f8337fd6aa6ff178fe7349714de4efd29531b13eed9776d2cb4c0b4acc03589"
+    }
+  },
+  "scope": "dry natural candidate only; TOP global surface before original clamped solid filter; historic/lab unchanged; no runtime/site acceptance"
+}

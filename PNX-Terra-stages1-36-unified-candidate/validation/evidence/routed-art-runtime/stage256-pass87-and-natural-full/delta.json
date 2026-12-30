@@ -1,0 +1,43 @@
+{
+  "core": {
+    "base": "49bec83acdae674aa97ada13c161a03ce29a8032ab9cf2059efa61043e479844",
+    "candidate": "9dcc5a1f159081b768586b5a998859bb5128e2d5cabd94ee8f637488bfa25429",
+    "changed": [
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations$Piece.class",
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations$Target.class",
+      "org/powernukkitx/level/generator/object/structures/utils/NativeStructureReservations.class"
+    ]
+  },
+  "adapter": {
+    "base": "8f69e106ce938591367834e97421cb72bf4aa448e7413425529411f4afebf043",
+    "candidate": "a385aee0020eb86023509182aea1ac07691ebeeb0649aecddcec2947c677a3d6",
+    "changed": [
+      "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool$CloseAction.class",
+      "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool$CountingOutputStream.class",
+      "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool$LocationConsumer.class",
+      "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool$PlacementLocation.class",
+      "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$1.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$2.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AnchorId.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$BoundedOutputStream.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$CloseAction.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$CompactionRotation.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$GroupIndexKey.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$GroupPlanLimitException.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$JournalStats.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$PreparedPlacement.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal$TornTailEvidenceSummary.class",
+      "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld$1.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld$2.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld$PlacementTransaction.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles$Lease.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld$StagedTiles.class",
+      "org/powernukkitx/terra/delegate/PNXServerWorld.class"
+    ]
+  },
+  "packTree": "c801fc8190eea8f995e1c153e8184e69b454eb36fbd82a573240810a2c4a53e9"
+}
