@@ -18,7 +18,12 @@ def blackamber_cliff_mausoleum():
             t=(y+4)/(high+4)
             rr=max(5,round(r*(1-.5*t)))
             xx=cx+round(3*math.sin(phase+t*4));zz=cz+round(3*math.cos(phase+t*5))
-            v.octagon(xx,zz,y,y,rr,BASALT if y%5 else ANDESITE)
+            for x in range(xx-rr-2,xx+rr+3):
+                for z in range(zz-rr-2,zz+rr+3):
+                    # Layered weathered cliff, irregular scalloped edges and staggered ledges.
+                    dx=x-xx;dz=z-zz;d=(dx*dx+dz*dz)/(rr*rr)
+                    ridge=.11*math.sin(x*.31+z*.37+phase)+.10*math.cos(z*.54+y*.16)+.07*math.sin(x*.58-y*.23)
+                    if d<1+ridge:v.set(x,y,z,BASALT if (x+y+z)%8 else ANDESITE)
             for k in range(7):
                 a=k*math.tau/7+phase;x=xx+round((rr-1)*math.cos(a));z=zz+round((rr-1)*math.sin(a))
                 v.set(x,y,z,SLATE if k%2 else MOSS)
@@ -99,5 +104,48 @@ def blackamber_cliff_mausoleum():
         v.octagon(x,18,0,0,4,GARDEN);v.column(x,18,1,5,LOG)
         v.disk(x,18,5,6,3,LEAF2);v.set(x,7,18,FLOWER)
     v.goal('mausoleum approach',0,1,28);v.goal('west memorial room',-20,1,-9);v.goal('east mason hall',20,1,-9);v.goal('middle archive',0,15,-6);v.goal('hidden tomb',0,-7,-12)
+    # Side chambers are no longer one continuous ground-level hall: high memorial galleries.
+    for side in (-1,1):
+        cx=side*26
+        v.box(cx-7,10,-16,cx+7,10,8,CUT)
+        v.box(cx-7,11,-16,cx+7,15,8,AIR)
+        v.box(cx-7,10,9,cx+7,10,13,SLATE)
+        v.box(cx-6,11,8,cx+6,14,10,AIR)
+        for x in (cx-6,cx,cx+6):
+            pillar(v,x,13,11,16,COLUMN,COPPER)
+            v.box(x-1,15,12,x+1,16,14,GOLD)
+        for x in range(cx-5,cx+6,5):
+            arch(v,x,11,13,2,5,1,CUT,GOLD)
+        for z in (-12,0):
+            v.box(cx-5,11,z,cx-3,11,z+2,WOOD);v.set(cx-4,12,z+1,LIGHT)
+            v.box(cx+3,11,z,cx+5,14,z+1,BOOK)
+        supported_stair(v,cx-5,8,cx-5,-8,0,10,3,CUT)
+        v.goal('western memorial upper scriptorium' if side<0 else 'east mason design gallery',cx,11,4)
+    # Irregular ridged rock and richly cut cliffface support ribs, not three smooth drums.
+    for cx,cz,h,r in ((-38,-21,31,5),(-15,-29,41,6),(4,-22,54,5),(21,-24,38,7),(34,-16,29,5)):
+        for y in range(0,h+1):
+            rr=max(1,round(r*(1-y/(h+2))**.45))
+            x=cx+round(2*math.sin(y*.16+cx));z=cz
+            v.octagon(x,z,y,y,rr,BASALT if y%5 else ANDESITE)
+            if y%7==0:v.set(x+rr,y,z,SLATE)
+    # Open carved exterior galleries at either wing and deep individual framed recesses.
+    for cx in (-26,26):
+        for x in (cx-8,cx+8):
+            for y in (4,8,13):
+                v.box(x-2,y,11,x+2,y+1,15,SLATE)
+                v.box(x-1,y+2,12,x+1,y+2,14,COPPER)
+        for x in (cx-5,cx+5):
+            v.box(x-1,4,10,x+1,8,12,AMETHYST)
+            v.box(x-2,3,13,x+2,3,13,GOLD)
+    # Buried ancestor chamber reached from the existing secret tomb.
+    v.box(-24,-10,-20,-11,-1,-8,SLATE);v.box(-22,-7,-18,-12,-2,-10,AIR)
+    v.box(-22,-8,-18,-12,-8,-10,CUT)
+    v.box(-13,-7,-15,-10,-4,-12,AIR);v.box(-13,-8,-15,-10,-8,-12,CUT)
+    for z in (-17,-11):
+        pillar(v,-21,z,-7,-2,COLUMN,COPPER);v.box(-20,-7,z-1,-17,-6,z+1,SLATE)
+        v.set(-18,-5,z,AMETHYST)
+    v.box(-37,-4,9,-37,-3,9,AIR)
+    pillar(v,-18,5,1,13,COLUMN,COPPER)
+    v.goal('secret ancestor inscription hall',-16,-7,-13)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
