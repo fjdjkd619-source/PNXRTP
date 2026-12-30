@@ -1,0 +1,14 @@
+root	biome	seed	x	y	z	originSurface	verticalOffset	firstRouteGoalSurface	firstRouteGoalGap	actualSurfaceBiome	result	reads	writes	actors	lastBaseMaterial	lastReadDX	lastReadDY	lastReadDZ
+fantasy_r16_author_bamboo_rainleaf_tea_academy	BAMBOO_JUNGLE	0	-16085	87	4701	89	-2	89	1	BAMBOO_JUNGLE	guard-accepted-exact-synthetic-sink	28946	14212	4	minecraft:air	0	37	5
+fantasy_r16_author_blackthorn_cathedral	PALE_GARDEN	20261227	-16432	83	-11919	83	0	83	1	PALE_GARDEN	guard-accepted-exact-synthetic-sink	294348	143543	4	minecraft:air	26	79	-22
+fantasy_r16_author_celadon_rice_shrine_village	MONSOON_FOREST	20261227	-13062	67	-14531	67	0	67	1	MONSOON_FOREST	guard-accepted-exact-synthetic-sink	121063	58300	4	minecraft:air	0	29	26
+fantasy_r16_author_duskpetal_lantern_district	MAPLE_GROVE	20261227	-9473	71	-3202	71	0	72	0	MAPLE_GROVE	guard-accepted-exact-synthetic-sink	139741	66419	5	minecraft:air	0	41	-10
+fantasy_r16_author_frostclock_guild_market	SNOWY_MEADOW	20261227	-10911	65	-7145	67	-2	66	0	SNOWY_MEADOW	guard-accepted-exact-synthetic-sink	106682	51796	4	minecraft:air	0	70	0
+fantasy_r16_author_jadefall_ruins	JUNGLE	20261227	-8975	64	5091	66	-2	66	-1	JUNGLE	guard-accepted-exact-synthetic-sink	149486	69863	6	minecraft:air	0	33	9
+fantasy_r16_author_moonmoth_hatchery	FANTASY_WHISPERING_PLAINS	0	-16177	66	-2510	66	0	67	0	FANTASY_WHISPERING_PLAINS	guard-accepted-exact-synthetic-sink	84450	40074	5	minecraft:air	0	34	-5
+fantasy_r16_author_rainspoke_mill	TEMPERATE_GRASSLAND	20261227	15241	66	15733	64	2	68	-1	TEMPERATE_GRASSLAND	guard-accepted-exact-synthetic-sink	102389	48832	3	minecraft:air	-12	26	14
+fantasy_r16_author_rosethorn_labyrinth	BIRCH_FOREST	0	-16065	67	-13559	69	-2	69	-1	BIRCH_FOREST	guard-accepted-exact-synthetic-sink	70382	32067	4	minecraft:air	0	30	6
+fantasy_r16_author_savanna_sundial_caravan_court	GRASS_SAVANNA	20261227	-5873	82	10651	84	-2	84	1	GRASS_SAVANNA	guard-accepted-exact-synthetic-sink	12135	5790	4	minecraft:air	0	31	1
+fantasy_r16_author_steppe_silk_crown_bazaar	STEPPE	20261227	-16337	64	10508	66	-2	66	-1	STEPPE	guard-accepted-exact-synthetic-sink	19892	9310	4	minecraft:air	0	35	4
+fantasy_r16_author_sunring_trials	PRAIRIE	20261227	-9381	67	11839	67	0	67	2	PRAIRIE	guard-accepted-exact-synthetic-sink	170653	81885	3	minecraft:air	8	43	-26
+fantasy_r16_author_tundra_aurora_sled_refuge	TUNDRA	20261227	-15023	67	6626	69	-2	70	1	TUNDRA	guard-accepted-exact-synthetic-sink	23375	11550	4	minecraft:air	11	36	1

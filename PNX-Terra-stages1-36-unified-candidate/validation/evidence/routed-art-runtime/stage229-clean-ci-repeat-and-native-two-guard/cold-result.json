@@ -1,0 +1,16 @@
+{
+  "scope": "same-directory actual storage candidate bound cold read-only25",
+  "state": "COMPLETE",
+  "seconds": 110.75,
+  "childExit": 0,
+  "resumedTargets": 25,
+  "walBefore": "c8ed9e454d894f61ed57f3d12f8af710c2ae65488dfb1e1a26f4e027ef530c4c",
+  "walAfter": "c8ed9e454d894f61ed57f3d12f8af710c2ae65488dfb1e1a26f4e027ef530c4c",
+  "receiptBefore": "ebbbdac8c77cedfc34d5b9891d6c9b4acd4a4923d95333770a3969065f7bf803",
+  "receiptAfter": "ebbbdac8c77cedfc34d5b9891d6c9b4acd4a4923d95333770a3969065f7bf803",
+  "verdict": "FORENSIC_SETTLED_STABLE_RAW_RED",
+  "strictRaw": false,
+  "physicalMismatchRows": 60,
+  "matchingAll4915200CellsAnd100Meta": true,
+  "noNewAnchors": true
+}

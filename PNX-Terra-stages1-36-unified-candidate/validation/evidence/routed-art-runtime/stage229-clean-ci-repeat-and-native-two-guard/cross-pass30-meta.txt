@@ -1,0 +1,4 @@
+frames= 1 1 exact= True
+anchor  1521 1521 exact= True
+target  25 25 exact= True
+LevelDB  25 25 exact= True
