@@ -1,0 +1,2 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         20G   12G  7.3G  61% /workspace/scratch/b80cb01a06ab

@@ -1,0 +1,34 @@
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
+  02:57:30 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=1]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
+  02:57:30 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
+  02:57:30 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=0] cells=1639 sha256=a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94
+  02:57:30 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=0]
+> NATIVE_GRAVEL_SOURCE id=4 world=world x=20 y=16 z=15
+NATIVE_GRAVEL_SOURCE id=5 world=world x=20 y=17 z=15
+NATIVE_GRAVEL_SOURCE id=6 world=world x=20 y=18 z=15
+NATIVE_GRAVEL_SOURCE id=7 world=world x=19 y=17 z=15
+NATIVE_GRAVEL_SOURCE id=8 world=world x=20 y=19 z=15
+NATIVE_GRAVEL_SOURCE id=9 world=world x=19 y=18 z=15
+NATIVE_GRAVEL_SOURCE id=10 world=world x=19 y=17 z=14
+NATIVE_GRAVEL_SOURCE id=11 world=world x=19 y=19 z=15
+NATIVE_GRAVEL_SOURCE id=12 world=world x=19 y=18 z=14
+NATIVE_GRAVEL_SOURCE id=13 world=world x=18 y=18 z=15
+NATIVE_GRAVEL_SOURCE id=14 world=world x=18 y=19 z=15
+NATIVE_GRAVEL_SOURCE id=15 world=world x=17 y=18 z=15
+> NATIVE_GRAVEL_LANDING id=4 world=world x=20 y=14 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=5 world=world x=20 y=15 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=6 world=world x=20 y=16 z=15 replaced=minecraft:air
+NATIVE_GRAVEL_LANDING id=8 world=world x=20 y=17 z=15 replaced=minecraft:air
+INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
+  02:57:30 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-1]
+> NATIVE_GRAVEL_LANDING id=7 world=world x=19 y=14 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=9 world=world x=19 y=15 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=10 world=world x=19 y=14 z=14 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=11 world=world x=19 y=16 z=15 replaced=minecraft:air
+NATIVE_GRAVEL_LANDING id=12 world=world x=19 y=15 z=14 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=13 world=world x=18 y=14 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=14 world=world x=18 y=15 z=15 replaced=minecraft:water
+NATIVE_GRAVEL_LANDING id=15 world=world x=17 y=14 z=15 replaced=minecraft:water
