@@ -25,7 +25,7 @@ from validate_source_profiles import git_blob_sha1
 
 CASES={
     'rosewood_root_maze_sanctuary':('rosewood_root_maze_sanctuary',[87,81,87],115048,88222,11,0,'556dd7d3142329f655cfb47531b5c9569787555b','381a1b95ba58749d5ff609e1f9488a8b59048bb71dbbaa45bcfc2802affc260e'),
-    'duskglass_star_compass_citadel':('duskglass_star_compass_citadel',[85,59,94],94832,52203,9,0,'f0fe55716b44f41a71d6565db95c061a7f118482','821510a28b00fc9b3b55630a0bf2102f0c905dca766233d118bb2a3474c56db5'),
+    'duskglass_star_compass_citadel':('duskglass_star_compass_citadel',[87,59,94],97490,55632,12,0,'1c5d9bb65004f241adcfb6a20e0158fcc4846206','eb44516617912a6bbe79e4d34f2b6c69f81b2772276576b42cf5ec39391668f2'),
 }
 
 def generate(key,module):
