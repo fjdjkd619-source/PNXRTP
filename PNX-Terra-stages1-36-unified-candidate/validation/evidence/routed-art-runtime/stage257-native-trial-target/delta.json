@@ -1,0 +1,30 @@
+{
+  "base": "9dcc5a1f159081b768586b5a998859bb5128e2d5cabd94ee8f637488bfa25429",
+  "candidate": "dd5115c1d6b669827f50b2cadb5f12a16ba9a21618666ee647017d61b76da1bd",
+  "changed": [
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$1.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$2.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$Candidate.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$CandidateSearchResult.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$Connection.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$JigsawOrientation.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$JigsawReference.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$PendingStructurePiece.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$PlacedStructurePiece.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$PreparedPiece.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure$PreparedPlan.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/JigsawStructure.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$ChamberDispenserPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$CorridorChestPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$CorridorDispenserPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$DecoratedPotPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$EntranceChestPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$IntersectionBarrelPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$IntersectionChestPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$SupplyChestPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure$WaterDispenserPopulator.class",
+    "org/powernukkitx/level/generator/object/structures/jigsaw/trialchambers/TrialChambersStructure.class",
+    "org/powernukkitx/level/generator/populator/normal/TrialChambersPopulator.class",
+    "org/powernukkitx/level/generator/stages/PopulatorStage.class"
+  ]
+}

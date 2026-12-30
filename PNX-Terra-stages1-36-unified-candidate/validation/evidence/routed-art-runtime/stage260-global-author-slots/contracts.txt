@@ -1,0 +1,1 @@
+GLOBAL_AUTHOR_SLOT_NATIVE_PASS points=32768 slots=151 observed=151 minMaxAxisGap=225 maxReadRadius=99 margin=27 minSlotCount=178 maxSlotCount=266 exactOne=true

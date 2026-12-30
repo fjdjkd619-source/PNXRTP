@@ -1,0 +1,9 @@
+{
+  "state": "REFUSED",
+  "mode": "resume",
+  "childExit": 0,
+  "seconds": 548.2,
+  "commandSeconds": null,
+  "anchors": 1523,
+  "durable": 0
+}

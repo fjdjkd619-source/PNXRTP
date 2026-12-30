@@ -1,0 +1,2 @@
+> TRIAL_TARGET_VAULT_EXACT minecraft:vault actorBlocks=6 localHooks=1
+TRIAL_PROJECTION_ALL_PASS pieces=377 targets=36 cells=94049 exact=true detached=true

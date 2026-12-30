@@ -1,0 +1,1220 @@
+{
+  "scope": "isolated routing exclusivity only; all 151 registered feature distributors replaced, old 58/93 registration and all locator/script/biome bytes unchanged",
+  "source": "71921862192142f13ce35bcd0c96a1acdfe262e507bfa05ae9be0ac7fbc11bff",
+  "tree": "dd0d9e6201f9e5e0b4a07f5f6715ad0a6c09298ad6535f1251640c73ad047531",
+  "zip": "f5857561d5dc21eee63eea6542d0c997bca1bb6aa0691ac9a786b59edd698b87",
+  "maxReadRadius": 99,
+  "gridWidth": 32,
+  "gridPadding": 224,
+  "slots": 151,
+  "pins": {
+    "fantasy_r16_author_abyssal_lantern_exchange": {
+      "path": "features/fantasy/fantasy_r16_author_abyssal_lantern_exchange.yml",
+      "slot": 0,
+      "low": 0.0,
+      "high": 0.006622516556291391,
+      "old": "33c2aa23ce1dfbaa3df715b8a46b48ee585287cfc0715cb902305d8cd808709d",
+      "new": "4b28d4ee05faad5ff433ccad4ff0a194c811e654ebd3090e8c74a4561d44d122"
+    },
+    "fantasy_r16_author_amber_honeycomb_fortress": {
+      "path": "features/fantasy/fantasy_r16_author_amber_honeycomb_fortress.yml",
+      "slot": 1,
+      "low": 0.006622516556291391,
+      "high": 0.013245033112582781,
+      "old": "ea56a2325c883efce2e2a006c76ddfa3dab49b719162f3485ec8aa7b715ef6f4",
+      "new": "b63946be96145bde43c53614b5f777b3d8d7df31e69a3cd03ea1ae1a65b275fc"
+    },
+    "fantasy_r16_author_amber_seven_gate_labyrinth": {
+      "path": "features/fantasy/fantasy_r16_author_amber_seven_gate_labyrinth.yml",
+      "slot": 2,
+      "low": 0.013245033112582781,
+      "high": 0.019867549668874173,
+      "old": "60a58b886771f25f3b55abb08af454e8b0f3b3b686d8448695510e3e3dbd7640",
+      "new": "e4e6f562477aacb7230fc164e02bf1fad11dda652f7bf63180dd4729fe11a591"
+    },
+    "fantasy_r16_author_amber_span": {
+      "path": "features/fantasy/fantasy_r16_author_amber_span.yml",
+      "slot": 3,
+      "low": 0.019867549668874173,
+      "high": 0.026490066225165563,
+      "old": "7355f7ee1ee303d7bddaf67fd60b41e2fba7bbd0f7f30eec0081952aa8aac90a",
+      "new": "fffeaad519c1a2c103ea44d16d3d9718ce7555bfbbf5bd8b21613433124e58fd"
+    },
+    "fantasy_r16_author_amethyst_rootshaft_mining_city": {
+      "path": "features/fantasy/fantasy_r16_author_amethyst_rootshaft_mining_city.yml",
+      "slot": 4,
+      "low": 0.026490066225165563,
+      "high": 0.033112582781456956,
+      "old": "e1a94e7556e0beb4b19e0f159136bd5e965068af32e5dda0b99427621970dfa3",
+      "new": "5c82cd5b59ac3028568950939a1845d6c19028f4373dbb6e433dfe88b0fb900b"
+    },
+    "fantasy_r16_author_ammonite_fossil_university": {
+      "path": "features/fantasy/fantasy_r16_author_ammonite_fossil_university.yml",
+      "slot": 5,
+      "low": 0.033112582781456956,
+      "high": 0.039735099337748346,
+      "old": "40f3a5c79d9ade183461a0f608f4585fb324e5cf805326fe2d5bf33636277709",
+      "new": "5e365f6c4a43f923937af1f4d872665c55f28bbf476d4951c5d216d856019338"
+    },
+    "fantasy_r16_author_ashenbell_foundry": {
+      "path": "features/fantasy/fantasy_r16_author_ashenbell_foundry.yml",
+      "slot": 6,
+      "low": 0.039735099337748346,
+      "high": 0.046357615894039736,
+      "old": "6c580178d5d3c0f4c1f3ff7dcc6071716bfe9f0b3f5d2937111872796fbd67ee",
+      "new": "445360669b0c0d7f6b6f0c3b7db575567b660136819ee25824efad3973ffa3a6"
+    },
+    "fantasy_r16_author_ashwood_dragon_stave_church": {
+      "path": "features/fantasy/fantasy_r16_author_ashwood_dragon_stave_church.yml",
+      "slot": 7,
+      "low": 0.046357615894039736,
+      "high": 0.052980132450331126,
+      "old": "92297ef870481803a2861383468424f1b0b61eb8f747c3085800396e63481eef",
+      "new": "1a4d85243483d4a4b8900b4b3da2610accce4b7dc171367abaea41e19fe5b1c3"
+    },
+    "fantasy_r16_author_astral_sky_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_astral_sky_citadel.yml",
+      "slot": 8,
+      "low": 0.052980132450331126,
+      "high": 0.059602649006622516,
+      "old": "d19460cca4cad3f1b431a8d44bdcea10dbbce2fc18a3ba25fcb404007a6c0951",
+      "new": "9f22574b47788a537998e3bee9b3a93d903fc1a4bdb93a783f6a16be802f5f6b"
+    },
+    "fantasy_r16_author_aureate_reliquary": {
+      "path": "features/fantasy/fantasy_r16_author_aureate_reliquary.yml",
+      "slot": 9,
+      "low": 0.059602649006622516,
+      "high": 0.06622516556291391,
+      "old": "48a83861650e2a27ff29a064d7f687c0feb6adc5ca64bf45106446817041ca4c",
+      "new": "8625291cc4d4dd827fc709268d7171e5fbdfda02c9e5a3ed654fc1f6e1c1e723"
+    },
+    "fantasy_r16_author_aurelia_hanging_cliff_city": {
+      "path": "features/fantasy/fantasy_r16_author_aurelia_hanging_cliff_city.yml",
+      "slot": 10,
+      "low": 0.06622516556291391,
+      "high": 0.0728476821192053,
+      "old": "c0af43d0e641914ec5394d2a2ea1ef6583dd3240c98cea488126a0cb1f96e860",
+      "new": "69790b74dc07a226940688370f7aa67ba97f3c834af42cb8e0cbd35a1760ea20"
+    },
+    "fantasy_r16_author_aurewind_skyport": {
+      "path": "features/fantasy/fantasy_r16_author_aurewind_skyport.yml",
+      "slot": 11,
+      "low": 0.0728476821192053,
+      "high": 0.07947019867549669,
+      "old": "395d0ef7e1e6cb47cca65fc29f017038e4737235b0f0569a35a7e9d5be3833bc",
+      "new": "34d45edf6564cdd69e7965b737dfac89d0b5ee77b839e8e7005cfb03dafd3281"
+    },
+    "fantasy_r16_author_bamboo_rainleaf_tea_academy": {
+      "path": "features/fantasy/fantasy_r16_author_bamboo_rainleaf_tea_academy.yml",
+      "slot": 12,
+      "low": 0.07947019867549669,
+      "high": 0.08609271523178808,
+      "old": "2f97ddf9d9f177b5b8826e7303f932cbc99ae02b8f097369db742ebaf9265e1e",
+      "new": "7940ee7b73c82f2c7cc4d98b8948a8e6dd63ebcfe812aedeffc5a11772b3d052"
+    },
+    "fantasy_r16_author_black_opal_resonance_cathedral": {
+      "path": "features/fantasy/fantasy_r16_author_black_opal_resonance_cathedral.yml",
+      "slot": 13,
+      "low": 0.08609271523178808,
+      "high": 0.09271523178807947,
+      "old": "43d4c01db03f6646d8dc277867069bad7e89f345cd7cea5c63ab7d293bc58340",
+      "new": "e3463f1ff4869d20473e472f725f58a593e66e8012bb2e84a6830e5688715c4d"
+    },
+    "fantasy_r16_author_blackamber_cliff_mausoleum": {
+      "path": "features/fantasy/fantasy_r16_author_blackamber_cliff_mausoleum.yml",
+      "slot": 14,
+      "low": 0.09271523178807947,
+      "high": 0.09933774834437085,
+      "old": "19bd83cb1c89cd064429250851715f912f27b5127fbec3a3eff03f41421c7db4",
+      "new": "50246ff2e0df4a26a6fc08717fb8fb1ef4595946181e9c53e53816c0034d7ee6"
+    },
+    "fantasy_r16_author_blackglass_dragon_gate": {
+      "path": "features/fantasy/fantasy_r16_author_blackglass_dragon_gate.yml",
+      "slot": 15,
+      "low": 0.09933774834437085,
+      "high": 0.10596026490066225,
+      "old": "7811f4766418b74a5cda0cd6bd80a6553b3543916c00b14645a17437bfda4da1",
+      "new": "c9135f0abb16346f0f6eace0874aaa7cd7a787e337fae433f2cf89949291cc47"
+    },
+    "fantasy_r16_author_blackrose_lantern_city": {
+      "path": "features/fantasy/fantasy_r16_author_blackrose_lantern_city.yml",
+      "slot": 16,
+      "low": 0.10596026490066225,
+      "high": 0.11258278145695365,
+      "old": "946b767e02cecad8449de598cebda75bb788343c6acc83430e1d047bc516500b",
+      "new": "6a345f39bb61d79ab81266cd0f61c566ce23e20b97ab039f94d01fe36db2a3a5"
+    },
+    "fantasy_r16_author_blackthorn_cathedral": {
+      "path": "features/fantasy/fantasy_r16_author_blackthorn_cathedral.yml",
+      "slot": 17,
+      "low": 0.11258278145695365,
+      "high": 0.11920529801324503,
+      "old": "48621f2a101b378dba80725bfb66f3c82ce60a5ac8049ca37173e02db27ada1f",
+      "new": "064c0fac42b97792152751d00e4d8a22b95f0c2c373144caec294ae747823552"
+    },
+    "fantasy_r16_author_blueglass_icehouse": {
+      "path": "features/fantasy/fantasy_r16_author_blueglass_icehouse.yml",
+      "slot": 18,
+      "low": 0.11920529801324503,
+      "high": 0.12582781456953643,
+      "old": "9fbbf1eafb40f404e971078c206e728258736f757c57590de848bc7cf4341922",
+      "new": "d4909822c28eec06849276f5c2a4dff1a8f324cda7ecc50aee3313feff4bf6da"
+    },
+    "fantasy_r16_author_boreal_crown": {
+      "path": "features/fantasy/fantasy_r16_author_boreal_crown.yml",
+      "slot": 19,
+      "low": 0.12582781456953643,
+      "high": 0.13245033112582782,
+      "old": "e586c1238fb5b156a12947f0b09afc95c70d9f90253ddc5a784161091852957b",
+      "new": "061585398da63fd0f21f661f43c496ec16ac6808c146e7f114238ab2cd6f794c"
+    },
+    "fantasy_r16_author_celadon_rice_shrine_village": {
+      "path": "features/fantasy/fantasy_r16_author_celadon_rice_shrine_village.yml",
+      "slot": 20,
+      "low": 0.13245033112582782,
+      "high": 0.1390728476821192,
+      "old": "8bec734356805076b3cd6aecefc2a0d191a970bd1e44dcb6d306486f14b28585",
+      "new": "93ff4b01a435e551d10e0b02dc7774bfca20f68dc72ba34f0b109f777735cdfd"
+    },
+    "fantasy_r16_author_cinderwake_thermal_baths": {
+      "path": "features/fantasy/fantasy_r16_author_cinderwake_thermal_baths.yml",
+      "slot": 21,
+      "low": 0.1390728476821192,
+      "high": 0.1456953642384106,
+      "old": "0a8c2d5be4d1c38c91dd1da1561de19986d08072bb9925acc003bbf3b461df29",
+      "new": "3680d661f8b0d9de3e65bc222b752c0c59dacc0a3af16d230ef37ce8238483f2"
+    },
+    "fantasy_r16_author_cloudbarley_pass": {
+      "path": "features/fantasy/fantasy_r16_author_cloudbarley_pass.yml",
+      "slot": 22,
+      "low": 0.1456953642384106,
+      "high": 0.152317880794702,
+      "old": "31ef4451ef856b03bd0c153009a6147db5ad9677621b6b3a2791a5465f01b2be",
+      "new": "8541e501a1e77bc77386399ebb379e4be541d37b8136e41154e0d7b2a71ec555"
+    },
+    "fantasy_r16_author_cloudseed_arboreal_repository": {
+      "path": "features/fantasy/fantasy_r16_author_cloudseed_arboreal_repository.yml",
+      "slot": 23,
+      "low": 0.152317880794702,
+      "high": 0.15894039735099338,
+      "old": "df0029fb219e0fe2bc5c4cff513940cb0cd9370a7525ddc4b7bad7fc8e01bbb2",
+      "new": "3ee47412a2ff9afcd48efbbe45cb07107f8b5097be3100ab97ca459da344d65a"
+    },
+    "fantasy_r16_author_cobalt_octopus_archive": {
+      "path": "features/fantasy/fantasy_r16_author_cobalt_octopus_archive.yml",
+      "slot": 24,
+      "low": 0.15894039735099338,
+      "high": 0.16556291390728478,
+      "old": "e5309602c55d83533b50508713e109488b7fc86840d04682d0232f8996325ba9",
+      "new": "e10403d043c94ddebc59fa318423aec94a03b879c901a0603664935f96a76a3e"
+    },
+    "fantasy_r16_author_copperleaf_royal_mint": {
+      "path": "features/fantasy/fantasy_r16_author_copperleaf_royal_mint.yml",
+      "slot": 25,
+      "low": 0.16556291390728478,
+      "high": 0.17218543046357615,
+      "old": "f45eac63c2a6a6697bb1e42e8323b97b67dccf781caca6ab324137ae71f6e9f9",
+      "new": "debdbbad78d046eb53649721fc59a320a66c485d24d166c3fa24256b392e0c42"
+    },
+    "fantasy_r16_author_coral_starfish_harbor_guild": {
+      "path": "features/fantasy/fantasy_r16_author_coral_starfish_harbor_guild.yml",
+      "slot": 26,
+      "low": 0.17218543046357615,
+      "high": 0.17880794701986755,
+      "old": "b54c3f5465838f67b448faa77bc4e8f478b6d49486c419da0959381393196ad1",
+      "new": "3a0924a8eb6d253caaeef609c9840394cd06c00c8be288e36168d33ab2537578"
+    },
+    "fantasy_r16_author_coralwake_tidal_archive": {
+      "path": "features/fantasy/fantasy_r16_author_coralwake_tidal_archive.yml",
+      "slot": 27,
+      "low": 0.17880794701986755,
+      "high": 0.18543046357615894,
+      "old": "95f95f7c51e932609705e45e43ed38c04db606c10a25220ea682a61129662b0a",
+      "new": "4501eec780d186f7848fa71b5ccc1a59c4dfdedf24e3386ff9623eace1c9f4bb"
+    },
+    "fantasy_r16_author_crown_of_asteria": {
+      "path": "features/fantasy/fantasy_r16_author_crown_of_asteria.yml",
+      "slot": 28,
+      "low": 0.18543046357615894,
+      "high": 0.19205298013245034,
+      "old": "0e62adbf1388d6fb49c1cefb852f322a1b4524828160642bbf19a4786f25796e",
+      "new": "a05aff3a7606163d87a1209f126170ebf550edebf0c1e65fe23b33745057913a"
+    },
+    "fantasy_r16_author_cypress_nine_tier_pagoda": {
+      "path": "features/fantasy/fantasy_r16_author_cypress_nine_tier_pagoda.yml",
+      "slot": 29,
+      "low": 0.19205298013245034,
+      "high": 0.1986754966887417,
+      "old": "6efd6cdda6984e5a52dc36a82bcab72e907db838d362bd8ee593e084649bd5a6",
+      "new": "de06f30134bc355e4123cd04f775ff52366f4f7844d337bd77441e0eb77c4c9e"
+    },
+    "fantasy_r16_author_dawnforge_anvil_guild": {
+      "path": "features/fantasy/fantasy_r16_author_dawnforge_anvil_guild.yml",
+      "slot": 30,
+      "low": 0.1986754966887417,
+      "high": 0.2052980132450331,
+      "old": "e5be88974a068c731df12e7032210ebf1b7bfe59423b2e8702fc60158403af96",
+      "new": "f0e2b5d5dcc6120ed56d6ad30087dbffaeda59baf4d8f2c6c604ddf6b23920f7"
+    },
+    "fantasy_r16_author_dawnwater_capital": {
+      "path": "features/fantasy/fantasy_r16_author_dawnwater_capital.yml",
+      "slot": 31,
+      "low": 0.2052980132450331,
+      "high": 0.2119205298013245,
+      "old": "d3b8da0a4e335aa8df9699683e40d0f16c5c47a220429fee8e98f9039fa3cd9e",
+      "new": "b40d387fb595b905f6d075775b9486a3ca823587a5dd4846c0569d0cccfcb4ae"
+    },
+    "fantasy_r16_author_deepglass_mine_exchange": {
+      "path": "features/fantasy/fantasy_r16_author_deepglass_mine_exchange.yml",
+      "slot": 32,
+      "low": 0.2119205298013245,
+      "high": 0.2185430463576159,
+      "old": "0ad0c8be2170af168aca7a4b0cb06a817a0bba20cc33a353f0bbf8eba251bd68",
+      "new": "0c859edb0422351d115b371e33d5283be7c10487b3ca5c948949dda805dfe1ef"
+    },
+    "fantasy_r16_author_diksam_windglass_beacon": {
+      "path": "features/fantasy/fantasy_r16_author_diksam_windglass_beacon.yml",
+      "slot": 33,
+      "low": 0.2185430463576159,
+      "high": 0.2251655629139073,
+      "old": "d9929b0338b67266665ff2e2ac3f8a3c6697d170c0a45912514c4dac1eba5f58",
+      "new": "89a76fa2ca9ea57df85026c7b0b304bf149cbd269c652f3d4c16969202106fe5"
+    },
+    "fantasy_r16_author_dragon_oath": {
+      "path": "features/fantasy/fantasy_r16_author_dragon_oath.yml",
+      "slot": 34,
+      "low": 0.2251655629139073,
+      "high": 0.23178807947019867,
+      "old": "3c63ea63801e4daf2b9bdf30b6190de8d7cf97e37ccd77a499990b15a8dea667",
+      "new": "5929bbfa46266b2a2bed08f25d38c6d81d383afacb8402c279509653921b4383"
+    },
+    "fantasy_r16_author_duskglass_star_compass_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_duskglass_star_compass_citadel.yml",
+      "slot": 35,
+      "low": 0.23178807947019867,
+      "high": 0.23841059602649006,
+      "old": "7e383969998c4a3dfe137bd7dbfdeb5abc1126800b74e4a420bfaa3e25b96ec9",
+      "new": "3547e7626293040d78bd2f53165fa81975d4f7d6e6f42908fb2c7b27d69bf564"
+    },
+    "fantasy_r16_author_duskpetal_lantern_district": {
+      "path": "features/fantasy/fantasy_r16_author_duskpetal_lantern_district.yml",
+      "slot": 36,
+      "low": 0.23841059602649006,
+      "high": 0.24503311258278146,
+      "old": "6641ca7570103655955a4892c0dca404ccf16288c82190119cb156ab0d15d0c6",
+      "new": "4e59053cd48516f73dbf8c67330e893063f83eb522a921ae5ef98f2165a6c414"
+    },
+    "fantasy_r16_author_eclipse_necropolis": {
+      "path": "features/fantasy/fantasy_r16_author_eclipse_necropolis.yml",
+      "slot": 37,
+      "low": 0.24503311258278146,
+      "high": 0.25165562913907286,
+      "old": "9a4d5050d32a1f59de3deeae614b06ad32bd50fb9a894998203baccebc8c60f4",
+      "new": "9cbac5fe410812cc6df8d1999045b6b7cdf05790b5c22c72b20efadc6bf5a84b"
+    },
+    "fantasy_r16_author_emberwadi_cliff_city": {
+      "path": "features/fantasy/fantasy_r16_author_emberwadi_cliff_city.yml",
+      "slot": 38,
+      "low": 0.25165562913907286,
+      "high": 0.2582781456953642,
+      "old": "be9f858eebddb6ee211359f88c792147d65d6cead0f96a23086ad23e95935d8b",
+      "new": "64ba9ec9bf449945898d38bc6e6aeb9696f05f3adb654bb1f217054974b43030"
+    },
+    "fantasy_r16_author_emerald_peacock_court": {
+      "path": "features/fantasy/fantasy_r16_author_emerald_peacock_court.yml",
+      "slot": 39,
+      "low": 0.2582781456953642,
+      "high": 0.26490066225165565,
+      "old": "6ab0798da0c3a6c8022f00fee114b498459a6e23d447f76eca44cf0fd2fa17de",
+      "new": "68b6d3b12cf17b4dc38399b713e2a58cefb86905bdc8883f662494acdb39025d"
+    },
+    "fantasy_r16_author_everbloom_city": {
+      "path": "features/fantasy/fantasy_r16_author_everbloom_city.yml",
+      "slot": 40,
+      "low": 0.26490066225165565,
+      "high": 0.271523178807947,
+      "old": "39a74260f9ddda2538bd8e6852d8f793aca6c3f5ca356dc0751e8d1eb83783f4",
+      "new": "204c59a42e7899cf1d1c632a075883286ceb47a58ea01e82dcf9f94e0a18e7e6"
+    },
+    "fantasy_r16_author_fablecap_canopy_hamlet": {
+      "path": "features/fantasy/fantasy_r16_author_fablecap_canopy_hamlet.yml",
+      "slot": 41,
+      "low": 0.271523178807947,
+      "high": 0.2781456953642384,
+      "old": "dc8b8c8e6da427e8acc83d7d1d73d0195532cbeeb51ff1424d6e0fece1e89f69",
+      "new": "cf893e751961261e8543ca3ed88ef9839e254973c07f6df7e893c1115c84d080"
+    },
+    "fantasy_r16_author_fivefold_hand_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_fivefold_hand_sanctuary.yml",
+      "slot": 42,
+      "low": 0.2781456953642384,
+      "high": 0.2847682119205298,
+      "old": "323b6bc75cde871214c8983c1b1c7b44e09d053e9ed90e94551bdf5eb35c1ea6",
+      "new": "d6f0b637365de8cd56d662240af6d1ab43ca6233e5641ceecec11393752bbfff"
+    },
+    "fantasy_r16_author_frostclock_guild_market": {
+      "path": "features/fantasy/fantasy_r16_author_frostclock_guild_market.yml",
+      "slot": 43,
+      "low": 0.2847682119205298,
+      "high": 0.2913907284768212,
+      "old": "3851bef53a3d42b681213a5a294c8993e4f605474d6e2c9c05400e1ecbabfa3c",
+      "new": "09baf813ad8172dbfd21fdba376f1fc144cd54caf0c2dfee71e91d78b114ad8f"
+    },
+    "fantasy_r16_author_frostfall_terrace_abbey": {
+      "path": "features/fantasy/fantasy_r16_author_frostfall_terrace_abbey.yml",
+      "slot": 44,
+      "low": 0.2913907284768212,
+      "high": 0.2980132450331126,
+      "old": "45071b3d7ae25bed6fa0d79ce2eab4025835628cd3414b06cb8bce18d722fb2a",
+      "new": "70ccecf0b2b595384acd149d74e7e0502f21571c7bac85bb07353937ed4de882"
+    },
+    "fantasy_r16_author_frosthollow_clan_hall": {
+      "path": "features/fantasy/fantasy_r16_author_frosthollow_clan_hall.yml",
+      "slot": 45,
+      "low": 0.2980132450331126,
+      "high": 0.304635761589404,
+      "old": "92e50eefa01b1714a354540994cb87997c869b78838c4174f7b4b48efdec0501",
+      "new": "10d3203a6cb6f461fded1673690c1ac3416de738b4f5fce1aa10f069643c087d"
+    },
+    "fantasy_r16_author_gilded_artificer_vault_labyrinth": {
+      "path": "features/fantasy/fantasy_r16_author_gilded_artificer_vault_labyrinth.yml",
+      "slot": 46,
+      "low": 0.304635761589404,
+      "high": 0.31125827814569534,
+      "old": "7b082d317a4e16f8645310ee85caa6571d4378a3de02823dfde8bf6c38b1372c",
+      "new": "2636415f619be8d0abe09e59ff35ee5218a6aed4110a1d21fb44ae3176fceb16"
+    },
+    "fantasy_r16_author_gilded_heron_viaduct": {
+      "path": "features/fantasy/fantasy_r16_author_gilded_heron_viaduct.yml",
+      "slot": 47,
+      "low": 0.31125827814569534,
+      "high": 0.31788079470198677,
+      "old": "798014ed43728a7b83e90863a03aff4ec9a040a5865be9e9ad0105e4c336cc15",
+      "new": "531532995be36a9524f3d0b14c247ea4bd9f1059ff301bca337fb7af4d7cd8bb"
+    },
+    "fantasy_r16_author_gloamvault_undercity": {
+      "path": "features/fantasy/fantasy_r16_author_gloamvault_undercity.yml",
+      "slot": 48,
+      "low": 0.31788079470198677,
+      "high": 0.32450331125827814,
+      "old": "6ffd6f6a177160ef9a2942bb648ba9d12f48ef5c8393023e40913eac9d5f7c70",
+      "new": "5bece2ca323e31baeedf543a80bf8d692e3aedf86737d5aab64a4228c65ef9c2"
+    },
+    "fantasy_r16_author_golden_phoenix_ascension_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_golden_phoenix_ascension_citadel.yml",
+      "slot": 49,
+      "low": 0.32450331125827814,
+      "high": 0.33112582781456956,
+      "old": "1e529e8d0c1240c2dc294a697676752aaf83cbceabfb022d7558d0211615ee3b",
+      "new": "a1286eed870a52dfb8a48bc4a77a6dbd315320505c02adfcc786e4fdfd091a8e"
+    },
+    "fantasy_r16_author_golden_scarab_tomb_city": {
+      "path": "features/fantasy/fantasy_r16_author_golden_scarab_tomb_city.yml",
+      "slot": 50,
+      "low": 0.33112582781456956,
+      "high": 0.33774834437086093,
+      "old": "e19089cd50d9fe9d09d356d6fc536018b30b631b1680f7146c530337f5b1dda8",
+      "new": "3c907da3c9d58a7bc857f1db1dbc37fa002d19d88b4ca247cc60c01b6e07bbf9"
+    },
+    "fantasy_r16_author_gossamer_spire_silk_guild": {
+      "path": "features/fantasy/fantasy_r16_author_gossamer_spire_silk_guild.yml",
+      "slot": 51,
+      "low": 0.33774834437086093,
+      "high": 0.3443708609271523,
+      "old": "05990008726b24d703d18ec03080f4787e8422b83d9b9e448df66fef1b17668d",
+      "new": "8e62cbe2c487d2af79d38cf9639e8f2ce3d8a20f6dc9ee2b060c0d93e2ac15fa"
+    },
+    "fantasy_r16_author_hearthroot_feast_hall": {
+      "path": "features/fantasy/fantasy_r16_author_hearthroot_feast_hall.yml",
+      "slot": 52,
+      "low": 0.3443708609271523,
+      "high": 0.3509933774834437,
+      "old": "5486c34bee9ecf46a9c16a046627a8ad1c26ab1fc813bb864920f74e45be7304",
+      "new": "b3d16142c076297239f8e7eb9ea3bcd3fd75f63fc706cb438c22ade7ad2b27da"
+    },
+    "fantasy_r16_author_heliodor_lantern_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_heliodor_lantern_citadel.yml",
+      "slot": 53,
+      "low": 0.3509933774834437,
+      "high": 0.3576158940397351,
+      "old": "22721ba7d484f679af8206a26673cefff8f8d3da2d0cbe6c3b4e0add632b60be",
+      "new": "3f62b9e57a3f5c60733334530c601a3ae067619079ea0cb9caafebc9bf41315a"
+    },
+    "fantasy_r16_author_hollow_star_abyss": {
+      "path": "features/fantasy/fantasy_r16_author_hollow_star_abyss.yml",
+      "slot": 54,
+      "low": 0.3576158940397351,
+      "high": 0.36423841059602646,
+      "old": "c619e3ec7d685da7b19926c40c29a32c7f39a1c4674ae0ce894f8c0ad3ef03ac",
+      "new": "1da5443c1e165851059eb15a4284a28f0dc7f83ea9472ce3d1ecebfdfde1253d"
+    },
+    "fantasy_r16_author_honeyveil_apiary": {
+      "path": "features/fantasy/fantasy_r16_author_honeyveil_apiary.yml",
+      "slot": 55,
+      "low": 0.36423841059602646,
+      "high": 0.3708609271523179,
+      "old": "d72b66496fd88f3f3c96778223608c7aef801a9e00c16e02c1aab1e708d4db2c",
+      "new": "0a4ef3028c5cc39030e2401d0e911b5d4d2dd065953b9f111f1c2749138ba6c0"
+    },
+    "fantasy_r16_author_hourglass_gardens": {
+      "path": "features/fantasy/fantasy_r16_author_hourglass_gardens.yml",
+      "slot": 56,
+      "low": 0.3708609271523179,
+      "high": 0.37748344370860926,
+      "old": "b55174ff1d53937b6a55a86db4c7c1bff184ed8dda3991898de52ae375b9834e",
+      "new": "df6d50fd074f76c4e38178cc4dfedc0fc6a5a95432332029707de400573c5ed8"
+    },
+    "fantasy_r16_author_inkspire_arcane_academy": {
+      "path": "features/fantasy/fantasy_r16_author_inkspire_arcane_academy.yml",
+      "slot": 57,
+      "low": 0.37748344370860926,
+      "high": 0.3841059602649007,
+      "old": "8104aed369301a2379eab1dce58a4ff7aeca79fc75691c02cf31f5abcedfeead",
+      "new": "b7018968d9512826b064eb29fb327a03ee0d3adbc3c05b4b5d47e2c901b1d501"
+    },
+    "fantasy_r16_author_ivory_codex_hall": {
+      "path": "features/fantasy/fantasy_r16_author_ivory_codex_hall.yml",
+      "slot": 58,
+      "low": 0.3841059602649007,
+      "high": 0.39072847682119205,
+      "old": "0c196ba2f65d7cc1f917e99add76cf4e395b205f5cfe91b53dee13a3a45b8c0e",
+      "new": "dc770b26d1312431ef5248b0e9ddba3bfdf8386c19ead3baa509caa7aa7c8a73"
+    },
+    "fantasy_r16_author_ivory_elephant_palace": {
+      "path": "features/fantasy/fantasy_r16_author_ivory_elephant_palace.yml",
+      "slot": 59,
+      "low": 0.39072847682119205,
+      "high": 0.3973509933774834,
+      "old": "d8428f519aebbccac6788d527b1dc79a7f676c4586fa04eb7a35cc1ddfead0c7",
+      "new": "2683062d50bc57a8bf58c6d07d136a906627d22f1642a5326c02923ffd07082b"
+    },
+    "fantasy_r16_author_ivory_ninefold_bridge_city": {
+      "path": "features/fantasy/fantasy_r16_author_ivory_ninefold_bridge_city.yml",
+      "slot": 60,
+      "low": 0.3973509933774834,
+      "high": 0.40397350993377484,
+      "old": "54850c9731cc91cc113d48a2656d82b6af1a88ed587633b9d8478af6bd51a111",
+      "new": "94d8e8b9689d998f665dd28dc4f2c7985805084e7d3d9d0d579f6c25637dafab"
+    },
+    "fantasy_r16_author_jade_lotus_water_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_jade_lotus_water_sanctuary.yml",
+      "slot": 61,
+      "low": 0.40397350993377484,
+      "high": 0.4105960264900662,
+      "old": "e4e22de1eded50cac4e2537c37ad581e3c894641bce22af051004e2c1c5e533a",
+      "new": "73080ef5f2758cf0ab6b7e1bf2c83e3891cc189b5b52ad4ba89f8fe97d6f6c21"
+    },
+    "fantasy_r16_author_jade_rain_pyramid_city": {
+      "path": "features/fantasy/fantasy_r16_author_jade_rain_pyramid_city.yml",
+      "slot": 62,
+      "low": 0.4105960264900662,
+      "high": 0.41721854304635764,
+      "old": "f7ed32fdd43c11f6f4dd1adf5a32980f167e4ec31848ceec1656f7d03bc64972",
+      "new": "2b7b65c72f680ce501b363a3f15f6353cf1ecf515ed7a2ea64da8aaa71fbf029"
+    },
+    "fantasy_r16_author_jadefall_ruins": {
+      "path": "features/fantasy/fantasy_r16_author_jadefall_ruins.yml",
+      "slot": 63,
+      "low": 0.41721854304635764,
+      "high": 0.423841059602649,
+      "old": "b8f006c66be9cd4805db78cffb808be1c5dba7421d8843e3ac143bafb831fdac",
+      "new": "009f223ce911136a3a5c4a87b3c71d1d1acac39dae55463a77895a839c186d7e"
+    },
+    "fantasy_r16_author_kintsugi_ledger_vault": {
+      "path": "features/fantasy/fantasy_r16_author_kintsugi_ledger_vault.yml",
+      "slot": 64,
+      "low": 0.423841059602649,
+      "high": 0.4304635761589404,
+      "old": "56e612a5f184df16c990a607bb1e7353bb898513f5db77c98126605b6634bf76",
+      "new": "70002821821114be322ab0ab97e6c0fb010353fa00918fd88f2c1a2650bfc5ca"
+    },
+    "fantasy_r16_author_lapis_cascading_garden_palace": {
+      "path": "features/fantasy/fantasy_r16_author_lapis_cascading_garden_palace.yml",
+      "slot": 65,
+      "low": 0.4304635761589404,
+      "high": 0.4370860927152318,
+      "old": "92157c8764eac4909e8af25031d82c3f98956b3c3a95b4bd466710f4c831619f",
+      "new": "062b78c4c1b70b115d57c77dc010452cfe134306de07a59ff532273ae15089e7"
+    },
+    "fantasy_r16_author_leviathan_cage": {
+      "path": "features/fantasy/fantasy_r16_author_leviathan_cage.yml",
+      "slot": 66,
+      "low": 0.4370860927152318,
+      "high": 0.44370860927152317,
+      "old": "dab1043ad950ffb644fd67ed781ca2d097f0baeb245dec42861d26952769aa8a",
+      "new": "6ad498e8177340f94d99b0cc7b73fa349b99b6d3a248537d5c338685dbf5a758"
+    },
+    "fantasy_r16_author_marblewake_quarry": {
+      "path": "features/fantasy/fantasy_r16_author_marblewake_quarry.yml",
+      "slot": 67,
+      "low": 0.44370860927152317,
+      "high": 0.4503311258278146,
+      "old": "331a78f2d8bf78e46a9ccada83ec9d500cdc6ce2e99ee3b5e0ef327ba286391c",
+      "new": "7e897c3cfc27c3498ffc86a4b12e06628af56938017b19a7578065e4f11492ef"
+    },
+    "fantasy_r16_author_marigold_archive_stepwell": {
+      "path": "features/fantasy/fantasy_r16_author_marigold_archive_stepwell.yml",
+      "slot": 68,
+      "low": 0.4503311258278146,
+      "high": 0.45695364238410596,
+      "old": "650cc043e20d785c7bcab84dd9af4907787b8fbb717c4378331450c28088ddad",
+      "new": "b926580d98d706657f7a6727e037e9f010219b0c2feb07f856bffc7e0db19c7a"
+    },
+    "fantasy_r16_author_mariners_gable_canal_exchange": {
+      "path": "features/fantasy/fantasy_r16_author_mariners_gable_canal_exchange.yml",
+      "slot": 69,
+      "low": 0.45695364238410596,
+      "high": 0.46357615894039733,
+      "old": "9cf5df9d5601b0cfb63e360c8f27257f2c7d8e2ae2c5614d9b7c074e68d939af",
+      "new": "0ef2cb0a6de958debfad648d9f0b0a1c9204bb247fdaa0f5068727a47bf70f2d"
+    },
+    "fantasy_r16_author_midsummer_carousel": {
+      "path": "features/fantasy/fantasy_r16_author_midsummer_carousel.yml",
+      "slot": 70,
+      "low": 0.46357615894039733,
+      "high": 0.47019867549668876,
+      "old": "2fef7d331caa3237639931c4f5d705a481cb3c730903fbc30277773d69b746d5",
+      "new": "b4795578fdaefb11cba600cd25ef8d69e4d86ab9723fabcbb744cc7f25b1e39d"
+    },
+    "fantasy_r16_author_mirrorwater_abbey": {
+      "path": "features/fantasy/fantasy_r16_author_mirrorwater_abbey.yml",
+      "slot": 71,
+      "low": 0.47019867549668876,
+      "high": 0.4768211920529801,
+      "old": "4630bba46ad374ac16315937d0654cf1332271add4c5184a6601b5114e046eb1",
+      "new": "6b264d6002d93670ea12a66c5389ffb6dadc461fe87fec422e309debe94dd208"
+    },
+    "fantasy_r16_author_mistfen_stilt_hamlet": {
+      "path": "features/fantasy/fantasy_r16_author_mistfen_stilt_hamlet.yml",
+      "slot": 72,
+      "low": 0.4768211920529801,
+      "high": 0.48344370860927155,
+      "old": "806e3beabcbe77e1ba1e2d70e1886de27d2e0326a7ae46ad64b1608da62c7456",
+      "new": "de65a5321bc416d1e4d35ac3f0ea4f9e4820b9a92585aa3537ba1f4d412ac4ff"
+    },
+    "fantasy_r16_author_moonlit_aqueduct_gardens": {
+      "path": "features/fantasy/fantasy_r16_author_moonlit_aqueduct_gardens.yml",
+      "slot": 73,
+      "low": 0.48344370860927155,
+      "high": 0.4900662251655629,
+      "old": "72b7c50860caea64a5c14968f19d49556c4fc15a0572a94df70f953933eb9daf",
+      "new": "6b9827a4ea4926b0952e23baf66eb62eda5d408880888cabc29ff41f1092bdf8"
+    },
+    "fantasy_r16_author_moonmoth_hatchery": {
+      "path": "features/fantasy/fantasy_r16_author_moonmoth_hatchery.yml",
+      "slot": 74,
+      "low": 0.4900662251655629,
+      "high": 0.4966887417218543,
+      "old": "8211fd3c76c239265e946f6ba92fa17a538e085691670d86caeb2216d44a1d56",
+      "new": "5e9be502b78f2c3e591f4cd0c4193466026c8b1ffa905aad5c7f62c4a06acfb5"
+    },
+    "fantasy_r16_author_moonrift_cliff_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_moonrift_cliff_sanctuary.yml",
+      "slot": 75,
+      "low": 0.4966887417218543,
+      "high": 0.5033112582781457,
+      "old": "35acd6844ac29f60846788a51b2123f48569abc54320aba3a203433acfcc7137",
+      "new": "cc6925180fb61342e4507b7defc2bfadd4771dd2ce4ba70a1ee46d6a6205e93a"
+    },
+    "fantasy_r16_author_morrowveil_labyrinth_castle": {
+      "path": "features/fantasy/fantasy_r16_author_morrowveil_labyrinth_castle.yml",
+      "slot": 76,
+      "low": 0.5033112582781457,
+      "high": 0.5099337748344371,
+      "old": "11465b64415b25f800c0bdd21e0c128e2a38a6c93edb77d31ee6912d5944f4ae",
+      "new": "86040705f0a845dd16196ed519ab1dadce47b0ba9340ab1f6c9146bca725303f"
+    },
+    "fantasy_r16_author_mossback_turtle_caravan_hall": {
+      "path": "features/fantasy/fantasy_r16_author_mossback_turtle_caravan_hall.yml",
+      "slot": 77,
+      "low": 0.5099337748344371,
+      "high": 0.5165562913907285,
+      "old": "f3cfc41c98945a6e2e53e2c70f8857f60fe95594b92538a8e3fe1cecc86fbe6a",
+      "new": "d355f6452f037f6b04338c20dd9d0d7e635a91e92cac9902f50eebc9648ac0d0"
+    },
+    "fantasy_r16_author_mycelial_alchemy_undercity": {
+      "path": "features/fantasy/fantasy_r16_author_mycelial_alchemy_undercity.yml",
+      "slot": 78,
+      "low": 0.5165562913907285,
+      "high": 0.5231788079470199,
+      "old": "cb02b7f6d7a969811267bde15f52b93e56cd2edcaf95c88ab57941cc8889f22e",
+      "new": "726c92465518d4c332f258b35076fc66086812d60679fb9509fe08670cfb00b8"
+    },
+    "fantasy_r16_author_nacre_canopy_conservatory": {
+      "path": "features/fantasy/fantasy_r16_author_nacre_canopy_conservatory.yml",
+      "slot": 79,
+      "low": 0.5231788079470199,
+      "high": 0.5298013245033113,
+      "old": "9929df4a6cb46055f1a16a43c9603dc355c00c8d2152109b00faa97110a4d542",
+      "new": "ff7fd1f74cd895853d80d99f7d9a129a3c2ac355a3369d65b5056023beb43a61"
+    },
+    "fantasy_r16_author_nimbus_hollow_flying_district": {
+      "path": "features/fantasy/fantasy_r16_author_nimbus_hollow_flying_district.yml",
+      "slot": 80,
+      "low": 0.5298013245033113,
+      "high": 0.5364238410596026,
+      "old": "cd8d9f2f9537b67b09980505b29676e501b392c1597a5bee6f6f9782589bf54f",
+      "new": "2cc4344d98628b55b8b21f21b488c1b067c7baf673fd8d558e40822dc6776b3c"
+    },
+    "fantasy_r16_author_northwind_longship_mead_palace": {
+      "path": "features/fantasy/fantasy_r16_author_northwind_longship_mead_palace.yml",
+      "slot": 81,
+      "low": 0.5364238410596026,
+      "high": 0.543046357615894,
+      "old": "4f3a229ae6f147059c1b421f0f3f161cbbc879984b3db9cfcfab0107f03b3ad9",
+      "new": "dd019a7ec81c8814a1a1d14af2a3bb800187b0d75fe31dc75a7bdda49eb3ea56"
+    },
+    "fantasy_r16_author_oathglass_tribunal": {
+      "path": "features/fantasy/fantasy_r16_author_oathglass_tribunal.yml",
+      "slot": 82,
+      "low": 0.543046357615894,
+      "high": 0.5496688741721855,
+      "old": "21f39f2d9780aa24a70defacd1f056d93c3804d4d7cd91c380a0cb761702bf06",
+      "new": "381f6267b7a37980c009bb038e114070b3a59cb5b5e1b4b5528ad2e6e865538a"
+    },
+    "fantasy_r16_author_obsidian_crown": {
+      "path": "features/fantasy/fantasy_r16_author_obsidian_crown.yml",
+      "slot": 83,
+      "low": 0.5496688741721855,
+      "high": 0.5562913907284768,
+      "old": "8017885404b9e79c6888ffabef75ffc5f453bc76bafe35b7a9d03a8a82fde956",
+      "new": "bf08e04b17461589bd2b50cdff59e50f96d7dbdb5a70be8423492d9f2dfdc00f"
+    },
+    "fantasy_r16_author_obsidian_scorpion_bastion": {
+      "path": "features/fantasy/fantasy_r16_author_obsidian_scorpion_bastion.yml",
+      "slot": 84,
+      "low": 0.5562913907284768,
+      "high": 0.5629139072847682,
+      "old": "8f680a965ac6cb362e5647d74dd456d35d60e594f2546e25de37f72ad58d8840",
+      "new": "df9f37a74ef203d7d987406c1054785156130caa004d16990170e3bef6c66ff7"
+    },
+    "fantasy_r16_author_obsidian_spiral_archive": {
+      "path": "features/fantasy/fantasy_r16_author_obsidian_spiral_archive.yml",
+      "slot": 85,
+      "low": 0.5629139072847682,
+      "high": 0.5695364238410596,
+      "old": "bd5117ca6599dd65f782f9e14a09a423d41f07bee82d594e0cd2f5a741aa077d",
+      "new": "8e3e3a80461f343c1c27575238583c53223f2df3de84f1d41f6d90aee735c91f"
+    },
+    "fantasy_r16_author_ochre_amphitheatre_forum": {
+      "path": "features/fantasy/fantasy_r16_author_ochre_amphitheatre_forum.yml",
+      "slot": 86,
+      "low": 0.5695364238410596,
+      "high": 0.5761589403973509,
+      "old": "bbeb2df0b8085d54fb0c350a936a731ea95517cc8792f1436cb075e5e66e8ff2",
+      "new": "e65debbfd8e6ff82bda6a4799b2e1269a8591b63df232d959fcb83002fd1660d"
+    },
+    "fantasy_r16_author_ochre_falcon_stair_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_ochre_falcon_stair_sanctuary.yml",
+      "slot": 87,
+      "low": 0.5761589403973509,
+      "high": 0.5827814569536424,
+      "old": "6c39c24393a96c867b6e1b43ce3c32154c7d9f18ba7480647f170689ef16e18a",
+      "new": "635cb997a2c7d1ab3eece8f7503523eb44ad132dfeae2c2cfaba01a60456f168"
+    },
+    "fantasy_r16_author_onyx_ivory_stratagem_court": {
+      "path": "features/fantasy/fantasy_r16_author_onyx_ivory_stratagem_court.yml",
+      "slot": 88,
+      "low": 0.5827814569536424,
+      "high": 0.5894039735099338,
+      "old": "d7b8d689002ae9f85d566bc1fa0badc9f98455ed400d0c503393aaeab93db665",
+      "new": "2caf011a7801a1587b35454c2328d1b7526c759dfb440d89230887e3b87688ec"
+    },
+    "fantasy_r16_author_opaline_shell_court": {
+      "path": "features/fantasy/fantasy_r16_author_opaline_shell_court.yml",
+      "slot": 89,
+      "low": 0.5894039735099338,
+      "high": 0.5960264900662252,
+      "old": "eea4d12b1c0356812d7aa0d12e9587a281a8a24a5a82e5d0d3627b8fa88417d1",
+      "new": "3dac3e78a6ca66a1f7f3f5d4842ef67412e87e674e0fd6270b9f9462cbdc8f8c"
+    },
+    "fantasy_r16_author_orange_desert_mosaic_guild": {
+      "path": "features/fantasy/fantasy_r16_author_orange_desert_mosaic_guild.yml",
+      "slot": 90,
+      "low": 0.5960264900662252,
+      "high": 0.6026490066225165,
+      "old": "0f925ba48d27444c327799f882569e34e660af6728b34c0cd1aa4afc12158511",
+      "new": "c9afd4995f8aab3e51c337ffd9629bd903e92a7d2ed3f8960216bdad41168e09"
+    },
+    "fantasy_r16_author_orichalcum_orrery": {
+      "path": "features/fantasy/fantasy_r16_author_orichalcum_orrery.yml",
+      "slot": 91,
+      "low": 0.6026490066225165,
+      "high": 0.609271523178808,
+      "old": "b95622cdfcba92156a33383fbf89ad248744dc97c01813208bc1cf3bd82889f0",
+      "new": "ce33b1cdc3cf0704e40194baf92d8f4a960b86730c9970c8772792c776521946"
+    },
+    "fantasy_r16_author_pearlbreak_shipyard": {
+      "path": "features/fantasy/fantasy_r16_author_pearlbreak_shipyard.yml",
+      "slot": 92,
+      "low": 0.609271523178808,
+      "high": 0.6158940397350994,
+      "old": "033e25039780c0373506cf45d6c4ebca7a349b4984244bfc1649e724d7350535",
+      "new": "8b294bc649dfd2110f46ee962d2a1538f6964f5e59fd70b3ce56015ff13e8dac"
+    },
+    "fantasy_r16_author_pearlescent_tide_shell_theatre": {
+      "path": "features/fantasy/fantasy_r16_author_pearlescent_tide_shell_theatre.yml",
+      "slot": 93,
+      "low": 0.6158940397350994,
+      "high": 0.6225165562913907,
+      "old": "9b8dff7944c1aa906285fdba7198332c8edee33452a4390f77663cac3caaf214",
+      "new": "d6358c5763cc6002888d4ce21bb6d8e9f5ee8272e253cdf59914a01f7fbfc74c"
+    },
+    "fantasy_r16_author_pearlward_sunken_observatory": {
+      "path": "features/fantasy/fantasy_r16_author_pearlward_sunken_observatory.yml",
+      "slot": 94,
+      "low": 0.6225165562913907,
+      "high": 0.6291390728476821,
+      "old": "1eee7bd8b4c55dd8ff32ec7c7d8f86d27815b661f3509d1b3b0f5a488918e371",
+      "new": "572b6d07d7e886f7c64d7ec43488dcfc39e4e01f5b814b2e4ef698ab75bf4b57"
+    },
+    "fantasy_r16_author_petalmoon_tea_pavilion": {
+      "path": "features/fantasy/fantasy_r16_author_petalmoon_tea_pavilion.yml",
+      "slot": 95,
+      "low": 0.6291390728476821,
+      "high": 0.6357615894039735,
+      "old": "5a5d6cf119c9ce38625dd5342367f686f84ae8386a47014313e08349d7ebac9b",
+      "new": "336fa2f3aabdb7d63680fec4e259f7f847b58cdcc9bc262bcdf7746103efbea5"
+    },
+    "fantasy_r16_author_pine_barrens_sawyer_guild": {
+      "path": "features/fantasy/fantasy_r16_author_pine_barrens_sawyer_guild.yml",
+      "slot": 96,
+      "low": 0.6357615894039735,
+      "high": 0.6423841059602649,
+      "old": "43e8fb8e6e4910c8de159b413969a4e197a32823073721cd08549a3c7e831592",
+      "new": "13ac817a27dd603ad32e93ce51588b84515a863c054af36ded2152603ff48fde"
+    },
+    "fantasy_r16_author_prism_colossus": {
+      "path": "features/fantasy/fantasy_r16_author_prism_colossus.yml",
+      "slot": 97,
+      "low": 0.6423841059602649,
+      "high": 0.6490066225165563,
+      "old": "4ab54af3a4e1408027bdc62c87d0421b5e13619e8df4725492d59eab267f6429",
+      "new": "7f46ff2e1bb3d78729a90907d6a1d7ae1f6dd0014f5c94614ac3e225b46f3245"
+    },
+    "fantasy_r16_author_quillstone_postal_exchange": {
+      "path": "features/fantasy/fantasy_r16_author_quillstone_postal_exchange.yml",
+      "slot": 98,
+      "low": 0.6490066225165563,
+      "high": 0.6556291390728477,
+      "old": "65ed888cf219f1a96a664f38ae72180d613897f104f259c59f6c495029ccd0e7",
+      "new": "7572bf2ec49bf958f35de0eb821ae4a004f6863e2dbf7e893487b2376e2e9e7c"
+    },
+    "fantasy_r16_author_rainspoke_mill": {
+      "path": "features/fantasy/fantasy_r16_author_rainspoke_mill.yml",
+      "slot": 99,
+      "low": 0.6556291390728477,
+      "high": 0.6622516556291391,
+      "old": "12313ce8bc27e92ae770873cad0736eac4a0c41eb922251f762dd3680936d8ac",
+      "new": "d9055e05579e240fd599d1186c7d3461220c095ef0921016eb1c797b85cc5710"
+    },
+    "fantasy_r16_author_ravencrag_fortress": {
+      "path": "features/fantasy/fantasy_r16_author_ravencrag_fortress.yml",
+      "slot": 100,
+      "low": 0.6622516556291391,
+      "high": 0.6688741721854304,
+      "old": "cbd893c0a983de89ffad4d7d56d3f8d0b032ec70c152a7f43cba95030a4a9f66",
+      "new": "6ed6bc901f1539f198361c2dd669d15d94e72e1d7c0546da9fcf89c53983bc49"
+    },
+    "fantasy_r16_author_red_desert_ruby_gate_bazaar": {
+      "path": "features/fantasy/fantasy_r16_author_red_desert_ruby_gate_bazaar.yml",
+      "slot": 101,
+      "low": 0.6688741721854304,
+      "high": 0.6754966887417219,
+      "old": "9410f36c40d235316bcc61099e3fdba6efeb97e734217580e68007ca0bc47bfd",
+      "new": "45130c20af02fad53fe9e43b7c3e28d94cd671d4a758bcac4dab1293e2c4855f"
+    },
+    "fantasy_r16_author_rimepass_cliff_town": {
+      "path": "features/fantasy/fantasy_r16_author_rimepass_cliff_town.yml",
+      "slot": 102,
+      "low": 0.6754966887417219,
+      "high": 0.6821192052980133,
+      "old": "6c55a806a246ea5c6aeb7f4b6e545196055006f832c44bbd0b2890e23514182e",
+      "new": "5d77eabad952c6f844c997f8d5e7eb73b51a76390144a5d75c3af938f5985fd1"
+    },
+    "fantasy_r16_author_rocky_desert_camel_hospice": {
+      "path": "features/fantasy/fantasy_r16_author_rocky_desert_camel_hospice.yml",
+      "slot": 103,
+      "low": 0.6821192052980133,
+      "high": 0.6887417218543046,
+      "old": "c93104ff7d3928c796a572d075805554d7e9b269796beb83c2d675bf97d753a5",
+      "new": "1a98750af38c1c81db076df11fa829c3d3907c4763052ad5428a580e16067bdf"
+    },
+    "fantasy_r16_author_rookscar_bastion": {
+      "path": "features/fantasy/fantasy_r16_author_rookscar_bastion.yml",
+      "slot": 104,
+      "low": 0.6887417218543046,
+      "high": 0.695364238410596,
+      "old": "93cdfbbdb21b2cc98341c348303151e980acb6b94e2b0a976dc7f97c5e59f670",
+      "new": "1c5b8be50be96a515e7d396e5a95451b3c9f3bdd8a255670d075bae8e8da7719"
+    },
+    "fantasy_r16_author_roseglass_herbal_cloister": {
+      "path": "features/fantasy/fantasy_r16_author_roseglass_herbal_cloister.yml",
+      "slot": 105,
+      "low": 0.695364238410596,
+      "high": 0.7019867549668874,
+      "old": "2877abdf5deb460dc210d41b485e953624c7220c9fe28581bff3eea9149bd4c2",
+      "new": "af2dcc58476ba3280eec915b4d76bedc3dab0b9c40802e31c66c3037bef6bfd8"
+    },
+    "fantasy_r16_author_rosethorn_labyrinth": {
+      "path": "features/fantasy/fantasy_r16_author_rosethorn_labyrinth.yml",
+      "slot": 106,
+      "low": 0.7019867549668874,
+      "high": 0.7086092715231788,
+      "old": "2c64f771a81cdd37e4ba00ca3d9ce86f2c09b87074c551cfc3ade1fb893f952c",
+      "new": "4bd3c70f20b5bed1fbed2d6e9cebbcf380555764dec737b24dd93f5908f613f1"
+    },
+    "fantasy_r16_author_rosewood_root_maze_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_rosewood_root_maze_sanctuary.yml",
+      "slot": 107,
+      "low": 0.7086092715231788,
+      "high": 0.7152317880794702,
+      "old": "4177af3208a21bb98a36fadc7f1c906d31a2bdc96e674ba5af4c544f6e957cc2",
+      "new": "8e04babd583329982c17e23ec01f6e20de651e83aa4d8f925bebfc744061dc5b"
+    },
+    "fantasy_r16_author_runebound_liftworks": {
+      "path": "features/fantasy/fantasy_r16_author_runebound_liftworks.yml",
+      "slot": 108,
+      "low": 0.7152317880794702,
+      "high": 0.7218543046357616,
+      "old": "a06b579c59695fff339fb1d78e1d576144008b97f41f5b8a1d34261020c32ca1",
+      "new": "6e54da6e6d0158911e772ce8b4ee8f6dcc7ce5cc9a08b2e67aada2b642326382"
+    },
+    "fantasy_r16_author_sable_tide_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_sable_tide_sanctuary.yml",
+      "slot": 109,
+      "low": 0.7218543046357616,
+      "high": 0.7284768211920529,
+      "old": "aaa3b77c9de9559be37d5e5dea158f2f43a5592ac83904e157d6d08aa08404db",
+      "new": "f856281a106887ca04e9c255bae490c0582e7287c38d58bfdf319937d5ab3583"
+    },
+    "fantasy_r16_author_sablefire_caldera_fortress": {
+      "path": "features/fantasy/fantasy_r16_author_sablefire_caldera_fortress.yml",
+      "slot": 110,
+      "low": 0.7284768211920529,
+      "high": 0.7350993377483444,
+      "old": "681c6b43f231936b984d20edf52cac8d4544f384de56690d684a9eb75daf3989",
+      "new": "17b1eb7b2791b13b08b74868f5b679c3c5d2d594c0cf52ffa29d7e1139c13ae5"
+    },
+    "fantasy_r16_author_safflower_court": {
+      "path": "features/fantasy/fantasy_r16_author_safflower_court.yml",
+      "slot": 111,
+      "low": 0.7350993377483444,
+      "high": 0.7417218543046358,
+      "old": "c563dc6bfb03d1078a87647bdd58db062b88feda48c40e88ef192877534c9062",
+      "new": "13a6af1a745bf49ad182d7c1d3cc393c0c60a3ca03a882aa6646d828bffcd472"
+    },
+    "fantasy_r16_author_saffron_sandglass_works": {
+      "path": "features/fantasy/fantasy_r16_author_saffron_sandglass_works.yml",
+      "slot": 112,
+      "low": 0.7417218543046358,
+      "high": 0.7483443708609272,
+      "old": "96bf892fe4e7ebe50d6c028a8eacc03902e870a28ec531509fd5d6feacce8dd6",
+      "new": "eb1f4fa56b3e6309e6f0ac6c1ff78d0c0e6a21524ede38569f997b486a145381"
+    },
+    "fantasy_r16_author_saffron_windcatcher_palace": {
+      "path": "features/fantasy/fantasy_r16_author_saffron_windcatcher_palace.yml",
+      "slot": 113,
+      "low": 0.7483443708609272,
+      "high": 0.7549668874172185,
+      "old": "cd1e7e372b9f09a2c50141c0919d1231a931950dc81f4d63f0786dd07a558c0f",
+      "new": "696e1744ad092f7e99c6b93d45556d7a891944e5ef678521ea9e2a4063eb0cdc"
+    },
+    "fantasy_r16_author_saltglass_caravanserai": {
+      "path": "features/fantasy/fantasy_r16_author_saltglass_caravanserai.yml",
+      "slot": 114,
+      "low": 0.7549668874172185,
+      "high": 0.7615894039735099,
+      "old": "119fd591294ec55e73d7930307d9f2f7d5bee3e5bb25ce3b0a8bd0315cd9d596",
+      "new": "fb6a6ca6e358e682667245cebbb0ad04be424edecb52afa06884a7bb50ea34e4"
+    },
+    "fantasy_r16_author_savanna_sundial_caravan_court": {
+      "path": "features/fantasy/fantasy_r16_author_savanna_sundial_caravan_court.yml",
+      "slot": 115,
+      "low": 0.7615894039735099,
+      "high": 0.7682119205298014,
+      "old": "956ad672b913a0a151e0e434fa762d42bda05b991ec0b3288495a669e2d62166",
+      "new": "705c16f8d51cc89733c2beef07e450f96e99d32cdd29ba71028dc64b9c114cd7"
+    },
+    "fantasy_r16_author_serpentcoil_canal_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_serpentcoil_canal_citadel.yml",
+      "slot": 116,
+      "low": 0.7682119205298014,
+      "high": 0.7748344370860927,
+      "old": "669bd51716b47ce404fb07f23c9fe63017e27d88a15d4b76109d1edfeabff077",
+      "new": "32c8d392bba1f0d1f4a675db60281c206266d8fa1e47a091aa269e97878dc5c5"
+    },
+    "fantasy_r16_author_seven_sluices_hydraulic_citadel": {
+      "path": "features/fantasy/fantasy_r16_author_seven_sluices_hydraulic_citadel.yml",
+      "slot": 117,
+      "low": 0.7748344370860927,
+      "high": 0.7814569536423841,
+      "old": "f4b32154d5b9f5e6afbf798888f20aba36f05ccccb0eb411518b7be42acb00ac",
+      "new": "3c34d91ab76d0b767e9845c25a2f2bc6790ecadc0e92c926a33db2c4f32789e1"
+    },
+    "fantasy_r16_author_siltreed_canal_gateworks": {
+      "path": "features/fantasy/fantasy_r16_author_siltreed_canal_gateworks.yml",
+      "slot": 118,
+      "low": 0.7814569536423841,
+      "high": 0.7880794701986755,
+      "old": "d6ddfafd39b83f032ae85c6af4046cd76830f0ea87e9ae82a32d3d3e241ead96",
+      "new": "1c6bf8cae0a286936e3556b66f67851d8a92d5c213d10f5213b512c3029d08ef"
+    },
+    "fantasy_r16_author_silver_birch_seven_cupola_monastery": {
+      "path": "features/fantasy/fantasy_r16_author_silver_birch_seven_cupola_monastery.yml",
+      "slot": 119,
+      "low": 0.7880794701986755,
+      "high": 0.7947019867549668,
+      "old": "338f1b439351cde577dfeda3463ac22c8ce05a9c245ec8a92914e23fe7421d7d",
+      "new": "058e2dd96b8c2e28912c285f8d5e2cf72ea8bc73afa719657274f55f4cf82f40"
+    },
+    "fantasy_r16_author_silver_crescent_moon_palace": {
+      "path": "features/fantasy/fantasy_r16_author_silver_crescent_moon_palace.yml",
+      "slot": 120,
+      "low": 0.7947019867549668,
+      "high": 0.8013245033112583,
+      "old": "010322af5387d53a0c496c7cf637d7fdfbd551545a9e2e9935679a07e51b0572",
+      "new": "a25242be948236b1269c4420fc4b46462ca2f24f90e26a6a1ed652e2bb4a0445"
+    },
+    "fantasy_r16_author_silversong_lyric_house": {
+      "path": "features/fantasy/fantasy_r16_author_silversong_lyric_house.yml",
+      "slot": 121,
+      "low": 0.8013245033112583,
+      "high": 0.8079470198675497,
+      "old": "dadb85a80c07b40a740253721570ba9ca290c15b4367b01051477aed4d238e96",
+      "new": "87a2a0996b0244f8916ade5ad74fb941bce4f0ac0de04614e8cbae540afda288"
+    },
+    "fantasy_r16_author_sleeping_stone_warden": {
+      "path": "features/fantasy/fantasy_r16_author_sleeping_stone_warden.yml",
+      "slot": 122,
+      "low": 0.8079470198675497,
+      "high": 0.8145695364238411,
+      "old": "3d31d8e64620feafe8fd8e53fde47396e077cc230aab8c8c2ff435c14b5d7acc",
+      "new": "b9eaf307bc2a104e58de2e900ff4d0242d815aba81abf67fd46353946b8d9938"
+    },
+    "fantasy_r16_author_snowy_badlands_icebound_rampart": {
+      "path": "features/fantasy/fantasy_r16_author_snowy_badlands_icebound_rampart.yml",
+      "slot": 123,
+      "low": 0.8145695364238411,
+      "high": 0.8211920529801324,
+      "old": "bfcba63872f21602e7e75456d4723e8ccc34240f02554a038e1f8b42d80040b7",
+      "new": "a42c6d09485e6d9e1daa6ffc244faae879229bff4a3caab4b3b829c680ce4b91"
+    },
+    "fantasy_r16_author_staghorn_crown_monastery": {
+      "path": "features/fantasy/fantasy_r16_author_staghorn_crown_monastery.yml",
+      "slot": 124,
+      "low": 0.8211920529801324,
+      "high": 0.8278145695364238,
+      "old": "043fcc27219456caf62b58fb2395fe1e47d2119f9d2e4962f7f37eb185d1d399",
+      "new": "30270db110af6bd72e0c8ae03018314d38af97cb9948d521ba6dd23ce0768410"
+    },
+    "fantasy_r16_author_starfall_shard_sanctuary": {
+      "path": "features/fantasy/fantasy_r16_author_starfall_shard_sanctuary.yml",
+      "slot": 125,
+      "low": 0.8278145695364238,
+      "high": 0.8344370860927153,
+      "old": "e795831fd7f6b65d2c4dc2c559ca190bbcfbd7194065ef372eab0c015af6a853",
+      "new": "dd1e74c47147cb9f01a36de39988977b55baddf67b19844dde299d46de2038b1"
+    },
+    "fantasy_r16_author_starling_bellflower_hospice": {
+      "path": "features/fantasy/fantasy_r16_author_starling_bellflower_hospice.yml",
+      "slot": 126,
+      "low": 0.8344370860927153,
+      "high": 0.8410596026490066,
+      "old": "d79c3af44855d1a6aa82b726617d61d7a3b2507563ad03019eec9cd2034ead9f",
+      "new": "820d4a1d75c131f121bddd3ba3172b7230012101fe7a2d4e2eda216f8d9612b4"
+    },
+    "fantasy_r16_author_starvine_hanging_vineyard": {
+      "path": "features/fantasy/fantasy_r16_author_starvine_hanging_vineyard.yml",
+      "slot": 127,
+      "low": 0.8410596026490066,
+      "high": 0.847682119205298,
+      "old": "34e4cd80004b5a7644ae33f3d9bfdc304b68467d0cf784d62d6a893eddf021df",
+      "new": "185dc017a76260cd2bc212f56faea698e6b758791582e7eca23ae6f8bb5a81f6"
+    },
+    "fantasy_r16_author_steppe_falcon_caravan_belfry": {
+      "path": "features/fantasy/fantasy_r16_author_steppe_falcon_caravan_belfry.yml",
+      "slot": 128,
+      "low": 0.847682119205298,
+      "high": 0.8543046357615894,
+      "old": "3c7d014fae7050d807dcec8b8eaf3daf24d9c816dea68f793d8719011f1bfd33",
+      "new": "a47271339a7b5dc55615c2db4513afcced6996dfce8d00e8b9ff923297639780"
+    },
+    "fantasy_r16_author_steppe_silk_crown_bazaar": {
+      "path": "features/fantasy/fantasy_r16_author_steppe_silk_crown_bazaar.yml",
+      "slot": 129,
+      "low": 0.8543046357615894,
+      "high": 0.8609271523178808,
+      "old": "52e3fb7b1315ab6013f57a0c0486323b182599984151685a555fc8820aad4efd",
+      "new": "1e37286a4a63e9b7ead75dae3e5297a3ca7701a38bf08162454cf4709bcdbeab"
+    },
+    "fantasy_r16_author_stormglass_observatory": {
+      "path": "features/fantasy/fantasy_r16_author_stormglass_observatory.yml",
+      "slot": 130,
+      "low": 0.8609271523178808,
+      "high": 0.8675496688741722,
+      "old": "871a1ac86fb6f090a1949764c669da77983c81d8f93d805d6f579cd07e4e34ea",
+      "new": "eb4bd35117a8ed6ef8c17b034bfab9bff210688776f7adffbb80179ff7779fac"
+    },
+    "fantasy_r16_author_sunring_trials": {
+      "path": "features/fantasy/fantasy_r16_author_sunring_trials.yml",
+      "slot": 131,
+      "low": 0.8675496688741722,
+      "high": 0.8741721854304636,
+      "old": "9d1781dc4fb567ed9e1276fbb72f47943e5131f2934be371c59445d09ed6a2e3",
+      "new": "2c7cc7850be944f74b1f6e241031e0c24ba95f50af4129505b920b627fd0ffb4"
+    },
+    "fantasy_r16_author_sunscar_pilgrimage": {
+      "path": "features/fantasy/fantasy_r16_author_sunscar_pilgrimage.yml",
+      "slot": 132,
+      "low": 0.8741721854304636,
+      "high": 0.8807947019867549,
+      "old": "88586035108c6fd88c05f06e9c018960acc26d40f1f90e85ff75534e53e75bf0",
+      "new": "36abc716d0e7e0a114aa835b393df76f8e982a737f2da14759041693f22d8852"
+    },
+    "fantasy_r16_author_sunstone_kiln_district": {
+      "path": "features/fantasy/fantasy_r16_author_sunstone_kiln_district.yml",
+      "slot": 133,
+      "low": 0.8807947019867549,
+      "high": 0.8874172185430463,
+      "old": "f15f29b9ce5c037566a455fa37e77211404f1166641cc5c633c23e77c4095180",
+      "new": "903e7ca228eb0348258424b8142b2212b1c3c3e793ffcdab7114e5b28460bc1d"
+    },
+    "fantasy_r16_author_thistlewick_crooked_apothecary": {
+      "path": "features/fantasy/fantasy_r16_author_thistlewick_crooked_apothecary.yml",
+      "slot": 134,
+      "low": 0.8874172185430463,
+      "high": 0.8940397350993378,
+      "old": "11cb706bc8afd7b8eda8da94cc54c6e0752aeb9f72a65c75d2f26da457bcfd4b",
+      "new": "d90749325e44155e7c8f7873d88eb6bfda1adfe8ceaeda50076c2cdc0ac01423"
+    },
+    "fantasy_r16_author_thornsorrow_gaol": {
+      "path": "features/fantasy/fantasy_r16_author_thornsorrow_gaol.yml",
+      "slot": 135,
+      "low": 0.8940397350993378,
+      "high": 0.9006622516556292,
+      "old": "35a2fa8c7045c945a2ed54b4a0b4736a5c0cf79c6781500c0c6ce94532fdf72a",
+      "new": "ce1448b27efd7bfdd17e9976cf9e5b080fe1b5c6ade7efc9800b38d890fbf3e3"
+    },
+    "fantasy_r16_author_thornveil_courier_aerie": {
+      "path": "features/fantasy/fantasy_r16_author_thornveil_courier_aerie.yml",
+      "slot": 136,
+      "low": 0.9006622516556292,
+      "high": 0.9072847682119205,
+      "old": "6561485c01a3c813674566a5b1f7d5c88242034952401084254462fdbf4ad001",
+      "new": "acd9ba7e74ba855d9a7ef21b693d17c31047d3eb257d139d07ebd884f5d1ac1d"
+    },
+    "fantasy_r16_author_tidebreak_harbour": {
+      "path": "features/fantasy/fantasy_r16_author_tidebreak_harbour.yml",
+      "slot": 137,
+      "low": 0.9072847682119205,
+      "high": 0.9139072847682119,
+      "old": "d4393fb469b98a1c2c0f482c4b472f2d52ffc6f8f5922f92f4c2ee8a452bf5bc",
+      "new": "b452328543590e9e115e370d759a646e9dc3c59f1588864333089db7ef2e5c6c"
+    },
+    "fantasy_r16_author_tundra_aurora_sled_refuge": {
+      "path": "features/fantasy/fantasy_r16_author_tundra_aurora_sled_refuge.yml",
+      "slot": 138,
+      "low": 0.9139072847682119,
+      "high": 0.9205298013245033,
+      "old": "de0e0299c1666a2041e9cd8adcd3f2ee157f4804ebbd6b2198be88db5bcc948b",
+      "new": "75a0ed330bd4dd808aab23f5989a169bd51ebacc4cca9eee19a9a4fbe626db52"
+    },
+    "fantasy_r16_author_umbral_choir_labyrinth": {
+      "path": "features/fantasy/fantasy_r16_author_umbral_choir_labyrinth.yml",
+      "slot": 139,
+      "low": 0.9205298013245033,
+      "high": 0.9271523178807947,
+      "old": "31c86e5abf1850502e9c6dd01896acdbb4d6acc15300a70e1721d32c060d8b7c",
+      "new": "0bf4b7b74bcd602cd80ff718aef9c0a4e1bf18d8023e51b12fafb67186c84411"
+    },
+    "fantasy_r16_author_valewine_estate": {
+      "path": "features/fantasy/fantasy_r16_author_valewine_estate.yml",
+      "slot": 140,
+      "low": 0.9271523178807947,
+      "high": 0.9337748344370861,
+      "old": "e766a82bece6422f7ee94dbee422901a73c84f251ee783b6ed106d3dd125d1e6",
+      "new": "c6960cd4f9d55727db25582cbdddac46e4088c1a108d54d9387716d188f9d526"
+    },
+    "fantasy_r16_author_velvetstar_marionette_theatre": {
+      "path": "features/fantasy/fantasy_r16_author_velvetstar_marionette_theatre.yml",
+      "slot": 141,
+      "low": 0.9337748344370861,
+      "high": 0.9403973509933775,
+      "old": "72dd56822bb30d829844a717b3a203472f9a5a1e7424d49beda8b26ebc990d9e",
+      "new": "30bede1f4ee5c4c4e57ade0dad170f782f7fddbfb73dbb316fa8e90818c444fe"
+    },
+    "fantasy_r16_author_vesper_loom_archive": {
+      "path": "features/fantasy/fantasy_r16_author_vesper_loom_archive.yml",
+      "slot": 142,
+      "low": 0.9403973509933775,
+      "high": 0.9470198675496688,
+      "old": "a5aabeb84e5983610588b325f915d17efad5c813325292b2fed0f178305fe09f",
+      "new": "236a25b429211bd1ce8021d6b647dfa0cabba9cddd72aaf72931f1c8a6ed64f7"
+    },
+    "fantasy_r16_author_violet_geode_mountain_academy": {
+      "path": "features/fantasy/fantasy_r16_author_violet_geode_mountain_academy.yml",
+      "slot": 143,
+      "low": 0.9470198675496688,
+      "high": 0.9536423841059603,
+      "old": "52437ec226fdd4d4626af56f6391d18517bd706011609c9595357e0925cb2782",
+      "new": "264217b89e687383783ce78363af6d057088e6641a5e40f441f51a389a11edf2"
+    },
+    "fantasy_r16_author_windlace_crane_court": {
+      "path": "features/fantasy/fantasy_r16_author_windlace_crane_court.yml",
+      "slot": 144,
+      "low": 0.9536423841059603,
+      "high": 0.9602649006622517,
+      "old": "0599f6526d963201cec7f21bc3748e8abb0c75bfb266f283f270ab5af7d1e9d8",
+      "new": "25e527192836042d337c1e7da83ee779c1e2deaf2dfc69eefc1980575dd18d1d"
+    },
+    "fantasy_r16_author_winters_crown_ice_palace": {
+      "path": "features/fantasy/fantasy_r16_author_winters_crown_ice_palace.yml",
+      "slot": 145,
+      "low": 0.9602649006622517,
+      "high": 0.9668874172185431,
+      "old": "d6fa1c45a3d15e71883638ac4b359c225acdc7722367549d8f91747fff86dffa",
+      "new": "c8c9b0858d69625daa3d4ff27371a32292df179485ac2a68602fd3fff0c941a3"
+    },
+    "fantasy_r16_author_worldheart_forge": {
+      "path": "features/fantasy/fantasy_r16_author_worldheart_forge.yml",
+      "slot": 146,
+      "low": 0.9668874172185431,
+      "high": 0.9735099337748344,
+      "old": "05b1f3e9b73dc414a408048a26a9a3a3f2459a0c63ccd1b5326537fa2aac4605",
+      "new": "053e9bff0dbd28ead664059e0c4d30ad743d40a4bc29e1e5edc195b38fb1189f"
+    },
+    "fantasy_r16_author_worldheart_suspended": {
+      "path": "features/fantasy/fantasy_r16_author_worldheart_suspended.yml",
+      "slot": 147,
+      "low": 0.9735099337748344,
+      "high": 0.9801324503311258,
+      "old": "76ebd1e124d81bf50d3f92f175b308b228b7d91e6b26f59eae09c95d6ac313c5",
+      "new": "01cb8347e6a4359ffec21eb466db1f62ffea0b84632c571a6107aa9abdd3db70"
+    },
+    "fantasy_r16_author_wyrmjaw_ossuary": {
+      "path": "features/fantasy/fantasy_r16_author_wyrmjaw_ossuary.yml",
+      "slot": 148,
+      "low": 0.9801324503311258,
+      "high": 0.9867549668874173,
+      "old": "24a6c18a8beafc748d9d65a93064cbcd6f5e6556eff6ecc5e5d4554486210b69",
+      "new": "be0bb8c5450760875095bdbcf6607a87ba54bbba83cb5959a4625e97a3ed294e"
+    },
+    "fantasy_r16_author_zephyra_singing_arch": {
+      "path": "features/fantasy/fantasy_r16_author_zephyra_singing_arch.yml",
+      "slot": 149,
+      "low": 0.9867549668874173,
+      "high": 0.9933774834437086,
+      "old": "c8610b0f67a5a7bbbdc893943e2cb1c181c268382d938adfa1621dffa661b0cb",
+      "new": "e9db81bb21993e3ca36d090a28b4c5fd646fd1b1c91b3742cbd52560c7dfd2ad"
+    },
+    "fantasy_r16_author_zephyrglass_sky_cloister": {
+      "path": "features/fantasy/fantasy_r16_author_zephyrglass_sky_cloister.yml",
+      "slot": 150,
+      "low": 0.9933774834437086,
+      "high": 1.0,
+      "old": "33f6237f1ddd72497c2a6d9505d177c010b41eb00a7d6cae1976d2f5e41d0be3",
+      "new": "71452190c74748fae5512187419ac0445891c0817235d7f302d008f30e192a60"
+    }
+  }
+}

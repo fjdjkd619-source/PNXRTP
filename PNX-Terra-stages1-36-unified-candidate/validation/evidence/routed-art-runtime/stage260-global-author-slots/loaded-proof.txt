@@ -1,0 +1,2 @@
+[36m17:11:04[m [[33mmain[m] [[m[34mINFO[m[m] Loaded config pack "overworld:overworld" v2.0.0 by Astrash, Sancires, Aureus, RogueShade in 16052.993157ms.
+LOADED_GLOBAL_AUTHOR_SLOTS_PASS points=32768 featureDistributors=151 allObserved=true exactOneAtGrid=true offGridRefused=true min=178 max=266 noNaturalPlacementClaim=true
