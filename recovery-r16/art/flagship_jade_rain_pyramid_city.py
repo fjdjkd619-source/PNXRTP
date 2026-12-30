@@ -145,8 +145,59 @@ def jade_rain_pyramid_city():
             v.box(cx-2,0,cz+3,cx+2,0,cz+6,CUT);v.box(cx-2,1,cz+3,cx+2,4,cz+6,AIR)
     for x in (-47,47):
         v.column(x,-16,0,8,LOG);v.box(min(x,(-44 if x<0 else 44)),7,-16,max(x,(-44 if x<0 else 44)),7,-16,LOG)
+    # Relief on the eastern/western sloping facades becomes deep
+    # carved rain-mask architecture. Different masks and crenellated
+    # profiles, inset cheek plates, layered cornices and recessed eyes.
+    for side in (-1,1):
+        for i in (0,2,4,6):
+            y=1+i*4;r=39-i*4;x=side*r;z=-14+(i%3)*3
+            v.box(x,y,z-4,x+side*2,y+3,z+4,CUT)
+            v.box(x+side*2,y+1,z-3,x+side*3,y+2,z+3,PRISM)
+            for zz in (z-2,z+2):
+                v.box(x+side*3,y+2,zz-1,x+side*4,y+3,zz+1,DARK)
+                v.set(x+side*4,y+3,zz,GOLD)
+            v.box(x+side*2,y,z-1,x+side*4,y+1,z+1,TEAL)
+            v.box(x,y+3,z-5,x+side*3,y+4,z+5,STONE)
+            v.box(x+side*2,y+4,z-3,x+side*3,y+5,z+3,GOLD)
+    # A true inhabited raised west civic gallery above the lower guild:
+    # platform is a sculpted extension of the stepped pyramid, with
+    # independent angular classroom, deep decorative portal and balcony.
+    v.box(-39,13,-8,-25,16,6,STONE)
+    v.box(-39,16,-8,-24,16,6,CUT)
+    v.box(-39,17,-8,-30,25,5,PRISM)
+    v.box(-38,17,-7,-31,24,4,AIR)
+    v.box(-30,17,-2,-29,21,2,AIR)
+    for x in (-39,-35,-30):
+        pillar(v,x,5,17,26,COLUMN,GOLD)
+        v.box(x-1,24,5,x+1,26,6,CUT)
+    for z in (-5,0,3):
+        v.box(-39,19,z-1,-40,22,z+1,TEAL)
+        v.box(-40,18,z-2,-39,18,z+2,GOLD)
+    for y in range(26,35):
+        rr=max(1,5-(y-26)//2);v.box(-35-rr,y,-2-rr,-35+rr,y,-2+rr,TEAL if y%3 else CUT)
+    v.box(-36,17,-6,-32,17,-5,WOOD);v.set(-34,18,-6,LIGHT)
+    v.box(-38,17,-4,-38,20,2,BOOK)
+    v.box(-30,16,-2,-24,16,2,CUT);v.box(-30,17,-2,-24,19,2,AIR)
+    # Elevated eastern open astronomical garden, genuine terraces with
+    # an observatory pavilion and planting beds, nonmatching silhouette.
+    v.box(25,12,-10,38,16,7,STONE);v.box(25,16,-10,38,16,7,CUT)
+    for x in (29,37):
+        for z in (-9,-1):pillar(v,x,z,17,24,COLUMN,TEAL)
+    for z in (-9,-1):arch(v,33,17,z,4,7,1,IVORY,GOLD)
+    v.box(28,25,-10,38,25,0,CUT)
+    for y in range(26,35):
+        rr=max(1,5-(y-26)//2);v.octagon(33,-5,y-1,y,rr,PRISM,max(0,rr-2))
+    finial(v,33,-5,35,GOLD)
+    v.box(31,17,-8,35,17,-6,STONE);v.set(33,18,-7,AMETHYST)
+    for x,z in ((30,5),(36,4)):
+        v.box(x-1,17,z-1,x+1,17,z+1,GARDEN);v.set(x,18,z,LEAF2)
+    v.box(24,16,-2,31,16,2,CUT);v.box(24,17,-2,31,19,2,AIR)
+    v.box(31,16,-4,33,16,2,CUT);v.box(31,17,-4,33,19,2,AIR)
     v.goal('pyramid causeway',0,1,45);v.goal('west jade guild',-30,1,21);v.goal('east obsidian guild',30,1,21);v.goal('west terrace priest house',-24,17,1);v.goal('east terrace priest house',24,17,1);v.goal('rain sanctuary',0,39,-3);v.goal('upper crypt',0,-7,-11);v.goal('deep dynasty chamber',0,-18,18)
     for i,(cx,cz) in enumerate(((-40,-6),(40,-6),(-33,-27),(33,-27))):
         v.goal('side pavilion '+str(i),cx,1,cz+1)
+    v.goal('West raised priest classroom',-34,17,0)
+    v.goal('East upper astronomical pavilion',33,17,-4)
+    v.goal('East botanical terrace',33,17,4)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
