@@ -1,4 +1,4 @@
-name: Bounded native entry-height site study
+name: Exact negative-only sampled native site study
 on:
   push:
     branches: [work/r16-natural-entry-study-20261230]
@@ -72,7 +72,8 @@ jobs:
           assert len(rows)==58
           Path('entry-goals.tsv').write_text('\n'.join(sorted(rows))+'\n')
           PY
-      - name: Bounded entry-proxy constrained native study (no placement)
+          python candidate/PNX-Terra-stages1-36-unified-candidate/validation/build-native-site-samples.py native/Fantasy-R16-Pass30-CANONICAL.zip native/pass30-native/natural-site-routes.tsv samples.tsv
+      - name: Bounded sampled negative prefilter and one full guard per site (no placement)
         run: |
           set -euo pipefail
           P="$GITHUB_WORKSPACE/candidate/PNX-Terra-stages1-36-unified-candidate/validation"
@@ -80,15 +81,16 @@ jobs:
           CORE="$GITHUB_WORKSPACE/baseline/pnx/powernukkitx.jar"
           AD="$N/PNX-Terra-1.0.0.jar"
           mkdir "$GITHUB_WORKSPACE/classes"
-          javac --release 21 -proc:none -cp "$CORE:$AD" -d "$GITHUB_WORKSPACE/classes" "$P/NativeTidalTerrain.java" "$P/NativeEntryConstrainedSitePanel.java"
+          javac --release 21 -proc:none -cp "$CORE:$AD" -d "$GITHUB_WORKSPACE/classes" "$P/NativeTidalTerrain.java" "$P/NativeSampledEntrySitePanel.java"
           cd fixture
-          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$GITHUB_WORKSPACE/classes:$CORE:$AD" org.powernukkitx.terra.NativeEntryConstrainedSitePanel "$N/natural-site-routes.tsv" "$N/natural-site-panel.tsv.provider-sites.tsv" "$N/geometry.tsv" 20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33 "$GITHUB_WORKSPACE/entry-panel.tsv" "$GITHUB_WORKSPACE/entry-goals.tsv" | tee "$GITHUB_WORKSPACE/entry-panel.log"
+          java -Xmx2560m -XX:ActiveProcessorCount=3 -cp "$GITHUB_WORKSPACE/classes:$CORE:$AD" org.powernukkitx.terra.NativeSampledEntrySitePanel "$N/natural-site-routes.tsv" "$N/natural-site-panel.tsv.provider-sites.tsv" "$N/geometry.tsv" 20d29e1e49faa0dc68cf03548d55ff9193dba173df7442e633d5f4769dd3ba33 "$GITHUB_WORKSPACE/entry-panel.tsv" "$GITHUB_WORKSPACE/entry-goals.tsv" "$GITHUB_WORKSPACE/samples.tsv" | tee "$GITHUB_WORKSPACE/entry-panel.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-pass30-entry-site-study
+          name: r16-pass30-negative-sample-study
           path: |
             entry-goals.tsv
+            samples.tsv
             entry-panel.tsv
             entry-panel.tsv.provider-sites.tsv
             entry-panel.log
