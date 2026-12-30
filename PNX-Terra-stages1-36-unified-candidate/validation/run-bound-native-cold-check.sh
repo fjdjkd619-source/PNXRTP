@@ -32,9 +32,14 @@ fi
 BOUND_OPEN=BOUND_IMMUTABLE_RUNTIME_OPEN
 RESUME_ARGS=()
 EXPECTED_PACK=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8
-if [[ "${PNX_TERRA_COLD_EXPECT_AUTHOR95:-false}" == true ]]; then
+if [[ "${PNX_TERRA_COLD_EXPECT_AUTHOR95:-false}" == true || "${PNX_TERRA_COLD_EXPECT_AUTHOR117:-false}" == true ]]; then
  [[ "${PNX_TERRA_COLD_EXACT_RESUME:-false}" == true ]]
- EXPECTED_PACK=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a
+ if [[ "${PNX_TERRA_COLD_EXPECT_AUTHOR117:-false}" == true ]]; then
+  [[ "${PNX_TERRA_COLD_EXPECT_AUTHOR95:-false}" != true ]]
+  EXPECTED_PACK=86542d4e4ee1546dca3f51d147151b724866c5e8519127b93e863e7534f08f53
+ else
+  EXPECTED_PACK=a68ed4fcb36eeba06fb8acf530f639710d57c0b747f7172b9f4fbd153ebe7d6a
+ fi
  python3 - "$source_run/runtime-smoke.json" <<'PY3'
 import json,sys
 j=json.load(open(sys.argv[1]))

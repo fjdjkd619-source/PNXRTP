@@ -169,6 +169,42 @@ AUTHOR_REV5_PINS={
     'fantasy_r16_author_vesper_loom_archive': '30d775222f19ab1a45a6e6f61fdb4a16a9464b6b504e55791c76de80e3cfa0e4',
     'fantasy_r16_author_winters_crown_ice_palace': '1e158bfe11151eb432b4812580c24a333ffdd605b6a981975d1c0b2f6387ae5f',
 }
+# Exact independently composed 117-author successor 4fbb82c1…, tree 86542d4e.
+AUTHOR_REV6_PINS={
+    'fantasy_r16_author_aurelia_hanging_cliff_city': '67a664cdb4c1d970c52b3c25552e3cc40e080219c65e378ee136d9dbda96417d',
+    'fantasy_r16_author_black_opal_resonance_cathedral': 'f79dd64f488134e095b75d5f50e95594e27d230761fd3b8ec8458ea1eecdb4dd',
+    'fantasy_r16_author_blackamber_cliff_mausoleum': 'e86f3b17315a3b6e6298af3e5c7ed863988ea8515918eef630d092bfc59c8906',
+    'fantasy_r16_author_cinderwake_thermal_baths': '59c9cedb44bee87afb58ebe9b1bb96fe4db4a0c4684323f7615c75af64b0d23c',
+    'fantasy_r16_author_coral_starfish_harbor_guild': '0813fccb3e6131bfd0e6f7f3941dd5428a00961d50059615a881e48716da60c0',
+    'fantasy_r16_author_cypress_nine_tier_pagoda': '3747251649eb967833975e9a8df792d9c3840d8b797b10684b1933916f5df77c',
+    'fantasy_r16_author_dawnforge_anvil_guild': 'f019f281b0eed47e2259b2d42f57ff0f5f455c954fdac934512c4ada0383ea5e',
+    'fantasy_r16_author_duskglass_star_compass_citadel': 'e88aab131b0f2ceb4879a3859dac62012a8b3603ed69eff3c72a3130bc436af9',
+    'fantasy_r16_author_fivefold_hand_sanctuary': 'd0f061d70ecc0cbbc0e0791a9f28c117a609d4192f9477839f5000d9d46622db',
+    'fantasy_r16_author_frostfall_terrace_abbey': '798356be33cb222679a9a841d39b1767209eaf9119bbfe61fa0a7d2e70c4ef7a',
+    'fantasy_r16_author_heliodor_lantern_citadel': 'e3503d74a6818da94050c5c0d88bfe4b0ee8a60aa67421d040f1c45a33f9d6a0',
+    'fantasy_r16_author_honeyveil_apiary': '83f3134c2b21ea3309e14e659327dd7edd1e9b277f62b3802864e5add2ea53b3',
+    'fantasy_r16_author_ivory_codex_hall': 'ff46a55eab3637d7f44edfeaed7ba480d751fc80dfc06e1e2a538f0bc79d12f2',
+    'fantasy_r16_author_ivory_elephant_palace': '75c9b737ec214e5c5acfe9f5c168e4c1ad93bd936ffea093aad5263a27e42fb5',
+    'fantasy_r16_author_kintsugi_ledger_vault': '02db3296e0ee1eee52e00a938ed7e23549ea7e7fc58b560c453bcd4737c9558e',
+    'fantasy_r16_author_moonrift_cliff_sanctuary': 'e77d6866660222a263dffbb3a6307bcd834fbad541f7601859c0eed81c9f5174',
+    'fantasy_r16_author_morrowveil_labyrinth_castle': '8db71a1d2486397f8cd9d71159e71d858f9f192f1971edb0551896b4754f6e68',
+    'fantasy_r16_author_nacre_canopy_conservatory': '7b93bd355d2cc26a86d4f9aa6b0381e8475c4960e5f8bf33c6a7fefc3c9d67aa',
+    'fantasy_r16_author_northwind_longship_mead_palace': 'd4230a7fad24236ee6daaf354d4b1ef8cf77ea76002993745048875f45dee3e4',
+    'fantasy_r16_author_obsidian_spiral_archive': 'faa917a7de59d6061b15fb145178c5b7f2530431bd1223ec5b42d0dacb663850',
+    'fantasy_r16_author_ochre_amphitheatre_forum': '1988fbe75a506de4ed6b64d5f58ff0b3e054983bb0f3377c4098ca66b8bcca21',
+    'fantasy_r16_author_rainspoke_mill': '757db8a1e09838b501d2ece71d2ef1b8449e7f517b40fabe7e6aace7d6f3a63a',
+    'fantasy_r16_author_rimepass_cliff_town': '6c62e7040d86f226138d6b0ec205cb656dbe1edab85e2c66f0bbcaab7becb282',
+    'fantasy_r16_author_rookscar_bastion': '94f918baf80c7507b2dcf48395b73f65ea0d61b9b1f75181c4cbefeb2d90896e',
+    'fantasy_r16_author_rosewood_root_maze_sanctuary': '5cdab276a1cf513d060ee221e13c58196eda4a903a8d70c6d76c4bcd0826e777',
+    'fantasy_r16_author_saffron_windcatcher_palace': 'e03ca92811f2b7663f47bf1f7400c56a7fcc2f9656538a375521604c74581aaf',
+    'fantasy_r16_author_saltglass_caravanserai': '270da6d1830cfa6945af55314fadce3eb91cf140d245b16e2f6c4b75e0b5e74f',
+    'fantasy_r16_author_serpentcoil_canal_citadel': 'dc5faab51c05b1a15cdddbece446c3573c3516de25197d9c80f2fd48b92f3e23',
+    'fantasy_r16_author_seven_sluices_hydraulic_citadel': '3033568fa7075feb7bdab270c8ca585f99c2df6c0c13daf2a8aeb6a82f03c5a6',
+    'fantasy_r16_author_silver_crescent_moon_palace': '0f3f8369f3ab181650416778f8269685b081c74c720dbc84fd8f2c3b372deb8e',
+    'fantasy_r16_author_thornveil_courier_aerie': '3aa8e40bcb493c076508aa816dcac9488bc573a7a10e81bf8f0d8271a3deb9f5',
+    'fantasy_r16_author_violet_geode_mountain_academy': 'd34ab58c300cc8529c577f3f4bf02bef9f4050648e6f2fa20764e724f66c3479',
+    'fantasy_r16_author_wyrmjaw_ossuary': '457f95e70f7e63dc308b98d95010786c0708ab4eb1dfc84ddbacb4112d17e616',
+}
 # Keep offsets identical when masking comments and all string/SNBT literals.
 MASK=re.compile(r'"(?:\\.|[^"\\])*"|//[^\n]*')
 TOKEN=re.compile(r'\bfor\b|\bwhile\b|\b(?:getBlock|block|structure|structureAt)\s*\(|[{}]')
@@ -190,7 +226,7 @@ def interval(expr,domains):
 
 def analyze(data,sid):
     digest=hashlib.sha256(data).hexdigest()
-    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid)):return None
+    if digest not in (PINS.get(sid),LOOT_PINS.get(sid),ART_VARIANT_PINS.get(sid),INITIAL_AUTHOR_PINS.get(sid),AUTHOR_REV2_PINS.get(sid),AUTHOR_REV3_PINS.get(sid),AUTHOR_REV4_PINS.get(sid),AUTHOR_REV5_PINS.get(sid),AUTHOR_REV6_PINS.get(sid)):return None
     raw=data.decode('utf-8')
     text=MASK.sub(lambda m:' '*len(m[0]),raw)
     # Leviathan's exact only externally carried coordinate variable is

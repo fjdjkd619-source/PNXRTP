@@ -1,0 +1,5 @@
+AUTHOR_CUBOID_COMPACTOR_CONTRACT_PASS scripts=117 exactCuboids=683808 exactCells=12513896 actorLinesUnchanged=2028 inputChars=84479267 outputChars=30654432 nativeCases=8 refused=5
+AUTHOR_GUARD_COMPACTOR_CONTRACT_PASS scripts=117 exactGuards=117344 originalChars=280353963 compactChars=84479267 nativeCases=12 refused=5
+AUTHOR_NATIVE_PREFLIGHT_CONTRACT_PASS scripts=117 exactGuardCuboids=267444 exactReads=13377483 inputChars=30654432 outputChars=1263554 nativeCases=28 refused=5
+INITIAL_AUTHOR_NATIVE_LOOT_PASS roots=117 tables=489 entries=1475 instances=31296 variableTables=489 stacks=50335 exact20SwordEntries=16 exact20SwordSelections=226
+NATIVE_AUTHORED_GEOMETRY_PASS roots=117 exactReads=25891922 exactWrites=12514439 exactActorIntents=543 rejectedSites=117

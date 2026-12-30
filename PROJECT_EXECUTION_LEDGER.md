@@ -1147,3 +1147,6 @@ All95 reverse 235301 guard cuboids11157992 ordered reads; parser input1.018MB af
 
 ### Stage141 — verified private initial diagnostic kit
 Actual independent complete95 kit fresh with all3 packs, loopback, native alias registry95/12 pages, five durable targets198.41s, stopped raw6567 exact,20s settle child0; actual same engine cold54s separately. Final archive124915671B1856 paths SHA0333c273… matches every tested runtime input, private status initial-test-only. No production/real host/client acceptance.
+
+### Stage143 — exact 117 native geometry, loot and registry
+Full native compiler/registry/geometry 117/117, 489 tables, 1475 independent probabilities, 60/60 provider witnesses; actual 12514439 ordered voxel writes and 543 actor intents. Disk admission refusal confirmed, retry after safe duplicate cleanup. No claim of natural placement or player/host.
