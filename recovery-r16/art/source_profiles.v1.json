@@ -2743,7 +2743,7 @@
     {
       "profileId": "violet_geode_mountain_academy",
       "sourcePath": "recovery-r16/art/flagship_violet_geode_mountain_academy.py",
-      "gitBlobSha1": "29df99989e0dd012ddcbaa3e2cc8683533b89baf",
+      "gitBlobSha1": "fee324c832b96b261e18d62b45a42103d6a53925",
       "featureRootId": "fantasy_violet_geode_mountain_academy",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/violet_geode_mountain_academy.v1.authoring.json",
@@ -2752,14 +2752,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=74",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=91x86x73; explicit_cells=131266; occupied_nonair=86396",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=86",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=91x86x73; explicit_cells=132547; occupied_nonair=79401",
           "occupied_bounds=[-45,-9,-40,45,76,32]",
-          "two exact repeated row SHA256 7c429da38507bd8ced76414a838b2bfcbddb95917e5b3ecafe0ed66578187c64",
+          "two exact repeated row SHA256 356799d7a1c8f67ceb6452ad898dfd05f6f80f83eb985137d6a462a66053548d",
           "negative disconnected rejected",
-          "Magical rock-cut academy with five faceted colossal violet crystal spires, exposed mineral seams, carved ivory portals and crystal mosaic window, functionally distinct lapidary and cartography classrooms, actual faculty library and underground crystal vault. Exterior and section inspected."
+          "Carved west upper lapidary workshop, east curved glazed geomancy observatory and a third high faculty lecture chamber; genuine connected galleries and stairs, preserved old faculty and crystal vault.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=cyan_stained_glass; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -2878,7 +2880,7 @@
     {
       "profileId": "rosewood_root_maze_sanctuary",
       "sourcePath": "recovery-r16/art/flagship_rosewood_root_maze_sanctuary.py",
-      "gitBlobSha1": "b6e526e98a850e2ddad0a0e17a7ca8508f8d295c",
+      "gitBlobSha1": "556dd7d3142329f655cfb47531b5c9569787555b",
       "featureRootId": "fantasy_rosewood_root_maze_sanctuary",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/rosewood_root_maze_sanctuary.v1.authoring.json",
@@ -2887,14 +2889,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=0",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=87x81x87; explicit_cells=104103; occupied_nonair=79166",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=52",
+          "route_goals=11/11 walkable and reachable",
+          "dimensions=87x81x87; explicit_cells=115048; occupied_nonair=88222",
           "occupied_bounds=[-43,-9,-43,43,71,43]",
-          "two exact repeated row SHA256 21ab6e2b835b46c98d789a8f4f8ccb776a6dcb10345c2b48df807b6bff0c4573",
+          "two exact repeated row SHA256 381a1b95ba58749d5ff609e1f9488a8b59048bb71dbbaa45bcfc2802affc260e",
           "negative disconnected rejected",
-          "Ancient inhabited tree, many large branching layered organic canopies and lower root corridors, carved bark windows, two distinct occupied root huts, upper accessible root sanctuary and hidden underground archive. Exterior and section inspected."
+          "Two distinct inhabited branch sanctuaries, west herbal home, east raised ritual bough temple with supported diagonal and graded bridge access; more irregular organic crown and bark detail, old temple preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3556,7 +3560,7 @@
     {
       "profileId": "mycelial_alchemy_undercity",
       "sourcePath": "recovery-r16/art/flagship_mycelial_alchemy_undercity.py",
-      "gitBlobSha1": "d4bd372bc54a92bc0f124aa431898ec245453042",
+      "gitBlobSha1": "32ee7735010a5862d1e4b3b1f9d0da7d1ceb848c",
       "featureRootId": "fantasy_mycelial_alchemy_undercity",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/mycelial_alchemy_undercity.v1.authoring.json",
@@ -3565,14 +3569,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=345",
-          "route_goals=15/15 walkable and reachable",
-          "dimensions=74x70x57; explicit_cells=75973; occupied_nonair=47289",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=355",
+          "route_goals=19/19 walkable and reachable",
+          "dimensions=74x70x57; explicit_cells=79244; occupied_nonair=49726",
           "occupied_bounds=[-37,-25,-22,36,44,34]",
-          "two exact repeated row SHA256 4fb3aac5e90d96ed46f630d2fafa890ef915a8b61c443d2d31ba5e691e1bc3f2",
+          "two exact repeated row SHA256 fdde7b963ace662f7e214eae009e18afc1ea1c50f67fef5b26157fab2b372cc3",
           "negative disconnected rejected",
-          "Asymmetric colossal fungi, separate two guild halls and four individually reachable artisan cap-houses, whole upper canopy library, distillery and deeper codex research floor with connected routes. Excavation lab only. Exterior and section inspected."
+          "Two accessible elevated fungal market/infusion galleries beneath caps and multi-level vertical distillery shaft with actual bridge and lower specimen room. Four new walkable goals; existing fungal homes and chest positions preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=gold_block,quartz_bricks,smooth_quartz; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
