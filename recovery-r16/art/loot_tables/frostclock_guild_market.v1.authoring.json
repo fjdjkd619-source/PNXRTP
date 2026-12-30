@@ -1,0 +1,445 @@
+{
+  "schema": "pnxterra.author-side-loot-table",
+  "schemaVersion": 1,
+  "status": "author-side companion only; unchanged SNBT fixtures; native resolver owned by parent",
+  "structure": {
+    "id": "fantasy_frostclock_guild_market",
+    "name": "Frostclock Guild Market",
+    "coordinateSpace": "structure-local x,y,z (matches source CHESTS)"
+  },
+  "tables": [
+    {
+      "id": "frostclock_guild_market:horologists",
+      "version": 1,
+      "chest": {
+        "name": "Frostclock western horologists",
+        "pos": [
+          -23,
+          1,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostclock_guild_market-horologists-copper_ingot",
+          "item": "minecraft:copper_ingot",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-horologists-iron_ingot",
+          "item": "minecraft:iron_ingot",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            2,
+            5
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-horologists-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Frostclock Horologist",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostclock_guild_market:horologists:v1",
+        "Entries": [
+          {
+            "Id": "frostclock_guild_market-horologists-copper_ingot",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:copper_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-horologists-iron_ingot",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 2,
+            "Max": 5,
+            "Item": {
+              "Name": "minecraft:iron_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-horologists-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Frostclock Horologist"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostclock_guild_market:market",
+      "version": 1,
+      "chest": {
+        "name": "Frostclock eastern winter market",
+        "pos": [
+          23,
+          1,
+          6
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostclock_guild_market-market-bread",
+          "item": "minecraft:bread",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            6
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-market-emerald",
+          "item": "minecraft:emerald",
+          "slot": 13,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-market-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Winter Market Writ",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostclock_guild_market:market:v1",
+        "Entries": [
+          {
+            "Id": "frostclock_guild_market-market-bread",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 6,
+            "Item": {
+              "Name": "minecraft:bread",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-market-emerald",
+            "Slot": 13,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:emerald",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-market-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Winter Market Writ"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostclock_guild_market:chronicle",
+      "version": 1,
+      "chest": {
+        "name": "Frostclock civic chronicle",
+        "pos": [
+          0,
+          20,
+          -7
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostclock_guild_market-chronicle-paper",
+          "item": "minecraft:paper",
+          "slot": 4,
+          "chance": 8500,
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-chronicle-gold_ingot",
+          "item": "minecraft:gold_ingot",
+          "slot": 13,
+          "chance": 7500,
+          "count": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-chronicle-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Civic Chronicle",
+          "enchantments": [
+            {
+              "id": 17,
+              "level": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostclock_guild_market:chronicle:v1",
+        "Entries": [
+          {
+            "Id": "frostclock_guild_market-chronicle-paper",
+            "Slot": 4,
+            "Chance": 8500,
+            "Min": 2,
+            "Max": 7,
+            "Item": {
+              "Name": "minecraft:paper",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-chronicle-gold_ingot",
+            "Slot": 13,
+            "Chance": 7500,
+            "Min": 1,
+            "Max": 4,
+            "Item": {
+              "Name": "minecraft:gold_ingot",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-chronicle-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Civic Chronicle"
+                },
+                "ench": [
+                  {
+                    "id": "17s",
+                    "lvl": "3s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "frostclock_guild_market:loft",
+      "version": 1,
+      "chest": {
+        "name": "Frostclock guild loft secrets",
+        "pos": [
+          -23,
+          9,
+          -3
+        ]
+      },
+      "entries": [
+        {
+          "id": "frostclock_guild_market-loft-echo_shard",
+          "item": "minecraft:echo_shard",
+          "slot": 4,
+          "chance": 6500,
+          "count": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-loft-diamond",
+          "item": "minecraft:diamond",
+          "slot": 13,
+          "chance": 3500,
+          "count": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "frostclock_guild_market-loft-enchanted_book",
+          "item": "minecraft:enchanted_book",
+          "slot": 22,
+          "chance": 2000,
+          "count": [
+            1,
+            1
+          ],
+          "displayName": "Guild Loft Secrets",
+          "enchantments": [
+            {
+              "id": 9,
+              "level": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "nativeMarker": {
+        "Table": "frostclock_guild_market:loft:v1",
+        "Entries": [
+          {
+            "Id": "frostclock_guild_market-loft-echo_shard",
+            "Slot": 4,
+            "Chance": 6500,
+            "Min": 1,
+            "Max": 3,
+            "Item": {
+              "Name": "minecraft:echo_shard",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-loft-diamond",
+            "Slot": 13,
+            "Chance": 3500,
+            "Min": 1,
+            "Max": 2,
+            "Item": {
+              "Name": "minecraft:diamond",
+              "Damage": "0s"
+            }
+          },
+          {
+            "Id": "frostclock_guild_market-loft-enchanted_book",
+            "Slot": 22,
+            "Chance": 2000,
+            "Min": 1,
+            "Max": 1,
+            "Item": {
+              "Name": "minecraft:enchanted_book",
+              "Damage": "0s",
+              "tag": {
+                "display": {
+                  "Name": "Guild Loft Secrets"
+                },
+                "ench": [
+                  {
+                    "id": "9s",
+                    "lvl": "2s"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "acceptanceGate": [
+    "independent per-entry chance; rare named enchanted gear uses 20% roll",
+    "deterministic by world seed + structure identity + root origin + rotation + chest + table version + entry id",
+    "serialize selected Items once before journaling; never reroll on load/restart/WAL replay",
+    "validate actual Bedrock/Pnx item identifiers and enchantment encoding; verify exact chest coordinate and native restart persistence",
+    "preserve existing fixed-SNBT fixture corpus unchanged"
+  ],
+  "nativeMarkerContract": {
+    "marker": "PNXTerraLoot",
+    "tableField": "Table (table id and :vN version)",
+    "entriesField": "Entries; independent rolls",
+    "entryFields": [
+      "Id",
+      "Slot",
+      "Chance (basis points)",
+      "Min",
+      "Max",
+      "Item"
+    ],
+    "itemField": "complete native item NBT excluding Slot and Count; parser supplies those"
+  }
+}
