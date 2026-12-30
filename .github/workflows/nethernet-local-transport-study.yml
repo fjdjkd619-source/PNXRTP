@@ -1,4 +1,4 @@
-name: Exact clean local NetherNet expiring probe identity
+name: Exact clean marked loopback offline login probe
 on:
   push:
     branches: [work/r16-nethernet-transport-study-20261230]
@@ -38,11 +38,11 @@ jobs:
           with zipfile.ZipFile('baseline/pnx/powernukkitx.jar') as z:
               config=z.read('log4j2.xml').decode()
           assert config.count('<Loggers>')==1
-          config=config.replace('<Loggers>', '<Loggers>\n        <Logger name="org.cloudburstmc.netty.channel.nethernet.signaling.NetherNetHTTPServerSignaling" level="debug"/>')
+          config=config.replace('<Loggers>', '<Loggers>\n        <Logger name="org.cloudburstmc.netty.channel.nethernet.signaling.NetherNetHTTPServerSignaling" level="debug"/>\n        <Logger name="org.powernukkitx.network.process.handler.LoginHandler" level="debug"/>')
           Path('diagnostic-log4j2.xml').write_text(config)
           PY
           export JAVA_TOOL_OPTIONS="-Dlog4j.configurationFile=$GITHUB_WORKSPACE/diagnostic-log4j2.xml"
-          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-nethernet-handshake.py baseline/pnx/powernukkitx.jar "$JAVA_HOME" local-probe
+          python3 candidate/PNX-Terra-stages1-36-unified-candidate/validation/run-local-offline-login.py baseline/pnx/powernukkitx.jar "$JAVA_HOME" local-probe
       - name: Collect only scoped diagnostic logs, not keys or world
         if: always()
         run: |
@@ -57,7 +57,7 @@ jobs:
           if src.exists():
               lines=[]
               for line in src.read_text(errors='replace').splitlines():
-                  if not any(k in line for k in ('Opening server on','Done (','Login Warmup','Refused the offer','Failed to register HTTP signaling')):
+                  if not any(k in line for k in ('Opening server on','Done (','Login Warmup','Refused the offer','Failed to register HTTP signaling','Error while validating login','Refusing a login')):
                       continue
                   # No raw SDP, generated key, JWT, or opaque token is published.
                   line=re.sub(r'eyJ[A-Za-z0-9_=-]+(?:\\.[A-Za-z0-9_=-]+)+','[redacted-jwt]',line)
@@ -68,5 +68,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r16-clean-nethernet-expiring-probe
+          name: r16-clean-offline-login-fixture
           path: evidence/
