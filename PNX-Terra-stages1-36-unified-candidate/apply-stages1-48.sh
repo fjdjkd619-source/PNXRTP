@@ -398,6 +398,8 @@ for arg in "${args[@]}"; do
   git -C "$PNX" apply "$ROOT/patches/optional-scoped-view-request-priority.patch"
   git -C "$PNX" apply --check "$ROOT/patches/165-core-controlled-generation-shutdown.patch"
   git -C "$PNX" apply "$ROOT/patches/165-core-controlled-generation-shutdown.patch"
+  git -C "$PNX" apply --check "$ROOT/patches/169-core-legacy-view-boundary.patch"
+  git -C "$PNX" apply "$ROOT/patches/169-core-legacy-view-boundary.patch"
   # The batch is already installed from the current canonical source at Stage71.
   cmp "$ROOT/../src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java" \
     "$PNX/src/main/java/org/powernukkitx/level/OwnedNormalUpdateBatch.java"

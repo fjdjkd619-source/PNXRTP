@@ -1,0 +1,16 @@
+--- a/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
++++ b/src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java
+@@ -1189,7 +1189,12 @@
+     /** A retained reference protects identity, but by itself is not a request for another stage. */
+     private boolean needsProgress(Chunk chunk, ChunkGenerationState state) {
+         if (!boundedDemand) return true;
+-        if (level.getChunkViewProgressCeiling(chunk.getIndex())>state.getNativeId())return true;
++        // Preserve the established retained-view contract for every generator
++        // except one explicitly opting into scoped immutable player roles.
++        // Partial role ceilings are meaningful only in the opted-in policy.
++        if (generator.usesScopedPlayerViewStages()
++                ? level.getChunkViewProgressCeiling(chunk.getIndex()) > state.getNativeId()
++                : level.isChunkViewRetained(chunk.getIndex())) return true;
+         GenerationDemand direct = demands.get(chunk.getIndex());
+         int boundary = state.getNativeId();
+         return (direct != null && direct.targetNativeId.get() > boundary)
