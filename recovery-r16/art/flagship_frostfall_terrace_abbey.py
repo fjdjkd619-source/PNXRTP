@@ -101,5 +101,53 @@ def frostfall_terrace_abbey():
     supported_stair(v,7,3,7,-12,0,-8,3,CUT)
     supported_stair(v,0,17,0,-14,0,14,7,IVORY)
     v.goal('abbey road',0,1,30);v.goal('west dormitory',-26,1,-4);v.goal('east herb cloister',26,1,-4);v.goal('upper choir hall',0,15,-20);v.goal('lower covenant archive',0,-7,-11)
+    # Ground wings become occupied two-level cloisters instead of broad empty halls.
+    for side in (-1,1):
+        cx=side*28
+        v.box(cx-10,7,-14,cx+10,7,8,CUT)
+        v.box(cx-10,8,-14,cx+10,12,8,AIR)
+        for z in (-12,-5,2,7):
+            x=cx+side*12
+            v.box(x,8,z-1,x,11,z+1,ICE)
+            v.box(x+side,7,z-2,x+side*2,7,z+2,TEAL)
+            for dz in (-2,2):pillar(v,x+side,z+dz,7,13,COLUMN,GOLD)
+            v.box(x+side,12,z-2,x+side*2,12,z+2,IVORY)
+        for z in (-11,-3,5):
+            v.box(cx-7,8,z-1,cx-5,8,z+1,WOOD);v.set(cx-6,9,z,LANTERN)
+            v.box(cx+6,8,z-1,cx+8,10,z+1,BOOK if side<0 else WOOD)
+        supported_stair(v,cx-5,6,cx-5,-5,0,7,3,CUT)
+        v.goal('west pilgrim dormitory loft' if side<0 else 'east botanical study gallery',cx,8,-2)
+    # Independent elevated choir-side gallery inside the main upper hall, actual stairs.
+    v.box(-15,22,-34,-6,22,-17,IVORY)
+    v.box(-14,23,-33,-7,28,-18,AIR)
+    for z in (-31,-24,-19):
+        pillar(v,-15,z,23,29,COLUMN,TEAL)
+        v.box(-14,23,z-1,-12,23,z+1,WOOD);v.set(-13,24,z,LIGHT)
+        v.box(-8,23,z-1,-7,26,z+1,BOOK)
+    supported_stair(v,-12,-18,-12,-29,14,22,3,CUT)
+    v.goal('upper choir manuscript balcony',-10,23,-23)
+    # Deep side lancet arch surrounds and pinnacles provide three-dimensional relief.
+    for side in (-1,1):
+        x=side*18
+        for z in (-34,-26,-18):
+            for y in (18,29):
+                v.box(x+side,y-1,z-3,x+side*3,y-1,z+3,CUT)
+                for dz in (-3,3):pillar(v,x+side*2,z+dz,y,y+8,COLUMN,TEAL)
+                v.box(x+side*2,y+8,z-2,x+side*3,y+8,z+2,GOLD)
+                v.box(x+side*2,y+9,z-1,x+side*2,y+9,z+1,IVORY)
+                v.set(x+side*2,y+10,z,LIGHT)
+            v.column(x+side*2,z,39,46,IVORY);v.set(x+side*2,47,z,GOLD)
+    # North rear choir wall: three deep pointed stained-glass lancets and radial archivolts.
+    for cx in (-10,0,10):
+        for y in range(19,37):
+            rr=3 if y<32 else max(0,3-(y-32))
+            v.box(cx-rr,y,-37,cx+rr,y,-37,ICE if cx else AMETHYST)
+            for x in (cx-rr-1,cx+rr+1):v.box(x,y,-39,x,y,-37,COLUMN)
+        v.box(cx-4,17,-39,cx+4,18,-37,CUT)
+        v.box(cx-4,37,-39,cx+4,37,-37,TEAL)
+        v.set(cx,38,-38,GOLD)
+    for x in (-17,-6,6,17):
+        pillar(v,x,-39,15,39,COLUMN,TEAL);v.box(x-1,39,-40,x+1,40,-38,CUT)
+        v.column(x,-39,41,46,IVORY);v.set(x,47,-39,GOLD)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
