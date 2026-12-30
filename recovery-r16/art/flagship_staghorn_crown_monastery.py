@@ -113,5 +113,53 @@ def staghorn_crown_monastery():
         v.octagon(x,z,0,0,4,CUT);v.octagon(x,z,1,1,3,GARDEN)
         v.column(x,z,2,7,LOG);v.disk(x,z,6,8,3,'spruce_leaves');v.set(x,9,z,SNOW)
     v.goal('mountain road',0,1,22);v.goal('herbal cloister',-23,1,14);v.goal('pilgrim cloister',23,1,14);v.goal('mountain nave',0,1,4);v.goal('high crown shrine',0,20,-5);v.goal('ancestral scriptorium',0,-7,-11)
+    # Reachable west and east upper alpine cloister districts, carved
+    # directly into the ridge. West medicinal archive under a steep
+    # timber roof; east a stone ambulatory with a beautiful peaked chapel.
+    v.box(-35,8,-22,-13,10,-3,SLATE);v.box(-34,10,-21,-14,10,-4,CUT)
+    v.box(-33,11,-20,-16,20,-5,STONE);v.box(-32,11,-19,-17,19,-6,AIR)
+    v.box(-26,11,-5,-22,15,-3,AIR)
+    for x in (-32,-26,-20,-16):
+        pillar(v,x,-5,11,21,COLUMN,GOLD)
+        v.box(x-1,14,-4,x+1,18,-4,ICE)
+        v.box(x-2,13,-4,x+2,13,-3,CUT)
+        v.box(x-2,19,-4,x+2,20,-3,SLATE)
+    for x in range(-35,-14):
+        yy=22+round(10*(1-abs(x+24.5)/11))
+        v.box(x,yy-2,-22,x,yy,-4,'spruce_planks' if x%3 else SLATE)
+        if x%4==0:v.box(x,yy+1,-22,x,yy+1,-21,SNOW)
+    v.box(-30,11,-17,-26,11,-15,WOOD);v.set(-28,12,-16,BOOK)
+    v.box(-20,11,-18,-17,11,-16,GARDEN);v.set(-18,12,-17,'spruce_leaves')
+    v.box(-32,11,-10,-31,15,-8,BOOK)
+    supported_stair(v,-24,8,-24,-2,0,10,3,CUT)
+    v.box(-25,10,-6,-23,10,-2,CUT);v.box(-25,11,-6,-23,13,-2,AIR)
+    supported_stair(v,-24,8,-24,-2,0,10,3,CUT)
+    # East upper temple side chapel: a different circular and open
+    # silhouette, white arches, octagonal spire, deep carved niches.
+    v.box(15,9,-23,37,12,-5,STONE);v.box(15,12,-23,37,12,-5,CUT)
+    v.octagon(27,-14,13,24,8,IVORY,6);v.octagon(27,-14,13,23,6,AIR)
+    v.box(24,13,-7,30,18,-5,AIR)
+    for x,z in circle_points(27,-14,8)[::4]:
+        pillar(v,x,z,13,25,COLUMN,SLATE)
+        v.box(x,17,z,x,21,z,ICE)
+        v.box(x-1,16,z-1,x+1,16,z+1,CUT)
+        v.box(x-1,22,z-1,x+1,23,z+1,GOLD)
+    for y in range(26,39):
+        r=max(1,8-(y-26)//2);v.octagon(27,-14,y-1,y,r,SLATE,max(0,r-2))
+    finial(v,27,-14,39,GOLD)
+    v.box(24,13,-18,30,13,-16,WOOD);v.set(27,14,-17,AMETHYST)
+    v.box(31,13,-12,33,16,-10,BOOK)
+    supported_stair(v,24,10,24,-2,0,12,3,IVORY)
+    v.box(23,12,-8,27,12,-2,CUT);v.box(23,13,-8,27,15,-2,AIR)
+    supported_stair(v,24,10,24,-2,0,12,3,IVORY)
+    # Natural cliff shoulders and snow-anchored rooted vegetation:
+    # extend rock only locally and join to the existing mountains.
+    for cx,cz,h in ((-36,-19,8),(-34,-26,12),(34,-24,10),(38,-11,7)):
+        for y in range(h-5,h+1):
+            r=max(2,5-(h-y)//2);v.disk(cx,cz,y,y,r,STONE if y<h else SNOW)
+        v.line((cx,h-5,cz),(round(cx*.8),h-5,round(cz*.8)),SLATE,2)
+        v.column(cx,cz,h+1,h+5,LOG);v.disk(cx,cz,h+4,h+5,2,'spruce_leaves')
+    v.goal('West high alpine medicinal archive',-24,11,-13)
+    v.goal('East upper stag chapel',27,13,-14)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
