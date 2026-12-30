@@ -262,5 +262,49 @@ def deepglass_mine_exchange():
     v.goal('crystal exchange',-27,-21,0)
     v.goal('deep service landing',-23,-31,7)
     v.goal('miners memorial',-8,-31,-14)
+    # A true full upper sorting mill floor, with connected old ledge
+    # stairs and distinguishable sorting, record and tool storage bays.
+    v.box(-33,8,-20,-22,8,15,CUT);v.box(-33,9,-20,-22,14,15,AIR)
+    for z in (-18,-11,-4,5,12):
+        v.box(-30,9,z-1,-27,9,z+1,WOOD)
+        v.box(-30,10,z-1,-29,11,z+1,COPPER)
+        v.set(-28,10,z,AMETHYST)
+        v.box(-23,9,z-1,-22,12,z+1,BOOK);v.set(-24,10,z,LANTERN)
+        v.box(-33,8,z-2,-33,8,z+2,IVORY)
+    mosaic(v,-27,-3,8,4,CUT,COPPER)
+    supported_stair(v,-32,15,-32,0,0,8,3,IVORY)
+    v.box(-32,8,-1,-27,8,1,CUT);v.box(-32,9,-1,-27,11,1,AIR)
+    v.goal('upper mill tool sorting workshop',-26,9,0)
+    # Distinct underground housing/office cells, carved within the existing shell,
+    # leaving the complete central shaft ring and its stairs intact.
+    v.box(18,-11,-25,33,-3,-18,DARK)
+    v.box(19,-11,-24,32,-4,-19,AIR)
+    v.box(19,-12,-24,32,-12,-19,CUT)
+    v.box(23,-11,-19,26,-7,-17,AIR)
+    for x in (20,24,29):
+        v.box(x,-11,-23,x+1,-11,-21,WOOD);v.set(x,-10,-22,LANTERN)
+        v.box(x,-11,-24,x+1,-7,-24,BOOK)
+        pillar(v,x,-19,-11,-4,COLUMN,TEAL)
+    v.goal('upper miners rest and records room',27,-11,-21)
+    v.box(-34,-21,14,-20,-13,25,SLATE);v.box(-33,-21,15,-21,-14,24,AIR)
+    v.box(-33,-22,15,-21,-22,24,CUT);v.box(-28,-21,13,-24,-17,16,AIR)
+    for x in (-31,-27,-23):
+        v.box(x,-21,21,x+1,-20,23,WOOD);v.set(x,-19,22,AMETHYST)
+        v.box(x,-21,15,x+1,-17,16,BOOK);v.set(x,-16,16,LIGHT)
+    v.goal('middle ore engraving guild',-27,-21,19)
+    # Sculpted raised headframe-side buttresses and visibly deeper hall facade.
+    for z in (-18,-9,0,9,15):
+        for y in (5,11):
+            v.box(-37,y-1,z-3,-34,y-1,z+3,CUT)
+            for dz in (-3,3):pillar(v,-36,z+dz,y,y+4,COLUMN,TEAL)
+            v.box(-37,y+5,z-2,-35,y+5,z+2,COPPER)
+            v.set(-36,y+6,z,GOLD)
+    # Reopen original deep switchbacks after the new lower guild partition.
+    supported_stair(v,-25,24,-25,7,0,-12,5,IVORY)
+    supported_stair(v,-24,7,-24,24,-12,-22,5,CUT)
+    supported_stair(v,-23,24,-23,7,-22,-32,5,IVORY)
+    v.box(-28,-21,14,-26,-17,16,AIR);v.box(-28,-22,14,-26,-22,16,CUT)
+    v.box(23,-11,-20,27,-7,-17,AIR);v.box(23,-12,-20,27,-12,-17,CUT)
+    v.set(-27,-16,16,AIR)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
     return v
