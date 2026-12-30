@@ -1,0 +1,6 @@
+HONEYVEIL_FLAT_EXACT CW_90 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT CW_180 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT CCW_90 writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_FLAT_EXACT NONE writes=35180 actors=3 optionalSupports=0
+HONEYVEIL_NATIVE_TERRAIN_PILOT seed=20261228 x=-9595 y=66 z=-15094 exactAuthored=35180 support=1012 actors=3 reads=77931
+Exception in thread "main" java.lang.AssertionError: native pilot refused on feasibility site

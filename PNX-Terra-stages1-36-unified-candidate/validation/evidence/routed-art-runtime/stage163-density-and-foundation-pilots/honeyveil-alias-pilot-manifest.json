@@ -1,0 +1,30 @@
+{
+  "root": "fantasy_r16_author_honeyveil_apiary",
+  "scope": "native detached read-only source terrain, test-only, new immutable policy candidate not registered",
+  "sourceSHA256": "83f3134c2b21ea3309e14e659327dd7edd1e9b277f62b3802864e5add2ea53b3",
+  "pilotSHA256": "8cf412af5c25544b42e15f9cc9edd31e6f68886e670831e6bd9d2c24a2205c47",
+  "unchangedGeometrySuffixSHA256": "f3dc89254f6af41b00c22f80c7f31315fc8b38928c6d3c44596e81a8b3c6af1e",
+  "bearing": 2336,
+  "adaptive": 2336,
+  "strict": 0,
+  "maxAdditionalWrites": 2336,
+  "maxAdditionalReads": 4672,
+  "newReadsBounds": [
+    -27,
+    -12,
+    -24,
+    29,
+    34,
+    24
+  ],
+  "newWriteBounds": [
+    -27,
+    -11,
+    -24,
+    29,
+    34,
+    24
+  ],
+  "originalVoxels": 35180,
+  "canonicalAliasCorrection": "minecraft:rooted_dirt is exact Terra identifier of PNX minecraft:dirt_with_roots; verified separately"
+}

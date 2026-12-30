@@ -1198,3 +1198,9 @@ Scoped-only native ordinary strict420 red0/30, 25/30 reached NEEDS_LIGHTING by38
 
 ## 2026-12-30 — Stage159
 Exact quality20 source native full PASS:151 distinct authored shapes/14991217 exact native writes/708 typed actors/31007968 reads,151 hostile failclosed,654 variable tables/1970 entries/41856 native draws,60/60 actual provider+base30+30, all151 native NBT preview. 58 dry candidate real-detached site panel513 attempts326 eligible,3 guarded synthetic sinks; real native grid50 candidate positions/8 locators/0 accepts;93 lab only. Ordinary quality20 private initial kit provisional built exact f60c3ec1… actual own fresh/cold underway. Separate verified Stage155 operator network adaptation tested 1964 input files four negative controls, no server started.
+
+## 2026-12-30 — Stage161
+Actual QUALITY20 ordinary own packaged fresh strict5/5 durable316.57s, raw6567/6567,3 packs and151 aliases, child0; actual same-directory resume146.64s native replay123.935s, exact WAL/receipt/fingerprints strict before/after, independent983040 physical cells and20 metadata equal. Semantic prior frozen151 comparison1365/1365 histories,21/21 projections,5 receipts/winners exact. Private initial-test ZIP128917281B1968 paths SHA165dab07… actual proof only, no real login/host/art/natural acceptance.
+
+## 2026-12-30 — Stage162/163 (experiments)
+Exact role+real request priority candidate active, first30 POPULATING by20s (vs prior ~100s) but no final verdict yet. Honeyveil corrected native four flat rotations exact35180/3, one real detached site exact original+1012 one-cell support and3 actors, subsequent three hostile controls refused no writes; second site refused, diagnostic RED retained, exact canonical rooted_dirt alias candidate pending. Separate density source-only variant 7c9a152d…58 dry width4096→256, padding256 retained; mathematical candidate density72.25x with distinct-cell gap257/max radius66, no historic/same-cell/global acceptance.

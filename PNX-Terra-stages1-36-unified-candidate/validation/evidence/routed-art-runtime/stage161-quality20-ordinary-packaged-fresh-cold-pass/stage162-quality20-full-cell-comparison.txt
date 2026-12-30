@@ -1,0 +1,26 @@
+META -1 0 VERSION equal=true
+META -1 0 DATA_3D equal=true
+META -1 0 CHUNK_FINALIZED_STATE equal=true
+META -1 0 PNX_EXTRA_DATA equal=true
+CHUNK -1 0 checked=196608 changed=0 rawSectionsDiffer=0
+META 0 -1 VERSION equal=true
+META 0 -1 DATA_3D equal=true
+META 0 -1 CHUNK_FINALIZED_STATE equal=true
+META 0 -1 PNX_EXTRA_DATA equal=true
+CHUNK 0 -1 checked=196608 changed=0 rawSectionsDiffer=0
+META 0 0 VERSION equal=true
+META 0 0 DATA_3D equal=true
+META 0 0 CHUNK_FINALIZED_STATE equal=true
+META 0 0 PNX_EXTRA_DATA equal=true
+CHUNK 0 0 checked=196608 changed=0 rawSectionsDiffer=0
+META 0 1 VERSION equal=true
+META 0 1 DATA_3D equal=true
+META 0 1 CHUNK_FINALIZED_STATE equal=true
+META 0 1 PNX_EXTRA_DATA equal=true
+CHUNK 0 1 checked=196608 changed=0 rawSectionsDiffer=0
+META 1 0 VERSION equal=true
+META 1 0 DATA_3D equal=true
+META 1 0 CHUNK_FINALIZED_STATE equal=true
+META 1 0 PNX_EXTRA_DATA equal=true
+CHUNK 1 0 checked=196608 changed=0 rawSectionsDiffer=0
+TOTAL chunks=5 checked=983040 changed=0
