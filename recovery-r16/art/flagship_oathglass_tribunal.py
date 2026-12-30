@@ -205,6 +205,12 @@ def oathglass_tribunal():
     v.goal('Municipal record tower',-30,1,0)
     v.goal('Upper civic archive',ex,13,ez)
     v.goal('Witness garden',28,1,14)
+    # Accessible witness archive alcove and additional public records bench.
+    v.box(28,1,18,30,1,19,WOOD);v.set(29,2,19,LIGHT)
+    v.box(31,1,16,31,3,18,BOOK)
+    v.box(27,0,13,30,0,16,CUT);v.box(27,1,13,30,3,16,AIR)
+    v.column(31,14,0,5,LOG)
+    v.goal('witness archive reading alcove',30,1,15)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
