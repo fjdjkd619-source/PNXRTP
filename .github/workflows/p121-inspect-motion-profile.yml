@@ -1,0 +1,46 @@
+name: P121 inspect saved native movement profiling evidence
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-inspect-motion-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '52861414955'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: p121-live-shard-batch-*
+          path: stage300
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '52861791945'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: p121-native-motion-travel-*
+          path: stage301
+      - name: Print bounded diagnostic summary from immutable completed runs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,collections
+          for f in sorted(Path('.').glob('stage30*/*/network-exp/jfr-hotspots.txt')):
+              print('\n=== PROFILE',f,'==='); print(f.read_text())
+              p=f.parent
+              print('JFR CONTROL:',(p/'jfr-control.txt').read_text()[:4000])
+              for file in ['client.log','server.log']:
+                  lines=(p/file).read_text(errors='replace').splitlines()
+                  pattern=r'LOCAL_MOTION|LOCAL_MOVE|AUTH_INPUT|R16_MOTION|R16_NETWORK|WARN|ERROR|Exception|timeout|correction|TPS|MSPT'
+                  filtered=[x for x in lines if re.search(pattern,x,re.I)]
+                  print(file,'matched',len(filtered));print('\n'.join(filtered[-120:]))
+              events=collections.Counter()
+              for line in (p/'server.log').read_text(errors='replace').splitlines():
+                  for k in ('terra_populate','terra_cross_chunk_apply','anchor-ready','prepared','persisted','R16_MOTION_POS'):
+                      if k in line:events[k]+=1
+              print('EVENT_COUNTS',events)
+          PY

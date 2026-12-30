@@ -1,0 +1,76 @@
+{
+  "note": "Hosted loopback fixture; not Nexuz or release. Both experiments RED; no candidate promoted.",
+  "seed": 999,
+  "stage300": {
+    "run": 52861414955,
+    "baseline": {
+      "job": 163643619986,
+      "artifact": 18286098855,
+      "walkPacketRate": 0.4,
+      "flightPacketRate": 0,
+      "spawnSecondsAfterPrewarm": 2.5,
+      "contractMillis": 1457
+    },
+    "candidate": {
+      "job": 163643619358,
+      "artifact": 18287321050,
+      "walkPacketRate": 0.274,
+      "flightPacketRate": 0,
+      "spawnSecondsAfterPrewarm": 2.5,
+      "contractMillis": 5113
+    },
+    "contract": {
+      "frames": 514,
+      "placements": 512,
+      "targets": 3,
+      "walSha": "43e9740b40661036b5fd5f8d1ea6db9877147d384173a618b20d5214b8c9d115",
+      "checkpointSha": "23e4a36621b2491f1bbd806add02a588369546e5a0e0ed956082fe4a06bf0583",
+      "bothPass": true
+    },
+    "conclusion": "Same synthetic durability bytes, no throughput gain."
+  },
+  "stage301": {
+    "run": 52861791945,
+    "travelOff": {
+      "job": 163644909047,
+      "artifact": 18286363014,
+      "spawnSecondsAfterPrewarm": 3,
+      "totalToSpawnSeconds": 312.58,
+      "slow": {
+        "seconds": 24,
+        "coords": 9,
+        "rate": 0.375,
+        "forwardBlocks": 96.26,
+        "minNear3x3": 3
+      },
+      "fast": {
+        "seconds": 24,
+        "coords": 0,
+        "rate": 0,
+        "forwardBlocks": 0,
+        "minNear3x3": 3
+      }
+    },
+    "travelOn": {
+      "job": 163644909459,
+      "artifact": 18287321366,
+      "spawnSecondsAfterPrewarm": 3.01,
+      "totalToSpawnSeconds": 311.1,
+      "slow": {
+        "seconds": 24,
+        "coords": 5,
+        "rate": 0.208,
+        "forwardBlocks": 96.26,
+        "minNear3x3": 3
+      },
+      "fast": {
+        "seconds": 24,
+        "coords": 0,
+        "rate": 0,
+        "forwardBlocks": 0,
+        "minNear3x3": 3
+      }
+    },
+    "conclusion": "Genuine slow flight observed; fast phase stalled at 96.26 blocks. Investigate client tick and server readiness; do not interpret stationary second phase as actual fast flight. Minimum sustained 1/s unmet."
+  }
+}
