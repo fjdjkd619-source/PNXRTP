@@ -104,5 +104,46 @@ def amber_honeycomb_fortress():
     v.goal('hive causeway',0,1,31);v.goal('wax guild',-25,1,6);v.goal('resin guild',25,1,6);v.goal('royal chamber',0,1,5);v.goal('queen gallery',0,20,-3);v.goal('hive archive',0,-7,-11)
     for i,(cx,cz,r,h) in enumerate(cells):
         if i not in (0,1):v.goal('outer hive cell '+str(i),cx,1,cz)
+    # Three upper cells have distinct professions and different internal sections.
+    for cx,cz,r,yfloor,role in ((-25,0,13,9,'wax artisans upper studio'),(12,-22,12,12,'honey lantern artisans'),(-12,22,10,8,'southern herbal study')):
+        hexcell(v,cx,cz,yfloor,yfloor,r-3,CUT)
+        hexcell(v,cx,cz,yfloor+1,yfloor+5,r-3,AIR)
+        for z in (cz-5,cz+4):
+            v.box(cx-5,yfloor+1,z,cx-3,yfloor+1,z+2,WOOD)
+            v.set(cx-4,yfloor+2,z+1,LIGHT)
+            v.box(cx+3,yfloor+1,z,cx+4,yfloor+3,z+2,BOOK)
+        supported_stair(v,cx-4,cz+8,cx-4,cz-6,0,yfloor,3,CUT)
+        v.goal(role,cx,yfloor+1,cz)
+    # Raised processional bridge connecting royal gallery to the western hive studio.
+    v.box(-23,9,-2,-13,9,2,CUT);v.box(-23,10,-2,-13,13,2,AIR)
+    for x in range(-23,-12,3):
+        for z in (-3,3):
+            pillar(v,x,z,7,10,COLUMN,GOLD);v.set(x,11,z,LIGHT)
+    v.box(-14,9,-2,-10,9,2,CUT);v.box(-14,10,-2,-10,13,2,AIR)
+    v.goal('western elevated honey bridge',-18,10,0)
+    # Asymmetric external faceted galleries and eaves: left-hand resin-vitrage
+    # and south-facing amber relief tracery give different building faces depth.
+    for cx,cz,r,h in cells:
+        for zz in (-1,1):
+            z=cz+zz*round(r*.866)
+            for x in (cx-4,cx+4):
+                v.box(x-1,11,z,x+1,14,z,'orange_stained_glass')
+                v.box(x-2,10,z-1,x+2,10,z+1,COPPER)
+                v.box(x-2,15,z-1,x+2,15,z+1,CUT)
+                pillar(v,x-2,z,10,15,COLUMN,GOLD)
+                pillar(v,x+2,z,10,15,COLUMN,GOLD)
+        if cz<0:
+            v.box(cx-2,h,cz-3,cx+2,h+4,cz+3,COPPER)
+            v.box(cx-1,h+1,cz-4,cx+1,h+3,cz-4,BLUE)
+    # Retain exact original central stair headroom after the added upper cell floors.
+    supported_stair(v,-6,26,-6,7,0,19,3,CUT)
+    v.box(-7,19,6,-5,19,7,CUT);v.box(-7,20,6,-5,22,7,AIR)
+    v.box(7,0,-13,13,0,-10,CUT);v.box(7,1,-13,13,3,-10,AIR)
+    v.box(7,0,-14,9,0,-12,CUT);v.box(7,1,-14,9,3,-12,AIR)
+    supported_stair(v,8,-14,8,-28,0,12,3,CUT)
+    v.box(7,12,-29,13,12,-27,CUT);v.box(7,13,-29,13,15,-27,AIR)
+    v.box(7,13,-25,9,13,-25,AIR)
+    v.box(8,14,-26,8,14,-25,AIR)
+    supported_stair(v,8,-14,8,-28,0,12,3,CUT)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
