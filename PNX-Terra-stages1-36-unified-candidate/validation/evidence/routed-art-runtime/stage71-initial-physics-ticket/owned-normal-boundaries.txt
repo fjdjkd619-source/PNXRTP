@@ -1,9 +1,0 @@
-pending-owned child_exit=137 seconds=9.80 sources=0 landings=0
-resume-owned child_exit=0 seconds=9.74 sources=10 landings=10
-inspect child_exit=0 seconds=9.99 sources=0 landings=0
-scope-negative child_exit=0 seconds=9.99 sources=0 landings=0
-before-failure child_exit=0 seconds=9.03 sources=0 landings=0
-cancel-queued child_exit=0 seconds=9.04 sources=0 landings=0
-mid-effect-owned child_exit=137 seconds=8.04 sources=10 landings=0
-uncertain child_exit=0 seconds=8.53 sources=0 landings=0
-OWNED_NORMAL_UPDATE_NATIVE_SCOPE_PASS queued-before-tick, exact retained subjects, failed durability and uncertain boundary; direct drain is not settlement

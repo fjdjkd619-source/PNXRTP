@@ -1,6 +1,0 @@
-STRICT_DAWNWATER_BEARING_PASS mode=flat original=283763 support=0 reads=569836 total=283763 actors=8
-STRICT_DAWNWATER_BEARING_PASS mode=dry-gap original=283763 support=1595 reads=574621 total=285358 actors=8
-STRICT_DAWNWATER_BEARING_REFUSAL mode=wet reads=1 writes=0 baseChunks=0
-STRICT_DAWNWATER_BEARING_REFUSAL mode=void reads=9 writes=0 baseChunks=0
-STRICT_DAWNWATER_BEARING_REFUSAL mode=slope reads=135274 writes=0 baseChunks=0
-STRICT_DAWNWATER_BEARING_REFUSAL mode=isolated-foot reads=9 writes=0 baseChunks=0

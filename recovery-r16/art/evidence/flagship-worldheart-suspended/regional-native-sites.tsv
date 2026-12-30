@@ -1,9 +1,0 @@
-root	seed	x	y	z	biome	quarter	occupied_overlap	authored_air_solid_overlap	foundation_columns	unsupported_columns	maxGap	goal_pass	goal_total	reachable_cells	failed_goals	base_chunks
-fantasy_worldheart_suspended_forge	20261227	14678	95	-52669	GLASSWIND_BADLANDS	0	23378	8353	977	300	38	23	23	12100		53
-fantasy_worldheart_suspended_forge	20261227	14678	95	-52669	GLASSWIND_BADLANDS	1	22476	9728	977	240	38	23	23	12194		55
-fantasy_worldheart_suspended_forge	20261227	14678	95	-52669	GLASSWIND_BADLANDS	2	23651	8571	977	299	38	23	23	12712		57
-fantasy_worldheart_suspended_forge	20261227	14678	95	-52669	GLASSWIND_BADLANDS	3	21003	8265	977	256	38	23	23	11859		57
-fantasy_worldheart_suspended_forge	20261228	17243	111	3363	GLASSWIND_BADLANDS	0	22255	4347	977	143	11	23	23	11969		52
-fantasy_worldheart_suspended_forge	20261228	17243	111	3363	GLASSWIND_BADLANDS	1	27565	4731	977	189	14	23	23	14364		56
-fantasy_worldheart_suspended_forge	20261228	17243	111	3363	GLASSWIND_BADLANDS	2	20699	3773	977	129	11	23	23	11837		58
-fantasy_worldheart_suspended_forge	20261228	17243	111	3363	GLASSWIND_BADLANDS	3	27770	5208	977	136	11	23	23	16973		63

@@ -1,3 +1,0 @@
-Exception in thread "main" java.lang.AssertionError: legacy bound open succeeded
-	at org.powernukkitx.terra.crosschunk.journal.LegacyGenerationPolicyRefusalTest.refuse(LegacyGenerationPolicyRefusalTest.java:38)
-	at org.powernukkitx.terra.crosschunk.journal.LegacyGenerationPolicyRefusalTest.main(LegacyGenerationPolicyRefusalTest.java:21)

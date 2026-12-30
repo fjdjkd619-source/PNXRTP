@@ -1,3 +1,0 @@
-FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=8 chests=6 lootStacks=18 spawners=2 unchanged WAL
-FLAGSHIP_LOOT_MUTATED_COPY nativeBlocks=8 chests=6 lootStacks=18 spawners=2 unchanged WAL
-Exception in thread "main" java.io.IOException: raw loot stack differs Cell[x=-30, y=97, z=7] {2=minecraft:compass:2, 10=minecraft:torch:12, 22=minecraft:bread:3} != {2=minecraft:compass:1, 10=minecraft:torch:12, 22=minecraft:bread:3}

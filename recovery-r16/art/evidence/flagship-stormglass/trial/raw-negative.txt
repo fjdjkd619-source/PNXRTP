@@ -1,1 +1,0 @@
-raw trial config Cell[x=16, y=88, z=16, trial=true, facing=]

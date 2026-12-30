@@ -1,5 +1,0 @@
->   14:25:30 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=transient-cached inlineRefused=false subRefused=false
->   14:25:30 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=transient-uncached inlineRefused=false subRefused=false
->   14:25:30 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=durable-held inlineRefused=false subRefused=false
->   14:25:30 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_HELD_SEED actual durable owner
-warm-seed child_exit=137 seconds=13.56

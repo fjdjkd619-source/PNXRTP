@@ -1,1 +1,0 @@
-WAL_APPEND_ROLLBACK_FAILURE_PASS unchecked=2 primaryRetained=2 recovered=2

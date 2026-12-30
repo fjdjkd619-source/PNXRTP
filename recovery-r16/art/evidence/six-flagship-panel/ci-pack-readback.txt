@@ -1,9 +1,0 @@
-Exact-head CI run 52486508424 (ee2f0b29c1741525b16d7c6305404dec1bb46cd4) SUCCESS.
-Artifact 18129468634, ZIP 114102326 bytes, SHA256 018f4feaeb858029c78959224252a434536f46450d72d1e9402f8c4d79e471a7, 1630/1630 SHA256SUMS paths verified.
-Core fb31257c6754ce837e4f287517490376318cb6bf50102f403b35ce3eca568c6c
-Adapter 4fd2e6a87526ef53fdfaebb9cef759bd72f7f599a944cc65c52beba39dedb51f
-CI_PACK ('74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8', 1591)
-SIX_PANEL ('9c3014450feafa6542a543b8241efdf652d203caae75bc4ff6408c6a8b3f28e2', 1594)
-Matches false; guarded fantasy_canopy_walk.tesf differs.
-The clean artifact intentionally ships the active reference, NOT the separate guarded six-panel art candidate.
-Shipped InitialPhysicsOwnerClosureTest PASS checks=22; native Core exposes synchronized group and consistent non-synchronized close entry.

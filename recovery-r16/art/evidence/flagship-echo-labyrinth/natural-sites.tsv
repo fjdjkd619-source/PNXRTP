@@ -1,9 +1,0 @@
-root	seed	x	y	z	biome	quarter	occupied_overlap	authored_air_solid_overlap	foundation_columns	unsupported_columns	maxGap	goal_pass	goal_total	reachable_cells	failed_goals	base_chunks
-fantasy_echo_labyrinth	20261227	-6923	7	-8948	ROOTWOUND_HOLLOW	0	35935	76904	10777	986	39	16	16	19881		60
-fantasy_echo_labyrinth	20261227	-6923	7	-8948	ROOTWOUND_HOLLOW	1	35983	76857	10777	985	39	16	16	19881		61
-fantasy_echo_labyrinth	20261227	-6923	7	-8948	ROOTWOUND_HOLLOW	2	35977	76882	10777	992	39	16	16	19881		61
-fantasy_echo_labyrinth	20261227	-6923	7	-8948	ROOTWOUND_HOLLOW	3	35975	76887	10777	985	39	16	16	19881		61
-fantasy_echo_labyrinth	20261228	-5471	20	17789	ROOTWOUND_HOLLOW	0	35156	70372	10777	1048	38	16	16	19881		60
-fantasy_echo_labyrinth	20261228	-5471	20	17789	ROOTWOUND_HOLLOW	1	33956	71573	10777	1048	38	16	16	19884		62
-fantasy_echo_labyrinth	20261228	-5471	20	17789	ROOTWOUND_HOLLOW	2	35273	70151	10777	1045	38	16	16	19881		64
-fantasy_echo_labyrinth	20261228	-5471	20	17789	ROOTWOUND_HOLLOW	3	34829	70684	10777	1048	38	16	16	19881		66

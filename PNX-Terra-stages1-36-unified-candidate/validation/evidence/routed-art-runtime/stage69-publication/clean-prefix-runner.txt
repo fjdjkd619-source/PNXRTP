@@ -1,5 +1,0 @@
-EAST_PUBLICATION_PASS original4 ACK preserved, exactly East appended, durable log before availability, five exact receipt digests, no repeated anchor
-CLEAN_PREFIX_RESTORED_EXACT_ORIGINAL_WAL
-complete_seconds=42
-child_exit=0
-strict_physical_exit=0

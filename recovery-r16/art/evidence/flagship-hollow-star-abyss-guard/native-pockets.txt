@@ -1,7 +1,0 @@
-ABYSS_TEMPLATE seed=20261227 q=0 route=11 pocketNodes=32 foundation=4865 unsupported=529 beyond12=20 maxGap=10 fill=2245 materials={minecraft:air=529, minecraft:deepslate=4336} chunks=31
-ABYSS_TEMPLATE seed=20261227 q=1 route=21 pocketNodes=32 foundation=4865 unsupported=529 beyond12=20 maxGap=10 fill=2245 materials={minecraft:air=529, minecraft:deepslate=4336} chunks=29
-ABYSS_TEMPLATE seed=20261227 q=2 route=9 pocketNodes=32 foundation=4865 unsupported=529 beyond12=20 maxGap=10 fill=2245 materials={minecraft:air=529, minecraft:deepslate=4336} chunks=30
-ABYSS_TEMPLATE seed=20261227 q=3 route=30 pocketNodes=32 foundation=4865 unsupported=529 beyond12=20 maxGap=10 fill=2245 materials={minecraft:air=529, minecraft:deepslate=4336} chunks=28
-ABYSS_TEMPLATE seed=20261228 q=0 route=19 pocketNodes=32 foundation=4865 unsupported=197 beyond12=66 maxGap=11 fill=691 materials={minecraft:air=197, minecraft:deepslate=3208, minecraft:mud=677, minecraft:smooth_basalt=783} chunks=34
-ABYSS_TEMPLATE seed=20261228 q=1 route=33 pocketNodes=32 foundation=4865 unsupported=197 beyond12=66 maxGap=11 fill=691 materials={minecraft:air=197, minecraft:deepslate=3208, minecraft:mud=677, minecraft:smooth_basalt=783} chunks=33
-ABYSS_TEMPLATE seed=20261228 q=3 route=24 pocketNodes=32 foundation=4865 unsupported=197 beyond12=66 maxGap=11 fill=691 materials={minecraft:air=197, minecraft:deepslate=3208, minecraft:mud=677, minecraft:smooth_basalt=783} chunks=36

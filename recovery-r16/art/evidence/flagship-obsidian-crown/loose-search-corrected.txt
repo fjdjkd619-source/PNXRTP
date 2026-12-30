@@ -1,2 +1,0 @@
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261227 grid=5041 exactLocatorSites=2 accepted=0
-REGISTERED_OBSIDIAN_LOOSE_SEARCH seed=20261228 grid=1692 exactLocatorSites=1 accepted=1

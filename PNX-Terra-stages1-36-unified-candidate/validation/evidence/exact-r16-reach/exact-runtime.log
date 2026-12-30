@@ -1,4 +1,0 @@
-fixture=legacy catalog=exact expected=256 actual=256
-fixture=exact catalog=exact expected=80 actual=80
-live addons: 37 audited resources, stale same-name, restored, extra and missing cases PASS
-PinnedPackReachTest: PASS general=1089, legacy=81 / 5-target union=117, exact=121 / 5-target union=165

@@ -1,9 +1,0 @@
-ECHO_EXTERIOR_ENTRY seed=20261227 x=-6923 y=7 z=-8948 q=0 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261227 x=-6923 y=7 z=-8948 q=1 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261227 x=-6923 y=7 z=-8948 q=2 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261227 x=-6923 y=7 z=-8948 q=3 walkable=3/56 solid=49 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261228 x=-5471 y=20 z=17789 q=0 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261228 x=-5471 y=20 z=17789 q=1 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261228 x=-5471 y=20 z=17789 q=2 walkable=0/56 solid=56 wet=0
-ECHO_EXTERIOR_ENTRY seed=20261228 x=-5471 y=20 z=17789 q=3 walkable=0/56 solid=56 wet=0
-NATIVE_ARCHITECTURE_ROUTE_SITE fantasy_echo_labyrinth observed=true (base terrain only; q0 is natural stage orientation)

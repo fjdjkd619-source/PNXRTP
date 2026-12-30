@@ -1,4 +1,0 @@
-cold-running child_exit=137 seconds=7.80
-cold-private-mid child_exit=137 seconds=9.85
-cold-running child_exit=137 seconds=7.55
-cold-private-resume child_exit=137 seconds=10.06

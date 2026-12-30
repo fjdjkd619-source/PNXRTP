@@ -1,5 +1,0 @@
-FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=9 chests=6 lootStacks=18 spawners=1 namedRelics=6 enchantedRelics=5 trials=1 vaults=1 unchanged WAL
-Exception in thread "main" java.io.IOException: raw trial config mismatch Cell[x=8, y=70, z=-12]
-negative mutate-trial rejected
-Exception in thread "main" java.io.IOException: raw loot enchantment differs Cell[x=-17, y=97, z=-42] slot=4
-negative mutate-enchant rejected

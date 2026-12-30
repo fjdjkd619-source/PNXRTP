@@ -1,9 +1,0 @@
-INFO: [PNX-Terra] Placement journal recovered world=world|20261228|dimension=0 walBytes=136,528,409 events=325,511 placements=322,776 startedAnchors=1,365 completedAnchors=1,365 appliedChunks=5 lastSequence=325,511 recoveryMillis=174,921 recoveredTailBytes=0
->   22:09:15 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 1,0 ec7862bd5ebd6c5ca5a0dcdf2559e58c03b8fe6ceac70c2a104b292564ea4428
->   22:09:15 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,0 ff4645b608e258b69db8b774ededc8ab7efa01134942722de3cb91b1db91afc9
->   22:09:15 [ComputeThreadPool-thread-1] [INFO] [ResumeProbe]: RESUMED 0,1 dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268
->   22:09:15 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED -1,0 4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1
->   22:09:15 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESUMED 0,-1 6885f4dbbfe27cbfaf2a35dba531325399e5cff8842be0317d56d2c62907f08a
->   22:09:15 [ComputeThreadPool-thread-0] [INFO] [ResumeProbe]: RESTART COMPLETE 5/5
-complete_seconds=194
-stop_seconds=1

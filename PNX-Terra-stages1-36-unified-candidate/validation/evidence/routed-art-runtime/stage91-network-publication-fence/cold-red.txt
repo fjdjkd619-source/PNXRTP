@@ -1,4 +1,0 @@
->   14:25:39 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=cold-unloaded-held inlineRefused=false subRefused=false
->   14:25:39 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_ENCODERS phase=cold-loaded-held inlineRefused=false subRefused=false
->   14:25:39 [main] [INFO] [NativeNetworkPublicationProbe]: NETWORK_COLD_RED raw hold preserved
-cold-red child_exit=137 seconds=9.05

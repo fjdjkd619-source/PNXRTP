@@ -1,6 +1,0 @@
->   09:45:10 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_WRITE_PASS chests=6 stacks=18 spawners=2 namedRelics=6 enchantedRelics=4
->   09:45:26 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_RESTART_PASS chests=6 stacks=18 spawners=2 namedRelics=6 enchantedRelics=4
-FLAGSHIP_NATIVE_LOOT_FIXTURE_PASS exact_actor_wal=5783a70b1d9d08f8e93a1823c40a4cd4d379b2b276ccabc071a439a1a3ab00dd
-everbloom-v2-raw.log:FLAGSHIP_LOOT_RAW_STORAGE_PASS nativeBlocks=8 chests=6 lootStacks=18 spawners=2 namedRelics=6 enchantedRelics=4 unchanged WAL
-everbloom-v2-mutate.log:FLAGSHIP_LOOT_MUTATED_COPY nativeBlocks=8 chests=6 lootStacks=18 spawners=2 namedRelics=6 enchantedRelics=4 unchanged WAL
-Exception in thread "main" java.io.IOException: raw loot enchantment differs Cell[x=7, y=173, z=-47] slot=4

@@ -1,3 +1,0 @@
-18:37:26 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_WRITE_PASS chests=7 stacks=21 spawners=2 namedRelics=7 enchantedRelics=6 trials=1 vaults=1
-18:37:39 [main] [INFO] [RiftNativeLootProbe]: RIFT_NATIVE_LOOT_RESTART_PASS chests=7 stacks=21 spawners=2 namedRelics=7 enchantedRelics=6 trials=1 vaults=1
-PRISM_COLOSSUS_ACTOR_NATIVE_PASS exact WAL 5d7b08bc79e59f40efa13f7dcf19923e41c4e1c18295a754aadbe565c4f835ff; no natural scheduling or player encounter

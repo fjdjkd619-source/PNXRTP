@@ -1,4 +1,0 @@
-ordinary-green child_exit=137 seconds=12.56
-neighbor-green child_exit=137 seconds=9.81
->   11:55:35 [main] [INFO] [NativeHeldOrdinaryUpdatesProbe]: HELD_ORDINARY_GREEN ordinary deferred and scheduler unchanged; owned native gravity executed after durable RUNNING
->   11:55:45 [main] [INFO] [NativeHeldNeighborTickProbe]: HELD_NEIGHBOR_GREEN native scheduled water and random queue deferred; real water crossed only after release

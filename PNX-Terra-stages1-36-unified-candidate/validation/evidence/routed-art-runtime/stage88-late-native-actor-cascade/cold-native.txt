@@ -1,8 +1,0 @@
-cold-private-actor-cascade/cold-private-actor-cascade.log:>   13:46:53 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
-cold-private-actor-cascade/cold-private-actor-cascade.log:>   13:46:55 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_POST_EFFECT_QUEUE ownerNormal=false scheduled=0 random=0
-cold-private-actor-cascade/cold-private-actor-cascade.log:>   13:46:55 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_LATE_ACTOR_CASCADE_PASS direct=24 synchronous=48 actorLate=48 pending=0 ownerNormal=false
-cold-private-actor-cascade/cold-private-actor-cascade.log:>   13:46:55 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_NATURAL_EFFECTS_PASS direct=24 causal=48 landed=8 fullCells=786432 rawPendingBaseline=4 persistentHold=4 public=0 noRelease
-cold-private-actor-cascade-cold/cold-running.log:>   13:47:03 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PENDING_RUNNING_REFUSED
-cold-private-mid/cold-private-mid.log:>   13:47:12 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_RUNNING_DURABLE_BEFORE_NATIVE_EFFECT
-cold-private-mid/cold-private-mid.log:>   13:47:12 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PRIVATE_MID_NATIVE_EFFECT live=8 landed=0 public=0
-cold-private-mid-cold/cold-running.log:>   13:47:21 [main] [INFO] [NativeColdPendingAdmissionProbe]: COLD_PENDING_RUNNING_REFUSED

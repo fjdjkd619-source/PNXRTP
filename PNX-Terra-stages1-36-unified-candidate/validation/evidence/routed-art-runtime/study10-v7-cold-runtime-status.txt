@@ -1,3 +1,0 @@
-runner_exit=1
-cleanup_action=term_after_stop_timeout
-child_exit=143

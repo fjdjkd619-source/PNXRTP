@@ -1,7 +1,0 @@
-Note: /workspace/scratch/b80cb01a06ab/pnx-full/PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.java uses or overrides a deprecated API that is marked for removal.
-Note: Recompile with -Xlint:removal for details.
-WAL_BOUND_ADAPTER_OVERLAY 41dc9a10130bffd56cedf86c7ee3a8ab49ddc52e0e6d588f9cd9d53e621b5f15 10
-frozen-group-seed child_exit=137 seconds=23.14
-cold-private-settle-frozen child_exit=137 seconds=21.91
-cold-private-settled-frozen child_exit=137 seconds=19.88
-WARM_PREPARED_NATIVE_SOURCE_UNCHANGED

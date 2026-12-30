@@ -1,4 +1,0 @@
-VmPeak:	 7234248 kB
-VmHWM:	 2023204 kB
-VmRSS:	 1592600 kB
-Threads:	51

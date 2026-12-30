@@ -1,7 +1,0 @@
-frames=132688 placements=131460 started=614 repeatedStarts=0 completed=614 appliedFrames=0
-unfinished sample=[]
-Pos[x=0, z=0] fullEnvelopeCompleted=614 unfinished=0 unstarted=475
-Pos[x=-1, z=0] fullEnvelopeCompleted=614 unfinished=0 unstarted=475
-Pos[x=1, z=0] fullEnvelopeCompleted=614 unfinished=0 unstarted=475
-Pos[x=0, z=-1] fullEnvelopeCompleted=595 unfinished=0 unstarted=494
-Pos[x=0, z=1] fullEnvelopeCompleted=614 unfinished=0 unstarted=475

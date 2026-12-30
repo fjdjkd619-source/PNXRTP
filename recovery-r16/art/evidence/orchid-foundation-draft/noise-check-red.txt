@@ -1,2 +1,0 @@
-ORCHID_NATIVE_DRY_FOUNDATION_PASS original=50328 added=97 reads=50425 writes=50425 hydratedBaseChunks=42
-Exception in thread "main" java.lang.AssertionError: unsuitable foundation wrote blocks: wet

@@ -1,10 +1,0 @@
-  07:31:57 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] BOUND_IMMUTABLE_RUNTIME_OPEN world=world|20261228|dimension=0 pack=74ba49f70f5f558d1bb9e7235f7b9157989e8db1b69f443f71d36b73d89f45a8 engine=4b7ceac903dfdc9940c2e84a9923f5d20689a69b0255d3d20c325e7fc17ec0ba
->   07:31:58 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, 0) cellsAndLayers=196608 water=0 undergroundAir=3653
->   07:31:58 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(0, -1) cellsAndLayers=196608 water=0 undergroundAir=5376
->   07:31:58 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Fresh detached base matches native chunk=(-1, 0) cellsAndLayers=196608 water=0 undergroundAir=2346
-INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=0] cells=1639 sha256=a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94
-INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=1] cells=1157 sha256=3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790
-INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-1] cells=1623 sha256=cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd
-INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=0] cells=972 sha256=92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44
-INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=0] cells=1176 sha256=cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62
-> GROUPED_NATIVE_DERIVED_FIXTURE_CLOSED batches=13558 rows=1009261 keys=351742 logical=168915081 peakSampledPhysical=91493909 reusedPlans=10823

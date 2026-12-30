@@ -1,2 +1,0 @@
-REGISTERED_WORLDHEART_SEARCH seed=20261227 grid=3185 exactLocatorSites=1 accepted=1
-REGISTERED_WORLDHEART_SEARCH seed=20261228 grid=1875 exactLocatorSites=1 accepted=1

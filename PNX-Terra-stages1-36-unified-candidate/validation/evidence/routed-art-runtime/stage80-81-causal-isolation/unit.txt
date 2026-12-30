@@ -1,4 +1,0 @@
-[         6 tests found           ]
-[         6 tests started         ]
-[         6 tests successful      ]
-[         0 tests failed          ]

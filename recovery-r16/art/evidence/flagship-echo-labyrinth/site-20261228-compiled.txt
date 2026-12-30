@@ -1,3 +1,0 @@
-ECHO_SITE_COMPILED_PASS seed=20261228 original=332939 gate=35 exteriorCarve=32 total=333006 actors=8 goals=17/17 scriptReads=333166 totalReads=334528 chunks=59
-ECHO_SITE_PREFLIGHT_REFUSAL seed=20261228 mode=wet reads=15 writes=0
-ECHO_SITE_PREFLIGHT_REFUSAL seed=20261228 mode=void-floor reads=153 writes=0

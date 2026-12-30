@@ -1,9 +1,0 @@
-root	seed	x	y	z	biome	quarter	occupied_overlap	authored_air_solid_overlap	foundation_columns	unsupported_columns	maxGap	goal_pass	goal_total	reachable_cells	failed_goals	base_chunks
-fantasy_basalt_furnace	20261227	-33004	66	-28344	BLACK_SAND_BEACH	0	5	2	9029	1363	75	21	21	15342		61
-fantasy_basalt_furnace	20261227	-33004	66	-28344	BLACK_SAND_BEACH	1	750	618	9029	1378	68	21	21	16547		68
-fantasy_basalt_furnace	20261227	-33004	66	-28344	BLACK_SAND_BEACH	2	613	935	9029	1031	67	21	21	17436		76
-fantasy_basalt_furnace	20261227	-33004	66	-28344	BLACK_SAND_BEACH	3	688	687	9029	1039	68	21	21	16743		82
-fantasy_basalt_furnace	20261228	18546	66	-30268	BLACK_SAND_BEACH	0	12807	3113	9029	1661	8	21	21	17329		66
-fantasy_basalt_furnace	20261228	18546	66	-30268	BLACK_SAND_BEACH	1	15825	3525	9029	1727	8	21	21	16422		72
-fantasy_basalt_furnace	20261228	18546	66	-30268	BLACK_SAND_BEACH	2	10857	1746	9029	1973	11	21	21	15554		74
-fantasy_basalt_furnace	20261228	18546	66	-30268	BLACK_SAND_BEACH	3	14359	2398	9029	1740	8	21	21	15918		77
