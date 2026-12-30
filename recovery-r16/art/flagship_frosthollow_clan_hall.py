@@ -3,6 +3,7 @@ No custom NPC, food production, or fire simulation claim.
 """
 from architecture import *
 from architecture_study08 import supported_spiral
+from architecture_study03 import supported_stair
 ROOT="fantasy_frosthollow_clan_hall"
 TIMBER='dark_oak_log'; SPRUCE='spruce_planks'; SNOW2='snow_block'
 CHESTS={
@@ -230,6 +231,14 @@ def frosthollow_clan_hall():
     v.goal('Winter brewhouse',-27,1,5)
     v.goal('East forge yard',28,1,9)
     v.goal('Sleeping loft',-8,9,9)
+    # Independent east steward's upper reading balcony, carved handrail and illuminated map bench.
+    v.box(5,8,1,11,8,8,WOOD);v.box(5,9,1,11,11,8,AIR)
+    v.box(6,9,5,8,9,6,SPRUCE);v.set(7,10,6,LANTERN)
+    v.box(10,9,5,10,11,7,BOOK)
+    for z in (2,4,6,8):v.set(5,9,z,TIMBER)
+    supported_stair(v,10,-7,10,1,0,8,1,WOOD)
+    v.box(9,8,1,10,8,3,WOOD);v.box(9,9,1,10,11,3,AIR)
+    v.goal('Upper winter steward balcony',8,9,3)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
