@@ -97,5 +97,59 @@ def heliodor_lantern_citadel():
     supported_stair(v,7,3,7,-12,0,-8,3,CUT)
     for x in (-7,7):v.box(x-1,-7,-18,x+1,-4,-16,BOOK);v.box(x-1,-7,-11,x+1,-7,-9,WOOD)
     v.goal('lantern gate',0,1,45);v.goal('glassmaker chamber',-26,1,-4);v.goal('watch chamber',26,1,-4);v.goal('amber gallery',0,15,2);v.goal('hidden chronicle',0,-7,-11)
+    # Upper inhabited lantern city: a western glazed workshop and a
+    # contrasting eastern navigators' gallery, both directly reached
+    # from the existing central observatory via supported arch bridges.
+    for side in (-1,1):
+        cx=side*26
+        v.box(min(side*13,cx),13,-5,max(side*13,cx),14,5,CUT)
+        for x in range(min(side*14,cx),max(side*14,cx)+1,4):
+            for z in (-4,4):
+                v.line((x,7,z),(x,13,z),COLUMN,1)
+                pillar(v,x,z,15,20,COLUMN,TEAL)
+                v.box(x-1,20,z-1,x+1,21,z+1,IVORY)
+        v.box(min(side*13,cx),14,-2,max(side*13,cx),14,2,IVORY)
+        v.box(min(side*13,cx),15,-2,max(side*13,cx),18,2,AIR)
+        v.box(cx-7,14,-10,cx+7,14,9,CUT)
+        v.box(cx-7,15,-9,cx+7,22,9,IVORY)
+        v.box(cx-6,15,-8,cx+6,21,8,AIR)
+        v.box(cx-side*7-1,15,-3,cx-side*7+1,18,3,AIR)
+        for z in (-7,-1,6):
+            x=cx+side*7
+            pillar(v,x,z,15,23,COLUMN,TEAL)
+            v.box(x,17,z-1,x,20,z+1,'yellow_stained_glass' if side<0 else CYAN)
+            v.box(x+side,16,z-2,x+side,16,z+2,GOLD)
+            v.box(x+side,21,z-2,x+side,22,z+2,CUT)
+        if side<0:
+            for x in range(cx-8,cx+9):
+                yy=24+round(8*(1-abs(x-cx)/8))
+                v.box(x,yy-2,-10,x,yy,10,COPPER)
+                if x%3==0:v.box(x,yy+1,-10,x,yy+1,-9,GOLD)
+            v.box(cx-5,15,-7,cx-3,15,-4,WOOD);v.set(cx-4,16,-5,AMETHYST)
+            v.box(cx+3,15,5,cx+5,16,7,BOOK)
+        else:
+            for y in range(24,36):
+                rr=max(1,8-(y-24)//2);v.octagon(cx,0,y-1,y,rr,TEAL,max(0,rr-2))
+            finial(v,cx,0,36,GOLD)
+            v.box(cx-5,15,-7,cx-2,15,-5,WOOD);v.set(cx-3,16,-6,BOOK)
+            v.box(cx+3,15,5,cx+5,18,7,BOOK)
+    # Layered ground facade and small independent market pavilion
+    # flanking the processional entrance, giving the citadel a human-scale
+    # inhabited threshold rather than free standing ornamental towers.
+    for cx,m in ((-24,COPPER),(24,TEAL)):
+        v.box(cx-6,-1,26,cx+6,0,35,CUT)
+        for x in (cx-5,cx+5):
+            for z in (27,34):pillar(v,x,z,1,8,COLUMN,GOLD)
+        for z in (27,34):arch(v,cx,1,z,5,7,2,IVORY,m)
+        v.box(cx-6,9,26,cx+6,9,35,CUT)
+        for x in range(cx-7,cx+8):
+            yy=10+round(5*(1-abs(x-cx)/7));v.box(x,yy-1,25,x,yy,36,m)
+        v.box(cx-3,1,31,cx+3,1,32,WOOD);v.set(cx,2,31,LANTERN)
+        v.box(min(cx,0),0,31,max(cx,0),0,33,CUT);v.box(min(cx,0),1,31,max(cx,0),3,33,AIR)
+    supported_stair(v,-12,16,-12,-2,0,14,3,IVORY)
+    v.goal('West upper glassmakers atelier',-26,15,0)
+    v.goal('East upper lantern navigation chamber',26,15,0)
+    v.goal('Western entrance lantern bazaar',-24,1,30)
+    v.goal('Eastern entrance lantern bazaar',24,1,30)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest');v.box(x,y,z-1,x,y+2,z-1,AIR);v.goal('chest '+CHESTS[x,y,z][0],x,y,z-1)
     return v
