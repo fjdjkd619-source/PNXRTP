@@ -287,5 +287,47 @@ def cloudbarley_pass():
     v.goal('inn terrace',-13,29,-9)
     v.goal('inn relic',-12,29,-22)
     v.goal('inn upper floor',-25,38,-31)
+    # Upper inn private lodging annex: two actual occupied rooms separated
+    # by a small central aisle, with stairs, furniture, deep gable windows.
+    v.box(-37,36,-30,-29,36,-15,CUT);v.box(-37,37,-30,-29,42,-15,AIR)
+    supported_stair(v,-35,-16,-35,-26,28,36,3,CUT)
+    v.box(-36,36,-27,-34,36,-25,CUT);v.box(-36,37,-27,-34,39,-25,AIR)
+    for z in (-28,-23,-17):
+        v.box(-36,37,z-1,-34,37,z+1,WOOD)
+        v.box(-36,38,z-1,-36,38,z+1,IVORY)
+        v.set(-35,38,z,LANTERN)
+        v.box(-30,37,z-1,-29,40,z+1,BOOK)
+    v.box(-37,37,-21,-35,39,-21,WOOD);v.box(-31,37,-21,-29,39,-21,WOOD)
+    v.box(-36,28,-19,-32,28,-15,CUT);v.box(-36,29,-19,-32,32,-15,AIR)
+    v.box(-35,36,-26,-32,36,-24,CUT);v.box(-35,37,-26,-32,39,-24,AIR)
+    supported_stair(v,-35,-16,-35,-26,28,36,3,CUT)
+    v.goal('private upper inn lodging',-32,37,-24)
+    # A small low terrace loft and decorated timber bay independent of the inn.
+    v.box(-43,6,22,-34,6,28,WOOD);v.box(-43,7,22,-34,9,28,AIR)
+    supported_stair(v,-41,28,-41,22,0,6,3,CUT)
+    v.box(-42,6,22,-40,6,23,CUT);v.box(-42,7,22,-40,9,23,AIR)
+    v.box(-38,7,24,-36,7,26,WOOD);v.set(-37,8,25,LANTERN)
+    v.box(-35,7,26,-34,9,27,BOOK)
+    v.box(-41,6,22,-37,6,24,CUT);v.box(-41,7,22,-37,9,24,AIR)
+    v.box(-42,0,26,-38,0,28,CUT);v.box(-42,1,26,-38,3,28,AIR)
+    supported_stair(v,-41,28,-41,22,0,6,3,CUT)
+    v.goal('weaver residential loft',-37,7,23)
+    # Upper inn main dining gallery receives actual furniture and timber
+    # braces/floor inlays; outer facade gains additional carved supports.
+    for x in (-23,-16,-6):
+        for z in (-29,-20):
+            v.box(x-2,38,z,x+2,38,z+1,WOOD);v.set(x,39,z,LANTERN)
+            v.box(x-2,38,z+3,x+2,38,z+3,WOOD);v.box(x-2,39,z+3,x+2,39,z+3,LOG)
+    for z in (-28,-21,-15):
+        for y in (32,38):
+            v.box(-39,y-1,z-2,-38,y-1,z+2,WOOD)
+            for dz in (-2,2):pillar(v,-39,z+dz,y,y+3,LOG,CUT)
+            v.box(-40,y+4,z-2,-38,y+4,z+2,TEAL)
+    # Lower lane carved timber awnings and non-identical storefront details.
+    for x in (-42,-36,-25,-19):
+        for y in (3,7):
+            v.box(x-2,y,30,x+2,y,31,WOOD if x<-30 else CUT)
+            v.box(x-1,y+1,30,x+1,y+1,30,ICE)
+            v.box(x,y+1,31,x,y+2,31,WOOD);v.set(x,y+2,31,LANTERN)
     for x,y,z in CHESTS:v.set(x,y-1,z,CUT);v.set(x,y,z,'chest')
     return v
