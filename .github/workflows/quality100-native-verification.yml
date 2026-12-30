@@ -1,0 +1,104 @@
+name: Exact pass100 native compatibility
+on:
+  push:
+    branches: [work/r16-native-pass100-full-20261230]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pass100-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4c8ad8a613d3c30c5cfac4385c3c9b11d1f70cf8
+          path: author
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 94366754702c88cdeea4a2f6316a6785c1099251
+          path: pnx
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18214374392
+          run-id: 52683993338
+          github-token: ${{ github.token }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 18254262650
+          run-id: 52783488792
+          github-token: ${{ github.token }}
+          path: pass100raw
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify canonical source and complete exact proof
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.3.5 pyyaml==6.0.3 pillow==13.0.0
+          test "$(git -C author rev-parse HEAD)" = 4c8ad8a613d3c30c5cfac4385c3c9b11d1f70cf8
+          test "$(git -C author rev-parse 'HEAD^{tree}')" = 0effbb212d37b4b53f8f6e49bebf62c2a8b13149
+          test "$(git -C pnx rev-parse HEAD)" = 94366754702c88cdeea4a2f6316a6785c1099251
+          python - <<'PY2'
+          import pathlib,hashlib,zipfile,json,stat,shutil
+          root=pathlib.Path('baseline')
+          for line in (root/'SHA256SUMS.txt').read_text().splitlines():
+              h,n=line.split(maxsplit=1);assert hashlib.sha256((root/n.lstrip('*').removeprefix('./')).read_bytes()).hexdigest()==h,n
+          raw=pathlib.Path('pass100raw/Fantasy-R16-Pass100-CANONICAL.zip')
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='71921862192142f13ce35bcd0c96a1acdfe262e507bfa05ae9be0ac7fbc11bff'
+          with zipfile.ZipFile(raw) as z:
+              assert z.testzip() is None and len(z.namelist())==1893 and len(set(z.namelist()))==1893
+              for i in z.infolist():
+                  n=pathlib.PurePosixPath(i.filename);assert not n.is_absolute() and '..' not in n.parts and not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in (0,stat.S_IFREG)
+              z.extractall('pack100')
+          shutil.copyfile(raw,'Fantasy-R16-Pass100-CANONICAL.zip');shutil.copytree('pass100raw/proof100','proof100')
+          m=json.loads(pathlib.Path('proof100/manifest.json').read_text());assert m['output_tree']=='8182febe864cd54de6d184ac7bf0726977143fa4876924978a9ae0def26e599e' and m['output_files']==1893 and len(list(pathlib.Path('proof100').glob('*.tsv.gz')))==151
+          PY2
+      - name: Full native compiler/catalog/geometry/loot/biome and natural candidate panel
+        run: |
+          set -euo pipefail
+          P=candidate/PNX-Terra-stages1-36-unified-candidate/validation
+          python "$P/run-author-expanded-staging.py" baseline/pnx/powernukkitx.jar baseline/author-expanded/PNX-Terra-1.0.0.jar pack100 proof100 author pnx "$JAVA_HOME" pass100-native \
+            --expected-tree 8182febe864cd54de6d184ac7bf0726977143fa4876924978a9ae0def26e599e \
+            --expected-count 151 --expected-natural 58 --expected-tables 654 --expected-entries 1970 \
+            --expected-core edbed75c448874b09939c5aebeffa36e65f98f0c161fd86e613861bd6b11c5c4 \
+            --expected-adapter 6c4d6ab43643360ab7150352a100613d3749dce65980b87eb5f9dc662f85c24f --native-site-panel
+      - name: Archive result and native preview (no live server)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r16-pass100-native-verification
+          path: |
+            pass100-native/result.json
+            pass100-native/*.log
+            pass100-native/*.tsv
+            pass100-native/*.json
+            pass100-native/PNX-Terra-1.0.0.jar
+            pass100-native/OrigenBoundsCatalog.java
+            pass100-native/PNXRTP-author-native-previews.zip
+            pass100-native/loot/native-loot.tsv
+            pass100-native/registry/result.json
+            pass100-native/registry/native.log
+            pass100-native/registry/native-routes.tsv
+            proof100/manifest.json
+            proof100/bounds.tsv
+            proof100/profiles.tsv
+            proof100/alias-delta.json
+            proof100/*.tsv.gz
+            Fantasy-R16-Pass100-CANONICAL.zip
