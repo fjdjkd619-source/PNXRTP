@@ -453,6 +453,11 @@ def crown_of_asteria():
             v.box(dx-1,y,-7+dz-1,dx+1,y,-7+dz+1,COPPER if y%3 else GOLD)
     v.goal('West garden reception',-36,1,-26)
     v.goal('Embassy conservatory',36,1,-28)
+    # Accessible regent's private map and treaty alcove overlooking the upper hall.
+    v.box(-4,24,-20,-1,24,-17,CUT);v.box(-4,25,-20,-1,27,-17,AIR)
+    v.box(-5,25,-20,-5,27,-17,BOOK)
+    v.box(-3,25,-20,-2,25,-20,WOOD);v.set(-2,26,-20,LIGHT)
+    v.goal('Regent treaty map alcove',-3,25,-18)
     for (x,y,z),(name,loot) in CHESTS.items():
         v.set(x,y-1,z,CUT);v.box(x,y,z,x,y+1,z,AIR);v.set(x,y,z,'chest');v.goal(name+' approach',x,y,z-1)
     return v
