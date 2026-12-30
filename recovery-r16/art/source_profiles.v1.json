@@ -2936,7 +2936,7 @@
     {
       "profileId": "duskglass_star_compass_citadel",
       "sourcePath": "recovery-r16/art/flagship_duskglass_star_compass_citadel.py",
-      "gitBlobSha1": "f0fe55716b44f41a71d6565db95c061a7f118482",
+      "gitBlobSha1": "1c5d9bb65004f241adcfb6a20e0158fcc4846206",
       "featureRootId": "fantasy_duskglass_star_compass_citadel",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/duskglass_star_compass_citadel.v1.authoring.json",
@@ -2945,14 +2945,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=160",
-          "route_goals=9/9 walkable and reachable",
-          "dimensions=85x59x94; explicit_cells=94832; occupied_nonair=52203",
-          "occupied_bounds=[-42,-9,-42,42,49,51]",
-          "two exact repeated row SHA256 821510a28b00fc9b3b55630a0bf2102f0c905dca766233d118bb2a3474c56db5",
+          "route_goals=12/12 walkable and reachable",
+          "dimensions=87x59x94; explicit_cells=97490; occupied_nonair=55632",
+          "occupied_bounds=[-43,-9,-42,43,49,51]",
+          "two exact repeated row SHA256 eb44516617912a6bbe79e4d34f2b6c69f81b2772276576b42cf5ec39391668f2",
           "negative disconnected rejected",
-          "Eight-point star fortress plan, eight exterior spires around the real inhabited compass rotunda, enormous sculptural radial gold compass rays, carved entrance, two distinct occupied navigation workshops, accessible upper gallery and concealed meridian chamber. Exterior and section inspected."
+          "Third stellar reading deck, two separate guild houses, star chart floor, clusters of reading tables/bookshelves and multi-depth radial tower relief.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3017,7 +3019,7 @@
     {
       "profileId": "ivory_elephant_palace",
       "sourcePath": "recovery-r16/art/flagship_ivory_elephant_palace.py",
-      "gitBlobSha1": "a898f509507d2909c07fc14f209d29a1c4dbf9dc",
+      "gitBlobSha1": "2ad1a7b0b1faf3042cccc08d2178cbd3246769fa",
       "featureRootId": "fantasy_ivory_elephant_palace",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/ivory_elephant_palace.v1.authoring.json",
@@ -3026,14 +3028,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
-          "terrain_clearance_applied=true; failed=[]; added=230",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=87x86x82; explicit_cells=82227; occupied_nonair=70848",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
+          "terrain_clearance_applied=true; failed=[]; added=284",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=87x86x82; explicit_cells=87160; occupied_nonair=74455",
           "occupied_bounds=[-43,-9,-42,43,76,39]",
-          "two exact repeated row SHA256 514344ca90125f011c18a6effeb228b47b00edc7884ba324e23d73ac350d4853",
+          "two exact repeated row SHA256 d5a090e08113840ca00f70dcd24610292a1b996b56fdb1c6ba0227a4049bdb1d",
           "negative disconnected rejected",
-          "Monumental carved stone elephant, flared ear relief, curved trunk and tusks, patterned saddle, inhabited belly, graded access to ceremonial saddle pavilion, two flank workshops, burial archive. Exterior and section inspected."
+          "Distinct tapestry studio/incense garden, deeper patterned saddle and leg collars, connected genealogy burial recess; existing canopy and original routes preserved.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=amethyst_block,azalea_leaves,moss_block,stripped_dark_oak_log; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
@@ -3044,7 +3048,7 @@
     {
       "profileId": "black_opal_resonance_cathedral",
       "sourcePath": "recovery-r16/art/flagship_black_opal_resonance_cathedral.py",
-      "gitBlobSha1": "cf5d8aa34b33176943a5ba44f282ef2b9fa2c89a",
+      "gitBlobSha1": "47835bdfbfd7c309af39aec1751398a784ce8810",
       "featureRootId": "fantasy_black_opal_resonance_cathedral",
       "customNameTransform": "none",
       "lootCompanionPath": "recovery-r16/art/loot_tables/black_opal_resonance_cathedral.v1.authoring.json",
@@ -3053,14 +3057,16 @@
         "status": "synthetic_author_geometry_passed",
         "checks": [
           "connected_components_6=1",
-          "water_cells=0; zero side/bottom leaks",
+          "water_cells=0; zero side/bottom leaks; previous exact water coordinate set equal",
           "terrain_clearance_applied=true; failed=[]; added=24",
-          "route_goals=10/10 walkable and reachable",
-          "dimensions=79x78x87; explicit_cells=126327; occupied_nonair=77925",
+          "route_goals=13/13 walkable and reachable",
+          "dimensions=79x78x87; explicit_cells=127111; occupied_nonair=79599",
           "occupied_bounds=[-39,-9,-43,39,68,43]",
-          "two exact repeated row SHA256 83c9ce2c278ec78048bad2a41b97b4da3970432471b4ea999fb10bcb57fd4eca",
+          "two exact repeated row SHA256 85b46d453b24435ad482248be5ebe3ac7697efd2a5b5aa2882b9be305a18e6f1",
           "negative disconnected rejected",
-          "Dark Gothic cathedral with huge static sculptural bronze pipe organ, different towers, stained rose aperture, deep flying buttresses, actual nave, organwright workshop, vestry, elevated choir and hidden burial records. No acoustic or live gameplay claim. Exterior and section inspected."
+          "Independent upper tuning room and choir rehearsal loft, high score gallery with benches and shelves, deeper clerestory stone archivolts and pinnacles; organ static.",
+          "exact previous chest and spawner identities preserved",
+          "new material ID delta=lantern; zero unknown additions in PNX BlockID registry. Synthetic scope only."
         ],
         "claims": [
           "synthetic author geometry only",
