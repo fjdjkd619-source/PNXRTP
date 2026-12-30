@@ -89,7 +89,7 @@ public final class NativeTerraOfflineSpawnProbe {
     var probeIdentity=OperatorIdentity.generate("local-protocol-probe").forPlayer(null,null);
     var signaling=new NetherNetHTTPClientSignaling(settings);
     var loop=new NioEventLoopGroup(1);
-    var received=new CompletableFuture<NetworkSettingsPacket>();var loggedIn=new CompletableFuture<Boolean>();var packs=new CompletableFuture<ResourcePacksInfoPacket>();var spawned=new CompletableFuture<Integer>();var decodeError=new AtomicReference<Throwable>();
+    var received=new CompletableFuture<NetworkSettingsPacket>();var loggedIn=new CompletableFuture<Boolean>();var packs=new CompletableFuture<ResourcePacksInfoPacket>();var spawned=new CompletableFuture<Integer>();var decodeError=new AtomicReference<Throwable>();var exactChunkCount=new java.util.concurrent.atomic.AtomicInteger();
     Channel channel=null;
     try {
       var connection=new Bootstrap().group(loop).channelFactory(NetherNetChannelFactory.client(signaling))
@@ -173,6 +173,7 @@ public final class NativeTerraOfflineSpawnProbe {
                     if(bytes>0){
                        long packed=((long)p.getChunkX()<<32)^(p.getChunkZ()&0xffffffffL);
                        if(receivedChunks.add(packed)){
+                           exactChunkCount.set(receivedChunks.size());
                            chunkPayloadBytes+=bytes;
                            if(receivedChunks.size()==1||receivedChunks.size()%25==0)System.out.printf("LOCAL_LEVEL_CHUNK unique=%d totalPayload=%d%n",receivedChunks.size(),chunkPayloadBytes);
                        }
@@ -198,6 +199,6 @@ public final class NativeTerraOfflineSpawnProbe {
       if(decodeError.get()!=null)throw new IllegalStateException("client packet decode failed",decodeError.get());
       System.out.println("LOCAL_CLIENT_DECODE_GATE_PASS");
 
-    } finally {if(channel!=null)channel.close().syncUninterruptibly();signaling.close();loop.shutdownGracefully(0,2,TimeUnit.SECONDS).syncUninterruptibly();}
+    } finally {System.out.println("LOCAL_EXACT_NONEMPTY_CHUNK_COUNT "+exactChunkCount.get());if(channel!=null)channel.close().syncUninterruptibly();signaling.close();loop.shutdownGracefully(0,2,TimeUnit.SECONDS).syncUninterruptibly();}
  }
 }
