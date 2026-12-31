@@ -1,0 +1,19 @@
+{
+  "run": 52884551228,
+  "job": 163721278576,
+  "verdict": "PASS synthetic native constructor mount",
+  "frames": 3269,
+  "prefix": 1240,
+  "tail": 2029,
+  "exactTargets": 16,
+  "exactRecords": 158,
+  "anchors": 32,
+  "acks": 256,
+  "offlineExportMs": 4537.094,
+  "mountedConstructorMs": 6723.259,
+  "nativeTailRecoverMs": 6622.934,
+  "fullNativeConstructorMs": 5517.594,
+  "sameCounters": true,
+  "writesRefused": true,
+  "note": "Small synthetic tail is majority of history; no performance improvement asserted. Read-only test, no production server promotion. Actual native stopped fixture next."
+}
