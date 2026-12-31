@@ -1,0 +1,35 @@
+name: P121 exact generated NativeMath purity audit
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-native-math-proof-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exactly called NativeMath implementations and parent classloader duplicates
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          python3 - <<'PY'
+          import zipfile,hashlib,subprocess
+          from pathlib import Path
+          n='com/dfsek/paralithic/functions/natives/NativeMath.class'
+          hit=0
+          for p in sorted(Path('ready/plugins/PNX-Terra').rglob('*.jar'))+[Path('ready/plugins/PNX-Terra-1.0.0.jar'),Path('ready/powernukkitx.jar')]:
+              with zipfile.ZipFile(p) as z:
+                  if n not in z.namelist():continue
+                  b=z.read(n);hit+=1
+                  print('P121_NATIVE_MATH_CLASS',str(p),hashlib.sha256(b).hexdigest(),flush=True)
+                  subprocess.run(['javap','-p','-c','-s','-classpath',str(p),n[:-6].replace('/','.')],check=True)
+          assert hit>0
+          PY
