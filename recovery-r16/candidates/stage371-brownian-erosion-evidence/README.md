@@ -1,0 +1,2 @@
+# Stage371 actual results
+Run 52898305979: self-signed localhost native client, seed999, 3 logical CPUs, 2560MiB heap. All functional, no mismatch. Shadow 6,430,720 exact raw-bit matches. Timed memo 6,242,304 hits. Motion strict RED across all arms. Slow/fast rate shadow .917/.667; memo 1.083/.292; off .875/.625. Not selected for strict deployment, no proven practical motion gain. Evidence artifacts 18303285293, 18302877267, 18302668649. Real Nexuz and phones not tested.
