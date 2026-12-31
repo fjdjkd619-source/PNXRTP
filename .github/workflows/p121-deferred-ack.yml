@@ -106,8 +106,8 @@ jobs:
           cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/crosschunk/journal/"
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$LANE/PnxLevelExecutor.java" "$READBACK/PnxDurableProjectionReadback.java" "$READBACK/PnxChunkHandle.java" "$S/crosschunk/finalize/ChunkFinalizationCoordinator.java" "$S/crosschunk/finalize/PnxCrossChunkFinalizer.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java" "$S/crosschunk/journal/JournalHeapBudget.java" "$ASYNC/JournalCommittedDiskUsage.java" "$R/RegionalEventRouting.java" "$WAL/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$P/stage328-durable-placement-locator/DurablePlacementLocator.java" "$P/stage398-atomic-capacity-boundary/IncrementalEpoch.java" "$Z/CowNativeIndex.java" "$P/stage386-selected-cow-retire/PackedCowObjects.java" "$P/stage397-compact-locator-capacity/CompositeEpoch.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java"
           mkdir -p build-candidate/ack-contracts
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/ack-contracts "$P/stage416-deferred-target-ack/DeferredAckContracts.java"
-          java -XX:ActiveProcessorCount=3 -Xmx2560m -Dpnxterra.fixture.deferredTargetAck=true -cp "build-candidate/ack-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.finalize.DeferredAckContracts deferred-ack-contract
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/ack-contracts "$P/stage416-deferred-target-ack/DeferredAckContracts.java"
+          java -XX:ActiveProcessorCount=3 -Xmx2560m -Dpnxterra.fixture.deferredTargetAck=true -cp "build-candidate/ack-contracts:build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.finalize.DeferredAckContracts deferred-ack-contract
           mkdir -p build-candidate/cell-contracts
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
           java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
@@ -185,7 +185,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native client motion and observed server positions
+      - name: Actual native client motion and observed server positions (contract classpath fix)
         env:
           PNX_DEFERRED_ACK: ${{ matrix.deferred }}
           PNX_TRAVEL: ${{ matrix.travel }}
