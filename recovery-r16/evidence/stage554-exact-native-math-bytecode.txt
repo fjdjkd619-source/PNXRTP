@@ -1,0 +1,1852 @@
+
+P121_NATIVE_MATH_CLASS ready/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar 133c446275cc97a173b58db3c1ee0bc1096e9cda37a6c1b5c1a2a18d4ce070d6
+Compiled from "NativeMath.java"
+public class com.dfsek.paralithic.functions.natives.NativeMath {
+  private static final java.lang.Class<?> MATH;
+    descriptor: Ljava/lang/Class;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MAX;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ROUND;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction FLOOR;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction CEIL;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SQRT;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SINH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COSH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TANH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ASIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ACOS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction DEG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction RAD;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ABS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LOG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction EXP;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGMOID;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction INT_POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public com.dfsek.paralithic.functions.natives.NativeMath();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static double pow2(double);
+    descriptor: (D)D
+    Code:
+         0: dload_0
+         1: dload_0
+         2: dmul
+         3: dreturn
+
+  public static double sigmoid(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dconst_1
+         1: ldc2_w        #7                  // double -1.0d
+         4: dload_0
+         5: dmul
+         6: dload_2
+         7: dmul
+         8: invokestatic  #9                  // Method java/lang/Math.exp:(D)D
+        11: ddiv
+        12: dreturn
+
+  public static double intPow(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dload_2
+         1: d2l
+         2: lstore        4
+         4: dconst_1
+         5: dstore        6
+         7: lload         4
+         9: lconst_0
+        10: lcmp
+        11: ifle          51
+        14: lload         4
+        16: lconst_1
+        17: land
+        18: lconst_0
+        19: lcmp
+        20: ifne          36
+        23: dload_0
+        24: dload_0
+        25: dmul
+        26: dstore_0
+        27: lload         4
+        29: iconst_1
+        30: lushr
+        31: lstore        4
+        33: goto          7
+        36: dload         6
+        38: dload_0
+        39: dmul
+        40: dstore        6
+        42: lload         4
+        44: lconst_1
+        45: lsub
+        46: lstore        4
+        48: goto          7
+        51: dload         6
+        53: dreturn
+
+  private static java.lang.reflect.Method lambda$static$26() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #17                 // String intPow
+         4: iconst_2
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$25() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #31                 // String pow2
+         4: iconst_1
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        17: areturn
+
+  private static java.lang.reflect.Method lambda$static$24() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #33                 // String sigmoid
+         4: iconst_2
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$23() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #38                 // String signum
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$22() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #40                 // String exp
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$21() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #41                 // String log
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$20() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #43                 // String log10
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$19() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #45                 // String abs
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$18() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #47                 // String toRadians
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$17() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #49                 // String toDegrees
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$16() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #51                 // String atan2
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$15() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #53                 // String atan
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$14() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #55                 // String acos
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$13() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #57                 // String asin
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$12() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #59                 // String tanh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$11() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #61                 // String cosh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$10() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #63                 // String sinh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$9() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #65                 // String sqrt
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$8() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #67                 // String ceil
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$7() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #69                 // String floor
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$6() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #71                 // String round
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$5() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #73                 // String tan
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$4() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #75                 // String cos
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$3() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #77                 // String sin
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$2() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #79                 // String min
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$1() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #81                 // String max
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$0() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #83                 // String pow
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #10                 // class java/lang/Math
+         2: putstatic     #35                 // Field MATH:Ljava/lang/Class;
+         5: invokedynamic #85,  0             // InvokeDynamic #0:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        10: putstatic     #88                 // Field POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        13: invokedynamic #92,  0             // InvokeDynamic #1:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        18: putstatic     #93                 // Field MAX:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        21: invokedynamic #96,  0             // InvokeDynamic #2:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        26: putstatic     #97                 // Field MIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        29: invokedynamic #100,  0            // InvokeDynamic #3:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        34: putstatic     #101                // Field SIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        37: invokedynamic #104,  0            // InvokeDynamic #4:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        42: putstatic     #105                // Field COS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        45: invokedynamic #108,  0            // InvokeDynamic #5:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        50: putstatic     #109                // Field TAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        53: invokedynamic #112,  0            // InvokeDynamic #6:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        58: putstatic     #113                // Field ROUND:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        61: invokedynamic #116,  0            // InvokeDynamic #7:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        66: putstatic     #117                // Field FLOOR:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        69: invokedynamic #120,  0            // InvokeDynamic #8:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        74: putstatic     #121                // Field CEIL:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        77: invokedynamic #124,  0            // InvokeDynamic #9:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        82: putstatic     #125                // Field SQRT:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        85: invokedynamic #128,  0            // InvokeDynamic #10:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        90: putstatic     #129                // Field SINH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        93: invokedynamic #132,  0            // InvokeDynamic #11:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        98: putstatic     #133                // Field COSH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       101: invokedynamic #136,  0            // InvokeDynamic #12:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       106: putstatic     #137                // Field TANH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       109: invokedynamic #140,  0            // InvokeDynamic #13:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       114: putstatic     #141                // Field ASIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       117: invokedynamic #144,  0            // InvokeDynamic #14:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       122: putstatic     #145                // Field ACOS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       125: invokedynamic #148,  0            // InvokeDynamic #15:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       130: putstatic     #149                // Field ATAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       133: invokedynamic #152,  0            // InvokeDynamic #16:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       138: putstatic     #153                // Field ATAN2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       141: invokedynamic #156,  0            // InvokeDynamic #17:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       146: putstatic     #157                // Field DEG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       149: invokedynamic #160,  0            // InvokeDynamic #18:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       154: putstatic     #161                // Field RAD:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       157: invokedynamic #164,  0            // InvokeDynamic #19:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       162: putstatic     #165                // Field ABS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       165: invokedynamic #168,  0            // InvokeDynamic #20:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       170: putstatic     #169                // Field LOG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       173: invokedynamic #172,  0            // InvokeDynamic #21:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       178: putstatic     #173                // Field LN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       181: invokedynamic #176,  0            // InvokeDynamic #22:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       186: putstatic     #177                // Field EXP:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       189: invokedynamic #180,  0            // InvokeDynamic #23:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       194: putstatic     #181                // Field SIGN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       197: invokedynamic #184,  0            // InvokeDynamic #24:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       202: putstatic     #185                // Field SIGMOID:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       205: invokedynamic #188,  0            // InvokeDynamic #25:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       210: putstatic     #189                // Field POW2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       213: invokedynamic #192,  0            // InvokeDynamic #26:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       218: putstatic     #193                // Field INT_POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       221: return
+}
+P121_NATIVE_MATH_CLASS ready/plugins/PNX-Terra/addons/Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar 133c446275cc97a173b58db3c1ee0bc1096e9cda37a6c1b5c1a2a18d4ce070d6
+Compiled from "NativeMath.java"
+public class com.dfsek.paralithic.functions.natives.NativeMath {
+  private static final java.lang.Class<?> MATH;
+    descriptor: Ljava/lang/Class;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MAX;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ROUND;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction FLOOR;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction CEIL;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SQRT;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SINH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COSH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TANH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ASIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ACOS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction DEG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction RAD;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ABS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LOG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction EXP;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGMOID;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction INT_POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public com.dfsek.paralithic.functions.natives.NativeMath();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static double pow2(double);
+    descriptor: (D)D
+    Code:
+         0: dload_0
+         1: dload_0
+         2: dmul
+         3: dreturn
+
+  public static double sigmoid(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dconst_1
+         1: ldc2_w        #7                  // double -1.0d
+         4: dload_0
+         5: dmul
+         6: dload_2
+         7: dmul
+         8: invokestatic  #9                  // Method java/lang/Math.exp:(D)D
+        11: ddiv
+        12: dreturn
+
+  public static double intPow(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dload_2
+         1: d2l
+         2: lstore        4
+         4: dconst_1
+         5: dstore        6
+         7: lload         4
+         9: lconst_0
+        10: lcmp
+        11: ifle          51
+        14: lload         4
+        16: lconst_1
+        17: land
+        18: lconst_0
+        19: lcmp
+        20: ifne          36
+        23: dload_0
+        24: dload_0
+        25: dmul
+        26: dstore_0
+        27: lload         4
+        29: iconst_1
+        30: lushr
+        31: lstore        4
+        33: goto          7
+        36: dload         6
+        38: dload_0
+        39: dmul
+        40: dstore        6
+        42: lload         4
+        44: lconst_1
+        45: lsub
+        46: lstore        4
+        48: goto          7
+        51: dload         6
+        53: dreturn
+
+  private static java.lang.reflect.Method lambda$static$26() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #17                 // String intPow
+         4: iconst_2
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$25() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #31                 // String pow2
+         4: iconst_1
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        17: areturn
+
+  private static java.lang.reflect.Method lambda$static$24() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #15                 // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #33                 // String sigmoid
+         4: iconst_2
+         5: anewarray     #19                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$23() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #38                 // String signum
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$22() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #40                 // String exp
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$21() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #41                 // String log
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$20() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #43                 // String log10
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$19() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #45                 // String abs
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$18() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #47                 // String toRadians
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$17() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #49                 // String toDegrees
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$16() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #51                 // String atan2
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$15() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #53                 // String atan
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$14() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #55                 // String acos
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$13() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #57                 // String asin
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$12() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #59                 // String tanh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$11() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #61                 // String cosh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$10() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #63                 // String sinh
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$9() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #65                 // String sqrt
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$8() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #67                 // String ceil
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$7() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #69                 // String floor
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$6() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #71                 // String round
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$5() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #73                 // String tan
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$4() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #75                 // String cos
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$3() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #77                 // String sin
+         5: iconst_1
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$2() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #79                 // String min
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$1() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #81                 // String max
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$0() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #35                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #83                 // String pow
+         5: iconst_2
+         6: anewarray     #19                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #21                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #27                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #10                 // class java/lang/Math
+         2: putstatic     #35                 // Field MATH:Ljava/lang/Class;
+         5: invokedynamic #85,  0             // InvokeDynamic #0:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        10: putstatic     #88                 // Field POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        13: invokedynamic #92,  0             // InvokeDynamic #1:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        18: putstatic     #93                 // Field MAX:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        21: invokedynamic #96,  0             // InvokeDynamic #2:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        26: putstatic     #97                 // Field MIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        29: invokedynamic #100,  0            // InvokeDynamic #3:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        34: putstatic     #101                // Field SIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        37: invokedynamic #104,  0            // InvokeDynamic #4:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        42: putstatic     #105                // Field COS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        45: invokedynamic #108,  0            // InvokeDynamic #5:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        50: putstatic     #109                // Field TAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        53: invokedynamic #112,  0            // InvokeDynamic #6:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        58: putstatic     #113                // Field ROUND:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        61: invokedynamic #116,  0            // InvokeDynamic #7:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        66: putstatic     #117                // Field FLOOR:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        69: invokedynamic #120,  0            // InvokeDynamic #8:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        74: putstatic     #121                // Field CEIL:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        77: invokedynamic #124,  0            // InvokeDynamic #9:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        82: putstatic     #125                // Field SQRT:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        85: invokedynamic #128,  0            // InvokeDynamic #10:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        90: putstatic     #129                // Field SINH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        93: invokedynamic #132,  0            // InvokeDynamic #11:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        98: putstatic     #133                // Field COSH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       101: invokedynamic #136,  0            // InvokeDynamic #12:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       106: putstatic     #137                // Field TANH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       109: invokedynamic #140,  0            // InvokeDynamic #13:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       114: putstatic     #141                // Field ASIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       117: invokedynamic #144,  0            // InvokeDynamic #14:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       122: putstatic     #145                // Field ACOS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       125: invokedynamic #148,  0            // InvokeDynamic #15:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       130: putstatic     #149                // Field ATAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       133: invokedynamic #152,  0            // InvokeDynamic #16:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       138: putstatic     #153                // Field ATAN2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       141: invokedynamic #156,  0            // InvokeDynamic #17:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       146: putstatic     #157                // Field DEG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       149: invokedynamic #160,  0            // InvokeDynamic #18:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       154: putstatic     #161                // Field RAD:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       157: invokedynamic #164,  0            // InvokeDynamic #19:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       162: putstatic     #165                // Field ABS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       165: invokedynamic #168,  0            // InvokeDynamic #20:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       170: putstatic     #169                // Field LOG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       173: invokedynamic #172,  0            // InvokeDynamic #21:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       178: putstatic     #173                // Field LN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       181: invokedynamic #176,  0            // InvokeDynamic #22:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       186: putstatic     #177                // Field EXP:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       189: invokedynamic #180,  0            // InvokeDynamic #23:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       194: putstatic     #181                // Field SIGN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       197: invokedynamic #184,  0            // InvokeDynamic #24:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       202: putstatic     #185                // Field SIGMOID:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       205: invokedynamic #188,  0            // InvokeDynamic #25:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       210: putstatic     #189                // Field POW2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       213: invokedynamic #192,  0            // InvokeDynamic #26:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       218: putstatic     #193                // Field INT_POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       221: return
+}
+P121_NATIVE_MATH_CLASS ready/plugins/PNX-Terra-1.0.0.jar dec7149993dc639792518451ba10446885f99b9aa93524504f032a662227696e
+Compiled from "NativeMath.java"
+public class com.dfsek.paralithic.functions.natives.NativeMath {
+  private static final java.lang.Class<?> MATH;
+    descriptor: Ljava/lang/Class;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MAX;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction MIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ROUND;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction FLOOR;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction CEIL;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SQRT;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SINH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction COSH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction TANH;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ASIN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ACOS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ATAN2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction DEG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction RAD;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction ABS;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LOG;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction LN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction EXP;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGN;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction SIGMOID;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction POW2;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public static com.dfsek.paralithic.functions.natives.NativeFunction INT_POW;
+    descriptor: Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+
+  public com.dfsek.paralithic.functions.natives.NativeMath();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #45                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static double pow2(double);
+    descriptor: (D)D
+    Code:
+         0: dload_0
+         1: dload_0
+         2: dmul
+         3: dreturn
+
+  public static double sigmoid(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dconst_1
+         1: ldc2_w        #54                 // double -1.0d
+         4: dload_0
+         5: dmul
+         6: dload_2
+         7: dmul
+         8: invokestatic  #60                 // Method java/lang/Math.exp:(D)D
+        11: ddiv
+        12: dreturn
+
+  public static double intPow(double, double);
+    descriptor: (DD)D
+    Code:
+         0: dload_2
+         1: d2l
+         2: lstore        4
+         4: dconst_1
+         5: dstore        6
+         7: lload         4
+         9: lconst_0
+        10: lcmp
+        11: ifle          51
+        14: lload         4
+        16: lconst_1
+        17: land
+        18: lconst_0
+        19: lcmp
+        20: ifne          36
+        23: dload_0
+        24: dload_0
+        25: dmul
+        26: dstore_0
+        27: lload         4
+        29: iconst_1
+        30: lushr
+        31: lstore        4
+        33: goto          7
+        36: dload         6
+        38: dload_0
+        39: dmul
+        40: dstore        6
+        42: lload         4
+        44: lconst_1
+        45: lsub
+        46: lstore        4
+        48: goto          7
+        51: dload         6
+        53: dreturn
+
+  private static java.lang.reflect.Method lambda$static$26() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #2                  // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #72                 // String intPow
+         4: iconst_2
+         5: anewarray     #74                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$25() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #2                  // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #85                 // String pow2
+         4: iconst_1
+         5: anewarray     #74                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        17: areturn
+
+  private static java.lang.reflect.Method lambda$static$24() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: ldc           #2                  // class com/dfsek/paralithic/functions/natives/NativeMath
+         2: ldc           #87                 // String sigmoid
+         4: iconst_2
+         5: anewarray     #74                 // class java/lang/Class
+         8: dup
+         9: iconst_0
+        10: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        13: aastore
+        14: dup
+        15: iconst_1
+        16: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        19: aastore
+        20: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        23: areturn
+
+  private static java.lang.reflect.Method lambda$static$23() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #92                 // String signum
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$22() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #94                 // String exp
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$21() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #97                 // String log
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$20() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #100                // String log10
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$19() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #103                // String abs
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$18() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #106                // String toRadians
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$17() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #109                // String toDegrees
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$16() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #112                // String atan2
+         5: iconst_2
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$15() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #115                // String atan
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$14() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #118                // String acos
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$13() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #121                // String asin
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$12() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #124                // String tanh
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$11() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #127                // String cosh
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$10() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #130                // String sinh
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$9() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #133                // String sqrt
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$8() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #136                // String ceil
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$7() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #139                // String floor
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$6() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #142                // String round
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$5() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #145                // String tan
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$4() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #148                // String cos
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$3() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #151                // String sin
+         5: iconst_1
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        18: areturn
+
+  private static java.lang.reflect.Method lambda$static$2() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #154                // String min
+         5: iconst_2
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$1() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #157                // String max
+         5: iconst_2
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  private static java.lang.reflect.Method lambda$static$0() throws java.lang.NoSuchMethodException;
+    descriptor: ()Ljava/lang/reflect/Method;
+    Code:
+         0: getstatic     #90                 // Field MATH:Ljava/lang/Class;
+         3: ldc           #160                // String pow
+         5: iconst_2
+         6: anewarray     #74                 // class java/lang/Class
+         9: dup
+        10: iconst_0
+        11: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        14: aastore
+        15: dup
+        16: iconst_1
+        17: getstatic     #79                 // Field java/lang/Double.TYPE:Ljava/lang/Class;
+        20: aastore
+        21: invokevirtual #83                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+        24: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: ldc           #57                 // class java/lang/Math
+         2: putstatic     #90                 // Field MATH:Ljava/lang/Class;
+         5: invokedynamic #175,  0            // InvokeDynamic #0:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        10: putstatic     #177                // Field POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        13: invokedynamic #181,  0            // InvokeDynamic #1:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        18: putstatic     #183                // Field MAX:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        21: invokedynamic #187,  0            // InvokeDynamic #2:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        26: putstatic     #189                // Field MIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        29: invokedynamic #193,  0            // InvokeDynamic #3:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        34: putstatic     #195                // Field SIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        37: invokedynamic #199,  0            // InvokeDynamic #4:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        42: putstatic     #201                // Field COS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        45: invokedynamic #205,  0            // InvokeDynamic #5:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        50: putstatic     #207                // Field TAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        53: invokedynamic #211,  0            // InvokeDynamic #6:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        58: putstatic     #213                // Field ROUND:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        61: invokedynamic #217,  0            // InvokeDynamic #7:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        66: putstatic     #219                // Field FLOOR:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        69: invokedynamic #223,  0            // InvokeDynamic #8:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        74: putstatic     #225                // Field CEIL:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        77: invokedynamic #229,  0            // InvokeDynamic #9:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        82: putstatic     #231                // Field SQRT:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        85: invokedynamic #235,  0            // InvokeDynamic #10:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        90: putstatic     #237                // Field SINH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+        93: invokedynamic #241,  0            // InvokeDynamic #11:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+        98: putstatic     #243                // Field COSH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       101: invokedynamic #247,  0            // InvokeDynamic #12:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       106: putstatic     #249                // Field TANH:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       109: invokedynamic #253,  0            // InvokeDynamic #13:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       114: putstatic     #255                // Field ASIN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       117: invokedynamic #259,  0            // InvokeDynamic #14:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       122: putstatic     #261                // Field ACOS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       125: invokedynamic #265,  0            // InvokeDynamic #15:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       130: putstatic     #267                // Field ATAN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       133: invokedynamic #271,  0            // InvokeDynamic #16:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       138: putstatic     #273                // Field ATAN2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       141: invokedynamic #277,  0            // InvokeDynamic #17:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       146: putstatic     #279                // Field DEG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       149: invokedynamic #283,  0            // InvokeDynamic #18:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       154: putstatic     #285                // Field RAD:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       157: invokedynamic #289,  0            // InvokeDynamic #19:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       162: putstatic     #291                // Field ABS:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       165: invokedynamic #295,  0            // InvokeDynamic #20:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       170: putstatic     #297                // Field LOG:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       173: invokedynamic #301,  0            // InvokeDynamic #21:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       178: putstatic     #303                // Field LN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       181: invokedynamic #307,  0            // InvokeDynamic #22:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       186: putstatic     #309                // Field EXP:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       189: invokedynamic #313,  0            // InvokeDynamic #23:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       194: putstatic     #315                // Field SIGN:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       197: invokedynamic #319,  0            // InvokeDynamic #24:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       202: putstatic     #321                // Field SIGMOID:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       205: invokedynamic #325,  0            // InvokeDynamic #25:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       210: putstatic     #327                // Field POW2:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       213: invokedynamic #331,  0            // InvokeDynamic #26:getMethod:()Lcom/dfsek/paralithic/functions/natives/NativeMathFunction;
+       218: putstatic     #333                // Field INT_POW:Lcom/dfsek/paralithic/functions/natives/NativeFunction;
+       221: return
+}
