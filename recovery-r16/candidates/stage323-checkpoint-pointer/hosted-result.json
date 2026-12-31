@@ -1,0 +1,13 @@
+{
+  "run": 52879612154,
+  "job": 163704833000,
+  "artifact": 18294002583,
+  "verdict": "PASS copy-only pointer process-crash witness",
+  "barriers": 6,
+  "frames": 4000,
+  "bytes": 236000,
+  "sourceSha": "cf82bbd1a2b6f6484d15857992a601a1cc44430835f2f7b8d527ce07f2c40ba1",
+  "priorRetained": true,
+  "corruptCandidateRefused": true,
+  "note": "Five real child process halt points and normal; not power-loss or actual native authority integration."
+}
