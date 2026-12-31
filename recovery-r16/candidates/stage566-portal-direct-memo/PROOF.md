@@ -1,0 +1,2 @@
+# Stage566 candidate (not release)
+Both arms include Stage561 target-local native ruined portal, exact native reservation, Stage548 + 555 graph proof and same bounded sampler memo 8192. Only Stage563 direct memo changes off/on. Stage563 three completed pairs have actual 32768 independent raw shadows per worker, exact common raw and ACK, mixed motion; no claim of speed. Four seeds/directions repeated with corrected native portal, same CPU and motion acceptance gates. Retain original full quality and durable prephysics proof.
