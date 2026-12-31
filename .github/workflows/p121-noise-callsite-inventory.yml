@@ -1,0 +1,48 @@
+name: P121 exact native noise callsite and mutable-state inventory
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-noise-callsite-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact frozen addon classes, no changes
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          ADDON='ready/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar'
+          mkdir noise-exact
+          python3 - "$ADDON" <<'PY'
+          import hashlib,sys,zipfile
+          p=sys.argv[1]; names={'BrownianMotionSampler','FractalNoiseFunction','NoiseFunction2','NoiseFunction3','ExpressionFunction','PseudoErosionSampler','OpenSimplex2Sampler','NoiseFunction'}
+          with zipfile.ZipFile(p) as z:
+              found=[]
+              for n in z.namelist():
+                  if n.endswith('.class') and n.split('/')[-1][:-6] in names:
+                      found.append((n[:-6].replace('/','.'),hashlib.sha256(z.read(n)).hexdigest()))
+              with open('noise-exact/classes.tsv','w') as f:
+                  for n,sha in found:print(n,sha,file=f,sep='\t')
+          PY
+          cat noise-exact/classes.tsv
+          while IFS=$'\t' read -r name sha; do
+            javap -p -c -s -classpath "$ADDON" "$name" > "noise-exact/${name##*.}.txt"
+          done < noise-exact/classes.tsv
+          for n in BrownianMotionSampler FractalNoiseFunction NoiseFunction2 ExpressionFunction; do
+            echo "===== $n ====="
+            if test -f "noise-exact/$n.txt"; then cat "noise-exact/$n.txt"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-exact-native-noise-callsite-inventory
+          path: noise-exact/
