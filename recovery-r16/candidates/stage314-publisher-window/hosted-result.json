@@ -1,0 +1,24 @@
+{
+  "run": 52875968109,
+  "verdict": "RED",
+  "jobs": [
+    {
+      "id": 163692711519,
+      "cap": 24,
+      "prewarm": 96,
+      "received": 0,
+      "clientExit": 1,
+      "serverExit": 0
+    },
+    {
+      "id": 163692711936,
+      "cap": 48,
+      "prewarm": 98,
+      "received": 0,
+      "clientExit": 1,
+      "serverExit": 0
+    }
+  ],
+  "cause": "Level.partialViewReferences rejects physical view generation ceiling 2; both fixtures kicked after repeated tick failures. Unit test did not cover the actual native physical view API. No performance comparison valid.",
+  "next": "Inspect exact released class bytecode and select an existing legal partial role; add actual native method contract."
+}

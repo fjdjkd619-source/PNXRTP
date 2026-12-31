@@ -1,0 +1,34 @@
+name: P121 exact native physical-view role diagnosis
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-publisher-legal-roles.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-role:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact released role methods
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          javap -c -p -classpath ready/powernukkitx.jar org.powernukkitx.level.Level > Level.txt
+          javap -c -p -classpath ready/powernukkitx.jar org.powernukkitx.level.PlayerChunkManager > PCM.txt
+          python3 - <<'PY'
+          import re
+          for f,names in [('Level.txt',['partialViewReferences','retainChunkView','releaseChunkView','getChunkViewProgressCeiling']),('PCM.txt',['scopedViewCeiling'])]:
+              s=open(f).read()
+              for name in names:
+                  for m in re.finditer(r'^  [^\n]*\b'+name+r'\([^\n]*\);$',s,re.M):
+                      end=re.search(r'^  \S[^\n]*\);$',s[m.end():],re.M)
+                      print(s[m.start():m.end()+end.start() if end else len(s)][:16000])
+          PY

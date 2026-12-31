@@ -1,0 +1,39 @@
+{
+  "run": 52876036788,
+  "verdict": "RED",
+  "shadow": {
+    "job": 163692934638,
+    "rate": [
+      0.5,
+      0
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "minNear": [
+      3,
+      3
+    ],
+    "spawn": 3,
+    "total": 312.11
+  },
+  "memo": {
+    "job": 163692934993,
+    "rate": [
+      0.542,
+      0.25
+    ],
+    "actualBlocks": [
+      94.127,
+      22.399
+    ],
+    "minNear": [
+      3,
+      3
+    ],
+    "spawn": 13.51,
+    "total": 323.61
+  },
+  "note": "Actual functional pass both; no travel throughput promotion. Shadow mode completed, memo strict performance red."
+}
