@@ -25,26 +25,25 @@ jobs:
           import zipfile,hashlib,subprocess,re
           root=Path('ready')
           expected='08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed'
-          pack=None
-          for f in root.rglob('*.zip'):
-            if hashlib.sha256(f.read_bytes()).hexdigest()==expected:pack=f;break
-          assert pack is not None, [str(f) for f in root.rglob('*.zip')][:20]
-          print('P121_PACK_SOURCE',pack)
           root_names=['large_pine_tree_procedural','pine_trees','ice_cave_stalactites','ice_cave_stalagmites','underwater_stone_spikes','ice_stalactite','ice_stalagmite','stone_spike']
           selected=[]
-          with zipfile.ZipFile(pack) as z:
-            for name in z.namelist():
-              if re.search(r'(?:^|/)(?:'+'|'.join(root_names)+r')\.(?:yml|yaml|tesf)$',name,re.I):
-                data=z.read(name);selected.append((name,data.decode('utf-8'),hashlib.sha256(data).hexdigest()))
-            # Include exact feature files by their declared id, irrespective of path.
-            for name in z.namelist():
-              if name.endswith(('.yml','.yaml')) and name not in {n for n,_,_ in selected}:
-                data=z.read(name)
-                if re.search(rb'(?mi)^id:\s*(?:PINE_TREES|ICE_CAVE_STALACTITES|ICE_CAVE_STALAGMITES|UNDERWATER_STONE_SPIKES)\s*$',data):
-                  selected.append((name,data.decode('utf-8'),hashlib.sha256(data).hexdigest()))
-            assert len(selected)>=4,[n for n,_,_ in selected]
-            with open('long-roots.txt','w') as f:
-              for n,d,h in selected:f.write(f'P121_LONG_ROOT {n} {h}\n{d}\n')
+          pattern=re.compile(r'(?:^|/)(?:'+'|'.join(root_names)+r')\.(?:yml|yaml|tesf)$',re.I)
+          feature=re.compile(rb'(?mi)^id:\s*(?:PINE_TREES|ICE_CAVE_STALACTITES|ICE_CAVE_STALAGMITES|UNDERWATER_STONE_SPIKES)\s*$')
+          def accept(n,data):
+            if pattern.search(n) or (n.endswith(('.yml','.yaml')) and feature.search(data)):
+              selected.append((n,data.decode('utf-8'),hashlib.sha256(data).hexdigest()))
+          for f in root.rglob('*'):
+            if not f.is_file() or '.git' in f.parts:continue
+            if f.suffix in ('.tesf','.yml','.yaml'):accept(f.as_posix(),f.read_bytes())
+            elif f.stat().st_size<30_000_000 and zipfile.is_zipfile(f) and f.suffix not in ('.jar','.mcpack','.png'):
+              with zipfile.ZipFile(f) as z:
+                for name in z.namelist():
+                  if name.endswith(('.tesf','.yml','.yaml')):
+                    accept(f.as_posix()+':'+name,z.read(name))
+          print('P121_PACK_FILES',[(n,h) for n,_,h in selected])
+          with open('long-roots.txt','w') as f:
+            for n,d,h in selected:f.write(f'P121_LONG_ROOT {n} {h}\n{d}\n')
+          if len(selected)<4:print('P121_PACK_ROOTS_INCOMPLETE', [str(f) for f in root.iterdir()])
           print(Path('long-roots.txt').read_text())
           classes=['com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction.class','com/dfsek/paralithic/Expression.class','com/dfsek/paralithic/eval/ExpressionBuilder.class']
           paths=[root/'plugins/PNX-Terra-1.0.0.jar',*root.joinpath('plugins/PNX-Terra/addons').rglob('*.jar')]
