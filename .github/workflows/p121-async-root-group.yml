@@ -270,3 +270,5 @@ jobs:
             build-candidate/production-candidate.sha256
             build-candidate/plugin-candidate.sha256
           if-no-files-found: warn
+
+# Retry with existing transformed journal-close body preserved.
