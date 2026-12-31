@@ -1,0 +1,2 @@
+# Diagnostic only
+Stage417 on actual native durable projected-cell mismatch at (2,2) /224 cells, prior Stage385 unrelated (3,-4)/585. Reuse exact Stage392 bounded native mutation call-site probe and pre-save/failure memory/independent raw diagnostic in actual dual Stage417 arms; trace both, preserve all gates. Do not infer raw-route causality until evidence. No candidate release; instrumentation overhead affects speed. Artifacts contain full native logs.
