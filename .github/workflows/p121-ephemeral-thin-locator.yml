@@ -344,3 +344,5 @@ jobs:
           if-no-files-found: warn
 
 # Retained thin cache independently admitted, never a borrowed recovery child.
+
+# Native path validation may create directories; unit forbids files, not directories.

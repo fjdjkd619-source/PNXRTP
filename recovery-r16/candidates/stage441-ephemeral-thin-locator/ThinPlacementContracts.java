@@ -17,7 +17,7 @@ final class ThinPlacementContracts{
     req(Arrays.equals(s.get("placements",id(i)),val(i)),"published pointer");
     byte[] copy=s.get("placements",id(i));copy[0]^=1;req(Arrays.equals(s.get("placements",id(i)),val(i)),"no backing bytes escape");
     if(!s.thinPlacementActiveForTest())spilled=true;
-    else req(!Files.exists(idx.resolve("placements")),"unexpected disk placement pointer");
+    else if(Files.exists(idx.resolve("placements")))try(var files=Files.walk(idx.resolve("placements"))){req(files.noneMatch(Files::isRegularFile),"unexpected disk placement pointer");}
    }
    req(spilled,"cap spill not exercised");for(int i=0;i<96;i++)req(Arrays.equals(s.get("placements",id(i)),val(i)),"spill parity");
    req(s.get("placements",id(1000))==null,"negative parity");

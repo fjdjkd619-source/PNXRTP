@@ -1,0 +1,622 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 15.01,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ],
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 96.617,
+      "clientExit": 0,
+      "receivedCoords": 86,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.75,
+          "actualForwardBlocks": 64.263,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 2,
+          "window6sCount": 20,
+          "corrections": 238
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.333,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 364
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=112.260 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=112.260 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=112.260 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=112.260 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_RECEIVED_COORD 7 0 bytes=30938 atNanos=268932990996",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 86"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 96.617,
+      "clientExit": 0,
+      "receivedCoords": 92,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.625,
+          "actualForwardBlocks": 81.062,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 175
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.333,
+          "actualForwardBlocks": 63.996,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 334
+        }
+      ],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD -10 0 bytes=26793 atNanos=269514913531",
+        "LOCAL_RECEIVED_COORD -10 -1 bytes=26731 atNanos=271247672652",
+        "LOCAL_RECEIVED_COORD -9 1 bytes=23808 atNanos=271695873977",
+        "LOCAL_RECEIVED_COORD -10 1 bytes=24057 atNanos=272229944253",
+        "LOCAL_RECEIVED_COORD -9 -1 bytes=26691 atNanos=272583996953",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 92"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.12,
+  "p95TickIntervalMs": 1718.01,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+  },
+  "firstInventory": {
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ],
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      23542,
+      8391305,
+      691.44
+    ],
+    [
+      2,
+      46749,
+      8389931,
+      924.189
+    ],
+    [
+      3,
+      65596,
+      8436462,
+      915.65
+    ],
+    [
+      4,
+      85413,
+      8395952,
+      971.441
+    ],
+    [
+      5,
+      86455,
+      429586,
+      505.112
+    ]
+  ],
+  "rawDirectSections": 795,
+  "retiredRoots": 10,
+  "multiDebtWitness": 64,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 15.012,
+    "spawns": {
+      "R16FixtureB": 98.101,
+      "R16FixtureA": 173.199
+    },
+    "identityRows": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "nameIndex": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        5,
+        86455,
+        86455,
+        59.821
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "3954191",
+      "17727008",
+      "21681199",
+      "true"
+    ],
+    [
+      "4719336",
+      "21186424",
+      "25905760",
+      "true"
+    ],
+    [
+      "5439182",
+      "24352772",
+      "29791954",
+      "true"
+    ],
+    [
+      "5484220",
+      "24572204",
+      "30056424",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 64,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      189.834
+    ],
+    [
+      2,
+      306.475
+    ],
+    [
+      3,
+      247.495
+    ],
+    [
+      4,
+      263.687
+    ],
+    [
+      5,
+      43.364
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "870198",
+      "3908724",
+      "4778922",
+      "true"
+    ],
+    [
+      "1704318",
+      "7681844",
+      "9386162",
+      "true"
+    ],
+    [
+      "2409190",
+      "10735196",
+      "13144386",
+      "true"
+    ],
+    [
+      "3133149",
+      "13950252",
+      "17083401",
+      "true"
+    ],
+    [
+      "3170713",
+      "14119500",
+      "17290213",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 180,
+      "complex": 1,
+      "writes": 801
+    },
+    {
+      "calls": 2,
+      "blockOnly": 360,
+      "complex": 2,
+      "writes": 1602
+    },
+    {
+      "calls": 3,
+      "blockOnly": 496,
+      "complex": 4,
+      "writes": 2476
+    },
+    {
+      "calls": 4,
+      "blockOnly": 632,
+      "complex": 6,
+      "writes": 3350
+    },
+    {
+      "calls": 5,
+      "blockOnly": 1176,
+      "complex": 7,
+      "writes": 4235
+    },
+    {
+      "calls": 6,
+      "blockOnly": 1720,
+      "complex": 8,
+      "writes": 5120
+    },
+    {
+      "calls": 7,
+      "blockOnly": 1826,
+      "complex": 9,
+      "writes": 5914
+    },
+    {
+      "calls": 8,
+      "blockOnly": 1932,
+      "complex": 10,
+      "writes": 6708
+    },
+    {
+      "calls": 64,
+      "blockOnly": 9720,
+      "complex": 40,
+      "writes": 43820
+    },
+    {
+      "calls": 128,
+      "blockOnly": 30348,
+      "complex": 68,
+      "writes": 104036
+    },
+    {
+      "calls": 192,
+      "blockOnly": 49650,
+      "complex": 116,
+      "writes": 156628
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 84.383,
+      "nativeMs": 40.705,
+      "ackMs": 88.583
+    },
+    {
+      "n": 2,
+      "preMs": 53.205,
+      "nativeMs": 31.779,
+      "ackMs": 27.969
+    },
+    {
+      "n": 3,
+      "preMs": 118.088,
+      "nativeMs": 11.143,
+      "ackMs": 98.714
+    },
+    {
+      "n": 4,
+      "preMs": 61.1,
+      "nativeMs": 58.375,
+      "ackMs": 54.425
+    },
+    {
+      "n": 5,
+      "preMs": 68.051,
+      "nativeMs": 11.188,
+      "ackMs": 84.644
+    },
+    {
+      "n": 6,
+      "preMs": 105.204,
+      "nativeMs": 76.623,
+      "ackMs": 164.681
+    },
+    {
+      "n": 7,
+      "preMs": 143.259,
+      "nativeMs": 107.877,
+      "ackMs": 144.684
+    },
+    {
+      "n": 8,
+      "preMs": 83.754,
+      "nativeMs": 5.175,
+      "ackMs": 87.153
+    },
+    {
+      "n": 9,
+      "preMs": 105.758,
+      "nativeMs": 61.343,
+      "ackMs": 44.972
+    },
+    {
+      "n": 10,
+      "preMs": 124.331,
+      "nativeMs": 6.576,
+      "ackMs": 100.723
+    },
+    {
+      "n": 11,
+      "preMs": 177.069,
+      "nativeMs": 47.796,
+      "ackMs": 172.147
+    },
+    {
+      "n": 12,
+      "preMs": 122.589,
+      "nativeMs": 31.215,
+      "ackMs": 81.567
+    },
+    {
+      "n": 13,
+      "preMs": 63.46,
+      "nativeMs": 3.177,
+      "ackMs": 65.896
+    },
+    {
+      "n": 14,
+      "preMs": 64.734,
+      "nativeMs": 62.308,
+      "ackMs": 59.328
+    },
+    {
+      "n": 15,
+      "preMs": 91.681,
+      "nativeMs": 30.903,
+      "ackMs": 70.998
+    },
+    {
+      "n": 16,
+      "preMs": 127.375,
+      "nativeMs": 60.44,
+      "ackMs": 104.537
+    },
+    {
+      "n": 32,
+      "preMs": 61.695,
+      "nativeMs": 4.288,
+      "ackMs": 43.876
+    },
+    {
+      "n": 64,
+      "preMs": 120.419,
+      "nativeMs": 1.548,
+      "ackMs": 153.195
+    },
+    {
+      "n": 96,
+      "preMs": 293.211,
+      "nativeMs": 3.298,
+      "ackMs": 256.886
+    }
+  ],
+  "fastSparseMode": "false",
+  "fastSparseWitness": [],
+  "seed": 999,
+  "leafFence": true,
+  "leafBoundaryWitness": [
+    "P121_LEAF_BOUNDARY_DEFER n=1 source=95,23,-32 target=94,23,-33 id=minecraft:azalea_leaves"
+  ],
+  "asciiShadows": [],
+  "coldGenerationErrors": [],
+  "expressionMarkerClasses": [],
+  "authPageCacheWitness": [
+    "P121_AUTH_PAGE_CACHE hits=1 miss=15 pages=15 weight=100640",
+    "P121_AUTH_PAGE_CACHE hits=2 miss=21 pages=21 weight=135760",
+    "P121_AUTH_PAGE_CACHE hits=3 miss=21 pages=21 weight=135760",
+    "P121_AUTH_PAGE_CACHE hits=4 miss=46 pages=46 weight=299956",
+    "P121_AUTH_PAGE_CACHE hits=5 miss=47 pages=47 weight=308660",
+    "P121_AUTH_PAGE_CACHE hits=6 miss=55 pages=55 weight=370536",
+    "P121_AUTH_PAGE_CACHE hits=7 miss=64 pages=64 weight=440604",
+    "P121_AUTH_PAGE_CACHE hits=8 miss=65 pages=65 weight=443180",
+    "P121_AUTH_PAGE_CACHE hits=4096 miss=5253 pages=128 weight=1106912",
+    "P121_AUTH_PAGE_CACHE hits=8192 miss=10463 pages=128 weight=1109540",
+    "P121_AUTH_PAGE_CACHE hits=12288 miss=15380 pages=128 weight=1095688",
+    "P121_AUTH_PAGE_CACHE hits=16384 miss=20394 pages=128 weight=1112080",
+    "P121_AUTH_PAGE_CACHE hits=20480 miss=24727 pages=128 weight=1077536",
+    "P121_AUTH_PAGE_CACHE hits=24576 miss=29643 pages=128 weight=1057952",
+    "P121_AUTH_PAGE_CACHE hits=28672 miss=34954 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=32768 miss=39686 pages=128 weight=1112272",
+    "P121_AUTH_PAGE_CACHE hits=36864 miss=44518 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=40960 miss=49171 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=45056 miss=54204 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=49152 miss=59159 pages=128 weight=1100992",
+    "P121_AUTH_PAGE_CACHE hits=53248 miss=64297 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=57344 miss=69624 pages=128 weight=1063256",
+    "P121_AUTH_PAGE_CACHE hits=61440 miss=74811 pages=128 weight=1096644",
+    "P121_AUTH_PAGE_CACHE hits=65536 miss=79638 pages=128 weight=1111728",
+    "P121_AUTH_PAGE_CACHE hits=69632 miss=84893 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=73728 miss=89393 pages=128 weight=1116752",
+    "P121_AUTH_PAGE_CACHE hits=77824 miss=94430 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=81920 miss=99417 pages=128 weight=1109860",
+    "P121_AUTH_PAGE_CACHE hits=86016 miss=104343 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=1 miss=2 pages=2 weight=20676",
+    "P121_AUTH_PAGE_CACHE hits=2 miss=15 pages=15 weight=156484",
+    "P121_AUTH_PAGE_CACHE hits=3 miss=20 pages=20 weight=206964",
+    "P121_AUTH_PAGE_CACHE hits=4 miss=20 pages=20 weight=206964",
+    "P121_AUTH_PAGE_CACHE hits=5 miss=41 pages=41 weight=417940",
+    "P121_AUTH_PAGE_CACHE hits=6 miss=44 pages=44 weight=445192",
+    "P121_AUTH_PAGE_CACHE hits=7 miss=60 pages=60 weight=587656",
+    "P121_AUTH_PAGE_CACHE hits=8 miss=72 pages=72 weight=692104",
+    "P121_AUTH_PAGE_CACHE hits=4096 miss=5707 pages=128 weight=1185360",
+    "P121_AUTH_PAGE_CACHE hits=8192 miss=11126 pages=128 weight=1141064",
+    "P121_AUTH_PAGE_CACHE hits=12288 miss=16290 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=16384 miss=21357 pages=128 weight=1121796",
+    "P121_AUTH_PAGE_CACHE hits=20480 miss=26565 pages=128 weight=1119096",
+    "P121_AUTH_PAGE_CACHE hits=24576 miss=31214 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=28672 miss=36046 pages=128 weight=1112868",
+    "P121_AUTH_PAGE_CACHE hits=32768 miss=40950 pages=128 weight=1118456",
+    "P121_AUTH_PAGE_CACHE hits=36864 miss=46484 pages=128 weight=1121320",
+    "P121_AUTH_PAGE_CACHE hits=40960 miss=51877 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=45056 miss=56940 pages=128 weight=1133744",
+    "P121_AUTH_PAGE_CACHE hits=49152 miss=62067 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=53248 miss=67146 pages=128 weight=1130240",
+    "P121_AUTH_PAGE_CACHE hits=57344 miss=72771 pages=128 weight=1135268",
+    "P121_AUTH_PAGE_CACHE hits=61440 miss=78251 pages=128 weight=1211836",
+    "P121_AUTH_PAGE_CACHE hits=65536 miss=83276 pages=128 weight=1119716",
+    "P121_AUTH_PAGE_CACHE hits=69632 miss=88466 pages=128 weight=1145668",
+    "P121_AUTH_PAGE_CACHE hits=73728 miss=94349 pages=128 weight=1134448",
+    "P121_AUTH_PAGE_CACHE hits=77824 miss=100040 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=81920 miss=104843 pages=128 weight=1161552",
+    "P121_AUTH_PAGE_CACHE hits=86016 miss=111219 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=90112 miss=116794 pages=128 weight=1160668",
+    "P121_AUTH_PAGE_CACHE hits=94208 miss=122130 pages=128 weight=1161808",
+    "P121_AUTH_PAGE_CACHE hits=98304 miss=127223 pages=128 weight=1152252",
+    "P121_AUTH_PAGE_CACHE hits=102400 miss=132980 pages=128 weight=1122744",
+    "P121_AUTH_PAGE_CACHE hits=106496 miss=138735 pages=128 weight=1114112",
+    "P121_AUTH_PAGE_CACHE hits=110592 miss=143837 pages=128 weight=1157196",
+    "P121_AUTH_PAGE_CACHE hits=114688 miss=149212 pages=128 weight=1132356",
+    "P121_AUTH_PAGE_CACHE hits=118784 miss=154538 pages=128 weight=1146136",
+    "P121_AUTH_PAGE_CACHE hits=122880 miss=159251 pages=128 weight=1223052"
+  ],
+  "authPageShadowWitness": [
+    "P121_AUTH_PAGE_SHADOW n=1",
+    "P121_AUTH_PAGE_SHADOW n=2",
+    "P121_AUTH_PAGE_SHADOW n=3",
+    "P121_AUTH_PAGE_SHADOW n=4",
+    "P121_AUTH_PAGE_SHADOW n=5",
+    "P121_AUTH_PAGE_SHADOW n=6",
+    "P121_AUTH_PAGE_SHADOW n=7",
+    "P121_AUTH_PAGE_SHADOW n=8",
+    "P121_AUTH_PAGE_SHADOW n=4096",
+    "P121_AUTH_PAGE_SHADOW n=8192",
+    "P121_AUTH_PAGE_SHADOW n=12288",
+    "P121_AUTH_PAGE_SHADOW n=16384",
+    "P121_AUTH_PAGE_SHADOW n=20480",
+    "P121_AUTH_PAGE_SHADOW n=24576",
+    "P121_AUTH_PAGE_SHADOW n=28672",
+    "P121_AUTH_PAGE_SHADOW n=32768",
+    "P121_AUTH_PAGE_SHADOW n=1",
+    "P121_AUTH_PAGE_SHADOW n=2",
+    "P121_AUTH_PAGE_SHADOW n=3",
+    "P121_AUTH_PAGE_SHADOW n=4",
+    "P121_AUTH_PAGE_SHADOW n=5",
+    "P121_AUTH_PAGE_SHADOW n=6",
+    "P121_AUTH_PAGE_SHADOW n=7",
+    "P121_AUTH_PAGE_SHADOW n=8",
+    "P121_AUTH_PAGE_SHADOW n=4096",
+    "P121_AUTH_PAGE_SHADOW n=8192",
+    "P121_AUTH_PAGE_SHADOW n=12288",
+    "P121_AUTH_PAGE_SHADOW n=16384",
+    "P121_AUTH_PAGE_SHADOW n=20480",
+    "P121_AUTH_PAGE_SHADOW n=24576",
+    "P121_AUTH_PAGE_SHADOW n=28672",
+    "P121_AUTH_PAGE_SHADOW n=32768"
+  ],
+  "expressionScratchClasses": [],
+  "expressionScratchShadows": [],
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
