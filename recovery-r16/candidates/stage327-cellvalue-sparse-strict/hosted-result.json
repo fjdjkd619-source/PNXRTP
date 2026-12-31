@@ -1,0 +1,56 @@
+{
+  "run": 52880498027,
+  "shadow": {
+    "job": 163707745946,
+    "verdict": "PASS exact combined shadow; strict travel not required in shadow",
+    "rate": [
+      0.5,
+      0.375
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "rolling6sMin": [
+      0,
+      0
+    ],
+    "maxGaps": [
+      7.661,
+      17.579
+    ],
+    "minTPS": 16.74,
+    "total": 279.47
+  },
+  "memo": {
+    "job": 163707746225,
+    "verdict": "RED strict actual motion",
+    "rate": [
+      1.375,
+      0.042
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      2,
+      2
+    ],
+    "rolling6sMin": [
+      0,
+      0
+    ],
+    "maxGaps": [
+      11.253,
+      13.537
+    ],
+    "minTPS": 18.13,
+    "total": 315.63
+  },
+  "note": "Average slow rate >1 yet actual 11s no packet; does not meet sustained gate. No release."
+}
