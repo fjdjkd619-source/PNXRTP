@@ -1,0 +1,311 @@
+{
+  "scope": "normal actual dual stopped exact authority audit both seeds, no natural active close deferrals; strict red",
+  "pairs": {
+    "164016481360": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 71.099,
+          "R16FixtureB": 71.099
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.917,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 64
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 414
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.417,
+              "actualForwardBlocks": 112.793,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 2,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 24
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.583,
+              "actualForwardBlocks": 80.261,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 361
+            }
+          ]
+        },
+        "tps": 16.41,
+        "p95": 1316.81,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 67.092,
+          "R16FixtureB": 148.229
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19240156 retained=18191580"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "fairZero": [],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=290816 borrowed=807775 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 66.594,
+          "R16FixtureB": 66.594
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.042,
+              "actualForwardBlocks": 105.06,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 66
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 69.595,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 355
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.208,
+              "actualForwardBlocks": 110.393,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 46
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 65.062,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 337
+            }
+          ]
+        },
+        "tps": 16.2,
+        "p95": 1108.6,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 68.581,
+          "R16FixtureB": 160.739
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19149120 retained=18100544"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "fairZero": [
+          "P121_FAIR_ZERO_PICK n=11 group=0 prior=0,4 active=16 target=-9,1",
+          "P121_FAIR_ZERO_PICK n=12 group=0 prior=0,4 active=16 target=-11,0",
+          "P121_FAIR_ZERO_PICK n=13 group=0 prior=0,5 active=16 target=-12,0",
+          "P121_FAIR_ZERO_PICK n=14 group=0 prior=0,3 active=16 target=-13,0",
+          "P121_FAIR_ZERO_PICK n=15 group=0 prior=0,3 active=16 target=-14,0",
+          "P121_FAIR_ZERO_PICK n=1 group=0 prior=0,0 active=1 target=-13,0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=323584 borrowed=894866 fallback=0"
+        ]
+      }
+    },
+    "164016481859": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 78.097,
+          "R16FixtureB": 78.097
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 112.259,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 38
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.208,
+              "actualForwardBlocks": 48.264,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 399
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 112.259,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 39
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 48.797,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 406
+            }
+          ]
+        },
+        "tps": 16.95,
+        "p95": 1329.35,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 78.595,
+          "R16FixtureA": 178.246
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19973344 retained=18924768"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "fairZero": [],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=319488 borrowed=884903 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 79.706,
+          "R16FixtureB": 79.706
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.958,
+              "actualForwardBlocks": 80.262,
+              "flyingSamples": 45,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 166
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.167,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 323
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.833,
+              "actualForwardBlocks": 83.728,
+              "flyingSamples": 45,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 144
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.375,
+              "actualForwardBlocks": 61.596,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 333
+            }
+          ]
+        },
+        "tps": 17.49,
+        "p95": 1377.65,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 88.608,
+          "R16FixtureA": 163.219
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=20168340 retained=19119764"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "fairZero": [
+          "P121_FAIR_ZERO_PICK n=7 group=1 prior=1,0 active=16 target=8,1",
+          "P121_FAIR_ZERO_PICK n=8 group=0 prior=0,1 active=16 target=-11,0",
+          "P121_FAIR_ZERO_PICK n=1 group=1 prior=0,0 active=1 target=9,0",
+          "P121_FAIR_ZERO_PICK n=2 group=0 prior=0,1 active=4 target=-11,0",
+          "P121_FAIR_ZERO_PICK n=3 group=0 prior=0,2 active=16 target=-12,0",
+          "P121_FAIR_ZERO_PICK n=4 group=1 prior=4,0 active=16 target=9,-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=303104 borrowed=836545 fallback=0"
+        ]
+      }
+    }
+  }
+}
