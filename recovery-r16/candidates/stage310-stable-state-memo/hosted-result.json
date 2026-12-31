@@ -1,0 +1,38 @@
+{
+  "run": 52872507385,
+  "shadow": {
+    "job": 163681180059,
+    "totalToSpawn": 263.41,
+    "warmSpawn": 4.5,
+    "anchors": 589,
+    "durable": 155,
+    "slowRate": 1,
+    "slowDistance": 96.26,
+    "fastRate": 1.792,
+    "fastDistance": 105.86,
+    "minNear": [
+      3,
+      1
+    ],
+    "minTps": 16.79,
+    "stableShadow": true,
+    "witnessChecksAtLeast": 101711872
+  },
+  "timed": {
+    "job": 163681179600,
+    "totalToSpawn": 314.14,
+    "warmSpawn": 2.5,
+    "anchors": 469,
+    "durable": 123,
+    "slowRate": 0.583,
+    "slowDistance": 96.26,
+    "fastRate": 0.042,
+    "fastDistance": 0,
+    "minNear": [
+      3,
+      3
+    ],
+    "minTps": 16.22
+  },
+  "conclusion": "Shadow hit rate ≥1 both phases but fast displacement and near coverage, TPS fail; timed candidate red. Shadow unexpectedly faster than timed suggests large hosted-runner variability, so do paired crossover, not promote."
+}
