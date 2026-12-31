@@ -1,0 +1,25 @@
+name: P121 fresh cgroup absence proof and bounded microbenchmark
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-fresh-control-absence-contract.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Test exact fresh control absence and cost without any cached absence
+        run: |
+          set -euo pipefail
+          cp recovery-r16/candidates/stage339-heap-admission-consistent-sample/JournalHeapBudget.java PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/
+          python3 recovery-r16/candidates/stage423-control-sample-scratch/transform.py
+          python3 recovery-r16/candidates/stage484-fresh-control-absence/transform.py
+          mkdir contract
+          javac --release 21 -d contract recovery-r16/candidates/stage423-control-sample-scratch/ControlSampleScratch.java recovery-r16/candidates/stage484-fresh-control-absence/FreshControlAbsenceContracts.java
+          java -Xmx256m -Dpnxterra.fixture.freshMissingControlPair=true -cp contract org.powernukkitx.terra.crosschunk.journal.FreshControlAbsenceContracts
