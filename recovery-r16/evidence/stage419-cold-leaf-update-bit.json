@@ -1,0 +1,60 @@
+{
+  "scope": "exact checked GitHub Actions artifact evidence, not Nexuz",
+  "artifact": 18319541247,
+  "sha256": "244591a5674dc38a45852468ac91c23e1b66ae77af440d318dc4bdea8f0dbf22",
+  "run": 52936829110,
+  "job": 163892951584,
+  "chunk": [
+    9,
+    -3
+  ],
+  "phase": "cold reconnect",
+  "cells": 849,
+  "coordinates": [
+    {
+      "local": [
+        15,
+        20,
+        1
+      ],
+      "world": [
+        159,
+        20,
+        -47
+      ],
+      "layer": 0
+    },
+    {
+      "local": [
+        15,
+        16,
+        1
+      ],
+      "world": [
+        159,
+        16,
+        -47
+      ],
+      "layer": 0,
+      "observed": "shutdown retry"
+    }
+  ],
+  "block": "minecraft:azalea_leaves_flowered",
+  "expected": {
+    "persistent_bit": true,
+    "update_bit": false,
+    "sha256": "07b13153d2fcebb55f81b6040912fc4b1a31602d1282981ed600600161f97c46"
+  },
+  "actual": {
+    "persistent_bit": true,
+    "update_bit": true,
+    "sha256": "4eba171f78e780feb0a48d3963eb48cf3741058376affcf8bf704cc8256da930"
+  },
+  "observations": [
+    "memory already differs at remember before durable write",
+    "exact same raw readback property state, same memory after failure",
+    "boundary local x15; mutation trace no writer due likely tracking eviction, not proven exact stack",
+    "native BlockLeaves.onUpdate normal/scheduled directly sets neighboring leaf update_bit true, Level ordinary normal queue only guards callback origin, not neighboring Level.setBlock target"
+  ],
+  "decision": "specific source-confirmed path consistent with state difference; candidate fence source retry, actual witness and explicit native controlled proof required; no guard bypass; other mismatches may differ"
+}
