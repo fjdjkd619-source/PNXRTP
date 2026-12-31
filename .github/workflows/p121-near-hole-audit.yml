@@ -1,0 +1,38 @@
+name: P121 read-only diagnosis of actual moving near holes
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-near-hole-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {run: '52991591874', artifact: 'p121-current-native-control-999-opposite'}
+          - {run: '52991591874', artifact: 'p121-current-native-control-20261228-opposite'}
+          - {run: '52989676842', artifact: 'p121-anchor-group64-999-together'}
+          - {run: '52989676842', artifact: 'p121-anchor-group64-20261228-together'}
+          - {run: '52980386263', artifact: 'p121-forward-cap-combined-cotravel-20261228-together'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: fixture-evidence
+      - name: Aggregate real native flying readiness samples without changing fixture
+        run: |
+          python3 recovery-r16/candidates/stage523-near-hole-audit/audit.py fixture-evidence | tee near-hole-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: near-hole-audit-${{ matrix.artifact }}
+          path: near-hole-audit.json
