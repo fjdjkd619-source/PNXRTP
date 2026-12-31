@@ -161,6 +161,7 @@ jobs:
           cp recovery-r16/candidates/stage378-offline-identity/NativeTerraOfflineSpawnProbe.java network-exp/
           cp recovery-r16/candidates/stage418-motion-profile/run.py network-exp/run.py
           cp recovery-r16/candidates/stage418-motion-profile/summarize.py network-exp/summarize.py
+          cp recovery-r16/candidates/stage418-motion-profile/StreamMotionProfile.java network-exp/StreamMotionProfile.java
           cp recovery-r16/candidates/stage384-combined-dual-inventory/R16NetworkReadinessProbe.java network-exp/
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
@@ -188,7 +189,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native clients with explicit pre-shutdown JFR dump
+      - name: Actual native clients with streaming JFR proof
         env:
           PNX_RAW_DIGEST: ${{ matrix.raw }}
           PNX_RAW_ROUTE: ${{ matrix.rawRoute }}
@@ -210,7 +211,18 @@ jobs:
           PNX_READBACK: ${{ matrix.readback }}
         run: |
           python3 -u network-exp/run.py
-          python3 -u network-exp/summarize.py
+      - name: Preserve raw JFR and phase bounds before parsing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-native-motion-recording-before-summary
+          path: |
+            network-exp/motion.jfr
+            network-exp/profile-bounds.json
+            network-exp/result.json
+          if-no-files-found: warn
+      - name: Stream JFR events with bounded memory
+        run: python3 -u network-exp/summarize.py
       - name: Enforce true dual identity, exact saved inventory, native recovery and strict motion
         if: always()
         run: |
