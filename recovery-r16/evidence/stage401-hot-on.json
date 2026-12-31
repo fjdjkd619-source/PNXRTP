@@ -1,0 +1,93 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 22.014,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 97.613,
+      "clientExit": 0,
+      "receivedCoords": 110,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 1.125,
+          "actualForwardBlocks": 99.994,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 85
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.792,
+          "actualForwardBlocks": 102.926,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 280
+        }
+      ],
+      "clientTail": [
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=87 after=106 seconds=24.000 x=211.719 z=0.000 corrections=280 endNanos=291254034491",
+        "LOCAL_RECEIVED_COORD 13 0 bytes=25678 atNanos=296753731111",
+        "LOCAL_RECEIVED_COORD 13 -1 bytes=26829 atNanos=298779814174",
+        "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=300222244581",
+        "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=300498976378",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 110"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.53,
+  "p95TickIntervalMs": 1177.15,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "cohortMode": "true",
+  "cohortWitness": 64,
+  "cohortMaxRoots": 11,
+  "directJoin20s": false,
+  "hotExactMode": "true",
+  "rleCursorSamples": [
+    [
+      1,
+      0,
+      "false"
+    ]
+  ],
+  "stablePairHits": 72352149,
+  "stableShadowMatches": 0,
+  "stableMemoHits": 76548437
+}

@@ -1,0 +1,256 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 18.546,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 108.799,
+      "clientExit": 0,
+      "receivedCoords": 103,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.958,
+          "actualForwardBlocks": 121.592,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 5,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 0
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 33.331,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 404
+        }
+      ],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD 11 1 bytes=29124 atNanos=283387456201",
+        "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2992681",
+        "LOCAL_RECEIVED_COORD 11 0 bytes=27855 atNanos=283596822355",
+        "LOCAL_RECEIVED_COORD 10 0 bytes=27953 atNanos=283871377705",
+        "LOCAL_RECEIVED_COORD 10 1 bytes=29042 atNanos=284015987671",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 103"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 16.29,
+  "p95TickIntervalMs": 1229.35,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "cohortMode": "true",
+  "cohortWitness": 64,
+  "cohortMaxRoots": 8,
+  "directJoin20s": false,
+  "shortAuditSamples": [
+    [
+      1,
+      37,
+      34,
+      3,
+      111,
+      91,
+      20
+    ],
+    [
+      8,
+      295,
+      267,
+      28,
+      111,
+      91,
+      20
+    ],
+    [
+      16,
+      608,
+      558,
+      50,
+      111,
+      91,
+      20
+    ],
+    [
+      24,
+      910,
+      833,
+      77,
+      111,
+      91,
+      20
+    ],
+    [
+      32,
+      1216,
+      1109,
+      107,
+      111,
+      91,
+      20
+    ],
+    [
+      40,
+      1518,
+      1389,
+      129,
+      111,
+      91,
+      20
+    ],
+    [
+      48,
+      1814,
+      1672,
+      142,
+      111,
+      91,
+      20
+    ],
+    [
+      56,
+      2125,
+      1974,
+      151,
+      111,
+      91,
+      20
+    ],
+    [
+      64,
+      2437,
+      2282,
+      155,
+      111,
+      91,
+      20
+    ],
+    [
+      72,
+      2731,
+      2576,
+      155,
+      111,
+      91,
+      20
+    ],
+    [
+      80,
+      3034,
+      2876,
+      158,
+      111,
+      91,
+      20
+    ],
+    [
+      88,
+      3330,
+      3157,
+      173,
+      111,
+      91,
+      20
+    ],
+    [
+      96,
+      3636,
+      3442,
+      194,
+      111,
+      91,
+      20
+    ],
+    [
+      104,
+      3943,
+      3724,
+      219,
+      111,
+      91,
+      20
+    ],
+    [
+      112,
+      4256,
+      4022,
+      234,
+      111,
+      91,
+      20
+    ],
+    [
+      120,
+      4564,
+      4328,
+      236,
+      111,
+      91,
+      20
+    ],
+    [
+      128,
+      4873,
+      4634,
+      239,
+      111,
+      91,
+      20
+    ]
+  ],
+  "shortAuditWrites": [
+    [
+      1,
+      0
+    ],
+    [
+      8192,
+      0
+    ],
+    [
+      16384,
+      0
+    ],
+    [
+      24576,
+      0
+    ]
+  ],
+  "shortAuditContradictions": 0
+}
