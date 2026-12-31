@@ -1,0 +1,42 @@
+{
+  "run": 52879807744,
+  "shadow": {
+    "job": 163705474473,
+    "verdict": "PASS exact original biome identity sets",
+    "rate": [
+      0.375,
+      0
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "tps": 16.47,
+    "total": 318.64,
+    "warm": 3
+  },
+  "memo": {
+    "job": 163705474994,
+    "verdict": "RED",
+    "rate": [
+      1.333,
+      0.292
+    ],
+    "actualBlocks": [
+      96.26,
+      26.132
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "tps": 17.69,
+    "total": 319.9,
+    "warm": 8
+  },
+  "note": "Functional clean native and exact sample identity shadow, no standalone performance promotion."
+}
