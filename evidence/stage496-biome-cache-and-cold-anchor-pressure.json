@@ -1,0 +1,258 @@
+{
+  "scope": "Pinned real hosted fixture, not Nexuz/mobile. Read-only diagnostic; no speed promotion.",
+  "seed999": {
+    "job": 164039008883,
+    "pair": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 107.272,
+          "R16FixtureB": 107.272
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 64.263,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 234
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.458,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 359
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 81.062,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 110
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.208,
+              "actualForwardBlocks": 41.598,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 405
+            }
+          ]
+        },
+        "tps": 17.73,
+        "p95": 1284.28,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 121.645,
+          "R16FixtureA": 223.704
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=20443072 retained=19394496"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "cacheRoot": [],
+        "cacheSamples": [],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=270336 borrowed=737897 fallback=647"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 102.697,
+          "R16FixtureB": 102.697
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.708,
+              "actualForwardBlocks": 80.262,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 178
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.333,
+              "actualForwardBlocks": 47.997,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 368
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.458,
+              "actualForwardBlocks": 81.062,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 175
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.25,
+              "actualForwardBlocks": 31.998,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 398
+            }
+          ]
+        },
+        "tps": 17.6,
+        "p95": 1563.84,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 84.454,
+          "R16FixtureB": 188.621
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19341684 retained=18293108"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "cacheRoot": [
+          "P121_BIOME_PIPELINE_CACHE max=64 chunkSize=16 resolution=4",
+          "P121_BIOME_PIPELINE_CACHE max=64 chunkSize=16 resolution=4"
+        ],
+        "cacheSamples": [
+          "P121_BIOME_CACHE_SAMPLE generated=544 max=64 size=64 added=10 removed=10 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=576 max=64 size=64 added=8 removed=8 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=608 max=64 size=64 added=15 removed=15 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=640 max=64 size=64 added=13 removed=13 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=672 max=64 size=64 added=17 removed=17 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=704 max=64 size=64 added=12 removed=12 prior=true slots=10404 chunkSize=16 resolution=4"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=282624 borrowed=781044 fallback=0"
+        ]
+      }
+    },
+    "arms": [
+      {
+        "seed": 999,
+        "combinedRecovery": true,
+        "strict": false,
+        "coldErrors": [],
+        "biomeCache": []
+      },
+      {
+        "seed": 999,
+        "combinedRecovery": true,
+        "strict": false,
+        "coldErrors": [],
+        "biomeCache": [
+          "P121_BIOME_CACHE_SAMPLE generated=1 max=64 size=0 added=0 removed=0 prior=false slots=-1 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=2 max=64 size=6 added=6 removed=0 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=3 max=64 size=11 added=5 removed=0 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=4 max=64 size=11 added=0 removed=0 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=32 max=64 size=64 added=60 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=64 max=64 size=64 added=33 removed=33 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=96 max=64 size=64 added=23 removed=23 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=128 max=64 size=64 added=7 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=160 max=64 size=64 added=5 removed=5 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=192 max=64 size=64 added=4 removed=4 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=224 max=64 size=64 added=6 removed=6 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=256 max=64 size=64 added=9 removed=9 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=288 max=64 size=64 added=5 removed=5 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=320 max=64 size=64 added=8 removed=8 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=352 max=64 size=64 added=6 removed=6 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=384 max=64 size=64 added=12 removed=12 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=416 max=64 size=64 added=7 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=448 max=64 size=64 added=7 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=480 max=64 size=64 added=4 removed=4 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=512 max=64 size=64 added=7 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=1 max=64 size=0 added=0 removed=0 prior=false slots=-1 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=2 max=64 size=0 added=0 removed=0 prior=true slots=-1 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=3 max=64 size=12 added=12 removed=0 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=4 max=64 size=13 added=1 removed=0 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=32 max=64 size=64 added=59 removed=8 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=64 max=64 size=64 added=20 removed=20 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=96 max=64 size=64 added=23 removed=23 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=128 max=64 size=64 added=7 removed=7 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=160 max=64 size=64 added=6 removed=6 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=192 max=64 size=64 added=11 removed=11 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=224 max=64 size=64 added=12 removed=12 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=256 max=64 size=64 added=9 removed=9 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=288 max=64 size=64 added=18 removed=18 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=320 max=64 size=64 added=13 removed=13 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=352 max=64 size=64 added=14 removed=14 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=384 max=64 size=64 added=20 removed=20 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=416 max=64 size=64 added=18 removed=18 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=448 max=64 size=64 added=26 removed=26 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=480 max=64 size=64 added=16 removed=16 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=512 max=64 size=64 added=10 removed=10 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=544 max=64 size=64 added=10 removed=10 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=576 max=64 size=64 added=8 removed=8 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=608 max=64 size=64 added=15 removed=15 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=640 max=64 size=64 added=13 removed=13 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=672 max=64 size=64 added=17 removed=17 prior=true slots=10404 chunkSize=16 resolution=4",
+          "P121_BIOME_CACHE_SAMPLE generated=704 max=64 size=64 added=12 removed=12 prior=true slots=10404 chunkSize=16 resolution=4"
+        ]
+      }
+    ]
+  },
+  "seed20261228": {
+    "job": 164039009259,
+    "artifact": 18337137562,
+    "gate": "RED cold native generation error",
+    "diagnosis": "Full cold-server.log: diagnostic anchor placement buffer retainedWeight serializes to counter under fixed 2 MiB temporary reserve; actual typed denial requested2097152 available2031291 (first sample2031779), after COMPOSITE_RUNTIME_ROLL epoch11 seal213341 and optional thin lease refused. No report of persistence mismatch; not a cache correctness finding. Exact Stage503 candidate removes temporary encoding/clone allocation by size-only proof while keeping actual retained and write admissions.",
+    "stack": [
+      "JournalHeapBudget.reserve",
+      "DiagnosticAnchorPlacementBuffer.retainedWeight:67",
+      "DiagnosticAnchorPlacementBuffer.stage:54",
+      "CrossChunkDependencyScheduler.PlacementTicket.stageDiagnostic",
+      "PnxPlacementCommitter.stageDiagnostic",
+      "PNXServerWorld.commit",
+      "TerraGenerator.PopulateStage"
+    ]
+  }
+}
