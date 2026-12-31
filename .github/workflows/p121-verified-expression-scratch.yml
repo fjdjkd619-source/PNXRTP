@@ -114,13 +114,13 @@ jobs:
           python3 "$P/stage422-native-ascii-validation/transform.py"
           cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/crosschunk/journal/"
           python3 "$P/stage423-control-sample-scratch/transform.py"
-          Z="$P/stage429-expression-scratch"
+          EXPR="$P/stage429-expression-scratch"
           ADDON=$(find ready/plugins/PNX-Terra/addons -name 'Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar')
           test -n "$ADDON"
           EROSION_CP="ready/powernukkitx.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A"
           mkdir -p build-candidate/erosion build-candidate/expression-tests
-          javac --release 21 -proc:none -cp "$EROSION_CP" -d build-candidate/erosion "$Z/ExpressionArgumentProof.java" "$Z/ExpressionScratch.java"
-          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$Z/InjectExpressionScratch.java"
+          javac --release 21 -proc:none -cp "$EROSION_CP" -d build-candidate/erosion "$EXPR/ExpressionArgumentProof.java" "$EXPR/ExpressionScratch.java"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$EXPR/InjectExpressionScratch.java"
           java -cp "build-candidate/transform:$EROSION_CP" InjectExpressionScratch "$ADDON" build-candidate/erosion
           python3 - "$ADDON" <<'PYGRID'
           from pathlib import Path
@@ -139,7 +139,7 @@ jobs:
               for n,v in changes.items():new.writestr(n,v,compress_type=zipfile.ZIP_DEFLATED)
           PYGRID
           sha256sum build-candidate/erosion-addon.jar | tee build-candidate/erosion-addon.sha256
-          javac --release 21 -proc:none -cp "build-candidate/erosion-addon.jar:$EROSION_CP" -d build-candidate/expression-tests "$Z/ExpressionScratchContracts.java"
+          javac --release 21 -proc:none -cp "build-candidate/erosion-addon.jar:$EROSION_CP" -d build-candidate/expression-tests "$EXPR/ExpressionScratchContracts.java"
           java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -cp "build-candidate/expression-tests:build-candidate/erosion-addon.jar:$EROSION_CP" com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratchContracts
           python3 - "$ADDON" "$S/crosschunk/bounds/P121ReachCertificate.java" <<'PYPROOF'
           from pathlib import Path
@@ -273,7 +273,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual dual native verified expression scratch compare
+      - name: Actual dual native verified expression scratch compare (overlay path fix)
         env:
           PNX_SPARSE_FAST: ${{ matrix.sparse }}
           PNX_SEED: ${{ matrix.seed }}
