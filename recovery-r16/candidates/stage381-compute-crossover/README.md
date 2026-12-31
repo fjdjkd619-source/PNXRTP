@@ -1,0 +1,1 @@
+Controlled two and three native ComputeThreadPool workers within same three CPU affinity, same heap, exact Stage372 native multi-debt + Stage366 one-pass, seed999. Same runner fresh identical payload per arm, both orders across two runners to reduce hosted noise. Explicit actual budget witness, strict motion gates unchanged, prewarm measured separately. No production deployment.

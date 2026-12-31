@@ -1,0 +1,78 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 23.518,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 108.628,
+      "clientExit": 0,
+      "receivedCoords": 104,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 1.083,
+          "actualForwardBlocks": 115.726,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 2,
+          "window6sCount": 20,
+          "corrections": 22
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 55.196,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 336
+        }
+      ],
+      "clientTail": [
+        "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2975690",
+        "LOCAL_RECEIVED_COORD 12 0 bytes=26722 atNanos=469893277310",
+        "LOCAL_RECEIVED_COORD 11 -1 bytes=24144 atNanos=474868866602",
+        "LOCAL_RECEIVED_COORD 12 -1 bytes=27893 atNanos=475193895386",
+        "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=475705239759",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 104"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.63,
+  "p95TickIntervalMs": 1261.58,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false
+}
