@@ -1,0 +1,78 @@
+{
+  "note": "Hosted loopback fixtures, not Nexuz. Shadow correctness passed; neither candidate meets performance or movement gate. Keep baseline, investigate further before promotion.",
+  "stage303": {
+    "run": 52865667854,
+    "baseline": {
+      "job": 163658127507,
+      "totalToSpawn": 272.41,
+      "warmSpawn": 5.5,
+      "anchors": 534,
+      "durable": 132,
+      "slowRate": 1.208,
+      "slowDistance": 96.26,
+      "fastRate": 0.5,
+      "fastDistance": 63.996,
+      "minNear": [
+        3,
+        1
+      ]
+    },
+    "memo": {
+      "job": 163658127886,
+      "totalToSpawn": 326.29,
+      "warmSpawn": 17.04,
+      "anchors": 440,
+      "durable": 122,
+      "slowRate": 1.25,
+      "slowDistance": 80.262,
+      "fastRate": 0.458,
+      "fastDistance": 15.999,
+      "minNear": [
+        2,
+        2
+      ],
+      "hitWitness": true
+    },
+    "shadow": {
+      "job": 163658127955,
+      "verified": true,
+      "totalToSpawn": 305.46,
+      "warmSpawn": 14.02,
+      "slowRate": 0.667,
+      "fastRate": 0.167,
+      "slowDistance": 96.26,
+      "fastDistance": 0
+    }
+  },
+  "stage304": {
+    "run": 52865779897,
+    "memo": {
+      "job": 163658506333,
+      "totalToSpawn": 323.62,
+      "warmSpawn": 3,
+      "anchors": 335,
+      "durable": 108,
+      "slowRate": 0.333,
+      "slowDistance": 96.26,
+      "fastRate": 0,
+      "fastDistance": 0,
+      "hitWitness": true
+    },
+    "shadow": {
+      "job": 163658506754,
+      "verified": true,
+      "totalToSpawn": 315.61,
+      "warmSpawn": 7.51,
+      "anchors": 413,
+      "durable": 109,
+      "slowRate": 0.333,
+      "slowDistance": 89.594,
+      "fastRate": 0.083,
+      "fastDistance": 6.666,
+      "hitWitness": true,
+      "shadowWitness": true,
+      "exampleCellsPerChunk": 196608
+    }
+  },
+  "decision": "Do not include either in release. Need real movement both phases, delivery >=1/s and near coverage."
+}
