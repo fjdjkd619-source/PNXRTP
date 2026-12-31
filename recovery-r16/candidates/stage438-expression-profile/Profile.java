@@ -8,15 +8,14 @@ class Profile {
  static String method(RecordedFrame f){var m=f.getMethod();return m==null?"unknown":m.getType().getName()+"."+m.getName();}
  static String thread(RecordedEvent e){
   RecordedThread t=e.hasField("sampledThread")?e.getThread("sampledThread"):e.getThread();
-  return t==null?"unknown":t.getJavaName();
+  return t==null||t.getJavaName()==null?"unknown":t.getJavaName();
  }
  static void inc(Map<String,Long> m,String k,long n){m.merge(k,n,Long::sum);}
  public static void main(String[] args)throws Exception{
   long join=Long.parseLong(args[1]),motion=Long.parseLong(args[2]),end=Long.parseLong(args[3]);var total=new TreeMap<String,Long>();var data=new TreeMap<String,Map<String,Long>>();long read=0;
   try(var f=new RecordingFile(Path.of(args[0]))){while(f.hasMoreEvents()){
    var e=f.readEvent();read++;long at=ns(e.getStartTime());if(at<join||at>=end)continue;
-   String name=e.getEventType().getName(),phase=at<motion?"join":"motion",th=thread(e);
-   String group=th.contains("ComputeThreadPool")?"compute":th.equals("main")?"main":"other";
+   String name=e.getEventType().getName(),phase=at<motion?"join":"motion";
    long n;String kind;
    switch(name){
     case "jdk.ObjectAllocationSample" -> {kind="alloc_estimated_bytes";n=e.getLong("weight");}
@@ -25,6 +24,7 @@ class Profile {
     case "jdk.JavaMonitorEnter" -> {kind="monitor_ns";n=e.getDuration().toNanos();}
     default -> {continue;}
    }
+   String th=thread(e);String group=th.contains("ComputeThreadPool")?"compute":th.equals("main")?"main":"other";
    String key=phase+"/"+group+"/"+kind;inc(total,key,n);
    var m=data.computeIfAbsent(key,k->new HashMap<>());var st=e.getStackTrace();if(st==null||st.getFrames().isEmpty()){inc(m,"top: unknown",n);continue;}
    var frames=st.getFrames();inc(m,"top: "+method(frames.get(0)),n);

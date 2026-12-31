@@ -354,3 +354,5 @@ jobs:
             build-candidate/production-candidate.sha256
             build-candidate/plugin-candidate.sha256
           if-no-files-found: warn
+
+# Explicitly dump native fresh recording before server stop/halt.
