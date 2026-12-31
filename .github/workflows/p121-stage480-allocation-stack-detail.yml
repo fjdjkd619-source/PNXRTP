@@ -1,0 +1,33 @@
+name: P121 current JFR allocation stack detail
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage480-allocation-stack-detail.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52971366015
+          name: p121-combined-historical-profile-999
+          path: evidence
+      - name: Bounded detail for actual motion allocation hot stacks
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          for p in sorted(Path('evidence').rglob('fresh-motion.jfr')):
+            b=json.loads((p.parent/'profile-bounds.json').read_text())
+            print('HOT_ARM',p.parent,flush=True)
+            subprocess.run(['java','-Xmx256m','recovery-r16/candidates/stage480-allocation-stack-detail/HotAllocationDetail.java',str(p),str(b['motion']),str(b['end'])],check=True)
+          PY
