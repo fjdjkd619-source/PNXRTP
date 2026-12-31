@@ -1,0 +1,9 @@
+Stage454 actual isolated native WAL pressure; run52960289333/job163971215879, source c82510619487f969b3d990f2b3384db01ec8db05. No terrain or Nexuz.
+2026-12-31T11:57:30.6087352Z COMPOSITE_RUNTIME_OPEN epoch=0 sealed=0 total=0 mountMs=19.996
+2026-12-31T11:57:30.9459184Z P121_ACTUAL_PRESSURE available=1061158912 requested=1111490560 other=649897083
+2026-12-31T11:57:30.9565379Z P121_ROLL_HEAP_TRIM old=67108864 new=1105496 retained=56920
+2026-12-31T11:57:31.0107722Z P121_FULL_TAIL_SEAL shards=19 metadata=2102 locator=5888
+2026-12-31T11:57:31.0292598Z COMPOSITE_RUNTIME_ROLL epoch=1 sealed=35 tailBytes=6619 ms=72.132
+2026-12-31T11:57:31.1634079Z COMPOSITE_RUNTIME_OPEN epoch=1 sealed=35 total=35 mountMs=5.206
+2026-12-31T11:57:31.2256057Z P121_ROLL_PRESSURE_NATIVE_PASS seq=35 digest=ab58adc3381825f3bfcaf3646a7f6b66980383d58cefb7266d1e9e456b3e338f
+Native roll and exact same sequence/digest cold pass. Actual competing independent reservation; no quota or heap limit relaxed.
