@@ -1,0 +1,12 @@
+Stage457 actual isolated native WAL under competing independently admitted pressure; run52961211889/job163974239762, source742ecc5d0b51849e916b75d1278332c9cbf21c80. No terrain or Nexuz.
+2026-12-31T12:04:14.6070277Z COMPOSITE_RUNTIME_OPEN epoch=0 sealed=0 total=0 mountMs=20.710
+2026-12-31T12:04:19.9296743Z P121_SOFT_PRESSURE available=943718400 requested=1111490560 other=762014187 tail=1052231
+2026-12-31T12:04:19.9402639Z P121_ROLL_HEAP_TRIM old=67108864 new=8352076 retained=7303500
+2026-12-31T12:04:20.5595920Z P121_ROLL_HEAP_SPILL
+2026-12-31T12:04:20.5670828Z P121_ROLL_HEAP_DEFER n=1 tail=1052231 seq=5563
+2026-12-31T12:04:20.6046361Z P121_SOFT_DEFER_DURABLE seq=5565 tail=1052421
+2026-12-31T12:04:21.4317763Z COMPOSITE_RUNTIME_ROLL epoch=1 sealed=5565 tailBytes=1052421 ms=476.178
+2026-12-31T12:04:27.5217004Z COMPOSITE_RUNTIME_ROLL epoch=2 sealed=5600 tailBytes=6619 ms=38.031
+2026-12-31T12:04:27.5407317Z COMPOSITE_RUNTIME_OPEN epoch=2 sealed=5600 total=5600 mountMs=4.111
+2026-12-31T12:04:33.2167525Z P121_SOFT_ROLL_NATIVE_PASS count=160 seq=5600 digest=76cccf67333c7d8a48097328c55cbf6257483082181b35d3c242453a1938d93f
+Soft-roll trim and exact disk spill did not relax admission; original WAL completion+applied ACK durably advanced from5563 to5565 while optional roll deferred, then native roll proceeded after competing lease release; final160 anchors, seq5600, cold exact digest. Hard limits unchanged.
