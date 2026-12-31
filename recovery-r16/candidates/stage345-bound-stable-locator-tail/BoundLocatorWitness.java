@@ -11,7 +11,7 @@ public final class BoundLocatorWitness {
  interface IO{void run()throws IOException;}
  static void refuse(IO f)throws IOException{try{f.run();throw new AssertionError("expected rejection");}catch(IOException e){System.out.println("REFUSED "+e.getMessage());}}
  static PlacementRecord record(int n,UUID override){
-  int x,z;if(n<2500){x=(n%32-16)*16;z=((n/32)%8-4)*16;}else if(n==3002){x=1600;z=1600;}else{x=15;z=0;}
+  int x,z;if(n<2500){x=(n%32-16)*16;z=((n/32)%8-4)*16;}else if(n==3001||n==3004){x=1615;z=1600;}else if(n==3002){x=1632;z=1600;}else if(n==3003){x=1664;z=1600;}else{x=1696;z=1600;}
   var a=ChunkPos.fromBlock(x,z);var k=new PlacementKey(W,20261231L,a,"fixture_feature","bound_locator",x,66,z,0,n);
   byte[] v=new byte[512];new SplittableRandom(n).nextBytes(v);
   var writes=List.of(new BlockWrite(x,66,z,0,v),new BlockWrite(x+1,67,z,0,v));
@@ -98,7 +98,7 @@ public final class BoundLocatorWitness {
    must(j.appendPlacementGroupForTest(grouped).equals(inserted),"bound group idempotence");
    for(var p:grouped){targets.addAll(p.targetChunks());j.appendAnchorCompleted(W,p.key().anchor());}
    var separate=record(3002,null);j.appendAnchorStarted(W,separate.key().anchor());j.appendPlacement(separate);j.appendAnchorCompleted(W,separate.key().anchor());targets.addAll(separate.targetChunks());
-   var acks=new TreeMap<ChunkPos,String>();for(var t:targets)acks.put(t,j.placementDigestFor(t));
+   var acks=new TreeMap<ChunkPos,String>();for(var p:grouped)for(var t:p.targetChunks())acks.put(t,j.placementDigestFor(t));for(var t:separate.targetChunks())acks.put(t,j.placementDigestFor(t));
    j.appendSettledGroupApplied(W,acks);
    long now=Files.size(tail);refuse(()->j.appendPlacement(record(4001,grouped.getFirst().entitySpawns().getFirst().stableUuid())));must(Files.size(tail)==now,"tail actor owner rejected before WAL");
    refuse(()->j.compact());last=j.lastSequence();
