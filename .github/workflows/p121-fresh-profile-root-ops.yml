@@ -1,0 +1,48 @@
+name: P121 inspect exact existing same-host full-memory fresh JFR operations
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-fresh-profile-root-ops.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-memory-admission-profile-pair
+          run-id: 52959096312
+          github-token: ${{ github.token }}
+          path: analysis
+      - name: Fresh phase only, preserve cold failure explicitly
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,subprocess
+          a=Path('analysis')
+          for mode in ('off','on'):
+            matches=[p for p in a.rglob('fresh-motion.jfr') if p.parent.name==mode]
+            assert len(matches)==1,(mode,matches)
+            root=matches[0].parent
+            b=json.loads(root.joinpath('profile-bounds.json').read_text());assert b['join']<b['motion']<b['end']
+            r=json.loads(root.joinpath('result.json').read_text())
+            print('ROOT_PROFILE_MODE',mode,'fresh',r['functionalPass'],'cold',r['combinedRecoveryAcceptance'],'strict',r['strictMotionGate'],flush=True)
+            with Path('root-profile-'+mode+'.txt').open('w') as f:
+              subprocess.run(['java','-Xmx256m','recovery-r16/candidates/stage463-fresh-profile-root-ops/RootOpsProfile.java',str(matches[0]),str(b['join']),str(b['motion']),str(b['end'])],check=True,stdout=f)
+            print(Path('root-profile-'+mode+'.txt').read_text(),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-fresh-profile-root-ops
+          path: root-profile-*.txt

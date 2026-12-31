@@ -1,0 +1,737 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 18.512,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ],
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 107.255,
+      "clientExit": 0,
+      "receivedCoords": 82,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 80.262,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 156
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.292,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 260
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_RECEIVED_COORD 8 0 bytes=30524 atNanos=311740758994",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 82"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 107.255,
+      "clientExit": 0,
+      "receivedCoords": 80,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 81.062,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 154
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 47.197,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 257
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=-145.324 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=-145.324 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=-145.324 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_RECEIVED_COORD -9 0 bytes=25483 atNanos=308759302102",
+        "LOCAL_RECEIVED_COORD -10 0 bytes=26793 atNanos=314571939845",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 80"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.5,
+  "p95TickIntervalMs": 1599.9,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+  },
+  "firstInventory": {
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ],
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      24751,
+      8393856,
+      731.797
+    ],
+    [
+      2,
+      47713,
+      8395655,
+      986.143
+    ],
+    [
+      3,
+      65881,
+      8390859,
+      1065.433
+    ],
+    [
+      4,
+      86797,
+      8402550,
+      1120.069
+    ],
+    [
+      5,
+      88194,
+      639043,
+      1252.062
+    ]
+  ],
+  "rawDirectSections": 525,
+  "retiredRoots": 10,
+  "multiDebtWitness": 64,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 18.014,
+    "spawns": {
+      "R16FixtureB": 109.229,
+      "R16FixtureA": 224.263
+    },
+    "identityRows": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "nameIndex": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        5,
+        88194,
+        88194,
+        58.659
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "3980364",
+      "17848532",
+      "21828896",
+      "true"
+    ],
+    [
+      "4766283",
+      "21466044",
+      "26232327",
+      "true"
+    ],
+    [
+      "5477974",
+      "24526284",
+      "30004258",
+      "true"
+    ],
+    [
+      "5818022",
+      "26110196",
+      "31928218",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 64,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      282.041
+    ],
+    [
+      2,
+      311.454
+    ],
+    [
+      3,
+      293.196
+    ],
+    [
+      4,
+      314.502
+    ],
+    [
+      5,
+      64.057
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "896223",
+      "4110504",
+      "5006727",
+      "true"
+    ],
+    [
+      "1726621",
+      "7842072",
+      "9568693",
+      "true"
+    ],
+    [
+      "2418523",
+      "10779476",
+      "13197999",
+      "true"
+    ],
+    [
+      "3171033",
+      "14180344",
+      "17351377",
+      "true"
+    ],
+    [
+      "3219965",
+      "14407812",
+      "17627777",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 544,
+      "complex": 1,
+      "writes": 885
+    },
+    {
+      "calls": 2,
+      "blockOnly": 1088,
+      "complex": 2,
+      "writes": 1770
+    },
+    {
+      "calls": 3,
+      "blockOnly": 1268,
+      "complex": 3,
+      "writes": 2571
+    },
+    {
+      "calls": 4,
+      "blockOnly": 1448,
+      "complex": 4,
+      "writes": 3372
+    },
+    {
+      "calls": 5,
+      "blockOnly": 1554,
+      "complex": 5,
+      "writes": 4166
+    },
+    {
+      "calls": 6,
+      "blockOnly": 1660,
+      "complex": 6,
+      "writes": 4960
+    },
+    {
+      "calls": 7,
+      "blockOnly": 1911,
+      "complex": 7,
+      "writes": 5540
+    },
+    {
+      "calls": 8,
+      "blockOnly": 2162,
+      "complex": 8,
+      "writes": 6120
+    },
+    {
+      "calls": 64,
+      "blockOnly": 9634,
+      "complex": 40,
+      "writes": 43010
+    },
+    {
+      "calls": 128,
+      "blockOnly": 31512,
+      "complex": 88,
+      "writes": 100978
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 128.633,
+      "nativeMs": 27.447,
+      "ackMs": 76.814
+    },
+    {
+      "n": 2,
+      "preMs": 33.889,
+      "nativeMs": 20.07,
+      "ackMs": 32.997
+    },
+    {
+      "n": 3,
+      "preMs": 20.858,
+      "nativeMs": 7.321,
+      "ackMs": 21.363
+    },
+    {
+      "n": 4,
+      "preMs": 158.475,
+      "nativeMs": 10.182,
+      "ackMs": 155.533
+    },
+    {
+      "n": 5,
+      "preMs": 233.176,
+      "nativeMs": 4.67,
+      "ackMs": 109.631
+    },
+    {
+      "n": 6,
+      "preMs": 106.256,
+      "nativeMs": 71.145,
+      "ackMs": 283.487
+    },
+    {
+      "n": 7,
+      "preMs": 158.079,
+      "nativeMs": 73.351,
+      "ackMs": 160.43
+    },
+    {
+      "n": 8,
+      "preMs": 152.144,
+      "nativeMs": 76.981,
+      "ackMs": 197.704
+    },
+    {
+      "n": 9,
+      "preMs": 52.129,
+      "nativeMs": 69.057,
+      "ackMs": 70.602
+    },
+    {
+      "n": 10,
+      "preMs": 211.99,
+      "nativeMs": 69.599,
+      "ackMs": 189.783
+    },
+    {
+      "n": 11,
+      "preMs": 499.963,
+      "nativeMs": 7.274,
+      "ackMs": 480.201
+    },
+    {
+      "n": 12,
+      "preMs": 180.718,
+      "nativeMs": 7.298,
+      "ackMs": 169.216
+    },
+    {
+      "n": 13,
+      "preMs": 172.864,
+      "nativeMs": 3.312,
+      "ackMs": 169.444
+    },
+    {
+      "n": 14,
+      "preMs": 182.694,
+      "nativeMs": 74.249,
+      "ackMs": 189.683
+    },
+    {
+      "n": 15,
+      "preMs": 48.895,
+      "nativeMs": 44.017,
+      "ackMs": 49.052
+    },
+    {
+      "n": 16,
+      "preMs": 105.119,
+      "nativeMs": 72.822,
+      "ackMs": 84.564
+    },
+    {
+      "n": 32,
+      "preMs": 28.788,
+      "nativeMs": 1.656,
+      "ackMs": 237.708
+    },
+    {
+      "n": 64,
+      "preMs": 449.939,
+      "nativeMs": 2.828,
+      "ackMs": 381.546
+    }
+  ],
+  "fastSparseMode": "false",
+  "fastSparseWitness": [],
+  "seed": 999,
+  "leafFence": true,
+  "leafBoundaryWitness": [
+    "P121_LEAF_BOUNDARY_DEFER n=1 source=160,20,-48 target=159,20,-47 id=minecraft:azalea_leaves_flowered"
+  ],
+  "asciiShadows": [],
+  "coldGenerationErrors": [],
+  "expressionMarkerClasses": [],
+  "memDirectPut": [
+    "P121_MEM_DIRECT_PUT n=1 weight=960",
+    "P121_MEM_DIRECT_PUT n=2 weight=1920",
+    "P121_MEM_DIRECT_PUT n=3 weight=3056",
+    "P121_MEM_DIRECT_PUT n=4 weight=3972",
+    "P121_MEM_DIRECT_PUT n=5 weight=5108",
+    "P121_MEM_DIRECT_PUT n=6 weight=6244",
+    "P121_MEM_DIRECT_PUT n=7 weight=7380",
+    "P121_MEM_DIRECT_PUT n=8 weight=8516",
+    "P121_MEM_DIRECT_PUT n=4096 weight=3213452",
+    "P121_MEM_DIRECT_PUT n=8192 weight=5846460",
+    "P121_MEM_DIRECT_PUT n=12288 weight=8117720",
+    "P121_MEM_DIRECT_PUT n=16384 weight=10246168",
+    "P121_MEM_DIRECT_PUT n=20480 weight=12280224",
+    "P121_MEM_DIRECT_PUT n=24576 weight=14249448",
+    "P121_MEM_DIRECT_PUT n=28672 weight=16188844",
+    "P121_MEM_DIRECT_PUT n=32768 weight=18122132",
+    "P121_MEM_DIRECT_PUT n=36864 weight=20048272",
+    "P121_MEM_DIRECT_PUT n=1 weight=1216",
+    "P121_MEM_DIRECT_PUT n=2 weight=2176",
+    "P121_MEM_DIRECT_PUT n=3 weight=3136",
+    "P121_MEM_DIRECT_PUT n=4 weight=4272",
+    "P121_MEM_DIRECT_PUT n=5 weight=5200",
+    "P121_MEM_DIRECT_PUT n=6 weight=6248",
+    "P121_MEM_DIRECT_PUT n=7 weight=7176",
+    "P121_MEM_DIRECT_PUT n=8 weight=8104",
+    "P121_MEM_DIRECT_PUT n=4096 weight=3293016",
+    "P121_MEM_DIRECT_PUT n=8192 weight=5966180",
+    "P121_MEM_DIRECT_PUT n=12288 weight=8336076",
+    "P121_MEM_DIRECT_PUT n=16384 weight=10513416",
+    "P121_MEM_DIRECT_PUT n=20480 weight=12554248",
+    "P121_MEM_DIRECT_PUT n=24576 weight=14560836",
+    "P121_MEM_DIRECT_PUT n=28672 weight=16596004"
+  ],
+  "memDirectPreflight": [
+    "P121_MEM_DIRECT_PREFLIGHT n=1 count=1 input=60",
+    "P121_MEM_DIRECT_PREFLIGHT n=2 count=1 input=60",
+    "P121_MEM_DIRECT_PREFLIGHT n=3 count=96 input=8288",
+    "P121_MEM_DIRECT_PREFLIGHT n=4 count=96 input=8256",
+    "P121_MEM_DIRECT_PREFLIGHT n=5 count=96 input=9984",
+    "P121_MEM_DIRECT_PREFLIGHT n=6 count=96 input=11104",
+    "P121_MEM_DIRECT_PREFLIGHT n=7 count=96 input=12480",
+    "P121_MEM_DIRECT_PREFLIGHT n=8 count=102 input=12972",
+    "P121_MEM_DIRECT_PREFLIGHT n=1 count=1 input=124",
+    "P121_MEM_DIRECT_PREFLIGHT n=2 count=1 input=60",
+    "P121_MEM_DIRECT_PREFLIGHT n=3 count=1 input=60",
+    "P121_MEM_DIRECT_PREFLIGHT n=4 count=114 input=10038",
+    "P121_MEM_DIRECT_PREFLIGHT n=5 count=106 input=9910",
+    "P121_MEM_DIRECT_PREFLIGHT n=6 count=110 input=12138",
+    "P121_MEM_DIRECT_PREFLIGHT n=7 count=116 input=14644",
+    "P121_MEM_DIRECT_PREFLIGHT n=8 count=42 input=5476"
+  ],
+  "aggregateIndexWitness": [
+    "P121_AGG_PREFLIGHT n=1 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=3 mutations=96 parents=27 growth=5646 peak=5745 fallback=0",
+    "P121_AGG_PREFLIGHT n=4 mutations=96 parents=25 growth=5717 peak=5884 fallback=0",
+    "P121_AGG_PREFLIGHT n=5 mutations=96 parents=26 growth=5009 peak=5110 fallback=0",
+    "P121_AGG_PREFLIGHT n=6 mutations=96 parents=20 growth=4972 peak=5267 fallback=0",
+    "P121_AGG_PREFLIGHT n=7 mutations=96 parents=27 growth=4972 peak=5265 fallback=0",
+    "P121_AGG_PREFLIGHT n=8 mutations=102 parents=27 growth=5347 peak=5578 fallback=0",
+    "P121_AGG_PREFLIGHT n=128 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=256 mutations=102 parents=27 growth=4725 peak=5388 fallback=0",
+    "P121_AGG_PREFLIGHT n=384 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=512 mutations=96 parents=25 growth=4392 peak=7906 fallback=0",
+    "P121_AGG_PREFLIGHT n=640 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=768 mutations=106 parents=27 growth=4668 peak=5709 fallback=0",
+    "P121_AGG_PREFLIGHT n=896 mutations=102 parents=26 growth=4666 peak=5486 fallback=0",
+    "P121_AGG_PREFLIGHT n=1024 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=1152 mutations=96 parents=24 growth=5241 peak=5342 fallback=0",
+    "P121_AGG_PREFLIGHT n=1280 mutations=96 parents=22 growth=4432 peak=5220 fallback=0",
+    "P121_AGG_PREFLIGHT n=1408 mutations=96 parents=25 growth=4352 peak=4905 fallback=0",
+    "P121_AGG_PREFLIGHT n=1536 mutations=96 parents=26 growth=4392 peak=4902 fallback=0",
+    "P121_AGG_PREFLIGHT n=1664 mutations=1 parents=1 growth=144 peak=288 fallback=0",
+    "P121_AGG_PREFLIGHT n=1792 mutations=48 parents=20 growth=2216 peak=5709 fallback=0",
+    "P121_AGG_PREFLIGHT n=1920 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2048 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2176 mutations=96 parents=22 growth=4612 peak=5034 fallback=0",
+    "P121_AGG_PREFLIGHT n=2304 mutations=120 parents=33 growth=5288 peak=5900 fallback=0",
+    "P121_AGG_PREFLIGHT n=2432 mutations=96 parents=26 growth=4392 peak=4796 fallback=0",
+    "P121_AGG_PREFLIGHT n=2560 mutations=114 parents=30 growth=5420 peak=5720 fallback=0",
+    "P121_AGG_PREFLIGHT n=2688 mutations=60 parents=22 growth=2740 peak=4149 fallback=0",
+    "P121_AGG_PREFLIGHT n=2816 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2944 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=3072 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=3200 mutations=96 parents=25 growth=4472 peak=4832 fallback=0",
+    "P121_AGG_PREFLIGHT n=3328 mutations=96 parents=24 growth=4392 peak=4974 fallback=0",
+    "P121_AGG_PREFLIGHT n=3456 mutations=106 parents=27 growth=4532 peak=5178 fallback=0",
+    "P121_AGG_PREFLIGHT n=3584 mutations=96 parents=24 growth=4352 peak=5223 fallback=0",
+    "P121_AGG_PREFLIGHT n=3712 mutations=102 parents=28 growth=9634 peak=11490 fallback=0",
+    "P121_AGG_PREFLIGHT n=1 mutations=1 parents=1 growth=144 peak=288 fallback=0",
+    "P121_AGG_PREFLIGHT n=2 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=3 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=4 mutations=114 parents=32 growth=6840 peak=6976 fallback=0",
+    "P121_AGG_PREFLIGHT n=5 mutations=106 parents=29 growth=6273 peak=6376 fallback=0",
+    "P121_AGG_PREFLIGHT n=6 mutations=110 parents=31 growth=5646 peak=5748 fallback=0",
+    "P121_AGG_PREFLIGHT n=7 mutations=116 parents=32 growth=6309 peak=6599 fallback=0",
+    "P121_AGG_PREFLIGHT n=8 mutations=42 parents=17 growth=2164 peak=2396 fallback=0",
+    "P121_AGG_PREFLIGHT n=128 mutations=96 parents=26 growth=4632 peak=4932 fallback=0",
+    "P121_AGG_PREFLIGHT n=256 mutations=96 parents=23 growth=4432 peak=4763 fallback=0",
+    "P121_AGG_PREFLIGHT n=384 mutations=24 parents=13 growth=1108 peak=1564 fallback=0",
+    "P121_AGG_PREFLIGHT n=512 mutations=96 parents=25 growth=4451 peak=5296 fallback=0",
+    "P121_AGG_PREFLIGHT n=640 mutations=96 parents=26 growth=4372 peak=5618 fallback=0",
+    "P121_AGG_PREFLIGHT n=768 mutations=96 parents=24 growth=4372 peak=5296 fallback=0",
+    "P121_AGG_PREFLIGHT n=896 mutations=96 parents=26 growth=4352 peak=6073 fallback=0",
+    "P121_AGG_PREFLIGHT n=1024 mutations=104 parents=27 growth=5319 peak=5614 fallback=0",
+    "P121_AGG_PREFLIGHT n=1152 mutations=96 parents=24 growth=4432 peak=4842 fallback=0",
+    "P121_AGG_PREFLIGHT n=1280 mutations=96 parents=23 growth=4470 peak=4874 fallback=0",
+    "P121_AGG_PREFLIGHT n=1408 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=1536 mutations=96 parents=25 growth=4352 peak=5130 fallback=0",
+    "P121_AGG_PREFLIGHT n=1664 mutations=96 parents=25 growth=4372 peak=5618 fallback=0",
+    "P121_AGG_PREFLIGHT n=1792 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=1920 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2048 mutations=96 parents=24 growth=4532 peak=5019 fallback=0",
+    "P121_AGG_PREFLIGHT n=2176 mutations=96 parents=24 growth=4512 peak=4904 fallback=0",
+    "P121_AGG_PREFLIGHT n=2304 mutations=96 parents=21 growth=4392 peak=5212 fallback=0",
+    "P121_AGG_PREFLIGHT n=2432 mutations=96 parents=25 growth=4352 peak=5287 fallback=0",
+    "P121_AGG_PREFLIGHT n=2560 mutations=96 parents=27 growth=4372 peak=4848 fallback=0",
+    "P121_AGG_PREFLIGHT n=2688 mutations=96 parents=27 growth=4894 peak=6025 fallback=0",
+    "P121_AGG_PREFLIGHT n=2816 mutations=1 parents=1 growth=80 peak=160 fallback=0",
+    "P121_AGG_PREFLIGHT n=2944 mutations=96 parents=26 growth=5238 peak=5395 fallback=0",
+    "P121_AGG_PREFLIGHT n=3072 mutations=96 parents=26 growth=4392 peak=5336 fallback=0"
+  ],
+  "rollPressureWitness": [
+    "P121_ROLL_HEAP_TRIM old=67108864 new=19505788 retained=18457212"
+  ],
+  "fullTailAdmissions": [
+    "P121_FULL_TAIL_ADMITTED weight=67108864",
+    "P121_FULL_TAIL_ADMITTED weight=67108864"
+  ],
+  "fullTailSnapshots": [
+    "P121_FULL_TAIL_SNAPSHOT shards=1614 rows=1914 bytes=896223",
+    "P121_FULL_TAIL_SNAPSHOT shards=1775 rows=2087 bytes=864531"
+  ],
+  "fullTailSeals": [
+    "P121_FULL_TAIL_SEAL shards=1614 metadata=896223 locator=4110504",
+    "P121_FULL_TAIL_SEAL shards=1775 metadata=3980364 locator=17848532"
+  ],
+  "thinMemoryAdmission": [
+    "P121_THIN_MEMORY_ADMITTED weight=67108864",
+    "P121_THIN_MEMORY_ADMITTED weight=67108864"
+  ],
+  "thinMemoryPut": [
+    "P121_THIN_MEMORY_PUT n=1 weight=960 bytes=80",
+    "P121_THIN_MEMORY_PUT n=2 weight=1920 bytes=160",
+    "P121_THIN_MEMORY_PUT n=3 weight=3056 bytes=284",
+    "P121_THIN_MEMORY_PUT n=4 weight=3972 bytes=353",
+    "P121_THIN_MEMORY_PUT n=5 weight=5108 bytes=477",
+    "P121_THIN_MEMORY_PUT n=6 weight=6244 bytes=601",
+    "P121_THIN_MEMORY_PUT n=7 weight=7380 bytes=725",
+    "P121_THIN_MEMORY_PUT n=8 weight=8516 bytes=849",
+    "P121_THIN_MEMORY_PUT n=4096 weight=3213452 bytes=416995",
+    "P121_THIN_MEMORY_PUT n=8192 weight=5846460 bytes=809199",
+    "P121_THIN_MEMORY_PUT n=12288 weight=8117720 bytes=1197366",
+    "P121_THIN_MEMORY_PUT n=16384 weight=10246168 bytes=1576134",
+    "P121_THIN_MEMORY_PUT n=20480 weight=12280224 bytes=1950344",
+    "P121_THIN_MEMORY_PUT n=24576 weight=14249448 bytes=2328026",
+    "P121_THIN_MEMORY_PUT n=28672 weight=16188844 bytes=2703147",
+    "P121_THIN_MEMORY_PUT n=32768 weight=18122132 bytes=3081957",
+    "P121_THIN_MEMORY_PUT n=36864 weight=20048272 bytes=3456644",
+    "P121_THIN_MEMORY_PUT n=1 weight=1216 bytes=144",
+    "P121_THIN_MEMORY_PUT n=2 weight=2176 bytes=224",
+    "P121_THIN_MEMORY_PUT n=3 weight=3136 bytes=304",
+    "P121_THIN_MEMORY_PUT n=4 weight=4272 bytes=428",
+    "P121_THIN_MEMORY_PUT n=5 weight=5200 bytes=500",
+    "P121_THIN_MEMORY_PUT n=6 weight=6248 bytes=602",
+    "P121_THIN_MEMORY_PUT n=7 weight=7176 bytes=674",
+    "P121_THIN_MEMORY_PUT n=8 weight=8104 bytes=746",
+    "P121_THIN_MEMORY_PUT n=4096 weight=3293016 bytes=427894",
+    "P121_THIN_MEMORY_PUT n=8192 weight=5966180 bytes=836153",
+    "P121_THIN_MEMORY_PUT n=12288 weight=8336076 bytes=1229235",
+    "P121_THIN_MEMORY_PUT n=16384 weight=10513416 bytes=1621314",
+    "P121_THIN_MEMORY_PUT n=20480 weight=12554248 bytes=2003234",
+    "P121_THIN_MEMORY_PUT n=24576 weight=14560836 bytes=2383313",
+    "P121_THIN_MEMORY_PUT n=28672 weight=16596004 bytes=2771529"
+  ],
+  "thinMemoryGet": [
+    "P121_THIN_MEMORY_GET n=1 present=false",
+    "P121_THIN_MEMORY_GET n=2 present=false",
+    "P121_THIN_MEMORY_GET n=3 present=false",
+    "P121_THIN_MEMORY_GET n=4 present=false",
+    "P121_THIN_MEMORY_GET n=5 present=false",
+    "P121_THIN_MEMORY_GET n=6 present=false",
+    "P121_THIN_MEMORY_GET n=7 present=false",
+    "P121_THIN_MEMORY_GET n=8 present=false",
+    "P121_THIN_MEMORY_GET n=4096 present=false",
+    "P121_THIN_MEMORY_GET n=8192 present=false",
+    "P121_THIN_MEMORY_GET n=12288 present=false",
+    "P121_THIN_MEMORY_GET n=16384 present=false",
+    "P121_THIN_MEMORY_GET n=20480 present=true",
+    "P121_THIN_MEMORY_GET n=24576 present=true",
+    "P121_THIN_MEMORY_GET n=28672 present=false",
+    "P121_THIN_MEMORY_GET n=32768 present=true",
+    "P121_THIN_MEMORY_GET n=36864 present=false",
+    "P121_THIN_MEMORY_GET n=40960 present=true",
+    "P121_THIN_MEMORY_GET n=45056 present=false",
+    "P121_THIN_MEMORY_GET n=1 present=false",
+    "P121_THIN_MEMORY_GET n=2 present=false",
+    "P121_THIN_MEMORY_GET n=3 present=false",
+    "P121_THIN_MEMORY_GET n=4 present=false",
+    "P121_THIN_MEMORY_GET n=5 present=false",
+    "P121_THIN_MEMORY_GET n=6 present=false",
+    "P121_THIN_MEMORY_GET n=7 present=false",
+    "P121_THIN_MEMORY_GET n=8 present=false",
+    "P121_THIN_MEMORY_GET n=4096 present=false",
+    "P121_THIN_MEMORY_GET n=8192 present=false",
+    "P121_THIN_MEMORY_GET n=12288 present=false",
+    "P121_THIN_MEMORY_GET n=16384 present=false",
+    "P121_THIN_MEMORY_GET n=20480 present=false",
+    "P121_THIN_MEMORY_GET n=24576 present=false",
+    "P121_THIN_MEMORY_GET n=28672 present=true",
+    "P121_THIN_MEMORY_GET n=32768 present=false",
+    "P121_THIN_MEMORY_GET n=36864 present=false",
+    "P121_THIN_MEMORY_GET n=40960 present=true",
+    "P121_THIN_MEMORY_GET n=45056 present=false",
+    "P121_THIN_MEMORY_GET n=49152 present=true",
+    "P121_THIN_MEMORY_GET n=53248 present=true",
+    "P121_THIN_MEMORY_GET n=57344 present=false",
+    "P121_THIN_MEMORY_GET n=61440 present=false",
+    "P121_THIN_MEMORY_GET n=65536 present=false",
+    "P121_THIN_MEMORY_GET n=69632 present=false",
+    "P121_THIN_MEMORY_GET n=73728 present=false",
+    "P121_THIN_MEMORY_GET n=77824 present=true",
+    "P121_THIN_MEMORY_GET n=81920 present=false",
+    "P121_THIN_MEMORY_GET n=86016 present=false",
+    "P121_THIN_MEMORY_GET n=90112 present=false",
+    "P121_THIN_MEMORY_GET n=94208 present=false",
+    "P121_THIN_MEMORY_GET n=98304 present=false"
+  ],
+  "thinMemorySpill": [],
+  "expressionScratchClasses": [],
+  "expressionScratchShadows": [],
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
