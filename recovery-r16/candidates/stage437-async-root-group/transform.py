@@ -4,7 +4,7 @@ def once(s,a,b):
  if s.count(a)!=1:raise SystemExit("Stage437 preimage "+a[:120]+" count="+str(s.count(a)))
  return s.replace(a,b)
 p=S/"journal/PlacementJournal.java";s=p.read_text()
-a="    @Override public void close() throws IOException {\n        lock.lock();"
+a="    @Override public void close() throws IOException {"
 b='''    private final Object rootGroupLaneMonitor=new Object();
     private java.util.concurrent.ThreadPoolExecutor rootGroupLane;
     private boolean rootGroupLaneClosing;
@@ -38,9 +38,10 @@ b='''    private final Object rootGroupLaneMonitor=new Object();
         }finally{if(interrupted)Thread.currentThread().interrupt();}
     }
     @Override public void close() throws IOException {
-        closeRootGroupLane();
-        lock.lock();'''
-s=once(s,a,b);p.write_text(s)
+        closeRootGroupLane();'''
+at=s.rfind(a)
+if at<0: raise SystemExit('outer journal close signature missing')
+s=s[:at]+b+s[at+len(a):];p.write_text(s)
 p=S/"journal/DiagnosticAnchorPlacementBuffer.java";s=p.read_text()
 s=once(s,"    private long weight;",'''    private long weight;
     private boolean async;

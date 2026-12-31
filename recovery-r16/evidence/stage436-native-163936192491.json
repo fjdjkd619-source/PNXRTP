@@ -1,0 +1,609 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 19.012,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ],
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 119.659,
+      "clientExit": 0,
+      "receivedCoords": 85,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 78.929,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 177
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 48.263,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 2,
+          "window6sCount": 20,
+          "corrections": 390
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=128.525 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=71 after=82 seconds=24.000 x=129.059 z=0.000 corrections=390 endNanos=370305871422",
+        "LOCAL_RECEIVED_COORD 6 1 bytes=32459 atNanos=371323273787",
+        "LOCAL_RECEIVED_COORD 8 0 bytes=30524 atNanos=378101670877",
+        "LOCAL_RECEIVED_COORD 8 1 bytes=30077 atNanos=380122081373",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 85"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 119.659,
+      "clientExit": 0,
+      "receivedCoords": 77,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 79.729,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 114
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 31.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 451
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=-113.059 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=-113.059 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=71 after=75 seconds=24.000 x=-114.659 z=3.000 corrections=451 endNanos=370292024917",
+        "LOCAL_RECEIVED_COORD -8 0 bytes=23996 atNanos=372027582671",
+        "LOCAL_RECEIVED_COORD -9 0 bytes=25483 atNanos=379496843216",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 77"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.4,
+  "p95TickIntervalMs": 1510.41,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+  },
+  "firstInventory": {
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ],
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      24505,
+      8394167,
+      1034.852
+    ],
+    [
+      2,
+      46944,
+      8407007,
+      1020.41
+    ],
+    [
+      3,
+      65246,
+      8451145,
+      1079.133
+    ],
+    [
+      4,
+      84612,
+      7805243,
+      1067.524
+    ]
+  ],
+  "rawDirectSections": 799,
+  "retiredRoots": 8,
+  "multiDebtWitness": 1,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 19.513,
+    "spawns": {
+      "R16FixtureB": 125.156,
+      "R16FixtureA": 227.331
+    },
+    "identityRows": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "nameIndex": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        4,
+        84612,
+        84612,
+        35.935
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "3897950",
+      "17547592",
+      "21445542",
+      "true"
+    ],
+    [
+      "4599884",
+      "20704100",
+      "25303984",
+      "true"
+    ],
+    [
+      "5304653",
+      "23773032",
+      "29077685",
+      "true"
+    ],
+    [
+      "5416932",
+      "24267820",
+      "29684752",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 64,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      291.257
+    ],
+    [
+      2,
+      313.354
+    ],
+    [
+      3,
+      299.827
+    ],
+    [
+      4,
+      297.479
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "892101",
+      "4069136",
+      "4961237",
+      "true"
+    ],
+    [
+      "1706632",
+      "7714644",
+      "9421276",
+      "true"
+    ],
+    [
+      "2398712",
+      "10676320",
+      "13075032",
+      "true"
+    ],
+    [
+      "3097717",
+      "13823808",
+      "16921525",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 159,
+      "complex": 1,
+      "writes": 485
+    },
+    {
+      "calls": 2,
+      "blockOnly": 318,
+      "complex": 2,
+      "writes": 970
+    },
+    {
+      "calls": 3,
+      "blockOnly": 582,
+      "complex": 2,
+      "writes": 1904
+    },
+    {
+      "calls": 4,
+      "blockOnly": 846,
+      "complex": 2,
+      "writes": 2838
+    },
+    {
+      "calls": 5,
+      "blockOnly": 1097,
+      "complex": 3,
+      "writes": 3418
+    },
+    {
+      "calls": 6,
+      "blockOnly": 1348,
+      "complex": 4,
+      "writes": 3998
+    },
+    {
+      "calls": 7,
+      "blockOnly": 1684,
+      "complex": 5,
+      "writes": 5051
+    },
+    {
+      "calls": 8,
+      "blockOnly": 2020,
+      "complex": 6,
+      "writes": 6104
+    },
+    {
+      "calls": 64,
+      "blockOnly": 11052,
+      "complex": 44,
+      "writes": 43080
+    },
+    {
+      "calls": 128,
+      "blockOnly": 31648,
+      "complex": 90,
+      "writes": 97138
+    },
+    {
+      "calls": 192,
+      "blockOnly": 48434,
+      "complex": 134,
+      "writes": 150710
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 110.18,
+      "nativeMs": 45.264,
+      "ackMs": 72.819
+    },
+    {
+      "n": 2,
+      "preMs": 66.762,
+      "nativeMs": 8.041,
+      "ackMs": 93.634
+    },
+    {
+      "n": 3,
+      "preMs": 175.07,
+      "nativeMs": 56.735,
+      "ackMs": 155.786
+    },
+    {
+      "n": 4,
+      "preMs": 285.6,
+      "nativeMs": 8.725,
+      "ackMs": 176.798
+    },
+    {
+      "n": 5,
+      "preMs": 390.119,
+      "nativeMs": 36.809,
+      "ackMs": 115.026
+    },
+    {
+      "n": 6,
+      "preMs": 184.6,
+      "nativeMs": 78.093,
+      "ackMs": 149.517
+    },
+    {
+      "n": 7,
+      "preMs": 179.667,
+      "nativeMs": 77.658,
+      "ackMs": 171.953
+    },
+    {
+      "n": 8,
+      "preMs": 139.503,
+      "nativeMs": 4.453,
+      "ackMs": 139.785
+    },
+    {
+      "n": 9,
+      "preMs": 306.989,
+      "nativeMs": 6.955,
+      "ackMs": 343.571
+    },
+    {
+      "n": 10,
+      "preMs": 97.176,
+      "nativeMs": 3.346,
+      "ackMs": 137.543
+    },
+    {
+      "n": 11,
+      "preMs": 97.316,
+      "nativeMs": 4.536,
+      "ackMs": 162.167
+    },
+    {
+      "n": 12,
+      "preMs": 70.362,
+      "nativeMs": 38.09,
+      "ackMs": 43.792
+    },
+    {
+      "n": 13,
+      "preMs": 75.285,
+      "nativeMs": 3.836,
+      "ackMs": 134.115
+    },
+    {
+      "n": 14,
+      "preMs": 49.437,
+      "nativeMs": 3.213,
+      "ackMs": 44.86
+    },
+    {
+      "n": 15,
+      "preMs": 96.181,
+      "nativeMs": 40.994,
+      "ackMs": 141.446
+    },
+    {
+      "n": 16,
+      "preMs": 33.079,
+      "nativeMs": 4.112,
+      "ackMs": 103.899
+    },
+    {
+      "n": 32,
+      "preMs": 44.761,
+      "nativeMs": 2.629,
+      "ackMs": 107.008
+    },
+    {
+      "n": 64,
+      "preMs": 246.224,
+      "nativeMs": 2.593,
+      "ackMs": 226.668
+    },
+    {
+      "n": 96,
+      "preMs": 93.209,
+      "nativeMs": 41.759,
+      "ackMs": 43.602
+    }
+  ],
+  "fastSparseMode": "false",
+  "fastSparseWitness": [],
+  "seed": 999,
+  "leafFence": true,
+  "leafBoundaryWitness": [],
+  "asciiShadows": [],
+  "coldGenerationErrors": [],
+  "expressionMarkerClasses": [
+    "P121_EXPR_MARKER_SAFE n=1 refused=0",
+    "P121_EXPR_MARKER_SAFE n=2 refused=0",
+    "P121_EXPR_MARKER_SAFE n=3 refused=0",
+    "P121_EXPR_MARKER_SAFE n=4 refused=0",
+    "P121_EXPR_MARKER_SAFE n=5 refused=0",
+    "P121_EXPR_MARKER_SAFE n=6 refused=0",
+    "P121_EXPR_MARKER_SAFE n=7 refused=0",
+    "P121_EXPR_MARKER_SAFE n=8 refused=0",
+    "P121_EXPR_MARKER_SAFE n=64 refused=0",
+    "P121_EXPR_MARKER_SAFE n=128 refused=0",
+    "P121_EXPR_MARKER_SAFE n=192 refused=0",
+    "P121_EXPR_MARKER_SAFE n=256 refused=0",
+    "P121_EXPR_MARKER_SAFE n=320 refused=0",
+    "P121_EXPR_MARKER_SAFE n=384 refused=0",
+    "P121_EXPR_MARKER_SAFE n=448 refused=0",
+    "P121_EXPR_MARKER_SAFE n=512 refused=0",
+    "P121_EXPR_MARKER_SAFE n=576 refused=0",
+    "P121_EXPR_MARKER_SAFE n=640 refused=0",
+    "P121_EXPR_MARKER_SAFE n=704 refused=0",
+    "P121_EXPR_MARKER_SAFE n=768 refused=0",
+    "P121_EXPR_MARKER_SAFE n=832 refused=0",
+    "P121_EXPR_MARKER_SAFE n=896 refused=0",
+    "P121_EXPR_MARKER_SAFE n=960 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1024 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1088 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1152 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1216 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1 refused=0",
+    "P121_EXPR_MARKER_SAFE n=2 refused=0",
+    "P121_EXPR_MARKER_SAFE n=3 refused=0",
+    "P121_EXPR_MARKER_SAFE n=4 refused=0",
+    "P121_EXPR_MARKER_SAFE n=5 refused=0",
+    "P121_EXPR_MARKER_SAFE n=6 refused=0",
+    "P121_EXPR_MARKER_SAFE n=7 refused=0",
+    "P121_EXPR_MARKER_SAFE n=8 refused=0",
+    "P121_EXPR_MARKER_SAFE n=64 refused=0",
+    "P121_EXPR_MARKER_SAFE n=128 refused=0",
+    "P121_EXPR_MARKER_SAFE n=192 refused=0",
+    "P121_EXPR_MARKER_SAFE n=256 refused=0",
+    "P121_EXPR_MARKER_SAFE n=320 refused=0",
+    "P121_EXPR_MARKER_SAFE n=384 refused=0",
+    "P121_EXPR_MARKER_SAFE n=448 refused=0",
+    "P121_EXPR_MARKER_SAFE n=512 refused=0",
+    "P121_EXPR_MARKER_SAFE n=576 refused=0",
+    "P121_EXPR_MARKER_SAFE n=640 refused=0",
+    "P121_EXPR_MARKER_SAFE n=704 refused=0",
+    "P121_EXPR_MARKER_SAFE n=768 refused=0",
+    "P121_EXPR_MARKER_SAFE n=832 refused=0",
+    "P121_EXPR_MARKER_SAFE n=896 refused=0",
+    "P121_EXPR_MARKER_SAFE n=960 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1024 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1088 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1152 refused=0",
+    "P121_EXPR_MARKER_SAFE n=1216 refused=0"
+  ],
+  "expressionScratchClasses": [
+    "P121_EXPR_SCRATCH_CLASS admitted=1 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=2 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=3 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=4 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=5 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=6 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=7 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=8 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=64 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=128 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=192 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=256 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=320 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=384 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=448 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=512 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=576 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=640 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=704 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=768 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=832 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=896 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=960 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1024 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1088 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1152 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=2 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=3 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=4 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=5 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=6 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=7 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=8 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=64 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=128 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=192 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=256 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=320 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=384 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=448 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=512 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=576 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=640 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=704 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=768 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=832 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=896 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=960 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1024 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1088 refused=0",
+    "P121_EXPR_SCRATCH_CLASS admitted=1152 refused=0"
+  ],
+  "expressionScratchShadows": [],
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
