@@ -1,0 +1,16 @@
+{
+  "run": 52897025780,
+  "job": 163762518879,
+  "verdict": "PASS isolated exact native same-instance/cold sealed-only derived cleanup",
+  "retiredDirsPerRoll": [
+    2,
+    2,
+    2
+  ],
+  "activePreserved": true,
+  "oracleExact": true,
+  "initial": 1924,
+  "final": 1937,
+  "epochs": 4,
+  "forcedCrash": true
+}
