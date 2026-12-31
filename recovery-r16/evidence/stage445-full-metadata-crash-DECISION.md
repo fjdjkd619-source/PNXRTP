@@ -1,0 +1,7 @@
+# Stage445 exact native ephemeral metadata crash proof
+
+Run 52957368188, job 163961538767, success. Exact source b78e0980afcfc1f6d02d3fb5b40de4cad5856d16. Native synthetic fixture only; no terrain, phone or Nexuz.
+
+Control and crash use same actual block batch. Crash fixture holds all bound active tail derived metadata only in bounded memory with original WAL force. Prefix time 6.227s vs disk control11.437s. Actual Runtime.halt(23) after ephemeral non-placement metadata shard publication; 32 new roots were durable, no completion or target ACK. Recovery exact at seq6753; duplicate retry same sequence. Final control/crash and repeated cold exact 194 positions,6176 placements,6208 links, seq6756, b088d4ca252c45692629731dcc0cab3b1b91e5f1eb7381af69f1c141581a1914. Two unchanged old sealed segments and unchanged receipt.
+
+Independent stopped selected immutable COW root enumeration authenticated all 2717 metadata and 3193 stable-locator native shards; exact raw row hash parity control vs crash: metadata 7d836fe2e29e7b8ed7c557db4824d9ddd67e6cdc2f673bd07b38447c2ac10fb6; locator 1733acda7307556b6d54b6fbf04a5e273d5239058b597a5fcbcece5a5a2d0544. No mutation during read. Prefix and resume actual full-memory seal witnesses. This proves the tested native recovery interstice and root projection, **not sustained terrain speed** or universal crash interstices. Actual dual Stage444 still running; no release selection.
