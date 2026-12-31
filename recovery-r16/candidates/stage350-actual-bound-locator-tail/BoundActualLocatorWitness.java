@@ -62,7 +62,7 @@ public final class BoundActualLocatorWitness {
    System.out.printf(Locale.ROOT,"BOUND_ACTUAL_MOUNT_CONSTRUCTOR_MS %.3f%n",(System.nanoTime()-t)/1e6);
    must(j.lastSequence()==seq&&j.appendPlacement(first)<=cut&&j.lastSequence()==seq,"historical actual stable duplicate");
    var p=newRecord(world,1);var a=p.key().anchor();must(!j.isAnchorStarted(world,a)&&j.placementsFor(a).isEmpty(),"virgin fixture target");
-   j.appendAnchorStarted(world,a);j.appendPlacement(p);j.appendAnchorCompleted(world,a);j.appendSettledGroupApplied(world,Map.of(a,j.placementDigestFor(a)));last=j.lastSequence();
+   j.appendAnchorStarted(world,a);j.appendPlacement(p);j.appendAnchorCompleted(world,a);j.appendChunkApplied(world,a,j.placementDigestFor(a));last=j.lastSequence();
   }
   must(child("crash",root,world,prefixSha,true)==97,"crash after native force");
   try(var j=BoundLocatorSeal.open(root,world,prefixSha,q)){must(j.lastSequence()==last+1&&j.appendPlacement(newRecord(world,2))==last+1,"crash duplicate");snapshot(j,root,"active.snapshot",world);}

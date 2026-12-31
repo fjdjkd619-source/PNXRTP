@@ -1,4 +1,4 @@
-name: P121 actual receipt-bound durable locator and writable active tail proof
+name: P121 actual receipt-bound locator with native single target ACK
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
