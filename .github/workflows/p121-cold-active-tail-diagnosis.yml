@@ -1,0 +1,50 @@
+name: P121 recurring unmarked cold active-tail diagnosis
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-cold-active-tail-diagnosis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-scoped-native-noise-memo-999-together
+          run-id: 53007527889
+          github-token: ${{ github.token }}
+          path: stage541
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-exact-expanded-sampler-graph-999-together
+          run-id: 53013385034
+          github-token: ${{ github.token }}
+          path: stage548
+      - name: Compare exact stopped-marker and shutdown path across failing and passing arms
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          for stage in ('stage541','stage548'):
+              for mode in ('off','on'):
+                  root=Path(stage)/'pair-evidence'/mode
+                  assert root.is_dir()
+                  print('P121_COLD_AUTHORITY_CASE',stage,mode,'exit=',(root/'exit.txt').read_text().strip(),flush=True)
+                  for fname in ('server.log','cold-server.log'):
+                      q=root/fname
+                      if not q.exists():
+                          print('ABSENT',fname);continue
+                      s=q.read_text(errors='replace').splitlines()
+                      print('LOG',fname,'lines',len(s))
+                      patt=re.compile(r'(?i)(\[ERROR\]|\[WARN\]|Exception|AssertionError|P121_.*(?:CLOSE|DEFER|SEAL|PRESSURE)|generation.*(?:halt|failed)|stopp(?:ing|ed)|shutdown|Closing|unload(?:ed|ing)|force.*fail)')
+                      selected=set()
+                      for i,l in enumerate(s):
+                          if patt.search(l):
+                              # Context is only actual loopback fixture log, no user server content.
+                              selected.update(range(max(0,i-2),min(len(s),i+8)))
+                      selected.update(range(max(0,len(s)-100),len(s)))
+                      for i in sorted(selected)[-280:]:print(f'{i+1}: {s[i]}')
+          PY
