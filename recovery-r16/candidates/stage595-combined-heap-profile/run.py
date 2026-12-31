@@ -243,7 +243,6 @@ if result['identityGate'] and len(spawn)==len(names) and server.returncode==0:
  coldResult['pass']=coldError is None and coldJoint and server.returncode==0 and coldIds==identities and all(coldIndex.get(n)==identities.get(n) for n in names) and len(coldResult['clients'])==len(names) and all(v['exit']==0 and v['pass'] for v in coldResult['clients'].values())
  result['coldReconnect']=coldResult
 result['targetCgroup']={'memoryMax':int((cg/'memory.max').read_text()),'swapMax':int((cg/'memory.swap.max').read_text()),'cpuMax':(cg/'cpu.max').read_text().strip(),'heapMiB':int(os.environ['PNX_HEAP']),'freshAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in serverlog.read_text(errors='replace'),'coldAttached':(p/'cold-server.log').exists() and 'P121_HARD_TARGET_CGROUP_ATTACHED' in (p/'cold-server.log').read_text(errors='replace')}
-result['emptyTailRetry']=[line for line in allLogs.splitlines() if 'P121_EMPTY_TAIL_READMISSION ' in line]
 result['offlineIdentityAcceptance']=result['identityGate'] and result['coldReconnect'] is not None and result['coldReconnect']['pass']
 result['inventoryAcceptance']=result['offlineIdentityAcceptance'] and result['firstInventoryGate'] and result['coldReconnect']['inventoryGate']
 result['combinedRecoveryAcceptance']=result['offlineIdentityAcceptance'] and result['coldReconnect']['priorRawAndReceiptUnchanged'] and bool(result['freshRolls']) and bool(result['coldReconnect']['coldOpens']) and not result['freshSealedDerived'] and not result['coldReconnect']['sealedDerived'] and not result['coldReconnect']['asyncFailure'] and result['retiredRoots']>0 and result['rawDirectSections']>0
@@ -261,6 +260,7 @@ result['persistDigestTimings']=[dict(n=int(a),preMs=float(b),nativeMs=float(c),a
 result['fastSparseMode']=os.environ['PNX_SPARSE_FAST']
 result['fastSparseWitness']=[dict(misses=int(a),hits=int(b),size=int(c)) for a,b,c in re.findall(r'P121_SPARSE_FAST n=(\d+) hits=(\d+) size=(\d+)',s)]
 allLogs=s+('\n'+(p/'cold-server.log').read_text(errors='replace') if (p/'cold-server.log').exists() else '')
+result['emptyTailRetry']=[line for line in allLogs.splitlines() if 'P121_EMPTY_TAIL_READMISSION ' in line]
 result['seed']=seed
 result['leafFence']=True
 result['leafBoundaryWitness']=[line for line in allLogs.splitlines() if 'P121_LEAF_BOUNDARY_DEFER' in line][:128]

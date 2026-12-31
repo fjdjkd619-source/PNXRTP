@@ -1,0 +1,4059 @@
+{
+  "scope": "Actual recorded JFR from both native pairs; all four result serializers failed NameError after cold phase, so full correctness and rate gates are NOT certified. Do not count as release. Correction moves log extraction after definition only.",
+  "profiles": [
+    {
+      "id": 164242914574,
+      "mode": "off",
+      "seed": "20261228",
+      "profile": {
+        "events": {
+          "jdk.ObjectAllocationSample": 16850,
+          "jdk.ExecutionSample": 2408,
+          "jdk.ThreadPark": 10929,
+          "jdk.NativeMethodSample": 2846,
+          "jdk.JavaMonitorEnter": 74,
+          "jdk.GarbageCollection": 44
+        },
+        "sampleThreads": {
+          "ComputeThreadPool-thread-1": 1293,
+          "Console Thread": 633,
+          "Netty Server IO #0": 632,
+          "NetherNet signaling acceptor": 632,
+          "Netty Server IO #1": 637,
+          "main": 235,
+          "ComputeThreadPool-thread-0": 1143,
+          "ForkJoinPool.commonPool-worker-2": 3,
+          "ForkJoinPool.commonPool-worker-1": 6,
+          "Thread-8": 1,
+          "RouteFindingThread0": 1,
+          "PNX-Terra-derived-retire": 31,
+          "PNX-Terra-dependency-retry": 3,
+          "CPU Load Sampler": 1,
+          "Level Worker": 2,
+          "Chunk Publisher": 1
+        },
+        "leaf": [
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.SimplexStyleSampler.gradCoord",
+            163
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.CellularSampler.getNoiseRaw",
+            94
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get",
+            85
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.ints.Int2ByteOpenHashMap.remove",
+            84
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            81
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.open0",
+            73
+          ],
+          [
+            "compute org.powernukkitx.terra.RleBaseTerrain.get",
+            65
+          ],
+          [
+            "compute org.powernukkitx.terra.SharedColumnMemo$1.get",
+            61
+          ],
+          [
+            "compute java.util.IdentityHashMap.get",
+            59
+          ],
+          [
+            "compute java.lang.ThreadLocal$ThreadLocalMap.getEntry",
+            53
+          ],
+          [
+            "compute java.io.ByteArrayInputStream.read",
+            53
+          ],
+          [
+            "compute java.security.MessageDigest$Delegate.engineUpdate",
+            48
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler.getNoiseRaw",
+            47
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init>",
+            43
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            40
+          ],
+          [
+            "compute sun.security.provider.DigestBase.engineUpdate",
+            40
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.lstat0",
+            38
+          ],
+          [
+            "compute org.powernukkitx.utils.collection.nb.Long2ObjectNonBlockingMap$CHM.get_impl",
+            37
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            36
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            34
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.stat0",
+            34
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.PseudoErosionSampler.erosion",
+            32
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.validHash",
+            26
+          ],
+          [
+            "compute org.powernukkitx.level.format.bitarray.Pow2BitArray.get",
+            26
+          ],
+          [
+            "compute sun.security.provider.ByteArrayAccess.i2bBig",
+            25
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.paletteAt",
+            24
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            23
+          ],
+          [
+            "compute java.util.HashMap.getNode",
+            22
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentity.number",
+            22
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.LazilyEvaluatedInterpolator.sample",
+            20
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.rename0",
+            20
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            19
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.access0",
+            18
+          ],
+          [
+            "compute java.io.FileDescriptor.close0",
+            18
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.read0",
+            18
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            17
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoWorld.getBlockState",
+            16
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentity.text",
+            16
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.force0",
+            15
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.lowerHex",
+            14
+          ],
+          [
+            "compute java.lang.invoke.Invokers.checkCustomized",
+            14
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction.eval",
+            13
+          ],
+          [
+            "main sun.nio.fs.UnixNativeDispatcher.stat0",
+            13
+          ],
+          [
+            "compute java.util.LinkedHashMap.afterNodeAccess",
+            12
+          ],
+          [
+            "compute java.lang.String.compareTo",
+            12
+          ]
+        ],
+        "inclusive": [
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync",
+            1761
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.runTask",
+            1756
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0",
+            1730
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager$$Lambda.0x000000005519f408.run",
+            1712
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0",
+            1696
+          ],
+          [
+            "compute org.powernukkitx.level.generator.GenerateStage.applyAsync",
+            1694
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask.doExec",
+            1688
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator$$Lambda.0x000000005519fc98.apply",
+            1682
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.uniComposeStage",
+            1671
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.thenCompose",
+            1665
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute",
+            1659
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+            1656
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec",
+            1633
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool.runWorker",
+            1580
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$InterruptibleTask.exec",
+            1580
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinWorkerThread.run",
+            1544
+          ],
+          [
+            "compute com.dfsek.terra.api.util.Column.forRanges",
+            1041
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$PopulateStage.apply",
+            1032
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate",
+            918
+          ],
+          [
+            "compute java.util.ArrayList.forEach",
+            900
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1",
+            895
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000005517b630.accept",
+            891
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2",
+            889
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000005517b400.accept",
+            884
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.forEach",
+            869
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation",
+            741
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure",
+            670
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0",
+            668
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000005517baa0.accept",
+            666
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$TerrainStage.apply",
+            655
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            647
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXServerWorld$1.commit",
+            608
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3",
+            589
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction.getNoiseRaw",
+            589
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            587
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0",
+            580
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x00000000552ca5d8.apply",
+            567
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal",
+            558
+          ],
+          [
+            "compute java.util.concurrent.ConcurrentHashMap.compute",
+            545
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            538
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.drain",
+            527
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.publish",
+            525
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            525
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+            515
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.computeIfAbsent",
+            498
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            485
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample2",
+            484
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalCache.computeIfAbsent",
+            478
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            478
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            474
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            468
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.PipelineImpl.generateChunk",
+            462
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic",
+            452
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            443
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket$$Lambda.0x0000000055454460.run",
+            442
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.lambda$stageDiagnostic$0",
+            442
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.stage",
+            442
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider$$Lambda.0x0000000055144930.load",
+            438
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.lambda$newMappingFunction$0",
+            425
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache$$Lambda.0x0000000055152ad0.apply",
+            421
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.get",
+            296
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            283
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.loadPlacement",
+            278
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceListStage.apply",
+            269
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readPlacementBytes",
+            262
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBaseBiome",
+            255
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.getColumn",
+            240
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal$ReadOnlyMount.get",
+            224
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoWorld.getBlockState",
+            222
+          ],
+          [
+            "main org.powernukkitx.Server.tick",
+            217
+          ]
+        ],
+        "allocationWeightsNotRSS": [
+          [
+            "[Ljava/lang/Object;",
+            15870070832
+          ],
+          [
+            "org/powernukkitx/block/BlockAir",
+            12810718784
+          ],
+          [
+            "[Ljava/util/HashMap$Node;",
+            10917912832
+          ],
+          [
+            "[B",
+            8791644216
+          ],
+          [
+            "[Ljava/lang/reflect/Type;",
+            7006122760
+          ],
+          [
+            "org/powernukkitx/utils/collection/nb/Long2ObjectNonBlockingMap$1",
+            5393908104
+          ],
+          [
+            "[D",
+            2975921536
+          ],
+          [
+            "[J",
+            2027397056
+          ],
+          [
+            "[I",
+            1491994408
+          ],
+          [
+            "sun/nio/fs/UnixFileAttributes",
+            1315616016
+          ],
+          [
+            "java/nio/HeapByteBuffer",
+            1139524616
+          ],
+          [
+            "com/dfsek/terra/addons/noise/paralithic/noise/SeedContext",
+            1132786080
+          ],
+          [
+            "java/lang/String",
+            1076085704
+          ],
+          [
+            "com/dfsek/terra/addons/biome/pipeline/v2/pipeline/BiomeChunkImpl$ViewPoint",
+            715276704
+          ],
+          [
+            "java/util/ImmutableCollections$ListItr",
+            583533648
+          ],
+          [
+            "[C",
+            358051632
+          ],
+          [
+            "[S",
+            355695904
+          ],
+          [
+            "sun/nio/fs/UnixPath",
+            333026008
+          ],
+          [
+            "sun/nio/ch/FileChannelImpl",
+            276319384
+          ],
+          [
+            "jdk/internal/ref/CleanerImpl$PhantomCleanableRef",
+            267776048
+          ],
+          [
+            "java/util/HashMap$Node",
+            263233576
+          ],
+          [
+            "[Z",
+            244561936
+          ],
+          [
+            "java/util/TreeMap$Entry",
+            200907432
+          ],
+          [
+            "java/util/ImmutableCollections$List12",
+            200225232
+          ],
+          [
+            "com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda/0x000000005517b630",
+            195719136
+          ],
+          [
+            "java/util/IdentityHashMap$KeyIterator",
+            193485936
+          ],
+          [
+            "[Ljava/nio/file/LinkOption;",
+            171527064
+          ],
+          [
+            "java/util/ArrayList",
+            170646616
+          ],
+          [
+            "java/util/HashMap",
+            167833192
+          ],
+          [
+            "sun/nio/fs/UnixChannelFactory$Flags",
+            163331800
+          ]
+        ],
+        "waitEventCount": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            908
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            379
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            285
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            112
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            75
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            73
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            72
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            58
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            46
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            40
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            36
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            35
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            33
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            20
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            14
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            5
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            5
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            5
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            5
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            4
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            1
+          ]
+        ],
+        "waitSeconds": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            38.291342492000055
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            10.61932357
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            8.132868061
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            3.989117546999999
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            2.471307361
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            2.0089560210000004
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.8213134169999998
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            1.6243276770000004
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            1.615739872
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            1.394647279
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.2070643140000004
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.6981600979999999
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.5962506190000001
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.420715035
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.35572689199999996
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            0.22113218
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.122262369
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.11860905599999999
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            0.10608206599999999
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            0.09159793599999999
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.064557502
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.040618597
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            0.040326334
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.037489654
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.029913779
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            0.021063672
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            0.017099319
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            0.013689899
+          ]
+        ],
+        "allocationOriginWeightNotRSS": [
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            15054149384
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-1 org.powernukkitx.registry.BlockRegistry.get",
+            12458706488
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            11311697792
+          ],
+          [
+            "main org.powernukkitx.level.generator.ScopedViewReadinessPriority.note",
+            6978730032
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-2 org.powernukkitx.utils.collection.nb.Long2ObjectNonBlockingMap.values",
+            5389711104
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            1014604720
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            766092984
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            704934288
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            652515960
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            623380376
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            603043512
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            580526408
+          ],
+          [
+            "main org.powernukkitx.registry.BlockRegistry.get",
+            562268728
+          ],
+          [
+            "PNX-Terra-derived-retire org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireSameFileStore",
+            539808168
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            509405704
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            411887472
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            403240120
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalFileSystem.lambda$exists$0",
+            385304000
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalFileSystem.lambda$exists$0",
+            378123088
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            360531904
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            354479760
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            352198912
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalCommittedDiskUsage.storeKey",
+            345291752
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            326709440
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            315215176
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            311404920
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            302032088
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            276240800
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            274281832
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalCommittedDiskUsage.storeKey",
+            272260192
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.BlockWrite.<init>",
+            269289480
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.publishShard",
+            265651496
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.object",
+            262527520
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            253337136
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.readShard",
+            230366704
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            226925856
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            219364904
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            217162176
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.publish",
+            210442160
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.openShard",
+            205463200
+          ]
+        ],
+        "gc": {
+          "G1New": 40,
+          "G1Full": 4
+        }
+      }
+    },
+    {
+      "id": 164242914574,
+      "mode": "on",
+      "seed": "20261228",
+      "profile": {
+        "events": {
+          "jdk.ObjectAllocationSample": 16907,
+          "jdk.ThreadPark": 10685,
+          "jdk.ExecutionSample": 4656,
+          "jdk.NativeMethodSample": 2866,
+          "jdk.JavaMonitorEnter": 152,
+          "jdk.GarbageCollection": 80
+        },
+        "sampleThreads": {
+          "ComputeThreadPool-thread-1": 2209,
+          "Console Thread": 677,
+          "ComputeThreadPool-thread-0": 2212,
+          "main": 362,
+          "Netty Server IO #0": 680,
+          "NetherNet signaling acceptor": 676,
+          "Netty Server IO #1": 678,
+          "Log4j2-TF-2-AsyncLoggerConfig-1": 3,
+          "ForkJoinPool.commonPool-worker-1": 2,
+          "Thread-6": 2,
+          "ForkJoinPool.commonPool-worker-2": 1,
+          "RouteFindingThread0": 1,
+          "JFR Periodic Tasks": 3,
+          "PNX-Terra-derived-retire": 3,
+          "Level Worker": 4,
+          "Thread-7": 2,
+          "leveldb-db-0": 2,
+          "Thread-10": 1,
+          "PNX-Terra-dependency-retry": 1,
+          "Chunk Publisher": 1,
+          "Chunk IO #0": 2
+        },
+        "leaf": [
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.SimplexStyleSampler.gradCoord",
+            427
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.CellularSampler.getNoiseRaw",
+            277
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            224
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler.getNoiseRaw",
+            155
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            153
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            131
+          ],
+          [
+            "compute java.lang.ThreadLocal$ThreadLocalMap.getEntry",
+            117
+          ],
+          [
+            "compute java.util.HashMap.getNode",
+            116
+          ],
+          [
+            "compute java.util.IdentityHashMap.get",
+            108
+          ],
+          [
+            "compute org.powernukkitx.level.format.palette.Palette.set",
+            107
+          ],
+          [
+            "compute org.powernukkitx.level.Level.getDimensionData",
+            100
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.PseudoErosionSampler.erosion",
+            98
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get",
+            86
+          ],
+          [
+            "compute org.powernukkitx.terra.RleBaseTerrain.get",
+            83
+          ],
+          [
+            "compute java.io.ByteArrayInputStream.read",
+            79
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            70
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init>",
+            67
+          ],
+          [
+            "compute sun.security.provider.DigestBase.engineUpdate",
+            67
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            62
+          ],
+          [
+            "compute java.security.MessageDigest$Delegate.engineUpdate",
+            53
+          ],
+          [
+            "compute org.powernukkitx.terra.SharedColumnMemo$1.get",
+            52
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction.eval",
+            52
+          ],
+          [
+            "compute sun.security.provider.ByteArrayAccess.i2bBig",
+            45
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            43
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.lowerHex",
+            38
+          ],
+          [
+            "compute java.lang.ThreadLocal.get",
+            37
+          ],
+          [
+            "compute java.lang.ThreadLocal$ThreadLocalMap.getEntryAfterMiss",
+            35
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw",
+            33
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.validHash",
+            30
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.lstat0",
+            30
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.paletteAt",
+            29
+          ],
+          [
+            "compute java.io.DataInputStream.readFully",
+            27
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.open0",
+            27
+          ],
+          [
+            "compute org.powernukkitx.level.format.bitarray.Pow2BitArray.get",
+            27
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.access0",
+            27
+          ],
+          [
+            "compute org.powernukkitx.level.format.Chunk.getTile",
+            26
+          ],
+          [
+            "main java.io.ByteArrayInputStream.read",
+            25
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.fractal.RidgedFractalSampler.getNoiseRaw",
+            25
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            24
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            23
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentity.text",
+            23
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.lowerHex",
+            22
+          ],
+          [
+            "compute java.lang.invoke.Invokers.checkCustomized",
+            21
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentity.number",
+            20
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeRoutingScratch.ascii",
+            20
+          ]
+        ],
+        "inclusive": [
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync",
+            2456
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.runTask",
+            2430
+          ],
+          [
+            "compute org.powernukkitx.level.generator.GenerateStage.applyAsync",
+            2426
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0",
+            2408
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator$$Lambda.0x0000000021194000.apply",
+            2393
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0",
+            2392
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.uniComposeStage",
+            2370
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask.doExec",
+            2366
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager$$Lambda.0x000000002118fa88.run",
+            2352
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.thenCompose",
+            2347
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+            2328
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec",
+            2312
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute",
+            2278
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool.runWorker",
+            2249
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinWorkerThread.run",
+            2189
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$InterruptibleTask.exec",
+            2185
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            1953
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction.getNoiseRaw",
+            1870
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3",
+            1870
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            1868
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0",
+            1845
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x0000000021349800.apply",
+            1789
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            1787
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            1748
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.PipelineImpl.generateChunk",
+            1726
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample2",
+            1720
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            1710
+          ],
+          [
+            "compute java.util.concurrent.ConcurrentHashMap.compute",
+            1692
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            1689
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider$$Lambda.0x0000000021134698.load",
+            1622
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+            1609
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.lambda$newMappingFunction$0",
+            1598
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache$$Lambda.0x0000000021143398.apply",
+            1579
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.computeIfAbsent",
+            1561
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalCache.computeIfAbsent",
+            1471
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$PopulateStage.apply",
+            1404
+          ],
+          [
+            "compute com.dfsek.terra.api.util.Column.forRanges",
+            1299
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate",
+            1254
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1",
+            1135
+          ],
+          [
+            "compute java.util.ArrayList.forEach",
+            1130
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000002116f370.accept",
+            1121
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.forEach",
+            1110
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2",
+            1109
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000002116f140.accept",
+            1101
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.get",
+            1073
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            1036
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceListStage.apply",
+            1009
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$TerrainStage.apply",
+            1008
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBaseBiome",
+            964
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure",
+            926
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.getColumn",
+            902
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0",
+            888
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000002116f7e0.accept",
+            880
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation",
+            878
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXServerWorld$1.commit",
+            844
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            747
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.TranslateSampler.noise",
+            649
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.sample",
+            640
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler.noise",
+            606
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.compute",
+            595
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal",
+            594
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceStage.apply",
+            558
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.normalizer.Normalizer.noise",
+            499
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.computeTarget",
+            497
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.targetReference",
+            489
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.publish",
+            468
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            468
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.drain",
+            468
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            466
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic",
+            453
+          ]
+        ],
+        "allocationWeightsNotRSS": [
+          [
+            "[Ljava/lang/reflect/Field;",
+            13423165496
+          ],
+          [
+            "org/powernukkitx/block/BlockStone",
+            11555355288
+          ],
+          [
+            "[B",
+            11141331728
+          ],
+          [
+            "java/util/HashMap$ValueSpliterator",
+            10922544328
+          ],
+          [
+            "[D",
+            8366873352
+          ],
+          [
+            "java/nio/HeapCharBuffer",
+            8189119832
+          ],
+          [
+            "java/util/HashMap$KeyIterator",
+            5454464984
+          ],
+          [
+            "com/dfsek/terra/addons/biome/pipeline/v2/pipeline/BiomeChunkImpl$ViewPoint",
+            2956671048
+          ],
+          [
+            "com/dfsek/terra/addons/noise/paralithic/noise/SeedContext",
+            2438939976
+          ],
+          [
+            "[Ljava/lang/Object;",
+            1782309680
+          ],
+          [
+            "[J",
+            1683774192
+          ],
+          [
+            "[I",
+            1449394264
+          ],
+          [
+            "java/lang/String",
+            1068849680
+          ],
+          [
+            "sun/nio/fs/UnixPath",
+            783453824
+          ],
+          [
+            "java/nio/HeapByteBuffer",
+            749233760
+          ],
+          [
+            "java/util/ImmutableCollections$ListItr",
+            729544072
+          ],
+          [
+            "sun/nio/fs/UnixFileAttributes",
+            710658160
+          ],
+          [
+            "java/util/TreeMap$Entry",
+            516105056
+          ],
+          [
+            "java/util/ImmutableCollections$List12",
+            463385792
+          ],
+          [
+            "java/util/HashMap$Node",
+            401716376
+          ],
+          [
+            "org/powernukkitx/block/BlockAir",
+            364869768
+          ],
+          [
+            "[S",
+            344690320
+          ],
+          [
+            "sun/nio/ch/FileChannelImpl",
+            305417760
+          ],
+          [
+            "sun/nio/cs/UTF_8$Decoder",
+            278269656
+          ],
+          [
+            "[Ljava/util/HashMap$Node;",
+            263174208
+          ],
+          [
+            "[C",
+            246638808
+          ],
+          [
+            "java/util/ArrayList",
+            231900560
+          ],
+          [
+            "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator",
+            221042584
+          ],
+          [
+            "java/io/ByteArrayInputStream",
+            208460872
+          ],
+          [
+            "[Z",
+            207069768
+          ]
+        ],
+        "waitEventCount": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            995
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            219
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            177
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            76
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            75
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            68
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            67
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            46
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            45
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            38
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            23
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            15
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            11
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            10
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            10
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.finishPopulation",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples",
+            1
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1
+          ]
+        ],
+        "waitSeconds": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            40.181323345000024
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            7.703577019999999
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            5.634478131
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            4.827504204999998
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            4.563584436000003
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            2.6392218919999997
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            2.105923766
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.2749821710000002
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.2229680419999998
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            1.0174738000000003
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.finishPopulation",
+            0.96030006
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            0.665981814
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.596332089
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            0.533233593
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.49280703099999995
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.23976465000000002
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.171776316
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            0.064836695
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            0.054270674
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.05406573199999999
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            0.035925799
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.028923240000000003
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.027719831
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            0.022452382
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.021427362
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.017922488
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            0.017679176
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples",
+            0.011461449
+          ]
+        ],
+        "allocationOriginWeightNotRSS": [
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.graph",
+            13506515200
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-1 org.powernukkitx.registry.BlockRegistry.get",
+            11515150432
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            10941466768
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            8118921728
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-2 org.powernukkitx.entity.ai.behaviorgroup.BehaviorGroup.tickRunning",
+            5411765776
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            1779927648
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            1484163776
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            1312039088
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            1241329128
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            1122708920
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            905264056
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            902247296
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            895202848
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            642368592
+          ],
+          [
+            "main org.powernukkitx.registry.BlockRegistry.get",
+            586547864
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            527488680
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.utf",
+            493848296
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            482029288
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            480263816
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            433857280
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.publishThinPlacement",
+            425748560
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            388500528
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            382413080
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw",
+            361346912
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_82.pnxEvaluateThree",
+            353766408
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.IncrementalEpoch.lambda$pageBytes$0",
+            353158208
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            346889976
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw",
+            342091600
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            329681952
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            321574472
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.IncrementalEpoch$Session.stamp",
+            320766120
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.SharedColumnMemo$Group.<init>",
+            318244552
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            314251800
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_148.pnxEvaluateThree",
+            304393032
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.cgroupAvailableBytes",
+            301855592
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.block.BlockStateImpl.getBlockPropertyValues",
+            296942208
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.SharedColumnMemo$Group.<init>",
+            288407568
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            286109528
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CompositeEpoch.stableDeltaBatched",
+            272980272
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.aggregatePreflight",
+            268483112
+          ]
+        ],
+        "gc": {
+          "G1New": 59,
+          "G1Old": 19,
+          "G1Full": 2
+        }
+      }
+    },
+    {
+      "id": 164242914803,
+      "mode": "on",
+      "seed": "999",
+      "profile": {
+        "events": {
+          "jdk.ObjectAllocationSample": 16421,
+          "jdk.ExecutionSample": 2433,
+          "jdk.NativeMethodSample": 2902,
+          "jdk.ThreadPark": 9906,
+          "jdk.JavaMonitorEnter": 64,
+          "jdk.GarbageCollection": 24
+        },
+        "sampleThreads": {
+          "ComputeThreadPool-thread-0": 1380,
+          "ComputeThreadPool-thread-1": 1209,
+          "Console Thread": 624,
+          "Netty Server IO #0": 633,
+          "NetherNet signaling acceptor": 624,
+          "Netty Server IO #1": 634,
+          "main": 209,
+          "Level Worker": 3,
+          "Thread-6": 1,
+          "PNX-Terra-derived-retire": 5,
+          "ForkJoinPool.commonPool-worker-1": 1,
+          "ForkJoinPool.commonPool-worker-2": 1,
+          "Log4j2-TF-2-AsyncLoggerConfig-1": 2,
+          "PNX-Terra-dependency-retry": 4,
+          "Thread-8": 1,
+          "leveldb-db-0": 4
+        },
+        "leaf": [
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.SimplexStyleSampler.gradCoord",
+            187
+          ],
+          [
+            "compute java.lang.ThreadLocal$ThreadLocalMap.getEntry",
+            144
+          ],
+          [
+            "compute java.util.IdentityHashMap.get",
+            122
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get",
+            97
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.force0",
+            94
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.open0",
+            71
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.CellularSampler.getNoiseRaw",
+            70
+          ],
+          [
+            "compute org.powernukkitx.terra.RleBaseTerrain.get",
+            62
+          ],
+          [
+            "compute org.powernukkitx.level.Level.getDimensionData",
+            57
+          ],
+          [
+            "compute java.util.HashMap.getNode",
+            55
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            53
+          ],
+          [
+            "compute java.security.MessageDigest$Delegate.engineUpdate",
+            52
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.lstat0",
+            51
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler.getNoiseRaw",
+            50
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            48
+          ],
+          [
+            "compute org.powernukkitx.terra.SharedColumnMemo$1.get",
+            48
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.access0",
+            40
+          ],
+          [
+            "compute sun.security.provider.DigestBase.engineUpdate",
+            37
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.read0",
+            36
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction.eval",
+            30
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.PseudoErosionSampler.erosion",
+            30
+          ],
+          [
+            "compute java.util.IdentityHashMap.hash",
+            29
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            27
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap.get",
+            26
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            24
+          ],
+          [
+            "compute java.lang.StrictMath.atan2",
+            24
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.paletteAt",
+            24
+          ],
+          [
+            "compute java.io.ByteArrayInputStream.read",
+            23
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            22
+          ],
+          [
+            "compute java.io.FileDescriptor.close0",
+            22
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            21
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            20
+          ],
+          [
+            "compute sun.security.provider.ByteArrayAccess.i2bBig",
+            20
+          ],
+          [
+            "compute org.powernukkitx.level.format.bitarray.Pow2BitArray.get",
+            19
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.get",
+            18
+          ],
+          [
+            "compute org.powernukkitx.level.format.Chunk.getTile",
+            18
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.stat0",
+            15
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoWorld.getBlockState",
+            15
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.NativeAsciiValidation.lowerHex",
+            14
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.LazilyEvaluatedInterpolator.sample",
+            14
+          ],
+          [
+            "compute java.io.DataInputStream.readFully",
+            14
+          ],
+          [
+            "main sun.nio.fs.UnixNativeDispatcher.open0",
+            14
+          ],
+          [
+            "compute org.powernukkitx.level.format.Chunk.writeState",
+            13
+          ],
+          [
+            "compute java.lang.invoke.Invokers.checkCustomized",
+            13
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.get",
+            11
+          ]
+        ],
+        "inclusive": [
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync",
+            1799
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.runTask",
+            1778
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0",
+            1747
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0",
+            1741
+          ],
+          [
+            "compute org.powernukkitx.level.generator.GenerateStage.applyAsync",
+            1736
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator$$Lambda.0x000000000a18b980.apply",
+            1728
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.uniComposeStage",
+            1705
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager$$Lambda.0x000000000a18aec0.run",
+            1695
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.thenCompose",
+            1689
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+            1679
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute",
+            1650
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask.doExec",
+            1603
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec",
+            1557
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool.runWorker",
+            1518
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$InterruptibleTask.exec",
+            1510
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinWorkerThread.run",
+            1462
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$PopulateStage.apply",
+            1122
+          ],
+          [
+            "compute com.dfsek.terra.api.util.Column.forRanges",
+            1047
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1",
+            974
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000000a35d0e8.accept",
+            968
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate",
+            968
+          ],
+          [
+            "compute java.util.ArrayList.forEach",
+            964
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.forEach",
+            956
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2",
+            956
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000000a35ceb8.accept",
+            950
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            759
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation",
+            726
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0",
+            714
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction.getNoiseRaw",
+            693
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3",
+            692
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x000000000a341cb0.apply",
+            691
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            691
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure",
+            681
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0",
+            673
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x000000000a35d558.accept",
+            669
+          ],
+          [
+            "compute java.util.concurrent.ConcurrentHashMap.compute",
+            665
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+            635
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.computeIfAbsent",
+            623
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$TerrainStage.apply",
+            618
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalCache.computeIfAbsent",
+            601
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample2",
+            601
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            581
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            573
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            573
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXServerWorld$1.commit",
+            548
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            517
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal",
+            515
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.PipelineImpl.generateChunk",
+            512
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider$$Lambda.0x000000000a11f338.load",
+            489
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            484
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.lambda$newMappingFunction$0",
+            481
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache$$Lambda.0x000000000a140ad0.apply",
+            470
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic",
+            358
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            350
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket$$Lambda.0x000000000a43caa0.run",
+            347
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.stage",
+            347
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.lambda$stageDiagnostic$0",
+            347
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.publish",
+            341
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.drain",
+            341
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            341
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.get",
+            328
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            317
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.loadPlacement",
+            305
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.lambda$new$1",
+            296
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn$$Lambda.0x000000000a42b668.get",
+            296
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.get",
+            296
+          ],
+          [
+            "compute com.dfsek.terra.api.util.generic.Lazy.initialize",
+            295
+          ],
+          [
+            "compute com.dfsek.terra.api.util.generic.Lazy.value",
+            295
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBaseBiome",
+            282
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceListStage.apply",
+            275
+          ]
+        ],
+        "allocationWeightsNotRSS": [
+          [
+            "com/dfsek/terra/addons/noise/paralithic/noise/SeedContext",
+            13521123624
+          ],
+          [
+            "org/powernukkitx/math/Vector3",
+            12485059576
+          ],
+          [
+            "[J",
+            11898978664
+          ],
+          [
+            "[Ljava/lang/Object;",
+            8091804568
+          ],
+          [
+            "[B",
+            7032836080
+          ],
+          [
+            "org/powernukkitx/block/BlockAir",
+            5439258472
+          ],
+          [
+            "[D",
+            3463963800
+          ],
+          [
+            "com/dfsek/terra/addons/biome/pipeline/v2/pipeline/BiomeChunkImpl$ViewPoint",
+            778681840
+          ],
+          [
+            "[I",
+            691498920
+          ],
+          [
+            "java/lang/String",
+            650945640
+          ],
+          [
+            "sun/nio/fs/UnixFileAttributes",
+            485690208
+          ],
+          [
+            "java/nio/HeapByteBuffer",
+            436400880
+          ],
+          [
+            "sun/nio/cs/UTF_8$Decoder",
+            376141784
+          ],
+          [
+            "sun/nio/fs/UnixPath",
+            365602072
+          ],
+          [
+            "java/util/ImmutableCollections$ListItr",
+            338465800
+          ],
+          [
+            "java/util/HashMap$Node",
+            311080024
+          ],
+          [
+            "org/powernukkitx/terra/delegate/PNXBlockType",
+            288820416
+          ],
+          [
+            "[S",
+            284667672
+          ],
+          [
+            "org/powernukkitx/terra/crosschunk/journal/ChunkPos",
+            263002240
+          ],
+          [
+            "java/nio/HeapCharBuffer",
+            237594192
+          ],
+          [
+            "java/lang/Double",
+            205118272
+          ],
+          [
+            "[C",
+            194039600
+          ],
+          [
+            "java/util/TreeMap$Entry",
+            192669912
+          ],
+          [
+            "jdk/internal/ref/CleanerImpl$PhantomCleanableRef",
+            188072552
+          ],
+          [
+            "org/powernukkitx/terra/crosschunk/journal/RegionalEventRouting$Region",
+            184428336
+          ],
+          [
+            "org/powernukkitx/terra/crosschunk/journal/CowNativeIndex$Key",
+            182775008
+          ],
+          [
+            "sun/nio/ch/FileChannelImpl",
+            170888864
+          ],
+          [
+            "[Ljava/lang/reflect/Type;",
+            149302712
+          ],
+          [
+            "[Ljava/util/HashMap$Node;",
+            139450384
+          ],
+          [
+            "java/util/ImmutableCollections$List12",
+            139018672
+          ]
+        ],
+        "waitEventCount": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            874
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            193
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            174
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            80
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            59
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            55
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            51
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            50
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            45
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            34
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            25
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            17
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            16
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            15
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            13
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            6
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            5
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            4
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            3
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.finishPopulation",
+            3
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.SharedColumnMemo$Plan.compute",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            1
+          ]
+        ],
+        "waitSeconds": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            35.48363075999998
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            11.325442491999997
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            7.997697075999999
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            3.299218044
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            3.1962042499999983
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            3.1253067380000004
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            2.2955956690000003
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            2.2541623540000004
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            2.244677614
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            2.087951385
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            1.7885069050000002
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            1.451802215
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            1.186630245
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.921245729
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.6919382900000001
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            0.682181721
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.554520997
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.268757204
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            0.190866484
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            0.143031353
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.SharedColumnMemo$Plan.compute",
+            0.131466271
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.115944556
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            0.052314163
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.finishPopulation",
+            0.043344807
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            0.038694344000000006
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.028961913
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            0.021286139
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.01466087
+          ]
+        ],
+        "allocationOriginWeightNotRSS": [
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            13025766976
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-1 org.powernukkitx.math.Vector3.floor",
+            12484324856
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.aggregatePreflight",
+            10888910128
+          ],
+          [
+            "main org.powernukkitx.utils.collection.nb.Int2ObjectNonBlockingMap$CHM.<init>",
+            6908052320
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-2 org.powernukkitx.registry.BlockRegistry.get",
+            5311420520
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            747095912
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            598618336
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            594989328
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            593471160
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.object",
+            545579832
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            512127960
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            509385216
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            499350864
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            495356648
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            432660624
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.rows",
+            398960176
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.utf",
+            389344640
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            377471360
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            363234288
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            363061288
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            351773232
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.IncrementalEpoch$Session.stamp",
+            333433728
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            297819832
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            283623216
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.decode",
+            283542312
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            275398584
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            244457952
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            243496256
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            237480224
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.pnx.PnxBlockStateCodec.encode",
+            196286448
+          ],
+          [
+            "main org.powernukkitx.registry.BlockRegistry.get",
+            186098496
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.RegionalEventRouting.region",
+            184428336
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.paralithic.ExpressionIMPL_239.evaluate",
+            175271112
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.IncrementalEpoch$Session.stamp",
+            173350312
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.readString",
+            166228056
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.cgroupAvailableBytes",
+            160904664
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            158374464
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.delegate.PNXBlockStateDelegate.getBlockType",
+            156936712
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.object",
+            150535936
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.IncrementalEpoch.decode",
+            149534560
+          ]
+        ],
+        "gc": {
+          "G1New": 23,
+          "G1Full": 1
+        }
+      }
+    },
+    {
+      "id": 164242914803,
+      "mode": "off",
+      "seed": "999",
+      "profile": {
+        "events": {
+          "jdk.ObjectAllocationSample": 15281,
+          "jdk.NativeMethodSample": 2803,
+          "jdk.ThreadPark": 10934,
+          "jdk.JavaMonitorEnter": 49,
+          "jdk.ExecutionSample": 1695,
+          "jdk.GarbageCollection": 18
+        },
+        "sampleThreads": {
+          "Console Thread": 590,
+          "ComputeThreadPool-thread-0": 1090,
+          "Netty Server IO #0": 590,
+          "NetherNet signaling acceptor": 589,
+          "Netty Server IO #1": 593,
+          "ComputeThreadPool-thread-1": 852,
+          "main": 135,
+          "Log4j2-TF-2-AsyncLoggerConfig-1": 3,
+          "PNX-Terra-derived-retire": 51,
+          "Thread-8": 3,
+          "Thread-9": 1,
+          "Thread-7": 1
+        },
+        "leaf": [
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.SimplexStyleSampler.gradCoord",
+            160
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            135
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.open0",
+            81
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.rename0",
+            80
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.CellularSampler.getNoiseRaw",
+            68
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get",
+            60
+          ],
+          [
+            "compute java.util.IdentityHashMap.get",
+            55
+          ],
+          [
+            "compute java.lang.ThreadLocal$ThreadLocalMap.getEntry",
+            49
+          ],
+          [
+            "compute java.util.HashMap.getNode",
+            49
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.PseudoErosionSampler.erosion",
+            46
+          ],
+          [
+            "compute org.powernukkitx.terra.RleBaseTerrain.get",
+            45
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            41
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            38
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.stat0",
+            37
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            36
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.force0",
+            34
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.access0",
+            31
+          ],
+          [
+            "compute java.security.MessageDigest$Delegate.engineUpdate",
+            31
+          ],
+          [
+            "compute org.powernukkitx.terra.SharedColumnMemo$1.get",
+            31
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            30
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.read0",
+            30
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction.eval",
+            29
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXServerWorld.stableState",
+            28
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler.getNoiseRaw",
+            26
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init>",
+            23
+          ],
+          [
+            "compute sun.nio.fs.UnixNativeDispatcher.lstat0",
+            23
+          ],
+          [
+            "compute org.powernukkitx.level.Level.getDimensionData",
+            21
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            19
+          ],
+          [
+            "compute java.io.FileDescriptor.close0",
+            17
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            16
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw",
+            16
+          ],
+          [
+            "compute java.io.UnixFileSystem.getSpace0",
+            15
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.paletteAt",
+            15
+          ],
+          [
+            "compute it.unimi.dsi.fastutil.ints.Int2ByteOpenHashMap.remove",
+            14
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$TerrainStage.lambda$apply$4",
+            14
+          ],
+          [
+            "compute java.io.ByteArrayInputStream.read",
+            13
+          ],
+          [
+            "compute org.powernukkitx.level.format.Chunk.getSectionInternal",
+            13
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler.noise",
+            12
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.normalize",
+            12
+          ],
+          [
+            "compute sun.nio.ch.UnixFileDispatcherImpl.write0",
+            11
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentity.text",
+            8
+          ],
+          [
+            "compute com.dfsek.paralithic.ExpressionIMPL_8.evaluate",
+            8
+          ],
+          [
+            "main sun.nio.fs.UnixNativeDispatcher.open0",
+            8
+          ],
+          [
+            "compute java.lang.invoke.Invokers.checkCustomized",
+            8
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceListStage.apply",
+            7
+          ]
+        ],
+        "inclusive": [
+          [
+            "compute org.powernukkitx.level.generator.GenerateStage.applyAsync",
+            1161
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0",
+            1152
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator$$Lambda.0x00000000521a4000.apply",
+            1135
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.uniComposeStage",
+            1123
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync",
+            1117
+          ],
+          [
+            "compute java.util.concurrent.CompletableFuture.thenCompose",
+            1111
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.runTask",
+            1102
+          ],
+          [
+            "compute org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+            1098
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0",
+            1078
+          ],
+          [
+            "compute org.powernukkitx.level.generator.ChunkGenerationManager$$Lambda.0x000000005219f888.run",
+            1048
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute",
+            976
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask.doExec",
+            901
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinTask$InterruptibleTask.exec",
+            870
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec",
+            858
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$PopulateStage.apply",
+            833
+          ],
+          [
+            "compute com.dfsek.terra.api.util.Column.forRanges",
+            823
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinPool.runWorker",
+            823
+          ],
+          [
+            "compute java.util.concurrent.ForkJoinWorkerThread.run",
+            797
+          ],
+          [
+            "compute com.dfsek.terra.api.structure.feature.BinaryColumn.forEach",
+            795
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1",
+            795
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x00000000523d6cb0.accept",
+            786
+          ],
+          [
+            "compute java.util.ArrayList.forEach",
+            778
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2",
+            775
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate",
+            765
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x00000000523d6850.accept",
+            763
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise",
+            762
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction.getNoiseRaw",
+            733
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3",
+            731
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0",
+            731
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample3Original",
+            730
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x000000005230e5a8.apply",
+            714
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            684
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.sample2",
+            678
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.pipeline.PipelineImpl.generateChunk",
+            677
+          ],
+          [
+            "compute java.util.concurrent.ConcurrentHashMap.compute",
+            674
+          ],
+          [
+            "compute com.dfsek.terra.api.util.collection.ProbabilityCollection.get",
+            667
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval",
+            666
+          ],
+          [
+            "compute com.dfsek.terra.addons.noise.paralithic.noise.NoiseMemoCache.sample",
+            656
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider$$Lambda.0x000000005212f350.load",
+            649
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.lambda$newMappingFunction$0",
+            644
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache$$Lambda.0x0000000052153398.apply",
+            629
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+            627
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure",
+            626
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0",
+            620
+          ],
+          [
+            "compute com.dfsek.terra.addons.generation.feature.FeatureGenerationStage$$Lambda.0x00000000523d75a0.accept",
+            620
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.BoundedLocalCache.computeIfAbsent",
+            605
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalCache.computeIfAbsent",
+            583
+          ],
+          [
+            "compute org.powernukkitx.terra.delegate.PNXServerWorld$1.commit",
+            580
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation",
+            526
+          ],
+          [
+            "compute com.github.benmanes.caffeine.cache.LocalLoadingCache.get",
+            445
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBiome",
+            439
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal",
+            437
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider.getBaseBiome",
+            395
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.drain",
+            375
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.publish",
+            374
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            374
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.pipeline.v2.stage.mutators.ReplaceListStage.apply",
+            373
+          ],
+          [
+            "compute com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.getColumn",
+            372
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic",
+            368
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket$$Lambda.0x0000000052452218.run",
+            365
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            365
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.stage",
+            365
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.lambda$stageDiagnostic$0",
+            365
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.sample",
+            346
+          ],
+          [
+            "compute org.powernukkitx.terra.TerraGenerator$TerrainStage.apply",
+            345
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.compute",
+            317
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.computeTarget",
+            288
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.targetReference",
+            283
+          ],
+          [
+            "compute com.dfsek.terra.addons.chunkgenerator.generation.NoiseChunkGenerator3D.generateChunkData",
+            265
+          ],
+          [
+            "compute org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            264
+          ]
+        ],
+        "allocationWeightsNotRSS": [
+          [
+            "[B",
+            15530707944
+          ],
+          [
+            "java/lang/Long",
+            14906492064
+          ],
+          [
+            "com/github/benmanes/caffeine/cache/BoundedLocalCache$EvictContext",
+            11746351800
+          ],
+          [
+            "org/powernukkitx/level/Position",
+            8025843168
+          ],
+          [
+            "java/util/concurrent/locks/AbstractQueuedSynchronizer$ExclusiveNode",
+            5422666480
+          ],
+          [
+            "[D",
+            3361807512
+          ],
+          [
+            "com/dfsek/terra/addons/biome/pipeline/v2/pipeline/BiomeChunkImpl$ViewPoint",
+            1157017432
+          ],
+          [
+            "com/dfsek/terra/addons/noise/paralithic/noise/SeedContext",
+            994830248
+          ],
+          [
+            "[Ljava/lang/Object;",
+            790430528
+          ],
+          [
+            "[J",
+            724565576
+          ],
+          [
+            "[I",
+            515447224
+          ],
+          [
+            "sun/nio/fs/UnixFileAttributes",
+            506154048
+          ],
+          [
+            "java/lang/String",
+            380415584
+          ],
+          [
+            "org/powernukkitx/terra/delegate/PNXBlockType",
+            277401808
+          ],
+          [
+            "java/util/ImmutableCollections$ListItr",
+            215431976
+          ],
+          [
+            "java/util/TreeMap$KeyIterator",
+            201154136
+          ],
+          [
+            "[S",
+            189495792
+          ],
+          [
+            "java/nio/HeapByteBuffer",
+            179195184
+          ],
+          [
+            "java/nio/channels/spi/AbstractInterruptibleChannel$1",
+            174130960
+          ],
+          [
+            "[C",
+            163979960
+          ],
+          [
+            "java/util/HashMap$Node",
+            136728320
+          ],
+          [
+            "sun/nio/fs/UnixPath",
+            110457720
+          ],
+          [
+            "java/util/regex/Pattern$TreeInfo",
+            105515472
+          ],
+          [
+            "[Ljava/util/HashMap$Node;",
+            105484224
+          ],
+          [
+            "jdk/internal/ref/CleanerImpl$PhantomCleanableRef",
+            103644424
+          ],
+          [
+            "[Ljava/lang/reflect/Type;",
+            95994856
+          ],
+          [
+            "java/io/FileDescriptor",
+            93087752
+          ],
+          [
+            "sun/nio/ch/FileChannelImpl",
+            90367288
+          ],
+          [
+            "org/powernukkitx/block/BlockAir",
+            80879680
+          ],
+          [
+            "[Z",
+            79872544
+          ]
+        ],
+        "waitEventCount": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            2292
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            420
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            406
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            60
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            54
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            46
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            43
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            38
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            37
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            35
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            33
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            26
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            21
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            13
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            8
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            6
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            4
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            2
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            2
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$Lease.close",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            1
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            1
+          ]
+        ],
+        "waitSeconds": [
+          [
+            "main org.powernukkitx.Server.waitHandlingInbound",
+            46.83491946699999
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            16.207700772999996
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendPlacementGroupForTest",
+            12.960603638000002
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            4.015106333
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            3.020079623000002
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isAnchorCompleted",
+            2.8363135989999986
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementDigestFor",
+            2.6584901400000005
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.808356971
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target",
+            1.5880342040000004
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendChunkApplied",
+            1.5689271290000002
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            1.2417320840000001
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            1.1663472590000004
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorCompleted",
+            1.123829003
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.drainDiagnosticGrouping",
+            0.878085093
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.8273337540000001
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            0.428307538
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.placementsFor",
+            0.338875449
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$Lease.close",
+            0.280723835
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic",
+            0.258817071
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.161574151
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.ticketFinished",
+            0.150734495
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.appendAnchorStarted",
+            0.12673531500000002
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PlacementJournal.isChunkApplied",
+            0.081420563
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$AnchorSession.beginPlacement",
+            0.06857921
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.registerTarget",
+            0.035857482
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.025634899
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireNewWorldImmutableGrouping",
+            0.024210295
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.refreshCompletedAnchors",
+            0.020181722
+          ]
+        ],
+        "allocationOriginWeightNotRSS": [
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            15231548760
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            11933728736
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-1 ?",
+            11746354616
+          ],
+          [
+            "main org.powernukkitx.level.Position.fromObject",
+            7988663240
+          ],
+          [
+            "ForkJoinPool.commonPool-worker-2 ?",
+            5422666864
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            789312432
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            651589472
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.v2AvailableBytesScratch",
+            457182928
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init>",
+            375148672
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch.seedContext",
+            343240776
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            293450672
+          ],
+          [
+            "PNX-Terra-derived-retire org.powernukkitx.terra.crosschunk.journal.PlacementJournal.requireSameFileStore",
+            288085440
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            287888752
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            247082976
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            223752520
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.ControlSampleScratch.readFresh",
+            215287888
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalFileSystem.lambda$exists$0",
+            210599368
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.RegionalEventRouting$Route.lambda$new$0",
+            205343432
+          ],
+          [
+            "main org.powernukkitx.terra.crosschunk.journal.PackedCowObjects.readCommitted",
+            198028360
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_148.pnxEvaluateThree",
+            196594504
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalFileSystem.lambda$exists$0",
+            188700960
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw",
+            178060072
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.openShard",
+            157720120
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_71.pnxEvaluateThree",
+            150871664
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.openShard",
+            148616072
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CompositeEpoch.encodeV2",
+            142499064
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.availableBeforeReservations",
+            142342728
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.delegate.PNXBlockStateDelegate.getBlockType",
+            141876960
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.delegate.PNXBlockStateDelegate.getBlockType",
+            135524848
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalShardedIndex.shardPath",
+            128803848
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.level.generator.object.BlockManager.<init>",
+            126626968
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_82.pnxEvaluateThree",
+            124998712
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.JournalCommittedDiskUsage.storeKey",
+            124550344
+          ],
+          [
+            "ComputeThreadPool-thread-1 com.dfsek.paralithic.ExpressionIMPL_34.evaluate",
+            124388464
+          ],
+          [
+            "main org.powernukkitx.registry.BlockRegistry.get",
+            124143112
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.files",
+            123984416
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.read",
+            122451536
+          ],
+          [
+            "ComputeThreadPool-thread-0 org.powernukkitx.terra.delegate.PNXProtoChunk.setBlock",
+            118894328
+          ],
+          [
+            "ComputeThreadPool-thread-1 org.powernukkitx.terra.crosschunk.journal.CowNativeIndex.selectedPageRef",
+            117044752
+          ],
+          [
+            "ComputeThreadPool-thread-0 com.dfsek.paralithic.ExpressionIMPL_95.pnxEvaluateThree",
+            116189064
+          ]
+        ],
+        "gc": {
+          "G1New": 10,
+          "G1Full": 8
+        }
+      }
+    }
+  ]
+}

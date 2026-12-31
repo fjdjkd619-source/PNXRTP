@@ -528,3 +528,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Flag-off uses original Lease directly, no wrapper or retained optional reservation.
+
+# Rerun after moving retry witness extraction below the assembled fresh+cold logs.
