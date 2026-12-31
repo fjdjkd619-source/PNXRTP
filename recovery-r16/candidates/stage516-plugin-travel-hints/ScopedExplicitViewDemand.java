@@ -277,7 +277,7 @@ public final class ScopedExplicitViewDemand {
    long n=issued.incrementAndGet();if(n==1||(n&63L)==0)System.out.printf("P121_EXPLICIT_VIEW_DEMAND issued=%d cap=%d active=%d target=%d,%d%n",n,CAP,book.size(),x,z);
    future.whenComplete((chunk,err)->{
     book.release(activeKey);
-    if(hinted){if(err==null&&chunk instanceof org.powernukkitx.level.format.Chunk c&&!c.isDiscarded()&&c.isGenerationComplete()&&c.isLightingReady()&&c.isAvailable()&&!c.isGenerationPublicationPending()){long n=TRAVEL_COMPLETED.incrementAndGet();System.out.printf("P121_TRAVEL_HINT_COMPLETE n=%d target=%d,%d%n",n,(int)(activeKey>>32),(int)activeKey);}else{long n=TRAVEL_FAILED.incrementAndGet();System.out.printf("P121_TRAVEL_HINT_FAILURE n=%d type=%s%n",n,err==null?"unready-native-result":err.getClass().getName());}}
+    if(hinted){if(err==null&&chunk instanceof org.powernukkitx.level.format.Chunk c&&!c.isDiscarded()&&c.isGenerationComplete()&&c.isLightingReady()&&c.isAvailable()&&!c.isGenerationPublicationPending()){long hintCompletedCount=TRAVEL_COMPLETED.incrementAndGet();System.out.printf("P121_TRAVEL_HINT_COMPLETE n=%d target=%d,%d%n",hintCompletedCount,(int)(activeKey>>32),(int)activeKey);}else{long hintFailedCount=TRAVEL_FAILED.incrementAndGet();System.out.printf("P121_TRAVEL_HINT_FAILURE n=%d type=%s%n",hintFailedCount,err==null?"unready-native-result":err.getClass().getName());}}
     if(err==null){long completed=done.incrementAndGet();if(completed==1||(completed&63L)==0)System.out.printf("P121_EXPLICIT_VIEW_COMPLETE n=%d active=%d%n",completed,book.size());}
     else{long failures=failed.incrementAndGet();if(failures==1||(failures&31L)==0)System.out.printf("P121_EXPLICIT_VIEW_FAILURE n=%d type=%s%n",failures,err.getClass().getName());}
    });
