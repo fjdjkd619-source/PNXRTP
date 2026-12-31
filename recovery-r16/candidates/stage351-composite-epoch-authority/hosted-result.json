@@ -1,0 +1,16 @@
+{
+  "run": 52891178819,
+  "job": 163743279471,
+  "artifact": 18299338696,
+  "verdict": "PASS single CURRENT exact native metadata and stable locator roots",
+  "prefix": 1240,
+  "final": 3277,
+  "baseMetadataShards": 1293,
+  "finalMetadataShards": 2495,
+  "baseStableIds": 984,
+  "finalStableIds": 2503,
+  "oldAndNewRootCrash": true,
+  "exactNativeMetadata": true,
+  "exactStableOffsets": true,
+  "note": "Actual native derived metadata supplied by isolated native prefix/active overlay; raw native frame epoch fixture only. Next native bound journal owns active writes and rollover."
+}
