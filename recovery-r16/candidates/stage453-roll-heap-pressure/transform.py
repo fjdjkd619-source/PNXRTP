@@ -67,7 +67,7 @@ s=once(s,"    private long runtimeRollBytes=8L*1024L*1024L;","""    private long
                 catch(JournalHeapBudget.HeapAdmissionDeniedException still){pressure=still;}
             }
             boolean spilled;
-            lock.lock();try{ensureOpen();spilled=placementStore.spillForRollHeapPressure();}finally{lock.unlock();}
+            lock.lock();try{ensureOpen();spilled=placementStore.spillForRollHeapPressure();}catch(IOException|RuntimeException|Error failure){poisoned=true;throw failure;}finally{lock.unlock();}
             if(spilled)return alreadyLocked?JournalMaintenanceGate.tryAcquire(maintenancePath):JournalMaintenanceGate.acquire(maintenancePath);
             throw pressure;
         }
@@ -83,7 +83,7 @@ s=once(s,'''        if(ownsCompositeSession&&writableMountedTail()&&
             // resource denial; hard native append bounds below remain intact.
             boolean urgent=channel.size()>=IncrementalEpoch.MAX_TAIL-8L*1024*1024
                     ||nextSequence-1L-checkpointWatermark>=COMPACTION_EVENT_INTERVAL-64;
-            if(!ROLL_HEAP_RELIEF||urgent||System.nanoTime()-rollHeapRetryNanos>=0){
+            if(!ROLL_HEAP_RELIEF||urgent||rollHeapRetryNanos==0||System.nanoTime()-rollHeapRetryNanos>=0){
                 try{rolloverCompositeInPlaceForFixture();rollHeapRetryNanos=0;}
                 catch(JournalCapacityException denied){if(poisoned)throw denied;}
                 catch(JournalHeapBudget.HeapAdmissionDeniedException denied){
