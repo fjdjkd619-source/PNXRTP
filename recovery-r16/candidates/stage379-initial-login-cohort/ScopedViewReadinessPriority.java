@@ -45,7 +45,7 @@ final class ScopedViewReadinessPriority {
     static Set<Long> loginRoots(JoinBudget join,Set<Long> requests,LongPredicate unfinished){
         if(join.remaining()<=0||join.radius()<1||join.radius()>8)return Set.of();
         var roots=new ArrayList<Long>();for(long k:requests)if(distance(k,join.center())<=join.radius()&&unfinished.test(k))roots.add(k);
-        roots.sort(Comparator.comparingLong((Long k)->distance(k,join.center())).thenComparingLong(k->Math.abs((long)(int)(k>>32)-(int)(join.center()>>32))+Math.abs((long)(int)k-(int)join.center())).thenComparingLong(Long::longValue));
+        roots.sort(Comparator.comparingLong((Long k)->distance(k,join.center())).thenComparingLong(k->Math.abs((long)(int)(k>>32)-(int)(join.center()>>32))+Math.abs((long)(int)k.longValue()-(int)join.center())).thenComparingLong(Long::longValue));
         return Set.copyOf(roots.subList(0,Math.min(roots.size(),Math.min(64,join.remaining()))));
     }
     static List<Blocker> combinedJoinBlockers(List<Blocker> current,List<Blocker> join){
