@@ -1,0 +1,41 @@
+{
+  "run": 52873266960,
+  "timed": {
+    "job": 163683731671,
+    "totalToSpawn": 298.48,
+    "warmSpawn": 9.51,
+    "anchors": 495,
+    "durable": 122,
+    "slowRate": 0.792,
+    "fastRate": 0.333,
+    "slowDistance": 96.26,
+    "fastDistance": 63.996,
+    "minNear": [
+      3,
+      1
+    ],
+    "minTps": 18.04,
+    "sharedHitWitness": 126877697,
+    "sharedMissWitness": 105275226
+  },
+  "shadow": {
+    "job": 163683732085,
+    "totalToSpawn": 298.29,
+    "warmSpawn": 2.5,
+    "anchors": 482,
+    "durable": 126,
+    "slowRate": 0.458,
+    "fastRate": 0.208,
+    "slowDistance": 94.66,
+    "fastDistance": 39.998,
+    "minNear": [
+      3,
+      3
+    ],
+    "minTps": 17.74,
+    "sharedHitWitness": 141557761,
+    "sharedMissWitness": 71580962,
+    "exactShadow": true
+  },
+  "conclusion": "Both functional and verified exact shared shadow, timed TPS passed but sustained rates and fast displacement/near coverage RED. Large miss volume motivates packed exact codes for 256 chunk groups, no approximation."
+}
