@@ -1,0 +1,368 @@
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/noise/NoiseFunction2.class 1f39bd0b03fb413b3223dfe3d3f7a96b1adce5815516c1de6102839224f8e2ff
+Compiled from "NoiseFunction2.java"
+public class com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2 implements com.dfsek.paralithic.functions.dynamic.DynamicFunction {
+  private final com.dfsek.terra.api.noise.NoiseSampler gen;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  public com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2(com.dfsek.terra.api.noise.NoiseSampler);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         9: return
+
+  public double eval(double...);
+    descriptor: ([D)D
+    Code:
+         0: new           #13                 // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #15                 // String Cannot evaluate seeded function without seed context.
+         6: invokespecial #17                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public double eval(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: aload_1
+         5: checkcast     #20                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         8: invokevirtual #22                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.getSeed:()J
+        11: aload_2
+        12: iconst_0
+        13: daload
+        14: aload_2
+        15: iconst_1
+        16: daload
+        17: invokeinterface #26,  7           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDD)D
+        22: dreturn
+
+  public int getArgNumber();
+    descriptor: ()I
+    Code:
+         0: iconst_2
+         1: ireturn
+
+  public com.dfsek.paralithic.node.Statefulness statefulness();
+    descriptor: ()Lcom/dfsek/paralithic/node/Statefulness;
+    Code:
+         0: getstatic     #32                 // Field com/dfsek/paralithic/node/Statefulness.CONTEXTUAL:Lcom/dfsek/paralithic/node/Statefulness;
+         3: areturn
+}
+
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/noise/SaltedNoiseFunction2.class ff3a36d80e22d733a157a3b3ef737c3f5f41532a2d0f90b5386e2465a7f2e4ac
+Compiled from "SaltedNoiseFunction2.java"
+public class com.dfsek.terra.addons.noise.paralithic.noise.SaltedNoiseFunction2 implements com.dfsek.paralithic.functions.dynamic.DynamicFunction {
+  private final com.dfsek.terra.api.noise.NoiseSampler gen;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  public com.dfsek.terra.addons.noise.paralithic.noise.SaltedNoiseFunction2(com.dfsek.terra.api.noise.NoiseSampler);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         9: return
+
+  public double eval(double...);
+    descriptor: ([D)D
+    Code:
+         0: new           #13                 // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #15                 // String Cannot evaluate seeded function without seed context.
+         6: invokespecial #17                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public double eval(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: aload_1
+         5: checkcast     #20                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         8: invokevirtual #22                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.getSeed:()J
+        11: aload_2
+        12: iconst_2
+        13: daload
+        14: d2l
+        15: ladd
+        16: aload_2
+        17: iconst_0
+        18: daload
+        19: aload_2
+        20: iconst_1
+        21: daload
+        22: invokeinterface #26,  7           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDD)D
+        27: dreturn
+
+  public int getArgNumber();
+    descriptor: ()I
+    Code:
+         0: iconst_3
+         1: ireturn
+
+  public com.dfsek.paralithic.node.Statefulness statefulness();
+    descriptor: ()Lcom/dfsek/paralithic/node/Statefulness;
+    Code:
+         0: getstatic     #32                 // Field com/dfsek/paralithic/node/Statefulness.CONTEXTUAL:Lcom/dfsek/paralithic/node/Statefulness;
+         3: areturn
+}
+
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/noise/SaltedNoiseFunction3.class 168df8cd4f3c87ec2f75ae5a848737ea0f8f4499e135e3cc18261f6ddba3e17a
+Compiled from "SaltedNoiseFunction3.java"
+public class com.dfsek.terra.addons.noise.paralithic.noise.SaltedNoiseFunction3 implements com.dfsek.paralithic.functions.dynamic.DynamicFunction {
+  private final com.dfsek.terra.api.noise.NoiseSampler gen;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  public com.dfsek.terra.addons.noise.paralithic.noise.SaltedNoiseFunction3(com.dfsek.terra.api.noise.NoiseSampler);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         9: return
+
+  public double eval(double...);
+    descriptor: ([D)D
+    Code:
+         0: new           #13                 // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #15                 // String Cannot evaluate seeded function without seed context.
+         6: invokespecial #17                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public double eval(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: aload_1
+         5: checkcast     #20                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         8: invokevirtual #22                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.getSeed:()J
+        11: aload_2
+        12: iconst_3
+        13: daload
+        14: d2l
+        15: ladd
+        16: aload_2
+        17: iconst_0
+        18: daload
+        19: aload_2
+        20: iconst_1
+        21: daload
+        22: aload_2
+        23: iconst_2
+        24: daload
+        25: invokeinterface #26,  9           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDDD)D
+        30: dreturn
+
+  public int getArgNumber();
+    descriptor: ()I
+    Code:
+         0: iconst_4
+         1: ireturn
+
+  public com.dfsek.paralithic.node.Statefulness statefulness();
+    descriptor: ()Lcom/dfsek/paralithic/node/Statefulness;
+    Code:
+         0: getstatic     #32                 // Field com/dfsek/paralithic/node/Statefulness.CONTEXTUAL:Lcom/dfsek/paralithic/node/Statefulness;
+         3: areturn
+}
+
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/noise/NoiseFunction3.class 3e1d5b7f7c72be3bd331b76d92eb41fa1507748c81f6ee46e04ec9d52e15dc1b
+Compiled from "NoiseFunction3.java"
+public class com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction3 implements com.dfsek.paralithic.functions.dynamic.DynamicFunction {
+  private final com.dfsek.terra.api.noise.NoiseSampler gen;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  public com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction3(com.dfsek.terra.api.noise.NoiseSampler);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         9: return
+
+  public double eval(double...);
+    descriptor: ([D)D
+    Code:
+         0: new           #13                 // class java/lang/UnsupportedOperationException
+         3: dup
+         4: ldc           #15                 // String Cannot evaluate seeded function without seed context.
+         6: invokespecial #17                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+         9: athrow
+
+  public double eval(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field gen:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: aload_1
+         5: checkcast     #20                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         8: invokevirtual #22                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.getSeed:()J
+        11: aload_2
+        12: iconst_0
+        13: daload
+        14: aload_2
+        15: iconst_1
+        16: daload
+        17: aload_2
+        18: iconst_2
+        19: daload
+        20: invokeinterface #26,  9           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDDD)D
+        25: dreturn
+
+  public int getArgNumber();
+    descriptor: ()I
+    Code:
+         0: iconst_3
+         1: ireturn
+
+  public com.dfsek.paralithic.node.Statefulness statefulness();
+    descriptor: ()Lcom/dfsek/paralithic/node/Statefulness;
+    Code:
+         0: getstatic     #32                 // Field com/dfsek/paralithic/node/Statefulness.CONTEXTUAL:Lcom/dfsek/paralithic/node/Statefulness;
+         3: areturn
+}
+
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.class 01f9cc041a4f86bc19c3b28e15da914945394e853fa2b73d0098f1e7cb37b1a0
+Compiled from "SeedContext.java"
+public class com.dfsek.terra.addons.noise.paralithic.noise.SeedContext implements com.dfsek.paralithic.functions.dynamic.Context {
+  private final long seed;
+    descriptor: J
+
+  public com.dfsek.terra.addons.noise.paralithic.noise.SeedContext(long);
+    descriptor: (J)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: lload_1
+         6: putfield      #7                  // Field seed:J
+         9: return
+
+  public long getSeed();
+    descriptor: ()J
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field seed:J
+         4: lreturn
+}
+
+SEED_CONTEXT_REFERENCE Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/samplers/noise/ExpressionFunction.class f4e67de1a95768e7a13bf6a39e57d96ea45fa22c150ae6a443d64c7e7ff84d7f
+Compiled from "ExpressionFunction.java"
+public class com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction extends com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction {
+  private final com.dfsek.paralithic.Expression expression;
+    descriptor: Lcom/dfsek/paralithic/Expression;
+
+  public com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction(java.util.Map<java.lang.String, com.dfsek.paralithic.functions.Function>, java.lang.String, java.util.Map<java.lang.String, java.lang.Double>, com.dfsek.paralithic.eval.parser.Parser$ParseOptions) throws com.dfsek.paralithic.eval.tokenizer.ParseException;
+    descriptor: (Ljava/util/Map;Ljava/lang/String;Ljava/util/Map;Lcom/dfsek/paralithic/eval/parser/Parser$ParseOptions;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method com/dfsek/terra/addons/noise/samplers/noise/NoiseFunction."<init>":()V
+         4: new           #7                  // class com/dfsek/paralithic/eval/parser/Parser
+         7: dup
+         8: aload         4
+        10: invokespecial #9                  // Method com/dfsek/paralithic/eval/parser/Parser."<init>":(Lcom/dfsek/paralithic/eval/parser/Parser$ParseOptions;)V
+        13: astore        5
+        15: new           #12                 // class com/dfsek/paralithic/eval/parser/Scope
+        18: dup
+        19: invokespecial #14                 // Method com/dfsek/paralithic/eval/parser/Scope."<init>":()V
+        22: astore        6
+        24: aload         6
+        26: ldc           #15                 // String x
+        28: invokevirtual #17                 // Method com/dfsek/paralithic/eval/parser/Scope.addInvocationVariable:(Ljava/lang/String;)V
+        31: aload         6
+        33: ldc           #21                 // String y
+        35: invokevirtual #17                 // Method com/dfsek/paralithic/eval/parser/Scope.addInvocationVariable:(Ljava/lang/String;)V
+        38: aload         6
+        40: ldc           #23                 // String z
+        42: invokevirtual #17                 // Method com/dfsek/paralithic/eval/parser/Scope.addInvocationVariable:(Ljava/lang/String;)V
+        45: aload_3
+        46: aload         6
+        48: dup
+        49: invokestatic  #25                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        52: pop
+        53: invokedynamic #31,  0             // InvokeDynamic #0:accept:(Lcom/dfsek/paralithic/eval/parser/Scope;)Ljava/util/function/BiConsumer;
+        58: invokeinterface #35,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        63: aload_1
+        64: aload         5
+        66: dup
+        67: invokestatic  #25                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        70: pop
+        71: invokedynamic #41,  0             // InvokeDynamic #1:accept:(Lcom/dfsek/paralithic/eval/parser/Parser;)Ljava/util/function/BiConsumer;
+        76: invokeinterface #35,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        81: aload_0
+        82: aload         5
+        84: aload_2
+        85: aload         6
+        87: invokevirtual #44                 // Method com/dfsek/paralithic/eval/parser/Parser.parse:(Ljava/lang/String;Lcom/dfsek/paralithic/eval/parser/Scope;)Lcom/dfsek/paralithic/Expression;
+        90: putfield      #48                 // Field expression:Lcom/dfsek/paralithic/Expression;
+        93: aload_0
+        94: dconst_1
+        95: putfield      #54                 // Field frequency:D
+        98: return
+
+  public double getNoiseRaw(long, double, double);
+    descriptor: (JDD)D
+    Code:
+         0: aload_0
+         1: getfield      #48                 // Field expression:Lcom/dfsek/paralithic/Expression;
+         4: new           #58                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         7: dup
+         8: lload_1
+         9: invokespecial #60                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext."<init>":(J)V
+        12: iconst_3
+        13: newarray       double
+        15: dup
+        16: iconst_0
+        17: dload_3
+        18: dastore
+        19: dup
+        20: iconst_1
+        21: dconst_0
+        22: dastore
+        23: dup
+        24: iconst_2
+        25: dload         5
+        27: dastore
+        28: invokeinterface #63,  3           // InterfaceMethod com/dfsek/paralithic/Expression.evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        33: dreturn
+
+  public double getNoiseRaw(long, double, double, double);
+    descriptor: (JDDD)D
+    Code:
+         0: aload_0
+         1: getfield      #48                 // Field expression:Lcom/dfsek/paralithic/Expression;
+         4: new           #58                 // class com/dfsek/terra/addons/noise/paralithic/noise/SeedContext
+         7: dup
+         8: lload_1
+         9: invokespecial #60                 // Method com/dfsek/terra/addons/noise/paralithic/noise/SeedContext."<init>":(J)V
+        12: iconst_3
+        13: newarray       double
+        15: dup
+        16: iconst_0
+        17: dload_3
+        18: dastore
+        19: dup
+        20: iconst_1
+        21: dload         5
+        23: dastore
+        24: dup
+        25: iconst_2
+        26: dload         7
+        28: dastore
+        29: invokeinterface #63,  3           // InterfaceMethod com/dfsek/paralithic/Expression.evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        34: dreturn
+}
+
+SEED_CONTEXT_AUDIT_PASS references= 6 definitions= 1 unique_definition_hashes= 1
