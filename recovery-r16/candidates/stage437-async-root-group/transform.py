@@ -102,7 +102,7 @@ s=once(s,"if(!ready||failed||closed||!pending.isEmpty())","if(!ready||failed||cl
 s=once(s,"@Override public void close(){requireOwner();discard();closed=true;}","@Override public void close(){requireOwner();try{awaitFlight();}catch(IOException failedGroup){failed=true;throw new UncheckedIOException(failedGroup);}finally{discard();closed=true;}}")
 p.write_text(s)
 p=S/"scheduler/CrossChunkDependencyScheduler.java";s=p.read_text()
-a='''                if(diagnosticBuffer!=null) diagnosticBuffer.close();
+a='''                if(diagnosticBuffer!=null)diagnosticBuffer.close();
                 if(!completed){
                     failed=true;
                     sessions.remove(anchor, this);

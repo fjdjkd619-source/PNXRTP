@@ -272,3 +272,5 @@ jobs:
           if-no-files-found: warn
 
 # Retry with existing transformed journal-close body preserved.
+
+# Match exact scheduler cancellation cleanup preimage.
