@@ -93,15 +93,15 @@ final class ScopedViewReadinessPriority {
         if((dx!=0||dz!=0)&&forward>0&&cross<=1&&d<=3)return 8+d;
         return 32+d*4+(forward<0?1:0);
     }
-    static long chooseRoot(Set<Long> roots,long center,int dx,int dz){
+    static Long chooseRoot(Set<Long> roots,long center,int dx,int dz){
         long best=0,rank=Long.MAX_VALUE;
         for(long root:roots){long r=directionalRank(root,center,dx,dz);if(r<rank||(r==rank&&r!=Long.MAX_VALUE&&Long.compare(root,best)<0)){best=root;rank=r;}}
-        return rank==Long.MAX_VALUE?Long.MIN_VALUE:best;
+        return rank==Long.MAX_VALUE?null:best;
     }
     static boolean keepRoot(long focus,Set<Long> roots,long center,int dx,int dz){
         if(!roots.contains(focus)||distance(focus,center)>3)return false;
-        long next=chooseRoot(roots,center,dx,dz);
-        if(next==Long.MIN_VALUE)return false;
+        Long next=chooseRoot(roots,center,dx,dz);
+        if(next==null)return false;
         // Finish admitted closure, unless a genuinely closer safety root is missing.
         return distance(next,center)>1||distance(focus,center)<=1;
     }
@@ -129,8 +129,8 @@ final class ScopedViewReadinessPriority {
                 long next=Long.MIN_VALUE;
                 for(int i=0;i<list.size();i++){
                     var c=list.get(Math.floorMod(m.next+i,list.size()));
-                    long candidate=chooseRoot(snapshot.roots,c.chunk,c.dx,c.dz);
-                    if(candidate!=Long.MIN_VALUE){selected=c;next=candidate;m.next=(m.next+i+1)%list.size();break;}
+                    Long candidate=chooseRoot(snapshot.roots,c.chunk,c.dx,c.dz);
+                    if(candidate!=null){selected=c;next=candidate;m.next=(m.next+i+1)%list.size();break;}
                 }
                 if(selected==null){m.focused=false;m.sources=null;return snapshot;}
                 m.focus=next;m.player=selected.id;m.sources=null;m.focused=true;

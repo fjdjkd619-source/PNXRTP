@@ -11,7 +11,8 @@ public class DirectionalPriorityContracts{
   must(!ScopedViewReadinessPriority.keepRoot(ahead,Set.of(ahead,near),center,1,0));
   must(ScopedViewReadinessPriority.keepRoot(ahead,Set.of(ahead,side),center,1,0));
   must(!ScopedViewReadinessPriority.keepRoot(ahead,Set.of(side),center,1,0));
-  must(ScopedViewReadinessPriority.chooseRoot(Set.of(k(Integer.MIN_VALUE,0)),k(Integer.MAX_VALUE,0),1,0)==Long.MIN_VALUE);
+  must(ScopedViewReadinessPriority.chooseRoot(Set.of(k(Integer.MIN_VALUE,0)),k(Integer.MAX_VALUE,0),1,0)==null);
+  must(ScopedViewReadinessPriority.chooseRoot(Set.of(k(Integer.MIN_VALUE,0)),k(Integer.MIN_VALUE,0),1,0)==Long.MIN_VALUE);
   var snapshot=new ScopedViewReadinessPriority.Snapshot(ahead,Set.of(ahead,behind),Set.of(ahead,k(3,0)),Set.of(center));
   must(snapshot.score(2,3,0,8)!=Integer.MAX_VALUE&&snapshot.score(2,-2,0,8)==Integer.MAX_VALUE);
   must(snapshot.score(4,2,0,8)<snapshot.score(2,3,0,8));

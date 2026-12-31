@@ -43,14 +43,14 @@ once("""    private int stableViewPairs;
         return result;
     }""","""    private int stableViewPairs;
     private org.powernukkitx.block.BlockState lastStableBase,lastStableFluid;
-    private BlockState lastStableView;
+    private BlockState lastStableView;\n    private boolean pairWitnessChecked;
     private BlockState rememberStable(org.powernukkitx.block.BlockState base,org.powernukkitx.block.BlockState fluid,BlockState view){
         lastStableBase=base;lastStableFluid=fluid;lastStableView=view;return view;
     }
     private BlockState memoStableView(org.powernukkitx.block.BlockState base,org.powernukkitx.block.BlockState fluid){
         if(Thread.currentThread()!=stableMemoOwner)return PNXBlockStateDelegate.fromLayers(base,fluid);
         if(lastStableView!=null&&base==lastStableBase&&fluid==lastStableFluid){
-            if(stableHitLocal==0&&STABLE_PAIR_WITNESS.compareAndSet(false,true))System.out.println("P121_STABLE_PAIR_HIT witness=true");
+            if(!pairWitnessChecked){pairWitnessChecked=true;if(STABLE_PAIR_WITNESS.compareAndSet(false,true))System.out.println("P121_STABLE_PAIR_HIT witness=true");}
             noteStableHit();return lastStableView;
         }
         var byFluid=stableViews.get(base);BlockState cached=byFluid==null?null:byFluid.get(fluid);
