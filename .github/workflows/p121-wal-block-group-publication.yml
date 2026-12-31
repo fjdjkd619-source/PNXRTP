@@ -203,7 +203,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual dual native WAL-first block-only batch publication compare (source spacing)
+      - name: Actual dual native WAL-first block-only batch publication compare (qualified map)
         env:
           PNX_SPARSE_FAST: ${{ matrix.sparse }}
           PNX_SEED: ${{ matrix.seed }}

@@ -15,7 +15,7 @@ s=once(s,"    void put(String family, String key, byte[] value) throws IOExcepti
         if(!rebuildableWalLive||unpublishedRecovery)throw new IOException("Rebuildable live WAL ownership required");
         Objects.requireNonNull(mutations,"mutations");
         if(mutations.isEmpty())return;
-        Map<Path,List<Mutation>> groups=new LinkedHashMap<>();
+        Map<Path,List<Mutation>> groups=new java.util.LinkedHashMap<>();
         Map<Path,Long> incoming=new HashMap<>();
         for(Mutation m:mutations){
             if(m.onlyIfAbsent()||!m.family().equals("placements")&&!JournalTargetIndex.isMutation(m))
