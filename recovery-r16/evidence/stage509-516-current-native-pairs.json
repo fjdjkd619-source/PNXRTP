@@ -1,0 +1,3692 @@
+{
+  "scope": "Isolated native loopback two-client experiments only; 3 CPUs, fixed 2560 MiB heap; no production or Nexuz promotion.",
+  "stage511": {
+    "164062191054": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 80.128,
+          "R16FixtureB": 80.128
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.167,
+              "actualForwardBlocks": 108.793,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 50
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.667,
+              "actualForwardBlocks": 78.128,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 283
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.167,
+              "actualForwardBlocks": 108.526,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 49
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.667,
+              "actualForwardBlocks": 78.395,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 282
+            }
+          ]
+        },
+        "tps": 15.87,
+        "p95": 1330.04,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 35.547,
+          "R16FixtureB": 35.547
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=20048688 retained=19000112"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=3 active=9 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=11 target=13,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=9,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=9,1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=10,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=647 retained=68437",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=217 retained=66283",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=231 retained=66325"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1434 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1676 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=252485 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 79.655,
+          "R16FixtureB": 79.655
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.042,
+              "actualForwardBlocks": 121.325,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.833,
+              "actualForwardBlocks": 81.594,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 298
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.042,
+              "actualForwardBlocks": 121.592,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.833,
+              "actualForwardBlocks": 81.327,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 301
+            }
+          ]
+        },
+        "tps": 16.84,
+        "p95": 1000.34,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 34.544,
+          "R16FixtureB": 34.544
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19481272 retained=18432696"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=13,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=11 target=14,0",
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=14,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=8,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=9,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=302 retained=66634",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=231 retained=66325",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=231 retained=66325"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=86016 rows=25 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=90112 rows=24 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=23904043 header=57341",
+          "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=25684099 header=61435"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=458752",
+          "P121_PLACEMENT_IDENTITY n=524288"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1560 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1802 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=57344 borrowed=250808 fallback=0"
+        ]
+      }
+    },
+    "164062191473": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 77.604,
+          "R16FixtureB": 77.604
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.208,
+              "actualForwardBlocks": 122.392,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 6,
+              "window6sMin": 4,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.667,
+              "actualForwardBlocks": 85.86,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 278
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.208,
+              "actualForwardBlocks": 122.659,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 6,
+              "window6sMin": 4,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.667,
+              "actualForwardBlocks": 85.593,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 286
+            }
+          ]
+        },
+        "tps": 17.33,
+        "p95": 1142.38,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 45.558,
+          "R16FixtureB": 45.558
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=17499128 retained=16450552"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=458752 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=15,0",
+          "P121_ORDINARY_NEAR_PICK n=5 active=13 target=15,1",
+          "P121_ORDINARY_NEAR_PICK n=6 active=14 target=15,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=7,1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=291 retained=66601",
+          "P121_ANCHOR_WEIGHT_SIZE n=24576 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=28672 encoded=226 retained=66310"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1672 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1999 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=524288 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=589824 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=73728 borrowed=320803 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 78.285,
+          "R16FixtureB": 78.285
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.125,
+              "actualForwardBlocks": 118.392,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 22
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.708,
+              "actualForwardBlocks": 67.995,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 346
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.125,
+              "actualForwardBlocks": 118.126,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 22
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.708,
+              "actualForwardBlocks": 68.528,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 345
+            }
+          ]
+        },
+        "tps": 17.61,
+        "p95": 1234.93,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 39.56,
+          "R16FixtureB": 39.561
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19640600 retained=18592024"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=12 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=13,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=9,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=11,-1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=11,0"
+        ],
+        "forwardCap": [
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=297 retained=66619",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=217 retained=66283"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=90112 rows=27 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=94208 rows=23 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=27501302 header=61379",
+          "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=29593643 header=65467"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=458752",
+          "P121_PLACEMENT_IDENTITY n=524288"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1088 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1401 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=655360 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=786432 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=275640 fallback=0"
+        ]
+      }
+    },
+    "164062191522": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 67.086,
+          "R16FixtureB": 67.086
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1,
+              "actualForwardBlocks": 103.46,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 66
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.375,
+              "actualForwardBlocks": 51.463,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 372
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1,
+              "actualForwardBlocks": 97.06,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 2,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 79
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.583,
+              "actualForwardBlocks": 50.13,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 381
+            }
+          ]
+        },
+        "tps": 16.6,
+        "p95": 1160.76,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 68.089,
+          "R16FixtureA": 130.175
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19494572 retained=18445996"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1703936 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=9,1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=16 target=-10,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=16 target=-10,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-7,1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=-8,1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=297 retained=66619",
+          "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=376 retained=67048",
+          "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=297 retained=66619"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=43692 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=76205 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=5373952 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=5439488 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=188416 borrowed=897961 fallback=655"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 63.08,
+          "R16FixtureB": 63.08
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 109.059,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 4,
+              "window6sCount": 20,
+              "corrections": 51
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.458,
+              "actualForwardBlocks": 49.597,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 384
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.708,
+              "actualForwardBlocks": 101.327,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 80
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.333,
+              "actualForwardBlocks": 54.129,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 372
+            }
+          ]
+        },
+        "tps": 17.57,
+        "p95": 1097.62,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 70.586,
+          "R16FixtureA": 126.165
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=20007940 retained=18959364"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1703936 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=9 target=9,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=11 target=-12,-1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=12 target=10,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=-5,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=6,1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=-6,1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=396 retained=67300",
+          "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=69632 encoded=373 retained=67039"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=319488 rows=38 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=323584 rows=36 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=221184 bytes=104864639 header=220969",
+          "P121_SELECTED_PAYLOAD_REUSE n=225280 bytes=107303939 header=225053"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=1703936",
+          "P121_PLACEMENT_IDENTITY n=1769472"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=43176 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=78710 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=6684672 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=5832704 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=192512 borrowed=912923 fallback=0"
+        ]
+      }
+    },
+    "164062191547": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 99.65,
+          "R16FixtureB": 99.65
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.708,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 100
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 47.997,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 405
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 82.395,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 2,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 148
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.208,
+              "actualForwardBlocks": 51.997,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 369
+            }
+          ]
+        },
+        "tps": 17,
+        "p95": 1216.19,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 90.132,
+          "R16FixtureB": 198.327
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19193112 retained=18144536"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1769472 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=8,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=15 target=-10,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=16 target=9,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=2 active=16 target=5,-1",
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=-5,0",
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=302 retained=66634",
+          "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=231 retained=66325",
+          "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=653 retained=68455"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=71886 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=384 lookups=99595 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=184320 borrowed=886620 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 102.659,
+          "R16FixtureB": 102.659
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 118
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.125,
+              "actualForwardBlocks": 31.999,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 415
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.792,
+              "actualForwardBlocks": 81.062,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 170
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 64.262,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 357
+            }
+          ]
+        },
+        "tps": 17.43,
+        "p95": 1153.58,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 71.61,
+          "R16FixtureB": 162.267
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=18865812 retained=17817236"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1376256 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=14 target=7,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=15 target=-10,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=16 target=8,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=5,1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=-7,0",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=6,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=45056 encoded=231 retained=66325",
+          "P121_ANCHOR_WEIGHT_SIZE n=49152 encoded=215 retained=66277",
+          "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=553 retained=67963"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=274432 rows=29 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=278528 rows=39 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=192512 bytes=90411410 header=192373",
+          "P121_SELECTED_PAYLOAD_REUSE n=196608 bytes=92799128 header=196458"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=1441792",
+          "P121_PLACEMENT_IDENTITY n=1507328"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=24159 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=69943 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=163840 borrowed=786113 fallback=0"
+        ]
+      }
+    }
+  },
+  "stage512": {
+    "164062674478": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 112.171,
+          "R16FixtureB": 112.171
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 104
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 31.999,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 433
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.458,
+              "actualForwardBlocks": 81.062,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 160
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.167,
+              "actualForwardBlocks": 32.264,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 427
+            }
+          ]
+        },
+        "tps": 18.2,
+        "p95": 1570.35,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 83.114,
+          "R16FixtureA": 163.756
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19565576 retained=18517000"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1507328 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=7,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=14 target=-8,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=16 target=8,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=5,1",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-6,1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=49152 encoded=199 retained=66229",
+          "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=373 retained=67039"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=30573 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=64789 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=7012352 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=7077888 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=172032 borrowed=792234 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 104.16,
+          "R16FixtureB": 104.16
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.458,
+              "actualForwardBlocks": 106.126,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 62
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.208,
+              "actualForwardBlocks": 36.531,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 392
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.375,
+              "actualForwardBlocks": 95.46,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 88
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.208,
+              "actualForwardBlocks": 63.196,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 357
+            }
+          ]
+        },
+        "tps": 18.36,
+        "p95": 1201.22,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 110.66,
+          "R16FixtureA": 189.309
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=20153324 retained=19104748"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1835008 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=9,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=15 target=-12,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=16 target=10,0"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=-6,1",
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=-6,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=486 retained=67762",
+          "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=69632 encoded=226 retained=66310"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=319488 rows=36 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=323584 rows=35 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=221184 bytes=108853777 header=220925",
+          "P121_SELECTED_PAYLOAD_REUSE n=225280 bytes=110608423 header=225008"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=1703936",
+          "P121_PLACEMENT_IDENTITY n=1769472"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=64077 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=384 lookups=96797 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=7274496 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=6881280 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=200704 borrowed=922573 fallback=265"
+        ]
+      }
+    },
+    "profile": [
+      "PROFILE_ARM off",
+      "ROOT_PROFILE events=211555 joinSeconds=117.1820 motionSeconds=58.7140",
+      "motion/compute/alloc_est_bytes total 14146309160",
+      "motion/compute/cpu_samples total 1846",
+      "motion/compute/park_ns total 40231876552",
+      "GROUP compute/biome estimatedBytes=591973944",
+      "GROUP compute/exception estimatedBytes=1053908976",
+      "GROUP compute/expression estimatedBytes=1176723760",
+      "GROUP compute/lambda estimatedBytes=290588144",
+      "GROUP main/biome estimatedBytes=5237200",
+      "GROUP main/exception estimatedBytes=151147424",
+      "GROUP main/expression estimatedBytes=7335928",
+      "GROUP main/lambda estimatedBytes=158749912",
+      "PROFILE_ARM on",
+      "ROOT_PROFILE events=260343 joinSeconds=109.1725 motionSeconds=58.7222",
+      "motion/compute/alloc_est_bytes total 15598599616",
+      "motion/compute/cpu_samples total 2167",
+      "motion/compute/park_ns total 38534317281",
+      "GROUP compute/biome estimatedBytes=815246416",
+      "GROUP compute/exception estimatedBytes=1253639992",
+      "GROUP compute/expression estimatedBytes=1215578992",
+      "GROUP compute/lambda estimatedBytes=153181216",
+      "GROUP main/exception estimatedBytes=102638272",
+      "GROUP main/lambda estimatedBytes=175476200"
+    ]
+  },
+  "stage513": {
+    "164063778073": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 102.166,
+          "R16FixtureB": 102.166
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 75
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 32.265,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 349
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 97.06,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 72
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.125,
+              "actualForwardBlocks": 31.465,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 392
+            }
+          ]
+        },
+        "tps": 16.61,
+        "p95": 1077.62,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 109.17,
+          "R16FixtureB": 220.393
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=18609452 retained=17560876"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=1966080 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=9 target=9,1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=11 target=-10,-1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=12 target=9,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=5,-1",
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=-6,1",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=5,1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=356 retained=67084",
+          "P121_ANCHOR_WEIGHT_SIZE n=69632 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=73728 encoded=297 retained=66619"
+        ],
+        "packedLookupStats": [
+          "P121_PACK_LOOKUP_STATS n=724992 recent=680596 visits=195435 indexHits=195392 indexLoads=43 indexBytes=3713912 found=706147 misses=18845 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=729088 recent=684658 visits=195532 indexHits=195489 indexLoads=43 indexBytes=3713912 found=710243 misses=18845 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=733184 recent=688698 visits=195747 indexHits=195704 indexLoads=43 indexBytes=3713912 found=714339 misses=18845 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=737280 recent=692794 visits=195747 indexHits=195704 indexLoads=43 indexBytes=3713912 found=718435 misses=18845 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=741376 recent=696890 visits=195747 indexHits=195704 indexLoads=43 indexBytes=3713912 found=722531 misses=18845 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=745472 recent=700031 visits=203695 indexHits=203651 indexLoads=44 indexBytes=3713976 found=725777 misses=19695 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=749568 recent=701833 visits=225765 indexHits=225711 indexLoads=54 indexBytes=4831256 found=727791 misses=21777 maxPacks=12 maxDepth=12",
+          "P121_PACK_LOOKUP_STATS n=753664 recent=703881 visits=250747 indexHits=250692 indexLoads=55 indexBytes=4932960 found=729839 misses=23825 maxPacks=13 maxDepth=13"
+        ],
+        "asciiRows": [],
+        "payloadReuse": [],
+        "placementIdentity": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=74252 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=384 lookups=104293 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=5111808 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=5832704 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=204800 borrowed=955158 fallback=733"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 98.654,
+          "R16FixtureB": 98.654
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.583,
+              "actualForwardBlocks": 95.727,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 67
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.333,
+              "actualForwardBlocks": 31.999,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 456
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.417,
+              "actualForwardBlocks": 80.795,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 123
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 47.997,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 426
+            }
+          ]
+        },
+        "tps": 17.05,
+        "p95": 1273.49,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 90.652,
+          "R16FixtureA": 203.372
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19632892 retained=18584316"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=458752 thread=main"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=11 target=7,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=14 target=-9,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=15 target=8,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-6,1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=6,0"
+        ],
+        "forwardCap": [
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=373 retained=67039",
+          "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=297 retained=66619"
+        ],
+        "packedLookupStats": [
+          "P121_PACK_LOOKUP_STATS n=614400 recent=570519 visits=199518 indexHits=199475 indexLoads=43 indexBytes=3705272 found=594859 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=618496 recent=574287 visits=200067 indexHits=200024 indexLoads=43 indexBytes=3705272 found=598955 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=622592 recent=578177 visits=200417 indexHits=200374 indexLoads=43 indexBytes=3705272 found=603051 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=626688 recent=582166 visits=200595 indexHits=200552 indexLoads=43 indexBytes=3705272 found=607147 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=630784 recent=586166 visits=200762 indexHits=200719 indexLoads=43 indexBytes=3705272 found=611243 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=634880 recent=590262 visits=200762 indexHits=200719 indexLoads=43 indexBytes=3705272 found=615339 misses=19541 maxPacks=12 maxDepth=11",
+          "P121_PACK_LOOKUP_STATS n=638976 recent=592354 visits=221155 indexHits=221101 indexLoads=54 indexBytes=4798936 found=617557 misses=21419 maxPacks=12 maxDepth=12",
+          "P121_PACK_LOOKUP_STATS n=643072 recent=594402 visits=246192 indexHits=246137 indexLoads=55 indexBytes=4905640 found=619605 misses=23467 maxPacks=13 maxDepth=13"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=282624 rows=29 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=286720 rows=33 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=188416 bytes=97858198 header=188150",
+          "P121_SELECTED_PAYLOAD_REUSE n=192512 bytes=99613154 header=192237"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=1507328",
+          "P121_PLACEMENT_IDENTITY n=1572864"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=33004 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=63819 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=6750208 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=6815744 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=176128 borrowed=804291 fallback=637"
+        ]
+      }
+    },
+    "interpretation": "Cache hits >99.97% on pack index visits, recent key cache hits ~92-93%; deepest 13; no demonstrated index-load churn. Do not add speculative positive routing cache just for this sample."
+  },
+  "stage514": {
+    "164066339619": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 109.194,
+          "R16FixtureB": 109.194
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 95.727,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 88
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 80.262,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 289
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 95.993,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 88
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 79.995,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 289
+            }
+          ]
+        },
+        "tps": 17.26,
+        "p95": 1113.99,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 66.116,
+          "R16FixtureB": 66.116
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19836376 retained=18787800"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=65536 thread=main"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=11 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=6 active=12 target=13,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=1 active=16 target=5,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=302 retained=66634",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=575 retained=68221",
+          "P121_ANCHOR_WEIGHT_SIZE n=24576 encoded=231 retained=66325"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=102400 rows=36 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=106496 rows=27 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=28731674 header=65528",
+          "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=30349610 header=69624"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "targetBlockSlice": [],
+        "targetBlockSliceShadow": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1730 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1882 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=69632 borrowed=276996 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 101.704,
+          "R16FixtureB": 101.704
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 58
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 407
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.542,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 58
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 406
+            }
+          ]
+        },
+        "tps": 16.94,
+        "p95": 1168.16,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 52.583,
+          "R16FixtureB": 52.583
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=18983240 retained=17934664"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=9 target=10,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=11 target=11,0",
+          "P121_ORDINARY_NEAR_PICK n=8 active=12 target=11,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=1 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=2 active=16 target=7,0",
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=10,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=332 retained=66916",
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=231 retained=66325",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=401 retained=67315"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=94208 rows=22 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=98304 rows=17 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=28509950 header=65528",
+          "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=30042294 header=69624"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "targetBlockSlice": [
+          "P121_TARGET_BLOCK_SLICE n=3 remoteWrites=457 total=293 local=116",
+          "P121_TARGET_BLOCK_SLICE n=4 remoteWrites=459 total=1199 local=1197",
+          "P121_TARGET_BLOCK_SLICE n=5 remoteWrites=594 total=244 local=109",
+          "P121_TARGET_BLOCK_SLICE n=6 remoteWrites=685 total=105 local=14",
+          "P121_TARGET_BLOCK_SLICE n=7 remoteWrites=807 total=200 local=78",
+          "P121_TARGET_BLOCK_SLICE n=8 remoteWrites=811 total=206 local=202"
+        ],
+        "targetBlockSliceShadow": [
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=6",
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=7",
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=8"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1592 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1717 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=276173 fallback=0"
+        ]
+      }
+    },
+    "164066340010": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 86.486,
+          "R16FixtureB": 86.486
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 108.526,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 52
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 50.397,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 197
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 108.526,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 52
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.292,
+              "actualForwardBlocks": 50.397,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 197
+            }
+          ]
+        },
+        "tps": 17.32,
+        "p95": 1231.57,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 49.56,
+          "R16FixtureB": 49.56
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=18757604 retained=17709028"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=65536 thread=main"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=8 target=11,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=12 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=13 target=12,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=1 active=16 target=5,-1",
+          "P121_ORDINARY_FORWARD_PICK n=2 active=16 target=5,1",
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=6,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=291 retained=66601",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=24576 encoded=251 retained=66481"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=114688 rows=25 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=118784 rows=24 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=77824 bytes=32799468 header=77739",
+          "P121_SELECTED_PAYLOAD_REUSE n=81920 bytes=35905814 header=81829"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=589824",
+          "P121_PLACEMENT_IDENTITY n=655360"
+        ],
+        "targetBlockSlice": [],
+        "targetBlockSliceShadow": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=572 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=805 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1114112 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1638400 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=73728 borrowed=324988 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 82.648,
+          "R16FixtureB": 82.648
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.375,
+              "actualForwardBlocks": 110.393,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 46
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.792,
+              "actualForwardBlocks": 64.529,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 356
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.375,
+              "actualForwardBlocks": 110.659,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 45
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.792,
+              "actualForwardBlocks": 64.795,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 355
+            }
+          ]
+        },
+        "tps": 16.53,
+        "p95": 1139.1,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 41.115,
+          "R16FixtureB": 41.115
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19385292 retained=18336716"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=11 target=11,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=12 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=13 target=12,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=7,0",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=9,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=217 retained=66283"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=106496 rows=21 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=110592 rows=30 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=77824 bytes=33156677 header=77753",
+          "P121_SELECTED_PAYLOAD_REUSE n=81920 bytes=35232824 header=81832"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "targetBlockSlice": [
+          "P121_TARGET_BLOCK_SLICE n=3 remoteWrites=234 total=130 local=106",
+          "P121_TARGET_BLOCK_SLICE n=4 remoteWrites=389 total=188 local=33",
+          "P121_TARGET_BLOCK_SLICE n=5 remoteWrites=459 total=119 local=49",
+          "P121_TARGET_BLOCK_SLICE n=6 remoteWrites=484 total=122 local=97",
+          "P121_TARGET_BLOCK_SLICE n=7 remoteWrites=611 total=130 local=3",
+          "P121_TARGET_BLOCK_SLICE n=8 remoteWrites=798 total=188 local=1"
+        ],
+        "targetBlockSliceShadow": [
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=7",
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=8",
+          "P121_TARGET_BLOCK_SLICE_SHADOW n=128"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=692 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=802 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=327680 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=393216 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=65536 borrowed=303784 fallback=33"
+        ]
+      }
+    }
+  },
+  "stage515": {
+    "164066108690": [
+      {
+        "seed": 999,
+        "functionalPass": true,
+        "combinedRecoveryAcceptance": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 83.115,
+            "clientExit": 0,
+            "receivedCoords": 115,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.125,
+                "actualForwardBlocks": 119.459,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 5,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "corrections": 11
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.917,
+                "actualForwardBlocks": 83.727,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 314
+              }
+            ],
+            "clientTail": [
+              "LOCAL_SERVER_POSITION x=208.519 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=208.519 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_RECEIVED_COORD 13 0 bytes=25678 atNanos=318106383521",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=318840044260",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=319424795163",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 115"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 83.115,
+            "clientExit": 0,
+            "receivedCoords": 115,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.125,
+                "actualForwardBlocks": 119.459,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 5,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "corrections": 12
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.917,
+                "actualForwardBlocks": 83.194,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 315
+              }
+            ],
+            "clientTail": [
+              "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_RECEIVED_COORD 13 0 bytes=25678 atNanos=318106946558",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=318838176243",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=319424610889",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 115"
+            ]
+          }
+        },
+        "tps": 16.94,
+        "targetPlan": [],
+        "targetPlanShadow": [],
+        "reason": "128 prepare shadows not observed; exact runtime/cold otherwise passed, no promotion"
+      },
+      {
+        "seed": 999,
+        "functionalPass": true,
+        "combinedRecoveryAcceptance": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 81.188,
+            "clientExit": 0,
+            "receivedCoords": 116,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.083,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 5,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.958,
+                "actualForwardBlocks": 84.794,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 281
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 13 0 bytes=25678 atNanos=555925642203",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=556844329041",
+              "LOCAL_RECEIVED_COORD 13 -1 bytes=26829 atNanos=558146157146",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=558714550250",
+              "LOCAL_RECEIVED_COORD 14 0 bytes=25246 atNanos=562441830307",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 116"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 81.188,
+            "clientExit": 0,
+            "receivedCoords": 116,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.083,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 5,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.958,
+                "actualForwardBlocks": 84.794,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 281
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 13 0 bytes=25678 atNanos=555928483578",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=556844657465",
+              "LOCAL_RECEIVED_COORD 13 -1 bytes=26829 atNanos=558146782238",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28841 atNanos=558714944416",
+              "LOCAL_RECEIVED_COORD 14 0 bytes=25246 atNanos=562443060525",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 116"
+            ]
+          }
+        },
+        "tps": 17.07,
+        "targetPlan": [
+          "P121_TARGET_PROJECTION_PLAN n=1 records=107",
+          "P121_TARGET_PROJECTION_PLAN n=2 records=252",
+          "P121_TARGET_PROJECTION_PLAN n=3 records=138",
+          "P121_TARGET_PROJECTION_PLAN n=4 records=204",
+          "P121_TARGET_PROJECTION_PLAN n=5 records=84",
+          "P121_TARGET_PROJECTION_PLAN n=6 records=160",
+          "P121_TARGET_PROJECTION_PLAN n=7 records=264",
+          "P121_TARGET_PROJECTION_PLAN n=8 records=545",
+          "P121_TARGET_PROJECTION_PLAN n=256 records=110",
+          "P121_TARGET_PROJECTION_PLAN n=1 records=565",
+          "P121_TARGET_PROJECTION_PLAN n=2 records=1605",
+          "P121_TARGET_PROJECTION_PLAN n=3 records=611",
+          "P121_TARGET_PROJECTION_PLAN n=4 records=869",
+          "P121_TARGET_PROJECTION_PLAN n=5 records=492",
+          "P121_TARGET_PROJECTION_PLAN n=6 records=127",
+          "P121_TARGET_PROJECTION_PLAN n=7 records=168",
+          "P121_TARGET_PROJECTION_PLAN n=8 records=194"
+        ],
+        "targetPlanShadow": [
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=128 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=prepare"
+        ],
+        "reason": "128 prepare shadows not observed; exact runtime/cold otherwise passed, no promotion"
+      }
+    ],
+    "164066109081": [
+      {
+        "seed": 20261228,
+        "functionalPass": true,
+        "combinedRecoveryAcceptance": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 108.78,
+            "clientExit": 0,
+            "receivedCoords": 101,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.792,
+                "actualForwardBlocks": 108.793,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 50
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.458,
+                "actualForwardBlocks": 78.394,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 300
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28102 atNanos=323922651985",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=22652 atNanos=326837752577",
+              "LOCAL_RECEIVED_COORD 13 -1 bytes=22667 atNanos=328394836475",
+              "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2701125",
+              "LOCAL_RECEIVED_COORD 13 0 bytes=23847 atNanos=328694575019",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 101"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 108.78,
+            "clientExit": 0,
+            "receivedCoords": 101,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.792,
+                "actualForwardBlocks": 108.793,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 51
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.458,
+                "actualForwardBlocks": 78.394,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "corrections": 298
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28102 atNanos=323923130955",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=22652 atNanos=326837977099",
+              "LOCAL_RECEIVED_COORD 13 -1 bytes=22667 atNanos=328395482021",
+              "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2701125",
+              "LOCAL_RECEIVED_COORD 13 0 bytes=23847 atNanos=328694834453",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 101"
+            ]
+          }
+        },
+        "tps": 17.83,
+        "targetPlan": [
+          "P121_TARGET_PROJECTION_PLAN n=1 records=144",
+          "P121_TARGET_PROJECTION_PLAN n=2 records=166",
+          "P121_TARGET_PROJECTION_PLAN n=3 records=236",
+          "P121_TARGET_PROJECTION_PLAN n=4 records=157",
+          "P121_TARGET_PROJECTION_PLAN n=5 records=365",
+          "P121_TARGET_PROJECTION_PLAN n=6 records=121",
+          "P121_TARGET_PROJECTION_PLAN n=7 records=279",
+          "P121_TARGET_PROJECTION_PLAN n=8 records=928",
+          "P121_TARGET_PROJECTION_PLAN n=256 records=201",
+          "P121_TARGET_PROJECTION_PLAN n=1 records=308",
+          "P121_TARGET_PROJECTION_PLAN n=2 records=242",
+          "P121_TARGET_PROJECTION_PLAN n=3 records=391",
+          "P121_TARGET_PROJECTION_PLAN n=4 records=204",
+          "P121_TARGET_PROJECTION_PLAN n=5 records=207",
+          "P121_TARGET_PROJECTION_PLAN n=6 records=276",
+          "P121_TARGET_PROJECTION_PLAN n=7 records=354",
+          "P121_TARGET_PROJECTION_PLAN n=8 records=185"
+        ],
+        "targetPlanShadow": [
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=128 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=blocks",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=1 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=2 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=3 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=4 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=5 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=6 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=7 phase=prepare",
+          "P121_TARGET_PROJECTION_PLAN_SHADOW n=8 phase=prepare"
+        ],
+        "reason": "128 prepare shadows not observed; exact runtime/cold otherwise passed, no promotion"
+      },
+      {
+        "seed": 20261228,
+        "functionalPass": true,
+        "combinedRecoveryAcceptance": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 95.89,
+            "clientExit": 0,
+            "receivedCoords": 93,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.667,
+                "actualForwardBlocks": 106.126,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 55
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.417,
+                "actualForwardBlocks": 49.064,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 331
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=576581247535",
+              "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=576868909293",
+              "LOCAL_RECEIVED_COORD 4 2 bytes=24237 atNanos=578070059048",
+              "LOCAL_RECEIVED_COORD 6 3 bytes=23370 atNanos=578278024628",
+              "LOCAL_RECEIVED_COORD 5 2 bytes=23595 atNanos=578648859897",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 93"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 95.89,
+            "clientExit": 0,
+            "receivedCoords": 93,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.667,
+                "actualForwardBlocks": 104.793,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 55
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.417,
+                "actualForwardBlocks": 50.13,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "corrections": 329
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=576581788573",
+              "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=576869727879",
+              "LOCAL_RECEIVED_COORD 4 2 bytes=24237 atNanos=578070730147",
+              "LOCAL_RECEIVED_COORD 6 3 bytes=23370 atNanos=578278854259",
+              "LOCAL_RECEIVED_COORD 5 2 bytes=23595 atNanos=578649179608",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 93"
+            ]
+          }
+        },
+        "tps": 16.77,
+        "targetPlan": [],
+        "targetPlanShadow": [],
+        "reason": "128 prepare shadows not observed; exact runtime/cold otherwise passed, no promotion"
+      }
+    ]
+  },
+  "stage516": {
+    "164067714886": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 47.062,
+          "R16FixtureB": 47.062
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 2.333,
+              "actualForwardBlocks": 124.792,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 7,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2,
+              "actualForwardBlocks": 147.456,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "corrections": 182
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 2.333,
+              "actualForwardBlocks": 125.058,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 7,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2,
+              "actualForwardBlocks": 147.19,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "corrections": 189
+            }
+          ]
+        },
+        "tps": 17.43,
+        "p95": 1202.09,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 19.027,
+          "R16FixtureB": 19.027
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=12165948 retained=11117372"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=196608 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=14 target=18,0",
+          "P121_ORDINARY_NEAR_PICK n=7 active=16 target=18,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=13 target=18,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=8,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=9,-1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=9,0"
+        ],
+        "forwardCap": [
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "travelRequests": [],
+        "travelStatus": [],
+        "travelHintPublished": [],
+        "travelHintSelected": [],
+        "travelHintCompleted": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=4172 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=4385 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=32768 borrowed=136973 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 49.585,
+          "R16FixtureB": 49.585
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.917,
+              "actualForwardBlocks": 122.658,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 8,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 1.292,
+              "actualForwardBlocks": 116.792,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 4,
+              "window6sCount": 20,
+              "corrections": 255
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.917,
+              "actualForwardBlocks": 122.658,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 8,
+              "window6sCount": 20,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 1.292,
+              "actualForwardBlocks": 116.792,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 1,
+              "window6sMin": 4,
+              "window6sCount": 20,
+              "corrections": 254
+            }
+          ]
+        },
+        "tps": 17.51,
+        "p95": 1289.06,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 22.53,
+          "R16FixtureB": 22.53
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=14882624 retained=13834048"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=196608 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=2 active=13 target=14,1",
+          "P121_ORDINARY_NEAR_PICK n=3 active=14 target=15,1",
+          "P121_ORDINARY_NEAR_PICK n=4 active=15 target=15,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=9,-1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=9,0",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=9,1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            1,
+            16
+          ]
+        ],
+        "travelRequests": [],
+        "travelStatus": [
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          }
+        ],
+        "travelHintPublished": [
+          "P121_TRAVEL_HINT_PUBLISHED n=1 size=2 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=2 size=5 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=3 size=6 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=4 size=6 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=5 size=6 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=6 size=5 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=7 size=4 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=8 size=5 active=16"
+        ],
+        "travelHintSelected": [
+          [
+            16,
+            1,
+            16
+          ]
+        ],
+        "travelHintCompleted": [
+          "P121_TRAVEL_HINT_COMPLETE n=1 target=13,-1"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1166 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1398 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=65536 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=131072 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=32768 borrowed=122924 fallback=51"
+        ]
+      }
+    },
+    "164067715647": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 80.172,
+          "R16FixtureB": 80.172
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.292,
+              "actualForwardBlocks": 107.193,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 49
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.958,
+              "actualForwardBlocks": 79.728,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 297
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 1.292,
+              "actualForwardBlocks": 107.193,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "corrections": 50
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.958,
+              "actualForwardBlocks": 79.728,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "corrections": 297
+            }
+          ]
+        },
+        "tps": 16.38,
+        "p95": 1115.71,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 38.552,
+          "R16FixtureB": 38.552
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=16886376 retained=15837800"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=11 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=13 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=6 active=14 target=13,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=9,1",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=10,-1",
+          "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=11,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "travelRequests": [],
+        "travelStatus": [],
+        "travelHintPublished": [],
+        "travelHintSelected": [],
+        "travelHintCompleted": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1242 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1492 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=49152 borrowed=199759 fallback=89"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 80.114,
+          "R16FixtureB": 80.114
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 111.993,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 35
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 88.527,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 292
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 111.993,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 35
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 88.527,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "corrections": 292
+            }
+          ]
+        },
+        "tps": 17.8,
+        "p95": 1115.19,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 48.068,
+          "R16FixtureB": 48.068
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19676272 retained=18627696"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=524288 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=3 active=10 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=4 active=12 target=13,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=15 target=14,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=1 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=2 active=16 target=6,0",
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=7,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "travelRequests": [],
+        "travelStatus": [
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 12
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          },
+          {
+            "near": true,
+            "requests": 0,
+            "completed": 0,
+            "pending": 0,
+            "corridor": 0
+          }
+        ],
+        "travelHintPublished": [
+          "P121_TRAVEL_HINT_PUBLISHED n=1 size=2 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=2 size=2 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=3 size=2 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=4 size=5 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=5 size=3 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=6 size=1 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=7 size=4 active=16",
+          "P121_TRAVEL_HINT_PUBLISHED n=8 size=4 active=16"
+        ],
+        "travelHintSelected": [
+          [
+            16,
+            1,
+            16
+          ],
+          [
+            16,
+            2,
+            16
+          ],
+          [
+            16,
+            3,
+            16
+          ]
+        ],
+        "travelHintCompleted": [
+          "P121_TRAVEL_HINT_COMPLETE n=1 target=6,-1",
+          "P121_TRAVEL_HINT_COMPLETE n=2 target=6,0",
+          "P121_TRAVEL_HINT_COMPLETE n=3 target=7,-1"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1508 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1899 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=69632 borrowed=277832 fallback=0"
+        ]
+      }
+    },
+    "interpretation": "Published bounded hints selected real native forward COMPLETE after near/fair, no independent requests; mixed slower throughput, no robust speed improvement and strict motion RED."
+  },
+  "stage509": {
+    "job": 164060612330,
+    "oldIncidentReproduced": false,
+    "arm": [
+      {
+        "seed": 999,
+        "rawDirectSections": 0,
+        "functional": true,
+        "combined": false,
+        "trace": [
+          "P121_TARGET_NATIVE_REQUEST chunk=17,4 alreadyReady=false",
+          "P121_TARGET_MUTATION_TRACK chunk=17,4 count=830",
+          "P121_TARGET_PROJECTION_CAPTURE chunk=17,4 cells=830 bytes=28081",
+          "P121_TARGET_PROJECTION_MEMORY phase=remember chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=before-save chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=after-save chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_RAW chunk=17,4 cells=830 exact=true direct=false",
+          "P121_TARGET_NATIVE_RESULT chunk=17,4 success=true generation=COMPLETE light=true available=true pending=false"
+        ],
+        "deferrals": [
+          {
+            "tailBytes": 1345701,
+            "lastSequence": 174320,
+            "count": 1
+          }
+        ],
+        "priorRawAndReceiptUnchanged": true,
+        "coldPass": true,
+        "strict": false
+      },
+      {
+        "seed": 999,
+        "rawDirectSections": 534,
+        "functional": true,
+        "combined": true,
+        "trace": [
+          "P121_TARGET_NATIVE_REQUEST chunk=17,4 alreadyReady=false",
+          "P121_TARGET_MUTATION_TRACK chunk=17,4 count=830",
+          "P121_TARGET_PROJECTION_CAPTURE chunk=17,4 cells=830 bytes=28081",
+          "P121_TARGET_PROJECTION_MEMORY phase=remember chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=before-save chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=after-save chunk=17,4 cells=830 exact=true",
+          "P121_TARGET_PROJECTION_RAW chunk=17,4 cells=830 exact=true direct=true",
+          "P121_TARGET_NATIVE_RESULT chunk=17,4 success=true generation=COMPLETE light=true available=true pending=false"
+        ],
+        "deferrals": [],
+        "priorRawAndReceiptUnchanged": true,
+        "coldPass": true,
+        "strict": false
+      }
+    ],
+    "reason": "Paired harness combined acceptance requires rawDirectSections>0 even for intentionally legacy direct=false arm. This is not a cold target failure; both targeted native COMPLETE+light and exact prephysics memory/disk 830 cells, old intermittent mismatch not reproduced."
+  }
+}
