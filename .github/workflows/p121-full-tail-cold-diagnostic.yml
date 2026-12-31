@@ -1,0 +1,44 @@
+name: P121 inspect exact full-memory cold reconnect failure artifact
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-full-tail-cold-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-memory-metadata-seal-true
+          run-id: 52957368137
+          github-token: ${{ github.token }}
+          path: analysis
+      - name: Inspect original native failure logs without changing fixture
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,collections,json
+          root=pathlib.Path('analysis')
+          for p in sorted(root.rglob('*')):
+            if p.is_file():print('ARTIFACT_FILE',p.relative_to(root),p.stat().st_size)
+          for name in ['server.log','cold-server.log','cold-R16FixtureA.log','cold-R16FixtureB.log']:
+            files=list(root.rglob(name));assert len(files)==1,name
+            lines=files[0].read_text(errors='replace').splitlines()
+            print('DIAG_LOG',name,'lines',len(lines))
+            if name.startswith('cold-') and name!='cold-server.log':
+              print('\n'.join(lines[-80:]));continue
+            patterns=['WARN','ERROR','Exception','failed','denied','blocked','Timeout','FULL_TAIL','THIN_MEMORY','COMPOSITE_RUNTIME','COMPOSITE_DERIVED','P121_RAW','P121_TICK','P121_LOCAL','P121_MULTI','P121_LEAF','COMPLETE','P121_PERSIST','P121_COHORT','P121_GENERATION','SCHEDUL']
+            for pat in patterns:
+              hits=[l for l in lines if pat.lower() in l.lower()]
+              if hits:
+                print('DIAG_COUNT',name,pat,len(hits))
+                if pat in ('WARN','ERROR','Exception','failed','denied','blocked','Timeout','FULL_TAIL','COMPOSITE_RUNTIME','P121_LOCAL'):
+                  print('\n'.join(hits[:12]));print('\n'.join(hits[-12:]))
+                else:print('\n'.join(hits[-4:]))
+            print('DIAG_TAIL',name);print('\n'.join(lines[-100:]))
+          PY
