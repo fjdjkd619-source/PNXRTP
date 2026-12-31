@@ -36,11 +36,12 @@ s=once(s,"    private boolean writableMountedTail(){","""    static PlacementJou
         return new PlacementJournal(path,false,JournalShardedIndex.RecoveryBarrierObserver.NONE,false,Objects.requireNonNull(policy),true,mount);
     }
     private boolean writableMountedTail(){""")
-s=once(s,"        byte[] value=placementStore.get(\"placements\",id);\n        if(value==null||!spoolLocations())return value;","""        if(readOnlyMount!=null&&spoolLocations()){
+s=once(s,"        byte[] value=recoveryPlacementBatch == null ? placementStore.get(\"placements\",id)\n                : recoveryPlacementBatch.get(id);\n        if(value==null||!spoolLocations())return value;","""        if(readOnlyMount!=null&&spoolLocations()){
             byte[] local=placementStore.getLocalForMountedFixture("placements",id);
             return local==null?readOnlyMount.get("placements",id):history.readIndexedCurrentPlacement(JournalEventSpool.PlacementLocation.decode(local));
         }
-        byte[] value=placementStore.get("placements",id);
+        byte[] value=recoveryPlacementBatch == null ? placementStore.get("placements",id)
+                : recoveryPlacementBatch.get(id);
         if(value==null||!spoolLocations())return value;""")
 f.write_text(s)
 f=B/"stage325-native-shard-catalog"/"NativeShardCatalog.java";s=f.read_text()

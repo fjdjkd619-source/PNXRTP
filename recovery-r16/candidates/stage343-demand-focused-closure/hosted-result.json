@@ -1,0 +1,112 @@
+{
+  "run": 52887166802,
+  "verdict": "all functional, exact shadow pass, strict motion RED in all; no promotion",
+  "jobs": [
+    {
+      "id": 163730076206,
+      "artifact": 18298336156,
+      "focus": false,
+      "cap": 12,
+      "rate": [
+        1.208,
+        0.083
+      ],
+      "movement": [
+        125.325,
+        2.933
+      ],
+      "near": [
+        3,
+        1
+      ],
+      "rolling": [
+        1,
+        0
+      ],
+      "gap": [
+        5.847,
+        12.899
+      ]
+    },
+    {
+      "id": 163730075844,
+      "artifact": 18297757893,
+      "focus": true,
+      "cap": 12,
+      "rate": [
+        1,
+        0.292
+      ],
+      "movement": [
+        121.059,
+        10.399
+      ],
+      "near": [
+        6,
+        3
+      ],
+      "rolling": [
+        2,
+        0
+      ],
+      "gap": [
+        3.29,
+        21.44
+      ]
+    },
+    {
+      "id": 163730075867,
+      "artifact": 18298183120,
+      "focus": true,
+      "cap": 8,
+      "rate": [
+        0.917,
+        0.125
+      ],
+      "movement": [
+        122.392,
+        20.265
+      ],
+      "near": [
+        5,
+        3
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        6.223,
+        16.506
+      ]
+    },
+    {
+      "id": 163730075642,
+      "artifact": 18298460742,
+      "focus": true,
+      "cap": 12,
+      "shadow": true,
+      "rate": [
+        1.042,
+        0.083
+      ],
+      "movement": [
+        122.658,
+        4.8
+      ],
+      "near": [
+        6,
+        3
+      ],
+      "rolling": [
+        1,
+        0
+      ],
+      "gap": [
+        4.273,
+        12.393
+      ]
+    }
+  ],
+  "note": "Both repeat baseline and focus poor fast; different runner scheduling/CPU variability. Do not infer causal gain. Focus next actual CPU hotspot exact sample reuse, not more priority knobs."
+}
