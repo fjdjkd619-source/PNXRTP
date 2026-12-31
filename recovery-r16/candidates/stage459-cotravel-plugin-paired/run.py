@@ -1,0 +1,237 @@
+import os,pathlib,time,subprocess,json,socket,re,resource
+p=pathlib.Path(__file__).resolve().parent
+root=p/'payload';java=p.parent/'jdk25/bin/java';jar=root/'engine/powernukkitx.jar';addon=root/'plugins/PNX-Terra-1.0.0.jar';env=os.environ.copy()
+for k in ('JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS'):env.pop(k,None)
+with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as tcp:
+ tcp.bind(('127.0.0.1',0));port=tcp.getsockname()[1]
+with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as udp:
+ udp.bind(('127.0.0.1',0));media=udp.getsockname()[1]
+(root/'pnx.yml').write_text(f'settings:\n  ip: 127.0.0.1\n  port: {port}\n  defaultLevelName: world\n  language: eng\n  allowList: false\n  xboxAuth: false\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  forceResources: false\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    signalingMode: builtin\n    signalingPort: {port}\n    udpPort: {media}\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]\n')
+(root/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nwhite-list=false\nxbox-auth=false\nlevel-name=world\nforce-resources=false\n')
+config=root/'worlds/world/config.json'
+world=json.loads(config.read_text())
+assert set(world['generators'])=={'0','1','2'}
+seed=int(os.environ['PNX_SEED'])
+for gen in world['generators'].values():gen['seed']=seed
+config.write_text(json.dumps(world,indent=2)+'\n')
+(root/'.pnxterra-local-protocol-fixture').write_text('pnxterra-local-protocol-fixture-v1\n'+str(root)+'\n')
+subprocess.run([str(java),'-Xmx384m','-XX:ActiveProcessorCount=2','-cp',f'{jar}:{addon}','org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld','new-world-immutable-base-v1',str(root),str(seed)],cwd=root,check=True)
+affinity=sorted(os.sched_getaffinity(0));assert len(affinity)>=3, 'hosted runner lacks 3 CPUs'; server_affinity=set(affinity[:3]);print('P121_FIXTURE_CPU_AFFINITY',sorted(server_affinity),flush=True)
+serverlog=p/'server.log';started=time.monotonic();server=None;clients={};files={};spawn={};samples={};teleports={};startup=None;state='STARTUP_TIMEOUT';armed=False;error=None;motionLogStart=None;motionLogEnd=None
+names=['R16FixtureA','R16FixtureB'] if os.environ['PNX_DUAL']=='true' else ['R16FixtureA']
+def cmd(*lines):
+ for line in lines:server.stdin.write((line+'\n').encode())
+ server.stdin.flush()
+def read(name):return (p/(name+'.log')).read_text(errors='replace')
+with serverlog.open('wb') as l:
+ server=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx'+os.environ['PNX_HEAP']+'m','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.fixture.computeWorkers='+os.environ['PNX_COMPUTE'],'-Dpnxterra.rle.base=true','-Dpnxterra.stable.memo=true','-Dpnxterra.stable.memo.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-Dpnxterra.shared.column=true','-Dpnxterra.explicit.view.cap='+os.environ['PNX_CAP'],'-Dpnxterra.explicit.near.reserve='+os.environ['PNX_RESERVE'],'-Dpnxterra.prefetch.near='+os.environ['PNX_PREFETCH_NEAR'],'-Dpnxterra.light.debt='+os.environ['PNX_LIGHT_DEBT'],'-Dpnxterra.light.multiDebt='+os.environ['PNX_MULTI_DEBT'],'-Dpnxterra.light.initialCohort=true','-Dpnxterra.fixture.batchStableDelta=true','-Dpnxterra.fixture.rawTargetDigest='+str(os.environ['PNX_RAW_DIGEST']!='off').lower(),'-Dpnxterra.fixture.rawTargetDigestShadow='+str(os.environ['PNX_RAW_DIGEST']=='shadow').lower(),'-Dpnxterra.fixture.persistTiming=true','-Dpnxterra.fixture.rawFrameRoute='+os.environ['PNX_RAW_ROUTE'],'-Dpnxterra.fixture.rawFrameRouteShadow='+os.environ['PNX_RAW_ROUTE'],'-Dpnxterra.fixture.fastSparseTarget='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.leafBoundaryFence=true','-Dpnxterra.fixture.erosionCertificate=true','-Dpnxterra.fixture.thinPlacementMemory='+os.environ['PNX_THIN_MEMORY'],'-Dpnxterra.fixture.fullTailMemory='+os.environ['PNX_FULL_TAIL_MEMORY'],'-Dpnxterra.fixture.aggregateIndexAdmission='+os.environ['PNX_AGG_ADMISSION'],'-Dpnxterra.fixture.fastSmallMemory='+os.environ['PNX_FAST_SMALL_MEM'],'-Dpnxterra.fixture.rollHeapPressureRelief='+os.environ.get('PNX_ROLL_RELIEF','true'),'-Dpnxterra.fixture.expressionScratch='+str(os.environ['PNX_EXPR_SCRATCH']!='off').lower(),'-Dpnxterra.fixture.expressionScratchShadow='+str(os.environ['PNX_EXPR_SCRATCH']=='shadow').lower(),'-Dpnxterra.fixture.asciiValidation='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.asciiValidationShadow='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.controlScratch='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.compactLocator='+os.environ['PNX_COMPACT_FIRST'],'-Dpnxterra.explicit.near.elastic='+os.environ['PNX_ELASTIC'],'-Dpnxterra.explicit.realForward='+os.environ['PNX_REAL_FORWARD'],'-Dpnxterra.fixture.compositeJournal=true','-Dpnxterra.fixture.retireDerived=true','-Dpnxterra.fixture.deferDerived=true','-Dpnxterra.fixture.rollBytes=8388608','-Dpnxterra.completion.lane='+os.environ['PNX_COMPLETION_LANE'],'-Dpnxterra.readback.singlePass='+str(os.getenv('PNX_READBACK')!='off').lower(),'-Dpnxterra.readback.singlePass.shadow='+str(os.getenv('PNX_READBACK')=='shadow').lower(),'-Dpnxterra.cellvalue.vertical.certificate='+os.environ['PNX_CERT'],'-Dpnxterra.shared.column.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-Dpnxterra.rle.base.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-jar',str(jar),'--disable-ansi'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=l,stderr=subprocess.STDOUT,preexec_fn=lambda:os.sched_setaffinity(0,server_affinity))
+ try:
+  while time.monotonic()-started<180 and server.poll() is None:
+   data=serverlog.read_text(errors='replace')
+   if 'Done (' in data and 'Opening server on' in data:state='STARTED';break
+   time.sleep(.5)
+  if state=='STARTED':
+   startup=round(time.monotonic()-started,3)
+   # Direct first join; no prewarm/plugin start/manual generation.
+   begin=time.monotonic()
+   for name in names:
+    files[name]=(p/(name+'.log')).open('wb')
+    clients[name]=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=2','-Xmx512m','-Dpnx.fixture.coTravel=true','-cp',f'{p/"probe-classes"}:{jar}','NativeTerraOfflineSpawnProbe',str(root),str(port),name],cwd=root,env=env,stdout=files[name],stderr=subprocess.STDOUT)
+   state='CLIENT_REFUSED_OR_TIMEOUT'
+   joint=None
+   while server.poll() is None and time.monotonic()-begin<620:
+    t=time.monotonic()
+    logs={name:read(name) for name in names}
+    current=serverlog.read_text(errors='replace')
+    for name in names:
+     if name not in spawn and 'LOCAL_TERRA_SPAWN_PACKET_PASS' in logs[name]:
+      spawn[name]=round(t-begin,3);print('DIRECT_SPAWN_SECONDS',name,spawn[name],flush=True)
+    if len(spawn)==len(names) and joint is None:
+     joint=t
+     (root/'.fixture-write-inventory').write_text('isolated native player inventory witness\n')
+     for i,name in enumerate(names):
+      z=0 if i==0 else 3
+      cmd('gamemode creative '+name,f'tp {name} 0 130 {z}')
+      teleports[name]={'x':0,'y':130,'z':z,'secondsFromSpawn':round(t-begin-spawn[name],3)}
+     if os.environ['PNX_PLUGIN_TRAVEL']=='true':
+      print('P121_TRAVEL_PLUGIN_START_AFTER_INITIAL_SPAWN',flush=True);cmd('rtpgen mode travel','rtpgen start')
+    if joint is not None and t-joint>=5 and not armed:
+     (root/'.begin-native-motion').write_text('disposable joint real native motion\n');armed=True;motionLogStart=len(current)
+    for name in names:
+     data=logs[name];starts=re.findall(r'LOCAL_MOTION_PHASE_START mode=(\S+)',data);ends=re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+)',data)
+     if len(starts)>len(ends):
+      mode=starts[-1]
+      latest=re.findall(r'R16_MOTION_POS name='+name+r' x=([-0-9.]+) y=([-0-9.]+) z=([-0-9.]+) flying=(true|false)',current)
+      if latest:
+       x,y,z,fly=latest[-1];coords={(int(xx),int(zz)) for xx,zz in re.findall(r'LOCAL_RECEIVED_COORD (-?\d+) (-?\d+) bytes=',data)}
+       cx,cz=int(float(x)//16),int(float(z)//16)
+       near={(cx+dx,cz+dz) for dx in range(-1,2) for dz in range(-1,2)}
+       samples.setdefault(name,{}).setdefault(mode,[]).append({'x':float(x),'z':float(z),'fly':fly=='true','near3x3':len(near&coords)})
+    if any(c.poll() not in (None,0) for c in clients.values()):break
+    if all(c.poll() is not None for c in clients.values()):
+     motionLogEnd=len(current);state='CLIENT_PASS' if all(c.returncode==0 and 'LOCAL_CLIENT_DECODE_GATE_PASS' in read(name) for name,c in clients.items()) else state;break
+    time.sleep(.5)
+ except Exception as e:
+  error=type(e).__name__+': '+str(e)
+ finally:
+  for c in clients.values():
+   if c.poll() is None:c.terminate()
+  for c in clients.values():
+   try:c.wait(timeout=15)
+   except subprocess.TimeoutExpired:c.kill();c.wait(timeout=15)
+  for f in files.values():f.close()
+  if server.poll() is None:
+   try:cmd('stop');server.wait(timeout=120)
+   except Exception as e:
+    error=error or type(e).__name__+': '+str(e)
+    server.kill();server.wait(timeout=15)
+s=serverlog.read_text(errors='replace')
+from bisect import bisect_left
+def motionEvidence(name):
+ c=read(name)
+ bounds={mode:int(t) for mode,t in re.findall(r'LOCAL_MOTION_PHASE_START mode=(\S+) [^\n]* startNanos=(\d+)',c)}
+ ends={mode:int(t) for mode,t in re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+) [^\n]* endNanos=(\d+)',c)}
+ arrivals=sorted(int(t) for t in re.findall(r'LOCAL_RECEIVED_COORD -?\d+ -?\d+ bytes=\d+ atNanos=(\d+)',c))
+ def rolling(mode):
+  a=bounds.get(mode);b=ends.get(mode)
+  if a is None or b is None or b-a<6_000_000_000:return 0,0
+  step=1_000_000_000;size=6*step
+  starts=list(range(a,b-size+1,step))
+  if not starts or starts[-1]!=b-size:starts.append(b-size)
+  return min(bisect_left(arrivals,t+size)-bisect_left(arrivals,t) for t in starts),len(starts)
+ phases=[]
+ for mode,before,after,seconds,x,z,corrections in re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+) before=(\d+) after=(\d+) seconds=([0-9.]+) x=([-0-9.]+) z=([-0-9.]+) corrections=(\d+)',c):
+  rows=samples.get(name,{}).get(mode,[]);distance=(rows[-1]['x']-rows[0]['x'])*1 if len(rows)>1 else 0
+  w,n=rolling(mode)
+  phases.append({'mode':mode,'packetRate':round((int(after)-int(before))/float(seconds),3),'actualForwardBlocks':round(distance,3),'flyingSamples':sum(t['fly'] for t in rows),'sampleCount':len(rows),'minNear3x3':min((t['near3x3'] for t in rows),default=0),'window6sMin':w,'window6sCount':n,'corrections':int(corrections)})
+ return {'spawnSeconds':spawn.get(name),'clientExit':clients[name].returncode,'receivedCoords':c.count('LOCAL_RECEIVED_COORD'),'decodePass':'LOCAL_CLIENT_DECODE_GATE_PASS' in c,'phases':phases,'clientTail':c.splitlines()[-8:]}
+identityRows=re.findall(r'P121_LOCAL_IDENTITY name=(\S+) uuid=([\w-]+)',s)
+identities=dict(identityRows)
+onlineSamples=[tuple(map(int,m)) for m in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',s)]
+window=s[motionLogStart:motionLogEnd] if motionLogStart is not None else ''
+ticks=[(float(ms),float(tps)) for ms,tps in re.findall(r'P121_TICK_SAMPLE intervalMs=([0-9.]+) tps=([0-9.]+)',window)]
+jointSamples=[tuple(map(int,m)) for m in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',window)]
+intervals=sorted(t[0] for t in ticks)
+result={'scope':'actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone','dual':len(names)==2,'startupSeconds':startup,'firstJoinNoPrewarm':True,'state':state,'error':error,'serverExit':server.returncode,'identityRows':identityRows,'distinctIdentityCount':len(set(identities.values())),'maxSimultaneousOnline':max((c for a,b,c in onlineSamples),default=0),'simultaneousDistinctWitness':any(a>=len(names) and b>=len(names) and c>=len(names) for a,b,c in jointSamples),'players':{name:motionEvidence(name) for name in clients},'teleports':teleports,'cpuAffinity':sorted(server_affinity),'minTickTps':min((x[1] for x in ticks),default=0),'p95TickIntervalMs':intervals[min(len(intervals)-1,int(.95*len(intervals)))] if intervals else 99999,'generationErrors':[line[:300] for line in s.splitlines() if ('Chunk generation task ' in line and 'failed for chunk' in line) or 'GENERATION_IDENTITY_REFUSED' in line or 'Durable prephysics projected-cell hash mismatch' in line or 'Detached source plan failed' in line or 'Terra population failed' in line or 'Durable target persistence failed' in line or 'Exception while unloading/saving level' in line or 'severity=ERROR' in line]}
+result['functionalPass']=state=='CLIENT_PASS' and result['serverExit']==0 and result['simultaneousDistinctWitness'] and not result['generationErrors']
+result['strictMotionGate']=result['functionalPass'] and all(len(v['phases'])==2 and all(t['packetRate']>=1 and t['window6sMin']>=6 and t['minNear3x3']==9 and t['flyingSamples']>0 and t['actualForwardBlocks']>=(85 if t['mode']=='slow-flight' else 170) for t in v['phases']) for v in result['players'].values()) and result['minTickTps']>=18 and result['p95TickIntervalMs']<=1250
+# Reopen same saved test world without changing seed, generator, identity files, or resource state.
+# The second pair sends fresh real local login tokens for the same names; both
+# must be alive simultaneously and their native name index and UUIDs agree.
+def indexMap(log):
+ return {name:uuid for name,uuid,ok in re.findall(r'P121_LOCAL_NAME_INDEX name=(\S+) uuid=([\w-]+) matched=(true|false)',log) if ok=='true'}
+def inventoryMap(log):
+ return {n:[item,int(count)] for n,item,count in re.findall(r'P121_LOCAL_INVENTORY name=(\S+) id=(\S+) count=(\d+)',log)}
+def expectedInventory():
+ return {'R16FixtureA':['minecraft:apple',3],'R16FixtureB':['minecraft:bread',5]}
+def owned_bytes():
+ import hashlib
+ return {str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest()
+         for f in root.rglob('*') if f.is_file() and (f.name.endswith('.generation-policy') or (f.name.endswith('.wal') and f.stat().st_size>0 and '.epochs' in str(f.parent)))}
+def sealed_derived():
+ return sorted(str(q.relative_to(root)) for f in root.rglob('*.wal') if '.epochs' in str(f.parent) and f.is_file() and f.stat().st_size>0 for q in (pathlib.Path(str(f)+'.indexes'),pathlib.Path(str(f)+'.scratch')) if q.exists())
+result['firstNameIndex']=indexMap(s)
+result['firstInventory']=inventoryMap(s);result['freshSealedDerived']=sealed_derived()
+result['freshRolls']=[(int(a),int(b),int(c),float(d)) for a,b,c,d in re.findall(r'COMPOSITE_RUNTIME_ROLL epoch=(\d+) sealed=(\d+) tailBytes=(\d+) ms=([0-9.]+)',s)]
+result['rawDirectSections']=max(map(int,re.findall(r'P121_RAW_READBACK n=\d+ directSections=(\d+)',s)),default=0)
+result['retiredRoots']=sum(map(int,re.findall(r'COMPOSITE_DERIVED_ASYNC_DONE epoch=\d+ dirs=(\d+)',s)))
+result['multiDebtWitness']=max(map(int,re.findall(r'P121_MULTI_DEBT n=(\d+)',s)),default=0)
+result['firstInventoryGate']=result['firstInventory']==expectedInventory()
+result['identityGate']=len(identities)==len(names) and len(set(identities.values()))==len(names) and result['maxSimultaneousOnline']==len(names) and all(result['firstNameIndex'].get(name)==identities.get(name) for name in names)
+result['coldReconnect']=None
+result['coldMountableBytes']=[]
+if result['identityGate'] and len(spawn)==len(names) and server.returncode==0:
+ beforeOwned=owned_bytes();(root/'.fixture-write-inventory').unlink(missing_ok=True)
+ coldLog=p/'cold-server.log';coldClients={};coldFiles={};coldSpawn={};coldStarted=time.monotonic();coldBoot=None;coldError=None;coldJoint=False
+ with coldLog.open('wb') as l:
+  server=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx'+os.environ['PNX_HEAP']+'m','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.fixture.computeWorkers='+os.environ['PNX_COMPUTE'],'-Dpnxterra.rle.base=true','-Dpnxterra.stable.memo=true','-Dpnxterra.stable.memo.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-Dpnxterra.shared.column=true','-Dpnxterra.explicit.view.cap='+os.environ['PNX_CAP'],'-Dpnxterra.explicit.near.reserve='+os.environ['PNX_RESERVE'],'-Dpnxterra.prefetch.near='+os.environ['PNX_PREFETCH_NEAR'],'-Dpnxterra.light.debt='+os.environ['PNX_LIGHT_DEBT'],'-Dpnxterra.light.multiDebt='+os.environ['PNX_MULTI_DEBT'],'-Dpnxterra.light.initialCohort=true','-Dpnxterra.fixture.batchStableDelta=true','-Dpnxterra.fixture.rawTargetDigest='+str(os.environ['PNX_RAW_DIGEST']!='off').lower(),'-Dpnxterra.fixture.rawTargetDigestShadow='+str(os.environ['PNX_RAW_DIGEST']=='shadow').lower(),'-Dpnxterra.fixture.persistTiming=true','-Dpnxterra.fixture.rawFrameRoute='+os.environ['PNX_RAW_ROUTE'],'-Dpnxterra.fixture.rawFrameRouteShadow='+os.environ['PNX_RAW_ROUTE'],'-Dpnxterra.fixture.fastSparseTarget='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.leafBoundaryFence=true','-Dpnxterra.fixture.erosionCertificate=true','-Dpnxterra.fixture.thinPlacementMemory='+os.environ['PNX_THIN_MEMORY'],'-Dpnxterra.fixture.fullTailMemory='+os.environ['PNX_FULL_TAIL_MEMORY'],'-Dpnxterra.fixture.aggregateIndexAdmission='+os.environ['PNX_AGG_ADMISSION'],'-Dpnxterra.fixture.fastSmallMemory='+os.environ['PNX_FAST_SMALL_MEM'],'-Dpnxterra.fixture.rollHeapPressureRelief='+os.environ.get('PNX_ROLL_RELIEF','true'),'-Dpnxterra.fixture.expressionScratch='+str(os.environ['PNX_EXPR_SCRATCH']!='off').lower(),'-Dpnxterra.fixture.expressionScratchShadow='+str(os.environ['PNX_EXPR_SCRATCH']=='shadow').lower(),'-Dpnxterra.fixture.asciiValidation='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.asciiValidationShadow='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.controlScratch='+os.environ['PNX_SPARSE_FAST'],'-Dpnxterra.fixture.compactLocator=true','-Dpnxterra.explicit.near.elastic='+os.environ['PNX_ELASTIC'],'-Dpnxterra.explicit.realForward='+os.environ['PNX_REAL_FORWARD'],'-Dpnxterra.fixture.compositeJournal=true','-Dpnxterra.fixture.retireDerived=true','-Dpnxterra.fixture.deferDerived=true','-Dpnxterra.fixture.rollBytes=8388608','-Dpnxterra.completion.lane='+os.environ['PNX_COMPLETION_LANE'],'-Dpnxterra.readback.singlePass='+str(os.getenv('PNX_READBACK')!='off').lower(),'-Dpnxterra.readback.singlePass.shadow='+str(os.getenv('PNX_READBACK')=='shadow').lower(),'-Dpnxterra.cellvalue.vertical.certificate='+os.environ['PNX_CERT'],'-Dpnxterra.shared.column.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-Dpnxterra.rle.base.shadow='+str(os.getenv('PNX_MEMO')=='shadow').lower(),'-jar',str(jar),'--disable-ansi'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=l,stderr=subprocess.STDOUT,preexec_fn=lambda:os.sched_setaffinity(0,server_affinity))
+  try:
+   while time.monotonic()-coldStarted<180 and server.poll() is None:
+    cl=coldLog.read_text(errors='replace')
+    if 'Done (' in cl and 'Opening server on' in cl:coldBoot=round(time.monotonic()-coldStarted,3);break
+    time.sleep(.5)
+   if coldBoot is None:raise RuntimeError('cold start failed')
+   coldBegin=time.monotonic()
+   for name in names:
+    coldFiles[name]=(p/('cold-'+name+'.log')).open('wb')
+    coldClients[name]=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=2','-Xmx512m','-Dpnx.fixture.coTravel=true','-cp',f'{p/"probe-classes"}:{jar}','NativeTerraOfflineSpawnProbe',str(root),str(port),name,'reconnect'],cwd=root,env=env,stdout=coldFiles[name],stderr=subprocess.STDOUT)
+   jointAt=None
+   while server.poll() is None and time.monotonic()-coldBegin<620:
+    cl=coldLog.read_text(errors='replace')
+    for name in names:
+     if name not in coldSpawn and 'LOCAL_TERRA_SPAWN_PACKET_PASS' in (p/('cold-'+name+'.log')).read_text(errors='replace'):coldSpawn[name]=round(time.monotonic()-coldBegin,3)
+    simultaneous=any(int(a)==len(names) and int(b)==len(names) and int(c)==len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',cl))
+    if len(coldSpawn)==len(names) and simultaneous:
+     if jointAt is None:jointAt=time.monotonic()
+     if time.monotonic()-jointAt>=3 and not coldJoint:
+      (root/'.end-reconnect').write_text('both actual clients spawned and independent online IDs\n');coldJoint=True
+    if any(c.poll() not in (None,0) for c in coldClients.values()) or all(c.poll() is not None for c in coldClients.values()):break
+    time.sleep(.5)
+  except Exception as e:coldError=type(e).__name__+': '+str(e)
+  finally:
+   for c in coldClients.values():
+    if c.poll() is None:c.terminate()
+   for c in coldClients.values():
+    try:c.wait(timeout=15)
+    except subprocess.TimeoutExpired:c.kill();c.wait(timeout=15)
+   for f in coldFiles.values():f.close()
+   if server.poll() is None:
+    try:cmd('stop');server.wait(timeout=120)
+    except Exception as e:
+     coldError=coldError or type(e).__name__+': '+str(e);server.kill();server.wait(timeout=15)
+ cl=coldLog.read_text(errors='replace');coldIds=dict(re.findall(r'P121_LOCAL_IDENTITY name=(\S+) uuid=([\w-]+)',cl));coldIndex=indexMap(cl)
+ coldResult={'bootSeconds':coldBoot,'spawns':coldSpawn,'identityRows':coldIds,'nameIndex':coldIndex,'jointWitness':coldJoint,'serverExit':server.returncode,'error':coldError,'clients':{name:{'exit':c.returncode,'pass':'LOCAL_RECONNECT_PASS' in (p/('cold-'+name+'.log')).read_text(errors='replace')} for name,c in coldClients.items()}}
+ coldResult['inventory']=inventoryMap(cl);coldResult['inventoryGate']=coldResult['inventory']==expectedInventory() and 'P121_LOCAL_INVENTORY_SEEDED' not in cl
+ afterOwned=owned_bytes()
+ coldResult['priorRawAndReceiptUnchanged']=bool(beforeOwned) and all(afterOwned.get(k)==v for k,v in beforeOwned.items())
+ coldResult['sealedDerived']=sealed_derived()
+ coldResult['coldOpens']=[(int(a),int(b),int(c),float(d)) for a,b,c,d in re.findall(r'COMPOSITE_RUNTIME_OPEN epoch=(\d+) sealed=(\d+) total=(\d+) mountMs=([0-9.]+)',cl)]
+ result['coldMountableBytes']=re.findall(r'COMPOSITE_MOUNTABLE_BYTES metadata=(\d+) locator=(\d+) total=(\d+) compact=(\w+)',cl)
+ coldResult['asyncFailure']='COMPOSITE_DERIVED_ASYNC_FAILURE' in (s+cl)
+ coldResult['pass']=coldError is None and coldJoint and server.returncode==0 and coldIds==identities and all(coldIndex.get(n)==identities.get(n) for n in names) and len(coldResult['clients'])==len(names) and all(v['exit']==0 and v['pass'] for v in coldResult['clients'].values())
+ result['coldReconnect']=coldResult
+result['offlineIdentityAcceptance']=result['identityGate'] and result['coldReconnect'] is not None and result['coldReconnect']['pass']
+result['inventoryAcceptance']=result['offlineIdentityAcceptance'] and result['firstInventoryGate'] and result['coldReconnect']['inventoryGate']
+result['combinedRecoveryAcceptance']=result['offlineIdentityAcceptance'] and result['coldReconnect']['priorRawAndReceiptUnchanged'] and bool(result['freshRolls']) and bool(result['coldReconnect']['coldOpens']) and not result['freshSealedDerived'] and not result['coldReconnect']['sealedDerived'] and not result['coldReconnect']['asyncFailure'] and result['retiredRoots']>0 and result['rawDirectSections']>0
+
+result['cohortWitness']=max(map(int,re.findall(r'P121_INITIAL_COHORT n=(\d+)',s)),default=0)
+result['realForwardWitness']=max(map(int,re.findall(r'P121_ELASTIC_FORWARD n=(\d+)',s)),default=0)
+result['elasticMaxActive']=max(map(int,re.findall(r'P121_ELASTIC_NEAR n=\d+ base=\d+ extra=\d+ active=(\d+)',s)),default=0)
+result['batchDeltaEpochs']=[(int(a),float(b)) for a,b in re.findall(r'COMPOSITE_BATCH_DELTA_TOTAL epoch=(\d+) ms=([0-9.]+)',s)]
+result['freshCompactMode']=os.environ['PNX_COMPACT_FIRST']
+result['freshMountableBytes']=re.findall(r'COMPOSITE_MOUNTABLE_BYTES metadata=(\d+) locator=(\d+) total=(\d+) compact=(\w+)',s)
+result['rawDigestMode']=os.environ['PNX_RAW_DIGEST']
+result['rawDigestCounts']=[dict(calls=int(a),blockOnly=int(b),complex=int(c),writes=int(d)) for a,b,c,d in re.findall(r'P121_RAW_TARGET_DIGEST calls=(\d+) blockOnly=(\d+) complex=(\d+) writes=(\d+)',s)]
+result['rawDigestShadows']=len(re.findall(r'P121_RAW_TARGET_DIGEST_SHADOW n=\d+',s))
+result['persistDigestTimings']=[dict(n=int(a),preMs=float(b),nativeMs=float(c),ackMs=float(d)) for a,b,c,d in re.findall(r'P121_PERSIST_DIGEST n=(\d+) preMs=([0-9.]+) nativeMs=([0-9.]+) ackMs=([0-9.]+)',s)]
+result['fastSparseMode']=os.environ['PNX_SPARSE_FAST']
+result['fastSparseWitness']=[dict(misses=int(a),hits=int(b),size=int(c)) for a,b,c in re.findall(r'P121_SPARSE_FAST n=(\d+) hits=(\d+) size=(\d+)',s)]
+allLogs=s+('\n'+(p/'cold-server.log').read_text(errors='replace') if (p/'cold-server.log').exists() else '')
+result['seed']=seed
+result['leafFence']=True
+result['leafBoundaryWitness']=[line for line in allLogs.splitlines() if 'P121_LEAF_BOUNDARY_DEFER' in line][:128]
+result['asciiShadows']=[line for line in allLogs.splitlines() if 'P121_ASCII_SHADOW' in line]
+result['coldGenerationErrors']=[line[:300] for line in allLogs.splitlines() if 'Durable prephysics projected-cell hash mismatch' in line or 'GENERATION_IDENTITY_REFUSED' in line or 'Terra population failed' in line or 'Durable target persistence failed' in line or 'Exception while unloading/saving level' in line or 'severity=ERROR' in line]
+result['expressionMarkerClasses']=[line for line in allLogs.splitlines() if 'P121_EXPR_MARKER_' in line]
+result['memDirectPut']=[line for line in allLogs.splitlines() if 'P121_MEM_DIRECT_PUT n=' in line]
+result['memDirectPreflight']=[line for line in allLogs.splitlines() if 'P121_MEM_DIRECT_PREFLIGHT n=' in line]
+result['aggregateIndexWitness']=[line for line in allLogs.splitlines() if 'P121_AGG_PREFLIGHT n=' in line]
+result['coTravel']=True
+result['pluginTravelMode']=os.environ['PNX_PLUGIN_TRAVEL']
+result['pluginTravelStatus']=[line for line in s.splitlines() if 'P121_TRAVEL_STATUS' in line or 'Режим TRAVEL' in line]
+result['pluginTravelRequests']=max((int(v) for v in re.findall(r'P121_TRAVEL_STATUS .*?requests=(\d+)',s)),default=0)
+result['pluginTravelCompleted']=max((int(v) for v in re.findall(r'P121_TRAVEL_STATUS .*?completed=(\d+)',s)),default=0)
+result['rollPressureWitness']=[line for line in allLogs.splitlines() if 'P121_ROLL_HEAP_' in line]
+result['fullTailAdmissions']=[line for line in allLogs.splitlines() if 'P121_FULL_TAIL_ADMITTED' in line]
+result['fullTailSnapshots']=[line for line in allLogs.splitlines() if 'P121_FULL_TAIL_SNAPSHOT' in line]
+result['fullTailSeals']=[line for line in allLogs.splitlines() if 'P121_FULL_TAIL_SEAL' in line]
+result['thinMemoryAdmission']=[line for line in allLogs.splitlines() if 'P121_THIN_MEMORY_ADMITTED' in line]
+result['thinMemoryPut']=[line for line in allLogs.splitlines() if 'P121_THIN_MEMORY_PUT' in line]
+result['thinMemoryGet']=[line for line in allLogs.splitlines() if 'P121_THIN_MEMORY_GET' in line]
+result['thinMemorySpill']=[line for line in allLogs.splitlines() if 'P121_THIN_MEMORY_SPILL' in line]
+result['expressionScratchClasses']=[line for line in allLogs.splitlines() if 'P121_EXPR_SCRATCH_CLASS' in line]
+result['expressionScratchShadows']=[line for line in allLogs.splitlines() if 'P121_EXPR_SCRATCH_SHADOW' in line]
+result['rawRouteMode']=os.environ['PNX_RAW_ROUTE']
+result['rawRouteCalls']=max(map(int,re.findall(r'P121_RAW_FRAME_ROUTE n=(\d+)',s)),default=0)
+result['rawRouteShadows']=s.count('P121_RAW_FRAME_ROUTE_SHADOW')
+(p/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
