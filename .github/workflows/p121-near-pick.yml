@@ -1,4 +1,4 @@
-name: P121 opportunistic actual near delivery admission with ordinary fairness
+name: P121 opportunistic actual near delivery admission with ordinary fairness (typed contract)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]

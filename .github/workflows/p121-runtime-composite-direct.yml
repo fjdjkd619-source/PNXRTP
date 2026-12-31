@@ -1,0 +1,236 @@
+name: P121 actual isolated runtime with verified direct immutable locator
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-runtime-composite-direct.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-client:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {memo: 'memo', cap: '16', certificate: 'true', travel: '1', reserve: '0', heap: '2560', near: 'false', debt: 'true'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build exact isolated source overlays against released test input
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra
+          C=src/main/java/org/powernukkitx/level/generator
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          git apply "$P/stage285-adaptive-reach/adaptive64-128.patch"
+          mkdir -p "$C/object/structures/utils"
+          cp "$V/evidence/routed-art-runtime/stage248-five-native-reservation-geometry/NativeStructureReservations.java" "$C/object/structures/utils/"
+          git apply "$P/stage286-shipwreck-height/shipwreck-target-local.patch"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
+          git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
+          python3 "$P/stage349-near-reserve-shutdown/shutdown.py"
+          cp "$P/stage307-rle-base-reuse/RleBaseTerrain.java" "$S/RleBaseTerrain.java"
+          python3 "$P/stage307-rle-base-reuse/transform.py"
+          cp "$P/stage346-vertical-cellvalue-certificate/SharedColumnMemo.java" "$S/"
+          python3 "$P/stage311-shared-terrain-memo/transform.py"
+          python3 "$P/stage310-stable-state-memo/transform.py"
+          python3 "$P/stage315-direct-cached-state/transform.py"
+          git apply "$P/stage295-certified-priority/adapter-priority.patch"
+          mkdir -p build-candidate/core build-candidate/adapter build-candidate/transform
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
+          Q="$P/stage315-direct-cached-state"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$Q/InjectCachedStateRead.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCachedStateRead ready/powernukkitx.jar build-candidate/core
+          M="$P/stage341-view-retention-demand-separation"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/core "$P/stage349-near-reserve-shutdown/ScopedExplicitViewDemand.java" "$M/ExplicitViewContracts.java" "$P/stage349-near-reserve-shutdown/NearAdmissionContracts.java"
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.ExplicitViewContracts
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.NearAdmissionContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/ExplicitViewContracts.class
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$M/InjectExplicitViewDemand.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectExplicitViewDemand ready/powernukkitx.jar build-candidate/core
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$M/InjectPlayerViewCeiling.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectPlayerViewCeiling ready/powernukkitx.jar build-candidate/core
+          cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          X="$P/stage355-lighting-debt-focus"; QP="$P/stage295-certified-priority"
+          javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d build-candidate/core "$X/ScopedViewReadinessPriority.java" "$QP/CertifiedSourcePriority.java" "$X/LightingDebtContracts.java"
+          java -cp build-candidate/core:build-candidate/production-candidate-core.jar org.powernukkitx.level.generator.LightingDebtContracts
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$QP/InjectCertifiedPriority.java"
+          MGR=org/powernukkitx/level/generator/ChunkGenerationManager.class
+          INTERMEDIATE=$(sha256sum "build-candidate/core/$MGR" | cut -d' ' -f1)
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCertifiedPriority build-candidate/production-candidate-core.jar build-candidate/core "$INTERMEDIATE"
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          R="$P/stage297-region-routing"; WAL="$P/stage298-sealed-regional-segments"; N="$P/stage325-native-shard-catalog"; M="$P/stage340-native-readonly-mount"
+          python3 "$M/transform.py"
+          python3 "$P/stage344-native-writable-tail-fixture/transform.py"
+          python3 "$P/stage345-bound-stable-locator-tail/transform.py"
+          python3 "$P/stage353-native-composite-rollover/transform.py"
+          python3 "$P/stage354-native-inplace-rollover/transform.py"
+          Z="$P/stage359-runtime-direct"
+          python3 "$Z/transform.py"
+          cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/crosschunk/journal/"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java" "$S/crosschunk/journal/JournalHeapBudget.java" "$R/RegionalEventRouting.java" "$WAL/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$P/stage328-durable-placement-locator/DurablePlacementLocator.java" "$Z/IncrementalEpoch.java" "$P/stage356-runtime-composite/CowNativeIndex.java" "$Z/CompositeEpoch.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java"
+          mkdir -p build-candidate/cell-contracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
+          java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
+          java -XX:ActiveProcessorCount=3 -Xmx1024m -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.VerticalCertificateContracts | tee vertical-contracts.log
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
+          sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
+      - name: Prepare disposable loopback-only self-signed fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage287-native-network
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          git fetch --depth 1 origin work/r16-true-anchor-priority-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p network-exp/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} network-exp/{auth-classes,probe-classes,metrics-classes,payload}
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java network-exp/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > network-exp/auth.patch
+          (cd network-exp/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o network-exp/lombok.jar
+          javac --release 25 -cp "build-candidate/production-candidate-core.jar:network-exp/lombok.jar" -processorpath network-exp/lombok.jar -implicit:none -sourcepath '' -d network-exp/auth-classes $(find network-exp/auth-src -name '*.java')
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          base=Path('network-exp')
+          with zipfile.ZipFile('build-candidate/production-candidate-core.jar') as old,zipfile.ZipFile(base/'fixture-core.jar','w') as new:
+              changes={p.relative_to(base/'auth-classes').as_posix():p.read_bytes() for p in (base/'auth-classes').rglob('*.class')}
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PY
+          cp recovery-r16/candidates/stage327-cellvalue-sparse-strict/NativeTerraOfflineSpawnProbe.java network-exp/
+          cp recovery-r16/candidates/stage359-runtime-direct/run.py network-exp/run.py
+          cp recovery-r16/candidates/stage355-lighting-debt-focus/R16NetworkReadinessProbe.java network-exp/
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > network-exp/metrics-classes/plugin.yml
+          jar cf network-exp/NetworkReadinessProbe.jar -C network-exp/metrics-classes .
+          git -C ready archive HEAD | tar -x -C network-exp/payload
+          mkdir network-exp/payload/engine network-exp/payload/plugins/R16StructureRegistry network-exp/payload/plugins/R16NetworkReadinessProbe
+          cp network-exp/fixture-core.jar network-exp/payload/engine/powernukkitx.jar
+          cp build-candidate/production-candidate-adapter.jar network-exp/payload/plugins/PNX-Terra-1.0.0.jar
+          cp network-exp/NetworkReadinessProbe.jar network-exp/payload/plugins/
+          git fetch --depth 1 origin work/r16-p121-pregen-plugin-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 7b9292a765c7c6a5800f8daf2f2e70004d2bd253
+          mkdir -p network-exp/payload/plugins/PNXRTP
+          Q=recovery-r16/candidates/stage352-real-forward-corridor
+          mkdir -p plugin-source
+          git archive FETCH_HEAD PNXRTP/src PNXRTP/build-p121.sh | tar -x -C plugin-source
+          pkg=plugin-source/PNXRTP/src/main/java/ru/leshaxarisha/pnxrtp
+          cp "$Q/PNXRTP.java" "$Q/PrefetchPlanner.java" "$pkg/"
+          cp "$Q/PrefetchContracts.java" plugin-source/PNXRTP/src/test/java/ru/leshaxarisha/pnxrtp/
+          core=$(realpath build-candidate/production-candidate-core.jar)
+          (cd plugin-source/PNXRTP && bash build-p121.sh "$core")
+          cp plugin-source/PNXRTP/target-p121/PNXRTP-1.2.0-P121.jar network-exp/payload/plugins/PNXRTP.jar
+          sha256sum network-exp/payload/plugins/PNXRTP.jar | tee build-candidate/plugin-candidate.sha256
+          git show FETCH_HEAD:PNXRTP/examples/config.properties > network-exp/payload/plugins/PNXRTP/config.properties
+          mv network-exp/payload/resource_packs network-exp/resource_packs_backup
+          mkdir network-exp/payload/resource_packs
+          ln -s "$JAVA_HOME" jdk25
+      - name: Actual native client motion and observed server positions
+        env:
+          PNX_TRAVEL: ${{ matrix.travel }}
+          PNX_MEMO: ${{ matrix.memo }}
+          PNX_COMPUTE: '2'
+          PNX_CAP: ${{ matrix.cap }}
+          PNX_CERT: ${{ matrix.certificate }}
+          PNX_RESERVE: ${{ matrix.reserve }}
+          PNX_HEAP: ${{ matrix.heap }}
+          PNX_PREFETCH_NEAR: ${{ matrix.near }}
+          PNX_LIGHT_DEBT: ${{ matrix.debt }}
+        run: python3 -u network-exp/run.py
+      - name: Extract bounded Java Flight Recorder diagnostics
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s network-exp/stream.jfr
+          "$JAVA_HOME/bin/jfr" summary network-exp/stream.jfr > network-exp/jfr-summary.txt
+          "$JAVA_HOME/bin/jfr" print --json --events jdk.ExecutionSample,jdk.JavaMonitorEnter network-exp/stream.jfr > network-exp/jfr-events.json
+          python3 - <<'PY'
+          import json,collections
+          events=json.load(open('network-exp/jfr-events.json'))['recording']['events']
+          groups=collections.defaultdict(collections.Counter)
+          for e in events:
+              v=e.get('values',{}); thread=(v.get('sampledThread') or v.get('eventThread') or {}).get('javaName','?')
+              if not (thread.startswith('ComputeThreadPool') or thread=='main' or 'dependency-retry' in thread):continue
+              frames=(v.get('stackTrace') or {}).get('frames',[])
+              for frame in frames[:4]:
+                  m=frame.get('method',{}); owner=m.get('type',{}).get('name','?')
+                  groups[(thread,e.get('type','?'))][owner+'.'+m.get('name','?')]+=1
+          with open('network-exp/jfr-hotspots.txt','w') as f:
+              for group,c in groups.items():
+                  print(group,c.most_common(25),file=f)
+          PY
+          cat network-exp/jfr-hotspots.txt
+      - name: Bounded server diagnostics
+        if: always()
+        run: |
+          if test -f network-exp/server.log; then tail -60 network-exp/server.log; fi
+      - name: Enforce actual functional and target performance gates
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('network-exp/result.json'))
+          print(json.dumps(r,indent=2))
+          assert r['functionalPass'] and len(r['phaseResults'])==2 and not r['errors'], 'Native actual input or chunk gate failed'
+          assert r['compositeFreshOpens'] and r['automaticRolls']>=1 and r['coldCompositeGate'] and r['verifiedDirectReads']>0, 'Actual runtime rollover or retained-world cold reopen RED'
+          s=open('network-exp/server.log').read(); assert 'P121_EXTRUSION_PLAN_ENABLED' in s and 'P121_EXTRUSION_PLAN_CALLS' in s and 'Compiled extrusion native identity mismatch' not in s, 'Compiled native plan not exercised or mismatched'
+          assert 'P121_CELLVALUE_CALLS' in s and 'CellValue exact bit mismatch' not in s, 'CellValue specialization not exercised or mismatched'
+          assert 'P121_LAZY_ANCHOR_VIEW_SKIP' in s and 'P121_EXPLICIT_VIEW_DEMAND' in s and 'P121_EXPLICIT_VIEW_COMPLETE' in s, 'Explicit native dependency path not exercised'
+          assert r['explicitCapObserved']==[int('${{ matrix.cap }}')], 'Native cap does not match test matrix'
+          assert r['certificateRequested']=='${{ matrix.certificate }}', 'Certificate flag mismatch'
+          if '${{ matrix.certificate }}'=='true':assert r['certificateHitWitness'], 'Vertical certificate not actually used'
+          assert r['maxChildRssMiB']<4900, 'Native process RSS budget RED'
+          assert 'Missing prepared cross-chunk finalization' not in s and 'Durable target persistence failed' not in s, 'Shutdown durable callback ownership RED'
+          if int('${{ matrix.reserve }}')>0: assert 'P121_NEAR_ADMISSION' in s, 'Near admission not exercised'
+          assert r['travelStatusCount']>0 and r['nearSampleCount']>0, 'Actual travel and near readiness diagnostic missing'
+          assert r['prefetchNearRequested']=='${{ matrix.near }}', 'plugin near mode mismatch'
+          if '${{ matrix.debt }}'=='true':assert r['lightDebtWitness'], 'Actual near lighting debt not exercised'
+          assert r['prewarm'] is not None and r['prewarm']['nativeCompleteObservations']>=96, 'Optional native spawn preparation target RED' 
+          if r['memoMode']=='shadow':
+              assert r['memoEnabled'] and r['memoHitWitness'] and r['shadowWitness'] and r['stableShadow'] and r['sharedHits'] and r['stableHits'] and not r['memoMismatch'], 'Exact RLE replay and all-layer/height shadow gate RED'
+          else:
+              if r['memoMode']=='memo':assert r['memoEnabled'] and r['memoHitWitness'] and r['sharedHits'] and not r['memoMismatch'], 'Memo not actually used'
+              assert r['strictMotionGate'], 'Strict actual movement, rolling 6s sustained rate, complete near 3x3 and tick responsiveness RED'
+          PY
+      - name: Preserve timing and protocol evidence (never publish fixture auth JAR)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-runtime-direct-${{ matrix.memo }}-${{ matrix.debt }}
+          retention-days: 7
+          path: |
+            vertical-contracts.log
+            build-candidate/production-candidate.sha256
+            build-candidate/plugin-candidate.sha256
+            network-exp/server.log
+            network-exp/client.log
+            network-exp/result.json
+            network-exp/cold-server.log
+            network-exp/cold-client.log
+            network-exp/jfr-control.txt
+            network-exp/jfr-summary.txt
+            network-exp/jfr-hotspots.txt
