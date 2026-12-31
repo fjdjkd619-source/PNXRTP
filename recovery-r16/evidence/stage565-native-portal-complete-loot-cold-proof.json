@@ -1,0 +1,43 @@
+{
+  "run": 53020616601,
+  "job": 164172648063,
+  "result": {
+    "off": {
+      "portalFullFresh": [
+        "P121_PORTAL_FULL_PROOF phase=fresh pass=true stable=189 misses=0 chests=1 items=7 conflictExact=2 sha=538eedbd3151aeb3d7c97704b0caefb1c3e687051c3741f8b2429dc7c36642f4"
+      ],
+      "portalFullCold": [
+        "P121_PORTAL_FULL_PROOF phase=cold pass=true stable=189 misses=0 chests=1 items=7 conflictExact=2 sha=538eedbd3151aeb3d7c97704b0caefb1c3e687051c3741f8b2429dc7c36642f4"
+      ],
+      "combinedRecoveryAcceptance": true,
+      "inventoryAcceptance": true,
+      "functionalPass": true,
+      "strictMotionGate": false,
+      "portalTargetLocal": [
+        "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+      ],
+      "portalReservation": [
+        "P121_PORTAL_RESERVATION target=17,4 boxes=1"
+      ]
+    },
+    "on": {
+      "portalFullFresh": [
+        "P121_PORTAL_FULL_PROOF phase=fresh pass=true stable=189 misses=0 chests=1 items=7 conflictExact=2 sha=538eedbd3151aeb3d7c97704b0caefb1c3e687051c3741f8b2429dc7c36642f4"
+      ],
+      "portalFullCold": [
+        "P121_PORTAL_FULL_PROOF phase=cold pass=true stable=189 misses=0 chests=1 items=7 conflictExact=2 sha=538eedbd3151aeb3d7c97704b0caefb1c3e687051c3741f8b2429dc7c36642f4"
+      ],
+      "combinedRecoveryAcceptance": true,
+      "inventoryAcceptance": true,
+      "functionalPass": true,
+      "strictMotionGate": false,
+      "portalTargetLocal": [
+        "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+      ],
+      "portalReservation": [
+        "P121_PORTAL_RESERVATION target=17,4 boxes=1"
+      ]
+    }
+  },
+  "conclusion": "both actual controlled native placed portal stable189 misses0 chest1 items7 exact two conflict cells, identical full digest across fresh/cold and both arms. Not broad acceptance."
+}

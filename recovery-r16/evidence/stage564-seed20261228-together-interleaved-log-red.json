@@ -1,0 +1,1534 @@
+{
+  "run": 53020521007,
+  "job": 164172327042,
+  "conclusion": "Both actual native/fresh/cold functional identity/inventory PASS; original pair RED due incomplete SCOPED_NOISE_MEMO log line interleaved with retryMissingAnchors logger (line27 endsWith). Offline exact result records common68 raw and ACK zero diffs. Preserve original gate red; strict motion red. No natural portal slice in this pair.",
+  "arms": [
+    {
+      "seed": 20261228,
+      "phase": {
+        "R16FixtureA": {
+          "spawnSeconds": 99.138,
+          "clientExit": 0,
+          "receivedCoords": 99,
+          "decodePass": true,
+          "phases": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.583,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 15,
+              "window6sZero": 8,
+              "corrections": 13
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 79.995,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "window6sBelowSix": 19,
+              "window6sZero": 0,
+              "corrections": 329
+            }
+          ],
+          "clientTail": [
+            "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=351329115405",
+            "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=351613913292",
+            "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=352840966860",
+            "LOCAL_RECEIVED_COORD 12 -1 bytes=22448 atNanos=353245181049",
+            "LOCAL_RECEIVED_COORD 12 0 bytes=27447 atNanos=359892465411",
+            "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+            "LOCAL_CLIENT_DECODE_GATE_PASS",
+            "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 99"
+          ]
+        },
+        "R16FixtureB": {
+          "spawnSeconds": 99.138,
+          "clientExit": 0,
+          "receivedCoords": 99,
+          "decodePass": true,
+          "phases": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.583,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 15,
+              "window6sZero": 8,
+              "corrections": 13
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 79.995,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 1,
+              "window6sCount": 20,
+              "window6sBelowSix": 19,
+              "window6sZero": 0,
+              "corrections": 328
+            }
+          ],
+          "clientTail": [
+            "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=351331325510",
+            "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=351615365058",
+            "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=352839901387",
+            "LOCAL_RECEIVED_COORD 12 -1 bytes=22448 atNanos=353245554661",
+            "LOCAL_RECEIVED_COORD 12 0 bytes=27447 atNanos=359892138487",
+            "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+            "LOCAL_CLIENT_DECODE_GATE_PASS",
+            "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 99"
+          ]
+        }
+      },
+      "tps": 17.15,
+      "p95": 1185.79,
+      "strict": false,
+      "functional": true,
+      "combined": true,
+      "inventory": true,
+      "scopedMemoHits": [
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256339 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256340 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256371 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256372 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256403 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256404 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256435 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256436 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8104 hits=1 admitted=23 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8109 hits=2 admitted=23 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8111 hits=3 admitted=23 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8122 hits=4 admitted=23 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8123 hits=5 admitted=23 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8124 hits=6 admitted=23 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8127 hits=7 admitted=25 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8128 hits=8 admitted=25 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1929970 hits=262144 admitted=500 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2273640 hits=524288 admitted=824 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2571518 hits=786432 admitted=976 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3515950 hits=262144 admitted=779 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=3522321 hits=1048576 admitted=1425 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3833426 hits=524288 admitted=1057 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5723931 hits=786432Dec 31, 2026 6:56:20 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4182651 hits=1310720 admitted=1927 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6355289 hits=1048576 admitted=2111 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4513834 hits=1572864 admitted=2228 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6400688 hits=1835008 admitted=2896 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7925942 hits=1310720 admitted=2619 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8257743 hits=1572864 admitted=2882 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8558712 hits=1835008 admitted=3050 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8594871 hits=2097152 admitted=3386 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8888181 hits=2359296 admitted=3696 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9510877 hits=2097152 admitted=3462 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9813064 hits=2359296 admitted=3775 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10126174 hits=2621440 admitted=4077 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10479356 hits=2621440 admitted=4197 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12002309 hits=2883584 admitted=4631 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11087557 hits=2883584 admitted=4647 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12944251 hits=3145728 admitted=5254 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11705738 hits=3145728 admitted=5003 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13887499 hits=3407872 admitted=5588 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14843267 hits=3670016 admitted=5991 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13909833 hits=3407872 admitted=5524 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=15793693 hits=3932160 admitted=6372 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16105967 hits=4194304 admitted=6590 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16451309 hits=4456448 admitted=6973 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16766683 hits=4718592 admitted=7290 rejected=0 shadows=32840 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=18011016 hits=4980736 admitted=7808 rejected=0 shadows=32844 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=14543623 hits=3670016 admitted=5953 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=16146225 hits=3932160 admitted=6330 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=16462461 hits=4194304 admitted=6629 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=16771640 hits=4456448 admitted=6883 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=18652832 hits=5242880 admitted=8382 rejected=0 shadows=32848 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=18963176 hits=5505024 admitted=8614 rejected=0 shadows=32852 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=19271221 hits=5767168 admitted=8815 rejected=0 shadows=32856 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=19590902 hits=6029312 admitted=9044 rejected=0 shadows=32860 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=18355697 hits=4718592 admitted=7432 rejected=0 shadows=32840 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=21796825 hits=6291456 admitted=9738 rejected=0 shadows=32864 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=22103196 hits=6553600 admitted=10128 rejected=0 shadows=32868 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=20233243 hits=4980736 admitted=8062 rejected=0 shadows=32844 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=20528095 hits=5242880 admitted=8335 rejected=0 shadows=32848 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=20834988 hits=5505024 admitted=8587 rejected=0 shadows=32852 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=24281905 hits=6815744 admitted=10813 rejected=0 shadows=32872 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=23326189 hits=5767168 admitted=9396 rejected=0 shadows=32856 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=24605945 hits=7077888 admitted=11192 rejected=0 shadows=32876 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=23996565 hits=6029312 admitted=9842 rejected=0 shadows=32860 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=26526455 hits=7340032 admitted=11901 rejected=0 shadows=32880 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=26475763 hits=6291456 admitted=10680 rejected=0 shadows=32864 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=31293198 hits=7602176 admitted=12632 rejected=0 shadows=32884 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=33481325 hits=7864320 admitted=13359 rejected=0 shadows=32888 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=27432171 hits=6553600 admitted=11177 rejected=0 shadows=32868 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=27726956 hits=6815744 admitted=11343 rejected=0 shadows=32872 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=29635775 hits=7077888 admitted=11820 rejected=0 shadows=32876 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34101572 hits=8126464 admitted=13788 rejected=0 shadows=32892 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34415290 hits=8388608 admitted=13966 rejected=0 shadows=32896 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=32532813 hits=7340032 admitted=12397 rejected=0 shadows=32880 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=36031509 hits=7602176 admitted=12867 rejected=0 shadows=32884 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=36988675 hits=8650752 admitted=14471 rejected=0 shadows=32900 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=38282124 hits=7864320 admitted=13555 rejected=0 shadows=32888 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=41176501 hits=8126464 admitted=14090 rejected=0 shadows=32892 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=37950809 hits=8912896 admitted=15038 rejected=0 shadows=32904 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=41822577 hits=8388608 admitted=14522 rejected=0 shadows=32896 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42455261 hits=8650752 admitted=14853 rejected=0 shadows=32900 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40200724 hits=9175040 admitted=15637 rejected=0 shadows=32908 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=43099960 hits=8912896 admitted=15198 rejected=0 shadows=32904 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=41180600 hits=9437184 admitted=16000 rejected=0 shadows=32912 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=45316594 hits=9175040 admitted=15573 rejected=0 shadows=32908 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=43392054 hits=9699328 admitted=16681 rejected=0 shadows=32916 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=45626731 hits=9437184 admitted=15857 rejected=0 shadows=32912 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=43703671 hits=9961472 admitted=16910 rejected=0 shadows=32920 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=45940278 hits=10223616 admitted=17678 rejected=0 shadows=32924 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=47563216 hits=9699328 admitted=16637 rejected=0 shadows=32916 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=46554963 hits=10485760 admitted=18001 rejected=0 shadows=32928 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=49778896 hits=10747904 admitted=18733 rejected=0 shadows=32932 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=52942600 hits=9961472 admitted=17494 rejected=0 shadows=32920 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259122 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259123 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259154 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259155 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259186 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259187 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259218 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=259219 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257683 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257684 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257715 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257716 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257747 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257748 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257779 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=257780 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1287817 hits=262144 admitted=551 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1612575 hits=262144 admitted=570 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1610264 hits=524288 admitted=769 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1946220 hits=786432 admitted=1024 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2267863 hits=1048576 admitted=1256 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1950524 hits=524288 admitted=861 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2581394 hits=1310720 admitted=1464 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2268914 hits=786432 admitted=1137 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2881425 hits=1572864 admitted=1697 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2560542 hits=1048576 admitted=1261 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2851507 hits=1310720 admitted=1554 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6729582 hits=1835008 admitted=2282 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4147916 hits=1572864 admitted=1923 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8343871 hits=2097152 admitted=2703 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5741977 hits=1835008 admitted=2298 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6384758 hits=2097152 admitted=2698 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9949871 hits=2359296 admitted=3348 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6676219 hits=2359296 admitted=2867 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11858883 hits=2621440 admitted=4036 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10553318 hits=2621440 admitted=3625 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=12160307 hits=2883584 admitted=4214 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10852637 hits=2883584 admitted=3844 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11496228 hits=3145728 admitted=4212 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=14392310 hits=3145728 admitted=4819 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11835505 hits=3407872 admitted=4544 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=16017017 hits=3407872 admitted=5227 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=17589453 hits=3670016 admitted=5653 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=17888366 hits=3932160 admitted=5877 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=18205706 hits=4194304 admitted=6133 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12484457 hits=3670016 admitted=4952 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12803746 hits=3932160 admitted=5178 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13718397 hits=4194304 admitted=5427 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14982619 hits=4456448 admitted=5826 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=21726038 hits=4456448 admitted=6793 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=23301039 hits=4718592 admitted=7260 rejected=0 shadows=32840 slots=8192"
+      ],
+      "forwardSourceFocus": [],
+      "forwardSourceExit": [],
+      "fixedRawProof": {
+        "-1,0": [
+          "1176",
+          "cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62"
+        ],
+        "-1,-1": [
+          "1032",
+          "82b0118ce90703ff78c1fce0a851c423f7d59d0a1a1b3467e3877571a36c9d21"
+        ],
+        "-2,0": [
+          "1087",
+          "ea225fa7925339c2ff5ef5f53df102d986ee867b0489ec13c015578de1ee1423"
+        ],
+        "0,-1": [
+          "1623",
+          "cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd"
+        ],
+        "0,0": [
+          "972",
+          "92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44"
+        ],
+        "-2,-1": [
+          "1370",
+          "4fc00227ce33ee1bb153fe93eb4ce478201122845e5fe191f3d5581c49725e72"
+        ],
+        "-2,1": [
+          "616",
+          "31d4a04d5ea9e47ff3df496cdb0b7ce1cc98e1cc7499709bfd8172d2377ca474"
+        ],
+        "-1,1": [
+          "950",
+          "ff8692455d8ac20313287c0f73e09881b97eb1e07b994e71b10a28bf2caab58b"
+        ],
+        "-1,-2": [
+          "1127",
+          "fa26201ff1f62ab083f6a886ccbd5c08addcc9828d6f9521e4c5f22462b95b5b"
+        ],
+        "0,-2": [
+          "1143",
+          "0fa3b409ca720ae78cd985310262a3e15a82af7d093b4f9555af80dd67f938b7"
+        ],
+        "-2,-2": [
+          "1503",
+          "e5b6f06a77f667561316c4a529760145c9ac1beeb83caa15c0e4f5df10babf7b"
+        ],
+        "1,0": [
+          "1639",
+          "a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94"
+        ],
+        "1,-1": [
+          "1430",
+          "605f5b9d5d1d9091a33da3d146aecef30f2d10e7365bb7157faf111cbfeb478b"
+        ],
+        "1,-2": [
+          "1480",
+          "4e3b7f3066a2b1c0257440be51eae350c5e1bf5ba9a37dc9211242c4eadfe921"
+        ],
+        "0,1": [
+          "1157",
+          "3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790"
+        ],
+        "-3,0": [
+          "1185",
+          "f3a733be3202cb19375ebdbe409683033350eac654cef51414ac9bdd9ae17d84"
+        ],
+        "-3,-1": [
+          "781",
+          "347199fe0254e0c961f23394a3d9d0259e18bc3ba9b6e7a8c5bf7f5ebe0bc65b"
+        ],
+        "-1,-3": [
+          "818",
+          "8545c17b9c6605f0f40e954c7c02b6d6e0ded6a94b8a5b5b1a41361a1d42f8f0"
+        ],
+        "0,-3": [
+          "1363",
+          "99db3a548a7727c5d6ae8099f6504a906b0f1d7dd1d5dfdab10d85b53b1c9807"
+        ],
+        "-3,-2": [
+          "947",
+          "6286b8724afe30bf174f91968163b23e6a58f1210439e89168d18c9805811f86"
+        ],
+        "-3,1": [
+          "968",
+          "d7700b2da752cb38c2f34c607bc5294f9822cfb04a5a3bc272a9bd4f156d8554"
+        ],
+        "-3,-3": [
+          "958",
+          "1062c1a2b4b0260428c622793d7ca0dc1262120551557234944c0ab37cf6c4d7"
+        ],
+        "-2,-3": [
+          "832",
+          "002851d823306590d87824e5a9dbf6c8fc3ca336acb563b97b3c7aeece996565"
+        ],
+        "1,1": [
+          "2349",
+          "f547d43801c7c4f329b376234358147e875b0f1f45e2f9413145ef3f19b8c8b0"
+        ],
+        "2,-1": [
+          "1532",
+          "dcb267e44e15fb85c060eff2369495b83f9f43ad551f64e925b76795ed2d46f9"
+        ],
+        "1,-3": [
+          "1533",
+          "c82783e1d566a14f4c32307a491a67138a7b1f7b4f738f578f94ccd7f03d4490"
+        ],
+        "2,0": [
+          "1382",
+          "4448ee7c3ab362ed4fdff1623a605e2d43ecc7d2df0a3f54d7b9b799f18b395a"
+        ],
+        "2,1": [
+          "1100",
+          "6298f0971990e4851f2972452aac83bab3243a3b7d6b1b0038e872d9f0c7db1e"
+        ],
+        "2,-2": [
+          "825",
+          "ab6ee58bf06893c1407ea917eef34164c340cd74e16eafceaeb5571dffb25c0d"
+        ],
+        "-4,-1": [
+          "1029",
+          "f48700480a0b9b20d15afe4addf1fe46b9b5742d4aa7918cfd2d14cead39a000"
+        ],
+        "-2,2": [
+          "1925",
+          "d519374bcd09cbc0b3a5d66983f36dcfbc89e6d8be208400bca5a61f557b0fd4"
+        ],
+        "-3,2": [
+          "832",
+          "ab7821c1123360f790f7d2c6e1f0cfc716ea536d9bb4ddd560b6435bbf520054"
+        ],
+        "0,2": [
+          "1931",
+          "8e9cd8bc2fb329cde17a9491765d785799af9252ae8e17c5a23bcdd3348b79a4"
+        ],
+        "2,-3": [
+          "840",
+          "43c24353c0e16a3864ca781b99247e2dfa14a8e948796e868bb5c9c2f80cebf9"
+        ],
+        "-1,2": [
+          "1267",
+          "5e0dc7670b2e923e00d256e2f7f298474a4e2296fef537fad78cc6f6b5b749df"
+        ],
+        "1,2": [
+          "2097",
+          "b9975d66b592edb2626284e84a07a3b4069bac3863f929b7bc570e490092040e"
+        ],
+        "-4,0": [
+          "936",
+          "7a4b81a28b3bf9b52f2a4ca01f9bdb2604033dfce0b41061321d1e31225da66c"
+        ],
+        "-4,1": [
+          "950",
+          "1ae3c46f315148059f6c056b808c4dc26ba773f50e260a4ed4b4d398ee2491d0"
+        ],
+        "-1,-4": [
+          "1739",
+          "ceca2281e6670bfd49086f58b77db78110fabd19c33947b59086faa8e3925109"
+        ],
+        "-4,-2": [
+          "1329",
+          "59eb95e4b58eba370d366b5ff0b49fcac005f4c2e1040719b6897fc3cd56aff0"
+        ],
+        "0,-4": [
+          "1839",
+          "3bf87c82e4772e95c4c5670f1bf43ae436511c905f0fe7abd2bafa8f563ab4e6"
+        ],
+        "-2,3": [
+          "1257",
+          "7e730e033470314ede23b67facd76560cf0776180cb9fc90de3c2291c22ccb4c"
+        ],
+        "-1,3": [
+          "783",
+          "fa687c07c1d9a272dd7d99e8cec9904e2f693d0935079481a19833cd88fbbc1e"
+        ],
+        "3,0": [
+          "1579",
+          "f4366f8b543b97edf8be6383ebf6213a677ec59ee9e57d7c238707df28f0064c"
+        ],
+        "3,1": [
+          "1493",
+          "fe9e910cbf552d0115a705c255a564c9dc6cf4d1f2923e91dd45452b1e2985ce"
+        ],
+        "3,-1": [
+          "1182",
+          "47ddac1ed8ea4bc00395e41a6542e97b4eceb13879f0ecfc5c4c3433627eb37e"
+        ],
+        "3,-2": [
+          "1543",
+          "b59fadc08e68964a9b9985d81aa239d0a4d081cb5c2662636ad29af8b4767ec5"
+        ],
+        "3,-3": [
+          "953",
+          "b712a091ea1687b19bdcd1f758dbb12ea731d9a84ae1b296946c4912594ce92c"
+        ],
+        "3,2": [
+          "1759",
+          "11f1ff7c1fe6421ef42dc369a3832a73ff20c8881cd99002482361a323e9edeb"
+        ],
+        "2,2": [
+          "1712",
+          "c05b6915a4d88df4cb1c41f3a149a5c4c62055ffabe0e75c90a6226b7aa8de9d"
+        ],
+        "-2,-4": [
+          "718",
+          "9154a1d2bdee22cb8c5bdb07e2eb8ae692216c9aebf451567c3902bb2788b189"
+        ],
+        "1,-4": [
+          "1413",
+          "ffae48ad4278cdf550f1787df268ed47caed347fbeb857b829534681a9990bf3"
+        ],
+        "-3,-4": [
+          "1077",
+          "1fa296ec82ffc30b8ee7e05101bebb9a34fa75fc7fea17550fb3c79da08cda2b"
+        ],
+        "-4,-3": [
+          "1148",
+          "5a08f95e76b042b7f98940f137a06f177d70b3de47e2b453d613ed0e45f4f0e2"
+        ],
+        "0,3": [
+          "1179",
+          "988e79cb86369d44117db0dbd50860536b987da43259a2ba617b8ae20576488a"
+        ],
+        "3,-4": [
+          "927",
+          "877a30c23988dc1916f06a9bdbb42cb2bdc404ed37ca83d5c6348b89e73a30db"
+        ],
+        "2,-4": [
+          "1450",
+          "0ecf251ffd483b48104de52a831ed825c4e8d31fd4a2d5667c8a228d8630d1ed"
+        ],
+        "-4,2": [
+          "577",
+          "d9d734696366576725dbcf956bb3654037ac3f43e5bb0e4fc6b67c8f1e34194c"
+        ],
+        "1,3": [
+          "1597",
+          "1e26fa229e0bc3af0ee284c5df97aa56297155cf5098fe28503f4426a7f2933c"
+        ],
+        "-3,3": [
+          "474",
+          "2bdfdef4593d28bf95eda923337c53b2bb9a58fdfe50f9d1e715573c9694ac87"
+        ],
+        "-4,-4": [
+          "951",
+          "7b0e24a6bab5e004b9944a93d124b18c5ace67edfe55a9d563d4fe20024e4d08"
+        ],
+        "2,3": [
+          "1499",
+          "97986204a2529a1176e39aa64d4998dfea26a7abe45a5ac1e2fe77d9ec14d72c"
+        ],
+        "3,3": [
+          "1279",
+          "9f54e6c2d038a297bd9f3bc2ddbbb6ffbe98275afe26afd3fc8131c03c2e7c09"
+        ],
+        "4,-1": [
+          "1171",
+          "740d9fe6759187fb6dfc3cc5f23c33c61d5cfb632b51c3ade1947c42cd991189"
+        ],
+        "4,1": [
+          "836",
+          "df5b504abf2591ef514ccf59d3996e6f579fa5a7df5ca9cd17f46de343d359cd"
+        ],
+        "4,0": [
+          "1351",
+          "8cfc869a8dcb000b26343e2e4c23e28bc6567a92de418fa8dc0e75e99dc40884"
+        ],
+        "-2,4": [
+          "701",
+          "33cd5b63a4f6c48ecb4d38abcbe14f8795d91904bee01c8239df0d18b1e8814f"
+        ],
+        "-1,4": [
+          "982",
+          "ff6e88810e53a75a48ba8ede87a07c8a22b8c89addf32dff59a750105fd75123"
+        ],
+        "0,4": [
+          "981",
+          "f185d48bcdbd5c566d676504975fddee0c052b694fea52c180dbb12986e7c529"
+        ],
+        "1,4": [
+          "1217",
+          "ea213d9b4a05f526dbcc873c44cecdecc5511cf1e0da5fde76b9631b1a567ee0"
+        ]
+      },
+      "fixedAckProof": {
+        "-1,0": [
+          "4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1"
+        ],
+        "-1,-1": [
+          "ecafbfbc17be9df0bb2280a3a16b85d1d3c59b3e878294b9a4342f780ae07e5b"
+        ],
+        "-2,0": [
+          "fd4a75a5f1e252e071990537e644489fc96fc85a3af34cdabfab849b6f7bbf3e"
+        ],
+        "0,-1": [
+          "dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4"
+        ],
+        "0,0": [
+          "23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98"
+        ],
+        "-2,-1": [
+          "5b3a743186a04972c0065c66b37c71a72a8daf4490ccee194a44b5e0fffc1d80"
+        ],
+        "-2,1": [
+          "03ca3d779e250d4444ac7d6f4cf0f55d29ed46f4916fb38c8c71d773ece39949"
+        ],
+        "-1,1": [
+          "c0f757f7fef654d60644f042aee7c03d875c69230a0030daab3ae07dd239ae66"
+        ],
+        "-1,-2": [
+          "27b133ac5953409fcaf8fcf438e066f61012b554366e27d799a5f6cc3466c588"
+        ],
+        "0,-2": [
+          "ed39e6a4499789d58a7852d9acac6559a6b02264c21eb57e6abcc14f11487cd7"
+        ],
+        "-2,-2": [
+          "8d7ba7c5f08eb5ce3addae38e5174ed38621319efed54e8dc323bbe0765dab5a"
+        ],
+        "1,0": [
+          "646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f"
+        ],
+        "1,-1": [
+          "d9b646acdc447b8381710045fe6e2659581aeb782d5031c7148a8a75a2891226"
+        ],
+        "1,-2": [
+          "66e71964b9df02ec2723b926c8a1270bcdf9f48c31cae003f98f6b85afb1bf2b"
+        ],
+        "0,1": [
+          "dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268"
+        ],
+        "-3,0": [
+          "f434b0bb17368e4d666b3dfa9939b8aa36fa843a49336baea258a8193d62929e"
+        ],
+        "-3,-1": [
+          "d43e1a5c422df078a4d8479417927e45372abfd1b1eb20d970dd984b836f69fe"
+        ],
+        "-1,-3": [
+          "2dc3b3f3b220cd0b8b4857aefedf23cea78092ae2439c843323e89636cfe026c"
+        ],
+        "0,-3": [
+          "c2a818877bafe49a34505d6c2c2e028185b80a13f3dc5b56a073059a8cdb859b"
+        ],
+        "-3,-2": [
+          "9ae3436c07e91fd05b520534570074584e48761c9d25621bffdc02d1d7d8d1c5"
+        ],
+        "-3,1": [
+          "536bd3b7f81ad0e5e9fb6e5cdd626d1e6d8e60628eb58bf91b715015aab2d6f7"
+        ],
+        "-3,-3": [
+          "25534a2cc6c113d2a73c414d9db4dec6082e441536309128260ec3e11ad8e128"
+        ],
+        "-2,-3": [
+          "13a06dcef084048821b6ee286455803726b0e3a7fd63865157cac76cbd1ae9d3"
+        ],
+        "1,1": [
+          "c15dccdcee54902df444ff74516169861a08f5a030349138cdc5307f51eee510"
+        ],
+        "2,-1": [
+          "1f4826c6a527ebb34db45f71b11b4b5e4f072310fe18a434b2fb24c787e24adf"
+        ],
+        "1,-3": [
+          "7f1ffb2cb40215baaa6fbc8599661f95cdcd192d71c95c5c45d3a5cd7b3fb43d"
+        ],
+        "2,0": [
+          "2513d9c32fb43d1a8d030119ad522fc7a08982e0c17b02644affe1572220484c"
+        ],
+        "2,1": [
+          "8202e14177acf46781fedf0eb142d27b157f7b7580d05cb547b0c0bdb27a0dd0"
+        ],
+        "2,-2": [
+          "b9cf73cdc521387a094a89c3736d7ca5db143780aafed2632e3f7af159de367f"
+        ],
+        "-4,-1": [
+          "37995d48320d0dfdf4642702266fe8d55fb7cb7c5fef8fdeb6fa36f051669ad3"
+        ],
+        "-2,2": [
+          "ed4af41e104fc23ecc0ccd302d6228f63d6190e6e8aaec9e96ddb0df8bd752de"
+        ],
+        "-3,2": [
+          "1341457b6de60e226b46b94281040e251abc5df7661a445175c998a8f63888dd"
+        ],
+        "0,2": [
+          "2159a302f15ee0e91e6bea281dcd84a4e9f9fc4fa3ee0d772107e77463463158"
+        ],
+        "2,-3": [
+          "63b8c1f478749a886967035d7d25a320f9d69f32b8538a9d1131413c1cc6d260"
+        ],
+        "-1,2": [
+          "6d56d3b1537539d2c6b52f0b540c8ea2bb26e5d40463dbc88c3dbf22679bb43d"
+        ],
+        "1,2": [
+          "563d08403e6b7585e35264503f39ab356aba952494d8020d8ae2f23512bddb59"
+        ],
+        "-4,0": [
+          "9daa5295c6fef3e0ab119a8526a5576ce0d875fb55b3cbfa5f046965f9131e44"
+        ],
+        "-4,1": [
+          "9704d64bdda7236e245b7d6b2ca5e0e349c5688110c62e637433d04b9ac88ef4"
+        ],
+        "-1,-4": [
+          "93370095279d96958a24e084cebe87af80f97f151027e8017ddc97e6c9d8f78d"
+        ],
+        "-4,-2": [
+          "ad46b5fc4ece03d972139ea029b526629dc2b8f987604837bc4c4fbf6843072a"
+        ],
+        "0,-4": [
+          "ad84fbc13a435e01d98266efd2cb1b66a386f87167db01fcef887cf4adc95bea"
+        ],
+        "-2,3": [
+          "008c9b07938d83b8e82d40df68897c04edafe21064c76f36c35d62abfa18fd4b"
+        ],
+        "-1,3": [
+          "a38f00c57a0a5c6f326e8a088a01c00cf72d111dbe848fb69dff239615df9baf"
+        ],
+        "3,0": [
+          "24efdffb316b11ef690ee5c93860997e362382e3858ccbeb4c1c10e806ce81da"
+        ],
+        "3,1": [
+          "0a5b917238e1eacf621743409a2cd79073e726cb7a5955ced42a206bdaaf8b3f"
+        ],
+        "3,-1": [
+          "a7e096b74ce7871ef26d2d89c88c71955e500a06067df572e524f4751f846d33"
+        ],
+        "3,-2": [
+          "f0539d3960854cebe3a4815df62743cd3b05bc35f3ac9515acee47da16fbab3e"
+        ],
+        "3,-3": [
+          "edaf7cc45583e16647043904aa2acf2e82eabb35af92bc7267463eb34f30c136"
+        ],
+        "3,2": [
+          "aba4c221d317ef0443552fb40c14906fedc07ba3f69a20ca5475d642e76888a5"
+        ],
+        "2,2": [
+          "22e8a0291a52d18c0d9d890c165067a36be34b3bfb4e0dcac8aca56d332754b5"
+        ],
+        "-2,-4": [
+          "091c8a5b54134ab99483dbf68759c4756e77fa437f357cdd00107d069657094a"
+        ],
+        "1,-4": [
+          "eddfaaf5456f27b74f77f1ed86b9b2e5c3d525043cb03216a367b557e98e9609"
+        ],
+        "-3,-4": [
+          "56e55d19f5bc9907c68e35743208edd21a2be421e9287dec667875d093f08b54"
+        ],
+        "-4,-3": [
+          "7c530a235861544afb7f085d60db2f83d7da5ff104aa038b62e05da6c7121ed2"
+        ],
+        "0,3": [
+          "32f7ef23943ebbced2cebdbb79761f713af3fd109b80a6add240bde340f7185e"
+        ],
+        "3,-4": [
+          "baa25d4ce84b8ac19b2f4be65243cab4854cec7d297eed8b93861cd0a32e4747"
+        ],
+        "2,-4": [
+          "2b4c126b7c789d4b889ad54c7d71bc83eef4fe07b2ca23687806a36c7779181e"
+        ],
+        "-4,2": [
+          "9257195faa6026a4f38e77f6f0724c085105aff616abe7a005514a5d4b88190c"
+        ],
+        "1,3": [
+          "e4ef9dbec1a092101ca21e60a9a787f311cc2d1d6e0d6431133aa43d13b2c324"
+        ],
+        "-3,3": [
+          "bcdb2e511addc447c4bd0f2ed5b17650781c106ca82dd1bbdf721084605467c7"
+        ],
+        "-4,-4": [
+          "862a6aaf4ca4e698fab0b7a78d6ceb99fd684699d9b3cfb45d0b4127a7451145"
+        ],
+        "2,3": [
+          "dca0ff743ed219391800c8cd246dfd806a2a078378b3b55698a216e351340e3c"
+        ],
+        "3,3": [
+          "a13beb9e52d599e38b2b57cc296999089c31899926f58f1f5c6ab0b472a40732"
+        ],
+        "4,-1": [
+          "d1335bcfe78723741e8ecc5a816a1513978db554448d4d0890996f6bbe73be7c"
+        ],
+        "4,1": [
+          "79859b6bacc9acc39dfe1a1abf27d135e01d1724080555407bae05ffe4d9a8b5"
+        ],
+        "4,0": [
+          "a9ebab572110c3024a6d37c96a09268c7b5c74fa47a2c4c28f0140dae45fb667"
+        ],
+        "-2,4": [
+          "8a45524af242528097c101be56f5b7c156e0dee6643e5d4f8fb72e508558bded"
+        ],
+        "-1,4": [
+          "3718dd30f33b46df8aa577cc8160b5351b3266da31caf07d37af54f7d5ed1399"
+        ],
+        "0,4": [
+          "2d2dce42763d9b625531297fcf58fcc45f53cb8c75591264ee94a733657ccfa0"
+        ],
+        "1,4": [
+          "2369cdc2a8018a2472edd0f3d64781c42997264a69f3aeaa1dcd74a36b34c4a7"
+        ]
+      }
+    },
+    {
+      "seed": 20261228,
+      "phase": {
+        "R16FixtureA": {
+          "spawnSeconds": 99.627,
+          "clientExit": 0,
+          "receivedCoords": 102,
+          "decodePass": true,
+          "phases": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.833,
+              "actualForwardBlocks": 95.727,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 56
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 1,
+              "corrections": 349
+            }
+          ],
+          "clientTail": [
+            "LOCAL_RECEIVED_COORD 10 -1 bytes=24002 atNanos=623631491078",
+            "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=628362653176",
+            "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2680863",
+            "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=628685295002",
+            "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=630014653979",
+            "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+            "LOCAL_CLIENT_DECODE_GATE_PASS",
+            "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 102"
+          ]
+        },
+        "R16FixtureB": {
+          "spawnSeconds": 99.627,
+          "clientExit": 0,
+          "receivedCoords": 102,
+          "decodePass": true,
+          "phases": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.833,
+              "actualForwardBlocks": 95.993,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 55
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.792,
+              "actualForwardBlocks": 64.263,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 1,
+              "corrections": 361
+            }
+          ],
+          "clientTail": [
+            "LOCAL_RECEIVED_COORD 10 -1 bytes=24002 atNanos=623630945974",
+            "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=628362232866",
+            "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2680863",
+            "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=628684928716",
+            "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=630014198533",
+            "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+            "LOCAL_CLIENT_DECODE_GATE_PASS",
+            "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 102"
+          ]
+        }
+      },
+      "tps": 17.28,
+      "p95": 1135.84,
+      "strict": false,
+      "functional": true,
+      "combined": true,
+      "inventory": true,
+      "scopedMemoHits": [
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256339 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256340 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256371 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256372 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256403 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256404 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256435 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=256436 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8104 hits=1 admitted=23 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8107 hits=2 admitted=23 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8109 hits=3 admitted=23 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8110 hits=4 admitted=23 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8111 hits=5 admitted=23 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8112 hits=6 admitted=23 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8114 hits=7 admitted=23 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8115 hits=8 admitted=23 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=657234 hits=262144 admitted=387 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1945632 hits=262144 admitted=510 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=970545 hits=524288 admitted=611 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2556139 hits=786432 admitted=1362 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2879878 hits=1048576 admitted=1586 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3193556 hits=1310720 admitted=1936 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4431297 hits=1572864 admitted=2393 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=5413211 hits=524288 admitted=1281 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5976064 hits=1835008 admitted=3000 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6998197 hits=786432 admitted=2003 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6343291 hits=2097152 admitted=3226 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7343775 hits=1048576 admitted=2353 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7595390 hits=2359296 admitted=3509 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8834729 hits=2621440 admitted=3962 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9148068 hits=2883584 admitted=4248 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9875126 hits=1310720 admitted=3058 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9478040 hits=3145728 admitted=4554 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9792994 hits=3407872 admitted=4808 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10111812 hits=3670016 admitted=5066 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10814329 hits=1572864 admitted=3453 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11384450 hits=3932160 admitted=5490 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=12997503 hits=1835008 admitted=3945 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14214391 hits=4194304 admitted=6260 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13318629 hits=2097152 admitted=4222 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14837064 hits=4456448 admitted=6683 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=15143742 hits=4718592 admitted=6934 rejected=0 shadows=32840 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13629576 hits=2359296 admitted=4594 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=15857920 hits=2621440 admitted=5130 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16090672 hits=4980736 admitted=7426 rejected=0 shadows=32844 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16715649 hits=5242880 admitted=7823 rejected=0 shadows=32848 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=18352512 hits=2883584 admitted=5682 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=17677373 hits=5505024 admitted=8212 rejected=0 shadows=32852 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=18651399 hits=3145728 admitted=5868 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=18000191 hits=5767168 admitted=8510 rejected=0 shadows=32856 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=19919938 hits=3407872 admitted=6371 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=20223946 hits=3670016 admitted=6536 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=20538007 hits=3932160 admitted=6781 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=19849682 hits=6029312 admitted=9101 rejected=0 shadows=32860 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=20524329 hits=6291456 admitted=9382 rejected=0 shadows=32864 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=20845381 hits=6553600 admitted=9704 rejected=0 shadows=32868 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=24946310 hits=4194304 admitted=7456 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=22406234 hits=6815744 admitted=10088 rejected=0 shadows=32872 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=23069248 hits=7077888 admitted=10495 rejected=0 shadows=32876 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=25919330 hits=4456448 admitted=7956 rejected=0 shadows=32836 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=23681788 hits=7340032 admitted=10871 rejected=0 shadows=32880 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=26542196 hits=4718592 admitted=8397 rejected=0 shadows=32840 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=25212715 hits=7602176 admitted=11181 rejected=0 shadows=32884 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=26456902 hits=7864320 admitted=11763 rejected=0 shadows=32888 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=28107392 hits=4980736 admitted=9112 rejected=0 shadows=32844 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=29580304 hits=8126464 admitted=12425 rejected=0 shadows=32892 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=29883368 hits=8388608 admitted=12755 rejected=0 shadows=32896 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=28434241 hits=5242880 admitted=9459 rejected=0 shadows=32848 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=30327995 hits=5505024 admitted=9828 rejected=0 shadows=32852 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=30639616 hits=5767168 admitted=10061 rejected=0 shadows=32856 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=31441388 hits=8650752 admitted=13300 rejected=0 shadows=32900 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=30958027 hits=6029312 admitted=10421 rejected=0 shadows=32860 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34932369 hits=8912896 admitted=14050 rejected=0 shadows=32904 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=35282864 hits=9175040 admitted=14415 rejected=0 shadows=32908 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=33499854 hits=6291456 admitted=10964 rejected=0 shadows=32864 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=36246910 hits=9437184 admitted=14871 rejected=0 shadows=32912 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=36872401 hits=9699328 admitted=15436 rejected=0 shadows=32916 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=36972112 hits=6553600 admitted=11547 rejected=0 shadows=32868 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=39054003 hits=9961472 admitted=16096 rejected=0 shadows=32920 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40007631 hits=10223616 admitted=16681 rejected=0 shadows=32924 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42714653 hits=6815744 admitted=12545 rejected=0 shadows=32872 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40337189 hits=10485760 admitted=16948 rejected=0 shadows=32928 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=43692080 hits=7077888 admitted=12932 rejected=0 shadows=32876 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40981557 hits=10747904 admitted=17322 rejected=0 shadows=32932 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=46277384 hits=7340032 admitted=13709 rejected=0 shadows=32880 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=42589387 hits=11010048 admitted=17921 rejected=0 shadows=32936 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=43220659 hits=11272192 admitted=18253 rejected=0 shadows=32940 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=48508306 hits=7602176 admitted=14202 rejected=0 shadows=32884 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=48799105 hits=7864320 admitted=14417 rejected=0 shadows=32888 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=49465055 hits=8126464 admitted=14882 rejected=0 shadows=32892 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=46122982 hits=11534336 admitted=18824 rejected=0 shadows=32944 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=46425281 hits=11796480 admitted=19069 rejected=0 shadows=32948 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=46735746 hits=12058624 admitted=19247 rejected=0 shadows=32952 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259122 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259123 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259154 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259155 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259186 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259187 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259218 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=259219 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261552 hits=1 admitted=110 rejected=0 shadows=1 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261553 hits=2 admitted=110 rejected=0 shadows=2 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261584 hits=3 admitted=110 rejected=0 shadows=3 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261585 hits=4 admitted=110 rejected=0 shadows=4 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261616 hits=5 admitted=110 rejected=0 shadows=5 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261617 hits=6 admitted=110 rejected=0 shadows=6 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261648 hits=7 admitted=110 rejected=0 shadows=7 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=261649 hits=8 admitted=110 rejected=0 shadows=8 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1279332 hits=262144 admitted=507 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1600006 hits=524288 admitted=712 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1613009 hits=262144 admitted=571 rejected=0 shadows=32772 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1922550 hits=786432 admitted=955 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1964862 hits=524288 admitted=908 rejected=0 shadows=32776 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2242224 hits=1048576 admitted=1190 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2278826 hits=786432 admitted=1143 rejected=0 shadows=32780 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2549619 hits=1310720 admitted=1414 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2855089 hits=1572864 admitted=1671 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3170913 hits=1835008 admitted=1876 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3463815 hits=2097152 admitted=2093 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3762881 hits=2359296 admitted=2353 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4066865 hits=2621440 admitted=2534 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4548020 hits=1048576 admitted=1529 rejected=0 shadows=32784 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5695493 hits=2883584 admitted=2958 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7424878 hits=1310720 admitted=1974 rejected=0 shadows=32788 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8900207 hits=3145728 admitted=3507 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7729257 hits=1572864 admitted=2170 rejected=0 shadows=32792 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8350374 hits=1835008 admitted=2503 rejected=0 shadows=32796 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9321410 hits=2097152 admitted=2879 rejected=0 shadows=32800 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11166598 hits=3407872 admitted=4245 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9957077 hits=2359296 admitted=3250 rejected=0 shadows=32804 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11474972 hits=3670016 admitted=4585 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10592386 hits=2621440 admitted=3558 rejected=0 shadows=32808 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10901601 hits=2883584 admitted=3742 rejected=0 shadows=32812 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11210064 hits=3145728 admitted=3981 rejected=0 shadows=32816 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13415570 hits=3407872 admitted=4428 rejected=0 shadows=32820 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13719062 hits=3670016 admitted=4669 rejected=0 shadows=32824 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13417397 hits=3932160 admitted=5146 rejected=0 shadows=32828 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13731375 hits=4194304 admitted=5410 rejected=0 shadows=32832 slots=8192",
+        "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16934255 hits=4456448 admitted=6004 rejected=0 shadows=32836 slots=8192"
+      ],
+      "forwardSourceFocus": [
+        "P121_FORWARD_SOURCE_FOCUS n=1 roots=2 closure=17 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=2 roots=2 closure=17 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=3 roots=2 closure=17 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=4 roots=3 closure=15 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=5 roots=3 closure=15 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=6 roots=4 closure=18 nearReady=true",
+        "P121_FORWARD_SOURCE_FOCUS n=7 roots=4 closure=18 nearReady=true"
+      ],
+      "forwardSourceExit": [
+        "P121_FORWARD_SOURCE_EXIT n=1 nearHoles=0",
+        "P121_FORWARD_SOURCE_EXIT n=2 nearHoles=0",
+        "P121_FORWARD_SOURCE_EXIT n=3 nearHoles=3"
+      ],
+      "fixedRawProof": {
+        "-1,1": [
+          "950",
+          "ff8692455d8ac20313287c0f73e09881b97eb1e07b994e71b10a28bf2caab58b"
+        ],
+        "-1,0": [
+          "1176",
+          "cc906af8d049ee70239c277c337db7b6bc4dfa3be654f35ad1e6c0dfe1ef9b62"
+        ],
+        "0,1": [
+          "1157",
+          "3d7016a315e6c347155240501542af60b2adfa553b9c8d41bd4f6a1dbfdb6790"
+        ],
+        "0,-1": [
+          "1623",
+          "cd259878513ff7e671f12dc5d697ce94f8f56799a9a490a9f46cf54029a84bfd"
+        ],
+        "-1,-1": [
+          "1032",
+          "82b0118ce90703ff78c1fce0a851c423f7d59d0a1a1b3467e3877571a36c9d21"
+        ],
+        "0,0": [
+          "972",
+          "92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44"
+        ],
+        "1,1": [
+          "2349",
+          "f547d43801c7c4f329b376234358147e875b0f1f45e2f9413145ef3f19b8c8b0"
+        ],
+        "1,-1": [
+          "1430",
+          "605f5b9d5d1d9091a33da3d146aecef30f2d10e7365bb7157faf111cbfeb478b"
+        ],
+        "1,0": [
+          "1639",
+          "a88e8ff994e02231259b4a2f99df0460b0a2d0d8b349671c9240ed2c8dd6ce94"
+        ],
+        "-2,1": [
+          "616",
+          "31d4a04d5ea9e47ff3df496cdb0b7ce1cc98e1cc7499709bfd8172d2377ca474"
+        ],
+        "-2,0": [
+          "1087",
+          "ea225fa7925339c2ff5ef5f53df102d986ee867b0489ec13c015578de1ee1423"
+        ],
+        "0,2": [
+          "1931",
+          "8e9cd8bc2fb329cde17a9491765d785799af9252ae8e17c5a23bcdd3348b79a4"
+        ],
+        "0,3": [
+          "1179",
+          "988e79cb86369d44117db0dbd50860536b987da43259a2ba617b8ae20576488a"
+        ],
+        "1,3": [
+          "1597",
+          "1e26fa229e0bc3af0ee284c5df97aa56297155cf5098fe28503f4426a7f2933c"
+        ],
+        "1,2": [
+          "2097",
+          "b9975d66b592edb2626284e84a07a3b4069bac3863f929b7bc570e490092040e"
+        ],
+        "-1,3": [
+          "783",
+          "fa687c07c1d9a272dd7d99e8cec9904e2f693d0935079481a19833cd88fbbc1e"
+        ],
+        "-1,2": [
+          "1267",
+          "5e0dc7670b2e923e00d256e2f7f298474a4e2296fef537fad78cc6f6b5b749df"
+        ],
+        "-2,-1": [
+          "1370",
+          "4fc00227ce33ee1bb153fe93eb4ce478201122845e5fe191f3d5581c49725e72"
+        ],
+        "0,-2": [
+          "1143",
+          "0fa3b409ca720ae78cd985310262a3e15a82af7d093b4f9555af80dd67f938b7"
+        ],
+        "2,1": [
+          "1100",
+          "6298f0971990e4851f2972452aac83bab3243a3b7d6b1b0038e872d9f0c7db1e"
+        ],
+        "2,0": [
+          "1382",
+          "4448ee7c3ab362ed4fdff1623a605e2d43ecc7d2df0a3f54d7b9b799f18b395a"
+        ],
+        "-1,-2": [
+          "1127",
+          "fa26201ff1f62ab083f6a886ccbd5c08addcc9828d6f9521e4c5f22462b95b5b"
+        ],
+        "-3,1": [
+          "968",
+          "d7700b2da752cb38c2f34c607bc5294f9822cfb04a5a3bc272a9bd4f156d8554"
+        ],
+        "-3,0": [
+          "1185",
+          "f3a733be3202cb19375ebdbe409683033350eac654cef51414ac9bdd9ae17d84"
+        ],
+        "-3,3": [
+          "474",
+          "2bdfdef4593d28bf95eda923337c53b2bb9a58fdfe50f9d1e715573c9694ac87"
+        ],
+        "-2,3": [
+          "1257",
+          "7e730e033470314ede23b67facd76560cf0776180cb9fc90de3c2291c22ccb4c"
+        ],
+        "-2,2": [
+          "1925",
+          "d519374bcd09cbc0b3a5d66983f36dcfbc89e6d8be208400bca5a61f557b0fd4"
+        ],
+        "-3,2": [
+          "832",
+          "ab7821c1123360f790f7d2c6e1f0cfc716ea536d9bb4ddd560b6435bbf520054"
+        ],
+        "2,-1": [
+          "1532",
+          "dcb267e44e15fb85c060eff2369495b83f9f43ad551f64e925b76795ed2d46f9"
+        ],
+        "1,-2": [
+          "1480",
+          "4e3b7f3066a2b1c0257440be51eae350c5e1bf5ba9a37dc9211242c4eadfe921"
+        ],
+        "-2,-2": [
+          "1503",
+          "e5b6f06a77f667561316c4a529760145c9ac1beeb83caa15c0e4f5df10babf7b"
+        ],
+        "-3,-1": [
+          "781",
+          "347199fe0254e0c961f23394a3d9d0259e18bc3ba9b6e7a8c5bf7f5ebe0bc65b"
+        ],
+        "2,-2": [
+          "825",
+          "ab6ee58bf06893c1407ea917eef34164c340cd74e16eafceaeb5571dffb25c0d"
+        ],
+        "2,3": [
+          "1499",
+          "97986204a2529a1176e39aa64d4998dfea26a7abe45a5ac1e2fe77d9ec14d72c"
+        ],
+        "-1,-3": [
+          "818",
+          "8545c17b9c6605f0f40e954c7c02b6d6e0ded6a94b8a5b5b1a41361a1d42f8f0"
+        ],
+        "2,2": [
+          "1712",
+          "c05b6915a4d88df4cb1c41f3a149a5c4c62055ffabe0e75c90a6226b7aa8de9d"
+        ],
+        "3,3": [
+          "1279",
+          "9f54e6c2d038a297bd9f3bc2ddbbb6ffbe98275afe26afd3fc8131c03c2e7c09"
+        ],
+        "3,-1": [
+          "1182",
+          "47ddac1ed8ea4bc00395e41a6542e97b4eceb13879f0ecfc5c4c3433627eb37e"
+        ],
+        "3,2": [
+          "1759",
+          "11f1ff7c1fe6421ef42dc369a3832a73ff20c8881cd99002482361a323e9edeb"
+        ],
+        "0,-3": [
+          "1363",
+          "99db3a548a7727c5d6ae8099f6504a906b0f1d7dd1d5dfdab10d85b53b1c9807"
+        ],
+        "3,1": [
+          "1493",
+          "fe9e910cbf552d0115a705c255a564c9dc6cf4d1f2923e91dd45452b1e2985ce"
+        ],
+        "3,0": [
+          "1579",
+          "f4366f8b543b97edf8be6383ebf6213a677ec59ee9e57d7c238707df28f0064c"
+        ],
+        "3,-2": [
+          "1543",
+          "b59fadc08e68964a9b9985d81aa239d0a4d081cb5c2662636ad29af8b4767ec5"
+        ],
+        "-3,-2": [
+          "947",
+          "6286b8724afe30bf174f91968163b23e6a58f1210439e89168d18c9805811f86"
+        ],
+        "2,-3": [
+          "840",
+          "43c24353c0e16a3864ca781b99247e2dfa14a8e948796e868bb5c9c2f80cebf9"
+        ],
+        "3,-3": [
+          "953",
+          "b712a091ea1687b19bdcd1f758dbb12ea731d9a84ae1b296946c4912594ce92c"
+        ],
+        "1,-3": [
+          "1533",
+          "c82783e1d566a14f4c32307a491a67138a7b1f7b4f738f578f94ccd7f03d4490"
+        ],
+        "-2,-3": [
+          "832",
+          "002851d823306590d87824e5a9dbf6c8fc3ca336acb563b97b3c7aeece996565"
+        ],
+        "-3,-3": [
+          "958",
+          "1062c1a2b4b0260428c622793d7ca0dc1262120551557234944c0ab37cf6c4d7"
+        ],
+        "1,4": [
+          "1217",
+          "ea213d9b4a05f526dbcc873c44cecdecc5511cf1e0da5fde76b9631b1a567ee0"
+        ],
+        "-2,4": [
+          "701",
+          "33cd5b63a4f6c48ecb4d38abcbe14f8795d91904bee01c8239df0d18b1e8814f"
+        ],
+        "0,4": [
+          "981",
+          "f185d48bcdbd5c566d676504975fddee0c052b694fea52c180dbb12986e7c529"
+        ],
+        "-1,4": [
+          "982",
+          "ff6e88810e53a75a48ba8ede87a07c8a22b8c89addf32dff59a750105fd75123"
+        ],
+        "-4,1": [
+          "950",
+          "1ae3c46f315148059f6c056b808c4dc26ba773f50e260a4ed4b4d398ee2491d0"
+        ],
+        "-4,0": [
+          "936",
+          "7a4b81a28b3bf9b52f2a4ca01f9bdb2604033dfce0b41061321d1e31225da66c"
+        ],
+        "-4,-1": [
+          "1029",
+          "f48700480a0b9b20d15afe4addf1fe46b9b5742d4aa7918cfd2d14cead39a000"
+        ],
+        "-1,-4": [
+          "1739",
+          "ceca2281e6670bfd49086f58b77db78110fabd19c33947b59086faa8e3925109"
+        ],
+        "2,4": [
+          "1079",
+          "ba3753825056d4d33be897837b82b882544241f6ef3b9bbc9cd45609fbd0b0a4"
+        ],
+        "0,-4": [
+          "1839",
+          "3bf87c82e4772e95c4c5670f1bf43ae436511c905f0fe7abd2bafa8f563ab4e6"
+        ],
+        "-4,-2": [
+          "1329",
+          "59eb95e4b58eba370d366b5ff0b49fcac005f4c2e1040719b6897fc3cd56aff0"
+        ],
+        "-4,2": [
+          "577",
+          "d9d734696366576725dbcf956bb3654037ac3f43e5bb0e4fc6b67c8f1e34194c"
+        ],
+        "-2,-4": [
+          "718",
+          "9154a1d2bdee22cb8c5bdb07e2eb8ae692216c9aebf451567c3902bb2788b189"
+        ],
+        "4,-1": [
+          "1171",
+          "740d9fe6759187fb6dfc3cc5f23c33c61d5cfb632b51c3ade1947c42cd991189"
+        ],
+        "4,1": [
+          "836",
+          "df5b504abf2591ef514ccf59d3996e6f579fa5a7df5ca9cd17f46de343d359cd"
+        ],
+        "4,0": [
+          "1351",
+          "8cfc869a8dcb000b26343e2e4c23e28bc6567a92de418fa8dc0e75e99dc40884"
+        ],
+        "4,3": [
+          "1650",
+          "c04ef933de5587af5dd76fd00ecf22172d97654c368bbce2646ae0ff638c3825"
+        ],
+        "4,2": [
+          "2199",
+          "acee3dbcda9e508b7fd86b6b16cb0f1c600ce358a87e52674a89001b44639189"
+        ],
+        "4,-2": [
+          "887",
+          "5c80cc130a2ad99b18086bb67aacaf259f656fa975b1a9b45340d100c1c356bd"
+        ],
+        "4,-3": [
+          "1465",
+          "fa5d744c59e06ae52288433300d0958301aee39d1b2414d8a86ee4596acbd59e"
+        ],
+        "-3,-4": [
+          "1077",
+          "1fa296ec82ffc30b8ee7e05101bebb9a34fa75fc7fea17550fb3c79da08cda2b"
+        ],
+        "-4,3": [
+          "728",
+          "4f01fee364564c342a50b9e12d7d0934b1de49a89a0d835ab2bb7e7c3145788f"
+        ],
+        "2,-4": [
+          "1450",
+          "0ecf251ffd483b48104de52a831ed825c4e8d31fd4a2d5667c8a228d8630d1ed"
+        ],
+        "3,-4": [
+          "927",
+          "877a30c23988dc1916f06a9bdbb42cb2bdc404ed37ca83d5c6348b89e73a30db"
+        ],
+        "1,-4": [
+          "1413",
+          "ffae48ad4278cdf550f1787df268ed47caed347fbeb857b829534681a9990bf3"
+        ],
+        "3,4": [
+          "726",
+          "7a5685c31f135e892d9940f8218d89751b73c6255fb32032470e6cd5f03b9d75"
+        ]
+      },
+      "fixedAckProof": {
+        "-1,1": [
+          "c0f757f7fef654d60644f042aee7c03d875c69230a0030daab3ae07dd239ae66"
+        ],
+        "-1,0": [
+          "4b447302298ec3f88d384ff6539408fecc19a53163e537db420406085a64e1f1"
+        ],
+        "0,1": [
+          "dd87647f76b502c5c3c25c8156c4642c0ae658fa9257d4aba54ac0a0c29a1268"
+        ],
+        "0,-1": [
+          "dddbc252f835ba0bcecae9ca97dcb58d3ed121ec81275bb079d582ac286f5dd4"
+        ],
+        "-1,-1": [
+          "ecafbfbc17be9df0bb2280a3a16b85d1d3c59b3e878294b9a4342f780ae07e5b"
+        ],
+        "0,0": [
+          "23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98"
+        ],
+        "1,1": [
+          "c15dccdcee54902df444ff74516169861a08f5a030349138cdc5307f51eee510"
+        ],
+        "1,-1": [
+          "d9b646acdc447b8381710045fe6e2659581aeb782d5031c7148a8a75a2891226"
+        ],
+        "1,0": [
+          "646dd0204933925edff2fe7808f6c889f2e028dc71bac5de9cdd4fd3d125cb5f"
+        ],
+        "-2,1": [
+          "03ca3d779e250d4444ac7d6f4cf0f55d29ed46f4916fb38c8c71d773ece39949"
+        ],
+        "-2,0": [
+          "fd4a75a5f1e252e071990537e644489fc96fc85a3af34cdabfab849b6f7bbf3e"
+        ],
+        "0,2": [
+          "2159a302f15ee0e91e6bea281dcd84a4e9f9fc4fa3ee0d772107e77463463158"
+        ],
+        "0,3": [
+          "32f7ef23943ebbced2cebdbb79761f713af3fd109b80a6add240bde340f7185e"
+        ],
+        "1,3": [
+          "e4ef9dbec1a092101ca21e60a9a787f311cc2d1d6e0d6431133aa43d13b2c324"
+        ],
+        "1,2": [
+          "563d08403e6b7585e35264503f39ab356aba952494d8020d8ae2f23512bddb59"
+        ],
+        "-1,3": [
+          "a38f00c57a0a5c6f326e8a088a01c00cf72d111dbe848fb69dff239615df9baf"
+        ],
+        "-1,2": [
+          "6d56d3b1537539d2c6b52f0b540c8ea2bb26e5d40463dbc88c3dbf22679bb43d"
+        ],
+        "-2,-1": [
+          "5b3a743186a04972c0065c66b37c71a72a8daf4490ccee194a44b5e0fffc1d80"
+        ],
+        "0,-2": [
+          "ed39e6a4499789d58a7852d9acac6559a6b02264c21eb57e6abcc14f11487cd7"
+        ],
+        "2,1": [
+          "8202e14177acf46781fedf0eb142d27b157f7b7580d05cb547b0c0bdb27a0dd0"
+        ],
+        "2,0": [
+          "2513d9c32fb43d1a8d030119ad522fc7a08982e0c17b02644affe1572220484c"
+        ],
+        "-1,-2": [
+          "27b133ac5953409fcaf8fcf438e066f61012b554366e27d799a5f6cc3466c588"
+        ],
+        "-3,1": [
+          "536bd3b7f81ad0e5e9fb6e5cdd626d1e6d8e60628eb58bf91b715015aab2d6f7"
+        ],
+        "-3,0": [
+          "f434b0bb17368e4d666b3dfa9939b8aa36fa843a49336baea258a8193d62929e"
+        ],
+        "-3,3": [
+          "bcdb2e511addc447c4bd0f2ed5b17650781c106ca82dd1bbdf721084605467c7"
+        ],
+        "-2,3": [
+          "008c9b07938d83b8e82d40df68897c04edafe21064c76f36c35d62abfa18fd4b"
+        ],
+        "-2,2": [
+          "ed4af41e104fc23ecc0ccd302d6228f63d6190e6e8aaec9e96ddb0df8bd752de"
+        ],
+        "-3,2": [
+          "1341457b6de60e226b46b94281040e251abc5df7661a445175c998a8f63888dd"
+        ],
+        "2,-1": [
+          "1f4826c6a527ebb34db45f71b11b4b5e4f072310fe18a434b2fb24c787e24adf"
+        ],
+        "1,-2": [
+          "66e71964b9df02ec2723b926c8a1270bcdf9f48c31cae003f98f6b85afb1bf2b"
+        ],
+        "-2,-2": [
+          "8d7ba7c5f08eb5ce3addae38e5174ed38621319efed54e8dc323bbe0765dab5a"
+        ],
+        "-3,-1": [
+          "d43e1a5c422df078a4d8479417927e45372abfd1b1eb20d970dd984b836f69fe"
+        ],
+        "2,-2": [
+          "b9cf73cdc521387a094a89c3736d7ca5db143780aafed2632e3f7af159de367f"
+        ],
+        "2,3": [
+          "dca0ff743ed219391800c8cd246dfd806a2a078378b3b55698a216e351340e3c"
+        ],
+        "-1,-3": [
+          "2dc3b3f3b220cd0b8b4857aefedf23cea78092ae2439c843323e89636cfe026c"
+        ],
+        "2,2": [
+          "22e8a0291a52d18c0d9d890c165067a36be34b3bfb4e0dcac8aca56d332754b5"
+        ],
+        "3,3": [
+          "a13beb9e52d599e38b2b57cc296999089c31899926f58f1f5c6ab0b472a40732"
+        ],
+        "3,-1": [
+          "a7e096b74ce7871ef26d2d89c88c71955e500a06067df572e524f4751f846d33"
+        ],
+        "3,2": [
+          "aba4c221d317ef0443552fb40c14906fedc07ba3f69a20ca5475d642e76888a5"
+        ],
+        "0,-3": [
+          "c2a818877bafe49a34505d6c2c2e028185b80a13f3dc5b56a073059a8cdb859b"
+        ],
+        "3,1": [
+          "0a5b917238e1eacf621743409a2cd79073e726cb7a5955ced42a206bdaaf8b3f"
+        ],
+        "3,0": [
+          "24efdffb316b11ef690ee5c93860997e362382e3858ccbeb4c1c10e806ce81da"
+        ],
+        "3,-2": [
+          "f0539d3960854cebe3a4815df62743cd3b05bc35f3ac9515acee47da16fbab3e"
+        ],
+        "-3,-2": [
+          "9ae3436c07e91fd05b520534570074584e48761c9d25621bffdc02d1d7d8d1c5"
+        ],
+        "2,-3": [
+          "63b8c1f478749a886967035d7d25a320f9d69f32b8538a9d1131413c1cc6d260"
+        ],
+        "3,-3": [
+          "edaf7cc45583e16647043904aa2acf2e82eabb35af92bc7267463eb34f30c136"
+        ],
+        "1,-3": [
+          "7f1ffb2cb40215baaa6fbc8599661f95cdcd192d71c95c5c45d3a5cd7b3fb43d"
+        ],
+        "-2,-3": [
+          "13a06dcef084048821b6ee286455803726b0e3a7fd63865157cac76cbd1ae9d3"
+        ],
+        "-3,-3": [
+          "25534a2cc6c113d2a73c414d9db4dec6082e441536309128260ec3e11ad8e128"
+        ],
+        "1,4": [
+          "2369cdc2a8018a2472edd0f3d64781c42997264a69f3aeaa1dcd74a36b34c4a7"
+        ],
+        "-2,4": [
+          "8a45524af242528097c101be56f5b7c156e0dee6643e5d4f8fb72e508558bded"
+        ],
+        "0,4": [
+          "2d2dce42763d9b625531297fcf58fcc45f53cb8c75591264ee94a733657ccfa0"
+        ],
+        "-1,4": [
+          "3718dd30f33b46df8aa577cc8160b5351b3266da31caf07d37af54f7d5ed1399"
+        ],
+        "-4,1": [
+          "9704d64bdda7236e245b7d6b2ca5e0e349c5688110c62e637433d04b9ac88ef4"
+        ],
+        "-4,0": [
+          "9daa5295c6fef3e0ab119a8526a5576ce0d875fb55b3cbfa5f046965f9131e44"
+        ],
+        "-4,-1": [
+          "37995d48320d0dfdf4642702266fe8d55fb7cb7c5fef8fdeb6fa36f051669ad3"
+        ],
+        "-1,-4": [
+          "93370095279d96958a24e084cebe87af80f97f151027e8017ddc97e6c9d8f78d"
+        ],
+        "2,4": [
+          "f2442ab68f6b4c75f6b78a0b573b891c3bb805a46377c369b88f5769d648509a"
+        ],
+        "0,-4": [
+          "ad84fbc13a435e01d98266efd2cb1b66a386f87167db01fcef887cf4adc95bea"
+        ],
+        "-4,-2": [
+          "ad46b5fc4ece03d972139ea029b526629dc2b8f987604837bc4c4fbf6843072a"
+        ],
+        "-4,2": [
+          "9257195faa6026a4f38e77f6f0724c085105aff616abe7a005514a5d4b88190c"
+        ],
+        "-2,-4": [
+          "091c8a5b54134ab99483dbf68759c4756e77fa437f357cdd00107d069657094a"
+        ],
+        "4,-1": [
+          "d1335bcfe78723741e8ecc5a816a1513978db554448d4d0890996f6bbe73be7c"
+        ],
+        "4,1": [
+          "79859b6bacc9acc39dfe1a1abf27d135e01d1724080555407bae05ffe4d9a8b5"
+        ],
+        "4,0": [
+          "a9ebab572110c3024a6d37c96a09268c7b5c74fa47a2c4c28f0140dae45fb667"
+        ],
+        "4,3": [
+          "35b4e039cacdf6c60e11b37323a12c9dd1b3066aedff9da6fb2047f9cf492de8"
+        ],
+        "4,2": [
+          "7ee1ce9c696fcdd9c14e245bc11a7b021e78edf1348e38e001cc4129af980fcd"
+        ],
+        "4,-2": [
+          "3804928b9eacae2ffd15ccab5736ec106631264b86497887ed83b42976dedbf8"
+        ],
+        "4,-3": [
+          "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933"
+        ],
+        "-3,-4": [
+          "56e55d19f5bc9907c68e35743208edd21a2be421e9287dec667875d093f08b54"
+        ],
+        "-4,3": [
+          "718f538eb79861e4b62d08ce60d3f782b08607283a60ceecb8aa233a90d9d2e4"
+        ],
+        "2,-4": [
+          "2b4c126b7c789d4b889ad54c7d71bc83eef4fe07b2ca23687806a36c7779181e"
+        ],
+        "3,-4": [
+          "baa25d4ce84b8ac19b2f4be65243cab4854cec7d297eed8b93861cd0a32e4747"
+        ],
+        "1,-4": [
+          "eddfaaf5456f27b74f77f1ed86b9b2e5c3d525043cb03216a367b557e98e9609"
+        ],
+        "3,4": [
+          "a3af11e415fc73221008ec52ad276b7eaa031431d8dd40841e9043d5a7784062"
+        ]
+      }
+    }
+  ]
+}
