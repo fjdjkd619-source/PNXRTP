@@ -1,0 +1,20 @@
+{
+  "scope": "receipt-bound hosted native journal, controlled crash and actual warm spawn after explicit prewarm; NOT entire server startup",
+  "run": 52891418264,
+  "job": 163744062204,
+  "artifact": 18299423228,
+  "verdict": "PASS",
+  "frames": 135340,
+  "prefix": 133183,
+  "locations": 131772,
+  "metadataBytes": 4905777,
+  "exportSeconds": 25.454,
+  "mountedConstructorSeconds": 5.014,
+  "ordinaryBoundConstructorSeconds": 21.623,
+  "finalFrames": 135345,
+  "exactTargets": 9,
+  "snapshotBytes": 882822,
+  "forcedCrash": true,
+  "sourceAndReceiptUnchanged": true,
+  "warmSpawnAfterPrewarmSeconds": 2
+}

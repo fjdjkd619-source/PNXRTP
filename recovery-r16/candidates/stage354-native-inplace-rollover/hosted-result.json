@@ -1,0 +1,16 @@
+{
+  "run": 52892318201,
+  "job": 163747064078,
+  "artifact": 18299704331,
+  "verdict": "PASS",
+  "scope": "isolated small actual native same-instance journal fixture; not startup benchmark",
+  "prefix": 1924,
+  "final": 1937,
+  "epochs": 4,
+  "forcedCrash": true,
+  "oracleExact": true,
+  "rollMs": [
+    151.098,
+    114.338
+  ]
+}

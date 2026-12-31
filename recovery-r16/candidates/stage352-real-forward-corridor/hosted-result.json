@@ -1,0 +1,84 @@
+{
+  "run": 52891418324,
+  "verdict": "STRICT RED; functional and shadow PASS; no actual plugin travel requests in any mode",
+  "diagnosis": "Actual missing near coordinates stable NEEDS_LIGHTING; full role11; native demand present. Plugin travel producer suspended by native queue >8 and TPS guard.",
+  "jobs": [
+    {
+      "id": 163744061875,
+      "artifact": 18299823566
+    },
+    {
+      "id": 163744061468,
+      "artifact": 18300017569
+    },
+    {
+      "id": 163744062034,
+      "artifact": 18299841925
+    }
+  ],
+  "modes": [
+    {
+      "memo": "on",
+      "near": true,
+      "rates": [
+        0.833,
+        0.667
+      ],
+      "actualBlocks": [
+        122.659,
+        70.661
+      ],
+      "minNear": [
+        6,
+        3
+      ],
+      "rolling6sMin": [
+        2,
+        0
+      ],
+      "travelRequests": 0
+    },
+    {
+      "memo": "shadow",
+      "near": true,
+      "rates": [
+        1.333,
+        1.042
+      ],
+      "actualBlocks": [
+        122.392,
+        89.06
+      ],
+      "minNear": [
+        9,
+        1
+      ],
+      "rolling6sMin": [
+        3,
+        0
+      ],
+      "travelRequests": 0
+    },
+    {
+      "memo": "on",
+      "near": false,
+      "rates": [
+        0.625,
+        0.333
+      ],
+      "actualBlocks": [
+        96.26,
+        63.996
+      ],
+      "minNear": [
+        3,
+        1
+      ],
+      "rolling6sMin": [
+        0,
+        0
+      ],
+      "travelRequests": 0
+    }
+  ]
+}
