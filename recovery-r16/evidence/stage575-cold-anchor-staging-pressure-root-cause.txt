@@ -1,0 +1,160 @@
+5608: P121_ROUTING_SCRATCH n=1769472 ascii=1769472 thread=ComputeThreadPool-thread-1
+5609: P121_ROUTING_SCRATCH n=1835008 ascii=1835008 thread=ComputeThreadPool-thread-1
+5610: P121_ROUTING_SCRATCH n=1900544 ascii=1900544 thread=ComputeThreadPool-thread-1
+5611: COMPOSITE_DIRTY metadataShards=2133 metadataPages=256 locatorShards=4040 locatorPages=256
+5612: COMPOSITE_MOUNTABLE_BYTES metadata=5715180 locator=25264448 total=30979628 compact=true
+5613: PACKED_COW_FORCED packs=3 objects=6687 bytes=28943180
+5614: P121_THIN_MEMORY_REFUSED Process-wide journal heap admission denied (requested=75497472, available=0)
+5615: COMPOSITE_RUNTIME_ROLL epoch=9 sealed=155247 tailBytes=8399203 ms=3202.307
+5616: 19:58:14 [ComputeThreadPool-thread-0] [WARN] [PNX-Terra] Generation diagnostic severity=ERROR stage=terra_populate feature=SEAGRASS structure=com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure anchor=ChunkPos[x=-11, z=7] position=(-164, 60, 125) message=Process-wide journal heap admission denied (requested=66616, available=0) cause=org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$HeapAdmissionDeniedException
+5617: 19:58:14 [ComputeThreadPool-thread-0] [ERROR] [PNX-Terra] Terra population failed for chunk (-11, 7) anchor=ChunkPos[x=-11, z=7]
+5618: java.lang.IllegalStateException: Failed to durably commit Terra placement
+5619: 	at org.powernukkitx.terra.delegate.PNXServerWorld$1.commit(PNXServerWorld.java:468)
+5620: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure(FeatureGenerationStage.java:114)
+5621: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0(FeatureGenerationStage.java:86)
+5622: 	at com.dfsek.terra.api.structure.feature.BinaryColumn.forEach(BinaryColumn.java:89)
+5623: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1(FeatureGenerationStage.java:86)
+5624: 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+5625: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2(FeatureGenerationStage.java:81)
+5626: 	at com.dfsek.terra.api.util.Column.forRanges(Column.java:58)
+5627: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate(FeatureGenerationStage.java:70)
+5628: 	at org.powernukkitx.terra.TerraGenerator$PopulateStage.apply(TerraGenerator.java:722)
+5629: 	at org.powernukkitx.level.generator.GenerateStage.applyAsync(GenerateStage.java:17)
+5630: 	at org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0(Generator.java:161)
+5631: 	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1208)
+5632: 	at java.base/java.util.concurrent.CompletableFuture.thenCompose(CompletableFuture.java:2368)
+5633: 	at org.powernukkitx.level.generator.Generator.runGenerationTaskAsync(Generator.java:161)
+5634: 	at org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync(ChunkGenerationManager.java:1395)
+5635: 	at org.powernukkitx.level.generator.ChunkGenerationManager.runTask(ChunkGenerationManager.java:1257)
+5636: 	at org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0(ChunkGenerationManager.java:1229)
+5637: 	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753)
+5638: 	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745)
+5639: 	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662)
+5640: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+5641: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+5642: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+5643: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+5644: Caused by: org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$HeapAdmissionDeniedException: Process-wide journal heap admission denied (requested=66616, available=0)
+5645: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:199)
+5646: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:204)
+5647: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples(JournalHeapBudget.java:85)
+5648: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserve(JournalHeapBudget.java:36)
+5649: 	at org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.stage(DiagnosticAnchorPlacementBuffer.java:58)
+5650: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.lambda$stageDiagnostic$0(CrossChunkDependencyScheduler.java:660)
+5651: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation(CrossChunkDependencyScheduler.java:734)
+5652: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal(CrossChunkDependencyScheduler.java:762)
+5653: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic(CrossChunkDependencyScheduler.java:660)
+5654: 	at org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic(PnxPlacementCommitter.java:47)
+5655: 	at org.powernukkitx.terra.delegate.PNXServerWorld$1.commit(PNXServerWorld.java:447)
+5656: 	... 24 more
+5657: 	Suppressed: org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$HeapAdmissionDeniedException: Process-wide journal heap admission denied (requested=66616, available=30230)
+5658: 		at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:199)
+5659: 		at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples(JournalHeapBudget.java:63)
+5660: 		... 32 more
+5661: 19:58:14 [ComputeThreadPool-thread-0] [ERROR] Chunk generation task 'Terra Anchor Population' failed for chunk (-11, 7) in level 'world'; rolled back STRUCTURE_PP -> NEEDS_STRUCTURE_PP
+5662: java.util.concurrent.CompletionException: java.lang.IllegalStateException: Terra population failed for chunk (-11, 7) anchor ChunkPos[x=-11, z=7]
+5663: 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+5664: 	at java.base/java.util.concurrent.CompletableFuture.encodeRelay(CompletableFuture.java:412)
+5665: 	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1210)
+5666: 	at java.base/java.util.concurrent.CompletableFuture.thenCompose(CompletableFuture.java:2368)
+5667: 	at org.powernukkitx.level.generator.Generator.runGenerationTaskAsync(Generator.java:161)
+5668: 	at org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync(ChunkGenerationManager.java:1395)
+5669: 	at org.powernukkitx.level.generator.ChunkGenerationManager.runTask(ChunkGenerationManager.java:1257)
+5670: 	at org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0(ChunkGenerationManager.java:1229)
+5671: 	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1753)
+5672: 	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(ForkJoinTask.java:1745)
+5673: 	at java.base/java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(ForkJoinTask.java:1662)
+5674: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+5675: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+5676: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+5677: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+5678: Caused by: java.lang.IllegalStateException: Terra population failed for chunk (-11, 7) anchor ChunkPos[x=-11, z=7]
+5679: 	at org.powernukkitx.terra.TerraGenerator$PopulateStage.apply(TerraGenerator.java:750)
+5680: 	at org.powernukkitx.level.generator.GenerateStage.applyAsync(GenerateStage.java:17)
+5681: 	at org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0(Generator.java:161)
+5682: 	at java.base/java.util.concurrent.CompletableFuture.uniComposeStage(CompletableFuture.java:1208)
+5683: 	... 12 more
+5684: Caused by: java.lang.IllegalStateException: Failed to durably commit Terra placement
+5685: 	at org.powernukkitx.terra.delegate.PNXServerWorld$1.commit(PNXServerWorld.java:468)
+5686: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.generateFeatureStructure(FeatureGenerationStage.java:114)
+5687: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$0(FeatureGenerationStage.java:86)
+5688: 	at com.dfsek.terra.api.structure.feature.BinaryColumn.forEach(BinaryColumn.java:89)
+5689: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$1(FeatureGenerationStage.java:86)
+5690: 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+5691: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.lambda$populate$2(FeatureGenerationStage.java:81)
+5692: 	at com.dfsek.terra.api.util.Column.forRanges(Column.java:58)
+5693: 	at com.dfsek.terra.addons.generation.feature.FeatureGenerationStage.populate(FeatureGenerationStage.java:70)
+5694: 	at org.powernukkitx.terra.TerraGenerator$PopulateStage.apply(TerraGenerator.java:722)
+5695: 	... 15 more
+5696: Caused by: org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$HeapAdmissionDeniedException: Process-wide journal heap admission denied (requested=66616, available=0)
+5697: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:199)
+5698: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:204)
+5699: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples(JournalHeapBudget.java:85)
+5700: 	at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserve(JournalHeapBudget.java:36)
+5701: 	at org.powernukkitx.terra.crosschunk.journal.DiagnosticAnchorPlacementBuffer.stage(DiagnosticAnchorPlacementBuffer.java:58)
+5702: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.lambda$stageDiagnostic$0(CrossChunkDependencyScheduler.java:660)
+5703: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.journalOperation(CrossChunkDependencyScheduler.java:734)
+5704: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler.accessJournal(CrossChunkDependencyScheduler.java:762)
+5705: 	at org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler$PlacementTicket.stageDiagnostic(CrossChunkDependencyScheduler.java:660)
+5706: 	at org.powernukkitx.terra.crosschunk.journal.pnx.PnxPlacementCommitter.stageDiagnostic(PnxPlacementCommitter.java:47)
+5707: 	at org.powernukkitx.terra.delegate.PNXServerWorld$1.commit(PNXServerWorld.java:447)
+5708: 	... 24 more
+5709: 	Suppressed: org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget$HeapAdmissionDeniedException: Process-wide journal heap admission denied (requested=66616, available=30230)
+5710: 		at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.admissionDenied(JournalHeapBudget.java:199)
+5711: 		at org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.reserveWithSamples(JournalHeapBudget.java:63)
+5712: 		... 32 more
+5713: P121_MEMO_EXTRA_GRAPH n=11904 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction
+5714: P121_MEMO_NATIVE_MATH_GRAPH n=18176 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer
+5715: P121_TICK_SAMPLE intervalMs=793.54 tps=19.23 compute=2 active=2 queued=26
+5716: P121_LOCAL_DUAL connected=2 distinct=2 online=2
+5717: P121_LOCAL_NAME_INDEX name=R16FixtureB uuid=b4a128f2-f5cf-34d1-95d5-6620ac678ebf matched=true
+5718: R16_MOTION_POS name=R16FixtureB x=-177.055 y=130.000 z=3.000 flying=true
+5719: P121_NEAR_SAMPLE center=-12,0 ready=9 sent=9 demand=0 holes=[]
+5720: P121_LOCAL_NAME_INDEX name=R16FixtureA uuid=88dea874-4338-360c-bfa1-74cc12ed8faa matched=true
+5721: P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3
+5722: R16_MOTION_POS name=R16FixtureA x=160.256 y=130.000 z=0.000 flying=true
+5723: P121_NEAR_SAMPLE center=10,0 ready=9 sent=9 demand=0 holes=[]
+5724: P121_ROUTING_SCRATCH n=1 ascii=1 thread=PNX-Terra-dependency-retry
+5725: P121_CONTROL_SCRATCH n=1 thread=PNX-Terra-dependency-retry
+5726: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Terra feature stages completed count=13 chunk=(-9, 6) pack=overworld
+5727: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Anchor writes applying chunk=(-9, 6) stagedBlocks=1258
+5728: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Anchor writes applied chunk=(-9, 6)
+5729: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Anchor population durably completed chunk=(-9, 6)
+5730: P121_SHARED_COLUMN_HITS 68157440 shadow=false misses=43539615
+5731: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-10, z=5]
+5732: 19:58:14 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] Cross-chunk apply ready chunk=ChunkPos[x=-9, z=5]
+5733: 19:58:14 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Cross-chunk apply waiting chunk=ChunkPos[x=-7, z=5]
+5734: 19:58:14 [main] [INFO] [PNX-Terra] Cross-chunk target prepared chunk=ChunkPos[x=-9, z=3]
+5735: 19:58:15 [main] [INFO] [PNX-Terra] Cross-chunk target prepared chunk=ChunkPos[x=-13, z=-4]
+5736: P121_PACKED_SCRATCH_REUSE n=471040 savedBytes=1326329757 slots=16
+5737: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Cross-chunk apply waiting chunk=ChunkPos[x=-17, z=-3]
+5738: 19:58:15 [main] [INFO] [PNX-Terra] Cross-chunk target prepared chunk=ChunkPos[x=-10, z=-4]
+5739: P121_CONTROL_SCRATCH n=1769472 thread=ComputeThreadPool-thread-0
+5740: 19:58:15 [main] [INFO] [PNX-Terra] Cross-chunk target prepared chunk=ChunkPos[x=-9, z=-4]
+5741: 19:58:15 [main] [INFO] R16FixtureB joined the game
+5742: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Structure placement progress count=58368
+5743: Dec 31, 2026 7:58:15 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors
+5744: INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-7, z=5] expected=35 completed=34 acceptedInFlight=0 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+5745: Dec 31, 2026 7:58:15 PM org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle saveDurably
+5746: INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-12, z=4] cells=1231 sha256=385602487e5715c24301e6fd98237f333932fcfd994ac5a2071e4338017bfed7
+5747: Dec 31, 2026 7:58:15 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors
+5748: INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-17, z=-3] expected=48 completed=46 acceptedInFlight=2 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]
+5749: P121_ASCII_SELECTED_ROW n=303104 rows=30 fallback=0
+5750: 19:58:15 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-12, z=4]
+5751: P121_TICK_SAMPLE intervalMs=1307.20 tps=19.12 compute=2 active=2 queued=3
+5752: P121_LOCAL_DUAL connected=2 distinct=2 online=2
+5753: P121_LOCAL_NAME_INDEX name=R16FixtureB uuid=b4a128f2-f5cf-34d1-95d5-6620ac678ebf matched=true
+5754: P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:bread count=5
+5755: R16_MOTION_POS name=R16FixtureB x=-177.055 y=130.000 z=3.000 flying=true
+5756: P121_NEAR_SAMPLE center=-12,0 ready=9 sent=9 demand=0 holes=[]
+5757: P121_LOCAL_NAME_INDEX name=R16FixtureA uuid=88dea874-4338-360c-bfa1-74cc12ed8faa matched=true
+5758: P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3
+5759: R16_MOTION_POS name=R16FixtureA x=160.256 y=130.000 z=0.000 flying=true
+5760: P121_NEAR_SAMPLE center=10,0 ready=9 sent=9 demand=0 holes=[]
+5761: R16_NETWORK_READINESS center=10,0 view=6 visible=165 physical=621 states={COMPLETE=164, NEEDS_LIGHTING=1} physicalStates={COMPLETE=165, NEEDS_CFRD=4, NEEDS_GENERATION=98, NEEDS_LIGHTING=64, NEEDS_POPULATION=105, NEEDS_STRUCTURE_PP=184, POPULATING=1} complete=164 light=164 available=164 publicationPending=0 ready=164 sendQueue=0 readyQueue=1 loading=0 inFlight=1 sentSet=164 sent=164 threshold=56 chunkLoadCount=164 respawnReady=true spawned=true
+5762: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Terra feature stages completed count=13 chunk=(-7, 6) pack=overworld
+5763: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Anchor writes applying chunk=(-7, 6) stagedBlocks=715
+5764: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Anchor writes applied chunk=(-7, 6)
+5765: Dec 31, 2026 7:58:15 PM org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle saveDurably
+5766: INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-16, z=2] cells=1672 sha256=f76579b65b19e640f612a3e85fe15dd44404bb70ee8a740ad8a68b6fb3faa0a4
+5767: 19:58:15 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] Anchor population durably completed chunk=(-7, 6)
