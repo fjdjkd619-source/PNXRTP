@@ -1,43 +1,56 @@
 package r16.expressionprobe;
-import java.lang.instrument.*;
-import java.security.ProtectionDomain;
-import java.util.concurrent.atomic.AtomicLong;
+import java.nio.file.*;
+import java.util.*;
 import org.objectweb.asm.*;
-import org.objectweb.asm.tree.*;
 public final class ExpressionArgumentProbe {
- private static final AtomicLong SEEN=new AtomicLong(),SAFE=new AtomicLong(),UNSAFE=new AtomicLong();
  public record Proof(boolean safe,int reads,String reason){}
- static AbstractInsnNode next(AbstractInsnNode n){for(n=n.getNext();n!=null&&n.getOpcode()<0;n=n.getNext()){}return n;}
- static boolean constantInt(AbstractInsnNode n){if(n==null)return false;int op=n.getOpcode();return op>=Opcodes.ICONST_M1&&op<=Opcodes.ICONST_5||op==Opcodes.BIPUSH||op==Opcodes.SIPUSH||n instanceof LdcInsnNode l&&l.cst instanceof Integer;}
+ private static final class EvalVisitor extends MethodVisitor{
+  int state,reads;String failure;
+  EvalVisitor(){super(Opcodes.ASM9);}
+  void fail(String s){if(failure==null)failure=s;}
+  void other(String s){if(state!=0)fail("outer array followed by "+s);state=0;}
+  @Override public void visitVarInsn(int op,int var){
+   other("var");if(var==2){if(op==Opcodes.ALOAD)state=1;else fail("outer slot opcode "+op);}
+  }
+  @Override public void visitInsn(int op){
+   if(state==1){if(op==Opcodes.ARRAYLENGTH){reads++;state=0;}else if(op>=Opcodes.ICONST_M1&&op<=Opcodes.ICONST_5)state=2;else other("insn "+op);}
+   else if(state==2){if(op==Opcodes.DALOAD){reads++;state=0;}else other("insn "+op);}
+  }
+  @Override public void visitIntInsn(int op,int operand){if(state==1&&(op==Opcodes.BIPUSH||op==Opcodes.SIPUSH))state=2;else other("int "+op);}
+  @Override public void visitLdcInsn(Object value){if(state==1&&value instanceof Integer)state=2;else other("ldc");}
+  @Override public void visitTypeInsn(int op,String type){other("type");}
+  @Override public void visitFieldInsn(int op,String owner,String name,String desc){other("field");}
+  @Override public void visitMethodInsn(int op,String owner,String name,String desc,boolean itf){other("call");}
+  @Override public void visitInvokeDynamicInsn(String n,String d,Handle h,Object... args){other("indy");}
+  @Override public void visitJumpInsn(int op,Label label){other("jump");}
+  @Override public void visitIincInsn(int var,int incr){other("iinc");if(var==2)fail("outer slot iinc");}
+  @Override public void visitTableSwitchInsn(int min,int max,Label dflt,Label... labels){other("tableswitch");}
+  @Override public void visitLookupSwitchInsn(Label dflt,int[] keys,Label[] labels){other("lookupswitch");}
+  @Override public void visitMultiANewArrayInsn(String desc,int dims){other("multianewarray");}
+  @Override public void visitEnd(){other("method end");}
+ }
  public static Proof inspect(byte[] bytes){
-  ClassNode c=new ClassNode();new ClassReader(bytes).accept(c,ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
-  int count=0,reads=0;
-  for(MethodNode m:c.methods)if(m.name.equals("evaluate")&&m.desc.equals("(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D")){
-   count++;if((m.access&(Opcodes.ACC_STATIC|Opcodes.ACC_NATIVE|Opcodes.ACC_ABSTRACT))!=0)return new Proof(false,reads,"method flags");
-   for(AbstractInsnNode n=m.instructions.getFirst();n!=null;n=n.getNext()){
-    if(n instanceof VarInsnNode v&&v.var==2){
-     if(v.getOpcode()!=Opcodes.ALOAD)return new Proof(false,reads,"outer argument slot write/other opcode "+v.getOpcode());
-     var q=next(n);
-     if(q!=null&&q.getOpcode()==Opcodes.ARRAYLENGTH){reads++;continue;}
-     if(!constantInt(q)||next(q)==null||next(q).getOpcode()!=Opcodes.DALOAD)return new Proof(false,reads,"outer argument array use not scalar read");
-     reads++;
-    }else if(n instanceof IincInsnNode x&&x.var==2)return new Proof(false,reads,"outer slot increment");
+  var found=new ArrayList<EvalVisitor>();var invalid=new boolean[1];
+  new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9){
+   @Override public MethodVisitor visitMethod(int a,String n,String d,String sig,String[] ex){
+    if(!n.equals("evaluate")||!d.equals("(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D"))return null;
+    if((a&(Opcodes.ACC_STATIC|Opcodes.ACC_NATIVE|Opcodes.ACC_ABSTRACT))!=0)invalid[0]=true;
+    EvalVisitor m=new EvalVisitor();found.add(m);return m;
+   }
+  },ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
+  if(invalid[0]||found.size()!=1)return new Proof(false,0,"evaluate method/flags "+found.size());
+  var m=found.getFirst();return new Proof(m.failure==null,m.reads,m.failure==null?"all outer arguments scalar read only":m.failure);
+ }
+ public static void main(String[] args)throws Exception{
+  long seen=0,safe=0,unsafe=0,reads=0;
+  try(var files=Files.walk(Path.of(args[0]))){
+   for(var f:files.filter(x->Files.isRegularFile(x)&&x.getFileName().toString().endsWith(".class")).toList()){
+    byte[] b=Files.readAllBytes(f);var c=new ClassReader(b);if(!c.getClassName().startsWith("com/dfsek/paralithic/ExpressionIMPL_"))continue;
+    Proof p=inspect(b);seen++;if(p.safe())safe++;else unsafe++;reads+=p.reads();
+    if(seen<=16||!p.safe()||(seen&31)==0)System.out.printf("P121_EXPR_ARG_CLASS n=%d safe=%d unsafe=%d class=%s reads=%d reason=%s%n",seen,safe,unsafe,c.getClassName(),p.reads(),p.reason());
    }
   }
-  return count==1?new Proof(true,reads,"all outer argument references consumed by scalar read"):new Proof(false,reads,"evaluate method count "+count);
- }
- public static void premain(String args,Instrumentation inst){
-  System.out.println("P121_EXPR_ARG_AGENT_READY");
-  inst.addTransformer(new ClassFileTransformer(){
-   @Override public byte[] transform(Module mod,ClassLoader loader,String name,Class<?> redef,ProtectionDomain pd,byte[] b){
-    if(name==null||!name.startsWith("com/dfsek/paralithic/ExpressionIMPL_"))return null;
-    long n=SEEN.incrementAndGet();Proof p;
-    try{p=inspect(b);}catch(Throwable bad){p=new Proof(false,0,bad.getClass().getName());}
-    if(p.safe())SAFE.incrementAndGet();else UNSAFE.incrementAndGet();
-    if(n<=16||n%32==0||!p.safe())System.out.printf("P121_EXPR_ARG_CLASS n=%d safe=%d unsafe=%d class=%s reads=%d reason=%s%n",n,SAFE.get(),UNSAFE.get(),name,p.reads(),p.reason());
-    return null;
-   }
-  });
-  Runtime.getRuntime().addShutdownHook(new Thread(()->System.out.printf("P121_EXPR_ARG_FINAL seen=%d safe=%d unsafe=%d%n",SEEN.get(),SAFE.get(),UNSAFE.get()),"expression-argument-report"));
+  System.out.printf("P121_EXPR_ARG_FINAL seen=%d safe=%d unsafe=%d reads=%d%n",seen,safe,unsafe,reads);
+  if(seen==0)throw new AssertionError("no exact generated expression classes dumped");
  }
 }

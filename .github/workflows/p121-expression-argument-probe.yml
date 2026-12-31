@@ -1,4 +1,4 @@
-name: P121 read-only actual generated expression argument escape inspection
+name: P121 inspect native generated expression dump using core ASM visitor
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -88,6 +88,11 @@ jobs:
           java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.OfflinePlayerUuidContracts
           rm build-candidate/core/org/powernukkitx/OfflinePlayerUuidContracts.class
           jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          LEAF="$P/stage420-leaf-boundary"
+          javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d build-candidate/core "$LEAF/BlockLeaves.java" "$LEAF/LeafDecayBoundary.java" "$LEAF/LeafDecayBoundaryContracts.java"
+          java -cp build-candidate/core:build-candidate/production-candidate-core.jar org.powernukkitx.block.LeafDecayBoundaryContracts
+          rm build-candidate/core/org/powernukkitx/block/LeafDecayBoundaryContracts.class
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
           R="$P/stage297-region-routing"; WAL="$P/stage298-sealed-regional-segments"; N="$P/stage325-native-shard-catalog"; M="$P/stage340-native-readonly-mount"
           python3 "$M/transform.py"
@@ -164,8 +169,7 @@ jobs:
           PEX=recovery-r16/candidates/stage427-expression-argument-probe
           javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d network-exp/expression-agent "$PEX/ExpressionArgumentProbe.java" "$PEX/ExpressionProbeContracts.java"
           java -cp network-exp/expression-agent:build-candidate/production-candidate-core.jar r16.expressionprobe.ExpressionProbeContracts
-          printf 'Premain-Class: r16.expressionprobe.ExpressionArgumentProbe\n' > network-exp/agent.mf
-          jar cfm network-exp/expression-agent.jar network-exp/agent.mf -C network-exp/expression-agent .
+
           cp recovery-r16/candidates/stage384-combined-dual-inventory/R16NetworkReadinessProbe.java network-exp/
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
@@ -213,7 +217,9 @@ jobs:
           PNX_REAL_FORWARD: ${{ matrix.forward }}
           PNX_COMPLETION_LANE: 'true'
           PNX_READBACK: ${{ matrix.readback }}
-        run: python3 -u network-exp/run.py
+        run: |
+          python3 -u network-exp/run.py
+          java -cp network-exp/expression-agent:build-candidate/production-candidate-core.jar r16.expressionprobe.ExpressionArgumentProbe network-exp/payload | tee network-exp/expression-proof.log
       - name: Enforce true dual identity, exact saved inventory, native recovery and strict motion
         if: always()
         run: |
@@ -239,8 +245,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p121-expression-argument-probe
+          name: p121-expression-dump-proof
           path: |
+            network-exp/expression-proof.log
             network-exp/result.json
             network-exp/server.log
             network-exp/R16FixtureA.log
