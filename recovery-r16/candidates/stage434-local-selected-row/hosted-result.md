@@ -1,0 +1,2 @@
+# Exact local selected row, actual dual comparison
+Both native functional/cold/inventory exact PASS, strict RED. Unit 24 colliding keys, two absences, two corrupted nonselected CRC rejection; on observed >=93696 local selected calls, >=28672 fresh local file absences, 128 shadow path. On group med load7.77/publish14.782/wait22.127ms, spawn102.127 A .667/.25 B .625/.167 TPS17.31. Off load4.988/publish5.09/wait7.904ms, spawn61.079 A1/.792 B.958/.625 TPS16.27. Variance across all phases, no proven net selected reader performance; exact optional only, no release. No Nexuz.

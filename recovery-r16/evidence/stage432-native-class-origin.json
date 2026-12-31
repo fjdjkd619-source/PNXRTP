@@ -1,0 +1,598 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 16.011,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ],
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 108.137,
+      "clientExit": 0,
+      "receivedCoords": 92,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.708,
+          "actualForwardBlocks": 80.262,
+          "flyingSamples": 45,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 4,
+          "window6sCount": 20,
+          "corrections": 178
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 390
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=80 after=91 seconds=24.000 x=128.792 z=0.000 corrections=390 endNanos=276178203346",
+        "LOCAL_RECEIVED_COORD 8 0 bytes=30524 atNanos=284179294029",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 92"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 108.137,
+      "clientExit": 0,
+      "receivedCoords": 82,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.458,
+          "actualForwardBlocks": 81.062,
+          "flyingSamples": 45,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 175
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.208,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 390
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=-129.059 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=74 after=79 seconds=24.000 x=-129.592 z=3.000 corrections=390 endNanos=276178820954",
+        "LOCAL_RECEIVED_COORD -9 0 bytes=25483 atNanos=280161247217",
+        "LOCAL_RECEIVED_COORD -8 1 bytes=22759 atNanos=283570972083",
+        "LOCAL_RECEIVED_COORD -7 1 bytes=22454 atNanos=284829048582",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 82"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 18.3,
+  "p95TickIntervalMs": 2388.63,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+  },
+  "firstInventory": {
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ],
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      23598,
+      8392861,
+      734.08
+    ],
+    [
+      2,
+      46349,
+      8406837,
+      882.477
+    ],
+    [
+      3,
+      65642,
+      8393176,
+      958.687
+    ],
+    [
+      4,
+      85809,
+      8416420,
+      988.436
+    ],
+    [
+      5,
+      88537,
+      974930,
+      371.092
+    ]
+  ],
+  "rawDirectSections": 801,
+  "retiredRoots": 10,
+  "multiDebtWitness": 64,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 16.012,
+    "spawns": {
+      "R16FixtureB": 105.621,
+      "R16FixtureA": 185.735
+    },
+    "identityRows": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "nameIndex": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        5,
+        88537,
+        88537,
+        81.589
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "4018732",
+      "18044348",
+      "22063080",
+      "true"
+    ],
+    [
+      "4779093",
+      "21509996",
+      "26289089",
+      "true"
+    ],
+    [
+      "5485294",
+      "24562856",
+      "30048150",
+      "true"
+    ],
+    [
+      "5760299",
+      "25882400",
+      "31642699",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 64,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      223.276
+    ],
+    [
+      2,
+      280.375
+    ],
+    [
+      3,
+      273.786
+    ],
+    [
+      4,
+      276.497
+    ],
+    [
+      5,
+      84.534
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "873397",
+      "3917272",
+      "4790669",
+      "true"
+    ],
+    [
+      "1696126",
+      "7615588",
+      "9311714",
+      "true"
+    ],
+    [
+      "2411620",
+      "10740608",
+      "13152228",
+      "true"
+    ],
+    [
+      "3143574",
+      "14018148",
+      "17161722",
+      "true"
+    ],
+    [
+      "3239084",
+      "14461276",
+      "17700360",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 180,
+      "complex": 1,
+      "writes": 801
+    },
+    {
+      "calls": 2,
+      "blockOnly": 360,
+      "complex": 2,
+      "writes": 1602
+    },
+    {
+      "calls": 3,
+      "blockOnly": 496,
+      "complex": 4,
+      "writes": 2476
+    },
+    {
+      "calls": 4,
+      "blockOnly": 632,
+      "complex": 6,
+      "writes": 3350
+    },
+    {
+      "calls": 5,
+      "blockOnly": 1176,
+      "complex": 7,
+      "writes": 4235
+    },
+    {
+      "calls": 6,
+      "blockOnly": 1720,
+      "complex": 8,
+      "writes": 5120
+    },
+    {
+      "calls": 7,
+      "blockOnly": 1826,
+      "complex": 9,
+      "writes": 5914
+    },
+    {
+      "calls": 8,
+      "blockOnly": 1932,
+      "complex": 10,
+      "writes": 6708
+    },
+    {
+      "calls": 64,
+      "blockOnly": 9720,
+      "complex": 40,
+      "writes": 43820
+    },
+    {
+      "calls": 128,
+      "blockOnly": 25538,
+      "complex": 78,
+      "writes": 98968
+    },
+    {
+      "calls": 192,
+      "blockOnly": 52476,
+      "complex": 132,
+      "writes": 159590
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 67.318,
+      "nativeMs": 47.348,
+      "ackMs": 68.55
+    },
+    {
+      "n": 2,
+      "preMs": 64.15,
+      "nativeMs": 68.779,
+      "ackMs": 111.8
+    },
+    {
+      "n": 3,
+      "preMs": 127.005,
+      "nativeMs": 5.215,
+      "ackMs": 127.578
+    },
+    {
+      "n": 4,
+      "preMs": 30.431,
+      "nativeMs": 9.279,
+      "ackMs": 58.667
+    },
+    {
+      "n": 5,
+      "preMs": 64.874,
+      "nativeMs": 36.918,
+      "ackMs": 24.765
+    },
+    {
+      "n": 6,
+      "preMs": 39.896,
+      "nativeMs": 6.179,
+      "ackMs": 104.635
+    },
+    {
+      "n": 7,
+      "preMs": 109.529,
+      "nativeMs": 39.551,
+      "ackMs": 109.791
+    },
+    {
+      "n": 8,
+      "preMs": 89.054,
+      "nativeMs": 7.976,
+      "ackMs": 42.711
+    },
+    {
+      "n": 9,
+      "preMs": 134.052,
+      "nativeMs": 9.541,
+      "ackMs": 128.646
+    },
+    {
+      "n": 10,
+      "preMs": 109.319,
+      "nativeMs": 34.353,
+      "ackMs": 71.719
+    },
+    {
+      "n": 11,
+      "preMs": 138.569,
+      "nativeMs": 6.498,
+      "ackMs": 156.294
+    },
+    {
+      "n": 12,
+      "preMs": 118.355,
+      "nativeMs": 3.505,
+      "ackMs": 104.392
+    },
+    {
+      "n": 13,
+      "preMs": 127.445,
+      "nativeMs": 2.975,
+      "ackMs": 75.292
+    },
+    {
+      "n": 14,
+      "preMs": 140.188,
+      "nativeMs": 67.78,
+      "ackMs": 103.953
+    },
+    {
+      "n": 15,
+      "preMs": 80.814,
+      "nativeMs": 42.258,
+      "ackMs": 43.448
+    },
+    {
+      "n": 16,
+      "preMs": 66.004,
+      "nativeMs": 80.5,
+      "ackMs": 114.165
+    },
+    {
+      "n": 32,
+      "preMs": 42.433,
+      "nativeMs": 2.353,
+      "ackMs": 73.724
+    },
+    {
+      "n": 64,
+      "preMs": 104.06,
+      "nativeMs": 343.062,
+      "ackMs": 104.208
+    },
+    {
+      "n": 96,
+      "preMs": 748.776,
+      "nativeMs": 33.855,
+      "ackMs": 685.345
+    }
+  ],
+  "fastSparseMode": "false",
+  "fastSparseWitness": [],
+  "seed": 999,
+  "leafFence": true,
+  "leafBoundaryWitness": [
+    "P121_LEAF_BOUNDARY_DEFER n=1 source=74,43,-16 target=73,44,-17 id=minecraft:azalea_leaves"
+  ],
+  "asciiShadows": [],
+  "coldGenerationErrors": [],
+  "expressionOrigins": [
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@5e1fc2aa source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=1ae7a23b1309594ef1bcd7c61168c5a12455ce04c80cc7344e2b0bc38e23407c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.ExpressionIMPL_1 loader=com.dfsek.paralithic.util.DynamicClassLoader@2e446168 source=null resourceSha=no-resource",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.ExpressionBuilder loader=org.powernukkitx.plugin.PluginClassLoader@270b6b5e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.ExpressionBuilder loader=org.powernukkitx.plugin.PluginClassLoader@270b6b5e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.parser.Parser loader=org.powernukkitx.plugin.PluginClassLoader@270b6b5e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=e640594421e897f2fc6bfc911fc24e19494e9c397bfd1eb66872922844e80361",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.parser.Parser loader=org.powernukkitx.plugin.PluginClassLoader@270b6b5e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=e640594421e897f2fc6bfc911fc24e19494e9c397bfd1eb66872922844e80361",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.PnxArgumentMarker loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@5e1fc2aa source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar resourceSha=c572a214a07f93198a374e115bbe3f68aa7b8ce7a7a232bdb8e1c3b726271c69",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.paralithic.eval.PnxArgumentMarker reason=java.lang.ClassNotFoundException",
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@5e1fc2aa source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=35db4722e0a8714f6ebd2308ce5079e849a853987a817d1958ff220d02075a47",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction reason=java.lang.ClassNotFoundException",
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@5e1fc2aa source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=3133be1caf0af58deb17b1d34840c746f833240c4d97a97c749dd6f5c8e974c2",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer reason=java.lang.ClassNotFoundException",
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratch loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@4adc663e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=1ae7a23b1309594ef1bcd7c61168c5a12455ce04c80cc7344e2b0bc38e23407c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.ExpressionIMPL_1 loader=com.dfsek.paralithic.util.DynamicClassLoader@35d43d72 source=null resourceSha=no-resource",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.ExpressionBuilder loader=org.powernukkitx.plugin.PluginClassLoader@65c86db8 source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.ExpressionBuilder loader=org.powernukkitx.plugin.PluginClassLoader@65c86db8 source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.parser.Parser loader=org.powernukkitx.plugin.PluginClassLoader@65c86db8 source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=e640594421e897f2fc6bfc911fc24e19494e9c397bfd1eb66872922844e80361",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.parser.Parser loader=org.powernukkitx.plugin.PluginClassLoader@65c86db8 source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra-1.0.0.jar resourceSha=e640594421e897f2fc6bfc911fc24e19494e9c397bfd1eb66872922844e80361",
+    "P121_EXPR_ORIGIN class=com.dfsek.paralithic.eval.PnxArgumentMarker loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@4adc663e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar resourceSha=c572a214a07f93198a374e115bbe3f68aa7b8ce7a7a232bdb8e1c3b726271c69",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.paralithic.eval.PnxArgumentMarker reason=java.lang.ClassNotFoundException",
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@4adc663e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=35db4722e0a8714f6ebd2308ce5079e849a853987a817d1958ff220d02075a47",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction reason=java.lang.ClassNotFoundException",
+    "P121_EXPR_ORIGIN class=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer loader=com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader@4adc663e source=file:/home/runner/work/PNXRTP/PNXRTP/network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar resourceSha=3133be1caf0af58deb17b1d34840c746f833240c4d97a97c749dd6f5c8e974c2",
+    "P121_EXPR_ORIGIN_LOOKUP class=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer reason=java.lang.ClassNotFoundException"
+  ],
+  "expressionMarkerClasses": [],
+  "expressionScratchClasses": [
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=2",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=3",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=4",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=5",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=6",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=7",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=8",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=64",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=128",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=192",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=256",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=320",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=384",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=448",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=512",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=576",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=640",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=704",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=768",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=832",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=896",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=960",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1024",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1088",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1152",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=2",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=3",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=4",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=5",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=6",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=7",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=8",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=64",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=128",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=192",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=256",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=320",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=384",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=448",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=512",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=576",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=640",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=704",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=768",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=832",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=896",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=960",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1024",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1088",
+    "P121_EXPR_SCRATCH_CLASS admitted=0 refused=1152"
+  ],
+  "expressionScratchShadows": [],
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
