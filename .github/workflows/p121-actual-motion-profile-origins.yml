@@ -1,0 +1,42 @@
+name: P121 read-only actual motion profile allocation origins and cold exception
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-actual-motion-profile-origins.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-portal-motion-profile-999-opposite
+          run-id: 53022086748
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Analyze original real JFR stacks and exact cold exception
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage569-profile-origins
+          find audit -name motion.jfr -o -name cold-server.log
+          for arm in on off; do
+            root="audit/pair-evidence/$arm"
+            test -s "$root/motion.jfr"
+            "$JAVA_HOME/bin/jfr" print --json --events jdk.ExecutionSample,jdk.NativeMethodSample,jdk.ObjectAllocationSample,jdk.ThreadPark,jdk.JavaMonitorEnter,jdk.GarbageCollection --stack-depth 64 "$root/motion.jfr" > "$root/actual-jfr.json"
+            python3 "$P/origins.py" "$root/actual-jfr.json" "$root/cold-server.log" "$arm" > "profile-$arm.json"
+            cat "profile-$arm.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-motion-profile-origins-actual
+          path: profile-*.json
