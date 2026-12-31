@@ -1,0 +1,15 @@
+{
+  "run": 52889145556,
+  "job": 163736613872,
+  "artifact": 18299145449,
+  "verdict": "PASS incremental native frame authority fixture",
+  "frames": 4544,
+  "epochs": 41,
+  "pages": 2,
+  "rootAndEmptyTailOpenMs": 0.166,
+  "selectedHistoricalReads": 7,
+  "haltedBoundaries": 6,
+  "previousBytesAndInodesPreserved": true,
+  "lazyCorruptionRefused": true,
+  "note": "Native encoded frames with separate fixture write authority only, not actual PlacementJournal rollover or machine power loss. Next COW metadata projection exact native snapshot proof."
+}
