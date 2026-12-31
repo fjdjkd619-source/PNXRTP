@@ -1,0 +1,54 @@
+name: P121 million native WAL records segmented scale batched reconcile and stopped reclamation
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-million-native-history.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compile exact packed runtime and deferred derived retirement candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          P=recovery-r16/candidates; S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal
+          R="$P/stage297-region-routing"; WAL="$P/stage298-sealed-regional-segments"; N="$P/stage325-native-shard-catalog"; M="$P/stage340-native-readonly-mount"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          python3 "$M/transform.py"
+          python3 "$P/stage344-native-writable-tail-fixture/transform.py"
+          python3 "$P/stage345-bound-stable-locator-tail/transform.py"
+          python3 "$P/stage353-native-composite-rollover/transform.py"
+          python3 "$P/stage354-native-inplace-rollover/transform.py"
+          Z="$P/stage364-packed-cow"
+          python3 "$P/stage359-runtime-direct/transform.py"
+          python3 "$P/stage368-retire-derived/transform.py" runtime
+          ASYNC="$P/stage373-deferred-retirement"; python3 "$ASYNC/transform.py"
+          cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/"
+          mkdir scale-classes
+          CP="ready/plugins/PNX-Terra-1.0.0.jar:ready/powernukkitx.jar"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$CP" -d scale-classes "$S/PlacementJournal.java" "$S/JournalShardedIndex.java" "$S/RecoveryPlacementBatch.java" "$S/RecoveryTargetBatch.java" "$S/JournalHeapBudget.java" "$ASYNC/JournalCommittedDiskUsage.java" "$R/RegionalEventRouting.java" "$WAL/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$P/stage328-durable-placement-locator/DurablePlacementLocator.java" "$P/stage368-retire-derived/IncrementalEpoch.java" "$Z/CowNativeIndex.java" "$P/stage386-selected-cow-retire/PackedCowObjects.java" "$P/stage387-batched-stable-delta/CompositeEpoch.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java" "$P/stage393-million-native-history/NativeScaleWitness.java" "$P/stage386-selected-cow-retire/SelectedCowRetirement.java"
+      - name: Phased native 1.14m records, exact cold reopen and stopped selected retirement
+        run: python3 -u recovery-r16/candidates/stage393-million-native-history/run.py
+      - name: Preserve only timing and exact validation logs, not fixture world
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-million-native-history-evidence
+          path: |
+            scale-result.json
+            scale-phase-*.log
+            scale-gc-*.log
+          if-no-files-found: warn
