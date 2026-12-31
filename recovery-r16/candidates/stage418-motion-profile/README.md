@@ -1,0 +1,2 @@
+# Stage418 observational JVM profile
+Fresh exact Stage417 raw digest/route candidate on 3 CPU affinity, same actual dual 24s+24s motion and cold checks; record fresh JVM profile only (no server code change). Separate join vs motion, CPU leaf/inclusive/application stacks, allocation sample estimated weights and monitor/park/file duration sums. Sampling is diagnostic, not performance proof; no production or Nexuz.
