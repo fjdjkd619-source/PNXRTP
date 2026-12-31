@@ -1,0 +1,25 @@
+{
+  "run": 52871472713,
+  "shadow": {
+    "job": 163677719095,
+    "functional": true,
+    "terrainAndBiomeShadow": true,
+    "totalToSpawn": 333.78,
+    "slowRate": 0.25,
+    "fastRate": 0.125,
+    "slowDistance": 96.26,
+    "fastDistance": 0,
+    "minTps": 17.42
+  },
+  "timed": {
+    "job": 163677718626,
+    "functional": true,
+    "totalToSpawn": 334.16,
+    "slowRate": 0.375,
+    "fastRate": 0,
+    "slowDistance": 96.26,
+    "fastDistance": 0,
+    "minTps": 17.34
+  },
+  "conclusion": "All-layer, height, biome ID and snow-state shadow PASS; no meaningful performance improvement, not promoted."
+}
