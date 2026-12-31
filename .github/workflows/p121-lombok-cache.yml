@@ -1,0 +1,39 @@
+name: P121 exact official Lombok dependency cache
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-lombok-cache.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verified-dependency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: ~/.cache/pnx-deps/lombok-1.18.42.jar
+          key: pnx-lombok-1.18.42-official-v1
+      - name: Official Maven Central exact version only
+        shell: bash
+        run: |
+          set -euo pipefail
+          path="$HOME/.cache/pnx-deps/lombok-1.18.42.jar"
+          mkdir -p "$(dirname "$path")"
+          if ! test -s "$path"; then
+            curl -fsSL --retry 6 --retry-max-time 210 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o "$path"
+          fi
+          python3 - "$path" <<'PY'
+          import hashlib,sys,zipfile
+          p=sys.argv[1]
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None and 'lombok/launch/Main.class' in z.namelist()
+          print('P121_OFFICIAL_LOMBOK_SHA256='+hashlib.sha256(open(p,'rb').read()).hexdigest())
+          PY
+      - uses: actions/cache/save@v4
+        if: steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cache/pnx-deps/lombok-1.18.42.jar
+          key: pnx-lombok-1.18.42-official-v1
