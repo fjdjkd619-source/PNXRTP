@@ -1,0 +1,37 @@
+name: P121 exact biome extrusion and column hot-path inventory
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-biome-extrusion-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact packaged Terra extrusion classes and hashes
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile,hashlib
+          targets=['BaseBiomeColumn','BiomeExtrusionProvider','ReplaceExtrusion','BiomeProvider','NoiseChunkGenerator3D','BiomeColumn']
+          for p in Path('ready').rglob('*.jar'):
+              with zipfile.ZipFile(p) as z:
+                  for name in z.namelist():
+                      if name.endswith('.class') and name.rsplit('/',1)[-1][:-6] in targets:
+                          print(p,name,hashlib.sha256(z.read(name)).hexdigest())
+          PYCODE
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          CP="ready/plugins/PNX-Terra-1.0.0.jar:ready/powernukkitx.jar:$A"
+          for c in com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion; do
+            javap -c -p -classpath "$CP" "$c"
+          done
