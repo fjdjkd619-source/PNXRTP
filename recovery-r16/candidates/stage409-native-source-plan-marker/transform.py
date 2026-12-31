@@ -38,6 +38,10 @@ s=s.replace(a,'''    private void requireDetachedAnchorFixture()throws java.io.I
             if(!published)try{runtime.journal().abortFreshSourcePlanFixture(token);}catch(Exception cleanup){log.warn("Fixture source cleanup",cleanup);}
         }
     }
+    public void fixtureSealPlannedSources()throws Exception{
+        requireDetachedAnchorFixture();if(!"plan".equals(System.getProperty("pnxterra.fixture.planPhase")))throw new IllegalStateException("seal fixture phase");
+        getJournalRuntime(level).journal().fixtureSealPlannedSources();
+    }
     public String fixtureLoadDetachedPlan(int x,int z)throws Exception{
         requireDetachedAnchorFixture();var runtime=getJournalRuntime(level);var anchor=new ChunkPos(x,z);
         var marker=runtime.journal().sourcePlanFixture(runtime.worldKey(),anchor);
@@ -102,4 +106,16 @@ s=q.read_text()
 for a,b in [("    static final class FreshSourcePlan {","    public static final class FreshSourcePlan {"),("    JournalEvent.AnchorPlanReady sourcePlanFixture(","    public JournalEvent.AnchorPlanReady sourcePlanFixture("),("    FreshSourcePlan beginFreshSourcePlanFixture(","    public FreshSourcePlan beginFreshSourcePlanFixture("),("    void abortFreshSourcePlanFixture(","    public void abortFreshSourcePlanFixture("),("    JournalEvent.AnchorPlanReady finishFreshSourcePlanFixture(","    public JournalEvent.AnchorPlanReady finishFreshSourcePlanFixture(")]:
     assert s.count(a)==1
     s=s.replace(a,b)
+q.write_text(s)
+
+s=q.read_text()
+a="    void rolloverCompositeInPlaceForFixture()throws IOException{"
+assert s.count(a)==1
+s=s.replace(a,'''    public void fixtureSealPlannedSources()throws IOException{
+        requireSourcePlanFixture();if(!"plan".equals(System.getProperty("pnxterra.fixture.planPhase")))throw new IOException("incorrect source plan phase");
+        lock.lock();try{ensureOpen();if(!freshSourcePlans.isEmpty())throw new IOException("cannot force fixture seal during active source plan");}finally{lock.unlock();}
+        // Acquire maintenance before the journal lock, as in ordinary rollover.
+        rolloverCompositeInPlaceForFixture();
+    }
+'''+a)
 q.write_text(s)

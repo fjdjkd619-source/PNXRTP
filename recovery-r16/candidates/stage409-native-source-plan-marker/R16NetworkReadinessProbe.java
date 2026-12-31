@@ -21,7 +21,7 @@ public final class R16NetworkReadinessProbe extends PluginBase{
    try{
     String plan=(String)generator.getClass().getMethod(phase.equals("plan")?"fixtureDetachedAnchorTranscript":"fixtureLoadDetachedPlan",int.class,int.class).invoke(generator,x,z);
     System.out.printf(Locale.ROOT,(phase.equals("plan")?"P121_ANCHOR_PLAN":"P121_RESUMED_PLAN")+" x=%d z=%d ms=%.3f %s%n",x,z,(System.nanoTime()-begin)/1e6,plan);
-    if(phase.equals("plan")){index++;next();}else materialize(x,z,begin);
+    if(phase.equals("plan")){index++;if(index==3)generator.getClass().getMethod("fixtureSealPlannedSources").invoke(generator);next();}else materialize(x,z,begin);
    }catch(Throwable e){fail(e);}
   });else materialize(x,z,begin);
  }

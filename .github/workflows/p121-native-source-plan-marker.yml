@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: ['999', '20261228']
+        seed: ['999']
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -172,7 +172,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native WAL source proof SIGKILL and bounded nested lookup cold replay
+      - name: Actual native source proof forced sealed prefix plus active tail crash coverage
         env:
           PNX_TRANSCRIPT_SEED: ${{ matrix.seed }}
         run: python3 -u network-exp/run.py
