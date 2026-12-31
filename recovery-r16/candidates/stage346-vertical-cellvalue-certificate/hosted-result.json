@@ -1,0 +1,162 @@
+{
+  "run": 52888791845,
+  "verdict": "all functional, exact native shadow PASS and real cap witness; one rolling rate PASS, strict RED all",
+  "unit": {
+    "checks": 1108800,
+    "certificateHits": 380638,
+    "builds": 30242,
+    "coherentRatioRange": [
+      1.85,
+      2.08
+    ],
+    "randomRatioRange": [
+      0.996,
+      1.005
+    ],
+    "note": "native bit parity and exact checksum; isolated CellValue only, not whole generator speed"
+  },
+  "jobs": [
+    {
+      "job": 163735454451,
+      "artifact": 18298603880,
+      "cert": false,
+      "cap": 16,
+      "travel": false,
+      "rate": [
+        1.208,
+        0.792
+      ],
+      "forward": [
+        122.659,
+        85.593
+      ],
+      "near": [
+        5,
+        1
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        6.896,
+        6.374
+      ]
+    },
+    {
+      "job": 163735454200,
+      "artifact": 18298971837,
+      "cert": true,
+      "cap": 16,
+      "travel": false,
+      "rate": [
+        2,
+        0.833
+      ],
+      "forward": [
+        122.125,
+        100.259
+      ],
+      "near": [
+        8,
+        1
+      ],
+      "rolling": [
+        4,
+        0
+      ],
+      "gap": [
+        2.926,
+        12.094
+      ]
+    },
+    {
+      "job": 163735454461,
+      "artifact": 18298454979,
+      "cert": true,
+      "cap": 8,
+      "travel": false,
+      "rate": [
+        0.583,
+        0.208
+      ],
+      "forward": [
+        113.326,
+        15.199
+      ],
+      "near": [
+        3,
+        1
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        8.502,
+        21.144
+      ],
+      "shutdownDuplicate": true
+    },
+    {
+      "job": 163735454509,
+      "artifact": 18298563832,
+      "cert": true,
+      "cap": 16,
+      "travel": false,
+      "shadow": true,
+      "rate": [
+        0.583,
+        0.333
+      ],
+      "forward": [
+        96.26,
+        63.996
+      ],
+      "near": [
+        3,
+        2
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        12.678,
+        15.86
+      ]
+    },
+    {
+      "job": 163735454561,
+      "artifact": 18298817630,
+      "cert": true,
+      "cap": 16,
+      "travel": true,
+      "rate": [
+        2.083,
+        2.042
+      ],
+      "forward": [
+        122.658,
+        149.323
+      ],
+      "near": [
+        9,
+        1
+      ],
+      "rolling": [
+        7,
+        6
+      ],
+      "gap": [
+        2.611,
+        4.213
+      ],
+      "rollingRateGate": true,
+      "minTickTps": 16.66,
+      "motionP95TickIntervalMs": 1071.09,
+      "shutdownDuplicate": true
+    }
+  ],
+  "note": "First sustained rolling6s 1+ both phases, but actual fast<170, near coverage and tick gate RED. Shutdown direct persist consumed queued target before scheduled callback; observed exact durable target persisted then duplicate missing-prepared error. Stage349 tests ownership arbitration and near admission."
+}

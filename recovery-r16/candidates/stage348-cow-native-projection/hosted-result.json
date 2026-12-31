@@ -1,0 +1,18 @@
+{
+  "run": 52889476811,
+  "job": 163737711485,
+  "artifact": 18298424571,
+  "verdict": "PASS actual native unbound derived shard COW merge exact full reference parity",
+  "initialShards": 2164,
+  "initialBytes": 837186,
+  "mergedShards": 4365,
+  "mergedBytes": 2091583,
+  "nextDirtyShards": 7,
+  "nextDirtyPages": 7,
+  "reusedPages": 249,
+  "finalShards": 4366,
+  "finalBytes": 2091981,
+  "oldRootsExact": true,
+  "identityConflictRefused": true,
+  "note": "After actual native append, only 7/256 pages changed, same independent full native oracle bytes for every shard. Raw unbound fixture only; combine with bound stable placement locator and epoch transaction before production."
+}
