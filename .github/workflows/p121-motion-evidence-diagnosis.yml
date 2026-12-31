@@ -1,0 +1,77 @@
+name: P121 diagnose native shadow failure and actual motion workload timing
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-motion-evidence-diagnosis.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 52880990474
+          name: p121-native-terrain-singleflight-shadow
+          path: shadow329
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 52879380643
+          name: p121-cellvalue-memo
+          path: motion322
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 52880498027
+          name: p121-cellvalue-sparse-strict-memo
+          path: motion327
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 52881734635
+          name: p121-directional-closure-focus-memo
+          path: motion333
+      - name: Exact bounded event and error evidence
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,json,collections
+          clean=lambda s:re.sub(r'\x1b\[[0-9;]*m','',s)
+          for directory in ['shadow329','motion322','motion327','motion333']:
+              p=next(pathlib.Path(directory).rglob('server.log'))
+              lines=[clean(x) for x in p.read_text(errors='replace').splitlines()]
+              print('===',directory,'lines',len(lines),'===')
+              if directory=='shadow329':
+                  hits=[i for i,x in enumerate(lines) if re.search(r'\bERROR\b|Exception|mismatch|REFUSED|failure|неудач',x,re.I)]
+                  for i in hits[:12]:
+                      print('\n'.join(lines[max(0,i-3):i+10]))
+                  continue
+              ts=None;start=None;bins=collections.defaultdict(collections.Counter);lastpos=0
+              for x in lines:
+                  m=re.match(r'(\d\d):(\d\d):(\d\d)',x)
+                  if m:ts=int(m[1])*3600+int(m[2])*60+int(m[3])
+                  if ts is None:continue
+                  pos=re.search(r'R16_MOTION_POS x=([-0-9.]+)',x)
+                  if pos and float(pos[1])>1 and start is None:start=ts
+                  if start is None:continue
+                  b=bins[(ts-start)//5]
+                  if 'Anchor population durably completed' in x:b['anchors']+=1
+                  if 'Cross-chunk target persisted' in x:b['persisted']+=1
+                  if 'Cross-chunk apply ready' in x:b['applyReady']+=1
+                  if 'Terra terrain chunk count' in x:b['terrainLogged']+=1
+                  if pos:b['lastPos']=round(float(pos[1]),2)
+                  if 'R16_NETWORK_READINESS center=' in x:
+                      for key in ['complete','available','ready','sentSet','sent','inFlight']:
+                          a=re.search(r'\b'+key+r'=(\d+)',x)
+                          if a:b[key]=int(a[1])
+              for b,counts in sorted(bins.items())[:18]:print('motion seconds',b*5,dict(counts))
+              for metric in ['P121_RLE_DETACHED_BUILDS','P121_RLE_HITS','P121_RLE_REPLAYS','P121_CELLVALUE_CALLS','P121_SPARSE_SAMPLE_HITS','P121_DIRECTIONAL_CLOSURE_FOCUS']:
+                  h=[x for x in lines if metric in x]
+                  if h:print('last',h[-1])
+              f=next(pathlib.Path(directory).rglob('jfr-hotspots.txt'),None)
+              if f:print(f.read_text()[:11000])
+          PY
