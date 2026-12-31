@@ -1,4 +1,4 @@
-name: P121 staged publisher target window with bundled ASM
+name: P121 legal native anchor publisher window and tick protection
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -155,7 +155,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p121-publisher-window-${{ matrix.window }}
+          name: p121-publisher-window-legal-${{ matrix.window }}
           retention-days: 7
           path: |
             build-candidate/production-candidate.sha256

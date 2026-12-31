@@ -4,10 +4,15 @@ import org.powernukkitx.level.generator.ChunkGenerationState;
 public class WindowContracts {
     static void must(boolean x){if(!x)throw new AssertionError("window contract");}
     public static void main(String[] args){
-        int full=ChunkGenerationState.COMPLETE.getNativeId(),terrain=ChunkGenerationState.NEEDS_STRUCTURE_PP.getNativeId();
+        int full=ChunkGenerationState.COMPLETE.getNativeId(),terrain=ChunkGenerationState.NEEDS_POPULATION.getNativeId();
         var sent=new LongOpenHashSet();var flight=new LongOpenHashSet();var loading=new Long2ObjectOpenHashMap<Object>();
-        long a=Level.chunkHash(5,0),near=Level.chunkHash(2,2),signed=Level.chunkHash(Integer.MIN_VALUE,0);
+        long tickOnly=Level.chunkHash(4,4),a=Level.chunkHash(5,0),near=Level.chunkHash(2,2),signed=Level.chunkHash(Integer.MIN_VALUE,0);
         must(ScopedPublisherWindow.ceiling(full,a,0,0,6,4,sent,flight,loading)==terrain);
+        must(ScopedPublisherWindow.ceiling(full,tickOnly,0,0,6,4,sent,flight,loading)==full);
+        // Compare with the actual released core's native anchor and projection policies.
+        must(PlayerChunkManager.scopedViewCeiling(10,10,4,6)==terrain);
+        must(PlayerChunkManager.scopedViewCeiling(7,0,4,6)==ChunkGenerationState.NEEDS_LIGHTING.getNativeId());
+        must(PlayerChunkManager.scopedViewCeiling(6,6,4,6)==full);
         must(ScopedPublisherWindow.ceiling(full,near,0,0,6,4,sent,flight,loading)==full);
         must(ScopedPublisherWindow.ceiling(full,a,0,0,4,6,sent,flight,loading)==full);
         must(ScopedPublisherWindow.ceiling(terrain,a,0,0,6,4,sent,flight,loading)==terrain);
