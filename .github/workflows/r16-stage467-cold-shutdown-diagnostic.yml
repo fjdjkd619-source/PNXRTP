@@ -1,0 +1,42 @@
+name: R16 Stage467 cold shutdown diagnostic
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/r16-stage467-cold-shutdown-diagnostic.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - run: 52962300053
+            artifact: p121-safe-initial-cohort-20261228
+          - run: 52962552006
+            artifact: p121-ordinary-near-priority-20261228
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: evidence
+      - name: Read exact cold stack traces
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          paths=list(Path('evidence').rglob('cold-server.log'))
+          assert paths, 'missing cold logs'
+          for path in sorted(paths):
+              s=re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', path.read_text(errors='replace')).splitlines()
+              error=[i for i,l in enumerate(s) if re.search(r'ERROR|Exception while unloading/saving|Caused by:|P121_ROLL_HEAP_(TRIM|SPILL|DEFER)',l)]
+              chosen=set()
+              for i in error:
+                  chosen.update(range(max(0,i-4),min(len(s),i+35)))
+              print('DIAG_FILE',path,'lines',len(s),'matches',len(error))
+              for i in sorted(chosen): print(f'{i+1}: {s[i]}')
+          PY
