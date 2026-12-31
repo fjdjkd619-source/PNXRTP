@@ -1,4 +1,4 @@
-name: P121 initial actual pending spawn cohort priority without prewarm (signed key fix)
+name: P121 initial actual pending spawn cohort priority (cached exact retry)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -12,7 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', lane: 'true', readback: 'one', multi: 'true', dual: 'false', cohort: 'false'}
           - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', lane: 'true', readback: 'one', multi: 'true', dual: 'false', cohort: 'true'}
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -99,6 +98,11 @@ jobs:
               for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
           PYCODE
           sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
+      - name: Restore exact official dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/pnx-deps/lombok-1.18.42.jar
+          key: pnx-lombok-1.18.42-official-v1
       - name: Prepare disposable loopback-only self-signed fixture
         shell: bash
         run: |
@@ -111,7 +115,10 @@ jobs:
           cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java network-exp/auth-src/src/main/java/org/powernukkitx/network/process/handler/
           git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > network-exp/auth.patch
           (cd network-exp/auth-src && patch -p1 < ../auth.patch)
-          curl -fsSL --retry 6 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o network-exp/lombok.jar
+          dep="$HOME/.cache/pnx-deps/lombok-1.18.42.jar"
+          if test -s "$dep"; then cp "$dep" network-exp/lombok.jar
+          else curl -fsSL --retry 6 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o network-exp/lombok.jar; fi
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  network-exp/lombok.jar' | sha256sum -c
           javac --release 25 -cp "build-candidate/production-candidate-core.jar:network-exp/lombok.jar" -processorpath network-exp/lombok.jar -implicit:none -sourcepath '' -d network-exp/auth-classes $(find network-exp/auth-src -name '*.java')
           python3 - <<'PY'
           from pathlib import Path
