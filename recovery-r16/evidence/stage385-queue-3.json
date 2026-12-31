@@ -1,0 +1,94 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 14.011,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 82.093,
+      "clientExit": 0,
+      "receivedCoords": 102,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.958,
+          "actualForwardBlocks": 124.525,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 6,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 0
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 83.727,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 171
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=208.252 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=90 after=102 seconds=24.000 x=292.513 z=0.000 corrections=171 endNanos=221405109695",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 102"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 18.28,
+  "p95TickIntervalMs": 1000.15,
+  "generationErrors": [
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=3, z=-4] cells=585",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=3, z=-4] cells=585",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=3, z=-4] cells=585"
+  ],
+  "functionalPass": false,
+  "strictMotionGate": false,
+  "queueRequested": 3,
+  "queueWitness": [
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "cohortMode": "true",
+  "cohortWitness": 192,
+  "cohortMaxRoots": 47,
+  "directJoin20s": false
+}

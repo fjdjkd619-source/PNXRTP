@@ -1,0 +1,159 @@
+{
+  "scope": "native synthetic journal records only; stopped derived object retirement fixture, no user data or Nexuz",
+  "rows": [
+    {
+      "before": 0,
+      "after": 256,
+      "exit": 0,
+      "wallSeconds": 11.698,
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "17.594"
+        ]
+      ],
+      "phase": [
+        [
+          "256",
+          "8192",
+          "8960",
+          "7896.285"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 1,
+      "diskBytes": 5505942,
+      "leftovers": []
+    },
+    {
+      "before": 256,
+      "after": 1024,
+      "exit": 0,
+      "wallSeconds": 37.352,
+      "opens": [
+        [
+          "1",
+          "8960",
+          "8960",
+          "40.688"
+        ]
+      ],
+      "phase": [
+        [
+          "1024",
+          "32768",
+          "35840",
+          "30498.667"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 2,
+      "diskBytes": 23013959,
+      "leftovers": []
+    },
+    {
+      "before": 1024,
+      "after": 4096,
+      "exit": 0,
+      "wallSeconds": 115.259,
+      "opens": [
+        [
+          "2",
+          "35840",
+          "35840",
+          "43.342"
+        ]
+      ],
+      "phase": [
+        [
+          "4096",
+          "131072",
+          "143360",
+          "108082.313"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 5,
+      "diskBytes": 151374195,
+      "leftovers": []
+    }
+  ],
+  "gc": {
+    "diskBefore": 151374195,
+    "diskAfter": 118035371,
+    "savedBytes": 33338824,
+    "crash": {
+      "exit": 97,
+      "expected": 97,
+      "seconds": 0.867,
+      "plan": [
+        [
+          "5",
+          "19091",
+          "43293400",
+          "6",
+          "33338824",
+          "691.876"
+        ]
+      ],
+      "retired": [],
+      "forcedCrash": true,
+      "nativeCold": false
+    },
+    "coldAfterCrash": {
+      "exit": 0,
+      "expected": 0,
+      "seconds": 1.719,
+      "plan": [],
+      "retired": [],
+      "forcedCrash": false,
+      "nativeCold": true
+    },
+    "sweep": {
+      "exit": 0,
+      "expected": 0,
+      "seconds": 0.768,
+      "plan": [
+        [
+          "5",
+          "19091",
+          "43293400",
+          "5",
+          "33338055",
+          "589.087"
+        ]
+      ],
+      "retired": [
+        [
+          "5",
+          "33338055"
+        ]
+      ],
+      "forcedCrash": false,
+      "nativeCold": false
+    },
+    "coldAfterSweep": {
+      "exit": 0,
+      "expected": 0,
+      "seconds": 1.669,
+      "plan": [],
+      "retired": [],
+      "forcedCrash": false,
+      "nativeCold": true
+    },
+    "unchangedAfterCrash": true,
+    "unchangedAfterMid": true,
+    "unchangedFinal": true,
+    "pass": true
+  },
+  "error": null,
+  "pass": true
+}
