@@ -391,3 +391,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Flag-off uses original Lease directly, no wrapper or retained optional reservation.
+
+# Verify exact typed admission chain and unrelated suppressed close failure.

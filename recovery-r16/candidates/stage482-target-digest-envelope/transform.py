@@ -30,6 +30,13 @@ s=once(s,'''    static LookupEnvelope openSelectedLookupEnvelope()throws IOExcep
             TARGET_SCOPE.remove();closed=true;envelope.close();
         }
     }
+    static boolean canRetryTargetDigestPressure(Throwable failure){return pureAdmissionPressure(failure,0);}
+    private static boolean pureAdmissionPressure(Throwable failure,int depth){
+        if(depth>8||!(failure instanceof HeapAdmissionDeniedException))return false;
+        if(failure.getCause()!=null&&!pureAdmissionPressure(failure.getCause(),depth+1))return false;
+        for(Throwable previous:failure.getSuppressed())if(!pureAdmissionPressure(previous,depth+1))return false;
+        return true;
+    }
     static void targetDigestRetry(){
         long n=TARGET_RETRIES.incrementAndGet();if(n<=8||(n&127)==0)System.out.printf("P121_TARGET_DIGEST_RETRY n=%d%n",n);
     }
@@ -75,7 +82,7 @@ b='''        String digest;
                 // The attempted operation computes a digest only, no WAL/index
                 // writes or native save. Retry exact ordinary admissions after
                 // full optional scope release; never hide any other error.
-                if(poisoned||denied.getSuppressed().length!=0)throw denied;
+                if(poisoned||!JournalHeapBudget.canRetryTargetDigestPressure(denied))throw denied;
                 JournalHeapBudget.targetDigestRetry();digest=computeRawTargetDigest(target);
             }
         }'''

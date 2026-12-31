@@ -34,6 +34,18 @@ final class TargetDigestEnvelopeContracts{
    try{JournalHeapBudget.openTargetDigestScope();throw new AssertionError("nested");}catch(IllegalStateException expected){}
   }
   must(JournalHeapBudget.reservedBytesForTest()==before,"no nested lease retained");
-  System.out.println("P121_TARGET_DIGEST_CONTRACTS children=128 phases=384 overlapRejected=true largeFallback=true allReturned=true");
+  // reserveWithSamples normally attaches its first exact typed admission
+  // observation as suppressed; this must not mask a safe read-only retry
+  // after complete scope release. A leaked-phase/other I/O failure must fail.
+  try(var scope=JournalHeapBudget.openTargetDigestScope()){
+   try(var impossible=JournalHeapBudget.reserveWithSamples(1,()->0L,()->{})){throw new AssertionError("impossible admission");}
+  }catch(JournalHeapBudget.HeapAdmissionDeniedException denied){
+   must(denied.getSuppressed().length>0&&JournalHeapBudget.canRetryTargetDigestPressure(denied),"ordinary typed denial chain");
+   must(JournalHeapBudget.reservedBytesForTest()==before,"scope released before exact retry");
+   try(var retry=JournalHeapBudget.reserve(1)){must(JournalHeapBudget.reservedBytesForTest()==before+1,"exact fallback admission");}
+   denied.addSuppressed(new IllegalStateException("non-admission close failure"));
+   must(!JournalHeapBudget.canRetryTargetDigestPressure(denied),"never hide unrelated suppressed close failure");
+  }
+  System.out.println("P121_TARGET_DIGEST_CONTRACTS children=128 phases=384 overlapRejected=true largeFallback=true allReturned=true typedChain=true");
  }
 }
