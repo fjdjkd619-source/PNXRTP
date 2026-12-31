@@ -22,7 +22,7 @@ final class TargetBlockSliceContracts{
    req(TargetBlockSlice.select(raw,new ChunkPos(999999,999999))==null);
    remote+=selected.totalWrites()-selected.localWrites();cases++;
    if(i%100==0){
-    var complex=new PlacementRecord(key,writes,List.of(new BlockEntityIntent(target.x()*16,64,target.z()*16,"fixture",new byte[]{1})));
+    var complex=new PlacementRecord(key,writes,List.of(new BlockEntityIntent(target.x()*16,64,target.z()*16,"fixture",new byte[]{1})),List.of());
     req(TargetBlockSlice.select(PlacementJournal.encodeCurrentEvent(new JournalEvent.PlacementCommitted(i+1,complex)),target)==null);
     byte[] bad=raw.clone();int off=PlacementJournal.currentPlacementHeader(bad).writesOffset();
     bad[off+4+12]=2;try{TargetBlockSlice.select(bad,target);throw new AssertionError("layer");}catch(IOException expected){}
