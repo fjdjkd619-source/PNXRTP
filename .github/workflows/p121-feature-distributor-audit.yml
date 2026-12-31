@@ -1,0 +1,99 @@
+name: P121 inspect exact feature distributors and actual motion deficit
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-feature-distributor-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Read exact frozen Terra feature and distributor bytecode
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,subprocess
+          dirs=[Path('ready/plugins/PNX-Terra-1.0.0.jar'),*Path('ready/plugins/PNX-Terra/addons').rglob('*.jar')]
+          names={}
+          for p in dirs:
+            with zipfile.ZipFile(p) as z:
+              for n in z.namelist():
+                if not n.endswith('.class') or '$' in n: continue
+                if n=='com/dfsek/terra/api/structure/feature/Distributor.class' or n=='com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.class' or n=='com/dfsek/terra/addons/feature/ConfiguredFeature.class' or '/distributor/distributors/' in n:
+                  names[n]=(p,hashlib.sha256(z.read(n)).hexdigest())
+          assert any('FeatureGenerationStage' in n for n in names) and any('PaddedGridDistributor' in n for n in names),list(names)
+          with open('exact-proof.txt','w') as f:
+            for n,(p,h) in sorted(names.items()):
+              f.write(f'P121_DISTRIBUTOR_REFERENCE {p.name} {n} {h}\n')
+              f.write(subprocess.run(['javap','-p','-s','-c','-classpath',str(p),n[:-6].replace('/','.')],check=True,stdout=subprocess.PIPE,text=True).stdout)
+          print(Path('exact-proof.txt').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-exact-distributor-bytecode
+          path: exact-proof.txt
+  actual:
+    strategy:
+      matrix:
+        seed: ['999','20261228']
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-live-missing-source-priority-${{ matrix.seed }}-opposite
+          run-id: 52996630112
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Count every actual six-second movement window and report source inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,re
+          from bisect import bisect_left
+          root=Path('previous')
+          output={}
+          for mode in ('off','on'):
+            p=root/'pair-evidence'/mode
+            assert p.is_dir(),list(root.rglob('result.json'))
+            out={}
+            log=(p/'server.log').read_text(errors='replace')
+            out['distributorInventory']=[l for l in log.splitlines() if 'SPARSE_NONGRID ' in l or 'SPARSE_INVENTORY ' in l]
+            assert out['distributorInventory'], 'frozen sparse source inventory missing'
+            out['sourceCounts']=[l for l in log.splitlines() if 'SPARSE_' in l and ('count=' in l or 'target=' in l)][:24]
+            out['players']={}
+            for name in ('R16FixtureA','R16FixtureB'):
+              c=(p/(name+'.log')).read_text(errors='replace')
+              bounds={m:int(t) for m,t in re.findall(r'LOCAL_MOTION_PHASE_START mode=(\S+) [^\n]* startNanos=(\d+)',c)}
+              ends={m:int(t) for m,t in re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+) [^\n]* endNanos=(\d+)',c)}
+              arrivals=sorted(int(t) for t in re.findall(r'LOCAL_RECEIVED_COORD -?\d+ -?\d+ bytes=\d+ atNanos=(\d+)',c))
+              assert set(bounds)==set(ends)=={'slow-flight','fast-flight'}
+              phases={}
+              for m,a in bounds.items():
+                b=ends[m];size=6_000_000_000;step=1_000_000_000
+                starts=list(range(a,b-size+1,step))
+                if not starts or starts[-1]!=b-size:starts.append(b-size)
+                counts=[bisect_left(arrivals,t+size)-bisect_left(arrivals,t) for t in starts]
+                phases[m]={'counts':counts,'underOnePerSecond':sum(x<6 for x in counts),'zero':sum(x==0 for x in counts),'total':len(counts)}
+              out['players'][name]=phases
+            output[mode]=out
+          print('P121_ACTUAL_WINDOW_AND_SOURCE_INVENTORY',json.dumps(output,indent=2))
+          Path('actual-window-and-source-inventory.json').write_text(json.dumps(output,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-source-inventory-window-${{ matrix.seed }}
+          path: actual-window-and-source-inventory.json
