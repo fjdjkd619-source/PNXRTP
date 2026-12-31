@@ -1,0 +1,18 @@
+{
+  "run": 52889822531,
+  "job": 163738841568,
+  "artifact": 18298997441,
+  "verdict": "PASS exact receipt-bound native stable locations+live tail spool",
+  "frames": 3269,
+  "prefix": 1924,
+  "final": 3282,
+  "stableLocations": 1668,
+  "prefixActors": 17,
+  "exactTargets": 5,
+  "grouped": true,
+  "actorCollision": true,
+  "crash": true,
+  "noHistoricalSpoolPointer": true,
+  "exactNativeParity": true,
+  "note": "Native root admission preserved via separate prefix/oracle JVMs, one-anchor group and all virgin target anchors completed before settled ACK. No production migration or in-place history replacement."
+}
