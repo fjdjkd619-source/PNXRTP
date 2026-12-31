@@ -1,0 +1,37 @@
+{
+  "run": 52876607726,
+  "job": 163694859452,
+  "verdict": "PASS copied stopped WAL/lazy catalog prototype only",
+  "artifact": 18293527177,
+  "actual": {
+    "frames": 138520,
+    "placements": 137051,
+    "prefix": 135892,
+    "tail": 2628,
+    "tailBytes": 1048760,
+    "rootBytes": 956,
+    "rootOpenMs": 0.164,
+    "checkedRegions": 4,
+    "selectedSegmentOpens": 29,
+    "sourceSHA": "fa74b5c5cef990691b09ae690004456c23c62ab60f1d984e5832a32370294eab",
+    "rootSHA": "7444d3f1137713f95eb527ede29154091dbdf89b4fc0e96eaf4e61a9359595f1"
+  },
+  "synthetic": {
+    "prefixFrames": 16000,
+    "tailFrames": 4000,
+    "rootBytes": 17076,
+    "selectedSegments": 1,
+    "pages": 1,
+    "selectedFrames": 2,
+    "invalidInputsRefused": true
+  },
+  "native": {
+    "startup": 19.51,
+    "prewarm": 270.97,
+    "spawn": 15.51,
+    "total": 305.99,
+    "serverExit": 0,
+    "clientExit": 0
+  },
+  "boundary": "Root metadata open alone 0.164 ms, not native restart; historical authority unchanged. Live atomic snapshot publication, retirement, standard checkpoint rebuild compatibility and crash recovery not integrated."
+}
