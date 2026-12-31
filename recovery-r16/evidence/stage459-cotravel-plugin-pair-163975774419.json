@@ -1,0 +1,156 @@
+{
+  "off": {
+    "spawn": {
+      "R16FixtureA": 127.694,
+      "R16FixtureB": 127.694
+    },
+    "phases": {
+      "R16FixtureA": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.583,
+          "actualForwardBlocks": 79.195,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 61
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 430
+        }
+      ],
+      "R16FixtureB": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.583,
+          "actualForwardBlocks": 79.195,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 61
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.5,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 430
+        }
+      ]
+    },
+    "tps": 18.09,
+    "p95": 2502.87,
+    "strict": false,
+    "cold": {
+      "R16FixtureA": 59.597,
+      "R16FixtureB": 59.597
+    },
+    "pressure": [
+      "P121_ROLL_HEAP_TRIM old=67108864 new=18793612 retained=17745036"
+    ],
+    "travelStatus": [],
+    "requests": 0,
+    "completed": 0
+  },
+  "on": {
+    "spawn": {
+      "R16FixtureA": 126.059,
+      "R16FixtureB": 126.059
+    },
+    "phases": {
+      "R16FixtureA": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.792,
+          "actualForwardBlocks": 86.661,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 118
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.542,
+          "actualForwardBlocks": 62.93,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 362
+        }
+      ],
+      "R16FixtureB": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.792,
+          "actualForwardBlocks": 86.661,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 118
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.542,
+          "actualForwardBlocks": 62.93,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 362
+        }
+      ]
+    },
+    "tps": 17.68,
+    "p95": 2167,
+    "strict": false,
+    "cold": {
+      "R16FixtureA": 66.594,
+      "R16FixtureB": 66.594
+    },
+    "pressure": [
+      "P121_ROLL_HEAP_TRIM old=67108864 new=19114412 retained=18065836"
+    ],
+    "travelStatus": [
+      "\u001b[36m12:17:16\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Режим TRAVEL; максимум 2 собственных незавершённых запросов. Без движущихся игроков территория не расширяется.",
+      "\u001b[36m12:17:19\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:17:23\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=0, suspended=4",
+      "\u001b[36m12:17:27\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=2, suspended=7",
+      "\u001b[36m12:17:33\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=28, suspended=23",
+      "\u001b[36m12:17:37\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=36, suspended=28",
+      "\u001b[36m12:17:42\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=40, suspended=28",
+      "\u001b[36m12:17:48\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=44, suspended=36",
+      "\u001b[36m12:17:52\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:17:56\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:18:00\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:18:04\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:18:08\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=12 reason=приоритет игроков: очередь ядра=41, suspended=42",
+      "\u001b[36m12:18:12\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m12:18:16\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=true requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста"
+    ],
+    "requests": 0,
+    "completed": 0
+  }
+}
