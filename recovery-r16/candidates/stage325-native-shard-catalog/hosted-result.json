@@ -1,0 +1,15 @@
+{
+  "run": 52881144233,
+  "job": 163709893882,
+  "artifact": 18295258982,
+  "verdict": "PASS exact actual native copied derived shard catalog",
+  "walFrames": 139258,
+  "shardCount": 9925,
+  "shardBytes": 19540020,
+  "rootBytes": 17030,
+  "rootOpenMs": 3.387,
+  "offlineBuildMs": 3826.221,
+  "exactQueries": 48,
+  "sourceSha": "957542760ddf3321e8c8196e57038fee2b9a36a18db30a7890cb844081b90fcd",
+  "boundary": "No live authority; selected corruption/missing/wrong root refused; not actual server restart."
+}

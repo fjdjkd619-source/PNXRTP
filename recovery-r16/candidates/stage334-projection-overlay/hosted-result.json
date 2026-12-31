@@ -1,0 +1,12 @@
+{
+  "run": 52882023777,
+  "job": 163712817784,
+  "artifact": 18295587486,
+  "verdict": "PASS exact native target planner synthetic private overlay",
+  "basePlacements": 1000,
+  "attemptedTail": 700,
+  "exactMutationRows": 2000,
+  "targetChecks": 272,
+  "immutableBaseUntouched": true,
+  "poisonedRefused": true
+}
