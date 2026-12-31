@@ -1,0 +1,120 @@
+{
+  "off": {
+    "spawn": {
+      "R16FixtureA": 115.166,
+      "R16FixtureB": 115.166
+    },
+    "phases": {
+      "R16FixtureA": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.708,
+          "actualForwardBlocks": 91.727,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 119
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 35.198,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 418
+        }
+      ],
+      "R16FixtureB": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.542,
+          "actualForwardBlocks": 79.462,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 173
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.583,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 391
+        }
+      ]
+    },
+    "tps": 18.3,
+    "p95": 1327.16,
+    "strict": false
+  },
+  "on": {
+    "spawn": {
+      "R16FixtureA": 107.654,
+      "R16FixtureB": 107.654
+    },
+    "phases": {
+      "R16FixtureA": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.625,
+          "actualForwardBlocks": 95.727,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 117
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.333,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 377
+        }
+      ],
+      "R16FixtureB": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.917,
+          "actualForwardBlocks": 97.327,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 96
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.333,
+          "actualForwardBlocks": 42.397,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 385
+        }
+      ]
+    },
+    "tps": 16.33,
+    "p95": 1236.98,
+    "strict": false
+  }
+}
