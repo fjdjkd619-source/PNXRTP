@@ -19,10 +19,10 @@ s=once(s,"    static final class HeapAdmissionDeniedException extends IOExceptio
             catch(HeapAdmissionDeniedException denied){LOOKUP_FALLBACK_N.incrementAndGet();}
         }
         if(retained!=null){long n=LOOKUP_ENVELOPE_N.incrementAndGet();if(n<=8||(n&4095)==0)System.out.printf("P121_LOOKUP_ENVELOPE n=%d borrowed=%d fallback=%d%n",n,LOOKUP_BORROW_N.get(),LOOKUP_FALLBACK_N.get());}
-        return new LookupEnvelope(retained);
+        return retained==null?null:new LookupEnvelope(retained);
     }
     static LookupPhase lookupPhase(LookupEnvelope envelope,long bytes)throws IOException{
-        return envelope==null?new LookupPhase(null,reserve(bytes)):envelope.phase(bytes);
+        return envelope==null?reserve(bytes):envelope.phase(bytes);
     }
     static final class LookupEnvelope implements AutoCloseable{
         private final Thread owner=Thread.currentThread();
@@ -34,21 +34,23 @@ s=once(s,"    static final class HeapAdmissionDeniedException extends IOExceptio
             check();if(active)throw new IllegalStateException("selected lookup phases overlap");
             if(bytes<0L)throw new IOException("negative selected lookup phase");
             if(retained!=null&&bytes<=SELECTED_LOOKUP_ENVELOPE){
-                active=true;LOOKUP_BORROW_N.incrementAndGet();return new LookupPhase(this,null);
+                active=true;LOOKUP_BORROW_N.incrementAndGet();return new BorrowedLookupPhase(this,null);
             }
             // Large phase uses the exact existing global or recovery
             // reservation, after releasing optional retained scratch.
             if(retained!=null){retained.close();retained=null;LOOKUP_FALLBACK_N.incrementAndGet();}
-            Lease actual=reserve(bytes);active=true;return new LookupPhase(this,actual);
+            Lease actual=reserve(bytes);active=true;return new BorrowedLookupPhase(this,actual);
         }
         @Override public void close(){check();if(active)throw new IllegalStateException("selected lookup phase leaked");closed=true;if(retained!=null)retained.close();}
     }
-    static final class LookupPhase implements AutoCloseable{
+    interface LookupPhase extends AutoCloseable{ @Override void close(); }
+    static final class BorrowedLookupPhase implements LookupPhase{
         private final LookupEnvelope envelope;private final Lease actual;private boolean closed;
-        LookupPhase(LookupEnvelope envelope,Lease actual){this.envelope=envelope;this.actual=actual;}
+        BorrowedLookupPhase(LookupEnvelope envelope,Lease actual){this.envelope=envelope;this.actual=actual;}
         @Override public void close(){if(closed)return;if(envelope!=null)envelope.check();if(actual!=null)actual.close();closed=true;if(envelope!=null)envelope.active=false;}
     }
     static final class HeapAdmissionDeniedException extends IOException {''')
+s=once(s,"    static final class Lease implements AutoCloseable {","    static final class Lease implements LookupPhase {")
 p.write_text(s)
 p=Path("recovery-r16/candidates/stage364-packed-cow/CowNativeIndex.java");s=p.read_text()
 s=once(s,""" static byte[] getAdmitted(Path root,Open o,String family,String key)throws IOException{
