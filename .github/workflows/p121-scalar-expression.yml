@@ -245,7 +245,7 @@ jobs:
               for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
           PY
           cp recovery-r16/candidates/stage378-offline-identity/NativeTerraOfflineSpawnProbe.java network-exp/
-          cp recovery-r16/candidates/stage439-scalar-expression/run.py
+          cp recovery-r16/candidates/stage439-scalar-expression/run.py network-exp/run.py
           cp recovery-r16/candidates/stage384-combined-dual-inventory/R16NetworkReadinessProbe.java network-exp/
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
           javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
