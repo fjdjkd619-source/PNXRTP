@@ -62,10 +62,10 @@ s=once(s,'''   return selected;
  }''')
 p.write_text(s)
 p=Path("PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.java");s=p.read_text()
-s=once(s,'''    @Override public void close() throws IOException {
-        lock.lock();''','''    @Override public void close() throws IOException {
-        SelectedPackedScratch.clearIdle();
-        lock.lock();''')
+s=once(s,'''closeResources(()->{
+                if(closed||poisoned||!nativeResourcesOpen||channel.size()==0)return;''','''closeResources(()->{
+                SelectedPackedScratch.clearIdle();
+                if(closed||poisoned||!nativeResourcesOpen||channel.size()==0)return;''')
 s=once(s,'''            if(!ROLL_HEAP_RELIEF)throw pressure;
             boolean trimmed;''','''            if(!ROLL_HEAP_RELIEF)throw pressure;
             SelectedPackedScratch.clearIdle();

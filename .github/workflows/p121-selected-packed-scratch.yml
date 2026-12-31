@@ -501,3 +501,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Flag-off uses original Lease directly, no wrapper or retained optional reservation.
+
+# Clear idle scratch in exact derived native close callback, not original untransformed method.
