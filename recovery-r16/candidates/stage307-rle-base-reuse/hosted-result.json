@@ -1,0 +1,26 @@
+{
+  "run": 52869796057,
+  "shadow": {
+    "job": 163672075585,
+    "verifiedReplayAndHeights": true,
+    "cacheWitness": "512 entries 15676898 estimated bytes; 3211264 hits",
+    "totalToSpawn": 314.11,
+    "warmSpawn": 3.5,
+    "slowRate": 0.5,
+    "slowDistance": 95.46,
+    "fastRate": 0.042,
+    "fastDistance": 0,
+    "minTps": 17.1
+  },
+  "timed": {
+    "job": 163672076219,
+    "totalToSpawn": 306.07,
+    "warmSpawn": 3,
+    "slowRate": 0.583,
+    "slowDistance": 96.26,
+    "fastRate": 0.208,
+    "fastDistance": 61.063,
+    "minTps": 17.31
+  },
+  "conclusion": "Exact RLE correctness witness, but throughput/actual flight/TPS RED; no promotion."
+}
