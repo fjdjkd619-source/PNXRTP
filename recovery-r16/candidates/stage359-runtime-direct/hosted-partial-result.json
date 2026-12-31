@@ -1,0 +1,61 @@
+{
+  "run": 52893843298,
+  "job": 163752135274,
+  "artifact": 18301736222,
+  "verdict": "fresh actual native functional client pass and cold actual spawn packet pass; overall RED cold process did not exit within 90s after stop despite reaching Stopping other threads; result.json missing because runner timeout, exact previous WAL byte gate not computed",
+  "fresh": {
+    "bootSeconds": 19.06,
+    "prewarmSeconds": 342.63,
+    "spawnAfterPrewarmSeconds": 4.51,
+    "epochs": [
+      {
+        "epoch": 1,
+        "sealed": 24523,
+        "tailBytes": 8395577,
+        "ms": 13773.479
+      },
+      {
+        "epoch": 2,
+        "sealed": 47223,
+        "tailBytes": 8393990,
+        "ms": 19233.846
+      },
+      {
+        "epoch": 3,
+        "sealed": 66168,
+        "tailBytes": 8433167,
+        "ms": 14346.092
+      },
+      {
+        "epoch": 4,
+        "sealed": 85750,
+        "tailBytes": 8392112,
+        "ms": 17790.576
+      },
+      {
+        "epoch": 5,
+        "sealed": 92537,
+        "tailBytes": 2384768,
+        "ms": 11311.626
+      }
+    ],
+    "directReads": 145480,
+    "segmentVerifications": 4,
+    "clientSlowPacketRate": 1.2916666666666667,
+    "clientFastPacketRate": 0.041666666666666664,
+    "clientDecodePass": true
+  },
+  "cold": {
+    "bootSeconds": 17.876,
+    "firstRuntimeMountMs": 1740.278,
+    "sealed": 92537,
+    "actualSpawnPacketPass": true,
+    "finalEpoch": 7,
+    "finalSequence": 112217,
+    "directReads": 59034,
+    "segmentVerifications": 6,
+    "outputReachedStoppingOtherThreads": true,
+    "processExit": "timeout",
+    "priorBytesGate": "uncomputed"
+  }
+}
