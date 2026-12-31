@@ -1,0 +1,89 @@
+{
+  "scope": "native synthetic source plan marker fixture; no physical completion or client test",
+  "mixed": false,
+  "rows": [
+    {
+      "phase": "write",
+      "compact": true,
+      "exit": 0,
+      "wall": 1.069,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 1,
+      "expected": true,
+      "sequence": [
+        "108"
+      ],
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "15.554"
+        ]
+      ]
+    },
+    {
+      "phase": "crash",
+      "compact": true,
+      "exit": 23,
+      "wall": 0.367,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 2,
+      "expected": true,
+      "sequence": [],
+      "opens": [
+        [
+          "1",
+          "108",
+          "108",
+          "39.294"
+        ]
+      ]
+    },
+    {
+      "phase": "resume",
+      "compact": true,
+      "exit": 0,
+      "wall": 0.668,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 2,
+      "expected": true,
+      "sequence": [
+        "179"
+      ],
+      "opens": [
+        [
+          "1",
+          "108",
+          "110",
+          "76.706"
+        ]
+      ]
+    },
+    {
+      "phase": "verify",
+      "compact": true,
+      "exit": 0,
+      "wall": 0.417,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 2,
+      "expected": true,
+      "sequence": [
+        "179"
+      ],
+      "opens": [
+        [
+          "2",
+          "179",
+          "179",
+          "45.349"
+        ]
+      ]
+    }
+  ],
+  "pass_": true
+}
