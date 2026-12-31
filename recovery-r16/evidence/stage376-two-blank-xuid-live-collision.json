@@ -1,0 +1,69 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 16.51,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_REFUSED_OR_TIMEOUT",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureB",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ],
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": false,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": null,
+      "clientExit": -9,
+      "receivedCoords": 0,
+      "decodePass": false,
+      "phases": [],
+      "clientTail": [
+        "NETHERNET_HTTP_ADVERTISEMENT protocol=2225 version=1.26.60 onlineAuth=false selfSignedAuth=true",
+        "NETHERNET_REQUEST_NETWORK_SETTINGS_SENT",
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "LOCAL_PLAY_STATUS LOGIN_SUCCESS",
+        "LOCAL_OFFLINE_LOGIN_RESOURCE_PACK_INFO_PASS count=0 required=false",
+        "LOCAL_START_GAME pos=(-4.95596, 32769.62, 2.0938869)",
+        "LOCAL_ITEM_REGISTRY count=2078"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": null,
+      "clientExit": 1,
+      "receivedCoords": 0,
+      "decodePass": false,
+      "phases": [],
+      "clientTail": [
+        "\tat io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)",
+        "\tat io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)",
+        "\tat io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:547)",
+        "\tat io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:229)",
+        "\tat io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244)",
+        "\tat io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)",
+        "\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)",
+        "\tat java.base/java.lang.Thread.run(Thread.java:1474)"
+      ]
+    }
+  },
+  "teleports": {},
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 0,
+  "p95TickIntervalMs": 99999,
+  "generationErrors": [],
+  "functionalPass": false,
+  "strictMotionGate": false
+}
