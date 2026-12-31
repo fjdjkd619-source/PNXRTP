@@ -218,7 +218,7 @@ jobs:
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage417-raw-frame-route/RawFrameRouteContracts.java"
           java -cp "build-candidate/digest-contracts:build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.RawFrameRouteContracts
           javac --release 21 -proc:none -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage502-selected-payload-reuse/SelectedPayloadReuseContracts.java"
-          java -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.SelectedPayloadReuseContracts
+          java -cp "build-candidate/digest-contracts:build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.SelectedPayloadReuseContracts
           mkdir -p build-candidate/cell-contracts
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
           java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
