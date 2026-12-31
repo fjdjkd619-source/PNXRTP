@@ -1,0 +1,37 @@
+{
+  "run": 52878016658,
+  "job": 163699552839,
+  "artifact": 18293158887,
+  "verdict": "PASS copy-only locked validated tail index",
+  "frames": 126452,
+  "placements": 125114,
+  "prefix": 124433,
+  "tail": {
+    "frames": 2019,
+    "bytes": 1048767,
+    "regions": 3,
+    "loadMs": 6.413,
+    "checkedRegions": 4
+  },
+  "root": {
+    "bytes": 956,
+    "openMs": 0.256,
+    "selectedSegmentOpens": 26
+  },
+  "sourceSha": "a655228fb3b5f976d200ac616e75dff69499b5395e6ba57d91a95ec419a0e1c0",
+  "rootSha": "63df6554016dfdd22b3420688393db8f9e981df6ec6d7b4f763d24a9606868af",
+  "synthetic": {
+    "frames": 4000,
+    "regions": 4000,
+    "bytes": 208000,
+    "lockRootMutation": true
+  },
+  "native": {
+    "startup": 17.51,
+    "prewarm": 281.18,
+    "spawn": 15.51,
+    "total": 314.2,
+    "bothExit0": true
+  },
+  "boundary": "Actual stopped native WAL, no live authority or actual cold startup acceleration claim."
+}

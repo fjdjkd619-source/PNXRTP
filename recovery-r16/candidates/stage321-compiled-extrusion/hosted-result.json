@@ -1,0 +1,41 @@
+{
+  "run": 52878163560,
+  "verdict": "Exact eligibility shadow PASS, timed travel RED",
+  "shadow": {
+    "job": 163700047491,
+    "rate": [
+      0.5,
+      0
+    ],
+    "blocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "minTPS": 17.68,
+    "total": 313.15,
+    "warm": 3.01
+  },
+  "timed": {
+    "job": 163700047157,
+    "rate": [
+      0.667,
+      0.417
+    ],
+    "blocks": [
+      96.26,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "minTPS": 18,
+    "total": 279.4,
+    "warm": 3.5
+  },
+  "note": "Actual native functional pass both; no promotion."
+}
