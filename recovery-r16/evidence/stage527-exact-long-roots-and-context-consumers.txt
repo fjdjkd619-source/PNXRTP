@@ -1,0 +1,1525 @@
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/features/geological/underwater_stone_spikes.yml 55efb42ab18823efa0f7cb374bf0863971777c9282c7f8525bca7844c0c02c91
+id: UNDERWATER_STONE_SPIKES
+type: FEATURE
+
+distributor:
+  type: SAMPLER
+  sampler:
+    type: POSITIVE_WHITE_NOISE
+    salt: 2853
+  threshold: 1 / 400
+
+locator:
+  type: PATTERN
+  range:
+    min: ${meta.yml:ocean-level} - ${customization.yml:terrain-ocean-depth}
+    max: $meta.yml:ocean-level
+  pattern:
+    type: AND
+    patterns:
+      - type: MATCH
+        block: minecraft:water
+        offset: 0
+      - type: MATCH_SOLID
+        offset: -1
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: stone_spike
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/features/geological/ice/ice_cave_stalactites.yml dde7fc8b2ad159412f04583d9aa4adb54dbf05e2ea20bff33416a8d3d7e5688f
+id: ICE_CAVE_STALACTITES
+type: FEATURE
+
+distributor:
+  type: SAMPLER
+  sampler:
+    type: POSITIVE_WHITE_NOISE
+    salt: 5367
+  threshold: 0.1
+
+locator:
+  type: PATTERN
+  range:
+    min: $meta.yml:bottom-y
+    max: $meta.yml:ocean-level
+  pattern:
+    type: AND
+    patterns:
+      - type: MATCH_SET
+        blocks:
+          - minecraft:packed_ice
+          - minecraft:blue_ice
+        offset: 0
+      - type: MATCH_AIR
+        offset: -1
+      - type: MATCH_AIR
+        offset: -3
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: ice_stalactite
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/features/geological/ice/ice_cave_stalagmites.yml bc4e53ae678759e89264929905107fe8ca5717c21857113cc1e3440c454bb119
+id: ICE_CAVE_STALAGMITES
+type: FEATURE
+
+distributor:
+  type: SAMPLER
+  sampler:
+    type: POSITIVE_WHITE_NOISE
+    salt: 3546
+  threshold: 0.1
+
+locator:
+  type: PATTERN
+  range:
+    min: $meta.yml:bottom-y
+    max: $meta.yml:ocean-level
+  pattern:
+    type: AND
+    patterns:
+      - type: MATCH_SET
+        blocks:
+          - minecraft:packed_ice
+          - minecraft:blue_ice
+        offset: -1
+      - type: MATCH_SET
+        blocks:
+          - minecraft:air
+          - minecraft:snow
+        offset: 0
+      - type: MATCH_SET
+        blocks:
+          - minecraft:air
+          - minecraft:snow
+        offset: 3
+
+structures:
+  distribution:
+    type: CONSTANT
+  structures: ice_stalagmite
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/features/vegetation/trees/pine_trees.yml 376739cc05ce894169c684bf21e200706c98a03ce9c88cd674b687cff5abf8cd
+id: PINE_TREES
+type: FEATURE
+
+distributor:
+  type: AND
+  distributors:
+    - type: PADDED_GRID
+      width: 10
+      padding: 3
+      salt: 3233
+    - type: SAMPLER
+      sampler:
+        type: PROBABILITY
+        sampler:
+          type: OPEN_SIMPLEX_2
+          salt: 7181
+      threshold: 0.75
+
+locator:
+  type: AND
+  locators:
+    - type: TOP
+      range: &range
+        min: ${meta.yml:ocean-level} + 3
+        max: ${meta.yml:ocean-level} + 119
+    - type: PATTERN
+      range: *range
+      pattern:
+        type: MATCH_SET
+        blocks: $features/vegetation/meta.yml:dry-plantable-blocks
+        offset: -1
+    - type: PATTERN
+      range: *range
+      pattern:
+        type: MATCH_SET
+        blocks:
+          - minecraft:snow
+          - minecraft:air
+        offset: 0
+
+structures:
+  distribution:
+    type: WHITE_NOISE
+    seed: 3123
+  structures:
+    - tall_thin_pine_tree_procedural: 2
+    - large_pine_tree_procedural: 1
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/structures/geological/stone_spike.tesf 31d4027df4f205be2a9d0c74a18d38453fd7050c700be9c035b2e95a3ca98233
+num randPrecision = 100;
+
+num length = 10 + randomInt(randPrecision) / randPrecision * 40;
+num radius = 3 + randomInt(randPrecision) / randPrecision * 4;
+// Direction vector
+num dx = randomInt(randPrecision) / randPrecision * 2 - 1;
+num dy = 5;// + randomInt(randPrecision)/randPrecision;
+num dz = randomInt(randPrecision) / randPrecision * 2 - 1;
+
+// Normalize vector
+num mag = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+dx = dx / mag;
+dy = dy / mag;
+dz = dz / mag;
+
+for (num l = 0; l <= length; l = l + 1) {
+    num t = l / length;
+
+    // Reduce radius inversely to length
+    num r = max(radius * (1 - t), 1);
+
+    if (t > 0.7) continue;
+
+    // Generate sphere at each point
+    for (num x = -r; x <= r; x = x + 1) {
+        for (num y = -r; y <= r; y = y + 1) {
+            for (num z = -r; z <= r; z = z + 1) {
+                if (pow(x, 2) + pow(y, 2) + pow(z, 2) < pow(r, 2)) {
+                    if (t < 0.5) {
+                        block(l * dx + x, l * dy + y - radius, l * dz + z, "minecraft:tuff", true);
+                    }
+                    else if (t < 0.8) {
+                        block(l * dx + x, l * dy + y - radius, l * dz + z, "minecraft:stone", true);
+                    }
+                    else {
+                        block(l * dx + x, l * dy + y - radius, l * dz + z, "minecraft:andesite", true);
+                    }
+                }
+            }
+        }
+    }
+}
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/structures/geological/ice/ice_stalagmite.tesf 541075f42e649696bf77d03b23ccbf9fc38a566928e6a6f0d3ae7ea5be02abb5
+num randPrecision = 100;
+
+num yTranslate = -1;
+
+num length = 8 + randomInt(randPrecision) / randPrecision * 2;
+num radius = 0.75 + randomInt(randPrecision) / randPrecision;
+
+str mainBlock = "minecraft:packed_ice";
+str altBlock = "minecraft:blue_ice";
+
+// Direction vector
+num dx = (randomInt(randPrecision) / randPrecision - 0.5) * 1.5;
+num dy = 1 + randomInt(randPrecision) / randPrecision;
+num dz = (randomInt(randPrecision) / randPrecision - 0.5) * 1.5;
+
+// Normalize vector
+num mag = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+dx = dx / mag;
+dy = dy / mag;
+dz = dz / mag;
+
+str setBlock = "minecraft:packed_ice";
+for (num l = 0; l <= length; l = l + 1) {
+
+    // Reduce radius inversely to length
+    num r = (radius / length * -l) + radius;
+
+    // Generate sphere at each point
+    for (num x = -r; x <= r; x = x + 1) {
+        for (num y = -r; y <= r; y = y + 1) {
+            for (num z = -r; z <= r; z = z + 1) {
+                if (pow(x, 2) + pow(y, 2) + pow(z, 2) < pow(r, 2)) {
+
+                    setBlock = mainBlock;
+                    if (randomInt(3) == 0) setBlock = altBlock;
+                    block(l * dx + x, l * dy + y - radius + yTranslate, l * dz + z, setBlock, false);
+                    block(l * dx + x, l * dy + y - radius + yTranslate - 1, l * dz + z, setBlock, false);
+                }
+            }
+        }
+    }
+}
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/structures/geological/ice/ice_stalactite.tesf 2261aea78e649388dd4a1c4c2b1728514304288f357513e3fec3405ddb3d0d51
+num randPrecision = 100;
+
+num yTranslate = 1;
+
+num length = 8 + randomInt(randPrecision) / randPrecision * 2;
+num radius = 0.75 + randomInt(randPrecision) / randPrecision;
+
+str mainBlock = "minecraft:packed_ice";
+str altBlock = "minecraft:blue_ice";
+
+// Direction vector
+num dx = (randomInt(randPrecision) / randPrecision - 0.5) * 1.5;
+num dy = -1 - randomInt(randPrecision) / randPrecision;
+num dz = (randomInt(randPrecision) / randPrecision - 0.5) * 1.5;
+
+// Normalize vector
+num mag = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+dx = dx / mag;
+dy = dy / mag;
+dz = dz / mag;
+
+str setBlock = "minecraft:packed_ice";
+for (num l = 0; l <= length; l = l + 1) {
+
+    // Reduce radius inversely to length
+    num r = (radius / length * -l) + radius;
+
+    // Generate sphere at each point
+    for (num x = -r; x <= r; x = x + 1) {
+        for (num y = -r; y <= r; y = y + 1) {
+            for (num z = -r; z <= r; z = z + 1) {
+                if (pow(x, 2) + pow(y, 2) + pow(z, 2) < pow(r, 2)) {
+
+                    setBlock = mainBlock;
+                    if (randomInt(3) == 0) setBlock = altBlock;
+                    block(l * dx + x, l * dy + y - radius + yTranslate, l * dz + z, setBlock, false);
+
+                }
+            }
+        }
+    }
+}
+P121_LONG_ROOT ready/plugins/PNX-Terra/packs/OVERWORLD/structures/vegetation/trees/pine/large_pine_tree_procedural.tesf 69209f95f1568a2dfb1c98f27974bbcd84adec48a473d6b7ce88a3888eaf6427
+num randPrecision = 100;
+num goldenAngle = 2.39996;
+num pi = 3.14159;
+
+num trunkHeight = 35 + randomInt(5);
+num trunkRadius = 2;
+
+str trunkBlock = "minecraft:pale_oak_log";
+
+str rootBlock = "minecraft:pale_oak_wood";
+
+num sideBranchOffset = -6;
+num sideBranchAmountMin = 6;
+num sideBranchAmountVariation = 3;
+num sideBranchAmountInterval = -1;
+num sideBranchLengthInterval = trunkHeight * 0.03;
+num sideBranchLeafRadiusInterval = trunkHeight * 0.0085;
+
+num sideBranchInterval = 5;
+num sideBranchMinHeight = 3;
+num sideBranchLengthMin = 8 + randomInt(2);
+num sideBranchLengthVariation = 3 + randomInt(2);
+num sideBranchVerticalVariation = 0;
+num sideBranchVerticalDirection = 0.25 + randomInt(randPrecision) / randPrecision / 2;
+num sideBranchLeafRadiusMin = 3.5;
+num sideBranchLeafTranslate = -1;
+num sideBranchLeafTopFlatness = 1;
+num sideBranchLeafBottomFlatness = 2;
+num sideBranchLeafDensity = 0.75;
+
+str sideBranchLeafStructure = "birch_leaves_clump";
+str sideBranchBlockX = "minecraft:pale_oak_wood[axis=x]";
+str sideBranchBlockY = "minecraft:pale_oak_wood[axis=y]";
+str sideBranchBlockZ = "minecraft:pale_oak_wood[axis=z]";
+
+num topBranches = 3;
+num topBranchLengthUpwardsMin = 1;
+num topBranchLengthOutwardsMin = 1;
+num topBranchVerticalDirection = 0;
+num topBranchLeafRadiusMin = 2;
+num topBranchLeafTranslate = -1;
+num topBranchLeafTopFlatness = 1;
+num topBranchLeafBottomFlatness = 2;
+num topBranchLeafDensity = 0.75;
+str topBranchLeafStructure = "birch_leaves_clump";
+
+str topBranchBlockX = "minecraft:pale_oak_wood[axis=x]";
+str topBranchBlockY = "minecraft:pale_oak_wood[axis=y]";
+str topBranchBlockZ = "minecraft:pale_oak_wood[axis=z]";
+
+// Generate roots at base of trunk
+num roots = 4 + randomInt(3);
+num rootMaxDepth = 3;
+num rootHeight = 6;
+num rootLength = 4;
+num rootAngle = randomInt(randPrecision) / randPrecision * 2 * pi;
+for (num r = 0; r < roots; r = r + 1) {
+    num dx = sin(rootAngle);
+    num dz = cos(rootAngle);
+
+    for (num l = 0; l <= (rootLength + randomInt(3)); l = l + 1) {
+        num height = (rootHeight) * (1 - (l / rootLength));
+        bool bottomedOut = false;
+        for (num h = height; h >= -rootMaxDepth; h = h - 1) {
+            if (check(round(l * dx), round(h), round(l * dz)) != "AIR") {
+                bottomedOut = true;
+                break;
+            }
+            block(l * dx, h, l * dz, rootBlock);
+        }
+        if (!bottomedOut) break;
+    }
+    rootAngle = rootAngle + goldenAngle;
+}
+
+num branchAngle = randomInt(randPrecision) / randPrecision * 2 * pi;
+for (num i = 0; i < trunkHeight; i = i + 1) {
+
+
+    if (i > sideBranchMinHeight) {
+        if ((i + sideBranchOffset) % sideBranchInterval == 0) {
+
+            num sideBranches = sideBranchAmountMin + randomInt(sideBranchAmountVariation);
+
+            if (sideBranchAmountVariation > 0) sideBranchAmountVariation = sideBranchAmountVariation - sideBranchAmountInterval;
+
+            sideBranchLengthMin = sideBranchLengthMin - sideBranchLengthInterval;
+            sideBranchLeafRadiusMin = sideBranchLeafRadiusMin - sideBranchLeafRadiusInterval;
+
+            for (num s = 0; s < sideBranches; s = s + 1) {
+                // Branch direction vector
+                num dx = sin(branchAngle);
+                num dy = sideBranchVerticalDirection + randomInt(randPrecision) / randPrecision * sideBranchVerticalVariation;
+                num dz = cos(branchAngle);
+                // Normalize vector
+                num mag = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+                dx = dx / mag;
+                dy = dy / mag;
+                dz = dz / mag;
+                // Branch origin
+                num ox = 0;
+                num oy = i;
+                num oz = 0;
+                // Set branch block based on largest unsigned vector component
+                str branchBlock = sideBranchBlockY;
+                if (abs(dx) > max(abs(dy), abs(dz))) branchBlock = sideBranchBlockX;
+                else if (abs(dz) > max(abs(dy), abs(dx))) branchBlock = sideBranchBlockZ;
+                num branchLength = sideBranchLengthMin + randomInt(randPrecision) / randPrecision * sideBranchLengthVariation;
+                // Generate branch
+                for (num l = 0; l <= branchLength; l = l + 1) {
+                    block((l * dx) + ox, (l * dy) + oy, (l * dz) + oz, branchBlock);
+                }
+                // Rotate angle of next branch
+                branchAngle = branchAngle + goldenAngle;
+                // Generate leaf cluster at the end of the branch
+                num radius = sideBranchLeafRadiusMin;
+                num radiusSquared = pow(radius, 2);
+                // Leaf cluster origin (end of branch)
+                num lox = ox + branchLength * dx;
+                num loy = oy + branchLength * dy + sideBranchLeafTranslate;
+                num loz = oz + branchLength * dz;
+                for (num cx = ceil(-radius); cx <= ceil(radius); cx = cx + 1) {
+                    for (num cy = ceil(-radius / sideBranchLeafBottomFlatness); cy <= ceil(radius / sideBranchLeafTopFlatness); cy = cy + 1) {
+                        for (num cz = ceil(-radius); cz <= ceil(radius); cz = cz + 1) {
+                            num squashFactor = sideBranchLeafBottomFlatness;
+                            if (cy > 0) squashFactor = sideBranchLeafTopFlatness;
+                            num distanceSquared = pow(cx, 2) + pow(cy * squashFactor, 2) + pow(cz, 2);
+                            if (distanceSquared < radiusSquared && randomInt(randPrecision) / randPrecision < sideBranchLeafDensity) {
+                                structure(lox + cx, loy + cy, loz + cz, sideBranchLeafStructure, "NONE", "CW_90", "CCW_90", "CW_180");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    for (num x = 0; x < trunkRadius; x = x + 1) {
+        for (num z = 0; z < trunkRadius; z = z + 1) {
+            if (pow(x, 2) + pow(z, 2) < pow(trunkRadius, 2)) block(x, i, z, trunkBlock);
+        }
+    }
+}
+
+for (num b = 1; b <= topBranches; b = b + 1) {
+    num t = b / topBranches;
+    num ti = 1 - t;
+    // Branch direction vector
+    num dx = sin(branchAngle) * t;
+    num dy = topBranchVerticalDirection;
+    num dz = cos(branchAngle) * t;
+    // Normalize vector
+    num mag = sqrt(pow(dx, 2) + pow(dy, 2) + pow(dz, 2));
+    dx = dx / mag;
+    dy = dy / mag;
+    dz = dz / mag;
+    // Branch origin
+    num ox = 0;
+    num oy = trunkHeight;
+    num oz = 0;
+    // Set branch block based on largest unsigned vector component
+    str branchBlock = topBranchBlockY;
+    if (abs(dx) > max(abs(dy), abs(dz))) branchBlock = topBranchBlockX;
+    else if (abs(dz) > max(abs(dy), abs(dx))) branchBlock = topBranchBlockZ;
+    num branchLength = topBranchLengthUpwardsMin * ti + topBranchLengthOutwardsMin * t;
+    // Generate top branch
+    for (num l = 0; l <= branchLength; l = l + 1) {
+        block(l * dx + ox, l * dy + oy, l * dz + oz, branchBlock);
+    }
+    // Rotate angle of next branch
+    branchAngle = branchAngle + goldenAngle;
+    // Generate leaf cluster at the end of the branch
+    num radius = topBranchLeafRadiusMin;
+    num radiusSquared = pow(radius, 2);
+    // Leaf cluster origin (end of branch)
+    num lox = ox + branchLength * dx;
+    num loy = oy + branchLength * dy + topBranchLeafTranslate;
+    num loz = oz + branchLength * dz;
+    for (num cx = ceil(-radius); cx <= ceil(radius); cx = cx + 1) {
+        for (num cy = ceil(-radius / topBranchLeafBottomFlatness); cy <= ceil(radius / topBranchLeafTopFlatness); cy = cy + 1) {
+            for (num cz = ceil(-radius); cz <= ceil(radius); cz = cz + 1) {
+                num squashFactor = topBranchLeafBottomFlatness;
+                if (cy > 0) squashFactor = topBranchLeafTopFlatness;
+                num distanceSquared = pow(cx, 2) + pow(cy * squashFactor, 2) + pow(cz, 2);
+                if (distanceSquared < radiusSquared && randomInt(randPrecision) / randPrecision < topBranchLeafDensity) {
+                    structure(lox + cx, loy + cy, loz + cz, topBranchLeafStructure, "NONE", "CW_90", "CCW_90", "CW_180");
+                }
+            }
+        }
+    }
+}
+
+block(0, -1, 0, "minecraft:dirt");
+
+P121_CONTEXT_CONSUMER PNX-Terra-1.0.0.jar com/dfsek/paralithic/Expression.class f88840c194717fd9fd51aa92cd8f8a9f9217b2d7be53090cf4179056989cad05
+Compiled from "Expression.java"
+public interface com.dfsek.paralithic.Expression {
+  public static final com.dfsek.paralithic.functions.dynamic.Context DEFAULT_CONTEXT;
+    descriptor: Lcom/dfsek/paralithic/functions/dynamic/Context;
+
+  public default double evaluate(double...);
+    descriptor: ([D)D
+    Code:
+         0: aload_0
+         1: getstatic     #13                 // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+         4: aload_1
+         5: invokeinterface #16,  3           // InterfaceMethod evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        10: dreturn
+
+  public abstract double evaluate(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #7                  // class com/dfsek/paralithic/Expression$1
+         3: dup
+         4: invokespecial #29                 // Method com/dfsek/paralithic/Expression$1."<init>":()V
+         7: putstatic     #13                 // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+        10: return
+}
+P121_CONTEXT_CONSUMER PNX-Terra-1.0.0.jar com/dfsek/paralithic/eval/ExpressionBuilder.class f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c
+Compiled from "ExpressionBuilder.java"
+public class com.dfsek.paralithic.eval.ExpressionBuilder {
+  private static long builds;
+    descriptor: J
+
+  private static final boolean DUMP;
+    descriptor: Z
+
+  public static final java.lang.String EXPRESSION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String DYNAMIC_FUNCTION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CONTEXT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String OBJECT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  private final java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction> functions;
+    descriptor: Ljava/util/Map;
+
+  public com.dfsek.paralithic.eval.ExpressionBuilder(java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction>);
+    descriptor: (Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: invokespecial #33                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #35                 // Field functions:Ljava/util/Map;
+         9: return
+
+  public com.dfsek.paralithic.Expression get(com.dfsek.paralithic.node.Node);
+    descriptor: (Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/Expression;
+    Code:
+         0: getstatic     #47                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+         3: getstatic     #49                 // Field builds:J
+         6: invokedynamic #61,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;J)Ljava/lang/String;
+        11: astore_2
+        12: new           #63                 // class com/dfsek/terra/lib/asm/ClassWriter
+        15: dup
+        16: iconst_3
+        17: invokespecial #66                 // Method com/dfsek/terra/lib/asm/ClassWriter."<init>":(I)V
+        20: astore_3
+        21: aload_0
+        22: getfield      #35                 // Field functions:Ljava/util/Map;
+        25: aload_3
+        26: invokedynamic #86,  0             // InvokeDynamic #1:accept:(Lcom/dfsek/terra/lib/asm/ClassWriter;)Ljava/util/function/BiConsumer;
+        31: invokeinterface #90,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        36: aload_3
+        37: bipush        52
+        39: iconst_1
+        40: aload_2
+        41: aconst_null
+        42: getstatic     #92                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        45: iconst_1
+        46: anewarray     #94                 // class java/lang/String
+        49: dup
+        50: iconst_0
+        51: getstatic     #47                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        54: aastore
+        55: invokevirtual #98                 // Method com/dfsek/terra/lib/asm/ClassWriter.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+        58: aload_3
+        59: iconst_1
+        60: ldc           #99                 // String <init>
+        62: ldc           #100                // String ()V
+        64: aconst_null
+        65: aconst_null
+        66: invokevirtual #104                // Method com/dfsek/terra/lib/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lcom/dfsek/terra/lib/asm/MethodVisitor;
+        69: astore        4
+        71: aload         4
+        73: invokevirtual #109                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitCode:()V
+        76: aload         4
+        78: bipush        25
+        80: iconst_0
+        81: invokevirtual #113                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitVarInsn:(II)V
+        84: aload         4
+        86: sipush        183
+        89: getstatic     #92                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        92: ldc           #99                 // String <init>
+        94: ldc           #100                // String ()V
+        96: iconst_0
+        97: invokevirtual #117                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       100: aload         4
+       102: sipush        177
+       105: invokevirtual #120                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitInsn:(I)V
+       108: aload         4
+       110: iconst_0
+       111: iconst_0
+       112: invokevirtual #123                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitMaxs:(II)V
+       115: aload_3
+       116: iconst_1
+       117: ldc           #125                // String evaluate
+       119: getstatic     #127                // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+       122: invokedynamic #132,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       127: aconst_null
+       128: aconst_null
+       129: invokevirtual #104                // Method com/dfsek/terra/lib/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lcom/dfsek/terra/lib/asm/MethodVisitor;
+       132: astore        5
+       134: aload         5
+       136: invokevirtual #109                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitCode:()V
+       139: aload_1
+       140: invokestatic  #138                // Method com/dfsek/paralithic/node/NodeUtils.simplify:(Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/node/Node;
+       143: astore        6
+       145: aload         6
+       147: aload         5
+       149: aload_2
+       150: invokeinterface #144,  3          // InterfaceMethod com/dfsek/paralithic/node/Node.apply:(Lcom/dfsek/terra/lib/asm/MethodVisitor;Ljava/lang/String;)V
+       155: aload         5
+       157: sipush        175
+       160: invokevirtual #120                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitInsn:(I)V
+       163: aload         5
+       165: iconst_0
+       166: iconst_0
+       167: invokevirtual #123                // Method com/dfsek/terra/lib/asm/MethodVisitor.visitMaxs:(II)V
+       170: new           #146                // class com/dfsek/paralithic/util/DynamicClassLoader
+       173: dup
+       174: invokespecial #147                // Method com/dfsek/paralithic/util/DynamicClassLoader."<init>":()V
+       177: astore        7
+       179: aload_3
+       180: invokevirtual #151                // Method com/dfsek/terra/lib/asm/ClassWriter.toByteArray:()[B
+       183: astore        8
+       185: aload         7
+       187: aload_2
+       188: bipush        47
+       190: bipush        46
+       192: invokevirtual #155                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       195: aload_3
+       196: invokevirtual #151                // Method com/dfsek/terra/lib/asm/ClassWriter.toByteArray:()[B
+       199: invokevirtual #159                // Method com/dfsek/paralithic/util/DynamicClassLoader.defineClass:(Ljava/lang/String;[B)Ljava/lang/Class;
+       202: astore        9
+       204: getstatic     #161                // Field DUMP:Z
+       207: ifeq          315
+       210: new           #163                // class java/io/File
+       213: dup
+       214: getstatic     #49                 // Field builds:J
+       217: invokedynamic #168,  0            // InvokeDynamic #3:makeConcatWithConstants:(J)Ljava/lang/String;
+       222: invokespecial #171                // Method java/io/File."<init>":(Ljava/lang/String;)V
+       225: astore        10
+       227: aload         10
+       229: invokevirtual #175                // Method java/io/File.getParentFile:()Ljava/io/File;
+       232: invokevirtual #179                // Method java/io/File.mkdirs:()Z
+       235: pop
+       236: getstatic     #185                // Field java/lang/System.out:Ljava/io/PrintStream;
+       239: aload         9
+       241: invokevirtual #191                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+       244: aload         10
+       246: invokevirtual #194                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       249: invokedynamic #199,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       254: invokevirtual #204                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       257: new           #206                // class java/io/FileOutputStream
+       260: dup
+       261: aload         10
+       263: invokespecial #209                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       266: astore        11
+       268: aload         11
+       270: aload         8
+       272: invokevirtual #213                // Method java/io/FileOutputStream.write:([B)V
+       275: aload         11
+       277: invokevirtual #216                // Method java/io/FileOutputStream.close:()V
+       280: goto          305
+       283: astore        12
+       285: aload         11
+       287: invokevirtual #216                // Method java/io/FileOutputStream.close:()V
+       290: goto          302
+       293: astore        13
+       295: aload         12
+       297: aload         13
+       299: invokevirtual #222                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       302: aload         12
+       304: athrow
+       305: goto          315
+       308: astore        11
+       310: aload         11
+       312: invokevirtual #225                // Method java/io/IOException.printStackTrace:()V
+       315: getstatic     #49                 // Field builds:J
+       318: lconst_1
+       319: ladd
+       320: putstatic     #49                 // Field builds:J
+       323: aload         9
+       325: iconst_0
+       326: anewarray     #187                // class java/lang/Class
+       329: invokevirtual #229                // Method java/lang/Class.getDeclaredConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       332: iconst_0
+       333: anewarray     #4                  // class java/lang/Object
+       336: invokevirtual #235                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       339: astore        10
+       341: aload_0
+       342: getfield      #35                 // Field functions:Ljava/util/Map;
+       345: invokeinterface #239,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       350: invokeinterface #245,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       355: astore        11
+       357: aload         11
+       359: invokeinterface #250,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       364: ifeq          409
+       367: aload         11
+       369: invokeinterface #254,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       374: checkcast     #7                  // class java/util/Map$Entry
+       377: astore        12
+       379: aload         9
+       381: aload         12
+       383: invokeinterface #257,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       388: checkcast     #94                 // class java/lang/String
+       391: invokevirtual #261                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       394: aload         10
+       396: aload         12
+       398: invokeinterface #264,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       403: invokevirtual #269                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+       406: goto          357
+       409: aload         10
+       411: checkcast     #271                // class com/dfsek/paralithic/Expression
+       414: areturn
+       415: astore        10
+       417: new           #273                // class java/lang/Error
+       420: dup
+       421: aload         10
+       423: invokespecial #275                // Method java/lang/Error."<init>":(Ljava/lang/Throwable;)V
+       426: athrow
+      Exception table:
+         from    to  target type
+           268   275   283   Class java/lang/Throwable
+           285   290   293   Class java/lang/Throwable
+           257   305   308   Class java/io/IOException
+           323   414   415   Class java/lang/ReflectiveOperationException
+
+  public static java.lang.String dynamicName(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #191                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+         4: bipush        46
+         6: bipush        47
+         8: invokevirtual #155                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        11: areturn
+
+  private static void lambda$get$0(com.dfsek.terra.lib.asm.ClassWriter, java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction);
+    descriptor: (Lcom/dfsek/terra/lib/asm/ClassWriter;Ljava/lang/String;Lcom/dfsek/paralithic/functions/dynamic/DynamicFunction;)V
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: aload_1
+         3: getstatic     #306                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+         6: invokedynamic #309,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        11: aconst_null
+        12: aconst_null
+        13: invokevirtual #313                // Method com/dfsek/terra/lib/asm/ClassWriter.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lcom/dfsek/terra/lib/asm/FieldVisitor;
+        16: pop
+        17: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: lconst_0
+         1: putstatic     #49                 // Field builds:J
+         4: ldc_w         #319                // String true
+         7: ldc_w         #321                // String paralithic.debug.dump
+        10: invokestatic  #324                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        13: invokevirtual #328                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        16: putstatic     #161                // Field DUMP:Z
+        19: ldc_w         #271                // class com/dfsek/paralithic/Expression
+        22: invokestatic  #330                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        25: putstatic     #47                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        28: ldc_w         #332                // class com/dfsek/paralithic/functions/dynamic/DynamicFunction
+        31: invokestatic  #330                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        34: putstatic     #306                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+        37: ldc_w         #334                // class com/dfsek/paralithic/functions/dynamic/Context
+        40: invokestatic  #330                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        43: putstatic     #127                // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+        46: ldc           #4                  // class java/lang/Object
+        48: invokestatic  #330                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        51: putstatic     #92                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        54: return
+}
+P121_CONTEXT_CONSUMER Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar com/dfsek/paralithic/Expression.class e52f5e9325428a6903475694f69de2c03904e416e579c12515dd4557104ef67c
+Compiled from "Expression.java"
+public interface com.dfsek.paralithic.Expression {
+  public static final com.dfsek.paralithic.functions.dynamic.Context DEFAULT_CONTEXT;
+    descriptor: Lcom/dfsek/paralithic/functions/dynamic/Context;
+
+  public default double evaluate(double...);
+    descriptor: ([D)D
+    Code:
+         0: aload_0
+         1: getstatic     #1                  // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+         4: aload_1
+         5: invokeinterface #7,  3            // InterfaceMethod evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        10: dreturn
+
+  public abstract double evaluate(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #11                 // class com/dfsek/paralithic/Expression$1
+         3: dup
+         4: invokespecial #13                 // Method com/dfsek/paralithic/Expression$1."<init>":()V
+         7: putstatic     #1                  // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+        10: return
+}
+P121_CONTEXT_CONSUMER Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar com/dfsek/paralithic/eval/ExpressionBuilder.class e6d5b1d55b2d202c93904f55416eae8c548a6c6d71a3227f32960fb8e8d42157
+Compiled from "ExpressionBuilder.java"
+public class com.dfsek.paralithic.eval.ExpressionBuilder {
+  private static long builds;
+    descriptor: J
+
+  private static final boolean DUMP;
+    descriptor: Z
+
+  public static final java.lang.String EXPRESSION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String DYNAMIC_FUNCTION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CONTEXT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String OBJECT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  private final java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction> functions;
+    descriptor: Ljava/util/Map;
+
+  public com.dfsek.paralithic.eval.ExpressionBuilder(java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction>);
+    descriptor: (Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #9                  // Field functions:Ljava/util/Map;
+         9: return
+
+  public com.dfsek.paralithic.Expression get(com.dfsek.paralithic.node.Node);
+    descriptor: (Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/Expression;
+    Code:
+         0: getstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+         3: getstatic     #19                 // Field builds:J
+         6: invokedynamic #23,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;J)Ljava/lang/String;
+        11: astore_2
+        12: new           #27                 // class org/objectweb/asm/ClassWriter
+        15: dup
+        16: iconst_3
+        17: invokespecial #29                 // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+        20: astore_3
+        21: aload_0
+        22: getfield      #9                  // Field functions:Ljava/util/Map;
+        25: aload_3
+        26: invokedynamic #32,  0             // InvokeDynamic #1:accept:(Lorg/objectweb/asm/ClassWriter;)Ljava/util/function/BiConsumer;
+        31: invokeinterface #36,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        36: aload_3
+        37: bipush        52
+        39: iconst_1
+        40: aload_2
+        41: aconst_null
+        42: getstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        45: iconst_1
+        46: anewarray     #45                 // class java/lang/String
+        49: dup
+        50: iconst_0
+        51: getstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        54: aastore
+        55: invokevirtual #47                 // Method org/objectweb/asm/ClassWriter.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+        58: aload_3
+        59: iconst_1
+        60: ldc           #51                 // String <init>
+        62: ldc           #52                 // String ()V
+        64: aconst_null
+        65: aconst_null
+        66: invokevirtual #53                 // Method org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lorg/objectweb/asm/MethodVisitor;
+        69: astore        4
+        71: aload         4
+        73: invokevirtual #57                 // Method org/objectweb/asm/MethodVisitor.visitCode:()V
+        76: aload         4
+        78: bipush        25
+        80: iconst_0
+        81: invokevirtual #62                 // Method org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V
+        84: aload         4
+        86: sipush        183
+        89: getstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        92: ldc           #51                 // String <init>
+        94: ldc           #52                 // String ()V
+        96: iconst_0
+        97: invokevirtual #66                 // Method org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       100: aload         4
+       102: sipush        177
+       105: invokevirtual #70                 // Method org/objectweb/asm/MethodVisitor.visitInsn:(I)V
+       108: aload         4
+       110: iconst_0
+       111: iconst_0
+       112: invokevirtual #73                 // Method org/objectweb/asm/MethodVisitor.visitMaxs:(II)V
+       115: aload_3
+       116: iconst_1
+       117: ldc           #76                 // String evaluate
+       119: getstatic     #78                 // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+       122: invokedynamic #81,  0             // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       127: aconst_null
+       128: aconst_null
+       129: invokevirtual #53                 // Method org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lorg/objectweb/asm/MethodVisitor;
+       132: astore        5
+       134: aload         5
+       136: invokevirtual #57                 // Method org/objectweb/asm/MethodVisitor.visitCode:()V
+       139: aload_1
+       140: invokestatic  #84                 // Method com/dfsek/paralithic/node/NodeUtils.simplify:(Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/node/Node;
+       143: astore        6
+       145: aload         6
+       147: aload         5
+       149: aload_2
+       150: invokeinterface #90,  3           // InterfaceMethod com/dfsek/paralithic/node/Node.apply:(Lorg/objectweb/asm/MethodVisitor;Ljava/lang/String;)V
+       155: aload         5
+       157: sipush        175
+       160: invokevirtual #70                 // Method org/objectweb/asm/MethodVisitor.visitInsn:(I)V
+       163: aload         5
+       165: iconst_0
+       166: iconst_0
+       167: invokevirtual #73                 // Method org/objectweb/asm/MethodVisitor.visitMaxs:(II)V
+       170: new           #96                 // class com/dfsek/paralithic/util/DynamicClassLoader
+       173: dup
+       174: invokespecial #98                 // Method com/dfsek/paralithic/util/DynamicClassLoader."<init>":()V
+       177: astore        7
+       179: aload_3
+       180: invokevirtual #99                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+       183: astore        8
+       185: aload         7
+       187: aload_2
+       188: bipush        47
+       190: bipush        46
+       192: invokevirtual #103                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       195: aload_3
+       196: invokevirtual #99                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+       199: invokevirtual #107                // Method com/dfsek/paralithic/util/DynamicClassLoader.defineClass:(Ljava/lang/String;[B)Ljava/lang/Class;
+       202: astore        9
+       204: getstatic     #111                // Field DUMP:Z
+       207: ifeq          315
+       210: new           #115                // class java/io/File
+       213: dup
+       214: getstatic     #19                 // Field builds:J
+       217: invokedynamic #117,  0            // InvokeDynamic #3:makeConcatWithConstants:(J)Ljava/lang/String;
+       222: invokespecial #120                // Method java/io/File."<init>":(Ljava/lang/String;)V
+       225: astore        10
+       227: aload         10
+       229: invokevirtual #123                // Method java/io/File.getParentFile:()Ljava/io/File;
+       232: invokevirtual #127                // Method java/io/File.mkdirs:()Z
+       235: pop
+       236: getstatic     #131                // Field java/lang/System.out:Ljava/io/PrintStream;
+       239: aload         9
+       241: invokevirtual #137                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+       244: aload         10
+       246: invokevirtual #143                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       249: invokedynamic #146,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       254: invokevirtual #149                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       257: new           #154                // class java/io/FileOutputStream
+       260: dup
+       261: aload         10
+       263: invokespecial #156                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       266: astore        11
+       268: aload         11
+       270: aload         8
+       272: invokevirtual #159                // Method java/io/FileOutputStream.write:([B)V
+       275: aload         11
+       277: invokevirtual #163                // Method java/io/FileOutputStream.close:()V
+       280: goto          305
+       283: astore        12
+       285: aload         11
+       287: invokevirtual #163                // Method java/io/FileOutputStream.close:()V
+       290: goto          302
+       293: astore        13
+       295: aload         12
+       297: aload         13
+       299: invokevirtual #168                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       302: aload         12
+       304: athrow
+       305: goto          315
+       308: astore        11
+       310: aload         11
+       312: invokevirtual #174                // Method java/io/IOException.printStackTrace:()V
+       315: getstatic     #19                 // Field builds:J
+       318: lconst_1
+       319: ladd
+       320: putstatic     #19                 // Field builds:J
+       323: aload         9
+       325: iconst_0
+       326: anewarray     #138                // class java/lang/Class
+       329: invokevirtual #177                // Method java/lang/Class.getDeclaredConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       332: iconst_0
+       333: anewarray     #4                  // class java/lang/Object
+       336: invokevirtual #181                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       339: astore        10
+       341: aload_0
+       342: getfield      #9                  // Field functions:Ljava/util/Map;
+       345: invokeinterface #187,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       350: invokeinterface #191,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       355: astore        11
+       357: aload         11
+       359: invokeinterface #197,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       364: ifeq          409
+       367: aload         11
+       369: invokeinterface #202,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       374: checkcast     #206                // class java/util/Map$Entry
+       377: astore        12
+       379: aload         9
+       381: aload         12
+       383: invokeinterface #208,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       388: checkcast     #45                 // class java/lang/String
+       391: invokevirtual #211                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       394: aload         10
+       396: aload         12
+       398: invokeinterface #215,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       403: invokevirtual #218                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+       406: goto          357
+       409: aload         10
+       411: checkcast     #224                // class com/dfsek/paralithic/Expression
+       414: areturn
+       415: astore        10
+       417: new           #228                // class java/lang/Error
+       420: dup
+       421: aload         10
+       423: invokespecial #230                // Method java/lang/Error."<init>":(Ljava/lang/Throwable;)V
+       426: athrow
+      Exception table:
+         from    to  target type
+           268   275   283   Class java/lang/Throwable
+           285   290   293   Class java/lang/Throwable
+           257   305   308   Class java/io/IOException
+           323   414   415   Class java/lang/ReflectiveOperationException
+
+  public static java.lang.String dynamicName(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #137                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+         4: bipush        46
+         6: bipush        47
+         8: invokevirtual #103                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        11: areturn
+
+  private static void lambda$get$0(org.objectweb.asm.ClassWriter, java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction);
+    descriptor: (Lorg/objectweb/asm/ClassWriter;Ljava/lang/String;Lcom/dfsek/paralithic/functions/dynamic/DynamicFunction;)V
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: aload_1
+         3: getstatic     #232                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+         6: invokedynamic #235,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        11: aconst_null
+        12: aconst_null
+        13: invokevirtual #236                // Method org/objectweb/asm/ClassWriter.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lorg/objectweb/asm/FieldVisitor;
+        16: pop
+        17: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: lconst_0
+         1: putstatic     #19                 // Field builds:J
+         4: ldc           #240                // String true
+         6: ldc           #242                // String paralithic.debug.dump
+         8: invokestatic  #244                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        11: invokevirtual #247                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        14: putstatic     #111                // Field DUMP:Z
+        17: ldc           #224                // class com/dfsek/paralithic/Expression
+        19: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        22: putstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        25: ldc           #255                // class com/dfsek/paralithic/functions/dynamic/DynamicFunction
+        27: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        30: putstatic     #232                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+        33: ldc_w         #257                // class com/dfsek/paralithic/functions/dynamic/Context
+        36: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        39: putstatic     #78                 // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+        42: ldc           #4                  // class java/lang/Object
+        44: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        47: putstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        50: return
+}
+P121_CONTEXT_CONSUMER Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction.class 23fc4461945f98d39894610a75df3d578fb9d932f54ebf471c8c276d2a3e1006
+Compiled from "UserDefinedFunction.java"
+public class com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction implements com.dfsek.paralithic.functions.dynamic.DynamicFunction {
+  private static final java.util.Map<com.dfsek.terra.addons.noise.config.templates.FunctionTemplate, com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction> CACHE;
+    descriptor: Ljava/util/Map;
+
+  private final com.dfsek.paralithic.Expression expression;
+    descriptor: Lcom/dfsek/paralithic/Expression;
+
+  private final int args;
+    descriptor: I
+
+  protected com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction(com.dfsek.paralithic.Expression, int);
+    descriptor: (Lcom/dfsek/paralithic/Expression;I)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field expression:Lcom/dfsek/paralithic/Expression;
+         9: aload_0
+        10: iload_2
+        11: putfield      #13                 // Field args:I
+        14: return
+
+  public static com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction newInstance(com.dfsek.terra.addons.noise.config.templates.FunctionTemplate) throws com.dfsek.paralithic.eval.tokenizer.ParseException;
+    descriptor: (Lcom/dfsek/terra/addons/noise/config/templates/FunctionTemplate;)Lcom/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction;
+    Code:
+         0: getstatic     #17                 // Field CACHE:Ljava/util/Map;
+         3: aload_0
+         4: invokeinterface #21,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         9: checkcast     #8                  // class com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction
+        12: astore_1
+        13: aload_1
+        14: ifnonnull     183
+        17: new           #27                 // class com/dfsek/paralithic/eval/parser/Parser
+        20: dup
+        21: aload_0
+        22: invokevirtual #29                 // Method com/dfsek/terra/addons/noise/config/templates/FunctionTemplate.getParseOptions:()Lcom/dfsek/paralithic/eval/parser/Parser$ParseOptions;
+        25: invokespecial #35                 // Method com/dfsek/paralithic/eval/parser/Parser."<init>":(Lcom/dfsek/paralithic/eval/parser/Parser$ParseOptions;)V
+        28: astore_2
+        29: new           #38                 // class com/dfsek/paralithic/eval/parser/Scope
+        32: dup
+        33: invokespecial #40                 // Method com/dfsek/paralithic/eval/parser/Scope."<init>":()V
+        36: astore_3
+        37: new           #38                 // class com/dfsek/paralithic/eval/parser/Scope
+        40: dup
+        41: invokespecial #40                 // Method com/dfsek/paralithic/eval/parser/Scope."<init>":()V
+        44: aload_3
+        45: invokevirtual #41                 // Method com/dfsek/paralithic/eval/parser/Scope.withParent:(Lcom/dfsek/paralithic/eval/parser/Scope;)Lcom/dfsek/paralithic/eval/parser/Scope;
+        48: astore        4
+        50: aload_0
+        51: invokevirtual #45                 // Method com/dfsek/terra/addons/noise/config/templates/FunctionTemplate.getArgs:()Ljava/util/List;
+        54: aload         4
+        56: dup
+        57: invokestatic  #49                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        60: pop
+        61: invokedynamic #54,  0             // InvokeDynamic #0:accept:(Lcom/dfsek/paralithic/eval/parser/Scope;)Ljava/util/function/Consumer;
+        66: invokeinterface #58,  2           // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+        71: aload_0
+        72: invokevirtual #64                 // Method com/dfsek/terra/addons/noise/config/templates/FunctionTemplate.getFunctions:()Ljava/util/LinkedHashMap;
+        75: invokevirtual #68                 // Method java/util/LinkedHashMap.entrySet:()Ljava/util/Set;
+        78: invokeinterface #74,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        83: astore        5
+        85: aload         5
+        87: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        92: ifeq          145
+        95: aload         5
+        97: invokeinterface #86,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       102: checkcast     #90                 // class java/util/Map$Entry
+       105: astore        6
+       107: aload         6
+       109: invokeinterface #92,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       114: checkcast     #95                 // class java/lang/String
+       117: astore        7
+       119: aload         6
+       121: invokeinterface #97,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       126: checkcast     #30                 // class com/dfsek/terra/addons/noise/config/templates/FunctionTemplate
+       129: astore        8
+       131: aload_2
+       132: aload         7
+       134: aload         8
+       136: invokestatic  #100                // Method newInstance:(Lcom/dfsek/terra/addons/noise/config/templates/FunctionTemplate;)Lcom/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction;
+       139: invokevirtual #104                // Method com/dfsek/paralithic/eval/parser/Parser.registerFunction:(Ljava/lang/String;Lcom/dfsek/paralithic/functions/Function;)V
+       142: goto          85
+       145: new           #8                  // class com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction
+       148: dup
+       149: aload_2
+       150: aload_0
+       151: invokevirtual #108                // Method com/dfsek/terra/addons/noise/config/templates/FunctionTemplate.getFunction:()Ljava/lang/String;
+       154: aload         4
+       156: invokevirtual #112                // Method com/dfsek/paralithic/eval/parser/Parser.parse:(Ljava/lang/String;Lcom/dfsek/paralithic/eval/parser/Scope;)Lcom/dfsek/paralithic/Expression;
+       159: aload_0
+       160: invokevirtual #45                 // Method com/dfsek/terra/addons/noise/config/templates/FunctionTemplate.getArgs:()Ljava/util/List;
+       163: invokeinterface #116,  1          // InterfaceMethod java/util/List.size:()I
+       168: invokespecial #120                // Method "<init>":(Lcom/dfsek/paralithic/Expression;I)V
+       171: astore_1
+       172: getstatic     #17                 // Field CACHE:Ljava/util/Map;
+       175: aload_0
+       176: aload_1
+       177: invokeinterface #123,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       182: pop
+       183: aload_1
+       184: areturn
+
+  public double eval(double...);
+    descriptor: ([D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field expression:Lcom/dfsek/paralithic/Expression;
+         4: aload_1
+         5: invokeinterface #127,  2          // InterfaceMethod com/dfsek/paralithic/Expression.evaluate:([D)D
+        10: dreturn
+
+  public double eval(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field expression:Lcom/dfsek/paralithic/Expression;
+         4: aload_1
+         5: aload_2
+         6: invokeinterface #133,  3          // InterfaceMethod com/dfsek/paralithic/Expression.evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        11: dreturn
+
+  public int getArgNumber();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field args:I
+         4: ireturn
+
+  public com.dfsek.paralithic.node.Statefulness statefulness();
+    descriptor: ()Lcom/dfsek/paralithic/node/Statefulness;
+    Code:
+         0: getstatic     #136                // Field com/dfsek/paralithic/node/Statefulness.STATELESS:Lcom/dfsek/paralithic/node/Statefulness;
+         3: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #142                // class java/util/HashMap
+         3: dup
+         4: invokespecial #144                // Method java/util/HashMap."<init>":()V
+         7: putstatic     #17                 // Field CACHE:Ljava/util/Map;
+        10: return
+}
+P121_CONTEXT_CONSUMER Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/paralithic/Expression.class e52f5e9325428a6903475694f69de2c03904e416e579c12515dd4557104ef67c
+Compiled from "Expression.java"
+public interface com.dfsek.paralithic.Expression {
+  public static final com.dfsek.paralithic.functions.dynamic.Context DEFAULT_CONTEXT;
+    descriptor: Lcom/dfsek/paralithic/functions/dynamic/Context;
+
+  public default double evaluate(double...);
+    descriptor: ([D)D
+    Code:
+         0: aload_0
+         1: getstatic     #1                  // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+         4: aload_1
+         5: invokeinterface #7,  3            // InterfaceMethod evaluate:(Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+        10: dreturn
+
+  public abstract double evaluate(com.dfsek.paralithic.functions.dynamic.Context, double...);
+    descriptor: (Lcom/dfsek/paralithic/functions/dynamic/Context;[D)D
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #11                 // class com/dfsek/paralithic/Expression$1
+         3: dup
+         4: invokespecial #13                 // Method com/dfsek/paralithic/Expression$1."<init>":()V
+         7: putstatic     #1                  // Field DEFAULT_CONTEXT:Lcom/dfsek/paralithic/functions/dynamic/Context;
+        10: return
+}
+P121_CONTEXT_CONSUMER Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar com/dfsek/paralithic/eval/ExpressionBuilder.class e6d5b1d55b2d202c93904f55416eae8c548a6c6d71a3227f32960fb8e8d42157
+Compiled from "ExpressionBuilder.java"
+public class com.dfsek.paralithic.eval.ExpressionBuilder {
+  private static long builds;
+    descriptor: J
+
+  private static final boolean DUMP;
+    descriptor: Z
+
+  public static final java.lang.String EXPRESSION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String DYNAMIC_FUNCTION_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String CONTEXT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  public static final java.lang.String OBJECT_CLASS_NAME;
+    descriptor: Ljava/lang/String;
+
+  private final java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction> functions;
+    descriptor: Ljava/util/Map;
+
+  public com.dfsek.paralithic.eval.ExpressionBuilder(java.util.Map<java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction>);
+    descriptor: (Ljava/util/Map;)V
+    Code:
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #9                  // Field functions:Ljava/util/Map;
+         9: return
+
+  public com.dfsek.paralithic.Expression get(com.dfsek.paralithic.node.Node);
+    descriptor: (Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/Expression;
+    Code:
+         0: getstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+         3: getstatic     #19                 // Field builds:J
+         6: invokedynamic #23,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;J)Ljava/lang/String;
+        11: astore_2
+        12: new           #27                 // class org/objectweb/asm/ClassWriter
+        15: dup
+        16: iconst_3
+        17: invokespecial #29                 // Method org/objectweb/asm/ClassWriter."<init>":(I)V
+        20: astore_3
+        21: aload_0
+        22: getfield      #9                  // Field functions:Ljava/util/Map;
+        25: aload_3
+        26: invokedynamic #32,  0             // InvokeDynamic #1:accept:(Lorg/objectweb/asm/ClassWriter;)Ljava/util/function/BiConsumer;
+        31: invokeinterface #36,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        36: aload_3
+        37: bipush        52
+        39: iconst_1
+        40: aload_2
+        41: aconst_null
+        42: getstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        45: iconst_1
+        46: anewarray     #45                 // class java/lang/String
+        49: dup
+        50: iconst_0
+        51: getstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        54: aastore
+        55: invokevirtual #47                 // Method org/objectweb/asm/ClassWriter.visit:(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+        58: aload_3
+        59: iconst_1
+        60: ldc           #51                 // String <init>
+        62: ldc           #52                 // String ()V
+        64: aconst_null
+        65: aconst_null
+        66: invokevirtual #53                 // Method org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lorg/objectweb/asm/MethodVisitor;
+        69: astore        4
+        71: aload         4
+        73: invokevirtual #57                 // Method org/objectweb/asm/MethodVisitor.visitCode:()V
+        76: aload         4
+        78: bipush        25
+        80: iconst_0
+        81: invokevirtual #62                 // Method org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V
+        84: aload         4
+        86: sipush        183
+        89: getstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        92: ldc           #51                 // String <init>
+        94: ldc           #52                 // String ()V
+        96: iconst_0
+        97: invokevirtual #66                 // Method org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+       100: aload         4
+       102: sipush        177
+       105: invokevirtual #70                 // Method org/objectweb/asm/MethodVisitor.visitInsn:(I)V
+       108: aload         4
+       110: iconst_0
+       111: iconst_0
+       112: invokevirtual #73                 // Method org/objectweb/asm/MethodVisitor.visitMaxs:(II)V
+       115: aload_3
+       116: iconst_1
+       117: ldc           #76                 // String evaluate
+       119: getstatic     #78                 // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+       122: invokedynamic #81,  0             // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       127: aconst_null
+       128: aconst_null
+       129: invokevirtual #53                 // Method org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lorg/objectweb/asm/MethodVisitor;
+       132: astore        5
+       134: aload         5
+       136: invokevirtual #57                 // Method org/objectweb/asm/MethodVisitor.visitCode:()V
+       139: aload_1
+       140: invokestatic  #84                 // Method com/dfsek/paralithic/node/NodeUtils.simplify:(Lcom/dfsek/paralithic/node/Node;)Lcom/dfsek/paralithic/node/Node;
+       143: astore        6
+       145: aload         6
+       147: aload         5
+       149: aload_2
+       150: invokeinterface #90,  3           // InterfaceMethod com/dfsek/paralithic/node/Node.apply:(Lorg/objectweb/asm/MethodVisitor;Ljava/lang/String;)V
+       155: aload         5
+       157: sipush        175
+       160: invokevirtual #70                 // Method org/objectweb/asm/MethodVisitor.visitInsn:(I)V
+       163: aload         5
+       165: iconst_0
+       166: iconst_0
+       167: invokevirtual #73                 // Method org/objectweb/asm/MethodVisitor.visitMaxs:(II)V
+       170: new           #96                 // class com/dfsek/paralithic/util/DynamicClassLoader
+       173: dup
+       174: invokespecial #98                 // Method com/dfsek/paralithic/util/DynamicClassLoader."<init>":()V
+       177: astore        7
+       179: aload_3
+       180: invokevirtual #99                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+       183: astore        8
+       185: aload         7
+       187: aload_2
+       188: bipush        47
+       190: bipush        46
+       192: invokevirtual #103                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+       195: aload_3
+       196: invokevirtual #99                 // Method org/objectweb/asm/ClassWriter.toByteArray:()[B
+       199: invokevirtual #107                // Method com/dfsek/paralithic/util/DynamicClassLoader.defineClass:(Ljava/lang/String;[B)Ljava/lang/Class;
+       202: astore        9
+       204: getstatic     #111                // Field DUMP:Z
+       207: ifeq          315
+       210: new           #115                // class java/io/File
+       213: dup
+       214: getstatic     #19                 // Field builds:J
+       217: invokedynamic #117,  0            // InvokeDynamic #3:makeConcatWithConstants:(J)Ljava/lang/String;
+       222: invokespecial #120                // Method java/io/File."<init>":(Ljava/lang/String;)V
+       225: astore        10
+       227: aload         10
+       229: invokevirtual #123                // Method java/io/File.getParentFile:()Ljava/io/File;
+       232: invokevirtual #127                // Method java/io/File.mkdirs:()Z
+       235: pop
+       236: getstatic     #131                // Field java/lang/System.out:Ljava/io/PrintStream;
+       239: aload         9
+       241: invokevirtual #137                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+       244: aload         10
+       246: invokevirtual #143                // Method java/io/File.getAbsolutePath:()Ljava/lang/String;
+       249: invokedynamic #146,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       254: invokevirtual #149                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       257: new           #154                // class java/io/FileOutputStream
+       260: dup
+       261: aload         10
+       263: invokespecial #156                // Method java/io/FileOutputStream."<init>":(Ljava/io/File;)V
+       266: astore        11
+       268: aload         11
+       270: aload         8
+       272: invokevirtual #159                // Method java/io/FileOutputStream.write:([B)V
+       275: aload         11
+       277: invokevirtual #163                // Method java/io/FileOutputStream.close:()V
+       280: goto          305
+       283: astore        12
+       285: aload         11
+       287: invokevirtual #163                // Method java/io/FileOutputStream.close:()V
+       290: goto          302
+       293: astore        13
+       295: aload         12
+       297: aload         13
+       299: invokevirtual #168                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       302: aload         12
+       304: athrow
+       305: goto          315
+       308: astore        11
+       310: aload         11
+       312: invokevirtual #174                // Method java/io/IOException.printStackTrace:()V
+       315: getstatic     #19                 // Field builds:J
+       318: lconst_1
+       319: ladd
+       320: putstatic     #19                 // Field builds:J
+       323: aload         9
+       325: iconst_0
+       326: anewarray     #138                // class java/lang/Class
+       329: invokevirtual #177                // Method java/lang/Class.getDeclaredConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+       332: iconst_0
+       333: anewarray     #4                  // class java/lang/Object
+       336: invokevirtual #181                // Method java/lang/reflect/Constructor.newInstance:([Ljava/lang/Object;)Ljava/lang/Object;
+       339: astore        10
+       341: aload_0
+       342: getfield      #9                  // Field functions:Ljava/util/Map;
+       345: invokeinterface #187,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       350: invokeinterface #191,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       355: astore        11
+       357: aload         11
+       359: invokeinterface #197,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       364: ifeq          409
+       367: aload         11
+       369: invokeinterface #202,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       374: checkcast     #206                // class java/util/Map$Entry
+       377: astore        12
+       379: aload         9
+       381: aload         12
+       383: invokeinterface #208,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       388: checkcast     #45                 // class java/lang/String
+       391: invokevirtual #211                // Method java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;
+       394: aload         10
+       396: aload         12
+       398: invokeinterface #215,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       403: invokevirtual #218                // Method java/lang/reflect/Field.set:(Ljava/lang/Object;Ljava/lang/Object;)V
+       406: goto          357
+       409: aload         10
+       411: checkcast     #224                // class com/dfsek/paralithic/Expression
+       414: areturn
+       415: astore        10
+       417: new           #228                // class java/lang/Error
+       420: dup
+       421: aload         10
+       423: invokespecial #230                // Method java/lang/Error."<init>":(Ljava/lang/Throwable;)V
+       426: athrow
+      Exception table:
+         from    to  target type
+           268   275   283   Class java/lang/Throwable
+           285   290   293   Class java/lang/Throwable
+           257   305   308   Class java/io/IOException
+           323   414   415   Class java/lang/ReflectiveOperationException
+
+  public static java.lang.String dynamicName(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokevirtual #137                // Method java/lang/Class.getCanonicalName:()Ljava/lang/String;
+         4: bipush        46
+         6: bipush        47
+         8: invokevirtual #103                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+        11: areturn
+
+  private static void lambda$get$0(org.objectweb.asm.ClassWriter, java.lang.String, com.dfsek.paralithic.functions.dynamic.DynamicFunction);
+    descriptor: (Lorg/objectweb/asm/ClassWriter;Ljava/lang/String;Lcom/dfsek/paralithic/functions/dynamic/DynamicFunction;)V
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: aload_1
+         3: getstatic     #232                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+         6: invokedynamic #235,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        11: aconst_null
+        12: aconst_null
+        13: invokevirtual #236                // Method org/objectweb/asm/ClassWriter.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lorg/objectweb/asm/FieldVisitor;
+        16: pop
+        17: return
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: lconst_0
+         1: putstatic     #19                 // Field builds:J
+         4: ldc           #240                // String true
+         6: ldc           #242                // String paralithic.debug.dump
+         8: invokestatic  #244                // Method java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;
+        11: invokevirtual #247                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        14: putstatic     #111                // Field DUMP:Z
+        17: ldc           #224                // class com/dfsek/paralithic/Expression
+        19: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        22: putstatic     #15                 // Field EXPRESSION_CLASS_NAME:Ljava/lang/String;
+        25: ldc           #255                // class com/dfsek/paralithic/functions/dynamic/DynamicFunction
+        27: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        30: putstatic     #232                // Field DYNAMIC_FUNCTION_CLASS_NAME:Ljava/lang/String;
+        33: ldc_w         #257                // class com/dfsek/paralithic/functions/dynamic/Context
+        36: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        39: putstatic     #78                 // Field CONTEXT_CLASS_NAME:Ljava/lang/String;
+        42: ldc           #4                  // class java/lang/Object
+        44: invokestatic  #251                // Method dynamicName:(Ljava/lang/Class;)Ljava/lang/String;
+        47: putstatic     #42                 // Field OBJECT_CLASS_NAME:Ljava/lang/String;
+        50: return
+}
