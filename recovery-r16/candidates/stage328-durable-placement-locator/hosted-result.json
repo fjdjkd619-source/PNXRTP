@@ -1,0 +1,20 @@
+{
+  "run": 52880711706,
+  "job": 163708457035,
+  "artifact": 18295427459,
+  "verdict": "PASS actual copy-only locator parity; all actual IDs unique",
+  "frames": 122621,
+  "placementEvents": 121294,
+  "unique": 121294,
+  "samples": 128,
+  "rootBytes": 17088,
+  "rootOpenMs": 0.726,
+  "segmentLoads": 88,
+  "cacheHits": 168,
+  "requests": 257,
+  "sourceSha": "85585f1c158ff3d03661f4b270dc02e4a25b4d9e59fb663b381cb060b65a7dc6",
+  "nativeSpoolLocationMatch": true,
+  "duplicateCorrectedContractRun": 52881095026,
+  "duplicateContract": "PASS earliest equal duplicate and conflicting duplicate refusal; independent corrected source contract, original actual run had all unique IDs.",
+  "boundary": "No live authority or actual native startup claim."
+}
