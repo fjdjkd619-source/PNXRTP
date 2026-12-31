@@ -1,4 +1,4 @@
-name: P121 staged publisher target window and real near visibility
+name: P121 staged publisher target window with bundled ASM
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
