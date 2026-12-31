@@ -1,4 +1,4 @@
-name: P121 compact exact stable locator and atomic combined mount admission
+name: P121 compact exact stable locator and atomic combined mount admission (exact name fixture)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
