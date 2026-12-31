@@ -186,7 +186,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native client motion and observed server positions
+      - name: Actual native client motion and durable digest timing (field preimage repair)
         env:
           PNX_RAW_DIGEST: ${{ matrix.raw }}
           PNX_TRAVEL: ${{ matrix.travel }}

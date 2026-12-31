@@ -113,7 +113,7 @@ s=once(s,a,'''            long timingNativeEnd=System.nanoTime();
             if(Boolean.getBoolean("pnxterra.fixture.persistTiming")){
                 long n=PERSIST_TIMING_COUNT.incrementAndGet();if(n<=16||(n&31)==0)System.out.printf(java.util.Locale.ROOT,"P121_PERSIST_DIGEST n=%d preMs=%.3f nativeMs=%.3f ackMs=%.3f%n",n,(timingPreEnd-timingBegin)/1e6,(timingNativeEnd-timingPreEnd)/1e6,(System.nanoTime()-timingNativeEnd)/1e6);
             }''')
-a="    private final String worldKey;"
+a="    private final String worldKey;\n    private final PlacementJournal journal;"
 s=once(s,a,"    private static final java.util.concurrent.atomic.AtomicLong PERSIST_TIMING_COUNT=new java.util.concurrent.atomic.AtomicLong();\n"+a)
 p.write_text(s)
 
