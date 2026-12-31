@@ -1,0 +1,23 @@
+{
+  "run": 52896034598,
+  "job": 163759317499,
+  "verdict": "PASS isolated native same-instance oracle, crash, raw locator, packed corruption",
+  "initial": 1924,
+  "final": 1937,
+  "epochs": 4,
+  "rollMs": [
+    27.763,
+    17.236
+  ],
+  "microbench": {
+    "exactObjects": 2000,
+    "ordinaryMs": 1126.385,
+    "packedMs": 53.711,
+    "oneForcedPack": true,
+    "dataCorruptionRejected": true,
+    "indexCorruptionRejected": true
+  },
+  "nativeInitialPacks": 2,
+  "nativeInitialObjects": 3577,
+  "nativeInitialBytes": 1111829
+}
