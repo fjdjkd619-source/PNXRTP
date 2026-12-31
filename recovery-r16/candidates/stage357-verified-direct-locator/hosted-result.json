@@ -1,0 +1,17 @@
+{
+  "run": 52893435967,
+  "job": 163750766787,
+  "verdict": "PASS",
+  "scope": "isolated 32 repeated historical placement lookups; shadow includes full scan, not pure baseline or server throughput",
+  "count": 66,
+  "segmentVerifications": 2,
+  "direct32Ms": 7.315,
+  "fullShadow32Ms": 314.472,
+  "restoredMtimeMutationRejected": true,
+  "wrongOffsetRejected": true,
+  "initial": 1924,
+  "final": 1937,
+  "epochs": 4,
+  "exactOracle": true,
+  "forcedCrash": true
+}
