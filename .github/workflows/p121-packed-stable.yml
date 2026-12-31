@@ -1,4 +1,4 @@
-name: P121 combined compact exact terrain, packed shared biome columns and stable state reads
+name: P121 packed exact combined terrain memo revision 2
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]

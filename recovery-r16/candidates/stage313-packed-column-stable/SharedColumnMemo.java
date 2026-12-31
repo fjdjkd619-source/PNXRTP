@@ -5,7 +5,6 @@ import com.dfsek.terra.api.world.biome.generation.BiomeProvider;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicIntegerArray;
-import java.util.concurrent.atomic.LongAdder;
 
 /** Exact receipt-bound column memo shared by the compute workers. Cache never
  * owns a world, chunk, mutable sampler or thread. Full seed and signed address.
@@ -18,7 +17,11 @@ final class SharedColumnMemo implements BiomeProvider {
     private final BiomeProvider delegate;
     private final boolean shadow=Boolean.getBoolean("pnxterra.shared.column.shadow");
     private record Key(long seed,int cx,int cz){}
-    private static final class Group { final AtomicReferenceArray<Biome> cells=new AtomicReferenceArray<>(256*H); }
+    private static final class Group { final AtomicIntegerArray cells=new AtomicIntegerArray((256*H+1)/2); }
+    private final IdentityHashMap<Biome,Integer> codes=new IdentityHashMap<>();
+    private final Biome[] dictionary;
+    private static final class Counts {long hits,misses;}
+    private final ThreadLocal<Counts> counters=ThreadLocal.withInitial(Counts::new);
     private final LinkedHashMap<Key,Group> groups=new LinkedHashMap<>(GROUP_CAP,.75f,true);
     static BiomeProvider wrap(BiomeProvider p,boolean immutable){
         return immutable&&Boolean.getBoolean("pnxterra.shared.column")&&p.getClass().getName().equals(PROVIDER)?new SharedColumnMemo(p):p;
