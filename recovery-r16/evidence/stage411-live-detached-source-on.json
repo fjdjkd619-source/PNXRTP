@@ -1,0 +1,546 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 23.515,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ],
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 160.222,
+      "clientExit": 0,
+      "receivedCoords": 81,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.375,
+          "actualForwardBlocks": 80.262,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 178
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.375,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 2,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 320
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=128.259 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_RECEIVED_COORD 6 1 bytes=32459 atNanos=594856212158",
+        "LOCAL_RECEIVED_COORD 7 -2 bytes=33132 atNanos=603658884721",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 81"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 160.222,
+      "clientExit": 0,
+      "receivedCoords": 75,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.417,
+          "actualForwardBlocks": 65.063,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 235
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 15.999,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 380
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=-81.062 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=-81.062 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=-81.062 y=131.620 z=3.000 mode=RESPAWN",
+        "LOCAL_RECEIVED_COORD -4 4 bytes=27209 atNanos=603925037981",
+        "LOCAL_LEVEL_CHUNK unique=75 totalPayload=2186161",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 75"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 18.28,
+  "p95TickIntervalMs": 1684.83,
+  "generationErrors": [
+    "\u001b[36m08:26:09\u001b[m [\u001b[33mPNX-Terra-dependency-retry\u001b[m] [\u001b[m\u001b[1;31mERROR\u001b[m\u001b[m] Chunk generation task 'Terra Cross-Chunk Finalization' failed for chunk (-8, 2) in level 'world'; rolled back POPULATING -> NEEDS_POPULATION"
+  ],
+  "functionalPass": false,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+  },
+  "firstInventory": {
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ],
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      24812,
+      8401848,
+      1051.97
+    ],
+    [
+      2,
+      46974,
+      8394150,
+      1301.99
+    ],
+    [
+      3,
+      65210,
+      8389687,
+      1239.434
+    ],
+    [
+      4,
+      80146,
+      6870856,
+      1102.299
+    ]
+  ],
+  "rawDirectSections": 529,
+  "retiredRoots": 8,
+  "multiDebtWitness": 1,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 23.517,
+    "spawns": {
+      "R16FixtureB": 116.148,
+      "R16FixtureA": 269.902
+    },
+    "identityRows": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "nameIndex": {
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        4,
+        80146,
+        80146,
+        40.129
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "3826623",
+      "16947188",
+      "20773811",
+      "true"
+    ],
+    [
+      "4563674",
+      "20142728",
+      "24706402",
+      "true"
+    ],
+    [
+      "5167073",
+      "22801988",
+      "27969061",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 1,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      294.963
+    ],
+    [
+      2,
+      405.422
+    ],
+    [
+      3,
+      359.943
+    ],
+    [
+      4,
+      315.778
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "906434",
+      "4119440",
+      "5025874",
+      "true"
+    ],
+    [
+      "1714795",
+      "7718908",
+      "9433703",
+      "true"
+    ],
+    [
+      "2424858",
+      "10663692",
+      "13088550",
+      "true"
+    ],
+    [
+      "2984650",
+      "13083512",
+      "16068162",
+      "true"
+    ]
+  ],
+  "sourcePlanMode": "true",
+  "sourcePlans": 349,
+  "sourcePlanNoPhysical": 0,
+  "sourceReplays": 160,
+  "sourceWaits": 0,
+  "sourceFailures": [],
+  "sourcePlanSamples": [
+    {
+      "x": -2,
+      "z": -4,
+      "ms": 1389.276,
+      "roots": 118,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -2,
+      "z": -2,
+      "ms": 758.967,
+      "roots": 62,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 0,
+      "z": -3,
+      "ms": 667.318,
+      "roots": 50,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 0,
+      "z": -2,
+      "ms": 536.202,
+      "roots": 171,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -5,
+      "z": -2,
+      "ms": 2596.937,
+      "roots": 890,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -6,
+      "z": 2,
+      "ms": 1384.748,
+      "roots": 275,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -4,
+      "z": 1,
+      "ms": 378.968,
+      "roots": 171,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -7,
+      "z": 0,
+      "ms": 559.043,
+      "roots": 64,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 1,
+      "z": 3,
+      "ms": 222.956,
+      "roots": 75,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 2,
+      "z": 5,
+      "ms": 1527.206,
+      "roots": 759,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -2,
+      "z": 4,
+      "ms": 313.35,
+      "roots": 66,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 3,
+      "z": -4,
+      "ms": 252.101,
+      "roots": 61,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -7,
+      "z": 5,
+      "ms": 1192.417,
+      "roots": 255,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -3,
+      "z": 7,
+      "ms": 2460.38,
+      "roots": 986,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 4,
+      "z": -4,
+      "ms": 976.902,
+      "roots": 296,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -7,
+      "z": 6,
+      "ms": 443.106,
+      "roots": 73,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 4,
+      "z": -7,
+      "ms": 2304.024,
+      "roots": 294,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -5,
+      "z": 3,
+      "ms": 405.945,
+      "roots": 77,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -1,
+      "z": -5,
+      "ms": 859.418,
+      "roots": 274,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 2,
+      "z": -5,
+      "ms": 232.507,
+      "roots": 28,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -5,
+      "z": -1,
+      "ms": 558.536,
+      "roots": 152,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 6,
+      "z": 7,
+      "ms": 1092.3,
+      "roots": 91,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -5,
+      "z": 4,
+      "ms": 290.343,
+      "roots": 57,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -5,
+      "z": 5,
+      "ms": 263.228,
+      "roots": 51,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 8,
+      "z": -4,
+      "ms": 1088.295,
+      "roots": 99,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 5,
+      "z": 3,
+      "ms": 4972.197,
+      "roots": 1776,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -4,
+      "z": 5,
+      "ms": 276.458,
+      "roots": 52,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -4,
+      "z": -5,
+      "ms": 553.315,
+      "roots": 152,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": 1,
+      "z": -5,
+      "ms": 1281.047,
+      "roots": 293,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    },
+    {
+      "x": -8,
+      "z": 8,
+      "ms": 1762.358,
+      "roots": 72,
+      "physicalAfter": 9,
+      "beforePhysical": 9
+    }
+  ]
+}
