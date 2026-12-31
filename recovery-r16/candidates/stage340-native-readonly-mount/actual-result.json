@@ -1,0 +1,20 @@
+{
+  "run": 52884982111,
+  "job": 163722733903,
+  "artifact": 18297044615,
+  "verdict": "PASS exact actual native read-only constructor",
+  "frames": 134513,
+  "prefix": 132259,
+  "tail": 2254,
+  "exactTargets": 16,
+  "exactRecords": 2000,
+  "anchors": 12,
+  "acks": 5,
+  "offlineExportMs": 84359.322,
+  "mountedConstructorMs": 3139.531,
+  "nativeTailRecoverMs": 2896.135,
+  "fullNativeConstructorMs": 81141.771,
+  "sameCounters": true,
+  "writesRefused": true,
+  "note": "25.84x constructor reduction on stopped fixture after one-time export; server boot and bound writable authority not proved. Warm spawn12.51s after prewarm."
+}

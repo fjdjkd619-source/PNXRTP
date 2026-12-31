@@ -1,0 +1,21 @@
+{
+  "run": 52884271023,
+  "job": 163720312066,
+  "artifact": 18296208351,
+  "verdict": "PASS actual native bounded private tail projection",
+  "frames": 133363,
+  "prefix": 130458,
+  "tail": 2905,
+  "basePlacements": 129069,
+  "shards": 9758,
+  "offlineExportMs": 88831.753,
+  "mountMs": 2.696,
+  "tailReplayMs": 8045.369,
+  "fullNativeReplayMs": 84616.959,
+  "exactTargets": 16,
+  "exactPlacements": 3979,
+  "anchors": 8,
+  "acks": 15,
+  "sourceSHA": "72f750fa6b125bb81e39aa2c3708bfd6aaef08799a63bd9446bf69ce53b8835c",
+  "note": "Existing native WAL copy, no write authority. Warm spawn2.5s after prewarm."
+}

@@ -1,0 +1,70 @@
+{
+  "run": 52884695252,
+  "verdict": "functional all, exact shadow PASS, strict RED",
+  "jobs": [
+    {
+      "job": 163721773355,
+      "artifact": 18297355597,
+      "mode": "memo",
+      "cap": 12,
+      "spawn": 4,
+      "slow": {
+        "rate": 1.833,
+        "forward": 122.659,
+        "near": 9,
+        "rolling6s": 4,
+        "gap": 3.118
+      },
+      "fast": {
+        "rate": 0.75,
+        "forward": 76.527,
+        "near": 3,
+        "rolling6s": 0,
+        "gap": 14.706
+      }
+    },
+    {
+      "job": 163721773441,
+      "artifact": 18296318046,
+      "mode": "memo",
+      "cap": 20,
+      "spawn": 2,
+      "slow": {
+        "rate": 1.042,
+        "forward": 122.658,
+        "near": 6,
+        "rolling6s": 1,
+        "gap": 5.972
+      },
+      "fast": {
+        "rate": 0.583,
+        "forward": 61.062,
+        "near": 3,
+        "rolling6s": 0,
+        "gap": 16.211
+      }
+    },
+    {
+      "job": 163721773044,
+      "artifact": 18297122278,
+      "mode": "shadow",
+      "cap": 12,
+      "spawn": 2.5,
+      "slow": {
+        "rate": 1,
+        "forward": 122.125,
+        "near": 4,
+        "rolling6s": 1,
+        "gap": 4.611
+      },
+      "fast": {
+        "rate": 0.667,
+        "forward": 36.264,
+        "near": 2,
+        "rolling6s": 0,
+        "gap": 9.216
+      }
+    }
+  ],
+  "note": "Best slow neighborhood fully present, fast gate still RED. Next compare same retention candidate with and without exact directional source focus under identical cap12."
+}
