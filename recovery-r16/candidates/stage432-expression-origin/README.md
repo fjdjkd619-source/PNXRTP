@@ -1,0 +1,2 @@
+# Runtime origin diagnostics only
+Stage431 actual eligible() called but admitted=0/refused1152; marker builder never logged. Independently log runtime class loader and CodeSource, resource SHA for ExpressionBuilder, Parser, Dynamic generated expression, marker/helper and actual samplers, using both helper and generated classloaders. Exact two-addon fixture certificate updated to measured helper bytes. No change to actual numeric path, no claim until actual marker/scratch witnesses. Also separate frozen all-jar inventory. No Nexuz.
