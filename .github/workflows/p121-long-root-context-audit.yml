@@ -1,0 +1,68 @@
+name: P121 exact long nongrid roots and context consumers
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-long-root-context-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Read frozen pack scripts and native context consumers
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,subprocess,re
+          root=Path('ready')
+          expected='08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed'
+          pack=None
+          for f in root.rglob('*.zip'):
+            if hashlib.sha256(f.read_bytes()).hexdigest()==expected:pack=f;break
+          assert pack is not None, [str(f) for f in root.rglob('*.zip')][:20]
+          print('P121_PACK_SOURCE',pack)
+          root_names=['large_pine_tree_procedural','pine_trees','ice_cave_stalactites','ice_cave_stalagmites','underwater_stone_spikes','ice_stalactite','ice_stalagmite','stone_spike']
+          selected=[]
+          with zipfile.ZipFile(pack) as z:
+            for name in z.namelist():
+              if re.search(r'(?:^|/)(?:'+'|'.join(root_names)+r')\.(?:yml|yaml|tesf)$',name,re.I):
+                data=z.read(name);selected.append((name,data.decode('utf-8'),hashlib.sha256(data).hexdigest()))
+            # Include exact feature files by their declared id, irrespective of path.
+            for name in z.namelist():
+              if name.endswith(('.yml','.yaml')) and name not in {n for n,_,_ in selected}:
+                data=z.read(name)
+                if re.search(rb'(?mi)^id:\s*(?:PINE_TREES|ICE_CAVE_STALACTITES|ICE_CAVE_STALAGMITES|UNDERWATER_STONE_SPIKES)\s*$',data):
+                  selected.append((name,data.decode('utf-8'),hashlib.sha256(data).hexdigest()))
+            assert len(selected)>=4,[n for n,_,_ in selected]
+            with open('long-roots.txt','w') as f:
+              for n,d,h in selected:f.write(f'P121_LONG_ROOT {n} {h}\n{d}\n')
+          print(Path('long-roots.txt').read_text())
+          classes=['com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction.class','com/dfsek/paralithic/Expression.class','com/dfsek/paralithic/eval/ExpressionBuilder.class']
+          paths=[root/'plugins/PNX-Terra-1.0.0.jar',*root.joinpath('plugins/PNX-Terra/addons').rglob('*.jar')]
+          found=set()
+          with open('context-consumers.txt','w') as f:
+            for p in paths:
+              with zipfile.ZipFile(p) as z:
+                for n in classes:
+                  if n not in z.namelist():continue
+                  found.add(n)
+                  f.write(f'P121_CONTEXT_CONSUMER {p.name} {n} {hashlib.sha256(z.read(n)).hexdigest()}\n')
+                  f.write(subprocess.run(['javap','-p','-s','-c','-classpath',str(p),n[:-6].replace('/','.')],check=True,stdout=subprocess.PIPE,text=True).stdout)
+          assert set(classes)==found,found
+          print(Path('context-consumers.txt').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-long-roots-context-consumers
+          path: |
+            long-roots.txt
+            context-consumers.txt

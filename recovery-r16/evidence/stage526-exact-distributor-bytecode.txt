@@ -1,0 +1,775 @@
+P121_DISTRIBUTOR_REFERENCE Terra-config-feature-1.0.0-BETA+016961c19-all.jar com/dfsek/terra/addons/feature/ConfiguredFeature.class 6b784398f54410b5a58b9b96712a471f0092829e3f372ef11e6145bb8c9d1e3a
+Compiled from "ConfiguredFeature.java"
+public class com.dfsek.terra.addons.feature.ConfiguredFeature implements com.dfsek.terra.api.structure.feature.Feature {
+  private final com.dfsek.terra.api.util.collection.ProbabilityCollection<com.dfsek.terra.api.structure.Structure> structures;
+    descriptor: Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;
+
+  private final com.dfsek.terra.api.noise.NoiseSampler structureSelector;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  private final com.dfsek.terra.api.structure.feature.Distributor distributor;
+    descriptor: Lcom/dfsek/terra/api/structure/feature/Distributor;
+
+  private final com.dfsek.terra.api.structure.feature.Locator locator;
+    descriptor: Lcom/dfsek/terra/api/structure/feature/Locator;
+
+  private final java.lang.String id;
+    descriptor: Ljava/lang/String;
+
+  public com.dfsek.terra.addons.feature.ConfiguredFeature(com.dfsek.terra.api.util.collection.ProbabilityCollection<com.dfsek.terra.api.structure.Structure>, com.dfsek.terra.api.noise.NoiseSampler, com.dfsek.terra.api.structure.feature.Distributor, com.dfsek.terra.api.structure.feature.Locator, java.lang.String);
+    descriptor: (Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/api/structure/feature/Distributor;Lcom/dfsek/terra/api/structure/feature/Locator;Ljava/lang/String;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field structures:Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field structureSelector:Lcom/dfsek/terra/api/noise/NoiseSampler;
+        14: aload_0
+        15: aload_3
+        16: putfield      #17                 // Field distributor:Lcom/dfsek/terra/api/structure/feature/Distributor;
+        19: aload_0
+        20: aload         4
+        22: putfield      #21                 // Field locator:Lcom/dfsek/terra/api/structure/feature/Locator;
+        25: aload_0
+        26: aload         5
+        28: putfield      #25                 // Field id:Ljava/lang/String;
+        31: return
+
+  public com.dfsek.terra.api.structure.Structure getStructure(com.dfsek.terra.api.world.WritableWorld, int, int, int);
+    descriptor: (Lcom/dfsek/terra/api/world/WritableWorld;III)Lcom/dfsek/terra/api/structure/Structure;
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field structures:Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;
+         4: aload_0
+         5: getfield      #13                 // Field structureSelector:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         8: iload_2
+         9: i2d
+        10: iload_3
+        11: i2d
+        12: iload         4
+        14: i2d
+        15: aload_1
+        16: invokeinterface #29,  1           // InterfaceMethod com/dfsek/terra/api/world/WritableWorld.getSeed:()J
+        21: invokevirtual #35                 // Method com/dfsek/terra/api/util/collection/ProbabilityCollection.get:(Lcom/dfsek/terra/api/noise/NoiseSampler;DDDJ)Ljava/lang/Object;
+        24: checkcast     #41                 // class com/dfsek/terra/api/structure/Structure
+        27: areturn
+
+  public com.dfsek.terra.api.structure.feature.Distributor getDistributor();
+    descriptor: ()Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field distributor:Lcom/dfsek/terra/api/structure/feature/Distributor;
+         4: areturn
+
+  public com.dfsek.terra.api.structure.feature.Locator getLocator();
+    descriptor: ()Lcom/dfsek/terra/api/structure/feature/Locator;
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field locator:Lcom/dfsek/terra/api/structure/feature/Locator;
+         4: areturn
+
+  public java.lang.String getID();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field id:Ljava/lang/String;
+         4: areturn
+}
+P121_DISTRIBUTOR_REFERENCE Terra-config-distributors-1.0.1-BETA+016961c19-all.jar com/dfsek/terra/addons/feature/distributor/distributors/PaddedGridDistributor.class 8d4c58822c7dc65b7ed2cdda115998cf2dd1621775788f6e366631613ab17e0b
+Compiled from "PaddedGridDistributor.java"
+public class com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor implements com.dfsek.terra.api.structure.feature.Distributor {
+  private final int width;
+    descriptor: I
+
+  private final int cellWidth;
+    descriptor: I
+
+  private final int salt;
+    descriptor: I
+
+  public com.dfsek.terra.addons.feature.distributor.distributors.PaddedGridDistributor(int, int, int);
+    descriptor: (III)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iload_1
+         6: putfield      #7                  // Field width:I
+         9: aload_0
+        10: iload_3
+        11: putfield      #13                 // Field salt:I
+        14: aload_0
+        15: iload_1
+        16: iload_2
+        17: iadd
+        18: putfield      #16                 // Field cellWidth:I
+        21: return
+
+  public boolean matches(int, int, long);
+    descriptor: (IIJ)Z
+    Code:
+         0: iload_1
+         1: aload_0
+         2: getfield      #16                 // Field cellWidth:I
+         5: invokestatic  #19                 // Method java/lang/Math.floorDiv:(II)I
+         8: istore        5
+        10: iload_2
+        11: aload_0
+        12: getfield      #16                 // Field cellWidth:I
+        15: invokestatic  #19                 // Method java/lang/Math.floorDiv:(II)I
+        18: istore        6
+        20: new           #25                 // class java/util/Random
+        23: dup
+        24: iload         5
+        26: iload         6
+        28: invokestatic  #27                 // Method com/dfsek/terra/api/util/MathUtil.squash:(II)J
+        31: invokestatic  #33                 // Method com/dfsek/terra/api/util/MathUtil.murmur64:(J)J
+        34: lload_3
+        35: lxor
+        36: aload_0
+        37: getfield      #13                 // Field salt:I
+        40: i2l
+        41: ladd
+        42: invokespecial #37                 // Method java/util/Random."<init>":(J)V
+        45: astore        7
+        47: aload         7
+        49: aload_0
+        50: getfield      #7                  // Field width:I
+        53: invokevirtual #40                 // Method java/util/Random.nextInt:(I)I
+        56: iload         5
+        58: aload_0
+        59: getfield      #16                 // Field cellWidth:I
+        62: imul
+        63: iadd
+        64: istore        8
+        66: aload         7
+        68: aload_0
+        69: getfield      #7                  // Field width:I
+        72: invokevirtual #40                 // Method java/util/Random.nextInt:(I)I
+        75: iload         6
+        77: aload_0
+        78: getfield      #16                 // Field cellWidth:I
+        81: imul
+        82: iadd
+        83: istore        9
+        85: iload_1
+        86: iload         8
+        88: if_icmpne     101
+        91: iload_2
+        92: iload         9
+        94: if_icmpne     101
+        97: iconst_1
+        98: goto          102
+       101: iconst_0
+       102: ireturn
+}
+P121_DISTRIBUTOR_REFERENCE Terra-config-distributors-1.0.1-BETA+016961c19-all.jar com/dfsek/terra/addons/feature/distributor/distributors/PointSetDistributor.class d88cf3691f5d263b2dd311a89bf59156e2824aa298c9a37cae20dd464acd04ec
+Compiled from "PointSetDistributor.java"
+public class com.dfsek.terra.addons.feature.distributor.distributors.PointSetDistributor implements com.dfsek.terra.api.structure.feature.Distributor {
+  private final java.util.Set<com.dfsek.terra.addons.feature.distributor.util.Point> points;
+    descriptor: Ljava/util/Set;
+
+  public com.dfsek.terra.addons.feature.distributor.distributors.PointSetDistributor(java.util.Set<com.dfsek.terra.addons.feature.distributor.util.Point>);
+    descriptor: (Ljava/util/Set;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field points:Ljava/util/Set;
+         9: return
+
+  public boolean matches(int, int, long);
+    descriptor: (IIJ)Z
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field points:Ljava/util/Set;
+         4: new           #13                 // class com/dfsek/terra/addons/feature/distributor/util/Point
+         7: dup
+         8: iload_1
+         9: iload_2
+        10: invokespecial #15                 // Method com/dfsek/terra/addons/feature/distributor/util/Point."<init>":(II)V
+        13: invokeinterface #18,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        18: ireturn
+}
+P121_DISTRIBUTOR_REFERENCE Terra-config-distributors-1.0.1-BETA+016961c19-all.jar com/dfsek/terra/addons/feature/distributor/distributors/SamplerDistributor.class 83db9ac78511a0c98d3fa95c748ac3cb402303c24e981ad6f18d410448433c6a
+Compiled from "SamplerDistributor.java"
+public class com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor implements com.dfsek.terra.api.structure.feature.Distributor {
+  private final com.dfsek.terra.api.noise.NoiseSampler sampler;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  private final double threshold;
+    descriptor: D
+
+  public com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor(com.dfsek.terra.api.noise.NoiseSampler, double);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;D)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field sampler:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         9: aload_0
+        10: dload_2
+        11: putfield      #13                 // Field threshold:D
+        14: return
+
+  public boolean matches(int, int, long);
+    descriptor: (IIJ)Z
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field sampler:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: lload_3
+         5: iload_1
+         6: iload_2
+         7: invokeinterface #17,  5           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JII)D
+        12: aload_0
+        13: getfield      #13                 // Field threshold:D
+        16: dcmpg
+        17: ifge          24
+        20: iconst_1
+        21: goto          25
+        24: iconst_0
+        25: ireturn
+}
+P121_DISTRIBUTOR_REFERENCE Terra-generation-stage-feature-1.1.0-BETA+016961c19-all.jar com/dfsek/terra/addons/generation/feature/FeatureGenerationStage.class 4318412abb98d80f84b3139180b739dc64f6912824f1f34cc6821b502e5d1c96
+Compiled from "FeatureGenerationStage.java"
+public class com.dfsek.terra.addons.generation.feature.FeatureGenerationStage implements com.dfsek.terra.api.world.chunk.generation.stage.GenerationStage,com.dfsek.terra.api.registry.key.StringIdentifiable {
+  private final com.dfsek.terra.api.Platform platform;
+    descriptor: Lcom/dfsek/terra/api/Platform;
+
+  private final java.lang.String id;
+    descriptor: Ljava/lang/String;
+
+  private final java.lang.String profile;
+    descriptor: Ljava/lang/String;
+
+  private final int resolution;
+    descriptor: I
+
+  private final com.dfsek.terra.api.properties.PropertyKey<com.dfsek.terra.addons.generation.feature.config.BiomeFeatures> biomeFeaturesKey;
+    descriptor: Lcom/dfsek/terra/api/properties/PropertyKey;
+
+  private final com.dfsek.terra.api.noise.NoiseSampler blendSampler;
+    descriptor: Lcom/dfsek/terra/api/noise/NoiseSampler;
+
+  private final boolean doBlending;
+    descriptor: Z
+
+  private final double blendAmplitude;
+    descriptor: D
+
+  public com.dfsek.terra.addons.generation.feature.FeatureGenerationStage(com.dfsek.terra.api.Platform, java.lang.String, int, com.dfsek.terra.api.properties.PropertyKey<com.dfsek.terra.addons.generation.feature.config.BiomeFeatures>, com.dfsek.terra.api.noise.NoiseSampler, double);
+    descriptor: (Lcom/dfsek/terra/api/Platform;Ljava/lang/String;ILcom/dfsek/terra/api/properties/PropertyKey;Lcom/dfsek/terra/api/noise/NoiseSampler;D)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field platform:Lcom/dfsek/terra/api/Platform;
+         9: aload_0
+        10: aload_2
+        11: putfield      #13                 // Field id:Ljava/lang/String;
+        14: aload_0
+        15: aload_2
+        16: invokedynamic #17,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        21: putfield      #21                 // Field profile:Ljava/lang/String;
+        24: aload_0
+        25: iload_3
+        26: putfield      #24                 // Field resolution:I
+        29: aload_0
+        30: aload         4
+        32: putfield      #28                 // Field biomeFeaturesKey:Lcom/dfsek/terra/api/properties/PropertyKey;
+        35: aload_0
+        36: aload         5
+        38: putfield      #32                 // Field blendSampler:Lcom/dfsek/terra/api/noise/NoiseSampler;
+        41: aload_0
+        42: dload         6
+        44: dconst_0
+        45: dcmpl
+        46: ifeq          53
+        49: iconst_1
+        50: goto          54
+        53: iconst_0
+        54: putfield      #36                 // Field doBlending:Z
+        57: aload_0
+        58: dload         6
+        60: putfield      #40                 // Field blendAmplitude:D
+        63: return
+
+  public void populate(com.dfsek.terra.api.world.chunk.generation.ProtoWorld);
+    descriptor: (Lcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;)V
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field platform:Lcom/dfsek/terra/api/Platform;
+         4: invokeinterface #44,  1           // InterfaceMethod com/dfsek/terra/api/Platform.getProfiler:()Lcom/dfsek/terra/api/profiler/Profiler;
+         9: aload_0
+        10: getfield      #21                 // Field profile:Ljava/lang/String;
+        13: invokeinterface #50,  2           // InterfaceMethod com/dfsek/terra/api/profiler/Profiler.push:(Ljava/lang/String;)V
+        18: aload_1
+        19: invokeinterface #56,  1           // InterfaceMethod com/dfsek/terra/api/world/chunk/generation/ProtoWorld.centerChunkX:()I
+        24: iconst_4
+        25: ishl
+        26: istore_2
+        27: aload_1
+        28: invokeinterface #62,  1           // InterfaceMethod com/dfsek/terra/api/world/chunk/generation/ProtoWorld.centerChunkZ:()I
+        33: iconst_4
+        34: ishl
+        35: istore_3
+        36: aload_1
+        37: invokeinterface #65,  1           // InterfaceMethod com/dfsek/terra/api/world/chunk/generation/ProtoWorld.getSeed:()J
+        42: lstore        4
+        44: iconst_0
+        45: istore        6
+        47: iload         6
+        49: bipush        16
+        51: if_icmpge     206
+        54: iconst_0
+        55: istore        7
+        57: iload         7
+        59: bipush        16
+        61: if_icmpge     194
+        64: iload_2
+        65: iload         6
+        67: iadd
+        68: istore        8
+        70: iload_3
+        71: iload         7
+        73: iadd
+        74: istore        9
+        76: aload_1
+        77: invokeinterface #69,  1           // InterfaceMethod com/dfsek/terra/api/world/chunk/generation/ProtoWorld.getBiomeProvider:()Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;
+        82: iload         8
+        84: aload_0
+        85: getfield      #36                 // Field doBlending:Z
+        88: ifeq          115
+        91: aload_0
+        92: getfield      #32                 // Field blendSampler:Lcom/dfsek/terra/api/noise/NoiseSampler;
+        95: lload         4
+        97: iload         8
+        99: iload         9
+       101: invokeinterface #73,  5           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JII)D
+       106: aload_0
+       107: getfield      #40                 // Field blendAmplitude:D
+       110: dmul
+       111: d2i
+       112: goto          116
+       115: iconst_0
+       116: iadd
+       117: iload         9
+       119: aload_0
+       120: getfield      #36                 // Field doBlending:Z
+       123: ifeq          152
+       126: aload_0
+       127: getfield      #32                 // Field blendSampler:Lcom/dfsek/terra/api/noise/NoiseSampler;
+       130: lload         4
+       132: lconst_1
+       133: ladd
+       134: iload         8
+       136: iload         9
+       138: invokeinterface #73,  5           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JII)D
+       143: aload_0
+       144: getfield      #40                 // Field blendAmplitude:D
+       147: dmul
+       148: d2i
+       149: goto          153
+       152: iconst_0
+       153: iadd
+       154: aload_1
+       155: invokeinterface #79,  4           // InterfaceMethod com/dfsek/terra/api/world/biome/generation/BiomeProvider.getColumn:(IILcom/dfsek/terra/api/world/info/WorldProperties;)Lcom/dfsek/terra/api/util/Column;
+       160: aload_0
+       161: getfield      #24                 // Field resolution:I
+       164: aload_0
+       165: iload         8
+       167: iload         9
+       169: lload         4
+       171: aload_1
+       172: invokedynamic #85,  0             // InvokeDynamic #1:accept:(Lcom/dfsek/terra/addons/generation/feature/FeatureGenerationStage;IIJLcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;)Lcom/dfsek/terra/api/util/function/IntIntObjConsumer;
+       177: invokeinterface #89,  3           // InterfaceMethod com/dfsek/terra/api/util/Column.forRanges:(ILcom/dfsek/terra/api/util/function/IntIntObjConsumer;)V
+       182: iload         7
+       184: aload_0
+       185: getfield      #24                 // Field resolution:I
+       188: iadd
+       189: istore        7
+       191: goto          57
+       194: iload         6
+       196: aload_0
+       197: getfield      #24                 // Field resolution:I
+       200: iadd
+       201: istore        6
+       203: goto          47
+       206: aload_0
+       207: getfield      #7                  // Field platform:Lcom/dfsek/terra/api/Platform;
+       210: invokeinterface #44,  1           // InterfaceMethod com/dfsek/terra/api/Platform.getProfiler:()Lcom/dfsek/terra/api/profiler/Profiler;
+       215: aload_0
+       216: getfield      #21                 // Field profile:Ljava/lang/String;
+       219: invokeinterface #95,  2           // InterfaceMethod com/dfsek/terra/api/profiler/Profiler.pop:(Ljava/lang/String;)V
+       224: return
+
+  static void generateFeatureStructure(java.lang.String, com.dfsek.terra.api.structure.Structure, com.dfsek.terra.api.util.vector.Vector3Int, com.dfsek.terra.api.world.chunk.generation.ProtoWorld, java.util.Random);
+    descriptor: (Ljava/lang/String;Lcom/dfsek/terra/api/structure/Structure;Lcom/dfsek/terra/api/util/vector/Vector3Int;Lcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;Ljava/util/Random;)V
+    Code:
+         0: aload_3
+         1: instanceof    #98                 // class com/dfsek/terra/api/world/PlacementGuardHost
+         4: ifeq          16
+         7: aload_3
+         8: checkcast     #98                 // class com/dfsek/terra/api/world/PlacementGuardHost
+        11: astore        5
+        13: goto          31
+        16: aload_1
+        17: aload_2
+        18: aload_3
+        19: aload         4
+        21: getstatic     #100                // Field com/dfsek/terra/api/util/Rotation.NONE:Lcom/dfsek/terra/api/util/Rotation;
+        24: invokeinterface #106,  5          // InterfaceMethod com/dfsek/terra/api/structure/Structure.generate:(Lcom/dfsek/terra/api/util/vector/Vector3Int;Lcom/dfsek/terra/api/world/WritableWorld;Ljava/util/Random;Lcom/dfsek/terra/api/util/Rotation;)Z
+        29: pop
+        30: return
+        31: aload_1
+        32: instanceof    #112                // class com/dfsek/terra/api/structure/IdentifiedStructure
+        35: ifeq          54
+        38: aload_1
+        39: checkcast     #112                // class com/dfsek/terra/api/structure/IdentifiedStructure
+        42: astore        8
+        44: aload         8
+        46: invokeinterface #114,  1          // InterfaceMethod com/dfsek/terra/api/structure/IdentifiedStructure.getID:()Ljava/lang/String;
+        51: goto          86
+        54: aload_1
+        55: instanceof    #118                // class com/dfsek/terra/api/registry/key/StringIdentifiable
+        58: ifeq          77
+        61: aload_1
+        62: checkcast     #118                // class com/dfsek/terra/api/registry/key/StringIdentifiable
+        65: astore        7
+        67: aload         7
+        69: invokeinterface #120,  1          // InterfaceMethod com/dfsek/terra/api/registry/key/StringIdentifiable.getID:()Ljava/lang/String;
+        74: goto          86
+        77: aload_1
+        78: invokeinterface #121,  1          // InterfaceMethod com/dfsek/terra/api/structure/Structure.getClass:()Ljava/lang/Class;
+        83: invokevirtual #125                // Method java/lang/Class.getName:()Ljava/lang/String;
+        86: astore        6
+        88: aload         5
+        90: aload_0
+        91: aload         6
+        93: aload_2
+        94: getstatic     #100                // Field com/dfsek/terra/api/util/Rotation.NONE:Lcom/dfsek/terra/api/util/Rotation;
+        97: invokeinterface #130,  5          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost.beginPlacement:(Ljava/lang/String;Ljava/lang/String;Lcom/dfsek/terra/api/util/vector/Vector3Int;Lcom/dfsek/terra/api/util/Rotation;)Lcom/dfsek/terra/api/world/PlacementGuardHost$PlacementScope;
+       102: astore        7
+       104: aload         7
+       106: invokeinterface #134,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.accepted:()Z
+       111: ifne          127
+       114: aload         7
+       116: ifnull        126
+       119: aload         7
+       121: invokeinterface #140,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.close:()V
+       126: return
+       127: aload_1
+       128: aload_2
+       129: aload_3
+       130: aload         4
+       132: getstatic     #100                // Field com/dfsek/terra/api/util/Rotation.NONE:Lcom/dfsek/terra/api/util/Rotation;
+       135: invokeinterface #106,  5          // InterfaceMethod com/dfsek/terra/api/structure/Structure.generate:(Lcom/dfsek/terra/api/util/vector/Vector3Int;Lcom/dfsek/terra/api/world/WritableWorld;Ljava/util/Random;Lcom/dfsek/terra/api/util/Rotation;)Z
+       140: ifeq          169
+       143: aload         7
+       145: invokeinterface #143,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.commit:()Z
+       150: ifne          176
+       153: new           #146                // class java/lang/IllegalStateException
+       156: dup
+       157: aload_0
+       158: aload         6
+       160: invokedynamic #148,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       165: invokespecial #151                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+       168: athrow
+       169: aload         7
+       171: invokeinterface #153,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.abort:()V
+       176: goto          203
+       179: astore        8
+       181: aload         7
+       183: invokeinterface #153,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.abort:()V
+       188: goto          200
+       191: astore        9
+       193: aload         8
+       195: aload         9
+       197: invokevirtual #160                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       200: aload         8
+       202: athrow
+       203: aload         7
+       205: ifnull        247
+       208: aload         7
+       210: invokeinterface #140,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.close:()V
+       215: goto          247
+       218: astore        8
+       220: aload         7
+       222: ifnull        244
+       225: aload         7
+       227: invokeinterface #140,  1          // InterfaceMethod com/dfsek/terra/api/world/PlacementGuardHost$PlacementScope.close:()V
+       232: goto          244
+       235: astore        9
+       237: aload         8
+       239: aload         9
+       241: invokevirtual #160                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+       244: aload         8
+       246: athrow
+       247: return
+      Exception table:
+         from    to  target type
+           127   176   179   Class java/lang/RuntimeException
+           127   176   179   Class java/lang/Error
+           181   188   191   Class java/lang/RuntimeException
+           181   188   191   Class java/lang/Error
+           104   114   218   Class java/lang/Throwable
+           127   203   218   Class java/lang/Throwable
+           225   232   235   Class java/lang/Throwable
+
+  public java.lang.String getID();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field id:Ljava/lang/String;
+         4: areturn
+
+  private void lambda$populate$2(int, int, long, com.dfsek.terra.api.world.chunk.generation.ProtoWorld, int, int, com.dfsek.terra.api.world.biome.Biome);
+    descriptor: (IIJLcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;IILcom/dfsek/terra/api/world/biome/Biome;)V
+    Code:
+         0: iconst_0
+         1: istore        9
+         3: iload         9
+         5: aload_0
+         6: getfield      #24                 // Field resolution:I
+         9: if_icmpge     138
+        12: iconst_0
+        13: istore        10
+        15: iload         10
+        17: aload_0
+        18: getfield      #24                 // Field resolution:I
+        21: if_icmpge     132
+        24: iload         9
+        26: iload_1
+        27: iadd
+        28: istore        11
+        30: iload         10
+        32: iload_2
+        33: iadd
+        34: istore        12
+        36: lload_3
+        37: ldc2_w        #166                // long 31l
+        40: lmul
+        41: iload         11
+        43: i2l
+        44: ladd
+        45: ldc2_w        #166                // long 31l
+        48: lmul
+        49: iload         12
+        51: i2l
+        52: ladd
+        53: lstore        13
+        55: aload         5
+        57: iload         11
+        59: iload         12
+        61: invokeinterface #168,  3          // InterfaceMethod com/dfsek/terra/api/world/chunk/generation/ProtoWorld.column:(II)Lcom/dfsek/terra/api/world/chunk/generation/util/Column;
+        66: astore        15
+        68: aload         8
+        70: invokeinterface #172,  1          // InterfaceMethod com/dfsek/terra/api/world/biome/Biome.getContext:()Lcom/dfsek/terra/api/properties/Context;
+        75: aload_0
+        76: getfield      #28                 // Field biomeFeaturesKey:Lcom/dfsek/terra/api/properties/PropertyKey;
+        79: invokevirtual #178                // Method com/dfsek/terra/api/properties/Context.get:(Lcom/dfsek/terra/api/properties/PropertyKey;)Lcom/dfsek/terra/api/properties/Properties;
+        82: checkcast     #184                // class com/dfsek/terra/addons/generation/feature/config/BiomeFeatures
+        85: invokevirtual #186                // Method com/dfsek/terra/addons/generation/feature/config/BiomeFeatures.getFeatures:()Ljava/util/Map;
+        88: aload_0
+        89: invokestatic  #190                // Method java/util/Collections.emptyList:()Ljava/util/List;
+        92: invokeinterface #196,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        97: checkcast     #202                // class java/util/List
+       100: aload_0
+       101: iload         11
+       103: iload         12
+       105: lload_3
+       106: aload         15
+       108: iload         6
+       110: iload         7
+       112: aload         5
+       114: lload         13
+       116: invokedynamic #204,  0            // InvokeDynamic #3:accept:(Lcom/dfsek/terra/addons/generation/feature/FeatureGenerationStage;IIJLcom/dfsek/terra/api/world/chunk/generation/util/Column;IILcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;J)Ljava/util/function/Consumer;
+       121: invokeinterface #207,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+       126: iinc          10, 1
+       129: goto          15
+       132: iinc          9, 1
+       135: goto          3
+       138: return
+
+  private void lambda$populate$1(int, int, long, com.dfsek.terra.api.world.chunk.generation.util.Column, int, int, com.dfsek.terra.api.world.chunk.generation.ProtoWorld, long, com.dfsek.terra.api.structure.feature.Feature);
+    descriptor: (IIJLcom/dfsek/terra/api/world/chunk/generation/util/Column;IILcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;JLcom/dfsek/terra/api/structure/feature/Feature;)V
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field platform:Lcom/dfsek/terra/api/Platform;
+         4: invokeinterface #44,  1           // InterfaceMethod com/dfsek/terra/api/Platform.getProfiler:()Lcom/dfsek/terra/api/profiler/Profiler;
+         9: aload         11
+        11: invokeinterface #211,  1          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getID:()Ljava/lang/String;
+        16: invokeinterface #50,  2           // InterfaceMethod com/dfsek/terra/api/profiler/Profiler.push:(Ljava/lang/String;)V
+        21: aload         11
+        23: invokeinterface #214,  1          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getDistributor:()Lcom/dfsek/terra/api/structure/feature/Distributor;
+        28: iload_1
+        29: iload_2
+        30: lload_3
+        31: invokeinterface #218,  5          // InterfaceMethod com/dfsek/terra/api/structure/feature/Distributor.matches:(IIJ)Z
+        36: ifeq          76
+        39: aload         11
+        41: invokeinterface #224,  1          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getLocator:()Lcom/dfsek/terra/api/structure/feature/Locator;
+        46: aload         5
+        48: iload         6
+        50: iload         7
+        52: invokevirtual #228                // Method com/dfsek/terra/api/world/chunk/generation/util/Column.clamp:(II)Lcom/dfsek/terra/api/world/chunk/generation/util/Column;
+        55: invokeinterface #233,  2          // InterfaceMethod com/dfsek/terra/api/structure/feature/Locator.getSuitableCoordinates:(Lcom/dfsek/terra/api/world/chunk/generation/util/Column;)Lcom/dfsek/terra/api/structure/feature/BinaryColumn;
+        60: aload         11
+        62: aload         8
+        64: iload_1
+        65: iload_2
+        66: lload         9
+        68: invokedynamic #239,  0            // InvokeDynamic #4:accept:(Lcom/dfsek/terra/api/structure/feature/Feature;Lcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;IIJ)Ljava/util/function/IntConsumer;
+        73: invokevirtual #242                // Method com/dfsek/terra/api/structure/feature/BinaryColumn.forEach:(Ljava/util/function/IntConsumer;)V
+        76: aload_0
+        77: getfield      #7                  // Field platform:Lcom/dfsek/terra/api/Platform;
+        80: invokeinterface #44,  1           // InterfaceMethod com/dfsek/terra/api/Platform.getProfiler:()Lcom/dfsek/terra/api/profiler/Profiler;
+        85: aload         11
+        87: invokeinterface #211,  1          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getID:()Ljava/lang/String;
+        92: invokeinterface #95,  2           // InterfaceMethod com/dfsek/terra/api/profiler/Profiler.pop:(Ljava/lang/String;)V
+        97: return
+
+  private static void lambda$populate$0(com.dfsek.terra.api.structure.feature.Feature, com.dfsek.terra.api.world.chunk.generation.ProtoWorld, int, int, long, int);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Feature;Lcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;IIJI)V
+    Code:
+         0: aload_0
+         1: invokeinterface #211,  1          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getID:()Ljava/lang/String;
+         6: aload_0
+         7: aload_1
+         8: iload_2
+         9: iload         6
+        11: iload_3
+        12: invokeinterface #247,  5          // InterfaceMethod com/dfsek/terra/api/structure/feature/Feature.getStructure:(Lcom/dfsek/terra/api/world/WritableWorld;III)Lcom/dfsek/terra/api/structure/Structure;
+        17: iload_2
+        18: iload         6
+        20: iload_3
+        21: invokestatic  #251                // Method com/dfsek/terra/api/util/vector/Vector3Int.of:(III)Lcom/dfsek/terra/api/util/vector/Vector3Int;
+        24: aload_1
+        25: new           #257                // class java/util/Random
+        28: dup
+        29: lload         4
+        31: ldc2_w        #166                // long 31l
+        34: lmul
+        35: iload         6
+        37: i2l
+        38: ladd
+        39: invokespecial #259                // Method java/util/Random."<init>":(J)V
+        42: invokestatic  #262                // Method generateFeatureStructure:(Ljava/lang/String;Lcom/dfsek/terra/api/structure/Structure;Lcom/dfsek/terra/api/util/vector/Vector3Int;Lcom/dfsek/terra/api/world/chunk/generation/ProtoWorld;Ljava/util/Random;)V
+        45: return
+}
+P121_DISTRIBUTOR_REFERENCE PNX-Terra-1.0.0.jar com/dfsek/terra/api/structure/feature/Distributor.class 8d6ccf90c00918fde4c7c583785c1fc4b885b8c04d0c22eefa33b348658cca60
+Compiled from "Distributor.java"
+public interface com.dfsek.terra.api.structure.feature.Distributor {
+  public static com.dfsek.terra.api.structure.feature.Distributor yes();
+    descriptor: ()Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: invokedynamic #28,  0             // InvokeDynamic #0:matches:()Lcom/dfsek/terra/api/structure/feature/Distributor;
+         5: areturn
+
+  public static com.dfsek.terra.api.structure.feature.Distributor no();
+    descriptor: ()Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: invokedynamic #34,  0             // InvokeDynamic #1:matches:()Lcom/dfsek/terra/api/structure/feature/Distributor;
+         5: areturn
+
+  public abstract boolean matches(int, int, long);
+    descriptor: (IIJ)Z
+
+  public default com.dfsek.terra.api.structure.feature.Distributor and(com.dfsek.terra.api.structure.feature.Distributor);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #44,  0             // InvokeDynamic #2:matches:(Lcom/dfsek/terra/api/structure/feature/Distributor;Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+         7: areturn
+
+  public default com.dfsek.terra.api.structure.feature.Distributor or(com.dfsek.terra.api.structure.feature.Distributor);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #53,  0             // InvokeDynamic #3:matches:(Lcom/dfsek/terra/api/structure/feature/Distributor;Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+         7: areturn
+
+  public default com.dfsek.terra.api.structure.feature.Distributor xor(com.dfsek.terra.api.structure.feature.Distributor);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #59,  0             // InvokeDynamic #4:matches:(Lcom/dfsek/terra/api/structure/feature/Distributor;Lcom/dfsek/terra/api/structure/feature/Distributor;)Lcom/dfsek/terra/api/structure/feature/Distributor;
+         7: areturn
+
+  private boolean lambda$xor$4(com.dfsek.terra.api.structure.feature.Distributor, int, int, long);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;IIJ)Z
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: lload         4
+         5: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        10: aload_1
+        11: iload_2
+        12: iload_3
+        13: lload         4
+        15: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        20: ixor
+        21: ireturn
+
+  private boolean lambda$or$3(com.dfsek.terra.api.structure.feature.Distributor, int, int, long);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;IIJ)Z
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: lload         4
+         5: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        10: ifne          26
+        13: aload_1
+        14: iload_2
+        15: iload_3
+        16: lload         4
+        18: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        23: ifeq          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+
+  private boolean lambda$and$2(com.dfsek.terra.api.structure.feature.Distributor, int, int, long);
+    descriptor: (Lcom/dfsek/terra/api/structure/feature/Distributor;IIJ)Z
+    Code:
+         0: aload_0
+         1: iload_2
+         2: iload_3
+         3: lload         4
+         5: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        10: ifeq          30
+        13: aload_1
+        14: iload_2
+        15: iload_3
+        16: lload         4
+        18: invokeinterface #61,  5           // InterfaceMethod matches:(IIJ)Z
+        23: ifeq          30
+        26: iconst_1
+        27: goto          31
+        30: iconst_0
+        31: ireturn
+
+  private static boolean lambda$no$1(int, int, long);
+    descriptor: (IIJ)Z
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  private static boolean lambda$yes$0(int, int, long);
+    descriptor: (IIJ)Z
+    Code:
+         0: iconst_1
+         1: ireturn
+}

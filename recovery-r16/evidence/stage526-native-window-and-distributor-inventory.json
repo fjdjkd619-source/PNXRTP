@@ -1,0 +1,511 @@
+{
+  "scope": "Stage524 actual native artifact read only, no user server",
+  "run": 53000897579,
+  "jobs": {
+    "999": 164106533566,
+    "20261228": 164106534128
+  },
+  "sourceBytecodeJob": 164106533887,
+  "results": {
+    "999": {
+      "off": {
+        "distributorInventory": [
+          "SPARSE_NONGRID feature=PINE_TREES max=47 distributor=com.dfsek.terra.api.structure.feature.Distributor$$Lambda/0x000000005af18cd8 stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALACTITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALAGMITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=UNDERWATER_STONE_SPIKES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_INVENTORY long=191 grid=187 nongrid=4 active=105"
+        ],
+        "sourceCounts": [],
+        "players": {
+          "R16FixtureA": {
+            "slow-flight": {
+              "counts": [
+                10,
+                10,
+                10,
+                8,
+                3,
+                3,
+                2,
+                3,
+                4,
+                4,
+                5,
+                5,
+                6,
+                5,
+                5,
+                4,
+                3,
+                4,
+                2,
+                2
+              ],
+              "underOnePerSecond": 15,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                3,
+                3,
+                3,
+                2,
+                4,
+                4,
+                2,
+                2,
+                2,
+                3,
+                1,
+                2,
+                3,
+                4,
+                4,
+                3,
+                3,
+                2,
+                4,
+                4
+              ],
+              "underOnePerSecond": 20,
+              "zero": 0,
+              "total": 20
+            }
+          },
+          "R16FixtureB": {
+            "slow-flight": {
+              "counts": [
+                10,
+                11,
+                13,
+                12,
+                7,
+                7,
+                5,
+                4,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                4
+              ],
+              "underOnePerSecond": 14,
+              "zero": 6,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                4,
+                4,
+                6,
+                6,
+                5,
+                5,
+                6,
+                6,
+                4,
+                3,
+                4,
+                3,
+                2,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "underOnePerSecond": 16,
+              "zero": 4,
+              "total": 20
+            }
+          }
+        }
+      },
+      "on": {
+        "distributorInventory": [
+          "SPARSE_NONGRID feature=PINE_TREES max=47 distributor=com.dfsek.terra.api.structure.feature.Distributor$$Lambda/0x0000000066f24a80 stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALACTITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALAGMITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=UNDERWATER_STONE_SPIKES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_INVENTORY long=191 grid=187 nongrid=4 active=105"
+        ],
+        "sourceCounts": [],
+        "players": {
+          "R16FixtureA": {
+            "slow-flight": {
+              "counts": [
+                10,
+                11,
+                10,
+                6,
+                3,
+                2,
+                2,
+                4,
+                4,
+                4,
+                4,
+                3,
+                4,
+                2,
+                2,
+                2,
+                3,
+                3,
+                3,
+                3
+              ],
+              "underOnePerSecond": 16,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                2,
+                1,
+                0,
+                1,
+                1,
+                2,
+                2,
+                2,
+                2,
+                1,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              "underOnePerSecond": 20,
+              "zero": 4,
+              "total": 20
+            }
+          },
+          "R16FixtureB": {
+            "slow-flight": {
+              "counts": [
+                10,
+                11,
+                13,
+                9,
+                7,
+                5,
+                5,
+                4,
+                3,
+                3,
+                2,
+                2,
+                3,
+                5,
+                3,
+                3,
+                4,
+                4,
+                3,
+                3
+              ],
+              "underOnePerSecond": 15,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                2,
+                2,
+                2,
+                2,
+                5,
+                5
+              ],
+              "underOnePerSecond": 20,
+              "zero": 3,
+              "total": 20
+            }
+          }
+        }
+      }
+    },
+    "20261228": {
+      "off": {
+        "distributorInventory": [
+          "SPARSE_NONGRID feature=PINE_TREES max=47 distributor=com.dfsek.terra.api.structure.feature.Distributor$$Lambda/0x0000000086eff700 stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALACTITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALAGMITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=UNDERWATER_STONE_SPIKES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_INVENTORY long=191 grid=187 nongrid=4 active=105"
+        ],
+        "sourceCounts": [],
+        "players": {
+          "R16FixtureA": {
+            "slow-flight": {
+              "counts": [
+                4,
+                4,
+                5,
+                7,
+                7,
+                7,
+                5,
+                7,
+                7,
+                5,
+                5,
+                5,
+                5,
+                3,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1
+              ],
+              "underOnePerSecond": 15,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                2,
+                2,
+                2,
+                2,
+                0,
+                1,
+                1,
+                1,
+                1,
+                3,
+                3,
+                3,
+                3,
+                3,
+                4,
+                2,
+                2,
+                1,
+                1,
+                1
+              ],
+              "underOnePerSecond": 20,
+              "zero": 1,
+              "total": 20
+            }
+          },
+          "R16FixtureB": {
+            "slow-flight": {
+              "counts": [
+                4,
+                4,
+                5,
+                9,
+                9,
+                9,
+                8,
+                8,
+                8,
+                4,
+                3,
+                3,
+                2,
+                2,
+                3,
+                4,
+                4,
+                4,
+                5,
+                5
+              ],
+              "underOnePerSecond": 14,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                0,
+                1,
+                1,
+                1,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "underOnePerSecond": 20,
+              "zero": 2,
+              "total": 20
+            }
+          }
+        }
+      },
+      "on": {
+        "distributorInventory": [
+          "SPARSE_NONGRID feature=PINE_TREES max=47 distributor=com.dfsek.terra.api.structure.feature.Distributor$$Lambda/0x0000000065f0d3d8 stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALACTITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=ICE_CAVE_STALAGMITES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_NONGRID feature=UNDERWATER_STONE_SPIKES max=58 distributor=com.dfsek.terra.addons.feature.distributor.distributors.SamplerDistributor stages=1",
+          "SPARSE_INVENTORY long=191 grid=187 nongrid=4 active=105"
+        ],
+        "sourceCounts": [],
+        "players": {
+          "R16FixtureA": {
+            "slow-flight": {
+              "counts": [
+                10,
+                8,
+                8,
+                8,
+                9,
+                8,
+                6,
+                6,
+                5,
+                3,
+                5,
+                3,
+                4,
+                5,
+                5,
+                6,
+                3,
+                3,
+                3,
+                3
+              ],
+              "underOnePerSecond": 11,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                8,
+                7,
+                7,
+                6,
+                7,
+                3,
+                3,
+                2,
+                3,
+                2,
+                2,
+                2,
+                4,
+                4,
+                3,
+                3,
+                2,
+                3,
+                1,
+                1
+              ],
+              "underOnePerSecond": 15,
+              "zero": 0,
+              "total": 20
+            }
+          },
+          "R16FixtureB": {
+            "slow-flight": {
+              "counts": [
+                10,
+                7,
+                7,
+                6,
+                6,
+                4,
+                3,
+                4,
+                4,
+                3,
+                4,
+                3,
+                2,
+                1,
+                2,
+                2,
+                1,
+                3,
+                4,
+                4
+              ],
+              "underOnePerSecond": 15,
+              "zero": 0,
+              "total": 20
+            },
+            "fast-flight": {
+              "counts": [
+                4,
+                4,
+                6,
+                5,
+                4,
+                4,
+                4,
+                4,
+                4,
+                5,
+                5,
+                4,
+                4,
+                4,
+                3,
+                2,
+                1,
+                2,
+                3,
+                3
+              ],
+              "underOnePerSecond": 19,
+              "zero": 0,
+              "total": 20
+            }
+          }
+        }
+      }
+    }
+  }
+}
