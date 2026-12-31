@@ -1,0 +1,353 @@
+{
+  "scope": "actual naturally observed large island, castle, city and actor-source local replay, exact pre-finalization layers, biome, NBT",
+  "seed": 999,
+  "arms": {
+    "native": {
+      "mode": "native",
+      "boot": 19.512,
+      "wall": 94.723,
+      "done": true,
+      "exit": 0,
+      "rows": [
+        {
+          "x": 946,
+          "z": -33,
+          "ms": 27105.19,
+          "digest": "09200e54c9b482d72e2cbcc19cabebb9fa5bf5c6ce51b810a86d5010ec26c225",
+          "roots": 585,
+          "writes": 1319118,
+          "local": 18984,
+          "tiles": 2,
+          "physics": 0,
+          "entities": 0,
+          "targets": 123,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "c20689a5dd29bb5db2dd7d79cef1c0cd6f5ea12cc44d7085a0b9062a4ed0bcd4"
+        },
+        {
+          "x": 130,
+          "z": 177,
+          "ms": 9569.655,
+          "digest": "6d8e29018f337953225a0d56d007861aff311092a979c3234ec743cf7735840e",
+          "roots": 250,
+          "writes": 284080,
+          "local": 15049,
+          "tiles": 1,
+          "physics": 0,
+          "entities": 0,
+          "targets": 46,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "81f8a8d609685b204068553c128f13721e70f028c341bccf9516ef6d73631ab2"
+        },
+        {
+          "x": -33,
+          "z": -96,
+          "ms": 13631.23,
+          "digest": "e164c046efbd37a37100e3e0d6d3bc4c3b7fd2e4424782d81a1493e9b31b09bf",
+          "roots": 637,
+          "writes": 1211,
+          "local": 1061,
+          "tiles": 3,
+          "physics": 0,
+          "entities": 0,
+          "targets": 4,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "9fd9e6dacfd0033cc18ebcd93800b8729ad9bf799123c7a879a74d1ff8b874ee"
+        },
+        {
+          "x": 167,
+          "z": -64,
+          "ms": 4088.169,
+          "digest": "7067dbeec4a1a6ba2f11864ec00ae027a0e63d7826868bc7a133000d223ef7b6",
+          "roots": 78,
+          "writes": 148011,
+          "local": 9737,
+          "tiles": 0,
+          "physics": 0,
+          "entities": 0,
+          "targets": 46,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "d9ecee0d3344b18dde328b7f901108067c781471e27bac715447a81b0b70e9ec"
+        },
+        {
+          "x": 179,
+          "z": -157,
+          "ms": 7199.125,
+          "digest": "5895dadfb13d787f7b8e583aa6814bc3ccf24fccdc9e1f6b7c349d4af63d97a5",
+          "roots": 50,
+          "writes": 371202,
+          "local": 2276,
+          "tiles": 0,
+          "physics": 0,
+          "entities": 0,
+          "targets": 132,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "6709ea781302c2a72a3d57239d207b759c87ad3a93c57fe07339fd87b8c0a3d7"
+        },
+        {
+          "x": 711,
+          "z": 635,
+          "ms": 12791.658,
+          "digest": "0197d1de693ca58e18b298e831969598d4db6447bfcfc2a9eff73746126a77f1",
+          "roots": 355,
+          "writes": 1316392,
+          "local": 15833,
+          "tiles": 1,
+          "physics": 0,
+          "entities": 0,
+          "targets": 118,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "e9a337f96acaed4542048a63a0f42c217b703f31b2070368cde9cabad547a0f3"
+        }
+      ],
+      "plans": [],
+      "replays": [],
+      "error": null
+    },
+    "detached": {
+      "mode": "detached",
+      "boot": 18.012,
+      "wall": 140.801,
+      "done": true,
+      "exit": 0,
+      "rows": [
+        {
+          "x": 946,
+          "z": -33,
+          "ms": 34662.374,
+          "digest": "09200e54c9b482d72e2cbcc19cabebb9fa5bf5c6ce51b810a86d5010ec26c225",
+          "roots": 585,
+          "writes": 1319118,
+          "local": 18984,
+          "tiles": 2,
+          "physics": 0,
+          "entities": 0,
+          "targets": 123,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "c20689a5dd29bb5db2dd7d79cef1c0cd6f5ea12cc44d7085a0b9062a4ed0bcd4"
+        },
+        {
+          "x": 130,
+          "z": 177,
+          "ms": 34546.282,
+          "digest": "6d8e29018f337953225a0d56d007861aff311092a979c3234ec743cf7735840e",
+          "roots": 250,
+          "writes": 284080,
+          "local": 15049,
+          "tiles": 1,
+          "physics": 0,
+          "entities": 0,
+          "targets": 46,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "81f8a8d609685b204068553c128f13721e70f028c341bccf9516ef6d73631ab2"
+        },
+        {
+          "x": -33,
+          "z": -96,
+          "ms": 8392.568,
+          "digest": "e164c046efbd37a37100e3e0d6d3bc4c3b7fd2e4424782d81a1493e9b31b09bf",
+          "roots": 637,
+          "writes": 1211,
+          "local": 1061,
+          "tiles": 3,
+          "physics": 0,
+          "entities": 0,
+          "targets": 4,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "9fd9e6dacfd0033cc18ebcd93800b8729ad9bf799123c7a879a74d1ff8b874ee"
+        },
+        {
+          "x": 167,
+          "z": -64,
+          "ms": 15863.777,
+          "digest": "7067dbeec4a1a6ba2f11864ec00ae027a0e63d7826868bc7a133000d223ef7b6",
+          "roots": 78,
+          "writes": 148011,
+          "local": 9737,
+          "tiles": 0,
+          "physics": 0,
+          "entities": 0,
+          "targets": 46,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "d9ecee0d3344b18dde328b7f901108067c781471e27bac715447a81b0b70e9ec"
+        },
+        {
+          "x": 179,
+          "z": -157,
+          "ms": 8644.024,
+          "digest": "5895dadfb13d787f7b8e583aa6814bc3ccf24fccdc9e1f6b7c349d4af63d97a5",
+          "roots": 50,
+          "writes": 371202,
+          "local": 2276,
+          "tiles": 0,
+          "physics": 0,
+          "entities": 0,
+          "targets": 132,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "6709ea781302c2a72a3d57239d207b759c87ad3a93c57fe07339fd87b8c0a3d7"
+        },
+        {
+          "x": 711,
+          "z": 635,
+          "ms": 19659.437,
+          "digest": "0197d1de693ca58e18b298e831969598d4db6447bfcfc2a9eff73746126a77f1",
+          "roots": 355,
+          "writes": 1316392,
+          "local": 15833,
+          "tiles": 1,
+          "physics": 0,
+          "entities": 0,
+          "targets": 118,
+          "completed": "true",
+          "physical": 9,
+          "stages": 13,
+          "staged": -1,
+          "raw": "e9a337f96acaed4542048a63a0f42c217b703f31b2070368cde9cabad547a0f3"
+        }
+      ],
+      "plans": [
+        {
+          "x": 946,
+          "z": -33,
+          "ms": 26657.067,
+          "digest": "09200e54c9b482d72e2cbcc19cabebb9fa5bf5c6ce51b810a86d5010ec26c225"
+        },
+        {
+          "x": 130,
+          "z": 177,
+          "ms": 23641.226,
+          "digest": "6d8e29018f337953225a0d56d007861aff311092a979c3234ec743cf7735840e"
+        },
+        {
+          "x": -33,
+          "z": -96,
+          "ms": 7386.011,
+          "digest": "e164c046efbd37a37100e3e0d6d3bc4c3b7fd2e4424782d81a1493e9b31b09bf"
+        },
+        {
+          "x": 167,
+          "z": -64,
+          "ms": 14752.111,
+          "digest": "7067dbeec4a1a6ba2f11864ec00ae027a0e63d7826868bc7a133000d223ef7b6"
+        },
+        {
+          "x": 179,
+          "z": -157,
+          "ms": 7464.716,
+          "digest": "5895dadfb13d787f7b8e583aa6814bc3ccf24fccdc9e1f6b7c349d4af63d97a5"
+        },
+        {
+          "x": 711,
+          "z": 635,
+          "ms": 17239.719,
+          "digest": "0197d1de693ca58e18b298e831969598d4db6447bfcfc2a9eff73746126a77f1"
+        }
+      ],
+      "replays": [
+        [
+          946,
+          -33
+        ],
+        [
+          130,
+          177
+        ],
+        [
+          -33,
+          -96
+        ],
+        [
+          167,
+          -64
+        ],
+        [
+          179,
+          -157
+        ],
+        [
+          711,
+          635
+        ]
+      ],
+      "error": null
+    }
+  },
+  "pairs": [
+    {
+      "nativeMs": 27105.19,
+      "detachedMs": 34662.374,
+      "same": true,
+      "x": 946,
+      "z": -33
+    },
+    {
+      "nativeMs": 9569.655,
+      "detachedMs": 34546.282,
+      "same": true,
+      "x": 130,
+      "z": 177
+    },
+    {
+      "nativeMs": 13631.23,
+      "detachedMs": 8392.568,
+      "same": true,
+      "x": -33,
+      "z": -96
+    },
+    {
+      "nativeMs": 4088.169,
+      "detachedMs": 15863.777,
+      "same": true,
+      "x": 167,
+      "z": -64
+    },
+    {
+      "nativeMs": 7199.125,
+      "detachedMs": 8644.024,
+      "same": true,
+      "x": 179,
+      "z": -157
+    },
+    {
+      "nativeMs": 12791.658,
+      "detachedMs": 19659.437,
+      "same": true,
+      "x": 711,
+      "z": 635
+    }
+  ],
+  "pass": true
+}
