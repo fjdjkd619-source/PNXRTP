@@ -1,0 +1,880 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 18.01,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ],
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 84.599,
+      "clientExit": 0,
+      "receivedCoords": 88,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 1,
+          "actualForwardBlocks": 104.26,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 66
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 39.197,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 416
+        }
+      ],
+      "clientTail": [
+        "LOCAL_SERVER_POSITION x=144.257 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_SERVER_POSITION x=144.257 y=131.620 z=0.000 mode=RESPAWN",
+        "LOCAL_MOTION_PHASE_END mode=fast-flight before=82 after=86 seconds=24.000 x=144.790 z=0.000 corrections=416 endNanos=318113834991",
+        "LOCAL_RECEIVED_COORD 9 0 bytes=36980 atNanos=323396345297",
+        "LOCAL_RECEIVED_COORD 8 -1 bytes=33009 atNanos=327377046250",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 88"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": 84.599,
+      "clientExit": 0,
+      "receivedCoords": 90,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 0.917,
+          "actualForwardBlocks": 95.993,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 2,
+          "window6sMin": 1,
+          "window6sCount": 20,
+          "corrections": 91
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.167,
+          "actualForwardBlocks": 47.997,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 0,
+          "window6sCount": 20,
+          "corrections": 393
+        }
+      ],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD -10 1 bytes=24057 atNanos=320287633261",
+        "LOCAL_RECEIVED_COORD -7 1 bytes=22454 atNanos=321395967485",
+        "LOCAL_RECEIVED_COORD -8 1 bytes=22759 atNanos=322192696585",
+        "LOCAL_RECEIVED_COORD -10 -1 bytes=26731 atNanos=326306709500",
+        "LOCAL_RECEIVED_COORD -9 -1 bytes=26691 atNanos=328025291260",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 90"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    },
+    "R16FixtureB": {
+      "x": 0,
+      "y": 130,
+      "z": 3,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 17.24,
+  "p95TickIntervalMs": 1274.21,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+  },
+  "firstInventory": {
+    "R16FixtureB": [
+      "minecraft:bread",
+      5
+    ],
+    "R16FixtureA": [
+      "minecraft:apple",
+      3
+    ]
+  },
+  "freshSealedDerived": [],
+  "freshRolls": [
+    [
+      1,
+      24552,
+      8393488,
+      950.267
+    ],
+    [
+      2,
+      47202,
+      8419034,
+      879.471
+    ],
+    [
+      3,
+      64199,
+      8390182,
+      900.226
+    ],
+    [
+      4,
+      84155,
+      8392646,
+      1323.046
+    ],
+    [
+      5,
+      95021,
+      4101009,
+      831.344
+    ]
+  ],
+  "rawDirectSections": 804,
+  "retiredRoots": 10,
+  "multiDebtWitness": 64,
+  "firstInventoryGate": true,
+  "identityGate": true,
+  "coldReconnect": {
+    "bootSeconds": 18.01,
+    "spawns": {
+      "R16FixtureB": 95.613,
+      "R16FixtureA": 154.705
+    },
+    "identityRows": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "nameIndex": {
+      "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa",
+      "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    },
+    "jointWitness": true,
+    "serverExit": 0,
+    "error": null,
+    "clients": {
+      "R16FixtureA": {
+        "exit": 0,
+        "pass": true
+      },
+      "R16FixtureB": {
+        "exit": 0,
+        "pass": true
+      }
+    },
+    "inventory": {
+      "R16FixtureB": [
+        "minecraft:bread",
+        5
+      ],
+      "R16FixtureA": [
+        "minecraft:apple",
+        3
+      ]
+    },
+    "inventoryGate": true,
+    "priorRawAndReceiptUnchanged": true,
+    "sealedDerived": [],
+    "coldOpens": [
+      [
+        5,
+        95021,
+        95021,
+        32.701
+      ]
+    ],
+    "asyncFailure": false,
+    "pass": true
+  },
+  "coldMountableBytes": [
+    [
+      "4241640",
+      "19015720",
+      "23257360",
+      "true"
+    ],
+    [
+      "5006225",
+      "22514496",
+      "27520721",
+      "true"
+    ],
+    [
+      "5759111",
+      "25834512",
+      "31593623",
+      "true"
+    ],
+    [
+      "5832984",
+      "26162676",
+      "31995660",
+      "true"
+    ]
+  ],
+  "offlineIdentityAcceptance": true,
+  "inventoryAcceptance": true,
+  "combinedRecoveryAcceptance": true,
+  "cohortWitness": 64,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      360.951
+    ],
+    [
+      2,
+      304.885
+    ],
+    [
+      3,
+      275.861
+    ],
+    [
+      4,
+      305.511
+    ],
+    [
+      5,
+      215.257
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "892395",
+      "4077336",
+      "4969731",
+      "true"
+    ],
+    [
+      "1713695",
+      "7756956",
+      "9470651",
+      "true"
+    ],
+    [
+      "2366845",
+      "10505104",
+      "12871949",
+      "true"
+    ],
+    [
+      "3094022",
+      "13747548",
+      "16841570",
+      "true"
+    ],
+    [
+      "3475493",
+      "15515468",
+      "18990961",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 159,
+      "complex": 1,
+      "writes": 485
+    },
+    {
+      "calls": 2,
+      "blockOnly": 318,
+      "complex": 2,
+      "writes": 970
+    },
+    {
+      "calls": 3,
+      "blockOnly": 582,
+      "complex": 2,
+      "writes": 1904
+    },
+    {
+      "calls": 4,
+      "blockOnly": 846,
+      "complex": 2,
+      "writes": 2838
+    },
+    {
+      "calls": 5,
+      "blockOnly": 1182,
+      "complex": 3,
+      "writes": 3891
+    },
+    {
+      "calls": 6,
+      "blockOnly": 1518,
+      "complex": 4,
+      "writes": 4944
+    },
+    {
+      "calls": 7,
+      "blockOnly": 1624,
+      "complex": 5,
+      "writes": 5738
+    },
+    {
+      "calls": 8,
+      "blockOnly": 1730,
+      "complex": 6,
+      "writes": 6532
+    },
+    {
+      "calls": 64,
+      "blockOnly": 11110,
+      "complex": 46,
+      "writes": 44412
+    },
+    {
+      "calls": 128,
+      "blockOnly": 32188,
+      "complex": 90,
+      "writes": 100484
+    },
+    {
+      "calls": 192,
+      "blockOnly": 44498,
+      "complex": 122,
+      "writes": 149680
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 23.916,
+      "nativeMs": 35.392,
+      "ackMs": 85.474
+    },
+    {
+      "n": 2,
+      "preMs": 145.773,
+      "nativeMs": 5.814,
+      "ackMs": 188.394
+    },
+    {
+      "n": 3,
+      "preMs": 123.626,
+      "nativeMs": 6.002,
+      "ackMs": 226.674
+    },
+    {
+      "n": 4,
+      "preMs": 40.53,
+      "nativeMs": 5.101,
+      "ackMs": 93.876
+    },
+    {
+      "n": 5,
+      "preMs": 164.782,
+      "nativeMs": 49.01,
+      "ackMs": 176.61
+    },
+    {
+      "n": 6,
+      "preMs": 101.433,
+      "nativeMs": 10.018,
+      "ackMs": 117.021
+    },
+    {
+      "n": 7,
+      "preMs": 105.414,
+      "nativeMs": 4.045,
+      "ackMs": 125.151
+    },
+    {
+      "n": 8,
+      "preMs": 119.743,
+      "nativeMs": 13.397,
+      "ackMs": 101.268
+    },
+    {
+      "n": 9,
+      "preMs": 72.299,
+      "nativeMs": 5.152,
+      "ackMs": 99.905
+    },
+    {
+      "n": 10,
+      "preMs": 86.419,
+      "nativeMs": 31.339,
+      "ackMs": 88.825
+    },
+    {
+      "n": 11,
+      "preMs": 78.391,
+      "nativeMs": 5.702,
+      "ackMs": 56.792
+    },
+    {
+      "n": 12,
+      "preMs": 43.146,
+      "nativeMs": 4.509,
+      "ackMs": 44.806
+    },
+    {
+      "n": 13,
+      "preMs": 41.743,
+      "nativeMs": 3.119,
+      "ackMs": 36.348
+    },
+    {
+      "n": 14,
+      "preMs": 38.692,
+      "nativeMs": 3.395,
+      "ackMs": 39.632
+    },
+    {
+      "n": 15,
+      "preMs": 33.873,
+      "nativeMs": 2.787,
+      "ackMs": 55.679
+    },
+    {
+      "n": 16,
+      "preMs": 26.569,
+      "nativeMs": 4.646,
+      "ackMs": 30.106
+    },
+    {
+      "n": 32,
+      "preMs": 57.57,
+      "nativeMs": 1.818,
+      "ackMs": 32.234
+    },
+    {
+      "n": 64,
+      "preMs": 189.972,
+      "nativeMs": 1.968,
+      "ackMs": 194.63
+    },
+    {
+      "n": 96,
+      "preMs": 19.809,
+      "nativeMs": 2.464,
+      "ackMs": 21.967
+    }
+  ],
+  "fastSparseMode": "false",
+  "fastSparseWitness": [],
+  "seed": 999,
+  "leafFence": true,
+  "leafBoundaryWitness": [],
+  "asciiShadows": [],
+  "coldGenerationErrors": [],
+  "anchorBatchReads": [],
+  "groupPhaseTimings": [
+    "P121_GROUP_PHASE n=1 input=32 new=32 bytes=7648 waitMs=0.001 reserveMs=0.118 planMs=19.008 loadMs=8.349 encodeMs=0.373 targetMs=6.076 preflightMs=12.576 forceMs=3.661 publishMs=24.668",
+    "P121_GROUP_PHASE n=2 input=32 new=32 bytes=7648 waitMs=45.595 reserveMs=0.132 planMs=11.711 loadMs=6.236 encodeMs=3.362 targetMs=1.544 preflightMs=13.870 forceMs=2.880 publishMs=23.540",
+    "P121_GROUP_PHASE n=3 input=32 new=32 bytes=7648 waitMs=27.232 reserveMs=3.165 planMs=15.139 loadMs=11.891 encodeMs=0.327 targetMs=2.366 preflightMs=7.513 forceMs=0.998 publishMs=30.664",
+    "P121_GROUP_PHASE n=4 input=32 new=32 bytes=7648 waitMs=39.549 reserveMs=0.113 planMs=11.972 loadMs=8.435 encodeMs=0.389 targetMs=2.547 preflightMs=7.404 forceMs=1.041 publishMs=19.385",
+    "P121_GROUP_PHASE n=5 input=32 new=32 bytes=7648 waitMs=29.494 reserveMs=3.083 planMs=13.494 loadMs=6.916 encodeMs=0.212 targetMs=5.761 preflightMs=10.444 forceMs=1.008 publishMs=20.232",
+    "P121_GROUP_PHASE n=6 input=32 new=32 bytes=7648 waitMs=28.220 reserveMs=0.138 planMs=7.239 loadMs=2.959 encodeMs=0.149 targetMs=3.852 preflightMs=9.916 forceMs=1.786 publishMs=27.848",
+    "P121_GROUP_PHASE n=7 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.043 planMs=8.305 loadMs=4.243 encodeMs=0.108 targetMs=1.455 preflightMs=5.552 forceMs=5.265 publishMs=32.289",
+    "P121_GROUP_PHASE n=8 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.043 planMs=7.208 loadMs=2.673 encodeMs=0.103 targetMs=4.118 preflightMs=7.327 forceMs=3.926 publishMs=27.426",
+    "P121_GROUP_PHASE n=9 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.060 planMs=7.344 loadMs=4.175 encodeMs=0.185 targetMs=2.515 preflightMs=15.233 forceMs=1.567 publishMs=32.491",
+    "P121_GROUP_PHASE n=10 input=32 new=32 bytes=18985 waitMs=7.738 reserveMs=0.109 planMs=6.772 loadMs=1.852 encodeMs=0.157 targetMs=4.487 preflightMs=5.230 forceMs=1.117 publishMs=20.126",
+    "P121_GROUP_PHASE n=11 input=32 new=32 bytes=7648 waitMs=24.918 reserveMs=0.098 planMs=15.734 loadMs=10.269 encodeMs=0.123 targetMs=1.341 preflightMs=6.950 forceMs=4.087 publishMs=30.352",
+    "P121_GROUP_PHASE n=12 input=32 new=32 bytes=11109 waitMs=11.627 reserveMs=0.047 planMs=4.795 loadMs=3.183 encodeMs=0.104 targetMs=1.219 preflightMs=7.355 forceMs=0.835 publishMs=20.786",
+    "P121_GROUP_PHASE n=13 input=32 new=32 bytes=8930 waitMs=24.431 reserveMs=0.128 planMs=7.773 loadMs=3.876 encodeMs=0.115 targetMs=3.489 preflightMs=8.983 forceMs=1.796 publishMs=15.523",
+    "P121_GROUP_PHASE n=14 input=32 new=32 bytes=9336 waitMs=13.845 reserveMs=0.106 planMs=7.954 loadMs=2.575 encodeMs=0.128 targetMs=4.889 preflightMs=10.005 forceMs=1.968 publishMs=36.720",
+    "P121_GROUP_PHASE n=15 input=32 new=32 bytes=9411 waitMs=0.000 reserveMs=0.039 planMs=7.792 loadMs=2.790 encodeMs=0.090 targetMs=2.587 preflightMs=6.773 forceMs=4.077 publishMs=47.102",
+    "P121_GROUP_PHASE n=16 input=32 new=32 bytes=29826 waitMs=9.157 reserveMs=0.113 planMs=7.070 loadMs=1.665 encodeMs=0.480 targetMs=4.638 preflightMs=4.288 forceMs=1.285 publishMs=15.754",
+    "P121_GROUP_PHASE n=32 input=31 new=31 bytes=8872 waitMs=0.000 reserveMs=0.088 planMs=5.365 loadMs=3.480 encodeMs=0.681 targetMs=1.004 preflightMs=5.375 forceMs=2.684 publishMs=28.576",
+    "P121_GROUP_PHASE n=48 input=7 new=7 bytes=2064 waitMs=0.000 reserveMs=0.529 planMs=1.242 loadMs=0.540 encodeMs=0.039 targetMs=0.560 preflightMs=1.328 forceMs=2.818 publishMs=6.073",
+    "P121_GROUP_PHASE n=64 input=32 new=32 bytes=9492 waitMs=20.678 reserveMs=0.084 planMs=2.431 loadMs=1.414 encodeMs=0.059 targetMs=0.786 preflightMs=3.708 forceMs=0.918 publishMs=13.564",
+    "P121_GROUP_PHASE n=80 input=32 new=32 bytes=7648 waitMs=0.001 reserveMs=0.052 planMs=6.497 loadMs=5.399 encodeMs=0.225 targetMs=0.593 preflightMs=4.631 forceMs=0.703 publishMs=19.999",
+    "P121_GROUP_PHASE n=96 input=10 new=10 bytes=3078 waitMs=0.000 reserveMs=0.100 planMs=1.468 loadMs=0.742 encodeMs=0.050 targetMs=0.551 preflightMs=1.504 forceMs=0.663 publishMs=6.388",
+    "P121_GROUP_PHASE n=112 input=32 new=32 bytes=31866 waitMs=0.000 reserveMs=0.034 planMs=5.729 loadMs=2.994 encodeMs=0.239 targetMs=1.096 preflightMs=4.693 forceMs=0.836 publishMs=16.968",
+    "P121_GROUP_PHASE n=128 input=32 new=32 bytes=9275 waitMs=0.000 reserveMs=0.033 planMs=2.109 loadMs=1.337 encodeMs=0.032 targetMs=0.640 preflightMs=2.992 forceMs=0.978 publishMs=10.358",
+    "P121_GROUP_PHASE n=144 input=32 new=32 bytes=7648 waitMs=17.154 reserveMs=0.104 planMs=5.104 loadMs=3.044 encodeMs=0.110 targetMs=1.774 preflightMs=4.151 forceMs=0.775 publishMs=11.110",
+    "P121_GROUP_PHASE n=160 input=15 new=15 bytes=4428 waitMs=20.689 reserveMs=0.158 planMs=2.622 loadMs=1.319 encodeMs=0.051 targetMs=1.162 preflightMs=2.276 forceMs=0.728 publishMs=5.630",
+    "P121_GROUP_PHASE n=176 input=32 new=32 bytes=8849 waitMs=0.000 reserveMs=0.078 planMs=3.465 loadMs=2.224 encodeMs=0.101 targetMs=0.980 preflightMs=4.173 forceMs=0.891 publishMs=15.830",
+    "P121_GROUP_PHASE n=192 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.043 planMs=1.647 loadMs=1.379 encodeMs=0.046 targetMs=0.154 preflightMs=2.613 forceMs=0.625 publishMs=12.649",
+    "P121_GROUP_PHASE n=208 input=32 new=32 bytes=9327 waitMs=18.690 reserveMs=0.183 planMs=5.791 loadMs=2.653 encodeMs=0.059 targetMs=2.939 preflightMs=4.215 forceMs=0.887 publishMs=11.861",
+    "P121_GROUP_PHASE n=224 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.031 planMs=2.588 loadMs=1.896 encodeMs=0.031 targetMs=0.594 preflightMs=2.605 forceMs=0.634 publishMs=10.724",
+    "P121_GROUP_PHASE n=240 input=32 new=32 bytes=8930 waitMs=23.120 reserveMs=0.179 planMs=4.451 loadMs=2.742 encodeMs=0.038 targetMs=1.576 preflightMs=2.666 forceMs=0.687 publishMs=12.306",
+    "P121_GROUP_PHASE n=256 input=22 new=22 bytes=15823 waitMs=0.000 reserveMs=0.101 planMs=2.863 loadMs=1.383 encodeMs=0.117 targetMs=1.258 preflightMs=3.366 forceMs=0.884 publishMs=15.218",
+    "P121_GROUP_PHASE n=272 input=17 new=17 bytes=20029 waitMs=0.000 reserveMs=0.045 planMs=1.424 loadMs=0.713 encodeMs=0.082 targetMs=0.585 preflightMs=2.353 forceMs=0.735 publishMs=8.473",
+    "P121_GROUP_PHASE n=288 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.045 planMs=3.298 loadMs=2.079 encodeMs=0.039 targetMs=1.075 preflightMs=4.390 forceMs=0.823 publishMs=23.786",
+    "P121_GROUP_PHASE n=304 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.045 planMs=3.970 loadMs=2.457 encodeMs=0.041 targetMs=1.366 preflightMs=3.081 forceMs=0.715 publishMs=12.510",
+    "P121_GROUP_PHASE n=320 input=32 new=32 bytes=10525 waitMs=17.160 reserveMs=0.149 planMs=4.843 loadMs=2.805 encodeMs=0.043 targetMs=1.907 preflightMs=2.451 forceMs=0.792 publishMs=13.195",
+    "P121_GROUP_PHASE n=336 input=11 new=11 bytes=3264 waitMs=25.511 reserveMs=0.173 planMs=4.015 loadMs=2.234 encodeMs=0.025 targetMs=1.682 preflightMs=1.627 forceMs=0.591 publishMs=5.553",
+    "P121_GROUP_PHASE n=352 input=32 new=32 bytes=10944 waitMs=0.000 reserveMs=0.031 planMs=2.178 loadMs=1.345 encodeMs=0.045 targetMs=0.721 preflightMs=2.515 forceMs=0.689 publishMs=11.957",
+    "P121_GROUP_PHASE n=368 input=32 new=32 bytes=10816 waitMs=14.940 reserveMs=0.111 planMs=5.097 loadMs=2.938 encodeMs=0.063 targetMs=1.980 preflightMs=2.450 forceMs=0.732 publishMs=11.927",
+    "P121_GROUP_PHASE n=384 input=32 new=32 bytes=14706 waitMs=0.000 reserveMs=0.031 planMs=2.053 loadMs=1.372 encodeMs=0.060 targetMs=0.541 preflightMs=2.913 forceMs=0.698 publishMs=15.612",
+    "P121_GROUP_PHASE n=400 input=32 new=32 bytes=7648 waitMs=23.318 reserveMs=0.159 planMs=5.439 loadMs=3.626 encodeMs=0.035 targetMs=1.666 preflightMs=2.496 forceMs=0.694 publishMs=15.388",
+    "P121_GROUP_PHASE n=416 input=32 new=32 bytes=7648 waitMs=1.057 reserveMs=0.086 planMs=3.167 loadMs=1.968 encodeMs=0.041 targetMs=1.041 preflightMs=4.095 forceMs=0.815 publishMs=14.836",
+    "P121_GROUP_PHASE n=432 input=1 new=1 bytes=229 waitMs=0.000 reserveMs=0.069 planMs=0.162 loadMs=0.064 encodeMs=0.002 targetMs=0.086 preflightMs=0.165 forceMs=0.569 publishMs=1.133",
+    "P121_GROUP_PHASE n=448 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.036 planMs=2.253 loadMs=1.446 encodeMs=0.030 targetMs=0.716 preflightMs=2.527 forceMs=1.577 publishMs=15.779",
+    "P121_GROUP_PHASE n=464 input=32 new=32 bytes=7648 waitMs=17.065 reserveMs=0.107 planMs=4.166 loadMs=2.175 encodeMs=0.031 targetMs=1.897 preflightMs=2.439 forceMs=0.710 publishMs=15.156",
+    "P121_GROUP_PHASE n=480 input=32 new=32 bytes=7648 waitMs=19.329 reserveMs=0.128 planMs=4.499 loadMs=2.802 encodeMs=0.035 targetMs=1.579 preflightMs=2.606 forceMs=0.763 publishMs=13.784",
+    "P121_GROUP_PHASE n=496 input=32 new=32 bytes=7648 waitMs=12.222 reserveMs=0.070 planMs=2.300 loadMs=1.416 encodeMs=0.033 targetMs=0.780 preflightMs=2.496 forceMs=0.894 publishMs=12.327",
+    "P121_GROUP_PHASE n=512 input=32 new=32 bytes=7648 waitMs=18.852 reserveMs=0.174 planMs=4.485 loadMs=2.078 encodeMs=0.030 targetMs=2.310 preflightMs=2.485 forceMs=0.747 publishMs=12.658",
+    "P121_GROUP_PHASE n=528 input=32 new=32 bytes=7622 waitMs=17.371 reserveMs=0.237 planMs=4.371 loadMs=2.471 encodeMs=0.033 targetMs=1.783 preflightMs=2.521 forceMs=0.635 publishMs=11.891",
+    "P121_GROUP_PHASE n=544 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.046 planMs=3.347 loadMs=2.048 encodeMs=0.043 targetMs=1.141 preflightMs=2.643 forceMs=0.778 publishMs=13.102",
+    "P121_GROUP_PHASE n=560 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=2.079 loadMs=1.298 encodeMs=0.029 targetMs=0.695 preflightMs=2.487 forceMs=0.751 publishMs=15.054",
+    "P121_GROUP_PHASE n=576 input=32 new=32 bytes=9240 waitMs=14.226 reserveMs=0.135 planMs=4.604 loadMs=2.858 encodeMs=0.036 targetMs=1.636 preflightMs=2.495 forceMs=0.722 publishMs=11.866",
+    "P121_GROUP_PHASE n=592 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.031 planMs=4.048 loadMs=3.095 encodeMs=0.035 targetMs=0.833 preflightMs=2.675 forceMs=0.658 publishMs=13.523",
+    "P121_GROUP_PHASE n=608 input=32 new=32 bytes=31834 waitMs=12.963 reserveMs=0.154 planMs=4.479 loadMs=2.405 encodeMs=0.177 targetMs=1.828 preflightMs=2.623 forceMs=0.896 publishMs=13.191",
+    "P121_GROUP_PHASE n=624 input=32 new=32 bytes=9301 waitMs=1.312 reserveMs=0.092 planMs=4.384 loadMs=2.393 encodeMs=0.034 targetMs=1.888 preflightMs=2.494 forceMs=0.723 publishMs=12.207",
+    "P121_GROUP_PHASE n=640 input=32 new=32 bytes=7648 waitMs=18.789 reserveMs=0.132 planMs=4.676 loadMs=2.928 encodeMs=0.035 targetMs=1.622 preflightMs=2.552 forceMs=0.865 publishMs=12.757",
+    "P121_GROUP_PHASE n=656 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.046 planMs=3.114 loadMs=1.980 encodeMs=0.041 targetMs=0.993 preflightMs=4.075 forceMs=0.969 publishMs=29.839",
+    "P121_GROUP_PHASE n=672 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.046 planMs=21.156 loadMs=19.940 encodeMs=0.043 targetMs=1.063 preflightMs=2.853 forceMs=0.792 publishMs=13.992",
+    "P121_GROUP_PHASE n=688 input=32 new=32 bytes=7648 waitMs=17.715 reserveMs=0.122 planMs=4.300 loadMs=2.304 encodeMs=0.033 targetMs=1.893 preflightMs=2.592 forceMs=0.746 publishMs=21.383",
+    "P121_GROUP_PHASE n=704 input=11 new=11 bytes=3255 waitMs=8.841 reserveMs=0.286 planMs=3.049 loadMs=1.294 encodeMs=0.013 targetMs=1.711 preflightMs=0.982 forceMs=0.720 publishMs=5.038",
+    "P121_GROUP_PHASE n=720 input=19 new=19 bytes=5499 waitMs=16.192 reserveMs=0.124 planMs=5.090 loadMs=3.130 encodeMs=0.036 targetMs=1.852 preflightMs=1.615 forceMs=0.669 publishMs=8.351",
+    "P121_GROUP_PHASE n=736 input=32 new=32 bytes=9243 waitMs=0.000 reserveMs=0.037 planMs=3.547 loadMs=2.394 encodeMs=0.038 targetMs=1.045 preflightMs=2.554 forceMs=0.653 publishMs=13.866",
+    "P121_GROUP_PHASE n=752 input=32 new=32 bytes=13433 waitMs=15.432 reserveMs=0.117 planMs=2.440 loadMs=1.466 encodeMs=0.062 targetMs=0.838 preflightMs=2.733 forceMs=0.743 publishMs=14.164",
+    "P121_GROUP_PHASE n=768 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=2.638 loadMs=1.874 encodeMs=0.032 targetMs=0.665 preflightMs=2.534 forceMs=0.676 publishMs=12.824",
+    "P121_GROUP_PHASE n=784 input=32 new=32 bytes=9500 waitMs=0.000 reserveMs=0.363 planMs=2.532 loadMs=1.769 encodeMs=0.034 targetMs=0.656 preflightMs=2.474 forceMs=0.720 publishMs=11.994",
+    "P121_GROUP_PHASE n=800 input=32 new=32 bytes=7648 waitMs=16.876 reserveMs=0.084 planMs=2.133 loadMs=1.399 encodeMs=0.032 targetMs=0.636 preflightMs=2.595 forceMs=0.915 publishMs=12.606",
+    "P121_GROUP_PHASE n=816 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.062 planMs=9.436 loadMs=8.088 encodeMs=0.050 targetMs=1.178 preflightMs=4.310 forceMs=0.715 publishMs=10.732",
+    "P121_GROUP_PHASE n=832 input=32 new=32 bytes=7648 waitMs=7.896 reserveMs=0.108 planMs=7.920 loadMs=6.793 encodeMs=0.051 targetMs=0.934 preflightMs=3.495 forceMs=0.711 publishMs=10.455",
+    "P121_GROUP_PHASE n=848 input=27 new=27 bytes=26651 waitMs=11.471 reserveMs=0.327 planMs=9.282 loadMs=7.187 encodeMs=0.126 targetMs=1.860 preflightMs=2.284 forceMs=0.995 publishMs=8.526",
+    "P121_GROUP_PHASE n=864 input=32 new=32 bytes=20603 waitMs=14.721 reserveMs=0.146 planMs=10.801 loadMs=8.012 encodeMs=0.135 targetMs=2.515 preflightMs=3.621 forceMs=0.986 publishMs=12.714",
+    "P121_GROUP_PHASE n=880 input=30 new=30 bytes=8939 waitMs=0.000 reserveMs=0.064 planMs=6.336 loadMs=5.356 encodeMs=0.042 targetMs=0.824 preflightMs=2.358 forceMs=0.709 publishMs=10.174",
+    "P121_GROUP_PHASE n=896 input=32 new=32 bytes=7648 waitMs=21.797 reserveMs=0.110 planMs=9.626 loadMs=7.618 encodeMs=0.040 targetMs=1.866 preflightMs=2.446 forceMs=1.075 publishMs=9.975",
+    "P121_GROUP_PHASE n=912 input=32 new=32 bytes=7648 waitMs=18.219 reserveMs=0.154 planMs=11.414 loadMs=9.751 encodeMs=0.060 targetMs=1.449 preflightMs=4.056 forceMs=0.754 publishMs=9.686",
+    "P121_GROUP_PHASE n=928 input=32 new=32 bytes=8701 waitMs=0.000 reserveMs=0.031 planMs=9.937 loadMs=9.127 encodeMs=0.052 targetMs=0.620 preflightMs=2.743 forceMs=0.601 publishMs=9.852",
+    "P121_GROUP_PHASE n=944 input=32 new=32 bytes=7648 waitMs=27.083 reserveMs=0.112 planMs=8.726 loadMs=7.255 encodeMs=0.040 targetMs=1.338 preflightMs=2.517 forceMs=0.740 publishMs=11.340",
+    "P121_GROUP_PHASE n=960 input=32 new=32 bytes=7567 waitMs=87.600 reserveMs=0.210 planMs=8.933 loadMs=7.594 encodeMs=0.035 targetMs=1.222 preflightMs=2.597 forceMs=0.951 publishMs=15.163",
+    "P121_GROUP_PHASE n=976 input=32 new=32 bytes=22027 waitMs=0.000 reserveMs=0.066 planMs=9.515 loadMs=6.662 encodeMs=0.121 targetMs=2.605 preflightMs=3.195 forceMs=0.763 publishMs=12.334",
+    "P121_GROUP_PHASE n=992 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=5.749 loadMs=4.970 encodeMs=0.033 targetMs=0.671 preflightMs=2.533 forceMs=0.763 publishMs=12.862",
+    "P121_GROUP_PHASE n=1008 input=32 new=32 bytes=7648 waitMs=18.615 reserveMs=0.102 planMs=9.431 loadMs=7.869 encodeMs=0.037 targetMs=1.432 preflightMs=2.479 forceMs=0.685 publishMs=17.141",
+    "P121_GROUP_PHASE n=1024 input=25 new=25 bytes=33641 waitMs=9.013 reserveMs=0.157 planMs=11.850 loadMs=7.733 encodeMs=0.200 targetMs=3.778 preflightMs=4.246 forceMs=0.769 publishMs=15.954",
+    "P121_GROUP_PHASE n=1040 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.031 planMs=8.581 loadMs=7.200 encodeMs=0.041 targetMs=1.215 preflightMs=2.725 forceMs=0.674 publishMs=11.489",
+    "P121_GROUP_PHASE n=1056 input=32 new=32 bytes=7648 waitMs=21.066 reserveMs=0.137 planMs=7.646 loadMs=6.319 encodeMs=0.037 targetMs=1.194 preflightMs=2.602 forceMs=0.843 publishMs=15.341",
+    "P121_GROUP_PHASE n=1072 input=18 new=18 bytes=21176 waitMs=0.000 reserveMs=0.142 planMs=4.111 loadMs=3.102 encodeMs=0.103 targetMs=0.858 preflightMs=1.653 forceMs=0.595 publishMs=8.962",
+    "P121_GROUP_PHASE n=1088 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=5.898 loadMs=5.145 encodeMs=0.031 targetMs=0.646 preflightMs=2.560 forceMs=0.697 publishMs=11.566",
+    "P121_GROUP_PHASE n=1104 input=32 new=32 bytes=9465 waitMs=20.823 reserveMs=0.103 planMs=9.106 loadMs=7.723 encodeMs=0.046 targetMs=1.221 preflightMs=3.410 forceMs=0.885 publishMs=11.921",
+    "P121_GROUP_PHASE n=1120 input=32 new=32 bytes=16104 waitMs=19.431 reserveMs=0.096 planMs=9.149 loadMs=7.299 encodeMs=0.067 targetMs=1.679 preflightMs=2.653 forceMs=0.846 publishMs=11.848",
+    "P121_GROUP_PHASE n=1136 input=32 new=32 bytes=7648 waitMs=19.346 reserveMs=0.126 planMs=8.172 loadMs=6.475 encodeMs=0.034 targetMs=1.567 preflightMs=2.507 forceMs=0.639 publishMs=14.891",
+    "P121_GROUP_PHASE n=1152 input=32 new=32 bytes=9269 waitMs=0.000 reserveMs=0.046 planMs=11.311 loadMs=9.680 encodeMs=0.061 targetMs=1.420 preflightMs=3.880 forceMs=0.641 publishMs=11.869",
+    "P121_GROUP_PHASE n=1168 input=32 new=32 bytes=9317 waitMs=22.224 reserveMs=0.141 planMs=8.294 loadMs=6.613 encodeMs=0.034 targetMs=1.563 preflightMs=2.548 forceMs=0.778 publishMs=12.115",
+    "P121_GROUP_PHASE n=1184 input=32 new=32 bytes=8610 waitMs=0.000 reserveMs=0.031 planMs=5.522 loadMs=5.189 encodeMs=0.036 targetMs=0.219 preflightMs=2.493 forceMs=0.621 publishMs=10.626",
+    "P121_GROUP_PHASE n=1200 input=20 new=20 bytes=6046 waitMs=18.855 reserveMs=0.131 planMs=5.767 loadMs=4.251 encodeMs=0.022 targetMs=1.442 preflightMs=1.627 forceMs=0.670 publishMs=7.808",
+    "P121_GROUP_PHASE n=1216 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.141 planMs=6.103 loadMs=5.771 encodeMs=0.030 targetMs=0.215 preflightMs=2.532 forceMs=0.752 publishMs=10.053",
+    "P121_GROUP_PHASE n=1232 input=32 new=32 bytes=7648 waitMs=18.235 reserveMs=0.090 planMs=5.898 loadMs=5.077 encodeMs=0.031 targetMs=0.718 preflightMs=2.535 forceMs=0.778 publishMs=11.693",
+    "P121_GROUP_PHASE n=1248 input=32 new=32 bytes=9525 waitMs=21.041 reserveMs=0.132 planMs=8.022 loadMs=6.313 encodeMs=0.035 targetMs=1.593 preflightMs=2.567 forceMs=0.763 publishMs=12.241",
+    "P121_GROUP_PHASE n=1264 input=32 new=32 bytes=9447 waitMs=4.662 reserveMs=0.066 planMs=6.012 loadMs=5.171 encodeMs=0.034 targetMs=0.730 preflightMs=2.562 forceMs=0.614 publishMs=11.252",
+    "P121_GROUP_PHASE n=1280 input=32 new=32 bytes=16059 waitMs=19.297 reserveMs=0.135 planMs=8.890 loadMs=7.669 encodeMs=0.078 targetMs=1.046 preflightMs=4.346 forceMs=0.748 publishMs=13.231",
+    "P121_GROUP_PHASE n=1296 input=32 new=32 bytes=7648 waitMs=28.418 reserveMs=0.193 planMs=9.288 loadMs=8.105 encodeMs=0.060 targetMs=0.987 preflightMs=2.579 forceMs=0.746 publishMs=11.882",
+    "P121_GROUP_PHASE n=1312 input=32 new=32 bytes=7648 waitMs=21.010 reserveMs=0.143 planMs=7.462 loadMs=6.538 encodeMs=0.033 targetMs=0.801 preflightMs=2.630 forceMs=0.760 publishMs=10.751",
+    "P121_GROUP_PHASE n=1328 input=32 new=32 bytes=7648 waitMs=24.275 reserveMs=0.108 planMs=8.021 loadMs=6.339 encodeMs=0.033 targetMs=1.575 preflightMs=2.536 forceMs=0.845 publishMs=11.568",
+    "P121_GROUP_PHASE n=1344 input=32 new=32 bytes=7648 waitMs=21.789 reserveMs=0.116 planMs=8.042 loadMs=6.458 encodeMs=0.043 targetMs=1.458 preflightMs=2.477 forceMs=0.807 publishMs=11.933",
+    "P121_GROUP_PHASE n=1360 input=32 new=32 bytes=7648 waitMs=20.685 reserveMs=0.116 planMs=8.585 loadMs=6.290 encodeMs=0.036 targetMs=2.167 preflightMs=2.486 forceMs=0.737 publishMs=11.639",
+    "P121_GROUP_PHASE n=1376 input=32 new=32 bytes=7840 waitMs=20.889 reserveMs=0.102 planMs=8.875 loadMs=7.148 encodeMs=0.036 targetMs=1.574 preflightMs=2.525 forceMs=0.762 publishMs=12.670",
+    "P121_GROUP_PHASE n=1392 input=32 new=32 bytes=7648 waitMs=21.148 reserveMs=0.125 planMs=9.759 loadMs=8.121 encodeMs=0.044 targetMs=1.482 preflightMs=2.498 forceMs=0.898 publishMs=13.040",
+    "P121_GROUP_PHASE n=1408 input=32 new=32 bytes=17436 waitMs=18.486 reserveMs=0.078 planMs=6.651 loadMs=5.291 encodeMs=0.080 targetMs=1.192 preflightMs=2.804 forceMs=1.030 publishMs=16.769",
+    "P121_GROUP_PHASE n=1424 input=32 new=32 bytes=15977 waitMs=0.000 reserveMs=0.031 planMs=5.798 loadMs=5.013 encodeMs=0.070 targetMs=0.637 preflightMs=3.539 forceMs=0.888 publishMs=18.313",
+    "P121_GROUP_PHASE n=1440 input=32 new=32 bytes=9377 waitMs=0.000 reserveMs=0.030 planMs=6.410 loadMs=5.175 encodeMs=0.044 targetMs=1.104 preflightMs=2.529 forceMs=0.893 publishMs=18.740",
+    "P121_GROUP_PHASE n=1456 input=12 new=12 bytes=3059 waitMs=23.553 reserveMs=0.078 planMs=4.551 loadMs=3.750 encodeMs=0.035 targetMs=0.689 preflightMs=1.799 forceMs=1.592 publishMs=9.821",
+    "P121_GROUP_PHASE n=1472 input=32 new=32 bytes=10270 waitMs=0.000 reserveMs=0.035 planMs=8.111 loadMs=6.992 encodeMs=0.040 targetMs=1.001 preflightMs=2.631 forceMs=0.646 publishMs=13.196",
+    "P121_GROUP_PHASE n=1488 input=32 new=32 bytes=12704 waitMs=0.000 reserveMs=0.031 planMs=6.912 loadMs=6.216 encodeMs=0.066 targetMs=0.532 preflightMs=2.834 forceMs=0.772 publishMs=11.252",
+    "P121_GROUP_PHASE n=1504 input=32 new=32 bytes=7648 waitMs=61.965 reserveMs=0.133 planMs=7.977 loadMs=6.090 encodeMs=0.046 targetMs=1.727 preflightMs=2.591 forceMs=0.786 publishMs=12.942",
+    "P121_GROUP_PHASE n=1520 input=32 new=32 bytes=11141 waitMs=17.512 reserveMs=0.160 planMs=10.100 loadMs=8.582 encodeMs=0.070 targetMs=1.320 preflightMs=4.156 forceMs=0.878 publishMs=16.858",
+    "P121_GROUP_PHASE n=1536 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=5.747 loadMs=5.087 encodeMs=0.031 targetMs=0.560 preflightMs=2.503 forceMs=0.801 publishMs=13.602",
+    "P121_GROUP_PHASE n=1552 input=32 new=32 bytes=8630 waitMs=0.000 reserveMs=0.030 planMs=8.045 loadMs=7.045 encodeMs=0.035 targetMs=0.880 preflightMs=2.487 forceMs=0.863 publishMs=26.787",
+    "P121_GROUP_PHASE n=1568 input=10 new=10 bytes=2637 waitMs=11.846 reserveMs=0.105 planMs=4.938 loadMs=4.074 encodeMs=0.023 targetMs=0.782 preflightMs=0.940 forceMs=2.075 publishMs=4.528",
+    "P121_GROUP_PHASE n=1584 input=32 new=32 bytes=45905 waitMs=238.084 reserveMs=0.145 planMs=7.374 loadMs=5.192 encodeMs=0.226 targetMs=1.867 preflightMs=2.931 forceMs=0.824 publishMs=8.624",
+    "P121_GROUP_PHASE n=1600 input=23 new=23 bytes=5796 waitMs=51.034 reserveMs=0.073 planMs=6.031 loadMs=4.936 encodeMs=0.048 targetMs=0.944 preflightMs=1.854 forceMs=0.618 publishMs=7.860",
+    "P121_GROUP_PHASE n=1616 input=32 new=32 bytes=9496 waitMs=6.006 reserveMs=0.077 planMs=6.115 loadMs=5.234 encodeMs=0.048 targetMs=0.752 preflightMs=2.477 forceMs=0.668 publishMs=8.750",
+    "P121_GROUP_PHASE n=1632 input=32 new=32 bytes=7648 waitMs=19.600 reserveMs=0.117 planMs=9.075 loadMs=7.322 encodeMs=0.040 targetMs=1.630 preflightMs=2.539 forceMs=0.660 publishMs=9.649",
+    "P121_GROUP_PHASE n=1648 input=32 new=32 bytes=7648 waitMs=21.213 reserveMs=0.134 planMs=6.288 loadMs=5.494 encodeMs=0.032 targetMs=0.682 preflightMs=2.517 forceMs=0.651 publishMs=8.924",
+    "P121_GROUP_PHASE n=1664 input=32 new=32 bytes=12356 waitMs=0.000 reserveMs=0.036 planMs=6.462 loadMs=5.232 encodeMs=0.059 targetMs=1.083 preflightMs=2.964 forceMs=0.772 publishMs=11.600",
+    "P121_GROUP_PHASE n=1680 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=5.853 loadMs=5.123 encodeMs=0.031 targetMs=0.627 preflightMs=2.432 forceMs=0.573 publishMs=9.435",
+    "P121_GROUP_PHASE n=1696 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.107 loadMs=5.413 encodeMs=0.032 targetMs=0.580 preflightMs=2.497 forceMs=0.802 publishMs=12.945",
+    "P121_GROUP_PHASE n=1712 input=32 new=32 bytes=7648 waitMs=21.272 reserveMs=0.138 planMs=8.126 loadMs=6.475 encodeMs=0.035 targetMs=1.536 preflightMs=2.638 forceMs=0.913 publishMs=17.894",
+    "P121_GROUP_PHASE n=1728 input=32 new=32 bytes=7648 waitMs=21.441 reserveMs=0.127 planMs=7.505 loadMs=6.386 encodeMs=0.032 targetMs=1.005 preflightMs=3.692 forceMs=0.680 publishMs=12.713",
+    "P121_GROUP_PHASE n=1744 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.255 loadMs=5.980 encodeMs=0.033 targetMs=0.144 preflightMs=2.889 forceMs=0.647 publishMs=9.885",
+    "P121_GROUP_PHASE n=1760 input=32 new=32 bytes=34813 waitMs=16.040 reserveMs=0.142 planMs=9.352 loadMs=6.546 encodeMs=0.119 targetMs=2.608 preflightMs=4.182 forceMs=0.892 publishMs=12.091",
+    "P121_GROUP_PHASE n=1776 input=32 new=32 bytes=7648 waitMs=22.192 reserveMs=0.111 planMs=10.149 loadMs=8.181 encodeMs=0.043 targetMs=1.810 preflightMs=2.630 forceMs=0.723 publishMs=11.918",
+    "P121_GROUP_PHASE n=1792 input=28 new=28 bytes=39530 waitMs=0.000 reserveMs=0.084 planMs=6.321 loadMs=5.195 encodeMs=0.172 targetMs=0.831 preflightMs=2.539 forceMs=0.834 publishMs=11.682",
+    "P121_GROUP_PHASE n=1808 input=32 new=32 bytes=10315 waitMs=0.000 reserveMs=0.053 planMs=10.865 loadMs=8.905 encodeMs=0.067 targetMs=1.753 preflightMs=2.691 forceMs=0.725 publishMs=18.890",
+    "P121_GROUP_PHASE n=1824 input=32 new=32 bytes=10402 waitMs=16.506 reserveMs=0.105 planMs=9.058 loadMs=7.270 encodeMs=0.053 targetMs=1.637 preflightMs=2.776 forceMs=0.880 publishMs=11.494",
+    "P121_GROUP_PHASE n=1840 input=32 new=32 bytes=10118 waitMs=17.810 reserveMs=0.136 planMs=8.053 loadMs=6.851 encodeMs=0.048 targetMs=1.074 preflightMs=2.610 forceMs=0.727 publishMs=13.783",
+    "P121_GROUP_PHASE n=1856 input=32 new=32 bytes=7648 waitMs=19.835 reserveMs=0.058 planMs=8.445 loadMs=7.791 encodeMs=0.072 targetMs=0.442 preflightMs=2.603 forceMs=0.586 publishMs=12.962",
+    "P121_GROUP_PHASE n=1872 input=32 new=32 bytes=9258 waitMs=0.000 reserveMs=0.035 planMs=6.702 loadMs=5.963 encodeMs=0.033 targetMs=0.621 preflightMs=2.822 forceMs=0.713 publishMs=15.455",
+    "P121_GROUP_PHASE n=1888 input=32 new=32 bytes=21453 waitMs=29.619 reserveMs=0.094 planMs=5.949 loadMs=5.189 encodeMs=0.105 targetMs=0.577 preflightMs=2.740 forceMs=0.630 publishMs=12.633",
+    "P121_GROUP_PHASE n=1904 input=25 new=25 bytes=29485 waitMs=0.000 reserveMs=0.053 planMs=5.795 loadMs=4.307 encodeMs=0.132 targetMs=1.277 preflightMs=2.747 forceMs=0.853 publishMs=21.115",
+    "P121_GROUP_PHASE n=1920 input=32 new=32 bytes=34181 waitMs=0.000 reserveMs=0.031 planMs=6.031 loadMs=5.183 encodeMs=0.157 targetMs=0.615 preflightMs=2.962 forceMs=0.653 publishMs=12.393",
+    "P121_GROUP_PHASE n=1936 input=32 new=32 bytes=11212 waitMs=11.929 reserveMs=0.084 planMs=7.434 loadMs=6.433 encodeMs=0.060 targetMs=0.831 preflightMs=2.505 forceMs=0.822 publishMs=12.044",
+    "P121_GROUP_PHASE n=1952 input=8 new=8 bytes=2112 waitMs=9.289 reserveMs=0.100 planMs=3.936 loadMs=2.815 encodeMs=0.016 targetMs=1.026 preflightMs=1.231 forceMs=0.763 publishMs=5.140",
+    "P121_GROUP_PHASE n=1968 input=20 new=20 bytes=5393 waitMs=22.766 reserveMs=0.143 planMs=6.227 loadMs=4.744 encodeMs=0.024 targetMs=1.402 preflightMs=1.970 forceMs=0.739 publishMs=9.215",
+    "P121_GROUP_PHASE n=1984 input=20 new=20 bytes=5496 waitMs=0.000 reserveMs=0.038 planMs=3.863 loadMs=3.223 encodeMs=0.022 targetMs=0.567 preflightMs=1.638 forceMs=0.693 publishMs=11.436",
+    "P121_GROUP_PHASE n=2000 input=32 new=32 bytes=8583 waitMs=0.000 reserveMs=0.033 planMs=5.950 loadMs=5.147 encodeMs=0.035 targetMs=0.688 preflightMs=2.470 forceMs=0.766 publishMs=13.363",
+    "P121_GROUP_PHASE n=2016 input=32 new=32 bytes=10081 waitMs=22.687 reserveMs=0.095 planMs=7.374 loadMs=5.937 encodeMs=0.064 targetMs=1.264 preflightMs=2.509 forceMs=0.975 publishMs=19.020",
+    "P121_GROUP_PHASE n=2032 input=32 new=32 bytes=14684 waitMs=0.000 reserveMs=0.030 planMs=6.295 loadMs=5.190 encodeMs=0.064 targetMs=0.965 preflightMs=2.820 forceMs=0.604 publishMs=13.746",
+    "P121_GROUP_PHASE n=2048 input=32 new=32 bytes=16920 waitMs=0.000 reserveMs=0.032 planMs=6.512 loadMs=5.639 encodeMs=0.087 targetMs=0.674 preflightMs=2.787 forceMs=0.945 publishMs=15.676",
+    "P121_GROUP_PHASE n=2064 input=32 new=32 bytes=8680 waitMs=4.127 reserveMs=0.060 planMs=6.081 loadMs=5.222 encodeMs=0.034 targetMs=0.748 preflightMs=2.563 forceMs=0.661 publishMs=11.935",
+    "P121_GROUP_PHASE n=2080 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.127 planMs=6.711 loadMs=6.097 encodeMs=0.036 targetMs=0.490 preflightMs=2.481 forceMs=0.544 publishMs=14.738",
+    "P121_GROUP_PHASE n=2096 input=12 new=12 bytes=3952 waitMs=0.000 reserveMs=0.073 planMs=2.707 loadMs=2.097 encodeMs=0.019 targetMs=0.550 preflightMs=1.084 forceMs=0.767 publishMs=6.210",
+    "P121_GROUP_PHASE n=2112 input=32 new=32 bytes=44374 waitMs=16.314 reserveMs=0.113 planMs=9.602 loadMs=6.646 encodeMs=0.189 targetMs=2.665 preflightMs=3.247 forceMs=0.910 publishMs=15.496",
+    "P121_GROUP_PHASE n=2128 input=32 new=32 bytes=14787 waitMs=0.000 reserveMs=0.046 planMs=10.114 loadMs=8.378 encodeMs=0.092 targetMs=1.531 preflightMs=4.254 forceMs=0.583 publishMs=7.552",
+    "P121_GROUP_PHASE n=2144 input=11 new=11 bytes=11628 waitMs=9.332 reserveMs=0.084 planMs=2.369 loadMs=1.829 encodeMs=0.035 targetMs=0.473 preflightMs=1.031 forceMs=0.577 publishMs=4.571",
+    "P121_GROUP_PHASE n=2160 input=32 new=32 bytes=9978 waitMs=20.003 reserveMs=0.122 planMs=9.458 loadMs=7.715 encodeMs=0.051 targetMs=1.589 preflightMs=2.490 forceMs=0.655 publishMs=8.631",
+    "P121_GROUP_PHASE n=2176 input=6 new=6 bytes=1702 waitMs=0.000 reserveMs=0.083 planMs=1.380 loadMs=1.129 encodeMs=0.009 targetMs=0.221 preflightMs=0.655 forceMs=0.594 publishMs=2.311",
+    "P121_GROUP_PHASE n=2192 input=32 new=32 bytes=11288 waitMs=17.933 reserveMs=0.112 planMs=6.439 loadMs=5.519 encodeMs=0.051 targetMs=0.785 preflightMs=2.555 forceMs=0.648 publishMs=11.148",
+    "P121_GROUP_PHASE n=2208 input=30 new=30 bytes=7375 waitMs=16.290 reserveMs=0.154 planMs=11.339 loadMs=9.482 encodeMs=0.067 targetMs=1.616 preflightMs=3.692 forceMs=0.682 publishMs=9.972",
+    "P121_GROUP_PHASE n=2224 input=32 new=32 bytes=7648 waitMs=21.150 reserveMs=0.143 planMs=10.161 loadMs=8.984 encodeMs=0.046 targetMs=1.006 preflightMs=4.024 forceMs=0.652 publishMs=12.353",
+    "P121_GROUP_PHASE n=2240 input=32 new=32 bytes=111429 waitMs=22.768 reserveMs=0.117 planMs=10.003 loadMs=7.094 encodeMs=0.318 targetMs=2.483 preflightMs=3.205 forceMs=0.824 publishMs=11.452",
+    "P121_GROUP_PHASE n=2256 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.029 planMs=6.070 loadMs=5.264 encodeMs=0.030 targetMs=0.701 preflightMs=2.493 forceMs=0.775 publishMs=11.384",
+    "P121_GROUP_PHASE n=2272 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.039 planMs=6.191 loadMs=5.863 encodeMs=0.039 targetMs=0.199 preflightMs=2.783 forceMs=0.530 publishMs=8.529",
+    "P121_GROUP_PHASE n=2288 input=32 new=32 bytes=7648 waitMs=19.283 reserveMs=0.115 planMs=8.401 loadMs=6.871 encodeMs=0.038 targetMs=1.408 preflightMs=2.441 forceMs=0.688 publishMs=10.078",
+    "P121_GROUP_PHASE n=2304 input=32 new=32 bytes=10391 waitMs=21.215 reserveMs=0.123 planMs=10.055 loadMs=8.443 encodeMs=0.063 targetMs=1.426 preflightMs=4.429 forceMs=0.764 publishMs=18.747",
+    "P121_GROUP_PHASE n=2320 input=32 new=32 bytes=33297 waitMs=103.697 reserveMs=0.069 planMs=9.297 loadMs=7.838 encodeMs=0.157 targetMs=1.117 preflightMs=2.886 forceMs=0.799 publishMs=12.382",
+    "P121_GROUP_PHASE n=2336 input=32 new=32 bytes=17218 waitMs=18.255 reserveMs=0.190 planMs=9.617 loadMs=8.000 encodeMs=0.091 targetMs=1.439 preflightMs=2.718 forceMs=0.814 publishMs=16.783",
+    "P121_GROUP_PHASE n=2352 input=32 new=32 bytes=7622 waitMs=0.000 reserveMs=0.105 planMs=8.049 loadMs=6.679 encodeMs=0.036 targetMs=1.255 preflightMs=2.508 forceMs=0.537 publishMs=11.192",
+    "P121_GROUP_PHASE n=2368 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.291 loadMs=5.526 encodeMs=0.035 targetMs=0.642 preflightMs=2.507 forceMs=0.667 publishMs=11.269",
+    "P121_GROUP_PHASE n=2384 input=32 new=32 bytes=11212 waitMs=23.457 reserveMs=0.086 planMs=6.096 loadMs=5.357 encodeMs=0.048 targetMs=0.612 preflightMs=2.450 forceMs=0.793 publishMs=11.140",
+    "P121_GROUP_PHASE n=2400 input=32 new=32 bytes=7648 waitMs=19.986 reserveMs=0.134 planMs=9.161 loadMs=7.678 encodeMs=0.039 targetMs=1.340 preflightMs=2.561 forceMs=0.707 publishMs=11.709",
+    "P121_GROUP_PHASE n=2416 input=32 new=32 bytes=36140 waitMs=0.000 reserveMs=0.160 planMs=7.854 loadMs=6.518 encodeMs=0.187 targetMs=1.057 preflightMs=2.781 forceMs=0.844 publishMs=12.544",
+    "P121_GROUP_PHASE n=2432 input=32 new=32 bytes=7648 waitMs=2.550 reserveMs=0.040 planMs=6.061 loadMs=5.328 encodeMs=0.030 targetMs=0.621 preflightMs=2.523 forceMs=0.703 publishMs=15.535",
+    "P121_GROUP_PHASE n=2448 input=32 new=32 bytes=7648 waitMs=27.368 reserveMs=0.137 planMs=9.771 loadMs=8.018 encodeMs=0.037 targetMs=1.615 preflightMs=3.826 forceMs=1.396 publishMs=17.927",
+    "P121_GROUP_PHASE n=2464 input=32 new=32 bytes=25994 waitMs=26.090 reserveMs=0.142 planMs=9.564 loadMs=8.333 encodeMs=0.133 targetMs=1.008 preflightMs=2.517 forceMs=0.709 publishMs=11.182",
+    "P121_GROUP_PHASE n=2480 input=32 new=32 bytes=11820 waitMs=33.180 reserveMs=0.150 planMs=9.618 loadMs=7.759 encodeMs=0.079 targetMs=1.665 preflightMs=2.475 forceMs=0.777 publishMs=12.935",
+    "P121_GROUP_PHASE n=2496 input=32 new=32 bytes=7648 waitMs=24.500 reserveMs=0.119 planMs=8.168 loadMs=6.655 encodeMs=0.033 targetMs=1.397 preflightMs=2.932 forceMs=0.746 publishMs=13.513",
+    "P121_GROUP_PHASE n=2512 input=32 new=32 bytes=15748 waitMs=62.773 reserveMs=0.128 planMs=8.601 loadMs=6.291 encodeMs=0.068 targetMs=2.152 preflightMs=2.703 forceMs=0.702 publishMs=18.985",
+    "P121_GROUP_PHASE n=2528 input=32 new=32 bytes=27603 waitMs=37.648 reserveMs=0.670 planMs=9.911 loadMs=7.910 encodeMs=0.131 targetMs=1.748 preflightMs=2.893 forceMs=0.744 publishMs=27.701",
+    "P121_GROUP_PHASE n=2544 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.273 loadMs=5.437 encodeMs=0.034 targetMs=0.715 preflightMs=2.550 forceMs=0.720 publishMs=12.276",
+    "P121_GROUP_PHASE n=2560 input=32 new=32 bytes=10754 waitMs=269.461 reserveMs=0.124 planMs=6.353 loadMs=5.365 encodeMs=0.047 targetMs=0.848 preflightMs=2.876 forceMs=1.288 publishMs=13.392",
+    "P121_GROUP_PHASE n=2576 input=32 new=32 bytes=10072 waitMs=40.894 reserveMs=0.120 planMs=11.334 loadMs=9.433 encodeMs=0.070 targetMs=1.675 preflightMs=2.514 forceMs=0.831 publishMs=13.564",
+    "P121_GROUP_PHASE n=2592 input=32 new=32 bytes=7648 waitMs=2.389 reserveMs=0.047 planMs=6.045 loadMs=5.238 encodeMs=0.058 targetMs=0.673 preflightMs=2.533 forceMs=0.579 publishMs=12.853",
+    "P121_GROUP_PHASE n=2608 input=32 new=32 bytes=9108 waitMs=21.457 reserveMs=0.123 planMs=8.382 loadMs=6.976 encodeMs=0.041 targetMs=1.270 preflightMs=2.539 forceMs=0.709 publishMs=12.291",
+    "P121_GROUP_PHASE n=2624 input=32 new=32 bytes=7648 waitMs=11.093 reserveMs=0.068 planMs=6.168 loadMs=5.294 encodeMs=0.032 targetMs=0.748 preflightMs=2.533 forceMs=0.791 publishMs=13.756",
+    "P121_GROUP_PHASE n=2640 input=32 new=32 bytes=36927 waitMs=20.361 reserveMs=0.132 planMs=333.676 loadMs=331.682 encodeMs=0.189 targetMs=1.688 preflightMs=2.972 forceMs=0.900 publishMs=16.274",
+    "P121_GROUP_PHASE n=2656 input=32 new=32 bytes=8417 waitMs=175.135 reserveMs=0.116 planMs=11.408 loadMs=9.981 encodeMs=0.057 targetMs=1.236 preflightMs=4.497 forceMs=0.770 publishMs=15.318",
+    "P121_GROUP_PHASE n=2672 input=32 new=32 bytes=11380 waitMs=0.000 reserveMs=0.031 planMs=6.423 loadMs=5.511 encodeMs=0.050 targetMs=0.778 preflightMs=2.590 forceMs=0.656 publishMs=12.750",
+    "P121_GROUP_PHASE n=2688 input=32 new=32 bytes=7648 waitMs=2.414 reserveMs=0.039 planMs=6.393 loadMs=5.479 encodeMs=0.032 targetMs=0.793 preflightMs=2.557 forceMs=0.668 publishMs=13.350",
+    "P121_GROUP_PHASE n=2704 input=32 new=32 bytes=7648 waitMs=22.584 reserveMs=0.127 planMs=7.151 loadMs=6.263 encodeMs=0.034 targetMs=0.765 preflightMs=2.540 forceMs=0.778 publishMs=14.444",
+    "P121_GROUP_PHASE n=2720 input=32 new=32 bytes=11635 waitMs=19.816 reserveMs=0.117 planMs=8.366 loadMs=6.693 encodeMs=0.048 targetMs=1.538 preflightMs=3.006 forceMs=0.706 publishMs=14.538",
+    "P121_GROUP_PHASE n=2736 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.083 loadMs=5.338 encodeMs=0.030 targetMs=0.636 preflightMs=2.495 forceMs=0.616 publishMs=11.878",
+    "P121_GROUP_PHASE n=2752 input=32 new=32 bytes=10452 waitMs=0.000 reserveMs=0.073 planMs=6.180 loadMs=5.320 encodeMs=0.050 targetMs=0.733 preflightMs=2.493 forceMs=0.748 publishMs=13.791",
+    "P121_GROUP_PHASE n=2768 input=32 new=32 bytes=10680 waitMs=19.329 reserveMs=0.113 planMs=9.488 loadMs=7.636 encodeMs=0.052 targetMs=1.698 preflightMs=2.522 forceMs=0.732 publishMs=12.660",
+    "P121_GROUP_PHASE n=2784 input=32 new=32 bytes=10452 waitMs=16.688 reserveMs=0.151 planMs=9.322 loadMs=7.934 encodeMs=0.084 targetMs=1.056 preflightMs=2.652 forceMs=0.636 publishMs=7.842",
+    "P121_GROUP_PHASE n=2800 input=32 new=32 bytes=13485 waitMs=20.303 reserveMs=0.082 planMs=10.315 loadMs=8.395 encodeMs=0.095 targetMs=1.667 preflightMs=3.390 forceMs=0.927 publishMs=9.250",
+    "P121_GROUP_PHASE n=2816 input=32 new=32 bytes=10452 waitMs=0.000 reserveMs=0.049 planMs=9.697 loadMs=8.295 encodeMs=0.060 targetMs=1.203 preflightMs=2.721 forceMs=0.813 publishMs=9.161",
+    "P121_GROUP_PHASE n=2832 input=32 new=32 bytes=45530 waitMs=9.178 reserveMs=0.135 planMs=8.501 loadMs=5.644 encodeMs=0.126 targetMs=2.616 preflightMs=3.467 forceMs=0.770 publishMs=11.788",
+    "P121_GROUP_PHASE n=2848 input=6 new=6 bytes=1645 waitMs=0.000 reserveMs=0.114 planMs=2.112 loadMs=1.590 encodeMs=0.013 targetMs=0.475 preflightMs=0.951 forceMs=0.543 publishMs=3.980",
+    "P121_GROUP_PHASE n=2864 input=32 new=32 bytes=10984 waitMs=80.388 reserveMs=0.203 planMs=9.359 loadMs=7.749 encodeMs=0.049 targetMs=1.468 preflightMs=2.573 forceMs=0.688 publishMs=15.261",
+    "P121_GROUP_PHASE n=2880 input=32 new=32 bytes=14163 waitMs=57.021 reserveMs=0.087 planMs=7.044 loadMs=5.617 encodeMs=0.069 targetMs=1.255 preflightMs=2.809 forceMs=1.017 publishMs=12.029",
+    "P121_GROUP_PHASE n=2896 input=4 new=4 bytes=1240 waitMs=0.000 reserveMs=0.156 planMs=1.120 loadMs=0.881 encodeMs=0.007 targetMs=0.212 preflightMs=0.408 forceMs=0.423 publishMs=2.208",
+    "P121_GROUP_PHASE n=2912 input=32 new=32 bytes=11136 waitMs=19.937 reserveMs=0.162 planMs=9.682 loadMs=8.092 encodeMs=0.056 targetMs=1.408 preflightMs=2.450 forceMs=0.817 publishMs=9.456",
+    "P121_GROUP_PHASE n=2928 input=32 new=32 bytes=15377 waitMs=0.000 reserveMs=0.040 planMs=6.464 loadMs=5.551 encodeMs=0.077 targetMs=0.741 preflightMs=2.607 forceMs=0.798 publishMs=18.553",
+    "P121_GROUP_PHASE n=2944 input=32 new=32 bytes=7648 waitMs=72.517 reserveMs=0.093 planMs=8.197 loadMs=7.020 encodeMs=0.049 targetMs=0.982 preflightMs=2.528 forceMs=0.786 publishMs=11.432",
+    "P121_GROUP_PHASE n=2960 input=32 new=32 bytes=8771 waitMs=18.900 reserveMs=0.056 planMs=8.263 loadMs=7.244 encodeMs=0.038 targetMs=0.885 preflightMs=2.439 forceMs=0.741 publishMs=10.783",
+    "P121_GROUP_PHASE n=2976 input=32 new=32 bytes=19101 waitMs=19.160 reserveMs=0.121 planMs=10.950 loadMs=9.742 encodeMs=0.118 targetMs=0.934 preflightMs=4.523 forceMs=0.905 publishMs=13.516",
+    "P121_GROUP_PHASE n=2992 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=7.906 loadMs=6.497 encodeMs=0.034 targetMs=1.274 preflightMs=2.638 forceMs=0.541 publishMs=9.391",
+    "P121_GROUP_PHASE n=3008 input=32 new=32 bytes=7648 waitMs=20.893 reserveMs=0.130 planMs=9.410 loadMs=7.755 encodeMs=0.035 targetMs=1.477 preflightMs=2.515 forceMs=0.976 publishMs=12.450",
+    "P121_GROUP_PHASE n=3024 input=32 new=32 bytes=7648 waitMs=19.954 reserveMs=0.122 planMs=8.307 loadMs=6.792 encodeMs=0.031 targetMs=1.409 preflightMs=2.516 forceMs=0.781 publishMs=12.318",
+    "P121_GROUP_PHASE n=3040 input=32 new=32 bytes=7648 waitMs=25.823 reserveMs=0.188 planMs=9.337 loadMs=7.549 encodeMs=0.033 targetMs=1.675 preflightMs=2.548 forceMs=0.650 publishMs=12.461",
+    "P121_GROUP_PHASE n=3056 input=32 new=32 bytes=7648 waitMs=18.395 reserveMs=0.113 planMs=9.144 loadMs=7.304 encodeMs=0.048 targetMs=1.705 preflightMs=2.494 forceMs=0.706 publishMs=11.791",
+    "P121_GROUP_PHASE n=3072 input=32 new=32 bytes=7648 waitMs=19.656 reserveMs=0.110 planMs=8.602 loadMs=6.671 encodeMs=0.031 targetMs=1.804 preflightMs=2.599 forceMs=0.693 publishMs=17.582",
+    "P121_GROUP_PHASE n=3088 input=32 new=32 bytes=7648 waitMs=24.865 reserveMs=0.124 planMs=8.551 loadMs=7.058 encodeMs=0.034 targetMs=1.363 preflightMs=2.598 forceMs=0.668 publishMs=12.440",
+    "P121_GROUP_PHASE n=3104 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.029 planMs=6.147 loadMs=5.392 encodeMs=0.030 targetMs=0.654 preflightMs=2.518 forceMs=0.738 publishMs=11.176",
+    "P121_GROUP_PHASE n=3120 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.581 loadMs=5.748 encodeMs=0.032 targetMs=0.703 preflightMs=2.560 forceMs=0.850 publishMs=14.784",
+    "P121_GROUP_PHASE n=1 input=32 new=32 bytes=7648 waitMs=0.001 reserveMs=0.091 planMs=16.239 loadMs=10.792 encodeMs=0.563 targetMs=2.871 preflightMs=8.113 forceMs=0.893 publishMs=18.140",
+    "P121_GROUP_PHASE n=2 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.046 planMs=24.082 loadMs=16.881 encodeMs=0.365 targetMs=4.280 preflightMs=8.642 forceMs=1.075 publishMs=24.196",
+    "P121_GROUP_PHASE n=3 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.035 planMs=19.929 loadMs=14.190 encodeMs=0.303 targetMs=4.984 preflightMs=3.437 forceMs=4.205 publishMs=25.414",
+    "P121_GROUP_PHASE n=4 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.035 planMs=17.331 loadMs=10.062 encodeMs=0.244 targetMs=6.594 preflightMs=12.883 forceMs=2.468 publishMs=32.115",
+    "P121_GROUP_PHASE n=5 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.051 planMs=14.914 loadMs=12.972 encodeMs=0.225 targetMs=1.315 preflightMs=6.486 forceMs=3.290 publishMs=24.210",
+    "P121_GROUP_PHASE n=6 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.034 planMs=9.719 loadMs=5.979 encodeMs=0.162 targetMs=1.006 preflightMs=3.260 forceMs=1.081 publishMs=20.134",
+    "P121_GROUP_PHASE n=7 input=32 new=32 bytes=7648 waitMs=34.739 reserveMs=1.065 planMs=10.795 loadMs=6.095 encodeMs=0.137 targetMs=4.306 preflightMs=3.281 forceMs=2.913 publishMs=8.705",
+    "P121_GROUP_PHASE n=8 input=32 new=32 bytes=7648 waitMs=20.787 reserveMs=0.053 planMs=14.644 loadMs=12.701 encodeMs=0.142 targetMs=1.470 preflightMs=3.387 forceMs=2.235 publishMs=17.939",
+    "P121_GROUP_PHASE n=9 input=32 new=32 bytes=7648 waitMs=28.563 reserveMs=3.102 planMs=13.805 loadMs=9.930 encodeMs=0.191 targetMs=3.272 preflightMs=5.583 forceMs=3.950 publishMs=17.496",
+    "P121_GROUP_PHASE n=10 input=32 new=32 bytes=7648 waitMs=36.171 reserveMs=0.140 planMs=15.553 loadMs=13.237 encodeMs=0.134 targetMs=1.778 preflightMs=6.185 forceMs=0.853 publishMs=17.604",
+    "P121_GROUP_PHASE n=11 input=32 new=32 bytes=7648 waitMs=37.465 reserveMs=0.702 planMs=15.898 loadMs=12.763 encodeMs=0.120 targetMs=2.726 preflightMs=7.154 forceMs=4.250 publishMs=20.263",
+    "P121_GROUP_PHASE n=12 input=32 new=32 bytes=7648 waitMs=33.399 reserveMs=0.190 planMs=19.444 loadMs=15.881 encodeMs=0.136 targetMs=3.051 preflightMs=5.999 forceMs=0.725 publishMs=10.704",
+    "P121_GROUP_PHASE n=13 input=32 new=32 bytes=7648 waitMs=28.690 reserveMs=0.106 planMs=9.832 loadMs=8.466 encodeMs=0.133 targetMs=0.984 preflightMs=2.979 forceMs=0.751 publishMs=10.057",
+    "P121_GROUP_PHASE n=14 input=32 new=32 bytes=7648 waitMs=18.674 reserveMs=0.058 planMs=12.840 loadMs=11.572 encodeMs=0.079 targetMs=0.921 preflightMs=6.949 forceMs=2.340 publishMs=16.175",
+    "P121_GROUP_PHASE n=15 input=32 new=32 bytes=10525 waitMs=22.072 reserveMs=1.069 planMs=16.557 loadMs=14.690 encodeMs=0.087 targetMs=1.469 preflightMs=5.676 forceMs=3.319 publishMs=41.837",
+    "P121_GROUP_PHASE n=16 input=32 new=32 bytes=7648 waitMs=58.797 reserveMs=0.141 planMs=22.338 loadMs=18.220 encodeMs=0.142 targetMs=3.557 preflightMs=5.163 forceMs=1.059 publishMs=14.555",
+    "P121_GROUP_PHASE n=32 input=32 new=32 bytes=10054 waitMs=25.626 reserveMs=0.123 planMs=12.600 loadMs=10.354 encodeMs=0.124 targetMs=1.701 preflightMs=3.630 forceMs=0.678 publishMs=10.274",
+    "P121_GROUP_PHASE n=48 input=32 new=32 bytes=7648 waitMs=74.049 reserveMs=0.132 planMs=9.779 loadMs=8.245 encodeMs=0.093 targetMs=1.186 preflightMs=2.735 forceMs=0.685 publishMs=10.225",
+    "P121_GROUP_PHASE n=64 input=32 new=32 bytes=10604 waitMs=24.358 reserveMs=0.157 planMs=17.699 loadMs=14.865 encodeMs=0.186 targetMs=2.305 preflightMs=4.635 forceMs=0.783 publishMs=14.903",
+    "P121_GROUP_PHASE n=80 input=32 new=32 bytes=7648 waitMs=22.678 reserveMs=0.183 planMs=10.496 loadMs=8.682 encodeMs=0.098 targetMs=1.499 preflightMs=2.763 forceMs=0.735 publishMs=10.547",
+    "P121_GROUP_PHASE n=96 input=32 new=32 bytes=7648 waitMs=19.606 reserveMs=0.113 planMs=13.406 loadMs=10.027 encodeMs=0.209 targetMs=2.635 preflightMs=4.299 forceMs=0.782 publishMs=10.504",
+    "P121_GROUP_PHASE n=112 input=32 new=32 bytes=10278 waitMs=0.000 reserveMs=0.033 planMs=10.466 loadMs=8.346 encodeMs=0.123 targetMs=1.842 preflightMs=4.372 forceMs=0.842 publishMs=14.140",
+    "P121_GROUP_PHASE n=128 input=32 new=32 bytes=10984 waitMs=17.224 reserveMs=0.111 planMs=9.675 loadMs=7.832 encodeMs=0.111 targetMs=1.588 preflightMs=2.586 forceMs=0.727 publishMs=11.510",
+    "P121_GROUP_PHASE n=144 input=32 new=32 bytes=15864 waitMs=0.000 reserveMs=0.069 planMs=10.991 loadMs=6.792 encodeMs=0.086 targetMs=3.997 preflightMs=2.900 forceMs=0.655 publishMs=10.687",
+    "P121_GROUP_PHASE n=160 input=32 new=32 bytes=16327 waitMs=0.000 reserveMs=0.058 planMs=8.117 loadMs=6.743 encodeMs=0.099 targetMs=1.145 preflightMs=3.074 forceMs=0.672 publishMs=19.191",
+    "P121_GROUP_PHASE n=176 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.032 planMs=6.775 loadMs=5.827 encodeMs=0.037 targetMs=0.778 preflightMs=2.663 forceMs=0.655 publishMs=10.679",
+    "P121_GROUP_PHASE n=192 input=32 new=32 bytes=10604 waitMs=23.108 reserveMs=0.180 planMs=10.205 loadMs=8.834 encodeMs=0.071 targetMs=1.206 preflightMs=2.646 forceMs=0.680 publishMs=13.070",
+    "P121_GROUP_PHASE n=208 input=32 new=32 bytes=12820 waitMs=26.012 reserveMs=0.054 planMs=11.875 loadMs=8.352 encodeMs=0.130 targetMs=3.172 preflightMs=3.070 forceMs=0.553 publishMs=13.126",
+    "P121_GROUP_PHASE n=224 input=32 new=32 bytes=15956 waitMs=28.862 reserveMs=0.157 planMs=11.890 loadMs=10.352 encodeMs=0.119 targetMs=1.243 preflightMs=3.665 forceMs=0.662 publishMs=17.988",
+    "P121_GROUP_PHASE n=240 input=32 new=32 bytes=15404 waitMs=21.976 reserveMs=0.076 planMs=6.606 loadMs=5.419 encodeMs=0.069 targetMs=1.013 preflightMs=3.124 forceMs=0.737 publishMs=13.513",
+    "P121_GROUP_PHASE n=256 input=32 new=32 bytes=10604 waitMs=0.000 reserveMs=0.046 planMs=10.016 loadMs=8.683 encodeMs=0.084 targetMs=1.049 preflightMs=4.082 forceMs=0.774 publishMs=23.467",
+    "P121_GROUP_PHASE n=272 input=32 new=32 bytes=7596 waitMs=0.000 reserveMs=0.220 planMs=7.376 loadMs=5.936 encodeMs=0.033 targetMs=1.321 preflightMs=2.763 forceMs=0.498 publishMs=9.371",
+    "P121_GROUP_PHASE n=288 input=32 new=32 bytes=7648 waitMs=13.136 reserveMs=0.066 planMs=6.884 loadMs=5.952 encodeMs=0.035 targetMs=0.764 preflightMs=2.529 forceMs=0.789 publishMs=11.126",
+    "P121_GROUP_PHASE n=304 input=32 new=32 bytes=14730 waitMs=0.000 reserveMs=0.030 planMs=6.444 loadMs=5.533 encodeMs=0.064 targetMs=0.759 preflightMs=3.187 forceMs=0.740 publishMs=26.243",
+    "P121_GROUP_PHASE n=320 input=32 new=32 bytes=25858 waitMs=20.381 reserveMs=0.163 planMs=9.542 loadMs=6.831 encodeMs=0.118 targetMs=2.483 preflightMs=2.778 forceMs=0.823 publishMs=14.823",
+    "P121_GROUP_PHASE n=336 input=32 new=32 bytes=10528 waitMs=0.000 reserveMs=0.031 planMs=25.917 loadMs=24.898 encodeMs=0.052 targetMs=0.834 preflightMs=2.506 forceMs=0.555 publishMs=12.570",
+    "P121_GROUP_PHASE n=352 input=32 new=32 bytes=16388 waitMs=76.432 reserveMs=0.132 planMs=8.823 loadMs=7.405 encodeMs=0.088 targetMs=1.199 preflightMs=2.795 forceMs=0.899 publishMs=11.546",
+    "P121_GROUP_PHASE n=368 input=32 new=32 bytes=7621 waitMs=20.921 reserveMs=0.139 planMs=8.357 loadMs=6.824 encodeMs=0.032 targetMs=1.420 preflightMs=2.470 forceMs=0.679 publishMs=11.531",
+    "P121_GROUP_PHASE n=384 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.034 planMs=6.375 loadMs=5.517 encodeMs=0.031 targetMs=0.741 preflightMs=2.451 forceMs=0.682 publishMs=11.939",
+    "P121_GROUP_PHASE n=400 input=32 new=32 bytes=8921 waitMs=14.272 reserveMs=0.107 planMs=8.567 loadMs=6.452 encodeMs=0.034 targetMs=1.995 preflightMs=2.562 forceMs=0.682 publishMs=11.999",
+    "P121_GROUP_PHASE n=416 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.043 planMs=10.140 loadMs=8.733 encodeMs=0.058 targetMs=1.173 preflightMs=4.254 forceMs=0.883 publishMs=18.557",
+    "P121_GROUP_PHASE n=432 input=9 new=9 bytes=3094 waitMs=20.390 reserveMs=0.126 planMs=4.856 loadMs=3.774 encodeMs=0.027 targetMs=0.998 preflightMs=1.051 forceMs=0.623 publishMs=4.275",
+    "P121_GROUP_PHASE n=448 input=16 new=16 bytes=4965 waitMs=4.885 reserveMs=0.077 planMs=3.253 loadMs=2.664 encodeMs=0.022 targetMs=0.524 preflightMs=1.339 forceMs=0.718 publishMs=7.625",
+    "P121_GROUP_PHASE n=464 input=31 new=31 bytes=10209 waitMs=10.998 reserveMs=0.118 planMs=8.112 loadMs=6.739 encodeMs=0.047 targetMs=1.244 preflightMs=2.412 forceMs=0.730 publishMs=12.351",
+    "P121_GROUP_PHASE n=480 input=32 new=32 bytes=7648 waitMs=26.310 reserveMs=1.849 planMs=10.473 loadMs=9.630 encodeMs=0.032 targetMs=0.729 preflightMs=5.627 forceMs=0.964 publishMs=12.851",
+    "P121_GROUP_PHASE n=496 input=32 new=32 bytes=14348 waitMs=102.015 reserveMs=0.094 planMs=6.541 loadMs=5.394 encodeMs=0.063 targetMs=1.002 preflightMs=3.222 forceMs=1.041 publishMs=12.720",
+    "P121_GROUP_PHASE n=512 input=32 new=32 bytes=11060 waitMs=20.417 reserveMs=0.110 planMs=8.376 loadMs=6.699 encodeMs=0.048 targetMs=1.543 preflightMs=2.644 forceMs=0.691 publishMs=12.679",
+    "P121_GROUP_PHASE n=528 input=19 new=19 bytes=5966 waitMs=28.723 reserveMs=0.167 planMs=7.067 loadMs=6.148 encodeMs=0.032 targetMs=0.815 preflightMs=1.508 forceMs=0.656 publishMs=8.389",
+    "P121_GROUP_PHASE n=544 input=32 new=32 bytes=10376 waitMs=21.292 reserveMs=0.183 planMs=8.005 loadMs=6.654 encodeMs=0.045 targetMs=1.219 preflightMs=2.567 forceMs=0.679 publishMs=12.998",
+    "P121_GROUP_PHASE n=560 input=5 new=5 bytes=1550 waitMs=11.806 reserveMs=0.086 planMs=1.235 loadMs=0.905 encodeMs=0.032 targetMs=0.262 preflightMs=0.545 forceMs=0.655 publishMs=3.386",
+    "P121_GROUP_PHASE n=576 input=32 new=32 bytes=7648 waitMs=21.413 reserveMs=0.129 planMs=9.461 loadMs=7.754 encodeMs=0.035 targetMs=1.580 preflightMs=2.506 forceMs=0.790 publishMs=11.547",
+    "P121_GROUP_PHASE n=592 input=32 new=32 bytes=7648 waitMs=22.617 reserveMs=0.118 planMs=19.387 loadMs=17.789 encodeMs=0.038 targetMs=1.436 preflightMs=2.511 forceMs=0.860 publishMs=11.724",
+    "P121_GROUP_PHASE n=608 input=32 new=32 bytes=10756 waitMs=0.333 reserveMs=0.119 planMs=6.245 loadMs=5.423 encodeMs=0.049 targetMs=0.700 preflightMs=2.443 forceMs=0.621 publishMs=13.175",
+    "P121_GROUP_PHASE n=624 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.031 planMs=6.929 loadMs=6.100 encodeMs=0.032 targetMs=0.696 preflightMs=2.645 forceMs=0.742 publishMs=12.883",
+    "P121_GROUP_PHASE n=640 input=32 new=32 bytes=10680 waitMs=19.485 reserveMs=0.136 planMs=8.387 loadMs=7.358 encodeMs=0.047 targetMs=0.895 preflightMs=2.569 forceMs=0.779 publishMs=13.472",
+    "P121_GROUP_PHASE n=656 input=32 new=32 bytes=7648 waitMs=125.326 reserveMs=0.087 planMs=7.302 loadMs=6.369 encodeMs=0.039 targetMs=0.781 preflightMs=2.493 forceMs=0.756 publishMs=52.107",
+    "P121_GROUP_PHASE n=672 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.046 planMs=11.560 loadMs=11.245 encodeMs=0.034 targetMs=0.186 preflightMs=2.584 forceMs=0.528 publishMs=13.339",
+    "P121_GROUP_PHASE n=688 input=32 new=32 bytes=7648 waitMs=20.974 reserveMs=0.145 planMs=8.074 loadMs=6.760 encodeMs=0.033 targetMs=1.198 preflightMs=2.518 forceMs=0.692 publishMs=13.449",
+    "P121_GROUP_PHASE n=704 input=32 new=32 bytes=14804 waitMs=89.850 reserveMs=0.080 planMs=12.610 loadMs=11.314 encodeMs=0.115 targetMs=0.992 preflightMs=5.161 forceMs=0.687 publishMs=12.703",
+    "P121_GROUP_PHASE n=720 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.044 planMs=11.068 loadMs=8.982 encodeMs=0.050 targetMs=1.878 preflightMs=3.880 forceMs=0.666 publishMs=9.519",
+    "P121_GROUP_PHASE n=736 input=32 new=32 bytes=14213 waitMs=65.829 reserveMs=0.102 planMs=9.866 loadMs=8.121 encodeMs=0.087 targetMs=1.483 preflightMs=4.403 forceMs=1.219 publishMs=10.898",
+    "P121_GROUP_PHASE n=752 input=32 new=32 bytes=14301 waitMs=3.539 reserveMs=0.060 planMs=7.122 loadMs=5.483 encodeMs=0.065 targetMs=1.492 preflightMs=3.011 forceMs=0.635 publishMs=8.126",
+    "P121_GROUP_PHASE n=768 input=32 new=32 bytes=7957 waitMs=0.000 reserveMs=0.030 planMs=13.084 loadMs=12.150 encodeMs=0.045 targetMs=0.774 preflightMs=2.653 forceMs=0.898 publishMs=9.788",
+    "P121_GROUP_PHASE n=784 input=32 new=32 bytes=10270 waitMs=16.982 reserveMs=0.128 planMs=10.167 loadMs=7.879 encodeMs=0.048 targetMs=2.135 preflightMs=2.874 forceMs=0.688 publishMs=15.446",
+    "P121_GROUP_PHASE n=800 input=32 new=32 bytes=11136 waitMs=18.460 reserveMs=0.110 planMs=9.030 loadMs=7.511 encodeMs=0.051 targetMs=1.378 preflightMs=2.498 forceMs=0.596 publishMs=9.908",
+    "P121_GROUP_PHASE n=816 input=32 new=32 bytes=10756 waitMs=20.205 reserveMs=0.133 planMs=8.420 loadMs=6.836 encodeMs=0.046 targetMs=1.455 preflightMs=2.546 forceMs=0.607 publishMs=9.828",
+    "P121_GROUP_PHASE n=832 input=32 new=32 bytes=15810 waitMs=39.383 reserveMs=0.077 planMs=7.270 loadMs=6.163 encodeMs=0.082 targetMs=0.926 preflightMs=2.697 forceMs=0.730 publishMs=12.039",
+    "P121_GROUP_PHASE n=848 input=32 new=32 bytes=15411 waitMs=67.378 reserveMs=0.097 planMs=6.603 loadMs=5.671 encodeMs=0.065 targetMs=0.779 preflightMs=2.683 forceMs=1.016 publishMs=13.123",
+    "P121_GROUP_PHASE n=864 input=32 new=32 bytes=14338 waitMs=0.000 reserveMs=0.046 planMs=8.480 loadMs=5.675 encodeMs=0.063 targetMs=2.647 preflightMs=3.182 forceMs=0.519 publishMs=11.853",
+    "P121_GROUP_PHASE n=880 input=32 new=32 bytes=17565 waitMs=0.000 reserveMs=0.041 planMs=7.955 loadMs=6.208 encodeMs=0.075 targetMs=1.576 preflightMs=2.756 forceMs=0.524 publishMs=14.479",
+    "P121_GROUP_PHASE n=896 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.031 planMs=6.455 loadMs=5.678 encodeMs=0.034 targetMs=0.664 preflightMs=2.486 forceMs=0.680 publishMs=12.692",
+    "P121_GROUP_PHASE n=912 input=32 new=32 bytes=11060 waitMs=0.208 reserveMs=0.074 planMs=6.285 loadMs=5.538 encodeMs=0.046 targetMs=0.625 preflightMs=2.468 forceMs=0.584 publishMs=17.423",
+    "P121_GROUP_PHASE n=928 input=32 new=32 bytes=10680 waitMs=0.000 reserveMs=0.104 planMs=11.379 loadMs=9.602 encodeMs=0.084 targetMs=1.512 preflightMs=4.208 forceMs=0.751 publishMs=12.400",
+    "P121_GROUP_PHASE n=944 input=32 new=32 bytes=14240 waitMs=0.000 reserveMs=0.046 planMs=9.875 loadMs=8.512 encodeMs=0.089 targetMs=1.154 preflightMs=4.161 forceMs=0.754 publishMs=14.486",
+    "P121_GROUP_PHASE n=960 input=32 new=32 bytes=7648 waitMs=20.750 reserveMs=0.135 planMs=9.520 loadMs=7.948 encodeMs=0.038 targetMs=1.428 preflightMs=2.456 forceMs=0.835 publishMs=12.738",
+    "P121_GROUP_PHASE n=976 input=32 new=32 bytes=8536 waitMs=21.655 reserveMs=0.142 planMs=7.174 loadMs=6.090 encodeMs=0.037 targetMs=0.965 preflightMs=2.667 forceMs=0.672 publishMs=11.128",
+    "P121_GROUP_PHASE n=992 input=32 new=32 bytes=7648 waitMs=20.872 reserveMs=0.124 planMs=8.919 loadMs=7.649 encodeMs=0.036 targetMs=1.142 preflightMs=2.504 forceMs=0.642 publishMs=11.754",
+    "P121_GROUP_PHASE n=1008 input=32 new=32 bytes=7648 waitMs=22.730 reserveMs=0.097 planMs=8.856 loadMs=7.441 encodeMs=0.039 targetMs=1.246 preflightMs=2.499 forceMs=0.718 publishMs=12.285",
+    "P121_GROUP_PHASE n=1024 input=32 new=32 bytes=12032 waitMs=81.115 reserveMs=0.085 planMs=6.804 loadMs=5.678 encodeMs=0.054 targetMs=0.985 preflightMs=2.562 forceMs=0.958 publishMs=12.296",
+    "P121_GROUP_PHASE n=1040 input=32 new=32 bytes=14894 waitMs=20.723 reserveMs=0.163 planMs=9.651 loadMs=7.492 encodeMs=0.068 targetMs=1.989 preflightMs=3.076 forceMs=0.636 publishMs=18.770",
+    "P121_GROUP_PHASE n=1056 input=7 new=7 bytes=2356 waitMs=37.757 reserveMs=0.092 planMs=1.691 loadMs=1.302 encodeMs=0.011 targetMs=0.352 preflightMs=0.675 forceMs=0.611 publishMs=3.977",
+    "P121_GROUP_PHASE n=1072 input=32 new=32 bytes=9996 waitMs=0.000 reserveMs=0.030 planMs=6.460 loadMs=5.583 encodeMs=0.051 targetMs=0.747 preflightMs=2.580 forceMs=0.982 publishMs=13.227",
+    "P121_GROUP_PHASE n=1088 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.612 loadMs=5.811 encodeMs=0.031 targetMs=0.695 preflightMs=2.608 forceMs=0.571 publishMs=18.755",
+    "P121_GROUP_PHASE n=1104 input=32 new=32 bytes=14800 waitMs=19.610 reserveMs=0.096 planMs=8.045 loadMs=7.140 encodeMs=0.065 targetMs=0.743 preflightMs=2.670 forceMs=0.709 publishMs=10.728",
+    "P121_GROUP_PHASE n=1120 input=32 new=32 bytes=7595 waitMs=21.887 reserveMs=0.129 planMs=11.916 loadMs=8.996 encodeMs=0.070 targetMs=2.647 preflightMs=4.149 forceMs=0.792 publishMs=12.257",
+    "P121_GROUP_PHASE n=1136 input=32 new=32 bytes=7648 waitMs=20.733 reserveMs=0.150 planMs=22.997 loadMs=21.891 encodeMs=0.035 targetMs=0.973 preflightMs=2.432 forceMs=0.700 publishMs=11.527",
+    "P121_GROUP_PHASE n=1152 input=16 new=16 bytes=4421 waitMs=11.059 reserveMs=0.125 planMs=5.251 loadMs=4.188 encodeMs=0.023 targetMs=0.990 preflightMs=1.331 forceMs=0.626 publishMs=7.239",
+    "P121_GROUP_PHASE n=1168 input=32 new=32 bytes=17912 waitMs=27.805 reserveMs=0.127 planMs=6.282 loadMs=5.761 encodeMs=0.079 targetMs=0.358 preflightMs=2.989 forceMs=0.773 publishMs=12.268",
+    "P121_GROUP_PHASE n=1184 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.260 loadMs=5.580 encodeMs=0.030 targetMs=0.577 preflightMs=2.512 forceMs=0.893 publishMs=13.153",
+    "P121_GROUP_PHASE n=1200 input=16 new=16 bytes=4261 waitMs=17.946 reserveMs=0.084 planMs=3.236 loadMs=2.722 encodeMs=0.020 targetMs=0.450 preflightMs=1.352 forceMs=0.634 publishMs=6.814",
+    "P121_GROUP_PHASE n=1216 input=32 new=32 bytes=90137 waitMs=6.616 reserveMs=0.078 planMs=7.352 loadMs=5.715 encodeMs=0.238 targetMs=1.308 preflightMs=2.950 forceMs=0.853 publishMs=16.401",
+    "P121_GROUP_PHASE n=1232 input=32 new=32 bytes=51527 waitMs=0.000 reserveMs=0.046 planMs=11.934 loadMs=8.457 encodeMs=0.272 targetMs=3.055 preflightMs=5.591 forceMs=1.137 publishMs=21.460",
+    "P121_GROUP_PHASE n=1248 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=7.103 loadMs=6.280 encodeMs=0.033 targetMs=0.706 preflightMs=2.948 forceMs=0.947 publishMs=16.250",
+    "P121_GROUP_PHASE n=1264 input=32 new=32 bytes=10763 waitMs=13.920 reserveMs=0.110 planMs=8.180 loadMs=7.030 encodeMs=0.076 targetMs=0.956 preflightMs=2.492 forceMs=0.757 publishMs=12.053",
+    "P121_GROUP_PHASE n=1280 input=32 new=32 bytes=7648 waitMs=21.888 reserveMs=0.125 planMs=8.378 loadMs=7.185 encodeMs=0.045 targetMs=1.062 preflightMs=2.447 forceMs=0.810 publishMs=11.310",
+    "P121_GROUP_PHASE n=1296 input=32 new=32 bytes=7951 waitMs=17.363 reserveMs=0.125 planMs=8.288 loadMs=6.769 encodeMs=0.036 targetMs=1.401 preflightMs=2.390 forceMs=0.754 publishMs=11.910",
+    "P121_GROUP_PHASE n=1312 input=32 new=32 bytes=7648 waitMs=24.172 reserveMs=0.147 planMs=7.090 loadMs=6.140 encodeMs=0.033 targetMs=0.835 preflightMs=2.510 forceMs=0.818 publishMs=12.335",
+    "P121_GROUP_PHASE n=1328 input=32 new=32 bytes=18514 waitMs=106.432 reserveMs=0.099 planMs=6.346 loadMs=5.550 encodeMs=0.071 targetMs=0.647 preflightMs=2.871 forceMs=1.049 publishMs=11.736",
+    "P121_GROUP_PHASE n=1344 input=32 new=32 bytes=10984 waitMs=19.816 reserveMs=0.128 planMs=8.289 loadMs=6.804 encodeMs=0.048 targetMs=1.357 preflightMs=2.502 forceMs=0.668 publishMs=11.983",
+    "P121_GROUP_PHASE n=1360 input=32 new=32 bytes=7648 waitMs=20.874 reserveMs=0.118 planMs=9.439 loadMs=7.911 encodeMs=0.037 targetMs=1.389 preflightMs=2.495 forceMs=0.736 publishMs=12.101",
+    "P121_GROUP_PHASE n=1376 input=32 new=32 bytes=11110 waitMs=24.177 reserveMs=0.123 planMs=6.885 loadMs=6.043 encodeMs=0.051 targetMs=0.706 preflightMs=2.504 forceMs=0.792 publishMs=14.041",
+    "P121_GROUP_PHASE n=1392 input=32 new=32 bytes=10604 waitMs=15.154 reserveMs=0.088 planMs=6.743 loadMs=5.989 encodeMs=0.049 targetMs=0.615 preflightMs=2.582 forceMs=0.755 publishMs=11.574",
+    "P121_GROUP_PHASE n=1408 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.044 planMs=9.499 loadMs=8.363 encodeMs=0.044 targetMs=0.973 preflightMs=3.263 forceMs=0.548 publishMs=13.653",
+    "P121_GROUP_PHASE n=1424 input=32 new=32 bytes=15830 waitMs=18.000 reserveMs=0.112 planMs=9.618 loadMs=7.749 encodeMs=0.075 targetMs=1.676 preflightMs=2.835 forceMs=0.985 publishMs=6.177",
+    "P121_GROUP_PHASE n=1440 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.293 loadMs=5.650 encodeMs=0.044 targetMs=0.521 preflightMs=2.502 forceMs=0.573 publishMs=7.717",
+    "P121_GROUP_PHASE n=1456 input=32 new=32 bytes=7648 waitMs=20.808 reserveMs=0.121 planMs=8.577 loadMs=7.439 encodeMs=0.034 targetMs=1.014 preflightMs=2.500 forceMs=0.588 publishMs=8.470",
+    "P121_GROUP_PHASE n=1472 input=32 new=32 bytes=7648 waitMs=39.310 reserveMs=0.079 planMs=6.651 loadMs=5.845 encodeMs=0.034 targetMs=0.691 preflightMs=2.506 forceMs=1.185 publishMs=8.329",
+    "P121_GROUP_PHASE n=1488 input=32 new=32 bytes=7648 waitMs=24.156 reserveMs=0.125 planMs=8.219 loadMs=6.561 encodeMs=0.030 targetMs=1.533 preflightMs=2.566 forceMs=0.641 publishMs=8.578",
+    "P121_GROUP_PHASE n=1504 input=32 new=32 bytes=11481 waitMs=4.842 reserveMs=0.046 planMs=6.433 loadMs=5.584 encodeMs=0.045 targetMs=0.728 preflightMs=2.819 forceMs=0.643 publishMs=11.198",
+    "P121_GROUP_PHASE n=1520 input=32 new=32 bytes=45131 waitMs=55.901 reserveMs=0.062 planMs=7.026 loadMs=5.615 encodeMs=0.200 targetMs=1.113 preflightMs=3.060 forceMs=0.872 publishMs=13.058",
+    "P121_GROUP_PHASE n=1536 input=32 new=32 bytes=7648 waitMs=20.927 reserveMs=0.153 planMs=8.241 loadMs=6.939 encodeMs=0.034 targetMs=1.182 preflightMs=2.638 forceMs=0.665 publishMs=10.362",
+    "P121_GROUP_PHASE n=1552 input=32 new=32 bytes=17884 waitMs=67.294 reserveMs=0.143 planMs=9.030 loadMs=7.176 encodeMs=0.078 targetMs=1.654 preflightMs=2.653 forceMs=0.742 publishMs=16.273",
+    "P121_GROUP_PHASE n=1568 input=32 new=32 bytes=10908 waitMs=21.772 reserveMs=0.128 planMs=9.337 loadMs=7.697 encodeMs=0.051 targetMs=1.490 preflightMs=2.527 forceMs=0.726 publishMs=10.480",
+    "P121_GROUP_PHASE n=1584 input=32 new=32 bytes=7648 waitMs=19.232 reserveMs=0.150 planMs=9.356 loadMs=8.129 encodeMs=0.036 targetMs=1.093 preflightMs=2.490 forceMs=0.670 publishMs=11.164",
+    "P121_GROUP_PHASE n=1600 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.219 planMs=8.352 loadMs=6.729 encodeMs=0.032 targetMs=1.506 preflightMs=2.602 forceMs=0.630 publishMs=18.010",
+    "P121_GROUP_PHASE n=1616 input=32 new=32 bytes=7648 waitMs=20.888 reserveMs=0.128 planMs=9.045 loadMs=6.970 encodeMs=0.036 targetMs=1.924 preflightMs=2.565 forceMs=0.903 publishMs=10.847",
+    "P121_GROUP_PHASE n=1632 input=32 new=32 bytes=7648 waitMs=1.523 reserveMs=0.037 planMs=6.648 loadMs=5.739 encodeMs=0.032 targetMs=0.792 preflightMs=2.627 forceMs=0.728 publishMs=11.400",
+    "P121_GROUP_PHASE n=1648 input=32 new=32 bytes=12147 waitMs=19.194 reserveMs=0.133 planMs=8.528 loadMs=7.256 encodeMs=0.053 targetMs=1.127 preflightMs=2.456 forceMs=0.776 publishMs=11.419",
+    "P121_GROUP_PHASE n=1664 input=32 new=32 bytes=11212 waitMs=0.132 reserveMs=0.034 planMs=6.605 loadMs=5.841 encodeMs=0.046 targetMs=0.637 preflightMs=2.474 forceMs=0.947 publishMs=11.450",
+    "P121_GROUP_PHASE n=1680 input=32 new=32 bytes=7648 waitMs=22.527 reserveMs=0.129 planMs=8.491 loadMs=7.097 encodeMs=0.034 targetMs=1.273 preflightMs=2.445 forceMs=0.712 publishMs=10.477",
+    "P121_GROUP_PHASE n=1696 input=32 new=32 bytes=7648 waitMs=29.758 reserveMs=0.110 planMs=9.416 loadMs=7.829 encodeMs=0.040 targetMs=1.442 preflightMs=2.471 forceMs=0.701 publishMs=11.412",
+    "P121_GROUP_PHASE n=1712 input=32 new=32 bytes=11136 waitMs=35.727 reserveMs=0.177 planMs=9.675 loadMs=8.289 encodeMs=0.041 targetMs=1.260 preflightMs=2.497 forceMs=0.773 publishMs=17.537",
+    "P121_GROUP_PHASE n=1728 input=32 new=32 bytes=19935 waitMs=22.274 reserveMs=0.151 planMs=9.785 loadMs=6.586 encodeMs=0.101 targetMs=3.000 preflightMs=2.863 forceMs=0.742 publishMs=13.642",
+    "P121_GROUP_PHASE n=1744 input=32 new=32 bytes=7648 waitMs=200.622 reserveMs=0.075 planMs=7.120 loadMs=6.074 encodeMs=0.036 targetMs=0.919 preflightMs=2.542 forceMs=0.594 publishMs=11.702",
+    "P121_GROUP_PHASE n=1760 input=32 new=32 bytes=7648 waitMs=20.099 reserveMs=0.112 planMs=9.502 loadMs=7.892 encodeMs=0.039 targetMs=1.452 preflightMs=2.460 forceMs=0.690 publishMs=11.310",
+    "P121_GROUP_PHASE n=1776 input=32 new=32 bytes=30004 waitMs=14.522 reserveMs=0.098 planMs=7.567 loadMs=5.933 encodeMs=0.132 targetMs=1.410 preflightMs=3.055 forceMs=0.636 publishMs=13.729",
+    "P121_GROUP_PHASE n=1792 input=32 new=32 bytes=7648 waitMs=5.003 reserveMs=0.071 planMs=6.676 loadMs=5.835 encodeMs=0.030 targetMs=0.729 preflightMs=2.522 forceMs=0.742 publishMs=12.895",
+    "P121_GROUP_PHASE n=1808 input=32 new=32 bytes=7648 waitMs=24.849 reserveMs=0.143 planMs=11.316 loadMs=9.570 encodeMs=0.049 targetMs=1.540 preflightMs=4.100 forceMs=0.786 publishMs=21.934",
+    "P121_GROUP_PHASE n=1824 input=32 new=32 bytes=23053 waitMs=19.027 reserveMs=0.172 planMs=10.313 loadMs=9.159 encodeMs=0.114 targetMs=0.913 preflightMs=3.496 forceMs=0.858 publishMs=18.024",
+    "P121_GROUP_PHASE n=1840 input=32 new=32 bytes=24845 waitMs=23.782 reserveMs=0.140 planMs=9.090 loadMs=7.080 encodeMs=0.111 targetMs=1.811 preflightMs=2.545 forceMs=0.851 publishMs=22.245",
+    "P121_GROUP_PHASE n=1856 input=32 new=32 bytes=9685 waitMs=22.202 reserveMs=0.103 planMs=8.708 loadMs=7.137 encodeMs=0.042 targetMs=1.440 preflightMs=2.738 forceMs=0.758 publishMs=33.472",
+    "P121_GROUP_PHASE n=1872 input=32 new=32 bytes=10598 waitMs=133.373 reserveMs=0.071 planMs=6.386 loadMs=5.564 encodeMs=0.049 targetMs=0.695 preflightMs=2.538 forceMs=1.138 publishMs=22.799",
+    "P121_GROUP_PHASE n=1888 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.402 loadMs=5.624 encodeMs=0.031 targetMs=0.668 preflightMs=2.439 forceMs=0.751 publishMs=13.548",
+    "P121_GROUP_PHASE n=1904 input=32 new=32 bytes=7648 waitMs=72.654 reserveMs=0.088 planMs=6.467 loadMs=5.637 encodeMs=0.037 targetMs=0.709 preflightMs=2.553 forceMs=1.161 publishMs=62.097",
+    "P121_GROUP_PHASE n=1920 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.030 planMs=6.152 loadMs=5.640 encodeMs=0.031 targetMs=0.407 preflightMs=2.535 forceMs=0.715 publishMs=10.514",
+    "P121_GROUP_PHASE n=1936 input=32 new=32 bytes=11032 waitMs=59.284 reserveMs=0.090 planMs=6.681 loadMs=5.787 encodeMs=0.065 targetMs=0.736 preflightMs=2.654 forceMs=0.916 publishMs=12.434",
+    "P121_GROUP_PHASE n=1952 input=32 new=32 bytes=140282 waitMs=59.101 reserveMs=0.101 planMs=12.752 loadMs=9.442 encodeMs=0.599 targetMs=2.499 preflightMs=5.081 forceMs=0.921 publishMs=21.806",
+    "P121_GROUP_PHASE n=1968 input=32 new=32 bytes=10984 waitMs=21.379 reserveMs=0.137 planMs=9.679 loadMs=7.999 encodeMs=0.055 targetMs=1.525 preflightMs=2.543 forceMs=0.759 publishMs=12.046",
+    "P121_GROUP_PHASE n=1984 input=32 new=32 bytes=50197 waitMs=122.305 reserveMs=0.060 planMs=7.083 loadMs=5.765 encodeMs=0.188 targetMs=1.032 preflightMs=3.085 forceMs=0.969 publishMs=15.272",
+    "P121_GROUP_PHASE n=2000 input=32 new=32 bytes=19511 waitMs=31.744 reserveMs=0.118 planMs=10.444 loadMs=8.301 encodeMs=0.120 targetMs=1.904 preflightMs=2.723 forceMs=0.828 publishMs=13.098",
+    "P121_GROUP_PHASE n=2016 input=32 new=32 bytes=7408 waitMs=4.828 reserveMs=0.055 planMs=6.557 loadMs=5.708 encodeMs=0.031 targetMs=0.741 preflightMs=2.489 forceMs=0.768 publishMs=12.076",
+    "P121_GROUP_PHASE n=2032 input=32 new=32 bytes=10528 waitMs=20.028 reserveMs=0.117 planMs=8.527 loadMs=6.850 encodeMs=0.046 targetMs=1.552 preflightMs=2.402 forceMs=0.772 publishMs=12.120",
+    "P121_GROUP_PHASE n=2048 input=32 new=32 bytes=23637 waitMs=10.115 reserveMs=0.107 planMs=7.678 loadMs=5.871 encodeMs=0.134 targetMs=1.561 preflightMs=2.897 forceMs=0.681 publishMs=19.966",
+    "P121_GROUP_PHASE n=2064 input=32 new=32 bytes=20599 waitMs=25.789 reserveMs=0.142 planMs=10.516 loadMs=8.802 encodeMs=0.116 targetMs=1.469 preflightMs=4.695 forceMs=0.897 publishMs=18.019",
+    "P121_GROUP_PHASE n=2080 input=32 new=32 bytes=7648 waitMs=51.902 reserveMs=0.080 planMs=7.045 loadMs=6.037 encodeMs=0.036 targetMs=0.873 preflightMs=2.534 forceMs=0.599 publishMs=12.825",
+    "P121_GROUP_PHASE n=2096 input=32 new=32 bytes=7648 waitMs=0.000 reserveMs=0.045 planMs=10.440 loadMs=9.078 encodeMs=0.047 targetMs=1.175 preflightMs=3.721 forceMs=1.109 publishMs=22.647",
+    "P121_GROUP_PHASE n=2112 input=32 new=32 bytes=10908 waitMs=27.609 reserveMs=0.082 planMs=7.532 loadMs=6.483 encodeMs=0.053 targetMs=0.884 preflightMs=2.519 forceMs=0.823 publishMs=8.927",
+    "P121_GROUP_PHASE n=2128 input=32 new=32 bytes=10224 waitMs=0.000 reserveMs=0.030 planMs=7.167 loadMs=6.182 encodeMs=0.041 targetMs=0.842 preflightMs=2.791 forceMs=0.693 publishMs=8.911",
+    "P121_GROUP_PHASE n=2144 input=22 new=22 bytes=58674 waitMs=353.069 reserveMs=0.106 planMs=4.730 loadMs=3.904 encodeMs=0.159 targetMs=0.610 preflightMs=1.877 forceMs=0.724 publishMs=7.777"
+  ],
+  "asyncRootMode": "false",
+  "rootGroupQueued": [],
+  "rootGroupWaits": [],
+  "rootGroupWorkers": [],
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
