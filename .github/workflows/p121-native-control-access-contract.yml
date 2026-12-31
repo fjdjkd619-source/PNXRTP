@@ -1,0 +1,22 @@
+name: P121 Java25 native fresh cgroup access exact proof and benchmark
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-native-control-access-contract.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Read-only native access errno exact parity and measured cost
+        run: |
+          set -euo pipefail
+          mkdir contract
+          javac --release 25 -d contract recovery-r16/candidates/stage485-native-control-access/NativeControlAccessProbe.java recovery-r16/candidates/stage485-native-control-access/NativeControlAccessContracts.java
+          java -Xmx256m --enable-native-access=ALL-UNNAMED -cp contract org.powernukkitx.terra.crosschunk.journal.NativeControlAccessContracts
