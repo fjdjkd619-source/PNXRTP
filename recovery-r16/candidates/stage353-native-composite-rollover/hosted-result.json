@@ -1,0 +1,30 @@
+{
+  "run": 52891822760,
+  "job": 163745416168,
+  "artifact": 18298774876,
+  "verdict": "PASS exact native receipt-bound composite rollover",
+  "initial": 1924,
+  "final": 1933,
+  "epochs": 3,
+  "owners": 20,
+  "exactSnapshotBytes": 15501,
+  "forcedCrash": true,
+  "tornSuffix": true,
+  "actorOwnership": true,
+  "logicalRootPreserved": true,
+  "dirty": [
+    {
+      "metadataShards": 14,
+      "metadataPages": 14,
+      "locatorShards": 2,
+      "locatorPages": 2
+    },
+    {
+      "metadataShards": 3,
+      "metadataPages": 3,
+      "locatorShards": 1,
+      "locatorPages": 1
+    }
+  ],
+  "note": "Separate native instance reopen after each epoch, actual native active bytes not fixture append; next same native object retains lifecycle while switching active files under same epoch lock."
+}
