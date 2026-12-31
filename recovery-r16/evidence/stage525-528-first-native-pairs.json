@@ -1,0 +1,1332 @@
+{
+  "scope": "Exact hosted actual native two-client pairs, 3 CPU affinity, heap2560, no Nexuz or release. Stage528 first 3 RED due no reduced source coverage; native functional/cold passed; no promotion.",
+  "jobs": {
+    "164105692500": [
+      {
+        "seed": 20261228,
+        "coTravel": false,
+        "mode": "off",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 100.173,
+            "clientExit": 0,
+            "receivedCoords": 88,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.667,
+                "actualForwardBlocks": 94.127,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 18,
+                "window6sZero": 4,
+                "corrections": 72
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.333,
+                "actualForwardBlocks": 47.997,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 6,
+                "corrections": 436
+              }
+            ],
+            "clientTail": [
+              "LOCAL_SERVER_POSITION x=144.257 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=144.257 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=78 after=86 seconds=24.000 x=144.791 z=0.000 corrections=436 endNanos=341464974802",
+              "LOCAL_RECEIVED_COORD 9 0 bytes=22737 atNanos=345531479104",
+              "LOCAL_RECEIVED_COORD 8 1 bytes=24021 atNanos=349652815956",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 88"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 100.173,
+            "clientExit": 0,
+            "receivedCoords": 94,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.625,
+                "actualForwardBlocks": 93.061,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 18,
+                "window6sZero": 4,
+                "corrections": 99
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.375,
+                "actualForwardBlocks": 59.996,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 2,
+                "corrections": 366
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD -12 1 bytes=30309 atNanos=350999312006",
+              "LOCAL_RECEIVED_COORD -8 -1 bytes=29103 atNanos=351070606372",
+              "LOCAL_RECEIVED_COORD -7 -1 bytes=33118 atNanos=351217303532",
+              "LOCAL_RECEIVED_COORD -10 -1 bytes=26999 atNanos=351330893139",
+              "LOCAL_RECEIVED_COORD -9 -1 bytes=26952 atNanos=351442905933",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 94"
+            ]
+          }
+        },
+        "tps": 16.41,
+        "p95": 1088.66,
+        "coldReconnectSpawns": {
+          "R16FixtureB": 97.16,
+          "R16FixtureA": 202.887
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "nestedNoiseHits": [],
+        "nestedNoiseShadow": [],
+        "nestedNoiseSites": []
+      },
+      {
+        "seed": 20261228,
+        "coTravel": false,
+        "mode": "nested-on",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 104.172,
+            "clientExit": 0,
+            "receivedCoords": 87,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.583,
+                "actualForwardBlocks": 96.26,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 18,
+                "window6sZero": 0,
+                "corrections": 111
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.292,
+                "actualForwardBlocks": 31.999,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 1,
+                "corrections": 403
+              }
+            ],
+            "clientTail": [
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=76 after=83 seconds=24.000 x=140.524 z=0.000 corrections=403 endNanos=778440586526",
+              "LOCAL_RECEIVED_COORD 8 0 bytes=23070 atNanos=779440812753",
+              "LOCAL_RECEIVED_COORD 7 -1 bytes=26116 atNanos=781406587862",
+              "LOCAL_RECEIVED_COORD 6 -1 bytes=27185 atNanos=783996698238",
+              "LOCAL_RECEIVED_COORD 7 1 bytes=23055 atNanos=787126974472",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 87"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 104.172,
+            "clientExit": 0,
+            "receivedCoords": 83,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.542,
+                "actualForwardBlocks": 81.062,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 17,
+                "window6sZero": 1,
+                "corrections": 163
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.208,
+                "actualForwardBlocks": 46.664,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 7,
+                "corrections": 373
+              }
+            ],
+            "clientTail": [
+              "LOCAL_SERVER_POSITION x=-129.059 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=-129.059 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_RECEIVED_COORD -9 0 bytes=26091 atNanos=779564792240",
+              "LOCAL_RECEIVED_COORD -8 -1 bytes=29103 atNanos=779915674427",
+              "LOCAL_RECEIVED_COORD -7 -1 bytes=33118 atNanos=780890534132",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 83"
+            ]
+          }
+        },
+        "tps": 16.34,
+        "p95": 1114.49,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 77.63,
+          "R16FixtureB": 189.84
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "nestedNoiseHits": [
+          "P121_NESTED_NOISE_SCALAR n=1",
+          "P121_NESTED_NOISE_SCALAR n=1"
+        ],
+        "nestedNoiseShadow": [
+          "P121_NESTED_NOISE_SHADOW n=1",
+          "P121_NESTED_NOISE_SHADOW n=2",
+          "P121_NESTED_NOISE_SHADOW n=3",
+          "P121_NESTED_NOISE_SHADOW n=4",
+          "P121_NESTED_NOISE_SHADOW n=5",
+          "P121_NESTED_NOISE_SHADOW n=6",
+          "P121_NESTED_NOISE_SHADOW n=7",
+          "P121_NESTED_NOISE_SHADOW n=8",
+          "P121_NESTED_NOISE_SHADOW n=4096",
+          "P121_NESTED_NOISE_SHADOW n=8192",
+          "P121_NESTED_NOISE_SHADOW n=12288",
+          "P121_NESTED_NOISE_SHADOW n=16384",
+          "P121_NESTED_NOISE_SHADOW n=20480",
+          "P121_NESTED_NOISE_SHADOW n=24576",
+          "P121_NESTED_NOISE_SHADOW n=28672",
+          "P121_NESTED_NOISE_SHADOW n=32768",
+          "P121_NESTED_NOISE_SHADOW n=1",
+          "P121_NESTED_NOISE_SHADOW n=2",
+          "P121_NESTED_NOISE_SHADOW n=3",
+          "P121_NESTED_NOISE_SHADOW n=4",
+          "P121_NESTED_NOISE_SHADOW n=5",
+          "P121_NESTED_NOISE_SHADOW n=6",
+          "P121_NESTED_NOISE_SHADOW n=7",
+          "P121_NESTED_NOISE_SHADOW n=8",
+          "P121_NESTED_NOISE_SHADOW n=4096",
+          "P121_NESTED_NOISE_SHADOW n=8192",
+          "P121_NESTED_NOISE_SHADOW n=12288",
+          "P121_NESTED_NOISE_SHADOW n=16384",
+          "P121_NESTED_NOISE_SHADOW n=20480",
+          "P121_NESTED_NOISE_SHADOW n=24576",
+          "P121_NESTED_NOISE_SHADOW n=28672",
+          "P121_NESTED_NOISE_SHADOW n=32768"
+        ],
+        "nestedNoiseSites": [
+          "P121_NESTED_NOISE_SITES classes=1 sites=1",
+          "P121_NESTED_NOISE_SITES classes=2 sites=5",
+          "P121_NESTED_NOISE_SITES classes=3 sites=6",
+          "P121_NESTED_NOISE_SITES classes=4 sites=10",
+          "P121_NESTED_NOISE_SITES classes=5 sites=11",
+          "P121_NESTED_NOISE_SITES classes=6 sites=12",
+          "P121_NESTED_NOISE_SITES classes=7 sites=13",
+          "P121_NESTED_NOISE_SITES classes=8 sites=14",
+          "P121_NESTED_NOISE_SITES classes=128 sites=241",
+          "P121_NESTED_NOISE_SITES classes=256 sites=1043",
+          "P121_NESTED_NOISE_SITES classes=384 sites=2177",
+          "P121_NESTED_NOISE_SITES classes=512 sites=3320",
+          "P121_NESTED_NOISE_SITES classes=640 sites=4463",
+          "P121_NESTED_NOISE_SITES classes=768 sites=5573",
+          "P121_NESTED_NOISE_SITES classes=896 sites=6673",
+          "P121_NESTED_NOISE_SITES classes=1 sites=1",
+          "P121_NESTED_NOISE_SITES classes=2 sites=5",
+          "P121_NESTED_NOISE_SITES classes=3 sites=6",
+          "P121_NESTED_NOISE_SITES classes=4 sites=10",
+          "P121_NESTED_NOISE_SITES classes=5 sites=11",
+          "P121_NESTED_NOISE_SITES classes=6 sites=12",
+          "P121_NESTED_NOISE_SITES classes=7 sites=13",
+          "P121_NESTED_NOISE_SITES classes=8 sites=14",
+          "P121_NESTED_NOISE_SITES classes=128 sites=250",
+          "P121_NESTED_NOISE_SITES classes=256 sites=1011",
+          "P121_NESTED_NOISE_SITES classes=384 sites=2167",
+          "P121_NESTED_NOISE_SITES classes=512 sites=3300",
+          "P121_NESTED_NOISE_SITES classes=640 sites=4445",
+          "P121_NESTED_NOISE_SITES classes=768 sites=5539",
+          "P121_NESTED_NOISE_SITES classes=896 sites=6701"
+        ]
+      }
+    ],
+    "164105693057": [
+      {
+        "seed": 999,
+        "coTravel": false,
+        "mode": "nested-on",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 77.619,
+            "clientExit": 0,
+            "receivedCoords": 98,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.667,
+                "actualForwardBlocks": 112.259,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 3,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.292,
+                "actualForwardBlocks": 47.997,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 3,
+                "corrections": 419
+              }
+            ],
+            "clientTail": [
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=87 after=94 seconds=24.000 x=160.789 z=0.000 corrections=419 endNanos=301794261825",
+              "LOCAL_RECEIVED_COORD 8 1 bytes=30077 atNanos=302429314677",
+              "LOCAL_RECEIVED_COORD 10 0 bytes=27953 atNanos=306755780704",
+              "LOCAL_RECEIVED_COORD 9 1 bytes=35936 atNanos=309803377112",
+              "LOCAL_RECEIVED_COORD 10 1 bytes=29042 atNanos=310220116026",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 98"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 77.619,
+            "clientExit": 0,
+            "receivedCoords": 94,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.667,
+                "actualForwardBlocks": 97.06,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 2,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 3,
+                "corrections": 53
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.125,
+                "actualForwardBlocks": 48.797,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 7,
+                "corrections": 391
+              }
+            ],
+            "clientTail": [
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=87 after=90 seconds=24.000 x=-161.589 z=3.000 corrections=391 endNanos=301794023349",
+              "LOCAL_RECEIVED_COORD -11 0 bytes=26391 atNanos=303118064966",
+              "LOCAL_RECEIVED_COORD -12 1 bytes=23492 atNanos=309615639773",
+              "LOCAL_RECEIVED_COORD -10 1 bytes=24057 atNanos=309940286776",
+              "LOCAL_RECEIVED_COORD -11 1 bytes=23079 atNanos=310355168742",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 94"
+            ]
+          }
+        },
+        "tps": 17.85,
+        "p95": 1155.87,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 92.94,
+          "R16FixtureB": 161.08
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "nestedNoiseHits": [
+          "P121_NESTED_NOISE_SCALAR n=1",
+          "P121_NESTED_NOISE_SCALAR n=1"
+        ],
+        "nestedNoiseShadow": [
+          "P121_NESTED_NOISE_SHADOW n=1",
+          "P121_NESTED_NOISE_SHADOW n=2",
+          "P121_NESTED_NOISE_SHADOW n=3",
+          "P121_NESTED_NOISE_SHADOW n=4",
+          "P121_NESTED_NOISE_SHADOW n=5",
+          "P121_NESTED_NOISE_SHADOW n=7",
+          "P121_NESTED_NOISE_SHADOW n=8",
+          "P121_NESTED_NOISE_SHADOW n=6",
+          "P121_NESTED_NOISE_SHADOW n=4096",
+          "P121_NESTED_NOISE_SHADOW n=8192",
+          "P121_NESTED_NOISE_SHADOW n=12288",
+          "P121_NESTED_NOISE_SHADOW n=16384",
+          "P121_NESTED_NOISE_SHADOW n=20480",
+          "P121_NESTED_NOISE_SHADOW n=24576",
+          "P121_NESTED_NOISE_SHADOW n=28672",
+          "P121_NESTED_NOISE_SHADOW n=32768",
+          "P121_NESTED_NOISE_SHADOW n=1",
+          "P121_NESTED_NOISE_SHADOW n=2",
+          "P121_NESTED_NOISE_SHADOW n=3",
+          "P121_NESTED_NOISE_SHADOW n=4",
+          "P121_NESTED_NOISE_SHADOW n=5",
+          "P121_NESTED_NOISE_SHADOW n=6",
+          "P121_NESTED_NOISE_SHADOW n=7",
+          "P121_NESTED_NOISE_SHADOW n=8",
+          "P121_NESTED_NOISE_SHADOW n=4096",
+          "P121_NESTED_NOISE_SHADOW n=8192",
+          "P121_NESTED_NOISE_SHADOW n=12288",
+          "P121_NESTED_NOISE_SHADOW n=16384",
+          "P121_NESTED_NOISE_SHADOW n=20480",
+          "P121_NESTED_NOISE_SHADOW n=24576",
+          "P121_NESTED_NOISE_SHADOW n=28672",
+          "P121_NESTED_NOISE_SHADOW n=32768"
+        ],
+        "nestedNoiseSites": [
+          "P121_NESTED_NOISE_SITES classes=1 sites=1",
+          "P121_NESTED_NOISE_SITES classes=2 sites=5",
+          "P121_NESTED_NOISE_SITES classes=3 sites=6",
+          "P121_NESTED_NOISE_SITES classes=4 sites=10",
+          "P121_NESTED_NOISE_SITES classes=5 sites=11",
+          "P121_NESTED_NOISE_SITES classes=6 sites=12",
+          "P121_NESTED_NOISE_SITES classes=7 sites=13",
+          "P121_NESTED_NOISE_SITES classes=8 sites=14",
+          "P121_NESTED_NOISE_SITES classes=128 sites=235",
+          "P121_NESTED_NOISE_SITES classes=256 sites=1034",
+          "P121_NESTED_NOISE_SITES classes=384 sites=2183",
+          "P121_NESTED_NOISE_SITES classes=512 sites=3379",
+          "P121_NESTED_NOISE_SITES classes=640 sites=4456",
+          "P121_NESTED_NOISE_SITES classes=768 sites=5568",
+          "P121_NESTED_NOISE_SITES classes=896 sites=6705",
+          "P121_NESTED_NOISE_SITES classes=1 sites=1",
+          "P121_NESTED_NOISE_SITES classes=2 sites=5",
+          "P121_NESTED_NOISE_SITES classes=3 sites=6",
+          "P121_NESTED_NOISE_SITES classes=4 sites=10",
+          "P121_NESTED_NOISE_SITES classes=5 sites=11",
+          "P121_NESTED_NOISE_SITES classes=6 sites=12",
+          "P121_NESTED_NOISE_SITES classes=7 sites=13",
+          "P121_NESTED_NOISE_SITES classes=8 sites=14",
+          "P121_NESTED_NOISE_SITES classes=128 sites=241",
+          "P121_NESTED_NOISE_SITES classes=256 sites=1023",
+          "P121_NESTED_NOISE_SITES classes=384 sites=2160",
+          "P121_NESTED_NOISE_SITES classes=512 sites=3370",
+          "P121_NESTED_NOISE_SITES classes=640 sites=4486",
+          "P121_NESTED_NOISE_SITES classes=768 sites=5585",
+          "P121_NESTED_NOISE_SITES classes=896 sites=6689"
+        ]
+      },
+      {
+        "seed": 999,
+        "coTravel": false,
+        "mode": "off",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 77.188,
+            "clientExit": 0,
+            "receivedCoords": 94,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.833,
+                "actualForwardBlocks": 98.394,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 0,
+                "corrections": 80
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.5,
+                "actualForwardBlocks": 56.529,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 18,
+                "window6sZero": 0,
+                "corrections": 375
+              }
+            ],
+            "clientTail": [
+              "LOCAL_SERVER_POSITION x=160.256 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=160.256 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=160.256 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=160.256 y=131.620 z=0.000 mode=RESPAWN",
+              "LOCAL_RECEIVED_COORD 10 0 bytes=27953 atNanos=675466039339",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 94"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 77.188,
+            "clientExit": 0,
+            "receivedCoords": 96,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.875,
+                "actualForwardBlocks": 108.526,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 0,
+                "corrections": 42
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.417,
+                "actualForwardBlocks": 32.798,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 19,
+                "window6sZero": 5,
+                "corrections": 425
+              }
+            ],
+            "clientTail": [
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=82 after=92 seconds=24.000 x=-149.323 z=3.000 corrections=425 endNanos=667001596441",
+              "LOCAL_RECEIVED_COORD -9 1 bytes=23808 atNanos=668491922018",
+              "LOCAL_RECEIVED_COORD -10 1 bytes=24057 atNanos=668740544355",
+              "LOCAL_RECEIVED_COORD -9 -1 bytes=26691 atNanos=672574406649",
+              "LOCAL_RECEIVED_COORD -10 -1 bytes=26731 atNanos=672729984398",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 96"
+            ]
+          }
+        },
+        "tps": 17.69,
+        "p95": 1061.89,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 78.627,
+          "R16FixtureB": 173.829
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "nestedNoiseHits": [],
+        "nestedNoiseShadow": [],
+        "nestedNoiseSites": []
+      }
+    ],
+    "164109528091": [
+      {
+        "seed": 999,
+        "coTravel": false,
+        "mode": "refined-on",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 73.084,
+            "clientExit": 0,
+            "receivedCoords": 107,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1,
+                "actualForwardBlocks": 112.259,
+                "flyingSamples": 44,
+                "sampleCount": 47,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 8,
+                "window6sZero": 0,
+                "corrections": 30
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.542,
+                "actualForwardBlocks": 48.264,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 16,
+                "window6sZero": 2,
+                "corrections": 389
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 10 0 bytes=27953 atNanos=555623693955",
+              "LOCAL_RECEIVED_COORD 9 -1 bytes=36065 atNanos=555799101235",
+              "LOCAL_RECEIVED_COORD 9 1 bytes=35936 atNanos=556106925636",
+              "LOCAL_RECEIVED_COORD 10 -1 bytes=32950 atNanos=556189926927",
+              "LOCAL_RECEIVED_COORD 10 1 bytes=29042 atNanos=556349832781",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 107"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 73.084,
+            "clientExit": 0,
+            "receivedCoords": 113,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 112.259,
+                "flyingSamples": 44,
+                "sampleCount": 47,
+                "minNear3x3": 2,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.625,
+                "actualForwardBlocks": 60.529,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 17,
+                "window6sZero": 1,
+                "corrections": 413
+              }
+            ],
+            "clientTail": [
+              "LOCAL_MOTION_PHASE_END mode=fast-flight before=96 after=111 seconds=24.000 x=-178.121 z=3.000 corrections=413 endNanos=553399017294",
+              "LOCAL_SERVER_POSITION x=-177.055 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_SERVER_POSITION x=-177.055 y=131.620 z=3.000 mode=RESPAWN",
+              "LOCAL_RECEIVED_COORD -12 1 bytes=23492 atNanos=556517357138",
+              "LOCAL_RECEIVED_COORD -11 -1 bytes=28796 atNanos=559086977307",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 113"
+            ]
+          }
+        },
+        "tps": 17.11,
+        "p95": 1166.08,
+        "coldReconnectSpawns": {
+          "R16FixtureB": 50.552,
+          "R16FixtureA": 110.124
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4",
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4"
+        ],
+        "refinedRootInventory": [
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101",
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101"
+        ],
+        "refinedRootShadow": [
+          "P121_REFINED_ROOT_SHADOW n=1 old=37 selected=37 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=76 selected=76 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=115 selected=115 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=152 selected=152 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=188 selected=188 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=225 selected=225 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=261 selected=261 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=299 selected=299 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1214 selected=1214 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2431 selected=2431 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=3654 selected=3654 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=4879 selected=4879 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=1 old=37 selected=37 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=74 selected=74 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=109 selected=109 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=142 selected=142 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=178 selected=178 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=214 selected=214 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=253 selected=253 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=290 selected=290 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1178 selected=1178 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2388 selected=2388 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=3587 selected=3587 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=4783 selected=4783 reducedTargets=0"
+        ]
+      },
+      {
+        "seed": 999,
+        "coTravel": false,
+        "mode": "off",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 62.572,
+            "clientExit": 0,
+            "receivedCoords": 97,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.958,
+                "actualForwardBlocks": 110.926,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 14,
+                "window6sZero": 0,
+                "corrections": 31
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.375,
+                "actualForwardBlocks": 47.997,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 20,
+                "window6sZero": 0,
+                "corrections": 416
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 10 0 bytes=27953 atNanos=830712621840",
+              "LOCAL_RECEIVED_COORD 10 1 bytes=29042 atNanos=832309949172",
+              "LOCAL_RECEIVED_COORD 9 -1 bytes=36065 atNanos=832441581552",
+              "LOCAL_RECEIVED_COORD 9 1 bytes=35936 atNanos=832792939778",
+              "LOCAL_RECEIVED_COORD 10 -1 bytes=32950 atNanos=832933837794",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 97"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 62.572,
+            "clientExit": 0,
+            "receivedCoords": 100,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1,
+                "actualForwardBlocks": 109.06,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 10,
+                "window6sZero": 0,
+                "corrections": 51
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.417,
+                "actualForwardBlocks": 50.663,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 19,
+                "window6sZero": 4,
+                "corrections": 392
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD -10 -1 bytes=26731 atNanos=832611530845",
+              "LOCAL_RECEIVED_COORD -9 -1 bytes=26691 atNanos=835672969980",
+              "LOCAL_RECEIVED_COORD -12 1 bytes=23492 atNanos=836084809935",
+              "LOCAL_RECEIVED_COORD -11 -1 bytes=28796 atNanos=837044472704",
+              "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2842817",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 100"
+            ]
+          }
+        },
+        "tps": 17.09,
+        "p95": 1156.63,
+        "coldReconnectSpawns": {
+          "R16FixtureB": 56.568,
+          "R16FixtureA": 114.641
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [],
+        "refinedRootInventory": [],
+        "refinedRootShadow": []
+      }
+    ],
+    "164109528106": [
+      {
+        "seed": 20261228,
+        "coTravel": true,
+        "mode": "refined-on",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 90.063,
+            "clientExit": 0,
+            "receivedCoords": 103,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.958,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 1,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.542,
+                "actualForwardBlocks": 64.795,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 5,
+                "corrections": 318
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 13 0 bytes=23847 atNanos=306503786631",
+              "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2705645",
+              "LOCAL_RECEIVED_COORD 12 0 bytes=27447 atNanos=306732100383",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28102 atNanos=306847278258",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=22652 atNanos=307175844568",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 103"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 90.063,
+            "clientExit": 0,
+            "receivedCoords": 103,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.958,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 1,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.542,
+                "actualForwardBlocks": 64.795,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 0,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 5,
+                "corrections": 318
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 13 0 bytes=23847 atNanos=306503625068",
+              "LOCAL_LEVEL_CHUNK unique=100 totalPayload=2705645",
+              "LOCAL_RECEIVED_COORD 12 0 bytes=27447 atNanos=306732965643",
+              "LOCAL_RECEIVED_COORD 12 1 bytes=28102 atNanos=306845195458",
+              "LOCAL_RECEIVED_COORD 13 1 bytes=22652 atNanos=307174467754",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 103"
+            ]
+          }
+        },
+        "tps": 17.45,
+        "p95": 1113.61,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 39.546,
+          "R16FixtureB": 39.546
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4",
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4"
+        ],
+        "refinedRootInventory": [
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101",
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101"
+        ],
+        "refinedRootShadow": [
+          "P121_REFINED_ROOT_SHADOW n=1 old=37 selected=37 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=77 selected=77 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=113 selected=113 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=154 selected=154 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=191 selected=191 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=230 selected=230 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=272 selected=272 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=315 selected=315 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1270 selected=1270 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2586 selected=2586 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=4079 selected=4079 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=5456 selected=5456 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=1 old=38 selected=38 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=76 selected=76 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=114 selected=114 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=153 selected=153 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=190 selected=190 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=228 selected=228 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=266 selected=266 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=300 selected=300 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1204 selected=1204 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2405 selected=2405 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=3604 selected=3604 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=4833 selected=4833 reducedTargets=0"
+        ]
+      },
+      {
+        "seed": 20261228,
+        "coTravel": true,
+        "mode": "off",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 100.121,
+            "clientExit": 0,
+            "receivedCoords": 109,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.833,
+                "actualForwardBlocks": 96.26,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 0,
+                "corrections": 82
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.792,
+                "actualForwardBlocks": 63.996,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 0,
+                "corrections": 396
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 10 -1 bytes=24002 atNanos=565758081205",
+              "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=568079770694",
+              "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=568500291125",
+              "LOCAL_RECEIVED_COORD 5 -3 bytes=25889 atNanos=568915827471",
+              "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=569282439805",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 109"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 100.121,
+            "clientExit": 0,
+            "receivedCoords": 109,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 0.833,
+                "actualForwardBlocks": 96.26,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 13,
+                "window6sZero": 0,
+                "corrections": 82
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 0.792,
+                "actualForwardBlocks": 63.996,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 12,
+                "window6sZero": 0,
+                "corrections": 396
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 10 -1 bytes=24002 atNanos=565757960314",
+              "LOCAL_RECEIVED_COORD 11 1 bytes=23095 atNanos=568079064365",
+              "LOCAL_RECEIVED_COORD 11 0 bytes=24016 atNanos=568499478897",
+              "LOCAL_RECEIVED_COORD 5 -3 bytes=25889 atNanos=568915443224",
+              "LOCAL_RECEIVED_COORD 11 -1 bytes=23605 atNanos=569283931483",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 109"
+            ]
+          }
+        },
+        "tps": 16.46,
+        "p95": 1079.14,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 35.226,
+          "R16FixtureB": 35.226
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [],
+        "refinedRootInventory": [],
+        "refinedRootShadow": []
+      }
+    ],
+    "164109528173": [
+      {
+        "seed": 999,
+        "coTravel": true,
+        "mode": "off",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 48.558,
+            "clientExit": 0,
+            "receivedCoords": 189,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.292,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 8,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2,
+                "actualForwardBlocks": 152.522,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 176
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 16 -2 bytes=22647 atNanos=337247461464",
+              "LOCAL_RECEIVED_COORD 20 1 bytes=24384 atNanos=337376499872",
+              "LOCAL_RECEIVED_COORD 16 -3 bytes=22637 atNanos=338195383576",
+              "LOCAL_RECEIVED_COORD 21 -1 bytes=23523 atNanos=338302045018",
+              "LOCAL_RECEIVED_COORD 21 0 bytes=21410 atNanos=338445722005",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 189"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 48.558,
+            "clientExit": 0,
+            "receivedCoords": 189,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.292,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 8,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2,
+                "actualForwardBlocks": 152.522,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 175
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 16 -2 bytes=22647 atNanos=337248818615",
+              "LOCAL_RECEIVED_COORD 20 1 bytes=24384 atNanos=337377526061",
+              "LOCAL_RECEIVED_COORD 16 -3 bytes=22637 atNanos=338195477344",
+              "LOCAL_RECEIVED_COORD 21 -1 bytes=23523 atNanos=338303781125",
+              "LOCAL_RECEIVED_COORD 21 0 bytes=21410 atNanos=338445968126",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 189"
+            ]
+          }
+        },
+        "tps": 16.88,
+        "p95": 1095.94,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 21.529,
+          "R16FixtureB": 21.529
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [],
+        "refinedRootInventory": [],
+        "refinedRootShadow": []
+      },
+      {
+        "seed": 999,
+        "coTravel": true,
+        "mode": "refined-on",
+        "functional": true,
+        "cold": true,
+        "strict": false,
+        "players": {
+          "R16FixtureA": {
+            "spawnSeconds": 48.062,
+            "clientExit": 0,
+            "receivedCoords": 168,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.042,
+                "actualForwardBlocks": 96.26,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 9,
+                "window6sZero": 0,
+                "corrections": 118
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.292,
+                "actualForwardBlocks": 143.99,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 201
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 17 0 bytes=23946 atNanos=513299943053",
+              "LOCAL_RECEIVED_COORD 18 1 bytes=21400 atNanos=513484923396",
+              "LOCAL_RECEIVED_COORD 10 2 bytes=28681 atNanos=513706879474",
+              "LOCAL_RECEIVED_COORD 10 3 bytes=27860 atNanos=513944758126",
+              "LOCAL_RECEIVED_COORD 11 3 bytes=28298 atNanos=514193763832",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 168"
+            ]
+          },
+          "R16FixtureB": {
+            "spawnSeconds": 48.062,
+            "clientExit": 0,
+            "receivedCoords": 168,
+            "decodePass": true,
+            "phases": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.042,
+                "actualForwardBlocks": 96.26,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 9,
+                "window6sZero": 0,
+                "corrections": 117
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.292,
+                "actualForwardBlocks": 143.99,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 200
+              }
+            ],
+            "clientTail": [
+              "LOCAL_RECEIVED_COORD 17 0 bytes=23946 atNanos=513302477722",
+              "LOCAL_RECEIVED_COORD 18 1 bytes=21400 atNanos=513482971507",
+              "LOCAL_RECEIVED_COORD 10 2 bytes=28681 atNanos=513706369297",
+              "LOCAL_RECEIVED_COORD 10 3 bytes=27860 atNanos=513944402244",
+              "LOCAL_RECEIVED_COORD 11 3 bytes=28298 atNanos=514193396162",
+              "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+              "LOCAL_CLIENT_DECODE_GATE_PASS",
+              "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 168"
+            ]
+          }
+        },
+        "tps": 16.64,
+        "p95": 1402.69,
+        "coldReconnectSpawns": {
+          "R16FixtureA": 22.034,
+          "R16FixtureB": 22.034
+        },
+        "nativeProjectionErrors": [],
+        "coldErrors": [],
+        "refinedRootProof": [
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4",
+          "P121_REFINED_ROOT_PROOF files=10 legacyRoots=4"
+        ],
+        "refinedRootInventory": [
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101",
+          "P121_REFINED_ROOT_INVENTORY old=105 selected=101"
+        ],
+        "refinedRootShadow": [
+          "P121_REFINED_ROOT_SHADOW n=1 old=37 selected=37 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=74 selected=74 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=113 selected=113 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=149 selected=149 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=190 selected=190 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=230 selected=230 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=271 selected=271 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=307 selected=307 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1205 selected=1205 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2434 selected=2434 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=3661 selected=3661 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=4877 selected=4877 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=1 old=40 selected=40 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=2 old=80 selected=80 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=3 old=118 selected=118 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=4 old=159 selected=159 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=5 old=197 selected=197 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=6 old=235 selected=235 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=7 old=272 selected=272 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=8 old=307 selected=307 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=32 old=1195 selected=1195 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=64 old=2398 selected=2398 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=96 old=3602 selected=3602 reducedTargets=0",
+          "P121_REFINED_ROOT_SHADOW n=128 old=4814 selected=4814 reducedTargets=0"
+        ]
+      }
+    ]
+  }
+}
