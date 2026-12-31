@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', readback: 'one', elastic: '0', forward: 'false', compact: 'true', raw: 'on', rawRoute: 'true'}
+          - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', readback: 'one', elastic: '0', forward: 'false', compact: 'true', raw: 'on', rawRoute: 'false'}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -236,7 +236,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p121-native-motion-profile
+          name: p121-native-motion-profile-${{ matrix.rawRoute }}
           path: |
             network-exp/result.json
             network-exp/profile.json
