@@ -1,0 +1,312 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": true,
+  "startupSeconds": 18.51,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_REFUSED_OR_TIMEOUT",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureB",
+      "b4a128f2-f5cf-34d1-95d5-6620ac678ebf"
+    ],
+    [
+      "R16FixtureA",
+      "88dea874-4338-360c-bfa1-74cc12ed8faa"
+    ]
+  ],
+  "distinctIdentityCount": 2,
+  "maxSimultaneousOnline": 2,
+  "simultaneousDistinctWitness": false,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": null,
+      "clientExit": -9,
+      "receivedCoords": 13,
+      "decodePass": false,
+      "phases": [],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD -2 -1 bytes=32564 atNanos=248412748818",
+        "LOCAL_RECEIVED_COORD 0 1 bytes=30482 atNanos=248950203103",
+        "LOCAL_RECEIVED_COORD 0 0 bytes=30156 atNanos=255521028777",
+        "LOCAL_RECEIVED_COORD 0 -1 bytes=30504 atNanos=256141964837",
+        "LOCAL_RECEIVED_COORD 1 1 bytes=28077 atNanos=258930969683",
+        "LOCAL_RECEIVED_COORD 1 -1 bytes=31010 atNanos=259650016516",
+        "LOCAL_RECEIVED_COORD 1 0 bytes=31788 atNanos=260010831887",
+        "LOCAL_RECEIVED_COORD -3 1 bytes=25973 atNanos=262816412635"
+      ]
+    },
+    "R16FixtureB": {
+      "spawnSeconds": null,
+      "clientExit": -9,
+      "receivedCoords": 13,
+      "decodePass": false,
+      "phases": [],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD -2 -1 bytes=32564 atNanos=248413640188",
+        "LOCAL_RECEIVED_COORD 0 1 bytes=30482 atNanos=248950465971",
+        "LOCAL_RECEIVED_COORD 0 0 bytes=30156 atNanos=255519364973",
+        "LOCAL_RECEIVED_COORD 0 -1 bytes=30504 atNanos=256142854985",
+        "LOCAL_RECEIVED_COORD 1 1 bytes=28077 atNanos=258931267983",
+        "LOCAL_RECEIVED_COORD 1 -1 bytes=31010 atNanos=259650619244",
+        "LOCAL_RECEIVED_COORD 1 0 bytes=31788 atNanos=260011723703",
+        "LOCAL_RECEIVED_COORD -3 1 bytes=25973 atNanos=262816946743"
+      ]
+    }
+  },
+  "teleports": {},
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 0,
+  "p95TickIntervalMs": 99999,
+  "generationErrors": [
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538"
+  ],
+  "functionalPass": false,
+  "strictMotionGate": false,
+  "firstNameIndex": {
+    "R16FixtureB": "b4a128f2-f5cf-34d1-95d5-6620ac678ebf",
+    "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+  },
+  "firstInventory": {},
+  "freshSealedDerived": [
+    "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-d2abfe96fc5e43278f49e2cbccaf85d2.wal.indexes",
+    "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-d2abfe96fc5e43278f49e2cbccaf85d2.wal.scratch"
+  ],
+  "freshRolls": [
+    [
+      1,
+      24186,
+      8405278,
+      847.088
+    ]
+  ],
+  "rawDirectSections": 71,
+  "retiredRoots": 2,
+  "multiDebtWitness": 1,
+  "firstInventoryGate": false,
+  "identityGate": true,
+  "coldReconnect": null,
+  "coldMountableBytes": [],
+  "offlineIdentityAcceptance": false,
+  "inventoryAcceptance": false,
+  "combinedRecoveryAcceptance": false,
+  "cohortWitness": 1,
+  "realForwardWitness": 0,
+  "elasticMaxActive": 0,
+  "batchDeltaEpochs": [
+    [
+      1,
+      262.415
+    ]
+  ],
+  "freshCompactMode": "true",
+  "freshMountableBytes": [
+    [
+      "885340",
+      "4016552",
+      "4901892",
+      "true"
+    ]
+  ],
+  "rawDigestMode": "on",
+  "rawDigestCounts": [
+    {
+      "calls": 1,
+      "blockOnly": 106,
+      "complex": 1,
+      "writes": 794
+    },
+    {
+      "calls": 2,
+      "blockOnly": 212,
+      "complex": 2,
+      "writes": 1588
+    },
+    {
+      "calls": 3,
+      "blockOnly": 296,
+      "complex": 2,
+      "writes": 2525
+    },
+    {
+      "calls": 4,
+      "blockOnly": 380,
+      "complex": 2,
+      "writes": 3462
+    },
+    {
+      "calls": 5,
+      "blockOnly": 516,
+      "complex": 4,
+      "writes": 4336
+    },
+    {
+      "calls": 6,
+      "blockOnly": 652,
+      "complex": 6,
+      "writes": 5210
+    },
+    {
+      "calls": 7,
+      "blockOnly": 811,
+      "complex": 7,
+      "writes": 5695
+    },
+    {
+      "calls": 8,
+      "blockOnly": 970,
+      "complex": 8,
+      "writes": 6180
+    }
+  ],
+  "rawDigestShadows": 0,
+  "persistDigestTimings": [
+    {
+      "n": 1,
+      "preMs": 40.503,
+      "nativeMs": 21.81,
+      "ackMs": 85.267
+    },
+    {
+      "n": 2,
+      "preMs": 112.779,
+      "nativeMs": 12.571,
+      "ackMs": 79.96
+    },
+    {
+      "n": 3,
+      "preMs": 95.383,
+      "nativeMs": 16.547,
+      "ackMs": 79.479
+    },
+    {
+      "n": 4,
+      "preMs": 104.547,
+      "nativeMs": 57.418,
+      "ackMs": 206.585
+    },
+    {
+      "n": 5,
+      "preMs": 265.87,
+      "nativeMs": 5.338,
+      "ackMs": 291.605
+    },
+    {
+      "n": 6,
+      "preMs": 144.543,
+      "nativeMs": 97.405,
+      "ackMs": 125.777
+    },
+    {
+      "n": 7,
+      "preMs": 174.38,
+      "nativeMs": 6.32,
+      "ackMs": 325.41
+    },
+    {
+      "n": 8,
+      "preMs": 213.203,
+      "nativeMs": 7.423,
+      "ackMs": 151.591
+    },
+    {
+      "n": 9,
+      "preMs": 147.173,
+      "nativeMs": 6.385,
+      "ackMs": 192.296
+    },
+    {
+      "n": 10,
+      "preMs": 279.343,
+      "nativeMs": 4.602,
+      "ackMs": 200.333
+    },
+    {
+      "n": 11,
+      "preMs": 166.536,
+      "nativeMs": 7.56,
+      "ackMs": 181.84
+    },
+    {
+      "n": 12,
+      "preMs": 150.378,
+      "nativeMs": 38.635,
+      "ackMs": 124.584
+    },
+    {
+      "n": 13,
+      "preMs": 85.603,
+      "nativeMs": 57.67,
+      "ackMs": 76.257
+    }
+  ],
+  "projectionDiagnostic": [
+    "P121_PROJECTION_MUTATION n=1 chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves new=minecraft:azalea_leaves generation=NEEDS_LIGHTING pending=false thread=main stack=org.powernukkitx.level.format.Chunk.getAndSetBlockState:-1 <- org.powernukkitx.level.Level.setBlock:5876 <- org.powernukkitx.level.Level.setBlock:5851 <- org.powernukkitx.level.Level.setBlock:5847 <- org.powernukkitx.block.BlockLeaves.onUpdate:166 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.controlledLeafBoundary:96 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.samplePlayer:109 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.sample:49 <- org.powernukkitx.scheduler.TaskHandler.run:92 <- org.powernukkitx.scheduler.ServerScheduler.runTasks:536",
+    "P121_PROJECTION_MUTATION n=2 chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves new=minecraft:azalea_leaves generation=NEEDS_LIGHTING pending=false thread=main stack=org.powernukkitx.level.format.Chunk.getAndSetBlockState:-1 <- org.powernukkitx.level.Level.setBlock:5876 <- org.powernukkitx.level.Level.setBlock:5851 <- org.powernukkitx.level.Level.setBlock:5847 <- org.powernukkitx.block.BlockLeaves.onUpdate:166 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.controlledLeafBoundary:96 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.samplePlayer:109 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.sample:49 <- org.powernukkitx.scheduler.TaskHandler.run:92 <- org.powernukkitx.scheduler.ServerScheduler.runTasks:536",
+    "P121_PROJECTION_MUTATION n=3 chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered new=minecraft:azalea_leaves_flowered generation=NEEDS_LIGHTING pending=false thread=main stack=org.powernukkitx.level.format.Chunk.getAndSetBlockState:-1 <- org.powernukkitx.level.Level.setBlock:5876 <- org.powernukkitx.level.Level.setBlock:5851 <- org.powernukkitx.level.Level.setBlock:5847 <- org.powernukkitx.block.BlockLeaves.onUpdate:166 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.controlledLeafBoundary:96 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.samplePlayer:109 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.sample:49 <- org.powernukkitx.scheduler.TaskHandler.run:92 <- org.powernukkitx.scheduler.ServerScheduler.runTasks:536",
+    "P121_PROJECTION_MUTATION n=4 chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves new=minecraft:azalea_leaves generation=NEEDS_LIGHTING pending=false thread=main stack=org.powernukkitx.level.format.Chunk.getAndSetBlockState:-1 <- org.powernukkitx.level.Level.setBlock:5876 <- org.powernukkitx.level.Level.setBlock:5851 <- org.powernukkitx.level.Level.setBlock:5847 <- org.powernukkitx.block.BlockLeaves.onUpdate:166 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.controlledLeafBoundary:96 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.samplePlayer:109 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.sample:49 <- org.powernukkitx.scheduler.TaskHandler.run:92 <- org.powernukkitx.scheduler.ServerScheduler.runTasks:536",
+    "P121_PROJECTION_MUTATION n=5 chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered new=minecraft:azalea_leaves_flowered generation=NEEDS_LIGHTING pending=false thread=main stack=org.powernukkitx.level.format.Chunk.getAndSetBlockState:-1 <- org.powernukkitx.level.Level.setBlock:5876 <- org.powernukkitx.level.Level.setBlock:5851 <- org.powernukkitx.level.Level.setBlock:5847 <- org.powernukkitx.block.BlockLeaves.onUpdate:166 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.controlledLeafBoundary:96 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.samplePlayer:109 <- org.powernukkitx.terra.probe.R16NetworkReadinessProbe.sample:49 <- org.powernukkitx.scheduler.TaskHandler.run:92 <- org.powernukkitx.scheduler.ServerScheduler.runTasks:536",
+    "P121_PROJECTION_CELL phase=remember chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=remember chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=remember chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=remember chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=remember chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_MEMORY_MISMATCH phase=remember chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_MEMORY_MISMATCH phase=before-save chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_RAW_MISMATCH chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_MEMORY_MISMATCH phase=after-failure chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=before-save chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_MEMORY_MISMATCH phase=before-save chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=raw chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_RAW_MISMATCH chunk=-3,0 cells=538 mismatches=5",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,1 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,48,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,49,2 layer=0 expected=minecraft:azalea_leaves/46774b058dfd actual=minecraft:azalea_leaves/dc869ec001a2",
+    "P121_PROJECTION_CELL phase=after-failure chunk=-3,0 local=15,49,3 layer=0 expected=minecraft:azalea_leaves_flowered/07b13153d2fc actual=minecraft:azalea_leaves_flowered/4eba171f78e7",
+    "P121_PROJECTION_MEMORY_MISMATCH phase=after-failure chunk=-3,0 cells=538 mismatches=5"
+  ],
+  "coldGenerationErrors": [
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538",
+    "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=-3, z=0] cells=538"
+  ],
+  "leafBoundaryWitness": [],
+  "controlledLeafWitness": [
+    "P121_NATIVE_LEAF_CONTROLLED source=-32,49,2 target=-33,49,2 id=minecraft:azalea_leaves initialUnchanged=false deferredSourceScheduled=false targetHeld=true state=NEEDS_LIGHTING"
+  ],
+  "leafFenceMode": "false",
+  "rawRouteMode": "false",
+  "rawRouteCalls": 0,
+  "rawRouteShadows": 0
+}
