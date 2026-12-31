@@ -188,7 +188,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native clients with observational JVM recording
+      - name: Actual native clients with explicit pre-shutdown JFR dump
         env:
           PNX_RAW_DIGEST: ${{ matrix.raw }}
           PNX_RAW_ROUTE: ${{ matrix.rawRoute }}
