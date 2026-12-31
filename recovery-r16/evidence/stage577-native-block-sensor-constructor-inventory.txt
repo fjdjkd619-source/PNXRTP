@@ -1,0 +1,2316 @@
+﻿2026-12-31T19:47:10.8370355Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261216.650
+Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+Build Date: 2026-12-16T19:58:31Z
+Worker ID: {6bd81d31-8cc8-4cd6-97f9-24f0fd872ccb}
+Region: centralus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261220.41.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+##[endgroup]
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+Complete job name: audit
+##[group]Run actions/setup-java@v4
+with:
+  distribution: temurin
+  java-version: 25
+  java-package: jdk
+  check-latest: false
+  server-id: github
+  server-username: GITHUB_ACTOR
+  overwrite-settings: true
+  job-status: success
+##[endgroup]
+##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+##[group]Installed distributions
+Resolved Java 25.0.5+2 from tool-cache
+Setting Java 25.0.5+2 as the default
+(node:2486) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Creating toolchains.xml for JDK version 25 from temurin
+Writing to /home/runner/.m2/toolchains.xml
+
+Java configuration:
+  Distribution: temurin
+  Version: 25.0.5+2
+  Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+
+##[endgroup]
+Creating settings.xml with server-id: github
+Writing to /home/runner/.m2/settings.xml
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mgit clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready[0m
+[36;1mtest "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076[0m
+[36;1mecho '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c[0m
+[36;1mjar=ready/powernukkitx.jar[0m
+[36;1mfor cls in org.powernukkitx.block.BlockMossBlock org.powernukkitx.block.BlockSolid org.powernukkitx.block.BlockAir org.powernukkitx.block.BlockDirt org.powernukkitx.block.BlockGrassBlock org.powernukkitx.block.BlockState org.powernukkitx.block.Block org.powernukkitx.registry.BlockRegistry org.powernukkitx.entity.ai.sensor.BlockSensor me.sunlan.fastreflection.FastConstructor; do[0m
+[36;1m  echo "P121_SENSOR_CLASS $cls"[0m
+[36;1m  path="${cls//./\/}.class"[0m
+[36;1m  if unzip -p "$jar" "$path" > /tmp/native.class; then[0m
+[36;1m    sha256sum /tmp/native.class[0m
+[36;1m    javap -classpath "$jar" -p -c "$cls" > /tmp/native.txt[0m
+[36;1m    if [[ "$cls" == org.powernukkitx.registry.BlockRegistry || "$cls" == org.powernukkitx.block.Block ]]; then[0m
+[36;1m      grep -A45 -E 'constructorFor\(|public .*get\(org.powernukkitx.block.BlockState, int, int, int, int,|public org.powernukkitx.block.Block\(|protected org.powernukkitx.block.Block\(' /tmp/native.txt || true[0m
+[36;1m    else cat /tmp/native.txt; fi[0m
+[36;1m  else echo "class unavailable in exact jar"; fi[0m
+[36;1mdone[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+  JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+##[endgroup]
+Cloning into 'ready'...
+ready/powernukkitx.jar: OK
+P121_SENSOR_CLASS org.powernukkitx.block.BlockMossBlock
+aa0ae7b4027e1e0096801a8f2dfcbe439a2d09798d3c272080d7f9bc64141be7  /tmp/native.class
+Compiled from "BlockMossBlock.java"
+public class org.powernukkitx.block.BlockMossBlock extends org.powernukkitx.block.BlockSolid implements org.powernukkitx.block.Natural {
+  public static final org.powernukkitx.block.BlockProperties PROPERTIES;
+
+  public static final org.powernukkitx.block.definition.BlockDefinition DEFINITION;
+
+  public org.powernukkitx.block.BlockProperties getProperties();
+    Code:
+         0: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         3: areturn
+
+  public org.powernukkitx.block.BlockMossBlock();
+    Code:
+         0: aload_0
+         1: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         4: invokevirtual #7                  // Method org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;
+         7: invokespecial #13                 // Method "<init>":(Lorg/powernukkitx/block/BlockState;)V
+        10: return
+
+  public org.powernukkitx.block.BlockMossBlock(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #17                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #21                 // Method org/powernukkitx/block/BlockSolid."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public org.powernukkitx.block.BlockMossBlock(org.powernukkitx.block.BlockState, org.powernukkitx.block.definition.BlockDefinition);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #21                 // Method org/powernukkitx/block/BlockSolid."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         6: return
+
+  public java.lang.String getName();
+    Code:
+         0: ldc           #26                 // String Moss
+         2: areturn
+
+  public boolean onActivate(org.powernukkitx.item.Item, org.powernukkitx.Player, org.powernukkitx.math.BlockFace, float, float, float);
+    Code:
+         0: aload_1
+         1: invokevirtual #28                 // Method org/powernukkitx/item/Item.isFertilizer:()Z
+         4: ifeq          59
+         7: aload_3
+         8: getstatic     #34                 // Field org/powernukkitx/math/BlockFace.UP:Lorg/powernukkitx/math/BlockFace;
+        11: if_acmpne     59
+        14: aload_0
+        15: aload_0
+        16: invokevirtual #40                 // Method convertToMoss:(Lorg/powernukkitx/level/Position;)V
+        19: aload_0
+        20: aload_0
+        21: invokevirtual #44                 // Method populateRegion:(Lorg/powernukkitx/level/Position;)V
+        24: aload_0
+        25: getfield      #47                 // Field level:Lorg/powernukkitx/level/Level;
+        28: aload_0
+        29: ldc2_w        #51                 // double 0.5d
+        32: ldc2_w        #53                 // double 1.5d
+        35: ldc2_w        #51                 // double 0.5d
+        38: invokevirtual #55                 // Method add:(DDD)Lorg/powernukkitx/level/Position;
+        41: getstatic     #59                 // Field org/powernukkitx/level/ParticleEffect.CROP_GROWTH_AREA:Lorg/powernukkitx/level/ParticleEffect;
+        44: invokevirtual #65                 // Method org/powernukkitx/level/Level.addParticleEffect:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/ParticleEffect;)V
+        47: aload_1
+        48: dup
+        49: getfield      #71                 // Field org/powernukkitx/item/Item.count:I
+        52: iconst_1
+        53: isub
+        54: putfield      #71                 // Field org/powernukkitx/item/Item.count:I
+        57: iconst_1
+        58: ireturn
+        59: iconst_0
+        60: ireturn
+
+  public boolean canConvertToMoss(org.powernukkitx.block.Block);
+    Code:
+         0: aload_1
+         1: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: ldc           #83                 // String minecraft:grass_block
+         8: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        11: ifne          68
+        14: aload_2
+        15: ldc           #91                 // String minecraft:dirt
+        17: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        20: ifne          68
+        23: aload_2
+        24: ldc           #93                 // String minecraft:dirt_with_roots
+        26: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        29: ifne          68
+        32: aload_2
+        33: ldc           #95                 // String minecraft:stone
+        35: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        38: ifne          68
+        41: aload_2
+        42: ldc           #97                 // String minecraft:mycelium
+        44: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        47: ifne          68
+        50: aload_2
+        51: ldc           #99                 // String minecraft:deepslate
+        53: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        56: ifne          68
+        59: aload_2
+        60: ldc           #101                // String minecraft:tuff
+        62: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        65: ifeq          72
+        68: iconst_1
+        69: goto          73
+        72: iconst_0
+        73: ireturn
+
+  public boolean canBePopulated(org.powernukkitx.level.Position);
+    Code:
+         0: aload_1
+         1: dconst_0
+         2: ldc2_w        #103                // double -1.0d
+         5: dconst_0
+         6: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+         9: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        12: invokevirtual #112                // Method org/powernukkitx/block/Block.isSolid:()Z
+        15: ifeq          57
+        18: aload_1
+        19: dconst_0
+        20: ldc2_w        #103                // double -1.0d
+        23: dconst_0
+        24: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+        27: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        30: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        33: ldc           #115                // String minecraft:moss_carpet
+        35: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        38: ifne          57
+        41: aload_1
+        42: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        45: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        48: ldc           #117                // String minecraft:air
+        50: if_acmpne     57
+        53: iconst_1
+        54: goto          58
+        57: iconst_0
+        58: ireturn
+
+  public boolean canBePopulated2BlockAir(org.powernukkitx.level.Position);
+    Code:
+         0: aload_1
+         1: dconst_0
+         2: ldc2_w        #103                // double -1.0d
+         5: dconst_0
+         6: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+         9: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        12: invokevirtual #112                // Method org/powernukkitx/block/Block.isSolid:()Z
+        15: ifeq          75
+        18: aload_1
+        19: dconst_0
+        20: ldc2_w        #103                // double -1.0d
+        23: dconst_0
+        24: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+        27: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        30: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        33: ldc           #115                // String minecraft:moss_carpet
+        35: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        38: ifne          75
+        41: aload_1
+        42: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        45: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        48: ldc           #117                // String minecraft:air
+        50: if_acmpne     75
+        53: aload_1
+        54: dconst_0
+        55: dconst_1
+        56: dconst_0
+        57: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+        60: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        63: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        66: ldc           #117                // String minecraft:air
+        68: if_acmpne     75
+        71: iconst_1
+        72: goto          76
+        75: iconst_0
+        76: ireturn
+
+  public void convertToMoss(org.powernukkitx.level.Position);
+    Code:
+         0: new           #119                // class java/util/Random
+         3: dup
+         4: invokespecial #121                // Method java/util/Random."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: getfield      #124                // Field org/powernukkitx/level/Position.x:D
+        12: ldc2_w        #128                // double 3.0d
+        15: dsub
+        16: dstore_3
+        17: dload_3
+        18: aload_1
+        19: getfield      #124                // Field org/powernukkitx/level/Position.x:D
+        22: ldc2_w        #128                // double 3.0d
+        25: dadd
+        26: dcmpg
+        27: ifgt          209
+        30: aload_1
+        31: getfield      #130                // Field org/powernukkitx/level/Position.z:D
+        34: ldc2_w        #128                // double 3.0d
+        37: dsub
+        38: dstore        5
+        40: dload         5
+        42: aload_1
+        43: getfield      #130                // Field org/powernukkitx/level/Position.z:D
+        46: ldc2_w        #128                // double 3.0d
+        49: dadd
+        50: dcmpg
+        51: ifgt          202
+        54: aload_1
+        55: getfield      #133                // Field org/powernukkitx/level/Position.y:D
+        58: ldc2_w        #136                // double 5.0d
+        61: dadd
+        62: dstore        7
+        64: dload         7
+        66: aload_1
+        67: getfield      #133                // Field org/powernukkitx/level/Position.y:D
+        70: ldc2_w        #136                // double 5.0d
+        73: dsub
+        74: dcmpl
+        75: iflt          193
+        78: aload_0
+        79: aload_1
+        80: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+        83: new           #106                // class org/powernukkitx/level/Position
+        86: dup
+        87: dload_3
+        88: dload         7
+        90: dload         5
+        92: aload_1
+        93: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+        96: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+        99: invokevirtual #142                // Method org/powernukkitx/level/Level.getBlock:(Lorg/powernukkitx/math/Vector3;)Lorg/powernukkitx/block/Block;
+       102: invokevirtual #146                // Method canConvertToMoss:(Lorg/powernukkitx/block/Block;)Z
+       105: ifeq          184
+       108: aload_2
+       109: invokevirtual #150                // Method java/util/Random.nextDouble:()D
+       112: ldc2_w        #154                // double 0.6d
+       115: dcmpg
+       116: iflt          152
+       119: dload_3
+       120: aload_1
+       121: getfield      #124                // Field org/powernukkitx/level/Position.x:D
+       124: dsub
+       125: invokestatic  #156                // Method java/lang/Math.abs:(D)D
+       128: ldc2_w        #128                // double 3.0d
+       131: dcmpg
+       132: ifge          184
+       135: dload         5
+       137: aload_1
+       138: getfield      #130                // Field org/powernukkitx/level/Position.z:D
+       141: dsub
+       142: invokestatic  #156                // Method java/lang/Math.abs:(D)D
+       145: ldc2_w        #128                // double 3.0d
+       148: dcmpg
+       149: ifge          184
+       152: aload_1
+       153: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       156: new           #106                // class org/powernukkitx/level/Position
+       159: dup
+       160: dload_3
+       161: dload         7
+       163: dload         5
+       165: aload_1
+       166: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       169: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       172: ldc           #162                // String minecraft:moss_block
+       174: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       177: invokevirtual #168                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+       180: pop
+       181: goto          193
+       184: dload         7
+       186: dconst_1
+       187: dsub
+       188: dstore        7
+       190: goto          64
+       193: dload         5
+       195: dconst_1
+       196: dadd
+       197: dstore        5
+       199: goto          40
+       202: dload_3
+       203: dconst_1
+       204: dadd
+       205: dstore_3
+       206: goto          17
+       209: return
+
+  public void populateRegion(org.powernukkitx.level.Position);
+    Code:
+         0: new           #119                // class java/util/Random
+         3: dup
+         4: invokespecial #121                // Method java/util/Random."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: getfield      #124                // Field org/powernukkitx/level/Position.x:D
+        12: ldc2_w        #128                // double 3.0d
+        15: dsub
+        16: dstore_3
+        17: dload_3
+        18: aload_1
+        19: getfield      #124                // Field org/powernukkitx/level/Position.x:D
+        22: ldc2_w        #128                // double 3.0d
+        25: dadd
+        26: dcmpg
+        27: ifgt          571
+        30: aload_1
+        31: getfield      #130                // Field org/powernukkitx/level/Position.z:D
+        34: ldc2_w        #128                // double 3.0d
+        37: dsub
+        38: dstore        5
+        40: dload         5
+        42: aload_1
+        43: getfield      #130                // Field org/powernukkitx/level/Position.z:D
+        46: ldc2_w        #128                // double 3.0d
+        49: dadd
+        50: dcmpg
+        51: ifgt          564
+        54: aload_1
+        55: getfield      #133                // Field org/powernukkitx/level/Position.y:D
+        58: ldc2_w        #136                // double 5.0d
+        61: dadd
+        62: dstore        7
+        64: dload         7
+        66: aload_1
+        67: getfield      #133                // Field org/powernukkitx/level/Position.y:D
+        70: ldc2_w        #136                // double 5.0d
+        73: dsub
+        74: dcmpl
+        75: iflt          555
+        78: aload_0
+        79: new           #106                // class org/powernukkitx/level/Position
+        82: dup
+        83: dload_3
+        84: dload         7
+        86: dload         5
+        88: aload_1
+        89: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+        92: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+        95: invokevirtual #172                // Method canBePopulated:(Lorg/powernukkitx/level/Position;)Z
+        98: ifeq          546
+       101: aload_0
+       102: new           #106                // class org/powernukkitx/level/Position
+       105: dup
+       106: dload_3
+       107: dload         7
+       109: dload         5
+       111: aload_1
+       112: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       115: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       118: invokevirtual #176                // Method canGrowPlant:(Lorg/powernukkitx/level/Position;)Z
+       121: ifne          127
+       124: goto          555
+       127: aload_2
+       128: invokevirtual #150                // Method java/util/Random.nextDouble:()D
+       131: dstore        9
+       133: dload         9
+       135: dconst_0
+       136: dcmpl
+       137: iflt          180
+       140: dload         9
+       142: ldc2_w        #179                // double 0.3125d
+       145: dcmpg
+       146: ifge          180
+       149: aload_1
+       150: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       153: new           #106                // class org/powernukkitx/level/Position
+       156: dup
+       157: dload_3
+       158: dload         7
+       160: dload         5
+       162: aload_1
+       163: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       166: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       169: ldc           #181                // String minecraft:tall_grass
+       171: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       174: iconst_1
+       175: iconst_1
+       176: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       179: pop
+       180: dload         9
+       182: ldc2_w        #179                // double 0.3125d
+       185: dcmpl
+       186: iflt          229
+       189: dload         9
+       191: ldc2_w        #186                // double 0.46875d
+       194: dcmpg
+       195: ifge          229
+       198: aload_1
+       199: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       202: new           #106                // class org/powernukkitx/level/Position
+       205: dup
+       206: dload_3
+       207: dload         7
+       209: dload         5
+       211: aload_1
+       212: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       215: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       218: ldc           #115                // String minecraft:moss_carpet
+       220: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       223: iconst_1
+       224: iconst_1
+       225: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       228: pop
+       229: dload         9
+       231: ldc2_w        #186                // double 0.46875d
+       234: dcmpl
+       235: iflt          398
+       238: dload         9
+       240: ldc2_w        #188                // double 0.53125d
+       243: dcmpg
+       244: ifge          398
+       247: aload_0
+       248: new           #106                // class org/powernukkitx/level/Position
+       251: dup
+       252: dload_3
+       253: dload         7
+       255: dload         5
+       257: aload_1
+       258: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       261: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       264: invokevirtual #190                // Method canBePopulated2BlockAir:(Lorg/powernukkitx/level/Position;)Z
+       267: ifeq          361
+       270: new           #193                // class org/powernukkitx/block/BlockLargeFern
+       273: dup
+       274: invokespecial #195                // Method org/powernukkitx/block/BlockLargeFern."<init>":()V
+       277: astore        11
+       279: aload         11
+       281: iconst_0
+       282: invokevirtual #196                // Method org/powernukkitx/block/BlockLargeFern.setTopHalf:(Z)V
+       285: aload_1
+       286: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       289: new           #106                // class org/powernukkitx/level/Position
+       292: dup
+       293: dload_3
+       294: dload         7
+       296: dload         5
+       298: aload_1
+       299: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       302: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       305: aload         11
+       307: iconst_1
+       308: iconst_1
+       309: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       312: pop
+       313: new           #193                // class org/powernukkitx/block/BlockLargeFern
+       316: dup
+       317: invokespecial #195                // Method org/powernukkitx/block/BlockLargeFern."<init>":()V
+       320: astore        12
+       322: aload         12
+       324: iconst_1
+       325: invokevirtual #196                // Method org/powernukkitx/block/BlockLargeFern.setTopHalf:(Z)V
+       328: aload_1
+       329: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       332: new           #106                // class org/powernukkitx/level/Position
+       335: dup
+       336: dload_3
+       337: dload         7
+       339: dconst_1
+       340: dadd
+       341: dload         5
+       343: aload_1
+       344: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       347: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       350: aload         12
+       352: iconst_1
+       353: iconst_1
+       354: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       357: pop
+       358: goto          398
+       361: new           #200                // class org/powernukkitx/block/BlockTallGrass
+       364: dup
+       365: invokespecial #202                // Method org/powernukkitx/block/BlockTallGrass."<init>":()V
+       368: astore        11
+       370: aload_1
+       371: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       374: new           #106                // class org/powernukkitx/level/Position
+       377: dup
+       378: dload_3
+       379: dload         7
+       381: dload         5
+       383: aload_1
+       384: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       387: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       390: aload         11
+       392: iconst_1
+       393: iconst_1
+       394: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       397: pop
+       398: dload         9
+       400: ldc2_w        #188                // double 0.53125d
+       403: dcmpl
+       404: iflt          447
+       407: dload         9
+       409: ldc2_w        #203                // double 0.575d
+       412: dcmpg
+       413: ifge          447
+       416: aload_1
+       417: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       420: new           #106                // class org/powernukkitx/level/Position
+       423: dup
+       424: dload_3
+       425: dload         7
+       427: dload         5
+       429: aload_1
+       430: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       433: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       436: ldc           #205                // String minecraft:azalea
+       438: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       441: iconst_1
+       442: iconst_1
+       443: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       446: pop
+       447: dload         9
+       449: ldc2_w        #203                // double 0.575d
+       452: dcmpl
+       453: iflt          496
+       456: dload         9
+       458: ldc2_w        #154                // double 0.6d
+       461: dcmpg
+       462: ifge          496
+       465: aload_1
+       466: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       469: new           #106                // class org/powernukkitx/level/Position
+       472: dup
+       473: dload_3
+       474: dload         7
+       476: dload         5
+       478: aload_1
+       479: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       482: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       485: ldc           #207                // String minecraft:flowering_azalea
+       487: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       490: iconst_1
+       491: iconst_1
+       492: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       495: pop
+       496: dload         9
+       498: ldc2_w        #154                // double 0.6d
+       501: dcmpl
+       502: iflt          555
+       505: dload         9
+       507: dconst_1
+       508: dcmpg
+       509: ifge          555
+       512: aload_1
+       513: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       516: new           #106                // class org/powernukkitx/level/Position
+       519: dup
+       520: dload_3
+       521: dload         7
+       523: dload         5
+       525: aload_1
+       526: getfield      #138                // Field org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;
+       529: invokespecial #139                // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+       532: ldc           #117                // String minecraft:air
+       534: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       537: iconst_1
+       538: iconst_1
+       539: invokevirtual #183                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;ZZ)Z
+       542: pop
+       543: goto          555
+       546: dload         7
+       548: dconst_1
+       549: dsub
+       550: dstore        7
+       552: goto          64
+       555: dload         5
+       557: dconst_1
+       558: dadd
+       559: dstore        5
+       561: goto          40
+       564: dload_3
+       565: dconst_1
+       566: dadd
+       567: dstore_3
+       568: goto          17
+       571: return
+
+  public boolean canGrowPlant(org.powernukkitx.level.Position);
+    Code:
+         0: aload_1
+         1: dconst_0
+         2: ldc2_w        #103                // double -1.0d
+         5: dconst_0
+         6: invokevirtual #105                // Method org/powernukkitx/level/Position.add:(DDD)Lorg/powernukkitx/level/Position;
+         9: invokevirtual #108                // Method org/powernukkitx/level/Position.getLevelBlock:()Lorg/powernukkitx/block/Block;
+        12: invokevirtual #75                 // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+        15: astore_2
+        16: iconst_m1
+        17: istore_3
+        18: aload_2
+        19: invokevirtual #209                // Method java/lang/String.hashCode:()I
+        22: lookupswitch  { // 8
+             -1229999624: 195
+             -1151147651: 180
+             -1074160009: 96
+             -1006867660: 110
+              -883496481: 124
+              -839703293: 166
+               666933264: 152
+              1963728462: 138
+                 default: 207
+            }
+        96: aload_2
+        97: ldc           #83                 // String minecraft:grass_block
+        99: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       102: ifeq          207
+       105: iconst_0
+       106: istore_3
+       107: goto          207
+       110: aload_2
+       111: ldc           #91                 // String minecraft:dirt
+       113: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       116: ifeq          207
+       119: iconst_1
+       120: istore_3
+       121: goto          207
+       124: aload_2
+       125: ldc           #213                // String minecraft:podzol
+       127: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       130: ifeq          207
+       133: iconst_2
+       134: istore_3
+       135: goto          207
+       138: aload_2
+       139: ldc           #215                // String minecraft:farmland
+       141: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       144: ifeq          207
+       147: iconst_3
+       148: istore_3
+       149: goto          207
+       152: aload_2
+       153: ldc           #97                 // String minecraft:mycelium
+       155: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       158: ifeq          207
+       161: iconst_4
+       162: istore_3
+       163: goto          207
+       166: aload_2
+       167: ldc           #93                 // String minecraft:dirt_with_roots
+       169: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       172: ifeq          207
+       175: iconst_5
+       176: istore_3
+       177: goto          207
+       180: aload_2
+       181: ldc           #162                // String minecraft:moss_block
+       183: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       186: ifeq          207
+       189: bipush        6
+       191: istore_3
+       192: goto          207
+       195: aload_2
+       196: ldc           #217                // String minecraft:pale_moss_block
+       198: invokevirtual #85                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       201: ifeq          207
+       204: bipush        7
+       206: istore_3
+       207: iload_3
+       208: tableswitch   { // 0 to 7
+                       0: 256
+                       1: 256
+                       2: 256
+                       3: 256
+                       4: 256
+                       5: 256
+                       6: 256
+                       7: 256
+                 default: 260
+            }
+       256: iconst_1
+       257: goto          261
+       260: iconst_0
+       261: ireturn
+
+  public org.powernukkitx.item.Item[] getDrops(org.powernukkitx.item.Item);
+    Code:
+         0: iconst_1
+         1: anewarray     #29                 // class org/powernukkitx/item/Item
+         4: dup
+         5: iconst_0
+         6: new           #219                // class org/powernukkitx/item/ItemBlock
+         9: dup
+        10: ldc           #162                // String minecraft:moss_block
+        12: invokestatic  #164                // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+        15: invokespecial #221                // Method org/powernukkitx/item/ItemBlock."<init>":(Lorg/powernukkitx/block/Block;)V
+        18: aastore
+        19: areturn
+
+  static {};
+    Code:
+         0: new           #8                  // class org/powernukkitx/block/BlockProperties
+         3: dup
+         4: ldc           #162                // String minecraft:moss_block
+         6: iconst_0
+         7: anewarray     #224                // class org/powernukkitx/block/property/type/BlockPropertyType
+        10: invokespecial #226                // Method org/powernukkitx/block/BlockProperties."<init>":(Ljava/lang/String;[Lorg/powernukkitx/block/property/type/BlockPropertyType;)V
+        13: putstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+        16: getstatic     #229                // Field SOLID:Lorg/powernukkitx/block/definition/BlockDefinition;
+        19: invokevirtual #232                // Method org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        22: ldc           #238                // float 0.1f
+        24: invokevirtual #239                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.hardness:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        27: ldc           #245                // float 2.5f
+        29: invokevirtual #246                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.resistance:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        32: bipush        6
+        34: invokevirtual #251                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.toolType:(I)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        37: iconst_1
+        38: invokevirtual #255                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeActivated:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        41: iconst_1
+        42: invokevirtual #259                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.isFertilizable:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        45: invokevirtual #262                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;
+        48: putstatic     #17                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        51: return
+}
+P121_SENSOR_CLASS org.powernukkitx.block.BlockSolid
+9502c6f06d2da1cc839cd78b41a8d92bcd4be4a1433dfd736d105cf27fa71c90  /tmp/native.class
+Compiled from "BlockSolid.java"
+public abstract class org.powernukkitx.block.BlockSolid extends org.powernukkitx.block.Block {
+  public static final org.powernukkitx.block.definition.BlockDefinition SOLID;
+
+  public org.powernukkitx.block.BlockSolid(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #1                  // Field SOLID:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #7                  // Method org/powernukkitx/block/Block."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public org.powernukkitx.block.BlockSolid(org.powernukkitx.block.BlockState, org.powernukkitx.block.definition.BlockDefinition);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #7                  // Method org/powernukkitx/block/Block."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         6: return
+
+  public boolean isSolid(org.powernukkitx.math.BlockFace);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  static {};
+    Code:
+         0: getstatic     #13                 // Field DEFAULT_DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         3: invokevirtual #16                 // Method org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+         6: iconst_1
+         7: invokevirtual #22                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.isSolid:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        10: invokevirtual #28                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;
+        13: putstatic     #1                  // Field SOLID:Lorg/powernukkitx/block/definition/BlockDefinition;
+        16: return
+}
+P121_SENSOR_CLASS org.powernukkitx.block.BlockAir
+cbda59bc72b9466905acd482abc840ffd0cdadb4584e6376fc996dcf2a67c37a  /tmp/native.class
+Compiled from "BlockAir.java"
+public class org.powernukkitx.block.BlockAir extends org.powernukkitx.block.BlockTransparent {
+  public static final org.powernukkitx.block.BlockProperties PROPERTIES;
+
+  public static final org.powernukkitx.block.BlockState STATE;
+
+  public static final org.powernukkitx.block.definition.BlockDefinition DEFINITION;
+
+  public org.powernukkitx.block.BlockProperties getProperties();
+    Code:
+         0: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         3: areturn
+
+  public org.powernukkitx.block.BlockAir();
+    Code:
+         0: aload_0
+         1: getstatic     #7                  // Field STATE:Lorg/powernukkitx/block/BlockState;
+         4: getstatic     #11                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         7: invokespecial #15                 // Method org/powernukkitx/block/BlockTransparent."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+        10: return
+
+  public org.powernukkitx.block.BlockAir(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #11                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #15                 // Method org/powernukkitx/block/BlockTransparent."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public java.lang.String getName();
+    Code:
+         0: ldc           #21                 // String Air
+         2: areturn
+
+  public boolean isBreakable(org.powernukkitx.math.Vector3, int, org.powernukkitx.math.BlockFace, org.powernukkitx.item.Item, org.powernukkitx.Player);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public boolean isSolid(org.powernukkitx.math.BlockFace);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  protected org.powernukkitx.math.AxisAlignedBB recalculateCollisionBoundingBox();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  static {};
+    Code:
+         0: new           #23                 // class org/powernukkitx/block/BlockProperties
+         3: dup
+         4: ldc           #27                 // String minecraft:air
+         6: iconst_0
+         7: anewarray     #29                 // class org/powernukkitx/block/property/type/BlockPropertyType
+        10: invokespecial #31                 // Method org/powernukkitx/block/BlockProperties."<init>":(Ljava/lang/String;[Lorg/powernukkitx/block/property/type/BlockPropertyType;)V
+        13: putstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+        16: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+        19: invokevirtual #34                 // Method org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;
+        22: putstatic     #7                  // Field STATE:Lorg/powernukkitx/block/BlockState;
+        25: getstatic     #38                 // Field TRANSPARENT:Lorg/powernukkitx/block/definition/BlockDefinition;
+        28: invokevirtual #41                 // Method org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        31: iconst_1
+        32: invokevirtual #47                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canPassThrough:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        35: iconst_1
+        36: invokevirtual #53                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeFlowedInto:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        39: iconst_0
+        40: invokevirtual #56                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBePlaced:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        43: iconst_1
+        44: invokevirtual #59                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeReplaced:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        47: iconst_0
+        48: invokevirtual #62                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.isSolid:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        51: fconst_0
+        52: invokevirtual #65                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.hardness:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        55: fconst_0
+        56: invokevirtual #69                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.resistance:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        59: iconst_0
+        60: invokevirtual #72                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canHarvestWithHand:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        63: invokevirtual #75                 // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;
+        66: putstatic     #11                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        69: return
+}
+P121_SENSOR_CLASS org.powernukkitx.block.BlockDirt
+ba0c045321f9dc31a13bebe6b0126cd71c61e8cd971c67e3ad859df04797223b  /tmp/native.class
+Compiled from "BlockDirt.java"
+public class org.powernukkitx.block.BlockDirt extends org.powernukkitx.block.BlockSolid implements org.powernukkitx.block.Natural {
+  public static final org.powernukkitx.block.BlockProperties PROPERTIES;
+
+  public static final org.powernukkitx.block.definition.BlockDefinition DEFINITION;
+
+  public org.powernukkitx.block.BlockDirt();
+    Code:
+         0: aload_0
+         1: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         4: invokevirtual #7                  // Method org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;
+         7: invokespecial #13                 // Method "<init>":(Lorg/powernukkitx/block/BlockState;)V
+        10: return
+
+  public org.powernukkitx.block.BlockDirt(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #17                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #21                 // Method org/powernukkitx/block/BlockSolid."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public org.powernukkitx.block.BlockDirt(org.powernukkitx.block.BlockState, org.powernukkitx.block.definition.BlockDefinition);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #21                 // Method org/powernukkitx/block/BlockSolid."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         6: return
+
+  public org.powernukkitx.block.BlockProperties getProperties();
+    Code:
+         0: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         3: areturn
+
+  public boolean onActivate(org.powernukkitx.item.Item, org.powernukkitx.Player, org.powernukkitx.math.BlockFace, float, float, float);
+    Code:
+         0: aload_2
+         1: ifnull        102
+         4: aload_1
+         5: invokevirtual #26                 // Method org/powernukkitx/item/Item.getId:()Ljava/lang/String;
+         8: ldc           #32                 // String minecraft:potion
+        10: invokevirtual #34                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        13: ifeq          102
+        16: aload_1
+        17: invokevirtual #40                 // Method org/powernukkitx/item/Item.getDamage:()I
+        20: ifne          102
+        23: aload_1
+        24: aload_0
+        25: invokevirtual #44                 // Method org/powernukkitx/item/Item.useOn:(Lorg/powernukkitx/block/Block;)Z
+        28: pop
+        29: aload_2
+        30: invokevirtual #48                 // Method org/powernukkitx/Player.getInventory:()Lorg/powernukkitx/inventory/HumanInventory;
+        33: astore        7
+        35: ldc           #54                 // String minecraft:glass_bottle
+        37: invokestatic  #56                 // Method org/powernukkitx/item/Item.get:(Ljava/lang/String;)Lorg/powernukkitx/item/Item;
+        40: astore        8
+        42: aload_2
+        43: invokevirtual #60                 // Method org/powernukkitx/Player.isCreative:()Z
+        46: ifne          60
+        49: aload         7
+        51: aload         8
+        53: invokevirtual #64                 // Method org/powernukkitx/inventory/HumanInventory.setItemInMainHand:(Lorg/powernukkitx/item/Item;)Z
+        56: pop
+        57: goto          75
+        60: aload         7
+        62: iconst_1
+        63: anewarray     #27                 // class org/powernukkitx/item/Item
+        66: dup
+        67: iconst_0
+        68: aload         8
+        70: aastore
+        71: invokevirtual #70                 // Method org/powernukkitx/inventory/HumanInventory.addItem:([Lorg/powernukkitx/item/Item;)[Lorg/powernukkitx/item/Item;
+        74: pop
+        75: aload_0
+        76: invokevirtual #74                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+        79: aload_0
+        80: getstatic     #78                 // Field org/powernukkitx/level/Sound.BOTTLE_EMPTY:Lorg/powernukkitx/level/Sound;
+        83: invokevirtual #84                 // Method org/powernukkitx/level/Level.addSound:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/Sound;)V
+        86: aload_0
+        87: invokevirtual #74                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+        90: aload_0
+        91: ldc           #92                 // String minecraft:mud
+        93: invokestatic  #94                 // Method get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+        96: invokevirtual #97                 // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+        99: pop
+       100: iconst_1
+       101: ireturn
+       102: aload_1
+       103: invokevirtual #101                // Method org/powernukkitx/item/Item.isHoe:()Z
+       106: ifeq          157
+       109: aload_0
+       110: invokevirtual #104                // Method up:()Lorg/powernukkitx/block/Block;
+       113: invokevirtual #108                // Method org/powernukkitx/block/Block.isAir:()Z
+       116: ifeq          211
+       119: aload_1
+       120: aload_0
+       121: invokevirtual #44                 // Method org/powernukkitx/item/Item.useOn:(Lorg/powernukkitx/block/Block;)Z
+       124: pop
+       125: aload_0
+       126: invokevirtual #74                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       129: aload_0
+       130: ldc           #113                // String minecraft:farmland
+       132: invokestatic  #94                 // Method get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       135: iconst_1
+       136: invokevirtual #115                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;Z)Z
+       139: pop
+       140: aload_2
+       141: ifnull        155
+       144: aload_2
+       145: invokevirtual #118                // Method org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;
+       148: aload_2
+       149: getstatic     #119                // Field org/powernukkitx/level/Sound.USE_GRASS:Lorg/powernukkitx/level/Sound;
+       152: invokevirtual #84                 // Method org/powernukkitx/level/Level.addSound:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/Sound;)V
+       155: iconst_1
+       156: ireturn
+       157: aload_1
+       158: invokevirtual #122                // Method org/powernukkitx/item/Item.isShovel:()Z
+       161: ifeq          211
+       164: aload_0
+       165: invokevirtual #104                // Method up:()Lorg/powernukkitx/block/Block;
+       168: invokevirtual #108                // Method org/powernukkitx/block/Block.isAir:()Z
+       171: ifeq          211
+       174: aload_1
+       175: aload_0
+       176: invokevirtual #44                 // Method org/powernukkitx/item/Item.useOn:(Lorg/powernukkitx/block/Block;)Z
+       179: pop
+       180: aload_0
+       181: invokevirtual #74                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       184: aload_0
+       185: ldc           #125                // String minecraft:grass_path
+       187: invokestatic  #94                 // Method get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       190: invokevirtual #97                 // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+       193: pop
+       194: aload_2
+       195: ifnull        209
+       198: aload_2
+       199: invokevirtual #118                // Method org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;
+       202: aload_2
+       203: getstatic     #119                // Field org/powernukkitx/level/Sound.USE_GRASS:Lorg/powernukkitx/level/Sound;
+       206: invokevirtual #84                 // Method org/powernukkitx/level/Level.addSound:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/Sound;)V
+       209: iconst_1
+       210: ireturn
+       211: iconst_0
+       212: ireturn
+
+  public org.powernukkitx.item.Item[] getDrops(org.powernukkitx.item.Item);
+    Code:
+         0: iconst_1
+         1: anewarray     #27                 // class org/powernukkitx/item/Item
+         4: dup
+         5: iconst_0
+         6: aload_0
+         7: invokevirtual #127                // Method toItem:()Lorg/powernukkitx/item/Item;
+        10: aastore
+        11: areturn
+
+  public org.powernukkitx.item.Item toItem();
+    Code:
+         0: new           #131                // class org/powernukkitx/item/ItemBlock
+         3: dup
+         4: aload_0
+         5: invokespecial #133                // Method org/powernukkitx/item/ItemBlock."<init>":(Lorg/powernukkitx/block/Block;)V
+         8: areturn
+
+  static {};
+    Code:
+         0: new           #8                  // class org/powernukkitx/block/BlockProperties
+         3: dup
+         4: ldc           #136                // String minecraft:dirt
+         6: iconst_0
+         7: anewarray     #138                // class org/powernukkitx/block/property/type/BlockPropertyType
+        10: invokespecial #140                // Method org/powernukkitx/block/BlockProperties."<init>":(Ljava/lang/String;[Lorg/powernukkitx/block/property/type/BlockPropertyType;)V
+        13: putstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+        16: getstatic     #143                // Field SOLID:Lorg/powernukkitx/block/definition/BlockDefinition;
+        19: invokevirtual #146                // Method org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        22: ldc           #152                // float 0.5f
+        24: invokevirtual #153                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.hardness:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        27: ldc           #152                // float 0.5f
+        29: invokevirtual #159                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.resistance:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        32: iconst_2
+        33: invokevirtual #164                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.toolType:(I)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        36: iconst_1
+        37: invokevirtual #168                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeActivated:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        40: invokevirtual #172                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;
+        43: putstatic     #17                 // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        46: return
+}
+P121_SENSOR_CLASS org.powernukkitx.block.BlockGrassBlock
+a444aa7336819a1e969900660f52249bd009ca6171ca3c471a954263338aef5b  /tmp/native.class
+Compiled from "BlockGrassBlock.java"
+public class org.powernukkitx.block.BlockGrassBlock extends org.powernukkitx.block.BlockDirt {
+  public static final org.powernukkitx.block.BlockProperties PROPERTIES;
+
+  public static final org.powernukkitx.block.definition.BlockDefinition DEFINITION;
+
+  public org.powernukkitx.block.BlockProperties getProperties();
+    Code:
+         0: getstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+         3: areturn
+
+  public org.powernukkitx.block.BlockGrassBlock(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #7                  // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #11                 // Method org/powernukkitx/block/BlockDirt."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public org.powernukkitx.block.BlockGrassBlock(org.powernukkitx.block.BlockState, org.powernukkitx.block.definition.BlockDefinition);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #11                 // Method org/powernukkitx/block/BlockDirt."<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         6: return
+
+  public java.lang.String getName();
+    Code:
+         0: ldc           #17                 // String Grass Block
+         2: areturn
+
+  public java.lang.String[] getAliases();
+    Code:
+         0: iconst_1
+         1: anewarray     #19                 // class java/lang/String
+         4: dup
+         5: iconst_0
+         6: ldc           #21                 // String minecraft:grass
+         8: aastore
+         9: areturn
+
+  public boolean onActivate(org.powernukkitx.item.Item, org.powernukkitx.Player, org.powernukkitx.math.BlockFace, float, float, float);
+    Code:
+         0: aload_1
+         1: invokevirtual #23                 // Method org/powernukkitx/item/Item.isFertilizer:()Z
+         4: ifeq          86
+         7: aload_0
+         8: invokevirtual #29                 // Method up:()Lorg/powernukkitx/block/Block;
+        11: invokevirtual #33                 // Method org/powernukkitx/block/Block.isAir:()Z
+        14: ifeq          194
+        17: aload_2
+        18: ifnull        38
+        21: aload_2
+        22: invokevirtual #38                 // Method org/powernukkitx/Player.isCreative:()Z
+        25: ifne          38
+        28: aload_1
+        29: dup
+        30: getfield      #43                 // Field org/powernukkitx/item/Item.count:I
+        33: iconst_1
+        34: isub
+        35: putfield      #43                 // Field org/powernukkitx/item/Item.count:I
+        38: aload_0
+        39: getfield      #47                 // Field level:Lorg/powernukkitx/level/Level;
+        42: new           #51                 // class org/powernukkitx/level/particle/BoneMealParticle
+        45: dup
+        46: aload_0
+        47: invokespecial #53                 // Method org/powernukkitx/level/particle/BoneMealParticle."<init>":(Lorg/powernukkitx/math/Vector3;)V
+        50: invokevirtual #56                 // Method org/powernukkitx/level/Level.addParticle:(Lorg/powernukkitx/level/particle/Particle;)V
+        53: new           #62                 // class org/powernukkitx/level/generator/object/BlockManager
+        56: dup
+        57: aload_0
+        58: getfield      #47                 // Field level:Lorg/powernukkitx/level/Level;
+        61: invokespecial #64                 // Method org/powernukkitx/level/generator/object/BlockManager."<init>":(Lorg/powernukkitx/level/Level;)V
+        64: astore        7
+        66: aload         7
+        68: aload_0
+        69: new           #67                 // class org/powernukkitx/utils/random/NukkitRandom
+        72: dup
+        73: invokespecial #69                 // Method org/powernukkitx/utils/random/NukkitRandom."<init>":()V
+        76: invokestatic  #72                 // Method org/powernukkitx/level/generator/object/legacytree/LegacyTallGrass.growGrass:(Lorg/powernukkitx/level/generator/object/BlockManager;Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/utils/random/RandomSourceProvider;)V
+        79: aload         7
+        81: invokevirtual #78                 // Method org/powernukkitx/level/generator/object/BlockManager.applyBlockUpdate:()V
+        84: iconst_1
+        85: ireturn
+        86: aload_1
+        87: invokevirtual #81                 // Method org/powernukkitx/item/Item.isHoe:()Z
+        90: ifeq          140
+        93: aload_0
+        94: invokevirtual #29                 // Method up:()Lorg/powernukkitx/block/Block;
+        97: invokevirtual #33                 // Method org/powernukkitx/block/Block.isAir:()Z
+       100: ifeq          194
+       103: aload_1
+       104: aload_0
+       105: invokevirtual #84                 // Method org/powernukkitx/item/Item.useOn:(Lorg/powernukkitx/block/Block;)Z
+       108: pop
+       109: aload_0
+       110: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       113: aload_0
+       114: ldc           #94                 // String minecraft:farmland
+       116: invokestatic  #96                 // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       119: invokevirtual #100                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+       122: pop
+       123: aload_2
+       124: ifnull        138
+       127: aload_2
+       128: invokevirtual #104                // Method org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;
+       131: aload_2
+       132: getstatic     #105                // Field org/powernukkitx/level/Sound.USE_GRASS:Lorg/powernukkitx/level/Sound;
+       135: invokevirtual #111                // Method org/powernukkitx/level/Level.addSound:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/Sound;)V
+       138: iconst_1
+       139: ireturn
+       140: aload_1
+       141: invokevirtual #115                // Method org/powernukkitx/item/Item.isShovel:()Z
+       144: ifeq          194
+       147: aload_0
+       148: invokevirtual #29                 // Method up:()Lorg/powernukkitx/block/Block;
+       151: invokevirtual #33                 // Method org/powernukkitx/block/Block.isAir:()Z
+       154: ifeq          194
+       157: aload_1
+       158: aload_0
+       159: invokevirtual #84                 // Method org/powernukkitx/item/Item.useOn:(Lorg/powernukkitx/block/Block;)Z
+       162: pop
+       163: aload_0
+       164: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       167: aload_0
+       168: ldc           #118                // String minecraft:grass_path
+       170: invokestatic  #96                 // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       173: invokevirtual #100                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+       176: pop
+       177: aload_2
+       178: ifnull        192
+       181: aload_2
+       182: invokevirtual #104                // Method org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;
+       185: aload_2
+       186: getstatic     #105                // Field org/powernukkitx/level/Sound.USE_GRASS:Lorg/powernukkitx/level/Sound;
+       189: invokevirtual #111                // Method org/powernukkitx/level/Level.addSound:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/level/Sound;)V
+       192: iconst_1
+       193: ireturn
+       194: iconst_0
+       195: ireturn
+
+  public int onUpdate(int);
+    Code:
+         0: iload_1
+         1: iconst_2
+         2: if_icmpne     268
+         5: aload_0
+         6: invokevirtual #29                 // Method up:()Lorg/powernukkitx/block/Block;
+         9: invokevirtual #120                // Method org/powernukkitx/block/Block.getLightFilter:()I
+        12: iconst_1
+        13: if_icmple     62
+        16: new           #124                // class org/powernukkitx/event/block/BlockFadeEvent
+        19: dup
+        20: aload_0
+        21: ldc           #126                // String minecraft:dirt
+        23: invokestatic  #96                 // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+        26: invokespecial #128                // Method org/powernukkitx/event/block/BlockFadeEvent."<init>":(Lorg/powernukkitx/block/Block;Lorg/powernukkitx/block/Block;)V
+        29: astore_2
+        30: invokestatic  #131                // Method org/powernukkitx/Server.getInstance:()Lorg/powernukkitx/Server;
+        33: invokevirtual #137                // Method org/powernukkitx/Server.getPluginManager:()Lorg/powernukkitx/plugin/PluginManager;
+        36: aload_2
+        37: invokevirtual #141                // Method org/powernukkitx/plugin/PluginManager.callEvent:(Lorg/powernukkitx/event/Event;)V
+        40: aload_2
+        41: invokevirtual #147                // Method org/powernukkitx/event/block/BlockFadeEvent.isCancelled:()Z
+        44: ifne          62
+        47: aload_0
+        48: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+        51: aload_0
+        52: aload_2
+        53: invokevirtual #150                // Method org/powernukkitx/event/block/BlockFadeEvent.getNewState:()Lorg/powernukkitx/block/Block;
+        56: invokevirtual #100                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+        59: pop
+        60: iload_1
+        61: ireturn
+        62: aload_0
+        63: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+        66: aload_0
+        67: dconst_0
+        68: dconst_1
+        69: dconst_0
+        70: invokevirtual #153                // Method add:(DDD)Lorg/powernukkitx/level/Position;
+        73: invokevirtual #157                // Method org/powernukkitx/level/Level.getFullLight:(Lorg/powernukkitx/math/Vector3;)I
+        76: bipush        9
+        78: if_icmplt     266
+        81: invokestatic  #163                // Method java/util/concurrent/ThreadLocalRandom.current:()Ljava/util/concurrent/ThreadLocalRandom;
+        84: astore_2
+        85: aload_2
+        86: aload_0
+        87: getfield      #169                // Field x:D
+        90: d2i
+        91: iconst_1
+        92: isub
+        93: aload_0
+        94: getfield      #169                // Field x:D
+        97: d2i
+        98: iconst_1
+        99: iadd
+       100: iconst_1
+       101: iadd
+       102: invokevirtual #173                // Method java/util/concurrent/ThreadLocalRandom.nextInt:(II)I
+       105: istore_3
+       106: aload_2
+       107: aload_0
+       108: getfield      #177                // Field y:D
+       111: d2i
+       112: iconst_3
+       113: isub
+       114: aload_0
+       115: getfield      #177                // Field y:D
+       118: d2i
+       119: iconst_1
+       120: iadd
+       121: iconst_1
+       122: iadd
+       123: invokevirtual #173                // Method java/util/concurrent/ThreadLocalRandom.nextInt:(II)I
+       126: istore        4
+       128: aload_2
+       129: aload_0
+       130: getfield      #180                // Field z:D
+       133: d2i
+       134: iconst_1
+       135: isub
+       136: aload_0
+       137: getfield      #180                // Field z:D
+       140: d2i
+       141: iconst_1
+       142: iadd
+       143: iconst_1
+       144: iadd
+       145: invokevirtual #173                // Method java/util/concurrent/ThreadLocalRandom.nextInt:(II)I
+       148: istore        5
+       150: aload_0
+       151: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       154: new           #183                // class org/powernukkitx/math/Vector3
+       157: dup
+       158: iload_3
+       159: i2d
+       160: iload         4
+       162: i2d
+       163: iload         5
+       165: i2d
+       166: invokespecial #185                // Method org/powernukkitx/math/Vector3."<init>":(DDD)V
+       169: invokevirtual #188                // Method org/powernukkitx/level/Level.getBlock:(Lorg/powernukkitx/math/Vector3;)Lorg/powernukkitx/block/Block;
+       172: astore        6
+       174: aload         6
+       176: invokevirtual #192                // Method org/powernukkitx/block/Block.getId:()Ljava/lang/String;
+       179: ldc           #126                // String minecraft:dirt
+       181: invokevirtual #196                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       184: ifeq          266
+       187: aload_0
+       188: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       191: aload         6
+       193: invokevirtual #200                // Method org/powernukkitx/block/Block.up:()Lorg/powernukkitx/block/Block;
+       196: invokevirtual #157                // Method org/powernukkitx/level/Level.getFullLight:(Lorg/powernukkitx/math/Vector3;)I
+       199: iconst_4
+       200: if_icmplt     266
+       203: aload         6
+       205: invokevirtual #200                // Method org/powernukkitx/block/Block.up:()Lorg/powernukkitx/block/Block;
+       208: invokevirtual #120                // Method org/powernukkitx/block/Block.getLightFilter:()I
+       211: iconst_2
+       212: if_icmpge     266
+       215: new           #201                // class org/powernukkitx/event/block/BlockSpreadEvent
+       218: dup
+       219: aload         6
+       221: aload_0
+       222: ldc           #203                // String minecraft:grass_block
+       224: invokestatic  #96                 // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+       227: invokespecial #205                // Method org/powernukkitx/event/block/BlockSpreadEvent."<init>":(Lorg/powernukkitx/block/Block;Lorg/powernukkitx/block/Block;Lorg/powernukkitx/block/Block;)V
+       230: astore        7
+       232: invokestatic  #131                // Method org/powernukkitx/Server.getInstance:()Lorg/powernukkitx/Server;
+       235: invokevirtual #137                // Method org/powernukkitx/Server.getPluginManager:()Lorg/powernukkitx/plugin/PluginManager;
+       238: aload         7
+       240: invokevirtual #141                // Method org/powernukkitx/plugin/PluginManager.callEvent:(Lorg/powernukkitx/event/Event;)V
+       243: aload         7
+       245: invokevirtual #208                // Method org/powernukkitx/event/block/BlockSpreadEvent.isCancelled:()Z
+       248: ifne          266
+       251: aload_0
+       252: invokevirtual #88                 // Method getLevel:()Lorg/powernukkitx/level/Level;
+       255: aload         6
+       257: aload         7
+       259: invokevirtual #209                // Method org/powernukkitx/event/block/BlockSpreadEvent.getNewState:()Lorg/powernukkitx/block/Block;
+       262: invokevirtual #100                // Method org/powernukkitx/level/Level.setBlock:(Lorg/powernukkitx/math/Vector3;Lorg/powernukkitx/block/Block;)Z
+       265: pop
+       266: iload_1
+       267: ireturn
+       268: iconst_0
+       269: ireturn
+
+  public org.powernukkitx.item.Item[] getDrops(org.powernukkitx.item.Item);
+    Code:
+         0: iconst_1
+         1: anewarray     #24                 // class org/powernukkitx/item/Item
+         4: dup
+         5: iconst_0
+         6: ldc           #126                // String minecraft:dirt
+         8: invokestatic  #96                 // Method org/powernukkitx/block/Block.get:(Ljava/lang/String;)Lorg/powernukkitx/block/Block;
+        11: invokevirtual #210                // Method org/powernukkitx/block/Block.toItem:()Lorg/powernukkitx/item/Item;
+        14: aastore
+        15: areturn
+
+  public org.powernukkitx.utils.BlockColor getColor();
+    Code:
+         0: getstatic     #214                // Field org/powernukkitx/utils/BlockColor.FOLIAGE_BLOCK_COLOR:Lorg/powernukkitx/utils/BlockColor;
+         3: invokevirtual #220                // Method org/powernukkitx/utils/BlockColor.clone:()Lorg/powernukkitx/utils/BlockColor;
+         6: astore_1
+         7: aload_0
+         8: getfield      #47                 // Field level:Lorg/powernukkitx/level/Level;
+        11: aload_0
+        12: invokevirtual #224                // Method getFloorX:()I
+        15: aload_0
+        16: invokevirtual #227                // Method getFloorY:()I
+        19: aload_0
+        20: invokevirtual #230                // Method getFloorZ:()I
+        23: invokevirtual #233                // Method org/powernukkitx/level/Level.getBiomeId:(III)I
+        26: istore_2
+        27: aload_1
+        28: iload_2
+        29: iload_2
+        30: lookupswitch  { // 2
+                       6: 56
+                     191: 62
+                 default: 68
+            }
+        56: getstatic     #237                // Field org/powernukkitx/utils/BlockColor$Tint.SWAMP_GRASS:Lorg/powernukkitx/utils/BlockColor$Tint;
+        59: goto          71
+        62: getstatic     #243                // Field org/powernukkitx/utils/BlockColor$Tint.MANGROVE_SWAMP_FOLIAGE:Lorg/powernukkitx/utils/BlockColor$Tint;
+        65: goto          71
+        68: getstatic     #246                // Field org/powernukkitx/utils/BlockColor$Tint.GRASS:Lorg/powernukkitx/utils/BlockColor$Tint;
+        71: invokevirtual #249                // Method org/powernukkitx/utils/BlockColor.applyTint:(ILorg/powernukkitx/utils/BlockColor$Tint;)V
+        74: aload_1
+        75: areturn
+
+  static {};
+    Code:
+         0: new           #253                // class org/powernukkitx/block/BlockProperties
+         3: dup
+         4: ldc           #203                // String minecraft:grass_block
+         6: iconst_0
+         7: anewarray     #255                // class org/powernukkitx/block/property/type/BlockPropertyType
+        10: invokespecial #257                // Method org/powernukkitx/block/BlockProperties."<init>":(Ljava/lang/String;[Lorg/powernukkitx/block/property/type/BlockPropertyType;)V
+        13: putstatic     #1                  // Field PROPERTIES:Lorg/powernukkitx/block/BlockProperties;
+        16: getstatic     #260                // Field org/powernukkitx/block/BlockDirt.DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        19: invokevirtual #261                // Method org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        22: ldc_w         #267                // float 0.6f
+        25: invokevirtual #268                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.resistance:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        28: iconst_1
+        29: invokevirtual #274                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canSilkTouch:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        32: iconst_1
+        33: invokevirtual #278                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.isFertilizable:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;
+        36: invokevirtual #281                // Method org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;
+        39: putstatic     #7                  // Field DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        42: return
+}
+P121_SENSOR_CLASS org.powernukkitx.block.BlockState
+8d0c712150243b8cbf869fa51418fab35902494ed87e0a090f2de049c86a02ad  /tmp/native.class
+Compiled from "BlockState.java"
+public interface org.powernukkitx.block.BlockState {
+  public static org.powernukkitx.block.BlockState makeUnknownBlockState(int, org.cloudburstmc.nbt.NbtMap);
+    Code:
+         0: iload_0
+         1: aload_1
+         2: invokestatic  #1                  // Method org/powernukkitx/block/BlockStateImpl.makeUnknownBlockState:(ILorg/cloudburstmc/nbt/NbtMap;)Lorg/powernukkitx/block/BlockStateImpl;
+         5: areturn
+
+  public static short computeSpecialValue(org.powernukkitx.block.property.type.BlockPropertyType$BlockPropertyValue<?, ?, ?>[]);
+    Code:
+         0: iconst_0
+         1: istore_1
+         2: aload_0
+         3: astore_2
+         4: aload_2
+         5: arraylength
+         6: istore_3
+         7: iconst_0
+         8: istore        4
+        10: iload         4
+        12: iload_3
+        13: if_icmpge     42
+        16: aload_2
+        17: iload         4
+        19: aaload
+        20: astore        5
+        22: iload_1
+        23: aload         5
+        25: invokevirtual #7                  // Method org/powernukkitx/block/property/type/BlockPropertyType$BlockPropertyValue.getPropertyType:()Lorg/powernukkitx/block/property/type/BlockPropertyType;
+        28: invokeinterface #13,  1           // InterfaceMethod org/powernukkitx/block/property/type/BlockPropertyType.getBitSize:()B
+        33: iadd
+        34: i2b
+        35: istore_1
+        36: iinc          4, 1
+        39: goto          10
+        42: iload_1
+        43: aload_0
+        44: invokestatic  #19                 // InterfaceMethod computeSpecialValue:(B[Lorg/powernukkitx/block/property/type/BlockPropertyType$BlockPropertyValue;)S
+        47: ireturn
+
+  public static short computeSpecialValue(byte, org.powernukkitx.block.property.type.BlockPropertyType$BlockPropertyValue<?, ?, ?>[]);
+    Code:
+         0: iconst_0
+         1: istore_2
+         2: aload_1
+         3: astore_3
+         4: aload_3
+         5: arraylength
+         6: istore        4
+         8: iconst_0
+         9: istore        5
+        11: iload         5
+        13: iload         4
+        15: if_icmpge     68
+        18: aload_3
+        19: iload         5
+        21: aaload
+        22: astore        6
+        24: iload_2
+        25: aload         6
+        27: invokevirtual #25                 // Method org/powernukkitx/block/property/type/BlockPropertyType$BlockPropertyValue.getIndex:()I
+        30: i2s
+        31: iload_0
+        32: aload         6
+        34: invokevirtual #7                  // Method org/powernukkitx/block/property/type/BlockPropertyType$BlockPropertyValue.getPropertyType:()Lorg/powernukkitx/block/property/type/BlockPropertyType;
+        37: invokeinterface #13,  1           // InterfaceMethod org/powernukkitx/block/property/type/BlockPropertyType.getBitSize:()B
+        42: isub
+        43: ishl
+        44: i2s
+        45: ior
+        46: i2s
+        47: istore_2
+        48: iload_0
+        49: aload         6
+        51: invokevirtual #7                  // Method org/powernukkitx/block/property/type/BlockPropertyType$BlockPropertyValue.getPropertyType:()Lorg/powernukkitx/block/property/type/BlockPropertyType;
+        54: invokeinterface #13,  1           // InterfaceMethod org/powernukkitx/block/property/type/BlockPropertyType.getBitSize:()B
+        59: isub
+        60: i2b
+        61: istore_0
+        62: iinc          5, 1
+        65: goto          11
+        68: iload_2
+        69: ireturn
+
+  public abstract java.lang.String getIdentifier();
+
+  public abstract int blockStateHash();
+
+  public abstract short specialValue();
+
+  public abstract long unsignedBlockStateHash();
+
+  public abstract java.util.List<org.powernukkitx.block.property.type.BlockPropertyType$BlockPropertyValue<?, ?, ?>> getBlockPropertyValues();
+
+  public abstract org.cloudburstmc.nbt.NbtMap getBlockStateTag();
+
+  public abstract <DATATYPE, PROPERTY extends org.powernukkitx.block.property.type.BlockPropertyType<DATATYPE>> DATATYPE getPropertyValue(PROPERTY);
+
+  public abstract <DATATYPE, PROPERTY extends org.powernukkitx.block.property.type.BlockPropertyType<DATATYPE>> org.powernukkitx.block.BlockState setPropertyValue(org.powernukkitx.block.BlockProperties, PROPERTY, DATATYPE);
+
+  public abstract org.powernukkitx.block.BlockState setPropertyValue(org.powernukkitx.block.BlockProperties, org.powernukkitx.block.property.type.BlockPropertyType$BlockPropertyValue<?, ?, ?>);
+
+  public abstract org.powernukkitx.block.BlockState setPropertyValues(org.powernukkitx.block.BlockProperties, org.powernukkitx.block.property.type.BlockPropertyType$BlockPropertyValue<?, ?, ?>...);
+
+  public default boolean isDefaultState();
+    Code:
+         0: getstatic     #29                 // Field org/powernukkitx/registry/Registries.BLOCK:Lorg/powernukkitx/registry/BlockRegistry;
+         3: aload_0
+         4: invokeinterface #35,  1           // InterfaceMethod getIdentifier:()Ljava/lang/String;
+         9: invokevirtual #39                 // Method org/powernukkitx/registry/BlockRegistry.getBlockProperties:(Ljava/lang/String;)Lorg/powernukkitx/block/BlockProperties;
+        12: invokevirtual #45                 // Method org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;
+        15: aload_0
+        16: if_acmpne     23
+        19: iconst_1
+        20: goto          24
+        23: iconst_0
+        24: ireturn
+
+  public default org.powernukkitx.block.Block toBlock();
+    Code:
+         0: aload_0
+         1: invokestatic  #51                 // Method org/powernukkitx/block/Block.get:(Lorg/powernukkitx/block/BlockState;)Lorg/powernukkitx/block/Block;
+         4: areturn
+
+  public default org.powernukkitx.block.Block toBlock(org.powernukkitx.level.Position);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #57                 // Method org/powernukkitx/block/Block.get:(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/level/Position;)Lorg/powernukkitx/block/Block;
+         5: areturn
+
+  public default org.powernukkitx.item.Item toItem();
+    Code:
+         0: aload_0
+         1: invokeinterface #60,  1           // InterfaceMethod toBlock:()Lorg/powernukkitx/block/Block;
+         6: invokevirtual #64                 // Method org/powernukkitx/block/Block.toItem:()Lorg/powernukkitx/item/Item;
+         9: areturn
+}
+P121_SENSOR_CLASS org.powernukkitx.block.Block
+d194d17feef4808366ef709034c7f0a62121bd86191b3f0c4a6e25c7dd5fedd6  /tmp/native.class
+  public org.powernukkitx.block.Block(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #1                  // Field DEFAULT_DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+         5: invokespecial #7                  // Method "<init>":(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V
+         8: return
+
+  public org.powernukkitx.block.Block(org.powernukkitx.block.BlockState, org.powernukkitx.block.definition.BlockDefinition);
+    Code:
+         0: aload_0
+         1: dconst_0
+         2: dconst_0
+         3: dconst_0
+         4: aconst_null
+         5: invokespecial #11                 // Method org/powernukkitx/level/Position."<init>":(DDDLorg/powernukkitx/level/Level;)V
+         8: aload_1
+         9: ifnull        31
+        12: aload_0
+        13: invokevirtual #16                 // Method getProperties:()Lorg/powernukkitx/block/BlockProperties;
+        16: aload_1
+        17: invokevirtual #20                 // Method org/powernukkitx/block/BlockProperties.containBlockState:(Lorg/powernukkitx/block/BlockState;)Z
+        20: ifeq          31
+        23: aload_0
+        24: aload_1
+        25: putfield      #26                 // Field blockstate:Lorg/powernukkitx/block/BlockState;
+        28: goto          42
+        31: aload_0
+        32: aload_0
+        33: invokevirtual #16                 // Method getProperties:()Lorg/powernukkitx/block/BlockProperties;
+        36: invokevirtual #30                 // Method org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;
+        39: putfield      #26                 // Field blockstate:Lorg/powernukkitx/block/BlockState;
+        42: aload_2
+        43: ifnull        54
+        46: aload_0
+        47: aload_2
+        48: putfield      #34                 // Field definition:Lorg/powernukkitx/block/definition/BlockDefinition;
+        51: goto          61
+        54: aload_0
+        55: getstatic     #1                  // Field DEFAULT_DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;
+        58: putfield      #34                 // Field definition:Lorg/powernukkitx/block/definition/BlockDefinition;
+        61: aload_0
+        62: instanceof    #37                 // class org/powernukkitx/block/customblock/CustomBlock
+        65: ifeq          100
+        68: aload_0
+        69: getfield      #34                 // Field definition:Lorg/powernukkitx/block/definition/BlockDefinition;
+        72: instanceof    #39                 // class org/powernukkitx/block/customblock/CustomBlockDefinition
+        75: ifne          100
+        78: aload_0
+        79: getfield      #26                 // Field blockstate:Lorg/powernukkitx/block/BlockState;
+        82: invokeinterface #41,  1           // InterfaceMethod org/powernukkitx/block/BlockState.getIdentifier:()Ljava/lang/String;
+        87: invokestatic  #47                 // Method org/powernukkitx/registry/BlockRegistry.getCustomBlockDefinitionByIdStatic:(Ljava/lang/String;)Lorg/powernukkitx/block/customblock/CustomBlockDefinition;
+        90: astore_3
+        91: aload_3
+P121_SENSOR_CLASS org.powernukkitx.registry.BlockRegistry
+78ba89cabbf825662b079e6ea71c1b4da58f817674c1099696f97555a2f8db7f  /tmp/native.class
+  private static me.sunlan.fastreflection.FastConstructor<? extends org.powernukkitx.block.Block> constructorFor(org.powernukkitx.block.BlockState);
+    Code:
+         0: getstatic     #5733               // Field CACHE_CONSTRUCTORS_BY_HASH:Lit/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap;
+         3: aload_0
+         4: invokeinterface #5772,  1         // InterfaceMethod org/powernukkitx/block/BlockState.blockStateHash:()I
+         9: invokevirtual #5775               // Method it/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap.get:(I)Ljava/lang/Object;
+        12: checkcast     #36                 // class me/sunlan/fastreflection/FastConstructor
+        15: astore_1
+        16: aload_1
+        17: ifnonnull     36
+        20: getstatic     #21                 // Field CACHE_CONSTRUCTORS:Lit/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;
+        23: aload_0
+        24: invokeinterface #5778,  1         // InterfaceMethod org/powernukkitx/block/BlockState.getIdentifier:()Ljava/lang/String;
+        29: invokevirtual #35                 // Method it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        32: checkcast     #36                 // class me/sunlan/fastreflection/FastConstructor
+        35: astore_1
+        36: aload_1
+        37: areturn
+
+  public org.powernukkitx.block.Block get(org.powernukkitx.block.BlockState);
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_1
+         7: invokestatic  #5779               // Method constructorFor:(Lorg/powernukkitx/block/BlockState;)Lme/sunlan/fastreflection/FastConstructor;
+        10: astore_2
+        11: aload_2
+        12: ifnonnull     17
+        15: aconst_null
+        16: areturn
+        17: aload_2
+        18: iconst_1
+        19: anewarray     #2                  // class java/lang/Object
+        22: dup
+        23: iconst_0
+        24: aload_1
+        25: aastore
+        26: invokevirtual #5333               // Method me/sunlan/fastreflection/FastConstructor.invoke:([Ljava/lang/Object;)Ljava/lang/Object;
+        29: checkcast     #43                 // class org/powernukkitx/block/Block
+        32: areturn
+        33: astore_3
+        34: new           #5751               // class java/lang/RuntimeException
+        37: dup
+        38: aload_3
+--
+  public org.powernukkitx.block.Block get(org.powernukkitx.block.BlockState, int, int, int, int, org.powernukkitx.level.Level);
+    Code:
+         0: aload_1
+         1: invokestatic  #5779               // Method constructorFor:(Lorg/powernukkitx/block/BlockState;)Lme/sunlan/fastreflection/FastConstructor;
+         4: astore        7
+         6: aload         7
+         8: ifnonnull     13
+        11: aconst_null
+        12: areturn
+        13: aload         7
+        15: iconst_1
+        16: anewarray     #2                  // class java/lang/Object
+        19: dup
+        20: iconst_0
+        21: aload_1
+        22: aastore
+        23: invokevirtual #5333               // Method me/sunlan/fastreflection/FastConstructor.invoke:([Ljava/lang/Object;)Ljava/lang/Object;
+        26: checkcast     #43                 // class org/powernukkitx/block/Block
+        29: astore        8
+        31: aload         8
+        33: iload_2
+        34: i2d
+        35: putfield      #5754               // Field org/powernukkitx/block/Block.x:D
+        38: aload         8
+        40: iload_3
+        41: i2d
+        42: putfield      #5758               // Field org/powernukkitx/block/Block.y:D
+        45: aload         8
+        47: iload         4
+        49: i2d
+        50: putfield      #5761               // Field org/powernukkitx/block/Block.z:D
+        53: aload         8
+        55: aload         6
+        57: putfield      #5764               // Field org/powernukkitx/block/Block.level:Lorg/powernukkitx/level/Level;
+        60: aload         8
+        62: iload         5
+        64: putfield      #5768               // Field org/powernukkitx/block/Block.layer:I
+        67: aload         8
+        69: areturn
+        70: astore        8
+        72: new           #5751               // class java/lang/RuntimeException
+        75: dup
+        76: aload         8
+        78: invokespecial #5753               // Method java/lang/RuntimeException."<init>":(Ljava/lang/Throwable;)V
+        81: athrow
+      Exception table:
+P121_SENSOR_CLASS org.powernukkitx.entity.ai.sensor.BlockSensor
+a6c7e3ae84d5efcb4fd95e5d4f2305f1c9c608e11d0badf40e34e57cc9e02d8d  /tmp/native.class
+Compiled from "BlockSensor.java"
+public class org.powernukkitx.entity.ai.sensor.BlockSensor implements org.powernukkitx.entity.ai.sensor.ISensor {
+  private static final int OFFSET_BIAS;
+
+  private static final int MAX_SEARCH_RADIUS;
+
+  private static final java.util.Map<java.lang.Long, int[]> SEARCH_OFFSETS;
+
+  protected int range;
+
+  protected int lookY;
+
+  protected int period;
+
+  protected java.lang.Class<? extends org.powernukkitx.block.Block> blockClass;
+
+  protected org.powernukkitx.entity.ai.memory.MemoryType<org.powernukkitx.block.Block> memory;
+
+  protected org.powernukkitx.level.entity.condition.Condition condition;
+
+  private final int[] searchOffsets;
+
+  public org.powernukkitx.entity.ai.sensor.BlockSensor(java.lang.Class<? extends org.powernukkitx.block.Block>, org.powernukkitx.entity.ai.memory.MemoryType<org.powernukkitx.block.Block>, int, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: iload         4
+         6: iconst_1
+         7: invokespecial #1                  // Method "<init>":(Ljava/lang/Class;Lorg/powernukkitx/entity/ai/memory/MemoryType;III)V
+        10: return
+
+  public org.powernukkitx.entity.ai.sensor.BlockSensor(java.lang.Class<? extends org.powernukkitx.block.Block>, org.powernukkitx.entity.ai.memory.MemoryType<org.powernukkitx.block.Block>, int, int, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: iload         4
+         6: iload         5
+         8: new           #7                  // class org/powernukkitx/level/entity/condition/ConditionTrue
+        11: dup
+        12: invokespecial #9                  // Method org/powernukkitx/level/entity/condition/ConditionTrue."<init>":()V
+        15: invokespecial #12                 // Method "<init>":(Ljava/lang/Class;Lorg/powernukkitx/entity/ai/memory/MemoryType;IIILorg/powernukkitx/level/entity/condition/Condition;)V
+        18: return
+
+  public org.powernukkitx.entity.ai.sensor.BlockSensor(java.lang.Class<? extends org.powernukkitx.block.Block>, org.powernukkitx.entity.ai.memory.MemoryType<org.powernukkitx.block.Block>, int, int, int, org.powernukkitx.level.entity.condition.Condition);
+    Code:
+         0: aload_0
+         1: invokespecial #15                 // Method java/lang/Object."<init>":()V
+         4: iload_3
+         5: iflt          26
+         8: iload_3
+         9: bipush        64
+        11: if_icmpgt     26
+        14: iload         4
+        16: iflt          26
+        19: iload         4
+        21: bipush        64
+        23: if_icmple     36
+        26: new           #18                 // class java/lang/IllegalArgumentException
+        29: dup
+        30: ldc           #20                 // String range and lookY of a block sensor must be between 0 and 64
+        32: invokespecial #22                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        35: athrow
+        36: aload_0
+        37: aload_1
+        38: putfield      #25                 // Field blockClass:Ljava/lang/Class;
+        41: aload_0
+        42: aload_2
+        43: putfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+        46: aload_0
+        47: iload_3
+        48: putfield      #33                 // Field range:I
+        51: aload_0
+        52: iload         4
+        54: putfield      #37                 // Field lookY:I
+        57: aload_0
+        58: iload         5
+        60: putfield      #40                 // Field period:I
+        63: aload_0
+        64: aload         6
+        66: putfield      #43                 // Field condition:Lorg/powernukkitx/level/entity/condition/Condition;
+        69: aload_0
+        70: getstatic     #47                 // Field SEARCH_OFFSETS:Ljava/util/Map;
+        73: iload_3
+        74: i2l
+        75: bipush        32
+        77: lshl
+        78: iload         4
+        80: i2l
+        81: ldc2_w        #51                 // long 4294967295l
+        84: land
+        85: lor
+        86: invokestatic  #53                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+        89: iload_3
+        90: iload         4
+        92: invokedynamic #59,  0             // InvokeDynamic #0:apply:(II)Ljava/util/function/Function;
+        97: invokeinterface #63,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+       102: checkcast     #69                 // class "[I"
+       105: putfield      #71                 // Field searchOffsets:[I
+       108: return
+
+  public void sense(org.powernukkitx.entity.EntityIntelligent);
+    Code:
+         0: aconst_null
+         1: astore_2
+         2: aload_1
+         3: invokevirtual #74                 // Method org/powernukkitx/entity/EntityIntelligent.getLevel:()Lorg/powernukkitx/level/Level;
+         6: astore_3
+         7: aload_1
+         8: invokevirtual #80                 // Method org/powernukkitx/entity/EntityIntelligent.getFloorX:()I
+        11: istore        4
+        13: aload_1
+        14: invokevirtual #84                 // Method org/powernukkitx/entity/EntityIntelligent.getFloorY:()I
+        17: istore        5
+        19: aload_1
+        20: invokevirtual #87                 // Method org/powernukkitx/entity/EntityIntelligent.getFloorZ:()I
+        23: istore        6
+        25: aload_0
+        26: getfield      #71                 // Field searchOffsets:[I
+        29: astore        7
+        31: aload         7
+        33: arraylength
+        34: istore        8
+        36: iconst_0
+        37: istore        9
+        39: iload         9
+        41: iload         8
+        43: if_icmpge     122
+        46: aload         7
+        48: iload         9
+        50: iaload
+        51: istore        10
+        53: aload_3
+        54: iload         4
+        56: iload         10
+        58: invokestatic  #90                 // Method unpackX:(I)I
+        61: iadd
+        62: iload         5
+        64: iload         10
+        66: invokestatic  #94                 // Method unpackY:(I)I
+        69: iadd
+        70: iload         6
+        72: iload         10
+        74: invokestatic  #97                 // Method unpackZ:(I)I
+        77: iadd
+        78: invokevirtual #100                // Method org/powernukkitx/level/Level.getBlock:(III)Lorg/powernukkitx/block/Block;
+        81: astore        11
+        83: aload_0
+        84: getfield      #25                 // Field blockClass:Ljava/lang/Class;
+        87: aload         11
+        89: invokevirtual #106                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        92: invokevirtual #110                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        95: ifeq          116
+        98: aload_0
+        99: getfield      #43                 // Field condition:Lorg/powernukkitx/level/entity/condition/Condition;
+       102: aload         11
+       104: invokevirtual #116                // Method org/powernukkitx/level/entity/condition/Condition.evaluate:(Lorg/powernukkitx/block/Block;)Z
+       107: ifeq          116
+       110: aload         11
+       112: astore_2
+       113: goto          122
+       116: iinc          9, 1
+       119: goto          39
+       122: aload_2
+       123: ifnonnull     209
+       126: aload_1
+       127: invokevirtual #122                // Method org/powernukkitx/entity/EntityIntelligent.getMemoryStorage:()Lorg/powernukkitx/entity/ai/memory/IMemoryStorage;
+       130: aload_0
+       131: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+       134: invokeinterface #126,  2          // InterfaceMethod org/powernukkitx/entity/ai/memory/IMemoryStorage.notEmpty:(Lorg/powernukkitx/entity/ai/memory/MemoryType;)Z
+       139: ifeq          223
+       142: aload_0
+       143: getfield      #25                 // Field blockClass:Ljava/lang/Class;
+       146: aload_1
+       147: invokevirtual #122                // Method org/powernukkitx/entity/EntityIntelligent.getMemoryStorage:()Lorg/powernukkitx/entity/ai/memory/IMemoryStorage;
+       150: aload_0
+       151: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+       154: invokeinterface #132,  2          // InterfaceMethod org/powernukkitx/entity/ai/memory/IMemoryStorage.get:(Lorg/powernukkitx/entity/ai/memory/MemoryType;)Ljava/lang/Object;
+       159: checkcast     #136                // class org/powernukkitx/block/Block
+       162: invokevirtual #106                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+       165: invokevirtual #110                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+       168: ifne          193
+       171: aload_1
+       172: invokevirtual #122                // Method org/powernukkitx/entity/EntityIntelligent.getMemoryStorage:()Lorg/powernukkitx/entity/ai/memory/IMemoryStorage;
+       175: aload_0
+       176: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+       179: invokeinterface #132,  2          // InterfaceMethod org/powernukkitx/entity/ai/memory/IMemoryStorage.get:(Lorg/powernukkitx/entity/ai/memory/MemoryType;)Ljava/lang/Object;
+       184: checkcast     #136                // class org/powernukkitx/block/Block
+       187: invokevirtual #138                // Method org/powernukkitx/block/Block.isAir:()Z
+       190: ifeq          223
+       193: aload_1
+       194: invokevirtual #122                // Method org/powernukkitx/entity/EntityIntelligent.getMemoryStorage:()Lorg/powernukkitx/entity/ai/memory/IMemoryStorage;
+       197: aload_0
+       198: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+       201: invokeinterface #142,  2          // InterfaceMethod org/powernukkitx/entity/ai/memory/IMemoryStorage.clear:(Lorg/powernukkitx/entity/ai/memory/MemoryType;)V
+       206: goto          223
+       209: aload_1
+       210: invokevirtual #122                // Method org/powernukkitx/entity/EntityIntelligent.getMemoryStorage:()Lorg/powernukkitx/entity/ai/memory/IMemoryStorage;
+       213: aload_0
+       214: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+       217: aload_2
+       218: invokeinterface #146,  3          // InterfaceMethod org/powernukkitx/entity/ai/memory/IMemoryStorage.put:(Lorg/powernukkitx/entity/ai/memory/MemoryType;Ljava/lang/Object;)V
+       223: return
+
+  public int getPeriod();
+    Code:
+         0: aload_0
+         1: getfield      #40                 // Field period:I
+         4: ireturn
+
+  private static int[] buildSearchOffsets(int, int);
+    Code:
+         0: iconst_2
+         1: iload_0
+         2: imul
+         3: iconst_1
+         4: iadd
+         5: iconst_2
+         6: iload_0
+         7: imul
+         8: iconst_1
+         9: iadd
+        10: imul
+        11: iconst_2
+        12: iload_1
+        13: imul
+        14: iconst_1
+        15: iadd
+        16: imul
+        17: newarray       int
+        19: astore_2
+        20: iconst_0
+        21: istore_3
+        22: iload_0
+        23: ineg
+        24: istore        4
+        26: iload         4
+        28: iload_0
+        29: if_icmpgt     85
+        32: iload_0
+        33: ineg
+        34: istore        5
+        36: iload         5
+        38: iload_0
+        39: if_icmpgt     79
+        42: iload_1
+        43: ineg
+        44: istore        6
+        46: iload         6
+        48: iload_1
+        49: if_icmpgt     73
+        52: aload_2
+        53: iload_3
+        54: iinc          3, 1
+        57: iload         4
+        59: iload         6
+        61: iload         5
+        63: invokestatic  #150                // Method pack:(III)I
+        66: iastore
+        67: iinc          6, 1
+        70: goto          46
+        73: iinc          5, 1
+        76: goto          36
+        79: iinc          4, 1
+        82: goto          26
+        85: aload_2
+        86: invokestatic  #154                // InterfaceMethod java/util/stream/IntStream.of:([I)Ljava/util/stream/IntStream;
+        89: invokeinterface #160,  1          // InterfaceMethod java/util/stream/IntStream.boxed:()Ljava/util/stream/Stream;
+        94: invokedynamic #164,  0            // InvokeDynamic #1:applyAsInt:()Ljava/util/function/ToIntFunction;
+        99: invokestatic  #168                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+       102: invokeinterface #174,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+       107: invokedynamic #180,  0            // InvokeDynamic #2:applyAsInt:()Ljava/util/function/ToIntFunction;
+       112: invokeinterface #181,  2          // InterfaceMethod java/util/stream/Stream.mapToInt:(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;
+       117: invokeinterface #185,  1          // InterfaceMethod java/util/stream/IntStream.toArray:()[I
+       122: areturn
+
+  private static int squaredLength(int);
+    Code:
+         0: iload_0
+         1: invokestatic  #90                 // Method unpackX:(I)I
+         4: istore_1
+         5: iload_0
+         6: invokestatic  #94                 // Method unpackY:(I)I
+         9: istore_2
+        10: iload_0
+        11: invokestatic  #97                 // Method unpackZ:(I)I
+        14: istore_3
+        15: iload_1
+        16: iload_1
+        17: imul
+        18: iload_2
+        19: iload_2
+        20: imul
+        21: iadd
+        22: iload_3
+        23: iload_3
+        24: imul
+        25: iadd
+        26: ireturn
+
+  private static int pack(int, int, int);
+    Code:
+         0: iload_0
+         1: sipush        512
+         4: iadd
+         5: bipush        20
+         7: ishl
+         8: iload_1
+         9: sipush        512
+        12: iadd
+        13: bipush        10
+        15: ishl
+        16: ior
+        17: iload_2
+        18: sipush        512
+        21: iadd
+        22: ior
+        23: ireturn
+
+  private static int unpackX(int);
+    Code:
+         0: iload_0
+         1: bipush        20
+         3: iushr
+         4: sipush        512
+         7: isub
+         8: ireturn
+
+  private static int unpackY(int);
+    Code:
+         0: iload_0
+         1: bipush        10
+         3: iushr
+         4: sipush        1023
+         7: iand
+         8: sipush        512
+        11: isub
+        12: ireturn
+
+  private static int unpackZ(int);
+    Code:
+         0: iload_0
+         1: sipush        1023
+         4: iand
+         5: sipush        512
+         8: isub
+         9: ireturn
+
+  public int getRange();
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field range:I
+         4: ireturn
+
+  public int getLookY();
+    Code:
+         0: aload_0
+         1: getfield      #37                 // Field lookY:I
+         4: ireturn
+
+  public java.lang.Class<? extends org.powernukkitx.block.Block> getBlockClass();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field blockClass:Ljava/lang/Class;
+         4: areturn
+
+  public org.powernukkitx.entity.ai.memory.MemoryType<org.powernukkitx.block.Block> getMemory();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field memory:Lorg/powernukkitx/entity/ai/memory/MemoryType;
+         4: areturn
+
+  public org.powernukkitx.level.entity.condition.Condition getCondition();
+    Code:
+         0: aload_0
+         1: getfield      #43                 // Field condition:Lorg/powernukkitx/level/entity/condition/Condition;
+         4: areturn
+
+  private static int[] lambda$new$0(int, int, java.lang.Long);
+    Code:
+         0: iload_0
+         1: iload_1
+         2: invokestatic  #189                // Method buildSearchOffsets:(II)[I
+         5: areturn
+
+  static {};
+    Code:
+         0: new           #193                // class java/util/concurrent/ConcurrentHashMap
+         3: dup
+         4: invokespecial #195                // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+         7: putstatic     #47                 // Field SEARCH_OFFSETS:Ljava/util/Map;
+        10: return
+}
+P121_SENSOR_CLASS me.sunlan.fastreflection.FastConstructor
+42427510c30ec22fa9734b5879fa074ce6f531e83279001f6d6ff7d3bcbe8c4c  /tmp/native.class
+Compiled from "FastConstructor.java"
+public abstract class me.sunlan.fastreflection.FastConstructor<T> extends me.sunlan.fastreflection.FastExecutable {
+  private final java.lang.reflect.Constructor<T> constructor;
+
+  private final me.sunlan.fastreflection.MemberLoadable memberLoader;
+
+  private final me.sunlan.fastreflection.FastClass<T> declaringClass;
+
+  me.sunlan.fastreflection.FastConstructor();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: aconst_null
+         3: invokespecial #19                 // Method me/sunlan/fastreflection/FastExecutable."<init>":(Ljava/lang/reflect/Executable;Lme/sunlan/fastreflection/MemberLoadable;)V
+         6: aload_0
+         7: aconst_null
+         8: putfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+        11: aload_0
+        12: aconst_null
+        13: putfield      #23                 // Field memberLoader:Lme/sunlan/fastreflection/MemberLoadable;
+        16: aload_0
+        17: aconst_null
+        18: putfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+        21: return
+
+  protected me.sunlan.fastreflection.FastConstructor(java.lang.reflect.Constructor<T>, me.sunlan.fastreflection.MemberLoadable);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #19                 // Method me/sunlan/fastreflection/FastExecutable."<init>":(Ljava/lang/reflect/Executable;Lme/sunlan/fastreflection/MemberLoadable;)V
+         6: aload_0
+         7: aload_1
+         8: putfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+        11: aload_0
+        12: aload_2
+        13: putfield      #23                 // Field memberLoader:Lme/sunlan/fastreflection/MemberLoadable;
+        16: aload_0
+        17: aload_1
+        18: invokevirtual #36                 // Method java/lang/reflect/Constructor.getDeclaringClass:()Ljava/lang/Class;
+        21: aload_2
+        22: invokestatic  #42                 // Method me/sunlan/fastreflection/FastClass.create:(Ljava/lang/Class;Lme/sunlan/fastreflection/MemberLoadable;)Lme/sunlan/fastreflection/FastClass;
+        25: putfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+        28: return
+
+  public abstract java.lang.Object invoke(java.lang.Object...) throws java.lang.Throwable;
+
+  public static <T> me.sunlan.fastreflection.FastConstructor<T> create(java.lang.reflect.Constructor<T>);
+    Code:
+         0: aload_0
+         1: iconst_0
+         2: invokestatic  #51                 // Method create:(Ljava/lang/reflect/Constructor;Z)Lme/sunlan/fastreflection/FastConstructor;
+         5: areturn
+
+  public static <T> me.sunlan.fastreflection.FastConstructor<T> create(java.lang.reflect.Constructor<T>, boolean);
+    Code:
+         0: aload_0
+         1: invokestatic  #58                 // Method me/sunlan/fastreflection/FastMemberLoader.getDefaultLoader:()Lme/sunlan/fastreflection/FastMemberLoader;
+         4: iload_1
+         5: invokestatic  #61                 // Method create:(Ljava/lang/reflect/Constructor;Lme/sunlan/fastreflection/MemberLoadable;Z)Lme/sunlan/fastreflection/FastConstructor;
+         8: areturn
+
+  public static <T> me.sunlan.fastreflection.FastConstructor<T> create(java.lang.reflect.Constructor<T>, me.sunlan.fastreflection.MemberLoadable, boolean);
+    Code:
+         0: aload_1
+         1: getstatic     #70                 // Field me/sunlan/fastreflection/generator/FastConstructorGenerator.INSTANCE:Lme/sunlan/fastreflection/generator/FastConstructorGenerator;
+         4: aload_0
+         5: iload_2
+         6: invokevirtual #74                 // Method me/sunlan/fastreflection/generator/FastConstructorGenerator.generate:(Ljava/lang/reflect/Member;Z)Lme/sunlan/fastreflection/generator/MemberData;
+         9: invokeinterface #80,  2           // InterfaceMethod me/sunlan/fastreflection/MemberLoadable.load:(Lme/sunlan/fastreflection/generator/MemberData;)Lme/sunlan/fastreflection/FastMember;
+        14: checkcast     #2                  // class me/sunlan/fastreflection/FastConstructor
+        17: areturn
+
+  public me.sunlan.fastreflection.FastClass<T> getDeclaringClass();
+    Code:
+         0: aload_0
+         1: getfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+         4: areturn
+
+  public java.lang.String getName();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+         4: invokevirtual #86                 // Method java/lang/reflect/Constructor.getName:()Ljava/lang/String;
+         7: areturn
+
+  public int getModifiers();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+         4: invokevirtual #90                 // Method java/lang/reflect/Constructor.getModifiers:()I
+         7: ireturn
+
+  public boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: if_acmpne     7
+         5: iconst_1
+         6: ireturn
+         7: aload_1
+         8: instanceof    #2                  // class me/sunlan/fastreflection/FastConstructor
+        11: ifne          16
+        14: iconst_0
+        15: ireturn
+        16: aload_1
+        17: checkcast     #2                  // class me/sunlan/fastreflection/FastConstructor
+        20: astore_2
+        21: aload_0
+        22: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+        25: aload_2
+        26: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+        29: invokevirtual #94                 // Method java/lang/reflect/Constructor.equals:(Ljava/lang/Object;)Z
+        32: ifeq          53
+        35: aload_0
+        36: getfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+        39: aload_2
+        40: getfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+        43: invokevirtual #95                 // Method me/sunlan/fastreflection/FastClass.equals:(Ljava/lang/Object;)Z
+        46: ifeq          53
+        49: iconst_1
+        50: goto          54
+        53: iconst_0
+        54: ireturn
+
+  public int hashCode();
+    Code:
+         0: iconst_2
+         1: anewarray     #102                // class java/lang/Object
+         4: dup
+         5: iconst_0
+         6: aload_0
+         7: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: aload_0
+        14: getfield      #25                 // Field declaringClass:Lme/sunlan/fastreflection/FastClass;
+        17: aastore
+        18: invokestatic  #108                // Method java/util/Objects.hash:([Ljava/lang/Object;)I
+        21: ireturn
+
+  public java.lang.String toString();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field constructor:Ljava/lang/reflect/Constructor;
+         4: invokevirtual #111                // Method java/lang/reflect/Constructor.toString:()Ljava/lang/String;
+         7: areturn
+}
+Post job cleanup.
+(node:2773) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
