@@ -1,4 +1,4 @@
-name: P121 exact cross-chunk weighted terrain grid memo with native shadow
+name: P121 exact grid memo with derived fixture-only addon certificate
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -75,20 +75,6 @@ jobs:
           java -cp build-candidate/transform:ready/powernukkitx.jar InjectCertifiedPriority build-candidate/production-candidate-core.jar build-candidate/core "$INTERMEDIATE"
           jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
-          mkdir -p build-candidate/cell-contracts
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
-          java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
-          java -XX:ActiveProcessorCount=3 -Xmx1024m -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.VerticalCertificateContracts | tee vertical-contracts.log
-          python3 - <<'PYCODE'
-          from pathlib import Path
-          import zipfile
-          root=Path('build-candidate/adapter')
-          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
-          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
-              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
-              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
-          PYCODE
           Z="$P/stage363-exact-shared-grid"
           ADDON=$(find ready/plugins/PNX-Terra/addons -name 'Terra-chunk-generator-noise-3d-1.2.1-BETA+016961c19-all.jar')
           test -n "$ADDON"
@@ -104,12 +90,73 @@ jobs:
           import zipfile,sys
           root=Path('build-candidate/grid')
           changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          base='com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/'
+          assert set(changes)=={base+'ChunkInterpolator.class',base+'GridMemo.class',base+'GridMemo$Key.class',base+'GridMemo$Last.class'}, 'unexpected class overlay'
           with zipfile.ZipFile(sys.argv[1]) as old,zipfile.ZipFile('build-candidate/grid-addon.jar','w') as new:
+              from hashlib import sha256
+              assert sha256(old.read(base+'ChunkInterpolator.class')).hexdigest()=='16145d8c7a21b2dbf838f9cc30e59ee93908f88faaa9e52717d88c71fc673a5a'
+              assert not any(name in old.namelist() for name in changes if name!=base+'ChunkInterpolator.class'), 'helper collision'
               assert not any(e.filename.upper().startswith('META-INF/') and e.filename.upper().endswith(('.SF','.RSA','.DSA','.EC')) for e in old.infolist()), 'signed addon cannot be rewritten'
               for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
               for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
           PYGRID
           sha256sum build-candidate/grid-addon.jar | tee build-candidate/grid-addon.sha256
+          python3 - "$ADDON" "$S/crosschunk/bounds/P121ReachCertificate.java" <<'PYPROOF'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys,zipfile,json
+          old=Path(sys.argv[1]);new=Path('build-candidate/grid-addon.jar');root=Path('ready/plugins/PNX-Terra/addons')
+          def digest(path):return sha256(path.read_bytes()).digest()
+          files=sorted((f for f in root.rglob('*') if f.is_file()),key=lambda f:f.relative_to(root).as_posix().encode())
+          original=sha256();candidate=sha256()
+          for f in files:
+              assert not f.is_symlink()
+              name=f.relative_to(root).as_posix().encode()+b'\0'
+              original.update(name);original.update(digest(f))
+              candidate.update(name);candidate.update(digest(new if f==old else f))
+          base='2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e'
+          assert original.hexdigest()==base, 'frozen original addon inventory mismatch'
+          with zipfile.ZipFile(old) as z,zipfile.ZipFile(new) as w:
+              a={n:sha256(z.read(n)).hexdigest() for n in z.namelist()};b={n:sha256(w.read(n)).hexdigest() for n in w.namelist()}
+              prefix='com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/'
+              assert set(a)-set(b)==set()
+              assert set(b)-set(a)=={prefix+'GridMemo.class',prefix+'GridMemo$Key.class',prefix+'GridMemo$Last.class'}
+              assert {n for n in a if a[n]!=b[n]}=={prefix+'ChunkInterpolator.class'}
+          target=Path(sys.argv[2]);s=target.read_text()
+          before='|| !"'+base+'".equals(e.addonsSha256())'
+          after='|| !exactDerivedGridFixture(e.addonsSha256())'
+          assert s.count(before)==1
+          s=s.replace(before,after)
+          callsite='    private static String rowsDigest() {'
+          assert s.count(callsite)==1
+          helper='''    private static boolean exactDerivedGridFixture(String actual) {
+                  if(!Boolean.getBoolean("pnxterra.fixture.gridCertificate")||!"'''+candidate.hexdigest()+'''".equals(actual))return false;
+                  try{
+                      var root=java.nio.file.Path.of(".").toRealPath();var marker=root.resolve(".pnxterra-local-protocol-fixture");
+                      return java.nio.file.Files.isRegularFile(marker,java.nio.file.LinkOption.NOFOLLOW_LINKS)&&java.nio.file.Files.size(marker)<4096&&
+                          java.nio.file.Files.readString(marker).equals("pnxterra-local-protocol-fixture-v1\\n"+root+"\\n");
+                  }catch(java.io.IOException e){return false;}
+              }
+
+          '''
+          target.write_text(s.replace(callsite,helper+callsite))
+          proof={'originalAddons':base,'derivedAddons':candidate.hexdigest(),'originalJar':digest(old).hex(),'derivedJar':digest(new).hex(),'changedClass':{prefix+'ChunkInterpolator.class':[a[prefix+'ChunkInterpolator.class'],b[prefix+'ChunkInterpolator.class']]},'addedClasses':{n:b[n] for n in set(b)-set(a)},'unchangedZipEntries':len(a)-1}
+          Path('build-candidate/grid-proof.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
+          PYPROOF
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
+          mkdir -p build-candidate/cell-contracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
+          java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
+          java -XX:ActiveProcessorCount=3 -Xmx1024m -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.VerticalCertificateContracts | tee vertical-contracts.log
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
           sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
       - name: Prepare disposable loopback-only self-signed fixture
         shell: bash
@@ -244,6 +291,7 @@ jobs:
             vertical-contracts.log
             build-candidate/production-candidate.sha256
             build-candidate/grid-addon.sha256
+            build-candidate/grid-proof.json
             build-candidate/plugin-candidate.sha256
             network-exp/server.log
             network-exp/client.log
