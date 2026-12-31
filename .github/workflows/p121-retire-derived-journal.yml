@@ -1,0 +1,56 @@
+name: P121 exact sealed-tail derived cache retirement after CURRENT
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-retire-derived-journal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-mount:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Receipt-bound native payload lookup via historical locators and live spool
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          P=recovery-r16/candidates; R="$P/stage297-region-routing"; C="$P/stage298-sealed-regional-segments"; N="$P/stage325-native-shard-catalog"; T="$P/stage337-native-tail-projection-replay"; M="$P/stage340-native-readonly-mount"
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          python3 "$M/transform.py"
+          W="$P/stage344-native-writable-tail-fixture"
+          python3 "$W/transform.py"
+          Q="$P/stage345-bound-stable-locator-tail"; L="$P/stage328-durable-placement-locator"
+          python3 "$Q/transform.py"
+          X="$P/stage353-native-composite-rollover"
+          python3 "$X/transform.py"
+          Y="$P/stage354-native-inplace-rollover"
+          python3 "$Y/transform.py"
+          Z="$P/stage364-packed-cow"; LAYOUT="$P/stage368-retire-derived"; python3 "$LAYOUT/transform.py"
+          cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/"
+          CP="ready/plugins/PNX-Terra-1.0.0.jar:ready/powernukkitx.jar"
+          mkdir mount-classes
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$CP" -d mount-classes "$S/PlacementJournal.java" "$S/JournalShardedIndex.java" "$S/RecoveryPlacementBatch.java" "$S/RecoveryTargetBatch.java" "$S/JournalHeapBudget.java" "$R/RegionalEventRouting.java" "$C/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$T/SyntheticTailInput.java" "$M/NativeReadOnlyMountWitness.java" "$W/WritableTailSeal.java" "$W/WritableTailWitness.java" "$L/DurablePlacementLocator.java" "$Q/BoundLocatorSeal.java" "$Q/BoundLocatorWitness.java" "$LAYOUT/IncrementalEpoch.java" "$Z/CowNativeIndex.java" "$Z/CompositeEpoch.java" "$Z/PackedCowObjects.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java" "$Z/PackedCowContracts.java" "$X/NativeCompositeWitness.java" "$Y/NativeInPlaceWitness.java" "$LAYOUT/DerivedRetirementWitness.java"
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.BoundLocatorWitness bound-test | tee native-bound.log
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.NativeCompositeWitness bound-test native-composite | tee native-composite.log
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.DerivedRetirementWitness bound-test native-inplace | tee native-inplace.log
+          grep -q DIRECT_LOCATOR_WITNESS_PASS native-inplace.log
+          grep -q P121_DERIVED_RETIREMENT_PASS native-inplace.log
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.PackedCowContracts packed-contract | tee packed-contract.log
+          grep -q PACKED_COW_CONTRACT_PASS packed-contract.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-retire-derived-evidence
+          path: |
+            native-bound.log
+            native-composite.log
+            native-inplace.log
+            packed-contract.log
+          retention-days: 7
