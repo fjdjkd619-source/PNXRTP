@@ -1,6 +1,7 @@
 import shutil
 import os,pathlib,time,subprocess,json,socket,re,resource
 seed=int(os.environ['PNX_TRANSCRIPT_SEED'])
+p=pathlib.Path(__file__).resolve().parent
 def execute(mode):
  p=pathlib.Path(__file__).resolve().parent
  root=p/('anchor-'+mode);shutil.copytree(p/'payload',root);java=p.parent/'jdk25/bin/java';jar=root/'engine/powernukkitx.jar';addon=root/'plugins/PNX-Terra-1.0.0.jar';env=os.environ.copy()
@@ -38,7 +39,9 @@ def execute(mode):
  rows=[]
  for m in re.finditer(r'P121_ANCHOR_TRANSCRIPT mode=(\w+) x=(-?\d+) z=(-?\d+) ms=([0-9.]+) digest=([0-9a-f]{64}) roots=(\d+) writes=(\d+) local=(\d+) tiles=(\d+) physics=(\d+) entities=(\d+) targets=(\d+) completed=(\w+) physical=(\d+) stages=(\d+) staged=(-?\d+)',data):
   b,x,z,ms,digest,roots,writes,local,tiles,physics,entities,targets,completed,physical,stages,staged=m.groups();rows.append(dict(x=int(x),z=int(z),ms=float(ms),digest=digest,roots=int(roots),writes=int(writes),local=int(local),tiles=int(tiles),physics=int(physics),entities=int(entities),targets=int(targets),completed=completed,physical=int(physical),stages=int(stages),staged=int(staged)))
- for line in data.splitlines()[-35:]:print(line[:400],flush=True)
+ for line in data.splitlines():
+  if 'P121_ANCHOR_TRANSCRIPT' in line or 'Exception' in line or 'Caused by:' in line:print(line[:1000],flush=True)
+ for line in data.splitlines()[-12:]:print(line[:400],flush=True)
  return dict(mode=mode,boot=boot,wall=round(time.monotonic()-started,3),done=done,exit=server.returncode,rows=rows,error=error)
 order=['native','detached'] if seed==999 else ['detached','native']
 arms={mode:execute(mode) for mode in order}
@@ -47,4 +50,4 @@ pairs=[dict(nativeMs=n['ms'],detachedMs=d['ms'],same=all(n[k]==d[k] for k in key
 ok=all(v['done'] and v['exit']==0 and v['error'] is None and len(v['rows'])==6 for v in arms.values()) and all(n['completed']=='true' for n in a['rows']) and all(d['completed']=='false' and d['physical']==0 for d in b['rows']) and all(p['same'] for p in pairs) and sum(n['writes'] for n in a['rows'])>0
 result={'scope':'actual native ordinary anchor versus isolated detached transcript (no player, no completed detached anchor)','seed':seed,'arms':arms,'pairs':pairs,'pass':ok}
 (p/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
-assert ok
+assert ok, 'paired exact transcript gate failed; inspect witness'

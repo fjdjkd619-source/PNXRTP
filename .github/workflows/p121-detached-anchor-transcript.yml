@@ -158,7 +158,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual ordinary and detached anchor transcript, paired same host
+      - name: Actual ordinary and detached anchor transcript, paired same host (report fix)
         env:
           PNX_TRANSCRIPT_SEED: ${{ matrix.seed }}
         run: python3 -u network-exp/run.py
