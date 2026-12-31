@@ -1,0 +1,43 @@
+name: P121 exact native partial view ownership versus actual generation demand
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-anchor-retention-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact released ownership and demand methods
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          javap -c -p -s -classpath ready/powernukkitx.jar org.powernukkitx.level.Level > Level.txt
+          javap -c -p -s -classpath ready/powernukkitx.jar org.powernukkitx.level.generator.ChunkGenerationManager > Manager.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for f,terms in [('Level.txt',['acquireChunkView','reacquireChunkView','completeChunkViewAcquisition','getChunkViewProgressCeiling','getChunkAsync','requestChunkGeneration','retainChunkView']),('Manager.txt',['onChunkViewAcquired','onReadinessViewReleased','driveDependencies','drivenCeiling','requestView','requestChunk','requestDependency','drain','register','generationDemand','getDemand','refresh','ensureDemand'])]:
+              s=Path(f).read_text()
+              methods=list(re.finditer(r'^  [^\n]*\([^\n]*\);$',s,re.M))
+              for i,m in enumerate(methods):
+                  if any(t.lower() in m.group().lower() for t in terms):
+                      end=methods[i+1].start() if i+1<len(methods) else len(s)
+                      print(s[m.start():end][:14000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-anchor-retention-inventory
+          path: |
+            Level.txt
+            Manager.txt
+          retention-days: 7
