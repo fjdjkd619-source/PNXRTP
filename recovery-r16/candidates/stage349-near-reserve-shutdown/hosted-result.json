@@ -1,0 +1,125 @@
+{
+  "run": 52889822649,
+  "verdict": "all functional, actual shadow PASS, shutdown callback ownership witness PASS (all zero missing-prepared), strict motion RED",
+  "jobs": [
+    {
+      "job": 163738842474,
+      "artifact": 18298834586,
+      "reserve": 0,
+      "heap": 2560,
+      "travel": true,
+      "rate": [
+        2.75,
+        1.958
+      ],
+      "forward": [
+        122.125,
+        144.523
+      ],
+      "near": [
+        9,
+        3
+      ],
+      "rolling": [
+        11,
+        6
+      ],
+      "gap": [
+        3.644,
+        3.196
+      ],
+      "rollingRateGate": true,
+      "minTps": 16.96,
+      "rss": 2165.02,
+      "shutdownOwnershipWitness": true
+    },
+    {
+      "job": 163738842388,
+      "artifact": 18299096300,
+      "reserve": 5,
+      "heap": 2560,
+      "rate": [
+        0.708,
+        0.625
+      ],
+      "forward": [
+        93.86,
+        63.996
+      ],
+      "near": [
+        3,
+        1
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        8.023,
+        8.262
+      ],
+      "minTps": 16.27,
+      "rss": 2313.25,
+      "shutdownOwnershipWitness": true
+    },
+    {
+      "job": 163738842096,
+      "artifact": 18299013782,
+      "reserve": 5,
+      "heap": 3328,
+      "rate": [
+        0.625,
+        0.375
+      ],
+      "forward": [
+        96.26,
+        63.996
+      ],
+      "near": [
+        3,
+        1
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        7.191,
+        8.294
+      ],
+      "minTps": 17.74,
+      "rss": 2426.07
+    },
+    {
+      "job": 163738842442,
+      "artifact": 18299208307,
+      "reserve": 5,
+      "heap": 2560,
+      "shadow": true,
+      "rate": [
+        0.708,
+        0.542
+      ],
+      "forward": [
+        120.792,
+        34.131
+      ],
+      "near": [
+        3,
+        1
+      ],
+      "rolling": [
+        0,
+        0
+      ],
+      "gap": [
+        8.801,
+        13.425
+      ],
+      "minTps": 16.84,
+      "rss": 2052.55,
+      "shutdownOwnershipWitness": true
+    }
+  ],
+  "note": "Repeated sustained both phases with reserve0 and fixed shutdown, improved near3 vs1 but strict still misses fast movement, near9, TPS. Reserve5 harmful in these witnessed trials; do not promote. Native movement corrections 169 fast on reserve0. Next actual movement/forward safety corridor diagnostic; no weakened check."
+}
