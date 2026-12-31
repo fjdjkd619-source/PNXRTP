@@ -1,0 +1,72 @@
+P121_PROJECTION_MUTATION_CALLSITE org/powernukkitx/level/format/Chunk sha=ba61bc91a8305b171d3bef826fa77cb28655fd3120e2cd6f5735a56b4176aea5 count=2
+P121_PROJECTION_MUTATION_CALLSITE org/powernukkitx/level/format/UnsafeChunk sha=df52521f78eb1d15012706738df22a9606dd62b7a97306dea35c7b3fac3b1f32 count=2
+AssertionError: (Counter({(5758643, 110843): 1}), Counter())
+P121_NATURAL_TARGET_TRACE mode=on file=server.log status=1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=830 identity=461796957 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=830 identity=461796957 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_TARGET_PARTIAL_RESULT chunk=17,4 success=true state=NEEDS_LIGHTING marker=true available=false complete=false
+P121_NATURAL_TARGET_TRACE mode=on file=cold-server.log status=1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=830 identity=1555020240 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=830 identity=1555020240 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_PROJECTION_MUTATION n=1 chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511
+P121_PROJECTION_MUTATION n=2 chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=remember size=205 identity=1555020240 native=LIGHTING marker=true thread=ComputeThreadPool-thread-0
+P121_PROJECTION_CELL phase=remember chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=remember chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=remember chunk=17,4 cells=830 mismatches=2
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=durable-start size=830 identity=1555020240 native=COMPLETE marker=true thread=main
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=before-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-failure chunk=17,4 cells=830 mismatches=2
+P121_TARGET_NATIVE_RESULT chunk=17,4 success=false error=org.powernukkitx.level.generator.PermanentGenerationException
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=durable-start size=830 identity=1555020240 native=COMPLETE marker=true thread=main
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=before-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-failure chunk=17,4 cells=830 mismatches=2
+AssertionError: (Counter({(5675993, 104055): 1}), Counter())
+P121_NATURAL_TARGET_TRACE mode=off file=server.log status=1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=830 identity=1928678448 native=POPULATING marker=false thread=ComputeThreadPool-thread-0
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=830 identity=1928678448 native=POPULATING marker=false thread=ComputeThreadPool-thread-0
+P121_TARGET_PARTIAL_RESULT chunk=17,4 success=true state=NEEDS_LIGHTING marker=true available=false complete=false
+P121_NATURAL_TARGET_TRACE mode=off file=cold-server.log status=1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=830 identity=1378222912 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=830 identity=1378222912 native=POPULATING marker=false thread=ComputeThreadPool-thread-1
+P121_PROJECTION_MUTATION n=1 chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511
+P121_PROJECTION_MUTATION n=2 chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=remember size=205 identity=1378222912 native=LIGHTING marker=true thread=ComputeThreadPool-thread-1
+P121_PROJECTION_CELL phase=remember chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=remember chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=remember chunk=17,4 cells=830 mismatches=2
+P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=durable-start size=830 identity=1378222912 native=COMPLETE marker=true thread=main
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=before-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=before-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-save chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-save chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=raw chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_CELL phase=after-failure chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass/df575113c4e4 actual=minecraft:netherrack/880fe52814c1
+P121_PROJECTION_MEMORY_MISMATCH phase=after-failure chunk=17,4 cells=830 mismatches=2
+P121_TARGET_NATIVE_RESULT chunk=17,4 success=false error=org.powernukkitx.level.generator.PermanentGenerationException
+AssertionError
