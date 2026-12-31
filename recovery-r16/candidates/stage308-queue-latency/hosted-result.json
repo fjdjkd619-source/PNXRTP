@@ -1,0 +1,96 @@
+{
+  "run": 52871183613,
+  "scope": "Three CPU affinity, 2 compute workers, native real motion; exact queue values. All RED.",
+  "queue12": {
+    "job": 163676759071,
+    "totalToSpawn": 313.43,
+    "rate": [
+      0.333,
+      0.208
+    ],
+    "distance": [
+      96.26,
+      0
+    ],
+    "tpsMin": 16.2,
+    "detached": {
+      "n": 2176,
+      "cpuMs": 40.545
+    },
+    "native": {
+      "n": 512,
+      "cpuMs": 51.866
+    },
+    "feature0": {
+      "n": 384,
+      "cpuMs": 235.186
+    },
+    "feature5": {
+      "n": 384,
+      "cpuMs": 69.732
+    },
+    "feature11": {
+      "n": 384,
+      "cpuMs": 73.892
+    },
+    "biomeColumns": {
+      "n": 512,
+      "cpuMs": 7.608
+    },
+    "anchorMarker": {
+      "n": 384,
+      "cpuMs": 0.843
+    }
+  },
+  "queue6": {
+    "job": 163676759334,
+    "totalToSpawn": 318.11,
+    "rate": [
+      0.375,
+      0
+    ],
+    "distance": [
+      95.993,
+      0
+    ],
+    "tpsMin": 17.22,
+    "detached": {
+      "n": 2048,
+      "cpuMs": 57.709
+    },
+    "native": {
+      "n": 512,
+      "cpuMs": 75.753
+    },
+    "feature0": {
+      "n": 384,
+      "cpuMs": 287.365
+    }
+  },
+  "queue3": {
+    "job": 163676759448,
+    "totalToSpawn": 329.05,
+    "rate": [
+      0.375,
+      0.125
+    ],
+    "distance": [
+      94.927,
+      0
+    ],
+    "tpsMin": 18.38,
+    "detached": {
+      "n": 1920,
+      "cpuMs": 41.826
+    },
+    "native": {
+      "n": 512,
+      "cpuMs": 55.16
+    },
+    "feature0": {
+      "n": 384,
+      "cpuMs": 230.418
+    }
+  },
+  "note": "Detached terrain is nested in feature timings, so don't sum both. Global-preprocessing feature0 dominant. Repeated exact detached base generation 1920-2176 vs 512 native by sample, warrants preserving bounded RLE and reducing adapter read overhead. Queue-only tuning no performance gain."
+}
