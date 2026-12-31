@@ -1,0 +1,506 @@
+name: P121 target-local exact native desert well plan
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-target-local-native-desert-well.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-client:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', readback: 'one', elastic: '0', forward: 'false', compact: 'true', raw: 'on', rawRoute: 'false', sparse: 'false', seed: '999', expr: 'off', order: 'on off' , motion: 'together', cotravel: 'true'}
+          - {memo: 'memo', cap: '16', certificate: 'true', travel: '0', reserve: '0', heap: '2560', near: 'false', debt: 'true', readback: 'one', elastic: '0', forward: 'false', compact: 'true', raw: 'on', rawRoute: 'false', sparse: 'false', seed: '20261228', expr: 'off', order: 'off on' , motion: 'together', cotravel: 'true'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build exact isolated source overlays against released test input
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra
+          C=src/main/java/org/powernukkitx/level/generator
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          git apply "$P/stage285-adaptive-reach/adaptive64-128.patch"
+          mkdir -p "$C/object/structures/utils"
+          cp "$V/evidence/routed-art-runtime/stage248-five-native-reservation-geometry/NativeStructureReservations.java" "$C/object/structures/utils/"
+          git apply "$P/stage286-shipwreck-height/shipwreck-target-local.patch"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
+          cp "$P/stage561-target-local-native-portal/PopulatorRuinedPortal.java" "$C/populator/generic/"
+          cp "$P/stage561-target-local-native-portal/PortalTargetGeometry.java" "$C/populator/generic/"
+          python3 "$P/stage561-target-local-native-portal/transform.py"
+          cp "$P/stage588-native-desert-well/DesertWellPopulator.java" "$C/populator/normal/"
+          cp "$P/stage588-native-desert-well/WellTargetGeometry.java" "$C/populator/normal/"
+          python3 "$P/stage588-native-desert-well/transform.py"
+          git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
+          python3 "$P/stage424-fast-sparse-target/transform.py"
+          cp "$P/stage531-precise-grid-sources/GridSourceBounds.java" "$S/crosschunk/bounds/"
+          python3 "$P/stage531-precise-grid-sources/transform.py"
+          python3 "$P/stage541-scoped-noise-memo/transform.py"
+          python3 "$P/stage349-near-reserve-shutdown/shutdown.py"
+          cp "$P/stage307-rle-base-reuse/RleBaseTerrain.java" "$S/RleBaseTerrain.java"
+          python3 "$P/stage307-rle-base-reuse/transform.py"
+          cp "$P/stage346-vertical-cellvalue-certificate/SharedColumnMemo.java" "$S/"
+          python3 "$P/stage311-shared-terrain-memo/transform.py"
+          python3 "$P/stage310-stable-state-memo/transform.py"
+          python3 "$P/stage315-direct-cached-state/transform.py"
+          git apply "$P/stage295-certified-priority/adapter-priority.patch"
+          mkdir -p build-candidate/core build-candidate/adapter build-candidate/transform
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/populator/generic/PopulatorRuinedPortal.java" "$C/populator/generic/PortalTargetGeometry.java" "$C/populator/normal/DesertWellPopulator.java" "$C/populator/normal/WellTargetGeometry.java" "$C/object/structures/utils/NativeStructureReservations.java"
+          javac --release 25 -proc:none -cp build-candidate/core:ready/powernukkitx.jar -d build-candidate/core "$P/stage588-native-desert-well/WellTargetGeometryContracts.java"
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.populator.normal.WellTargetGeometryContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/populator/normal/WellTargetGeometryContracts.class
+          Q="$P/stage315-direct-cached-state"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$Q/InjectCachedStateRead.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCachedStateRead ready/powernukkitx.jar build-candidate/core
+          M="$P/stage341-view-retention-demand-separation"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/core "$P/stage498-forward-cap-combined-cotravel/ScopedExplicitViewDemand.java" "$P/stage498-forward-cap-combined-cotravel/ForwardCapacityContracts.java" "$P/stage474-fair-zero-demand/FairZeroDemandContracts.java" "$P/stage394-real-forward-demand/ElasticNearContracts.java" "$M/ExplicitViewContracts.java" "$P/stage349-near-reserve-shutdown/NearAdmissionContracts.java"
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.ExplicitViewContracts
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.NearAdmissionContracts
+          java -Dpnxterra.explicit.ordinaryForwardCap=4 -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.ForwardCapacityContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/ForwardCapacityContracts.class
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.FairZeroDemandContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/FairZeroDemandContracts.class
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.level.generator.ElasticNearContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/ElasticNearContracts.class
+          rm build-candidate/core/org/powernukkitx/level/generator/ExplicitViewContracts.class
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$M/InjectExplicitViewDemand.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectExplicitViewDemand ready/powernukkitx.jar build-candidate/core
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$M/InjectPlayerViewCeiling.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectPlayerViewCeiling ready/powernukkitx.jar build-candidate/core
+          cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          X="$P/stage355-lighting-debt-focus"; QP="$P/stage295-certified-priority"
+          javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d build-candidate/core "$P/stage379-initial-login-cohort/ScopedViewReadinessPriority.java" "$P/stage379-initial-login-cohort/MultiDebtContracts.java" "$QP/CertifiedSourcePriority.java" "$X/LightingDebtContracts.java"
+          java -cp build-candidate/core:build-candidate/production-candidate-core.jar org.powernukkitx.level.generator.LightingDebtContracts
+          java -cp build-candidate/core:build-candidate/production-candidate-core.jar org.powernukkitx.level.generator.MultiDebtContracts
+          rm build-candidate/core/org/powernukkitx/level/generator/MultiDebtContracts.class
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$QP/InjectCertifiedPriority.java"
+          MGR=org/powernukkitx/level/generator/ChunkGenerationManager.class
+          INTERMEDIATE=$(sha256sum "build-candidate/core/$MGR" | cut -d' ' -f1)
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCertifiedPriority build-candidate/production-candidate-core.jar build-candidate/core "$INTERMEDIATE"
+          LANE="$P/stage360-completion-dispatch"
+          javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d build-candidate/core "$LANE/CompletionDispatch.java"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$LANE/InjectCompletionDispatch.java"
+          INTERMEDIATE=$(sha256sum "build-candidate/core/$MGR" | cut -d' ' -f1)
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectCompletionDispatch build-candidate/core "$INTERMEDIATE"
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          I="$P/stage378-offline-identity"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$I/InjectOfflinePlayerUuid.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectOfflinePlayerUuid ready/powernukkitx.jar build-candidate/core
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/core "$I/OfflinePlayerUuid.java" "$I/OfflinePlayerUuidContracts.java"
+          java -cp build-candidate/core:ready/powernukkitx.jar org.powernukkitx.OfflinePlayerUuidContracts
+          rm build-candidate/core/org/powernukkitx/OfflinePlayerUuidContracts.class
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          LEAF="$P/stage420-leaf-boundary"
+          javac --release 25 -proc:none -cp build-candidate/production-candidate-core.jar -d build-candidate/core "$LEAF/BlockLeaves.java" "$LEAF/LeafDecayBoundary.java" "$LEAF/LeafDecayBoundaryContracts.java"
+          java -cp build-candidate/core:build-candidate/production-candidate-core.jar org.powernukkitx.block.LeafDecayBoundaryContracts
+          rm build-candidate/core/org/powernukkitx/block/LeafDecayBoundaryContracts.class
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          R="$P/stage297-region-routing"; WAL="$P/stage298-sealed-regional-segments"; N="$P/stage325-native-shard-catalog"; M="$P/stage340-native-readonly-mount"
+          python3 "$M/transform.py"
+          python3 "$P/stage344-native-writable-tail-fixture/transform.py"
+          python3 "$P/stage345-bound-stable-locator-tail/transform.py"
+          python3 "$P/stage353-native-composite-rollover/transform.py"
+          python3 "$P/stage354-native-inplace-rollover/transform.py"
+          Z="$P/stage364-packed-cow"; READBACK="$P/stage366-single-pass-readback"
+          python3 "$P/stage359-runtime-direct/transform.py"
+          python3 "$P/stage368-retire-derived/transform.py" runtime
+          ASYNC="$P/stage373-deferred-retirement"; python3 "$ASYNC/transform.py"
+          python3 "$P/stage397-compact-locator-capacity/transform.py"
+          python3 "$P/stage412-bounded-composite-lookup/transform.py"
+          python3 "$P/stage414-raw-target-digest/transform.py"
+          python3 "$P/stage530-refined-root-raw-equivalence/transform.py"
+          python3 "$P/stage417-raw-frame-route/transform.py"
+          python3 "$P/stage422-native-ascii-validation/transform.py"
+          cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/crosschunk/journal/"
+          python3 "$P/stage423-control-sample-scratch/transform.py"
+          python3 "$P/stage441-ephemeral-thin-locator/transform.py"
+          python3 "$P/stage444-memory-metadata-seal/transform.py"
+          python3 "$P/stage446-aggregate-index-admission/transform.py"
+          python3 "$P/stage450-small-memory-direct/transform.py"
+          python3 "$P/stage453-roll-heap-pressure/transform.py"
+          python3 "$P/stage468-close-pressure/transform.py"
+          python3 "$P/stage464-selected-native-frame/transform.py"
+          python3 "$P/stage465-selected-lookup-envelope/transform.py"
+          python3 "$P/stage482-target-digest-envelope/transform.py"
+          python3 "$P/stage483-canonical-air-type/transform.py"
+          python3 "$P/stage472-routing-scratch/transform.py"
+          python3 "$P/stage478-native-regex-control-scratch/transform.py"
+          python3 "$P/stage501-ascii-selected-row/transform.py"
+          python3 "$P/stage502-selected-payload-reuse/transform.py"
+          python3 "$P/stage503-anchor-weight-size/transform.py"
+          python3 "$P/stage572-anchor-staging-wait/transform.py"
+          EXPR="$P/stage431-expression-marker"; SCALAR="$P/stage439-scalar-expression"
+          ADDON=$(find ready/plugins/PNX-Terra/addons -name 'Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar')
+          PRED=$(find ready/plugins/PNX-Terra/addons -name 'Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar')
+          test -n "$ADDON" && test -n "$PRED"
+          EXPR_CP="ready/powernukkitx.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A"
+          mkdir -p build-candidate/erosion build-candidate/predicate build-candidate/marker build-candidate/expression-tests
+          mkdir -p build-candidate/adapter
+          javac --release 21 -proc:none -cp ready/plugins/PNX-Terra-1.0.0.jar -d build-candidate/adapter "$SCALAR/PnxScalar3.java" "$P/stage563-direct-expression-memo/PnxNoiseMemoScope.java"
+          javac --release 21 -proc:none -cp "$EXPR_CP" -d build-candidate/marker "$EXPR/ExpressionArgumentProof.java" "$EXPR/PnxArgumentMarker.java"
+          cp -a build-candidate/marker/. build-candidate/erosion/
+          cp -a build-candidate/marker/. build-candidate/predicate/
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$P/stage436-parent-marker/InjectExpressionScratch.java"
+          java -cp "build-candidate/transform:$EXPR_CP" InjectExpressionScratch "$ADDON" build-candidate/erosion
+          java -cp "build-candidate/transform:$EXPR_CP" InjectExpressionScratch "$PRED" build-candidate/predicate builder
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$P/stage541-scoped-noise-memo/InjectScopedNoiseMemo.java"
+          java -cp "build-candidate/transform:$EXPR_CP" InjectScopedNoiseMemo "$ADDON" build-candidate/erosion
+          python3 - "$ADDON" <<'PYPINS'
+          from pathlib import Path
+          from hashlib import sha256
+          import zipfile,sys,subprocess,re,json
+          expected={"com/dfsek/terra/addons/noise/normalizer/ExpressionNormalizer.class":"202d239041152c0b01f0c263fb2dd0cc68eebf4cf8d9493912708370795c0432","com/dfsek/terra/addons/noise/normalizer/Normalizer.class":"c5a79e526655ab8236cf1e475e782d33c4dceaedb121882db8f2aa4eebb0e11a","com/dfsek/terra/addons/noise/normalizer/ProbabilityNormalizer.class":"77a9e46cdc165a9d7277bea1e0daa0ffaa73da1f7035afe731f711f1941e709b","com/dfsek/terra/addons/noise/samplers/DomainWarpedSampler.class":"5f97df692647c8cc8b757ab66b4e70f9cc2ee9bb841a8235ae44ed984450c6e5","com/dfsek/terra/addons/noise/samplers/KernelSampler.class":"792b26f6a74fd1e2b9bf3b9579c1076cb674c0eb8662af7b8c02b54f2c233a17","com/dfsek/terra/addons/noise/samplers/TranslateSampler.class":"f920bc74c20c888d8a59c84618ff2789393e0a1a725f3e511bcad9c3e845768c","com/dfsek/terra/addons/noise/samplers/noise/CellularSampler.class":"26ac315095d14eacbc73fd8b091847c39bba1f7c618eaa4703bc905e7d884b2a","com/dfsek/terra/addons/noise/samplers/noise/ConstantSampler.class":"432976101126fb7925c31337ff33cdc51bdc73ca7f2326a354ba2d31b2093f81","com/dfsek/terra/addons/noise/samplers/noise/ExpressionFunction.class":"f4e67de1a95768e7a13bf6a39e57d96ea45fa22c150ae6a443d64c7e7ff84d7f","com/dfsek/terra/addons/noise/samplers/noise/NoiseFunction.class":"d33f6aa7fecff786316395aceb6ca70f0f16e068bd88bf4b50628941bcc2fa89","com/dfsek/terra/addons/noise/samplers/noise/fractal/BrownianMotionSampler.class":"18630ed9227f831320cc3db56a760a865a526f2b8e5b42be7398b8de22a5f643","com/dfsek/terra/addons/noise/samplers/noise/random/PositiveWhiteNoiseSampler.class":"618eab8f78e6ca38d49407f94e76b8f4d4f36ac2ac9a792dca8914d11e99d4a5","com/dfsek/terra/addons/noise/samplers/noise/random/WhiteNoiseSampler.class":"5c0ffb1129fc6bc419de6d8818e864e4a9313e19cb30427d64e4874358949e8f","com/dfsek/terra/addons/noise/samplers/noise/simplex/OpenSimplex2Sampler.class":"30eefd041e3ec42844e953dd9bd4e7a26a2dcabc20bd54a98ebf63aadb4953b0","com/dfsek/terra/addons/noise/samplers/noise/simplex/SimplexStyleSampler.class":"7c8df55763b34050b4c4f236f3d53a2d32d2452313ac5ff6cac8a47f97b12791","com/dfsek/terra/addons/noise/normalizer/ClampNormalizer.class":"c5e52150f85e646520f353dd99b9281e5b276dbcac3f3530bbb02ef6928777cf","com/dfsek/terra/addons/noise/normalizer/LinearNormalizer.class":"dacb07f49d227472ff1678cc604172991c6df73dd1a3d95f3b87a26ef7b0cd89","com/dfsek/terra/addons/noise/normalizer/ScaleNormalizer.class":"27065604c5389585b9ef7f8012b3af5649c38efc19379d3bbee932792b49c8f1","com/dfsek/terra/addons/noise/samplers/arithmetic/MaxSampler.class":"e79ecb7d035c3b075805fd2ca02102f97c0007df7f67fa5f12a52bf9ed111385","com/dfsek/terra/addons/noise/samplers/arithmetic/MinSampler.class":"b512aedccd827ae943ba3f6f714a1c5dbe090a7c91984fb8b584710df8db04d1","com/dfsek/terra/addons/noise/samplers/noise/DerivativeNoiseFunction.class":"8984722e894caad3cf6720ea6bb59805672ece5e574046e22fe7c3bd0e2ed46b","com/dfsek/terra/addons/noise/samplers/noise/PseudoErosionSampler.class":"17c36803e2fadb5942188e6d744709971a82d89b101594a270949d2e38b25a44","com/dfsek/terra/addons/noise/samplers/noise/fractal/FractalNoiseFunction.class":"f4a0757428a776a7a5da39abe671ba45512136b32689eec18156d3e20405d3e0","com/dfsek/terra/addons/noise/paralithic/noise/NoiseFunction2.class":"1f39bd0b03fb413b3223dfe3d3f7a96b1adce5815516c1de6102839224f8e2ff","com/dfsek/terra/addons/noise/paralithic/noise/NoiseFunction3.class":"3e1d5b7f7c72be3bd331b76d92eb41fa1507748c81f6ee46e04ec9d52e15dc1b","com/dfsek/terra/addons/noise/paralithic/noise/SaltedNoiseFunction2.class":"ff3a36d80e22d733a157a3b3ef737c3f5f41532a2d0f90b5386e2465a7f2e4ac","com/dfsek/terra/addons/noise/paralithic/noise/SaltedNoiseFunction3.class":"168df8cd4f3c87ec2f75ae5a848737ea0f8f4499e135e3cc18261f6ddba3e17a","com/dfsek/terra/addons/noise/paralithic/defined/UserDefinedFunction.class":"23fc4461945f98d39894610a75df3d578fb9d932f54ebf471c8c276d2a3e1006","com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.class":"01f9cc041a4f86bc19c3b28e15da914945394e853fa2b73d0098f1e7cb37b1a0"}
+          math='com/dfsek/paralithic/functions/natives/NativeMath.class'
+          for jar,h in [(Path(sys.argv[1]),'133c446275cc97a173b58db3c1ee0bc1096e9cda37a6c1b5c1a2a18d4ce070d6'),(next(Path('ready/plugins/PNX-Terra/addons').glob('Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar')),'133c446275cc97a173b58db3c1ee0bc1096e9cda37a6c1b5c1a2a18d4ce070d6'),(Path('ready/plugins/PNX-Terra-1.0.0.jar'),'dec7149993dc639792518451ba10446885f99b9aa93524504f032a662227696e')]:
+              with zipfile.ZipFile(jar) as z:assert sha256(z.read(math)).hexdigest()==h,(jar,math)
+          expected.update({"com/dfsek/terra/addons/noise/math/CubicSpline.class":"8d7d729046babfbfef8c02d1ef65355597404436c0a34b5d4393e21c20ce7fe2","com/dfsek/terra/addons/noise/normalizer/CubicSplineNoiseSampler.class":"1999efd5d383bf14265992025652c1acaca126d58d1f72cd95a3dd313fcf136e","com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler.class":"237a65e30bfa0527b599731da0e824a3378f783339b453d143d50ee057f20593","com/dfsek/terra/addons/noise/samplers/noise/fractal/RidgedFractalSampler.class":"39cf6aec2e73b06b7798d2ba12932061287c67f41b43e2b74f75033a77cc4d3b"})
+          derived=Path('build-candidate/erosion')
+          rows={}
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for n,h in expected.items():
+                  assert sha256(z.read(n)).hexdigest()==h,(n,h)
+                  f=derived/n
+                  rows[n[:-6].replace('/','.')]=sha256(f.read_bytes() if f.is_file() else z.read(n)).hexdigest()
+          parent=Path('ready/plugins/PNX-Terra-1.0.0.jar')
+          with zipfile.ZipFile(parent) as z:
+              n='com/dfsek/terra/api/noise/NoiseSampler.class'
+              assert sha256(z.read(n)).hexdigest()=='c1a7dce5bc1a3fa7d3c70b4acd107dab9740d7e6dd8e99869d531a3d1a68ebdf'
+              name='com/dfsek/terra/api/noise/NoiseSampler$1.class'
+              code=subprocess.run(['javap','-p','-c','-classpath',str(parent),name[:-6].replace('/','.')],check=True,stdout=subprocess.PIPE,text=True).stdout
+              assert len(re.findall(r'0:\s+dconst_0\s+1:\s+dreturn',code))==2,code
+              rows[name[:-6].replace('/','.')]=sha256(z.read(name)).hexdigest()
+          entries=',\n'.join('java.util.Map.entry('+json.dumps(k)+','+json.dumps(v)+')' for k,v in sorted(rows.items()))
+          Path('build-candidate/NoiseMemoPins.java').write_text('package com.dfsek.terra.addons.noise.paralithic.noise; final class NoiseMemoPins { static final java.util.Map<String,String> EXACT=java.util.Map.ofEntries('+entries+'); }\n')
+          Path('build-candidate/noise-memo-pins.json').write_text(json.dumps(rows,indent=2))
+          print('P121_SCOPED_MEMO_PINS',len(rows))
+          PYPINS
+          javac --release 21 -proc:none -cp "build-candidate/adapter:$EXPR_CP" -d build-candidate/erosion "$P/stage563-direct-expression-memo/NoiseMemoCache.java" "$P/stage563-direct-expression-memo/ExpressionScratch.java" build-candidate/NoiseMemoPins.java
+          python3 - "$ADDON" "$PRED" "$S/crosschunk/bounds/P121ReachCertificate.java" <<'PYPROOF'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys,zipfile,json
+          root=Path('ready/plugins/PNX-Terra/addons')
+          noise=Path(sys.argv[1]);pred=Path(sys.argv[2]);target=Path(sys.argv[3])
+          builder='com/dfsek/paralithic/eval/ExpressionBuilder.class'
+          expected={builder:'e6d5b1d55b2d202c93904f55416eae8c548a6c6d71a3227f32960fb8e8d42157','com/dfsek/terra/addons/noise/samplers/noise/ExpressionFunction.class':'f4e67de1a95768e7a13bf6a39e57d96ea45fa22c150ae6a443d64c7e7ff84d7f','com/dfsek/terra/addons/noise/normalizer/ExpressionNormalizer.class':'202d239041152c0b01f0c263fb2dd0cc68eebf4cf8d9493912708370795c0432'}
+          expected.update({"com/dfsek/terra/addons/noise/paralithic/noise/NoiseFunction2.class":"1f39bd0b03fb413b3223dfe3d3f7a96b1adce5815516c1de6102839224f8e2ff","com/dfsek/terra/addons/noise/paralithic/noise/SaltedNoiseFunction2.class":"ff3a36d80e22d733a157a3b3ef737c3f5f41532a2d0f90b5386e2465a7f2e4ac","com/dfsek/terra/addons/noise/samplers/noise/NoiseFunction.class":"d33f6aa7fecff786316395aceb6ca70f0f16e068bd88bf4b50628941bcc2fa89","com/dfsek/terra/addons/noise/samplers/noise/CellularSampler.class":"26ac315095d14eacbc73fd8b091847c39bba1f7c618eaa4703bc905e7d884b2a","com/dfsek/terra/addons/noise/samplers/noise/fractal/FractalNoiseFunction.class":"f4a0757428a776a7a5da39abe671ba45512136b32689eec18156d3e20405d3e0","com/dfsek/terra/addons/noise/samplers/KernelSampler.class":"792b26f6a74fd1e2b9bf3b9579c1076cb674c0eb8662af7b8c02b54f2c233a17"})
+          def rewrite(old,src,dest,wanted):
+              changes={p.relative_to(src).as_posix():p.read_bytes() for p in src.rglob('*.class')}
+              assert wanted.issubset(changes)
+              added=set(changes)-wanted
+              assert all(n.startswith('com/dfsek/paralithic/eval/PnxArgumentMarker') or n.startswith('com/dfsek/paralithic/eval/ExpressionArgumentProof') or (old==noise and (n.startswith('com/dfsek/terra/addons/noise/samplers/noise/ExpressionScratch') or n.startswith('com/dfsek/terra/addons/noise/paralithic/noise/NoiseMemoCache') or n.startswith('com/dfsek/terra/addons/noise/paralithic/noise/NoiseMemoPins'))) for n in added)
+              with zipfile.ZipFile(old) as z,zipfile.ZipFile(dest,'w') as w:
+                  assert all(sha256(z.read(n)).hexdigest()==expected[n] for n in wanted)
+                  assert not set(z.namelist())&added
+                  assert not any(e.filename.upper().startswith('META-INF/') and e.filename.upper().endswith(('.SF','.RSA','.DSA','.EC')) for e in z.infolist())
+                  for e in z.infolist():w.writestr(e,changes.pop(e.filename,z.read(e)))
+                  for n,b in changes.items():w.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+              with zipfile.ZipFile(old) as z,zipfile.ZipFile(dest) as w:
+                  a={n:sha256(z.read(n)).hexdigest() for n in z.namelist()};b={n:sha256(w.read(n)).hexdigest() for n in w.namelist()}
+                  assert set(a)-set(b)==set() and set(b)-set(a)==added and {n for n in a if a[n]!=b[n]}==wanted
+              return {'originalJar':sha256(old.read_bytes()).hexdigest(),'derivedJar':sha256(dest.read_bytes()).hexdigest(),'changedClass':{n:[a[n],b[n]] for n in wanted},'addedClasses':{n:b[n] for n in added},'unchangedZipEntries':len(a)-len(wanted)}
+          no=Path('build-candidate/erosion-addon.jar');pr=Path('build-candidate/predicate-addon.jar')
+          proof={'noise':rewrite(noise,Path('build-candidate/erosion'),no,set(expected)),'predicate':rewrite(pred,Path('build-candidate/predicate'),pr,{builder})}
+          original=sha256();candidate=sha256()
+          files=sorted((f for f in root.rglob('*') if f.is_file()),key=lambda f:f.relative_to(root).as_posix().encode())
+          for f in files:
+              assert not f.is_symlink()
+              n=f.relative_to(root).as_posix().encode()+b'\0';original.update(n);original.update(sha256(f.read_bytes()).digest())
+              candidate.update(n);candidate.update(sha256((no if f==noise else pr if f==pred else f).read_bytes()).digest())
+          base='2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e'
+          assert original.hexdigest()==base
+          s=target.read_text();before='|| !"'+base+'".equals(e.addonsSha256())';after='|| !exactDerivedExpressionFixture(e.addonsSha256())';assert s.count(before)==1;s=s.replace(before,after)
+          callsite='    private static String rowsDigest() {';assert s.count(callsite)==1
+          helper='''    private static boolean exactDerivedExpressionFixture(String actual) {
+                  if(!Boolean.getBoolean("pnxterra.fixture.erosionCertificate")||!"'''+candidate.hexdigest()+'''".equals(actual))return false;
+                  try{
+                      var root=java.nio.file.Path.of(".").toRealPath();var marker=root.resolve(".pnxterra-local-protocol-fixture");
+                      return java.nio.file.Files.isRegularFile(marker,java.nio.file.LinkOption.NOFOLLOW_LINKS)&&java.nio.file.Files.size(marker)<4096&&
+                          java.nio.file.Files.readString(marker).equals("pnxterra-local-protocol-fixture-v1\\n"+root+"\\n");
+                  }catch(java.io.IOException e){return false;}
+              }
+
+          '''
+          target.write_text(s.replace(callsite,helper+callsite))
+          proof.update(originalAddons=base,derivedAddons=candidate.hexdigest());Path('build-candidate/erosion-proof.json').write_text(json.dumps(proof,indent=2));print(json.dumps(proof,indent=2))
+          PYPROOF
+          sha256sum build-candidate/erosion-addon.jar build-candidate/predicate-addon.jar | tee build-candidate/erosion-addon.sha256
+          javac --release 21 -proc:none -cp "build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:$EXPR_CP" -d build-candidate/expression-tests "$P/stage429-expression-scratch/ExpressionScratchContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -cp "build-candidate/adapter:build-candidate/expression-tests:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:$EXPR_CP" com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratchContracts
+          PARENT="$P/stage436-parent-marker"
+          javac --release 21 -proc:none -cp ready/plugins/PNX-Terra-1.0.0.jar -d build-candidate/adapter "$P/stage563-direct-expression-memo/PnxArgumentMarker.java" "$P/stage555-native-math-expression-proof/PnxMemoExpressionProof.java" "$SCALAR/PnxScalarCompiler.java" "$PARENT/ExpressionArgumentProof.java"
+          java -cp "build-candidate/transform:$EXPR_CP" InjectExpressionScratch ready/plugins/PNX-Terra-1.0.0.jar build-candidate/adapter parent
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.samplers.noise.ExpressionScratchContracts
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$SCALAR/ScalarContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.samplers.noise.ScalarContracts
+          python3 - "$ADDON" <<'PYSEED'
+          import sys,zipfile,hashlib
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert hashlib.sha256(z.read('com/dfsek/terra/addons/noise/paralithic/noise/SeedContext.class')).hexdigest()=='01f9cc041a4f86bc19c3b28e15da914945394e853fa2b73d0098f1e7cb37b1a0'
+          PYSEED
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$P/stage520-seed-context-unused/SeedContextUnusedContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.seedContextUnused=true -Dpnxterra.fixture.seedContextUnusedShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.samplers.noise.SeedContextUnusedContracts
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$P/stage541-scoped-noise-memo/ScopedNoiseMemoContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.paralithic.noise.ScopedNoiseMemoContracts
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$P/stage563-direct-expression-memo/DirectExpressionMemoContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoExtraGraph=true -Dpnxterra.fixture.exactNoiseMemoNativeMath=true -Dpnxterra.fixture.directExpressionMemoCandidate=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.samplers.noise.DirectExpressionMemoContracts
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoExtraGraph=true -Dpnxterra.fixture.exactNoiseMemoNativeMath=true -Dpnxterra.fixture.directExpressionMemoCandidate=true -Dpnxterra.fixture.directExpressionMemo=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.samplers.noise.DirectExpressionMemoContracts
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$P/stage548-exact-extra-sampler-graph/ExtraNoiseGraphContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoExtraGraph=true -Dpnxterra.fixture.exactNoiseMemoNativeMath=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.paralithic.noise.ExtraNoiseGraphContracts
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoExtraGraph=true -Dpnxterra.fixture.exactNoiseMemoNativeMath=true -Dpnxterra.fixture.exactNoiseMemoLarger=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.terra.addons.noise.paralithic.noise.ExtraNoiseGraphContracts
+          javac --release 21 -proc:none -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" -d build-candidate/expression-tests "$P/stage555-native-math-expression-proof/ExactNativeMathProofContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.paralithic.eval.ExactNativeMathProofContracts
+          java -Xmx512m -Dpnxterra.fixture.expressionScratch=true -Dpnxterra.fixture.expressionScalar=true -Dpnxterra.fixture.exactNoiseMemo=true -Dpnxterra.fixture.exactNoiseMemoNativeMath=true -Dpnxterra.fixture.exactNoiseMemoShadow=true -cp "build-candidate/expression-tests:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:build-candidate/erosion-addon.jar:build-candidate/predicate-addon.jar:ready/powernukkitx.jar" com.dfsek.paralithic.eval.ExactNativeMathProofContracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/delegate/PNXBlockType.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/bounds/GridSourceBounds.java" "$P/stage424-fast-sparse-target/FastSparseTargetCache.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$LANE/PnxLevelExecutor.java" "$READBACK/PnxDurableProjectionReadback.java" "$READBACK/PnxChunkHandle.java" "$S/crosschunk/journal/PlacementDigest.java" "$P/stage414-raw-target-digest/RawBlockOnlyDigest.java" "$S/crosschunk/finalize/ChunkFinalizationCoordinator.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java" "$S/crosschunk/journal/JournalHeapBudget.java" "$ASYNC/JournalCommittedDiskUsage.java" "$R/RegionalEventRouting.java" "$WAL/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$P/stage328-durable-placement-locator/DurablePlacementLocator.java" "$P/stage398-atomic-capacity-boundary/IncrementalEpoch.java" "$Z/CowNativeIndex.java" "$P/stage386-selected-cow-retire/PackedCowObjects.java" "$P/stage397-compact-locator-capacity/CompositeEpoch.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java" "$P/stage422-native-ascii-validation/NativeAsciiValidation.java" "$P/stage472-routing-scratch/NativeRoutingScratch.java" "$P/stage423-control-sample-scratch/ControlSampleScratch.java"
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$P/stage503-anchor-weight-size/InjectAnchorIntentLength.java" "$P/stage505-stable-placement-identity/InjectStablePlacementIdentity.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectAnchorIntentLength ready/plugins/PNX-Terra-1.0.0.jar build-candidate/adapter
+          java -cp build-candidate/transform:ready/powernukkitx.jar InjectStablePlacementIdentity ready/plugins/PNX-Terra-1.0.0.jar build-candidate/adapter
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$P/stage503-anchor-weight-size/AnchorPlacementWeight.java" "$S/crosschunk/journal/DiagnosticAnchorPlacementBuffer.java" "$P/stage505-stable-placement-identity/StablePlacementIdentity.java"
+          mkdir -p build-candidate/digest-contracts
+          CP="build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A"
+          javac --release 21 -proc:none -cp "$CP" -d build-candidate/digest-contracts "$P/stage501-ascii-selected-row/AsciiSelectedRowContracts.java" "$P/stage502-selected-payload-reuse/SelectedPayloadReuseContracts.java" "$P/stage503-anchor-weight-size/AnchorPlacementWeightContracts.java" "$P/stage505-stable-placement-identity/StablePlacementIdentityContracts.java"
+          java -Xmx512m -Dpnxterra.fixture.routingScratch=true -cp "build-candidate/digest-contracts:$CP" org.powernukkitx.terra.crosschunk.journal.AsciiSelectedRowContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:$CP" org.powernukkitx.terra.crosschunk.journal.SelectedPayloadReuseContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:$CP" org.powernukkitx.terra.crosschunk.journal.AnchorPlacementWeightContracts
+          java -Xmx512m -Dpnxterra.fixture.stablePlacementIdentity=true -Dpnxterra.fixture.stablePlacementIdentityShadow=true -cp "build-candidate/digest-contracts:$CP" org.powernukkitx.terra.crosschunk.journal.StablePlacementIdentityContracts
+          javac --release 21 -proc:none -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage441-ephemeral-thin-locator/ThinPlacementContracts.java" "$P/stage444-memory-metadata-seal/FullTailContracts.java" "$P/stage446-aggregate-index-admission/AggregateAdmissionContracts.java" "$P/stage453-roll-heap-pressure/RollHeapPressureContracts.java" "$P/stage465-selected-lookup-envelope/LookupEnvelopeContracts.java" "$P/stage464-selected-native-frame/SelectedNativeFrameContracts.java" "$P/stage482-target-digest-envelope/TargetDigestEnvelopeContracts.java" "$P/stage472-routing-scratch/NativeRoutingScratchContracts.java" "$P/stage422-native-ascii-validation/NativeAsciiContracts.java" "$P/stage423-control-sample-scratch/ControlScratchContracts.java"
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.thinPlacementMemory=true -Dpnxterra.fixture.thinPlacementSpillUnit=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.ThinPlacementContracts thin-memory-test
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.thinPlacementMemory=true -Dpnxterra.fixture.fullTailMemory=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.FullTailContracts full-tail-test
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.thinPlacementMemory=true -Dpnxterra.fixture.fullTailMemory=true -Dpnxterra.fixture.fastSmallMemory=true -Dpnxterra.fixture.aggregateIndexAdmission=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.FullTailContracts full-tail-direct-test
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.thinPlacementMemory=true -Dpnxterra.fixture.fullTailMemory=true -Dpnxterra.fixture.fastSmallMemory=true -Dpnxterra.fixture.thinPlacementSpillUnit=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.ThinPlacementContracts full-tail-direct-spill-test
+          java -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.AggregateAdmissionContracts
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.RollHeapPressureContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.SelectedNativeFrameContracts
+          java -Xmx512m -Dpnxterra.fixture.routingScratch=true -cp "build-candidate/digest-contracts:build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.NativeRoutingScratchContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:build-candidate/adapter" org.powernukkitx.terra.crosschunk.journal.NativeAsciiContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.ControlScratchContracts
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.selectedLookupEnvelope=true -Dpnxterra.fixture.targetDigestEnvelope=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.TargetDigestEnvelopeContracts
+          java -Xmx512m -Dpnxterra.journal.heap.testOnlyAllowHeapOnly=true -Dpnxterra.fixture.selectedLookupEnvelope=true -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.LookupEnvelopeContracts
+          javac --release 21 -proc:none -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage422-native-ascii-validation/NativeAsciiContracts.java" "$P/stage423-control-sample-scratch/ControlScratchContracts.java"
+          java -Xmx512m -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.NativeAsciiContracts
+          java -Xmx512m -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.ControlScratchContracts
+          javac --release 21 -proc:none -cp build-candidate/adapter -d build-candidate/digest-contracts "$P/stage424-fast-sparse-target/FastSparseTargetContracts.java"
+          java -Xmx384m -cp build-candidate/digest-contracts:build-candidate/adapter org.powernukkitx.terra.crosschunk.bounds.FastSparseTargetContracts
+          javac --release 21 -proc:none -cp build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar -d build-candidate/digest-contracts "$P/stage531-precise-grid-sources/GridSourceBoundsContracts.java"
+          java -cp build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar org.powernukkitx.terra.crosschunk.bounds.GridSourceBoundsContracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage414-raw-target-digest/RawTargetDigestContracts.java"
+          java -cp "build-candidate/digest-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.RawTargetDigestContracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/digest-contracts "$P/stage417-raw-frame-route/RawFrameRouteContracts.java"
+          java -cp "build-candidate/digest-contracts:build-candidate/production-candidate-core.jar:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.RawFrameRouteContracts
+          mkdir -p build-candidate/cell-contracts
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/cell-contracts "$P/stage322-cellvalue-specialization/CellValueContracts.java" "$P/stage346-vertical-cellvalue-certificate/VerticalCertificateContracts.java"
+          java -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.CellValueContracts
+          java -XX:ActiveProcessorCount=3 -Xmx1024m -cp "build-candidate/cell-contracts:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.VerticalCertificateContracts | tee vertical-contracts.log
+          mkdir -p build-candidate/deferred-contract
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/deferred-contract "$ASYNC/DeferredInventoryContracts.java"
+          java -cp "build-candidate/deferred-contract:build-candidate/adapter:ready/plugins/PNX-Terra-1.0.0.jar:$A" org.powernukkitx.terra.crosschunk.journal.DeferredInventoryContracts deferred-inventory-test
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
+          sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
+      - name: Restore exact official dependency cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/pnx-deps/lombok-1.18.42.jar
+          key: pnx-lombok-1.18.42-official-v1
+      - name: Prepare disposable loopback-only self-signed fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage287-native-network
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          git fetch --depth 1 origin work/r16-true-anchor-priority-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p network-exp/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} network-exp/{auth-classes,probe-classes,metrics-classes,payload}
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java network-exp/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > network-exp/auth.patch
+          (cd network-exp/auth-src && patch -p1 < ../auth.patch)
+          dep="$HOME/.cache/pnx-deps/lombok-1.18.42.jar"
+          if test -s "$dep"; then cp "$dep" network-exp/lombok.jar
+          else curl -fsSL --retry 6 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o network-exp/lombok.jar; fi
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  network-exp/lombok.jar' | sha256sum -c
+          javac --release 25 -cp "build-candidate/production-candidate-core.jar:network-exp/lombok.jar" -processorpath network-exp/lombok.jar -implicit:none -sourcepath '' -d network-exp/auth-classes $(find network-exp/auth-src -name '*.java')
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          base=Path('network-exp')
+          with zipfile.ZipFile('build-candidate/production-candidate-core.jar') as old,zipfile.ZipFile(base/'fixture-core.jar','w') as new:
+              changes={p.relative_to(base/'auth-classes').as_posix():p.read_bytes() for p in (base/'auth-classes').rglob('*.class')}
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PY
+          cp recovery-r16/candidates/stage435-real-cotravel/NativeTerraOfflineSpawnProbe.java network-exp/
+          cp recovery-r16/candidates/stage588-native-desert-well/run.py network-exp/run.py
+          cp recovery-r16/candidates/stage384-combined-dual-inventory/R16NetworkReadinessProbe.java network-exp/
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
+          javac --release 21 -proc:none -cp "build-candidate/adapter:build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar" -d network-exp/probe-classes recovery-r16/candidates/stage477-stopped-active-authority/StoppedEpochAudit.java
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > network-exp/metrics-classes/plugin.yml
+          jar cf network-exp/NetworkReadinessProbe.jar -C network-exp/metrics-classes .
+          git -C ready archive HEAD | tar -x -C network-exp/payload
+          mkdir network-exp/payload/engine network-exp/payload/plugins/R16StructureRegistry network-exp/payload/plugins/R16NetworkReadinessProbe
+          cp network-exp/fixture-core.jar network-exp/payload/engine/powernukkitx.jar
+          cp build-candidate/production-candidate-adapter.jar network-exp/payload/plugins/PNX-Terra-1.0.0.jar
+          cp build-candidate/erosion-addon.jar network-exp/payload/plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar
+          cp build-candidate/predicate-addon.jar network-exp/payload/plugins/PNX-Terra/addons/Terra-config-number-predicate-1.0.0-BETA+016961c19-all.jar
+          cp network-exp/NetworkReadinessProbe.jar network-exp/payload/plugins/
+          git fetch --depth 1 origin work/r16-p121-pregen-plugin-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 7b9292a765c7c6a5800f8daf2f2e70004d2bd253
+          mkdir -p network-exp/payload/plugins/PNXRTP
+          Q=recovery-r16/candidates/stage352-real-forward-corridor
+          mkdir -p plugin-source
+          git archive FETCH_HEAD PNXRTP/src PNXRTP/build-p121.sh | tar -x -C plugin-source
+          pkg=plugin-source/PNXRTP/src/main/java/ru/leshaxarisha/pnxrtp
+          cp "$Q/PNXRTP.java" "$Q/PrefetchPlanner.java" "$pkg/"
+          cp "$Q/PrefetchContracts.java" plugin-source/PNXRTP/src/test/java/ru/leshaxarisha/pnxrtp/
+          core=$(realpath build-candidate/production-candidate-core.jar)
+          (cd plugin-source/PNXRTP && bash build-p121.sh "$core")
+          cp plugin-source/PNXRTP/target-p121/PNXRTP-1.2.0-P121.jar network-exp/payload/plugins/PNXRTP.jar
+          sha256sum network-exp/payload/plugins/PNXRTP.jar | tee build-candidate/plugin-candidate.sha256
+          git show FETCH_HEAD:PNXRTP/examples/config.properties > network-exp/payload/plugins/PNXRTP/config.properties
+          mv network-exp/payload/resource_packs network-exp/resource_packs_backup
+          mkdir network-exp/payload/resource_packs
+          ln -s "$JAVA_HOME" jdk25
+      - name: Actual dual native parent builder marker scratch compare
+        env:
+          PNX_SPARSE_FAST: ${{ matrix.sparse }}
+          PNX_SEED: ${{ matrix.seed }}
+          PNX_EXPR_SCRATCH: ${{ matrix.expr }}
+          PNX_THIN_MEMORY: 'false'
+          PNX_FULL_TAIL_MEMORY: 'false'
+          PNX_AGG_ADMISSION: 'false'
+          PNX_FAST_SMALL_MEM: 'false'
+          PNX_ROLL_RELIEF: 'true'
+          PNX_LOOKUP_ENVELOPE: 'false'
+          PNX_SELECTED_VERIFY: 'false'
+          PAIR_ORDER: ${{ matrix.order }}
+          PNX_COTRAVEL: ${{ matrix.cotravel }}
+          PNX_RAW_DIGEST: ${{ matrix.raw }}
+          PNX_RAW_ROUTE: ${{ matrix.rawRoute }}
+          PNX_TRAVEL: ${{ matrix.travel }}
+          PNX_MEMO: ${{ matrix.memo }}
+          PNX_COMPUTE: '2'
+          PNX_CAP: ${{ matrix.cap }}
+          PNX_CERT: ${{ matrix.certificate }}
+          PNX_RESERVE: ${{ matrix.reserve }}
+          PNX_HEAP: ${{ matrix.heap }}
+          PNX_PREFETCH_NEAR: ${{ matrix.near }}
+          PNX_LIGHT_DEBT: ${{ matrix.debt }}
+          PNX_MULTI_DEBT: 'true'
+          PNX_DUAL: 'true'
+          PNX_COMPACT_FIRST: ${{ matrix.compact }}
+          PNX_ELASTIC: ${{ matrix.elastic }}
+          PNX_REAL_FORWARD: ${{ matrix.forward }}
+          PNX_COMPLETION_LANE: 'true'
+          PNX_READBACK: ${{ matrix.readback }}
+        run: |
+          set -euo pipefail
+          mkdir pair-evidence
+          for mode in $PAIR_ORDER; do
+            test "$mode" = off || test "$mode" = on
+            flag=false; forwardCap=4; if test "$mode" = on; then flag=true; fi
+            arm="paired-$mode"; test ! -e "$arm"
+            cp -a network-exp "$arm"
+            echo "P121_PAIRED_BEGIN $mode seed=$PNX_SEED"
+            status=0; PNX_THIN_MEMORY=true PNX_FULL_TAIL_MEMORY=true PNX_AGG_ADMISSION=true PNX_FAST_SMALL_MEM=true PNX_ROLL_RELIEF=true PNX_LOOKUP_ENVELOPE=true PNX_SELECTED_VERIFY=true PNX_FAIR_ZERO=true PNX_ASCII_CONTROL=true PNX_REAL_FORWARD=true PNX_EXPR_SCRATCH=on PNX_EXPR_SCALAR=on PNX_TARGET_DIGEST=true PNX_FAST_AIR=true PNX_FORWARD_CAP="$forwardCap" PNX_SELECTED_ALLOC=true PNX_SEED_UNUSED=false PNX_PRECISE_GRID=true PNX_SCOPED_MEMO=true PNX_NATIVE_MATH=true PNX_EXTRA_GRAPH=true PNX_MEMO_LARGER=false PNX_DIRECT_EXPR_MEMO=false PNX_WELL_TARGET_LOCAL="$flag" PNX_ANCHOR_STAGING_WAIT=true python3 -u "$arm/run.py" || status=$?
+            mkdir "pair-evidence/$mode"
+            for f in result.json server.log R16FixtureA.log R16FixtureB.log cold-server.log cold-R16FixtureA.log cold-R16FixtureB.log; do
+              test ! -f "$arm/$f" || cp "$arm/$f" "pair-evidence/$mode/"
+            done
+            echo "$status" > "pair-evidence/$mode/exit.txt"
+            rm -rf -- "$arm"
+          done
+      - name: Paired exact actual dual movement and cold recovery
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          result={}
+          for mode in ('off','on'):
+            root=Path('pair-evidence')/mode
+            assert root.joinpath('exit.txt').read_text().strip()=='0'
+            r=json.loads(root.joinpath('result.json').read_text())
+            assert r['dual'] and r['firstJoinNoPrewarm'] and len(r['cpuAffinity'])==3
+            assert r['functionalPass'] and r['offlineIdentityAcceptance'] and r['inventoryAcceptance'] and r['combinedRecoveryAcceptance']
+            assert r['batchDeltaEpochs'] and r['cohortWitness']>0 and r['multiDebtWitness']>0
+            assert r['freshCompactMode']=='true' and r['freshMountableBytes'] and r['coldMountableBytes']
+            assert all(x[3]=='true' for x in r['freshMountableBytes']+r['coldMountableBytes'])
+            assert r['seed']==int('${{ matrix.seed }}') and r['leafFence'] and not r['coldGenerationErrors']
+            assert r['persistDigestTimings'] and r['rawDigestCounts'][-1]['blockOnly']>0
+            assert r['fullTailAdmissions'] and r['fullTailSnapshots'] and r['fullTailSeals'] and r['aggregateIndexWitness'] and r['memDirectPut'] and r['memDirectPreflight']
+            assert r['lookupEnvelopeWitness'] and r['selectedNativeWitness'], 'actual combined paths absent'
+            assert r['coTravel']==('${{ matrix.motion }}'=='together') and r['routingScratchWitness'] and r['asciiShadows'] and r['controlScratchWitness']
+            assert r['scalarExpressionUsed']>0 and r['targetDigestEnvelopeWitness'] and r['airProof'] and r['airShadow'] and r['airFastWitness']
+            cap=4
+            assert r['forwardCapWitness'] and all(x[0]==cap and x[1]<=cap and x[2]<=16 for x in r['forwardCapWitness']), 'actual forward bound mismatch'
+            assert r['anchorWeightSize'], 'exact anchor pressure fix missing in either arm'
+            assert r['asciiRows'] and any('n=128' in x for x in r['asciiRowsShadow'])
+            assert r['payloadReuse'] and any('n=128' in x for x in r['payloadReuseShadow'])
+            assert r['placementIdentity'] and any('n=128' in x for x in r['placementIdentityShadow'])
+            assert r['scopedMemoHits'] and any('hits=262144' in x for x in r['scopedMemoHits']) and any('n=32768' in x for x in r['scopedMemoShadow'])
+            assert r['nativeMathMarks'] and r['nativeMathGraph'] and r['extraGraphAdmissions']
+            assert all(x.endswith('slots=8192') for x in r['scopedMemoHits'] if 'slots=' in x) and any(x.endswith('slots=8192') for x in r['scopedMemoHits'])
+            assert not r['directExprMemo'] and not r['directExprShadow']
+            if mode=='on':assert any('cross=true' in x for x in r['wellTargetLocal']), 'actual natural cross-boundary well fixture coverage absent'
+            else:assert not r['wellTargetLocal']
+            assert len(r['anchorStagingWait'])==len(r['anchorStagingResumed'])
+            assert r["preciseGridInventory"] and r["preciseGridShadow"] and any(int(x.rsplit("=",1)[1])>0 for x in r["preciseGridShadow"]), "actual reduced source witness absent"
+            result[mode]=r
+          assert result['off']['cpuAffinity']==result['on']['cpuAffinity']
+          for key in ('fixedRawProof','fixedAckProof'):
+            a=result['off'][key];b=result['on'][key];common=sorted(set(a)&set(b))
+            assert len(common)>=9,(key,'insufficient actual fixed-coordinate overlap',len(common))
+            diff=[(k,a[k],b[k]) for k in common if a[k]!=b[k]]
+            assert not diff,(key,'cross-arm fixed-coordinate difference',diff[:10])
+            print('P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE',key,'common=',len(common),'off=',len(a),'on=',len(b))
+          Path('pair-evidence/fixed-coordinate-equivalence.json').write_text(json.dumps({m:{k:r[k] for k in ('fixedRawProof','fixedAckProof')} for m,r in result.items()},indent=2))
+          summary={mode:{'spawn':{k:v['spawnSeconds'] for k,v in r['players'].items()},'phases':{k:v['phases'] for k,v in r['players'].items()},'tps':r['minTickTps'],'p95':r['p95TickIntervalMs'],'strict':r['strictMotionGate'],'cold':r['coldReconnect']['spawns'],'pressure':r['rollPressureWitness'],'freshDeferrals':r['freshStoppedAudit']['deferrals'],'coldDeferrals':r['coldReconnect']['stoppedAudit']['deferrals'],'ascii':r['asciiShadows'][-6:],'controlScratch':r['controlScratchWitness'][-1:],'near':r['ordinaryNearWitness'][-3:],'forward':r['ordinaryForwardWitness'][-3:],'forwardCap':r['forwardCapWitness'][-6:],'anchorWeight':r['anchorWeightSize'][-3:],'asciiRows':r['asciiRows'][-2:],'payloadReuse':r['payloadReuse'][-2:],'placementIdentity':r['placementIdentity'][-2:],'wellTargetLocal':r['wellTargetLocal'][-8:],'anchorStagingWait':r['anchorStagingWait'],'anchorStagingResumed':r['anchorStagingResumed'],'portalTargetLocal':r['portalTargetLocal'][-8:],'directExprMemo':r['directExprMemo'][-8:],'directExprShadow':r['directExprShadow'][-6:],'extraGraphAdmissions':r['extraGraphAdmissions'][-8:],'nativeMathMarks':r['nativeMathMarks'][-8:],'nativeMathGraph':r['nativeMathGraph'][-8:],'scopedMemoHits':r['scopedMemoHits'][-8:],'scopedMemoShadow':r['scopedMemoShadow'][-6:],'scalarUsed':r['scalarExpressionUsed'],'digestEnvelope':r['targetDigestEnvelopeWitness'][-2:],'airFast':r['airFastWitness'][-2:],'lookupEnvelope':r['lookupEnvelopeWitness'][-1:]}for mode,r in result.items()}
+          Path('pair-evidence/paired-summary.json').write_text(json.dumps(summary,indent=2))
+          print('P121_PAIRED_SUMMARY',json.dumps(summary,indent=2))
+          PY
+      - name: Preserve actual native dual evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-target-local-native-desert-well-${{ matrix.seed }}-${{ matrix.motion }}
+          path: |
+            pair-evidence/
+            build-candidate/erosion-proof.json
+            build-candidate/noise-memo-pins.json
+            build-candidate/erosion-addon.sha256
+            build-candidate/production-candidate.sha256
+            build-candidate/plugin-candidate.sha256
+          if-no-files-found: warn
+
+# Retained thin cache independently admitted, never a borrowed recovery child.
+
+# Native path validation may create directories; unit forbids files, not directories.
+
+# Exact explicit NavigableMap import in native index overlay.
+
+# Flag-off uses original Lease directly, no wrapper or retained optional reservation.
