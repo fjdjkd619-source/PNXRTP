@@ -1,0 +1,47 @@
+{
+  "run": 52874475154,
+  "shadow": {
+    "job": 163687755213,
+    "shadowRle": true,
+    "shadowStable": true,
+    "sharedHits": true,
+    "total": 323.39,
+    "warmSpawn": 18.01,
+    "tps": 18.28,
+    "anchors": 458,
+    "durable": 122,
+    "rates": [
+      1.75,
+      0.208
+    ],
+    "distance": [
+      80.262,
+      15.999
+    ],
+    "near": [
+      3,
+      3
+    ]
+  },
+  "timed": {
+    "job": 163687754805,
+    "total": 287.42,
+    "warmSpawn": 4.5,
+    "tps": 18.12,
+    "anchors": 494,
+    "durable": 113,
+    "rates": [
+      0.875,
+      0.542
+    ],
+    "distance": [
+      96.26,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ]
+  },
+  "conclusion": "Packed exact cache functional shadow pass; timed improves slow/fast relative to stage311 but still fails both threshold/genuine fast motion. Do not promote."
+}

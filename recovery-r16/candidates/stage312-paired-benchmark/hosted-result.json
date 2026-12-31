@@ -1,0 +1,91 @@
+{
+  "scope": "3 CPU affinity, two compute workers, native real-client fixture. Exact same-host paired crossover shows runner variability. No promotion.",
+  "run": 52873644503,
+  "pairs": [
+    {
+      "job": 163685014535,
+      "order": "baseline-first",
+      "baseline": {
+        "total": 275.94,
+        "spawn": 2.5,
+        "tps": 18.39,
+        "anchors": 557,
+        "durable": 136,
+        "rates": [
+          0.333,
+          0.333
+        ],
+        "distance": [
+          96.26,
+          111.993
+        ],
+        "near": [
+          3,
+          1
+        ]
+      },
+      "memo": {
+        "total": 266.42,
+        "spawn": 3.5,
+        "tps": 17.39,
+        "anchors": 628,
+        "durable": 154,
+        "rates": [
+          1.667,
+          1.125
+        ],
+        "distance": [
+          121.325,
+          81.594
+        ],
+        "near": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "job": 163685014818,
+      "order": "memo-first",
+      "baseline": {
+        "total": 342.68,
+        "spawn": 8.01,
+        "tps": 17.79,
+        "anchors": 383,
+        "durable": 106,
+        "rates": [
+          0.667,
+          0.5
+        ],
+        "distance": [
+          64.263,
+          32.264
+        ],
+        "near": [
+          2,
+          1
+        ]
+      },
+      "memo": {
+        "total": 313.09,
+        "spawn": 3,
+        "tps": 17.61,
+        "anchors": 453,
+        "durable": 122,
+        "rates": [
+          0.542,
+          0
+        ],
+        "distance": [
+          96.26,
+          0
+        ],
+        "near": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "conclusion": "Memo improves total warm preparation in both pair orderings; one pair improved packet rates, other declined. Neither sustained real fast motion or coverage/TPS, no release."
+}
