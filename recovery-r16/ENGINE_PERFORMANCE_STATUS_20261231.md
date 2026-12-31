@@ -1,0 +1,46 @@
+# PNXRTP / Fantasy R16 — checkpoint 2026-12-31 14:23 MSK
+
+**Not a release.** No new ready server ZIP; no modifications to the owner's live Nexuz instance. The frozen earlier test package remains on `work/r16-p121-ready-server-20261230` at `e52f4b9e89b86e69b62479a8feeeaef1f7767076`.
+
+## Verification boundary
+
+The following results are from real native PNX/Terra server processes and two independent local Bedrock-protocol clients on GitHub Actions, Java 25, 3 CPU affinity, 2560 MiB JVM heap. They are not measurements of Nexuz or actual Android devices. The clients perform real movement with observed server positions, not repeated teleportation. The old live test reported gaps in terrain and 0.2–0.5 visible chunks/s. No candidate here yet passes **all** sustained movement requirements.
+
+Strict entry gate remains: both players each 24 s slow/fast motion; actual forward ≥85/170 blocks; ≥1 newly delivered unique chunk/s each mean and every rolling 6 s ≥6; exact near 3×3 coverage throughout, TPS ≥18, p95 tick sample interval ≤1250 ms; no generation/identity/persistence errors, independent save/cold readback. Higher speed is preferred. Generator ≥95% and R16 100% remain separate final acceptance gates; art/natural occurrence/loot/mobile visual are not validated by engine tests.
+
+## Confirmed correctness work
+
+- Stage397: synthetic native 1,146,880-record journal, 29 sealed segments, cold mount 35.218 ms, stopped no-write process 2.762 s; previous raw/receipt unchanged. This is journal scaling evidence, not terrain startup or real-host performance.
+- Stage421: observed direct native `BlockLeaves.onUpdate → Level.setBlock` modifying private target before publication. Exact boundary fence defers that mutation until the actual native publication boundary, with original scheduled leaf callback retained. On/off controlled witness, natural former mismatch site and dual fresh/cold raw proof. No disabled physics or fabricated COMPLETE.
+- Stage433: deliberate process halt after full authoritative WAL group force and first derived shard publication. Recovered exact 32 rows, no duplicates, no false completion/ACK, 6176 final placement records/6208 links match uninterrupted control and repeat-cold; previous sealed bytes/receipt unchanged. This is isolated native journal crash evidence.
+- Distinct offline identities and persisted separate inventories (Apple3/Bread5) across actual native loopback reconnect; self-signed test fixture code is not a production auth change.
+
+## Recent performance experiments
+
+| Candidate | First joint spawn (s) | Slow / fast delivered unique chunks per second, A and B | Strict |
+|---|---:|---|---|
+| Stage437 synchronous root writer | 84.599 | A 1.000/.167, B .917/.167 | RED |
+| Stage437 bounded async writer | 129.020 | A .583/.417, B .375/.292 | RED |
+| Stage438 scratch off, profile | 120.674 | A .458/.167, B .500/.292 | RED |
+| Stage438 scratch on, profile | 156.241 | A .333/.292, B .417/.250 | RED |
+| Stage439 scalar off (scratch on) | 134.043 | A .625/.167, B .417/.333 | RED |
+| Stage439 verified scalar on | 61.092 | A .958/.625, B 1.083/.417 | RED |
+| Stage439 scalar shadow | 101.212 | A .500/.375, B .458/.167 | RED |
+| Stage440 decoded COW page cache off | 88.162 | A .875/.542, B .833/.375 | RED |
+| Stage440 decoded COW page cache on | 120.177 | A .583/.125, B .417/.167 | RED |
+| Stage440 decoded COW page cache shadow | 96.617 | A .750/.333, B .625/.333 | RED |
+
+All above completed functional/cold/inventory checks; none is a promotion decision. Hosted runners can differ even at equal affinity, so Stage442 pairs flags in sequential fresh copies on the same runner.
+
+- **Stage438 JFR:** over approximately 59 seconds motion, scratch off compute estimated allocations 32.49 GB, `double[]` 13.04 GB, journal park 37.19 s; scratch on 17.10 GB, `double[]` 3.95 GB, journal park 49.86 s. Allocation samples are estimated churn, not resident memory; different work completed. A specific allocation reduction is demonstrated, but overall throughput remains constrained by journal and dependencies.
+- **Stage439:** exact new scalar entry on actual generated classes, original array entry kept, constant reads only, fresh context, malformed/unproved forms use existing path. 1,152+ actual class admissions, 32,768 raw-bit shadow checks passed. One strong sample, not a reliable rate guarantee; paired test in progress.
+- **Stage440:** bounded decoded page reuse only after mandatory fresh full SHA-checked object read. Actual shadow 32,768 checks, unit 24,576 comparisons and corruption/missing/wrong-bucket failures; on path >151k hits. No robust throughput improvement; do not select on performance evidence.
+
+## Ongoing work
+
+- Stage441 bounded ephemeral *local thin placement location* prototype: only exact receipt-bound writable composite tail, 32-byte spool pointers, authoritative WAL and spool validation unchanged, fixed admission plus disk spill at cap; sealed history already omits placement pointer shards and rebuilds stable locators from the verified WAL. No legacy/ordinary mode change. Both actual arms built and started; mandatory native cold and controlled crash gates are still open. Run [52954957376](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/52954957376).
+- Stage442 same-host scalar pair, two seeds with reversed order, full native dual/cold gates. Run [52955123502](https://github.com/fjdjkd619-source/PNXRTP/actions/runs/52955123502).
+
+## Evidence
+
+See `recovery-r16/evidence/stage437-native-*.json`, `stage438-native-*.json`, `stage438-profile-*.txt`, `stage439-native-*.json`, `stage440-native-*.json`, and candidate source directories. Use the full 62-section project specification, acceptance matrix and the latest `recovery-r16/POST_GENERATOR_ACCEPTANCE_20261231.md` for remaining world/art/biome/texture gates. The direction is a coherent, varied fantasy world with high-quality original structures and mobile-friendly visuals; speed fixes must not reduce content or correctness.
