@@ -10,7 +10,7 @@ public final class SourcePlanWitness{
  static List<PlacementRecord> records(int n){
   var list=new ArrayList<>(NativeScaleWitness.records(n));var anchor=a(n);int x=(anchor.x()+1)*16,z=anchor.z()*16;
   var key=new PlacementKey(W,999,anchor,"remote-only-source","synthetic-plan",anchor.x()*16,68,z,0,32);
-  list.add(new PlacementRecord(key,List.of(new BlockWrite(x,68,z,0,new byte[]{1,2,3})),List.of(new BlockEntityIntent(x,68,z,"synthetic-tile",new byte[]{9})),List.of(new PhysicsIntent(x,68,z,true)),List.of(new EntitySpawnIntent(UUID.nameUUIDFromBytes(("actor"+n).getBytes(java.nio.charset.StandardCharsets.UTF_8)),"synthetic-actor",x+.5,68,z+.5,0,0,new byte[]{7}))));
+  list.add(new PlacementRecord(key,List.of(new BlockWrite(x,68,z,0,new byte[]{1,2,3})),List.of(new BlockEntityIntent(x,68,z,"synthetic-tile",new byte[]{9})),List.of(new PhysicsIntent(x,68,z,true)),List.of(new EntitySpawnIntent(UUID.nameUUIDFromBytes(("actor"+n).getBytes(java.nio.charset.StandardCharsets.UTF_8)),"minecraft:armor_stand",x+.5,68,z+.5,0,0,new byte[]{7}))));
   return List.copyOf(list);
  }
  static String transcript(List<PlacementRecord> records)throws Exception{
