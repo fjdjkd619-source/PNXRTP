@@ -49,7 +49,7 @@ public final class BoundLocatorWitness {
   var locator=DurablePlacementLocator.build(root.resolve("segments"),segment,root.resolve("locator"),W);
   BoundLocatorSeal.publish(root,new BoundLocatorSeal.Seal(W,policy(),metadata.trust(),locator.trust(),state));
  }
- static Set<ChunkPos> targets(){var t=new TreeSet<ChunkPos>();for(int i:new int[]{0,3001,3002,3003})t.addAll(record(i,null).targetChunks());return t;}
+ static Set<ChunkPos> targets(){var t=new TreeSet<ChunkPos>();for(int i:new int[]{0,3001,3002,3003,3004})t.addAll(record(i,null).targetChunks());return t;}
  static void snapshot(PlacementJournal j,Path file)throws IOException{
   try(var out=new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(file,StandardOpenOption.CREATE_NEW)))){
    var s=j.stats();for(long n:new long[]{s.walBytes(),s.eventCount(),s.placementCount(),s.startedAnchorCount(),s.completedAnchorCount(),s.appliedChunkCount(),s.lastSequence()})out.writeLong(n);
@@ -93,10 +93,11 @@ public final class BoundLocatorWitness {
    long before=Files.size(tail);
    must(j.appendPlacement(first)<=cut&&j.lastSequence()==seq&&Files.size(tail)==before,"historical stable ID exact duplicate");
    refuse(()->j.appendPlacement(record(4000,actor.stableUuid())));must(Files.size(tail)==before,"prefix actor ownership rejection before WAL");
-   var grouped=List.of(record(3001,null),record(3002,null));for(var p:grouped)j.appendAnchorStarted(W,p.key().anchor());
+   var grouped=List.of(record(3001,null),record(3004,null));for(var p:grouped)j.appendAnchorStarted(W,p.key().anchor());
    var inserted=j.appendPlacementGroupForTest(grouped);must(inserted.size()==2&&inserted.get(1)>inserted.get(0),"bound grouped append");
    must(j.appendPlacementGroupForTest(grouped).equals(inserted),"bound group idempotence");
    for(var p:grouped){targets.addAll(p.targetChunks());j.appendAnchorCompleted(W,p.key().anchor());}
+   var separate=record(3002,null);j.appendAnchorStarted(W,separate.key().anchor());j.appendPlacement(separate);j.appendAnchorCompleted(W,separate.key().anchor());targets.addAll(separate.targetChunks());
    var acks=new TreeMap<ChunkPos,String>();for(var t:targets)acks.put(t,j.placementDigestFor(t));
    j.appendSettledGroupApplied(W,acks);
    long now=Files.size(tail);refuse(()->j.appendPlacement(record(4001,grouped.getFirst().entitySpawns().getFirst().stableUuid())));must(Files.size(tail)==now,"tail actor owner rejected before WAL");

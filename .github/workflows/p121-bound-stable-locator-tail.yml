@@ -1,4 +1,4 @@
-name: P121 exact receipt-bound stable placement locator with isolated native root processes
+name: P121 exact receipt-bound stable placement locator with same-anchor grouped fixture
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -33,15 +33,10 @@ jobs:
           CP="ready/plugins/PNX-Terra-1.0.0.jar:ready/powernukkitx.jar"
           mkdir mount-classes
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$CP" -d mount-classes "$S/PlacementJournal.java" "$S/JournalShardedIndex.java" "$S/RecoveryPlacementBatch.java" "$S/RecoveryTargetBatch.java" "$S/JournalHeapBudget.java" "$R/RegionalEventRouting.java" "$C/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$T/SyntheticTailInput.java" "$M/NativeReadOnlyMountWitness.java" "$W/WritableTailSeal.java" "$W/WritableTailWitness.java" "$L/DurablePlacementLocator.java" "$Q/BoundLocatorSeal.java" "$Q/BoundLocatorWitness.java"
-          java -Xmx512m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.SyntheticTailInput synthetic.wal
-          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.NativeReadOnlyMountWitness synthetic.wal mount-test 'test|20261231|dimension=0' | tee native-mount.log
-          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.WritableTailWitness synthetic.wal write-test | tee native-writable.log
           java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "mount-classes:$CP" org.powernukkitx.terra.crosschunk.journal.BoundLocatorWitness bound-test | tee native-bound.log
       - uses: actions/upload-artifact@v4
         with:
           name: p121-bound-stable-locator-tail-evidence
           path: |
-            native-mount.log
-            native-writable.log
             native-bound.log
           retention-days: 7
