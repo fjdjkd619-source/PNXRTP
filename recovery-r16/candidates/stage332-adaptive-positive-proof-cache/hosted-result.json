@@ -1,0 +1,56 @@
+{
+  "run": 52881501505,
+  "shadow": {
+    "job": 163711097604,
+    "verdict": "PASS exact native adaptive proof shadow",
+    "rate": [
+      0.125,
+      0
+    ],
+    "blocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      2,
+      2
+    ],
+    "tps": 18.64,
+    "total": 306.61,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      14.464,
+      24
+    ]
+  },
+  "timed": {
+    "job": 163711097246,
+    "verdict": "RED",
+    "rate": [
+      0.542,
+      0.208
+    ],
+    "blocks": [
+      94.393,
+      37.065
+    ],
+    "near": [
+      3,
+      2
+    ],
+    "tps": 17.63,
+    "total": 292.69,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      6.462,
+      21.424
+    ]
+  },
+  "note": "Both functional; exact geometry and positive cache correctness shadow, no performance promotion."
+}

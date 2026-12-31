@@ -1,0 +1,56 @@
+{
+  "run": 52881388454,
+  "shadow": {
+    "job": 163710716712,
+    "verdict": "PASS exact native state shadow",
+    "rate": [
+      0.375,
+      0.167
+    ],
+    "blocks": [
+      80.795,
+      10.399
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "tps": 18.57,
+    "total": 321.15,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      9.502,
+      13.902
+    ]
+  },
+  "timed": {
+    "job": 163710716974,
+    "verdict": "RED",
+    "rate": [
+      0.375,
+      0.125
+    ],
+    "blocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "tps": 16.37,
+    "total": 307.58,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      12.919,
+      21.369
+    ]
+  },
+  "note": "No performance promotion; later witness source correction not needed for these native results."
+}
