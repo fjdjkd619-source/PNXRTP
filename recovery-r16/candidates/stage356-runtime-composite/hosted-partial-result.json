@@ -1,0 +1,5 @@
+{
+  "run": 52893435886,
+  "job": 163750766995,
+  "verdict": "RED actual runtime historical full scan prohibitively slow: 8 native COMPLETE observations after 420.05s prewarm, 9 durable rows, 10 requests. No final result because runner timeout. Verified direct locator Stage359 removes repeated segment scans; still RED due synchronous rollover and cold process exit."
+}
