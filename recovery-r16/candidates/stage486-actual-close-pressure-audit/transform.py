@@ -14,7 +14,18 @@ b='''    /** Fixture-only actual dual-player shutdown witness. Resource pressure
         Path root=Path.of(".").toRealPath(),marker=root.resolve(".pnxterra-local-protocol-fixture");
         if(!Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)||Files.size(marker)>=4096
            ||!Files.readString(marker).equals("pnxterra-local-protocol-fixture-v1\\n"+root+"\\n"))return null;
-        long target=896L*1024*1024,extra=Math.max(0,JournalHeapBudget.availableBytesForTest()-target);
+        // A low pre-GC observation alone doesn't force pressure: maintenance
+        // may reclaim the heap. Charge an independent reservation against the
+        // absolute post-GC maximum, so even zero used heap cannot grant the
+        // seal while this lease is held. Test fixture only, same heap cap.
+        long maximum=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getMax();
+        if(maximum<=0||maximum>2560L*1024*1024
+           ||System.getProperty("pnxterra.journal.heap.nonJournalFloorBytes")!=null)return null;
+        long upper=Math.max(0,maximum-Math.max(256L*1024*1024,maximum/3));
+        long extra=upper-900L*1024*1024;
+        if(extra<=0)return null;
+        System.gc();
+        try{Thread.sleep(100);}catch(InterruptedException interrupted){Thread.currentThread().interrupt();return null;}
         JournalHeapBudget.Lease competing;
         try{competing=JournalHeapBudget.tryRetainThinEnvelope(extra);}
         catch(JournalHeapBudget.HeapAdmissionDeniedException denied){return null;}

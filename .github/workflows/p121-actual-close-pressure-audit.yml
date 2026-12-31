@@ -362,7 +362,7 @@ jobs:
             assert r['fullTailAdmissions'] and r['fullTailSnapshots'] and r['fullTailSeals'] and r['aggregateIndexWitness'] and r['memDirectPut'] and r['memDirectPreflight']
             assert r['lookupEnvelopeWitness'] and r['selectedNativeWitness'], 'actual combined paths absent'
             assert not r['fairZeroWitness']
-            if mode=='on':assert r['forcedCloseWitness'] and r['freshStoppedAudit']['deferrals'], 'actual fresh controlled deferral absent'
+            if mode=='on':assert r['forcedCloseWitness'] and all('retained=0 ' not in x for x in r['forcedCloseWitness']) and r['freshStoppedAudit']['deferrals'], 'actual fresh controlled positive reservation deferral absent'
             else:assert not r['forcedCloseWitness']
             result[mode]=r
           assert result['off']['cpuAffinity']==result['on']['cpuAffinity']
@@ -390,3 +390,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Flag-off uses original Lease directly, no wrapper or retained optional reservation.
+
+# Force against absolute post-GC available bound, not temporary observed usage.

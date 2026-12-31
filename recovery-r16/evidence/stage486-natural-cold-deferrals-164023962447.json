@@ -1,0 +1,320 @@
+{
+  "scope": "actual local native pair; forced fresh positive reservation not exercised, but two naturally deferred final cold seals independently audited exact active bytes/sequence, previous raw/receipt and identities/inventory pass. Strict overall workflow failed truthfully.",
+  "job": 164023962447,
+  "results": [
+    {
+      "seed": 20261228,
+      "forced": [
+        "P121_ACTUAL_FORCED_CLOSE_PRESSURE retained=0 available=466678891 tail=7691794 seq=94173"
+      ],
+      "fresh": {
+        "wal": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-a7f81d672a6143f5947835ff43bdbe91.wal": {
+            "kind": "SEALED",
+            "first": 1,
+            "last": 19310,
+            "bytes": 8389327,
+            "sha": "a085628468639a720a895e69b546faab3e0e16206372d649bc6b46b193f22319"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ced67d8c604e4dc6af96f874c62bf24e.wal": {
+            "kind": "SEALED",
+            "first": 19311,
+            "last": 36643,
+            "bytes": 8390479,
+            "sha": "f504657807c6fdc93a1ac7836c8dd00c0554d7a128ffaf2723c3f985fc1ee696"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ded6cc9b778d48acb1261638b95c9f7b.wal": {
+            "kind": "SEALED",
+            "first": 36644,
+            "last": 55387,
+            "bytes": 8418172,
+            "sha": "b1d218b41bf7ad4b2a7f83074f889dc66e63daa16f827bfd94a352b1e15d4c8f"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-c3caa6285cfa4d79afa0defc1b49e97d.wal": {
+            "kind": "SEALED",
+            "first": 55388,
+            "last": 76010,
+            "bytes": 8393161,
+            "sha": "7135ad98420b7292e3c96b77cba53bb7ea2d29d06b9465268a3673263bd68462"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-dcfaa1fa210742c29b1715d5a6b62655.wal": {
+            "kind": "SEALED",
+            "first": 76011,
+            "last": 94173,
+            "bytes": 7691794,
+            "sha": "2dd92a68e611aa446676d47eb9c77e696b8468eb63ae9921a23d2113701d0606"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ccf5acb9f58a4d0ba4fd5457bf444d5e.wal": {
+            "kind": "ACTIVE",
+            "first": 94174,
+            "last": 94173,
+            "bytes": 0,
+            "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "active": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ccf5acb9f58a4d0ba4fd5457bf444d5e.wal": {
+            "kind": "ACTIVE",
+            "first": 94174,
+            "last": 94173,
+            "bytes": 0,
+            "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "sealedDerived": [],
+        "deferrals": []
+      },
+      "cold": {
+        "wal": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-a7f81d672a6143f5947835ff43bdbe91.wal": {
+            "kind": "SEALED",
+            "first": 1,
+            "last": 19310,
+            "bytes": 8389327,
+            "sha": "a085628468639a720a895e69b546faab3e0e16206372d649bc6b46b193f22319"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ced67d8c604e4dc6af96f874c62bf24e.wal": {
+            "kind": "SEALED",
+            "first": 19311,
+            "last": 36643,
+            "bytes": 8390479,
+            "sha": "f504657807c6fdc93a1ac7836c8dd00c0554d7a128ffaf2723c3f985fc1ee696"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ded6cc9b778d48acb1261638b95c9f7b.wal": {
+            "kind": "SEALED",
+            "first": 36644,
+            "last": 55387,
+            "bytes": 8418172,
+            "sha": "b1d218b41bf7ad4b2a7f83074f889dc66e63daa16f827bfd94a352b1e15d4c8f"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-c3caa6285cfa4d79afa0defc1b49e97d.wal": {
+            "kind": "SEALED",
+            "first": 55388,
+            "last": 76010,
+            "bytes": 8393161,
+            "sha": "7135ad98420b7292e3c96b77cba53bb7ea2d29d06b9465268a3673263bd68462"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-dcfaa1fa210742c29b1715d5a6b62655.wal": {
+            "kind": "SEALED",
+            "first": 76011,
+            "last": 94173,
+            "bytes": 7691794,
+            "sha": "2dd92a68e611aa446676d47eb9c77e696b8468eb63ae9921a23d2113701d0606"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ccf5acb9f58a4d0ba4fd5457bf444d5e.wal": {
+            "kind": "SEALED",
+            "first": 94174,
+            "last": 114834,
+            "bytes": 8390232,
+            "sha": "df1e2827c54f777d9190ee37725c3bd58a7b8e400353e8643ab88e4a8159e9f6"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ad960f16b1474769a22ca26145a83084.wal": {
+            "kind": "SEALED",
+            "first": 114835,
+            "last": 134438,
+            "bytes": 8404493,
+            "sha": "bea294dfa744b39c119250c3ff9537de9ea71687863fa944447869943ccd81c0"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-0f99cbb93b3e4aa7905183ebdb39b3f1.wal": {
+            "kind": "SEALED",
+            "first": 134439,
+            "last": 153989,
+            "bytes": 8438900,
+            "sha": "01fad9383ed13be283ee480891d910e9d090554a45b74bded8270b1a775a0f93"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-8f87358a56d84dbc9be1d65cec1da29e.wal": {
+            "kind": "ACTIVE",
+            "first": 153990,
+            "last": 166078,
+            "bytes": 5337037,
+            "sha": "779b09317080b759fa793bf0ce132de69fdda1639b90882f9fe0f0cd3675641d"
+          }
+        },
+        "active": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-8f87358a56d84dbc9be1d65cec1da29e.wal": {
+            "kind": "ACTIVE",
+            "first": 153990,
+            "last": 166078,
+            "bytes": 5337037,
+            "sha": "779b09317080b759fa793bf0ce132de69fdda1639b90882f9fe0f0cd3675641d"
+          }
+        },
+        "sealedDerived": [],
+        "deferrals": [
+          {
+            "tailBytes": 5337037,
+            "lastSequence": 166078,
+            "count": 1
+          }
+        ]
+      },
+      "prior": true,
+      "combined": true,
+      "inventory": true,
+      "errors": []
+    },
+    {
+      "seed": 20261228,
+      "forced": [],
+      "fresh": {
+        "wal": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-219c2ad710824fceb45853d2e92d4b90.wal": {
+            "kind": "SEALED",
+            "first": 1,
+            "last": 18744,
+            "bytes": 8402621,
+            "sha": "2b25e650aa02383286c1cb5e366a951895b2e76bba098a0725f39c45a86c8353"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-56ccf0f0365d4d5e8bb02bf04ecb0822.wal": {
+            "kind": "SEALED",
+            "first": 18745,
+            "last": 38548,
+            "bytes": 8396757,
+            "sha": "2aa59d0b853f0e480b29cd9373e3fa3d99d65e9fc3f2076f64e78f15cb2f3faa"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-786c4f68069d4192aa3dd9a1866ed076.wal": {
+            "kind": "SEALED",
+            "first": 38549,
+            "last": 54891,
+            "bytes": 8410810,
+            "sha": "d41dc2483278308048ea46a78f71b3de1b6e0f947658119713775199fe9f5829"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-6e25819040a943afb09d84cc95c2ad70.wal": {
+            "kind": "SEALED",
+            "first": 54892,
+            "last": 74351,
+            "bytes": 8401338,
+            "sha": "d3f07a7e3be38277177f76599ef0efa460a7cb20d8249edc4b1272ee3a0768d1"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-7d2cf24a7ec94bfba5454fe12406738b.wal": {
+            "kind": "SEALED",
+            "first": 74352,
+            "last": 95158,
+            "bytes": 8389066,
+            "sha": "1a48d38e9bdf859233bf1dd1e8f9c4a90590ec8e0de4c12e3681e24bab245809"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-87488e774dd74ce2b84d61f5e05b1d15.wal": {
+            "kind": "SEALED",
+            "first": 95159,
+            "last": 96459,
+            "bytes": 612396,
+            "sha": "9c2e9ec7ed16a57d01058097fd5b07bf3717fb34a135a6bfd1cecb541019d1ae"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-60be51de863d4be9811f89c2ce172169.wal": {
+            "kind": "ACTIVE",
+            "first": 96460,
+            "last": 96459,
+            "bytes": 0,
+            "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "active": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-60be51de863d4be9811f89c2ce172169.wal": {
+            "kind": "ACTIVE",
+            "first": 96460,
+            "last": 96459,
+            "bytes": 0,
+            "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "sealedDerived": [],
+        "deferrals": []
+      },
+      "cold": {
+        "wal": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-219c2ad710824fceb45853d2e92d4b90.wal": {
+            "kind": "SEALED",
+            "first": 1,
+            "last": 18744,
+            "bytes": 8402621,
+            "sha": "2b25e650aa02383286c1cb5e366a951895b2e76bba098a0725f39c45a86c8353"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-56ccf0f0365d4d5e8bb02bf04ecb0822.wal": {
+            "kind": "SEALED",
+            "first": 18745,
+            "last": 38548,
+            "bytes": 8396757,
+            "sha": "2aa59d0b853f0e480b29cd9373e3fa3d99d65e9fc3f2076f64e78f15cb2f3faa"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-786c4f68069d4192aa3dd9a1866ed076.wal": {
+            "kind": "SEALED",
+            "first": 38549,
+            "last": 54891,
+            "bytes": 8410810,
+            "sha": "d41dc2483278308048ea46a78f71b3de1b6e0f947658119713775199fe9f5829"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-6e25819040a943afb09d84cc95c2ad70.wal": {
+            "kind": "SEALED",
+            "first": 54892,
+            "last": 74351,
+            "bytes": 8401338,
+            "sha": "d3f07a7e3be38277177f76599ef0efa460a7cb20d8249edc4b1272ee3a0768d1"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-7d2cf24a7ec94bfba5454fe12406738b.wal": {
+            "kind": "SEALED",
+            "first": 74352,
+            "last": 95158,
+            "bytes": 8389066,
+            "sha": "1a48d38e9bdf859233bf1dd1e8f9c4a90590ec8e0de4c12e3681e24bab245809"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-87488e774dd74ce2b84d61f5e05b1d15.wal": {
+            "kind": "SEALED",
+            "first": 95159,
+            "last": 96459,
+            "bytes": 612396,
+            "sha": "9c2e9ec7ed16a57d01058097fd5b07bf3717fb34a135a6bfd1cecb541019d1ae"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-60be51de863d4be9811f89c2ce172169.wal": {
+            "kind": "SEALED",
+            "first": 96460,
+            "last": 117109,
+            "bytes": 8422558,
+            "sha": "babb390dd6b67edb8552740fd707876050241798fc149f9f3db58c031b6347e5"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-6466d0887fd84997ae2645db8ee358d0.wal": {
+            "kind": "SEALED",
+            "first": 117110,
+            "last": 137415,
+            "bytes": 8393084,
+            "sha": "2ab754e2870fc8cba023c399f901cd659a1a12a490c17194a10fc8d566a05c1a"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-ed887fd8deb74bb4896c4bdc1344893b.wal": {
+            "kind": "SEALED",
+            "first": 137416,
+            "last": 157776,
+            "bytes": 8394621,
+            "sha": "29d535073d3c89bba498f99db2d2fcba94c1ebad4ae695619ad923512554a26c"
+          },
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-fb4c05e143574cf5b4e5c26f6bf77619.wal": {
+            "kind": "ACTIVE",
+            "first": 157777,
+            "last": 164264,
+            "bytes": 2821371,
+            "sha": "8a0efb62efee25e2ef66143377de449defe791bc1cf010fe2975e969b2e3887f"
+          }
+        },
+        "active": {
+          "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-fb4c05e143574cf5b4e5c26f6bf77619.wal": {
+            "kind": "ACTIVE",
+            "first": 157777,
+            "last": 164264,
+            "bytes": 2821371,
+            "sha": "8a0efb62efee25e2ef66143377de449defe791bc1cf010fe2975e969b2e3887f"
+          }
+        },
+        "sealedDerived": [],
+        "deferrals": [
+          {
+            "tailBytes": 2821371,
+            "lastSequence": 164264,
+            "count": 1
+          }
+        ]
+      },
+      "prior": true,
+      "combined": true,
+      "inventory": true,
+      "errors": []
+    }
+  ]
+}
