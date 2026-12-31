@@ -1,0 +1,44 @@
+name: P121 compare exact older memory cold-red logs
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-old-cold-red-artifact-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {run: '52958311122', name: 'p121-combined-memory-admission-true'}
+          - {run: '52958311122', name: 'p121-combined-memory-admission-false'}
+          - {run: '52957827485', name: 'p121-full-tail-paired-999'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: analysis
+      - name: Summarize exact original cold heap-denial stack and all errors
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          root=Path('analysis')
+          files=list(root.rglob('cold-server.log'))
+          assert files
+          for p in sorted(files):
+            lines=p.read_text(errors='replace').splitlines()
+            print('DIAG_FILE',p.relative_to(root),'lines',len(lines))
+            for pattern in ['COMPOSITE_RUNTIME_OPEN','COMPOSITE_RUNTIME_ROLL','P121_FULL_TAIL_ADMITTED','P121_THIN_MEMORY_PUT','Process-wide journal heap admission denied','Terra population failed','Durable target persistence failed','Exception while unloading/saving level','Durable prephysics projected-cell hash mismatch','GENERATION_IDENTITY_REFUSED']:
+              hits=[l for l in lines if pattern in l];print('DIAG_COUNT',pattern,len(hits));print('\n'.join(hits[:2]+hits[-2:]))
+            i=next((i for i,l in enumerate(lines)if 'Process-wide journal heap admission denied' in l),None)
+            if i is not None:
+              print('DIAG_FIRST_HEAP_CONTEXT');print('\n'.join(lines[max(0,i-5):i+55]))
+          PY
