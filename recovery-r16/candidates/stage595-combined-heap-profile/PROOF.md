@@ -1,0 +1,3 @@
+# Stage595 diagnostic only
+
+Stage594 combined candidate and exact Stage593 control, both real co-travel seeds, cgroup hard 6GiB/no swap/3 CPUs. JFR begins immediately before real motion marker; stops after client motion completes. Stage590 exact profile aggregator classifies main/compute CPU, parks/monitor waits and allocations (sample weights not RSS). Test whether memory admission removes the journal group/rename bottleneck or shifts it to generation/lighting. No timings here are release evidence. Native/cold/ACK/raw/identity/inventory hard checks retained, no content changes. Use Stage594 unprofiled results for actual comparative rates.
