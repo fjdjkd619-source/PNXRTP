@@ -55,7 +55,7 @@ public final class NativeTailProjectionWitness {
     double referenceMs=(System.nanoTime()-refStart)/1e6;must(reference.stats().lastSequence()==sequence,"full native reference watermark");
     int checked=0,anchorChecks=0,ackChecks=0;long placements=0;
     for(var target:targets){
-     if(checked>=16)break;var a=projection.placements(target),b=reference.placementsFor(target);
+     if(checked>=16)break;var a=projection.placements(target);var b=reference.placementsFor(target);
      must(a.equals(b),"native tail placement list parity "+target);
      must(projection.digest(target).equals(reference.placementDigestFor(target)),"native tail placement digest parity "+target);
      placements+=a.size();checked++;
