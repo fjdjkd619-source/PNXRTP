@@ -1,0 +1,2 @@
+# Actual two players traveling together diagnostic
+Same two independent protocol clients, same seed, actual PlayerAuthInput, 24s slow+24s fast, one initial teleport to x0 z0/3; A and B both +X in shared-travel arm vs previous A+X B−X control. Keep same strict per-player rolling/near/displacement/TPS/cold inventory gates and leaf guard. No repeated teleports, prewarm, or server modifications. User intends exploring together; separate realistic scenario without replacing opposing-direction stress or final release requirement. No Nexuz.
