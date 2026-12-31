@@ -38,15 +38,15 @@ final class NativeControlAccessProbe {
    errno=s.state.get(ValueLayout.JAVA_INT,LINK.errno);
   }catch(VirtualMachineError|ThreadDeath fatal){throw fatal;}
   catch(Throwable unavailable){s.fallback++;return Files.notExists(p);}
-  long n=++s.calls;boolean answer;
+  long calls=++s.calls;boolean answer;
   if(result==0)answer=false;
   else if(result==-1&&errno==LINUX_ENOENT){s.missing++;answer=true;}
   else{s.fallback++;answer=Files.notExists(p);}
-  if(Boolean.getBoolean("pnxterra.fixture.nativeControlAccessShadow")&&n<=128){
+  if(Boolean.getBoolean("pnxterra.fixture.nativeControlAccessShadow")&&calls<=128){
    if(answer!=Files.notExists(p))throw new AssertionError("fresh native control access shadow mismatch");
-   if(n==128)System.out.printf("P121_NATIVE_CONTROL_ACCESS_SHADOW n=128 thread=%s%n",Thread.currentThread().getName());
+   if(calls==128)System.out.printf("P121_NATIVE_CONTROL_ACCESS_SHADOW n=128 thread=%s%n",Thread.currentThread().getName());
   }
-  if(n==1||(n&65535)==0)System.out.printf("P121_NATIVE_CONTROL_ACCESS n=%d missing=%d fallback=%d thread=%s%n",n,s.missing,s.fallback,Thread.currentThread().getName());
+  if(calls==1||(calls&65535)==0)System.out.printf("P121_NATIVE_CONTROL_ACCESS n=%d missing=%d fallback=%d thread=%s%n",calls,s.missing,s.fallback,Thread.currentThread().getName());
   return answer;
  }
  static long calls(){return LINK==null?0:LOCAL.get().calls;}
