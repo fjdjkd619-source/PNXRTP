@@ -1,0 +1,55 @@
+name: P121 exact cellular noise hot-path inventory
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-cellular-noise-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact packaged cellular candidate and hash loop
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          CP="ready/plugins/PNX-Terra-1.0.0.jar:ready/powernukkitx.jar:$A"
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          for p in Path('ready').rglob('*.jar'):
+              with zipfile.ZipFile(p) as z:
+                  for n in z.namelist():
+                      if n.endswith('/CellularSampler.class') or n.endswith('/NoiseFunction.class') or n.endswith('/ProbabilityCollection.class'):
+                          print(p,n,hashlib.sha256(z.read(n)).hexdigest())
+          PY
+          javap -c -p -classpath "$CP" com.dfsek.terra.addons.noise.samplers.noise.CellularSampler > cellular.txt
+          javap -c -p -classpath "$CP" com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction > noise.txt
+          javap -c -p -classpath "$CP" com.dfsek.terra.api.util.collection.ProbabilityCollection > probability.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for f in ['cellular.txt','noise.txt','probability.txt']:
+              s=Path(f).read_text()
+              print(f, len(s))
+              if f=='cellular.txt':
+                  m=re.search(r'^  static \{\};$',s,re.M)
+                  print(s[:m.start()] if m else s[:55000])
+              else:print(s[:25000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-cellular-exact-inventory
+          path: |
+            cellular.txt
+            noise.txt
+            probability.txt
+          retention-days: 7
