@@ -16,7 +16,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Exact pinned ready input and bytecode (read only)
+      - name: Read-only complete frozen jar inventory (class origins)
         run: |
           set -euo pipefail
           git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
