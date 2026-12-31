@@ -1,0 +1,79 @@
+{
+  "run": 52883599980,
+  "cap12": {
+    "job": 163718041828,
+    "rate": [
+      1.125,
+      0.583
+    ],
+    "blocks": [
+      96.26,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "rolling": [
+      3,
+      0
+    ],
+    "gaps": [
+      4.615,
+      9.434
+    ],
+    "tps": 18.3,
+    "total": 284.91
+  },
+  "cap24": {
+    "job": 163718041305,
+    "rate": [
+      0.542,
+      0.292
+    ],
+    "blocks": [
+      94.66,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      15.806,
+      9.953
+    ],
+    "tps": 17.28,
+    "total": 278.4
+  },
+  "shadow": {
+    "job": 163718041671,
+    "rate": [
+      0.5,
+      0.208
+    ],
+    "blocks": [
+      94.927,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      13.614,
+      10.711
+    ],
+    "tps": 16.79,
+    "total": 288.02
+  },
+  "verdict": "Functional all, exact shadow PASS, actual bounded send demand completed, strict RED; cap12 slow rolling delivery improved but not sufficient."
+}
