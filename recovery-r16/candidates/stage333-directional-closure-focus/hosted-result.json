@@ -1,0 +1,56 @@
+{
+  "run": 52881734635,
+  "shadow": {
+    "job": 163711860485,
+    "verdict": "PASS functional and exact existing shadow; actual travel gates RED",
+    "rate": [
+      0.667,
+      0.625
+    ],
+    "blocks": [
+      119.725,
+      158.655
+    ],
+    "near": [
+      7,
+      1
+    ],
+    "tps": 16.82,
+    "total": 265.93,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      7.922,
+      12.426
+    ]
+  },
+  "timed": {
+    "job": 163711860093,
+    "verdict": "RED",
+    "rate": [
+      0.125,
+      0.083
+    ],
+    "blocks": [
+      122.125,
+      1.333
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "tps": 18.55,
+    "total": 312.6,
+    "rolling": [
+      0,
+      0
+    ],
+    "gaps": [
+      13.951,
+      22.813
+    ]
+  },
+  "note": "Actual directional closure focus witness both. Shadow moved farther and improved near slow in one run but timed not reproducible. Corrected signed-sentinel source at HEAD6838e1a; no promotion. Consider paired corrected priority test only with exact runnable candidate and current CPU evidence."
+}
