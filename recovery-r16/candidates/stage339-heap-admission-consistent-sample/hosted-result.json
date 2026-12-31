@@ -1,0 +1,38 @@
+{
+  "run": 52883896226,
+  "job": 163719048384,
+  "artifact": 18297041711,
+  "verdict": "PASS corrected heap admission and exact shadow functional, strict motion RED",
+  "elapsedSeconds": 391.15,
+  "prewarmSeconds": 291.26,
+  "nativeCompleteObservations": 97,
+  "spawnElapsedSeconds": 9.51,
+  "serverExit": 0,
+  "clientExit": 0,
+  "completedAnchors": 416,
+  "durableRows": 113,
+  "receivedCoords": 99,
+  "phaseResults": [
+    {
+      "mode": "slow",
+      "packetRate": 0.875,
+      "actualForwardBlocks": 73.862,
+      "minNear3x3": 3,
+      "window6sMin": 0,
+      "maxDeliveryGapSeconds": 9.798
+    },
+    {
+      "mode": "fast",
+      "packetRate": 0.125,
+      "actualForwardBlocks": 21.065,
+      "minNear3x3": 3,
+      "window6sMin": 0,
+      "maxDeliveryGapSeconds": 19.98
+    }
+  ],
+  "exactShadow": true,
+  "memoMismatch": false,
+  "errors": [],
+  "strictMotionGate": false,
+  "note": "Prior shadow aborted under inconsistent heap admission. Corrected test reaches native completion, but not controlled performance promotion; shadow includes duplicate verification work. Both compute threads heavily sampled in Terra noise/biome extrusion, so optimization must address actual compute and requested-view closure."
+}
