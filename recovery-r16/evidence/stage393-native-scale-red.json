@@ -1,0 +1,218 @@
+{
+  "scope": "native synthetic journal records only, no generated chunks or Nexuz",
+  "rows": [
+    {
+      "before": 0,
+      "after": 256,
+      "exit": 0,
+      "wallSeconds": 11.491,
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "19.137"
+        ]
+      ],
+      "phase": [
+        [
+          "256",
+          "8192",
+          "8960",
+          "7704.113"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 1,
+      "diskBytes": 5505942,
+      "leftovers": []
+    },
+    {
+      "before": 256,
+      "after": 1024,
+      "exit": 0,
+      "wallSeconds": 35.03,
+      "opens": [
+        [
+          "1",
+          "8960",
+          "8960",
+          "43.609"
+        ]
+      ],
+      "phase": [
+        [
+          "1024",
+          "32768",
+          "35840",
+          "28947.156"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 2,
+      "diskBytes": 23013959,
+      "leftovers": []
+    },
+    {
+      "before": 1024,
+      "after": 4096,
+      "exit": 0,
+      "wallSeconds": 101.7,
+      "opens": [
+        [
+          "2",
+          "35840",
+          "35840",
+          "43.411"
+        ]
+      ],
+      "phase": [
+        [
+          "4096",
+          "131072",
+          "143360",
+          "95948.610"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 5,
+      "diskBytes": 151374195,
+      "leftovers": [],
+      "stoppedGc": {
+        "exit": 0,
+        "seconds": 0.787,
+        "diskBefore": 151374195,
+        "diskAfter": 118035371,
+        "savedBytes": 33338824,
+        "rawUnchanged": true,
+        "receiptUnchanged": true,
+        "pointerUnchanged": true,
+        "removed": [
+          [
+            "6",
+            "33338824"
+          ]
+        ]
+      }
+    },
+    {
+      "before": 4096,
+      "after": 8192,
+      "exit": 0,
+      "wallSeconds": 139.128,
+      "opens": [
+        [
+          "5",
+          "143360",
+          "143360",
+          "43.152"
+        ]
+      ],
+      "phase": [
+        [
+          "8192",
+          "262144",
+          "286720",
+          "131844.306"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 9,
+      "diskBytes": 432268537,
+      "leftovers": [],
+      "stoppedGc": {
+        "exit": 0,
+        "seconds": 1.008,
+        "diskBefore": 432268537,
+        "diskAfter": 257197289,
+        "savedBytes": 175071248,
+        "rawUnchanged": true,
+        "receiptUnchanged": true,
+        "pointerUnchanged": true,
+        "removed": [
+          [
+            "12",
+            "175071248"
+          ]
+        ]
+      }
+    },
+    {
+      "before": 8192,
+      "after": 16384,
+      "exit": 0,
+      "wallSeconds": 323.108,
+      "opens": [
+        [
+          "9",
+          "286720",
+          "286720",
+          "38.024"
+        ]
+      ],
+      "phase": [
+        [
+          "16384",
+          "524288",
+          "573440",
+          "302801.576"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 16,
+      "diskBytes": 1269869250,
+      "leftovers": [],
+      "stoppedGc": {
+        "exit": 0,
+        "seconds": 2.599,
+        "diskBefore": 1269869250,
+        "diskAfter": 590496520,
+        "savedBytes": 679372730,
+        "rawUnchanged": true,
+        "receiptUnchanged": true,
+        "pointerUnchanged": true,
+        "removed": [
+          [
+            "46",
+            "679372730"
+          ]
+        ]
+      }
+    },
+    {
+      "before": 16384,
+      "after": 32768,
+      "exit": 1,
+      "wallSeconds": 919.42,
+      "opens": [
+        [
+          "16",
+          "573440",
+          "573440",
+          "39.939"
+        ]
+      ],
+      "phase": [],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": false,
+      "sealedCount": 29,
+      "diskBytes": 4084932290,
+      "leftovers": [
+        "journal/12fd966b6d533059ea3c41425ea6de6d10de5be8ca72a6844828092f2dbdeb68.pnxterra.wal.epochs/tail-bcace83dca204960b423dea103f11bee.wal.indexes"
+      ]
+    }
+  ],
+  "error": "native phase failed",
+  "pass": false
+}
