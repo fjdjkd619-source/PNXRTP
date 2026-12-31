@@ -39,7 +39,7 @@ jobs:
           git apply "$P/stage289-recovery-batching/recovery-batch.patch"
           git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
           git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
-          cp "$P/stage307-rle-base-reuse/RleBaseTerrain.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java"
+          cp "$P/stage307-rle-base-reuse/RleBaseTerrain.java" "$S/RleBaseTerrain.java"
           python3 "$P/stage307-rle-base-reuse/transform.py"
           cp "$P/stage311-shared-terrain-memo/SharedColumnMemo.java" "$S/"
           python3 "$P/stage311-shared-terrain-memo/transform.py"
@@ -48,7 +48,7 @@ jobs:
           cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
           jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
           python3 - <<'PYCODE'
           from pathlib import Path
           import zipfile
