@@ -12,7 +12,7 @@ s=once(s,'''    private static IOException admissionDenied(long requested, long 
     private static IOException admissionDenied(long requested, long available) {
         return new HeapAdmissionDeniedException("Process-wide journal heap admission denied (requested="''')
 s=once(s,"        private final long bytes;","        private long bytes;")
-s=once(s,"        @Override public void close() {\n            synchronized (MONITOR) {\n                if (closed) return;","""        /** Only an independent retained envelope can release unused capacity.
+s=once(s,"        @Override\n        public void close() {\n            synchronized (MONITOR) {\n                if (closed) return;","""        /** Only an independent retained envelope can release unused capacity.
          * No child scopes, no growth, exact global accounting. The caller must
          * constrain its future in-memory growth to the new envelope. */
         void shrinkIndependentTo(long next){

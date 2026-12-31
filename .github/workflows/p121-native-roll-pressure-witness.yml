@@ -65,3 +65,5 @@ jobs:
           name: p121-native-roll-pressure-witness
           path: pressure-result.log
           if-no-files-found: warn
+
+# Match exact multiline lease close declaration.

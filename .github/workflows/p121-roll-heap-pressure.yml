@@ -356,3 +356,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Failure during optional pressure spill poisons old projection; retry clock sentinel exact.
+
+# Match exact multiline lease close declaration.
