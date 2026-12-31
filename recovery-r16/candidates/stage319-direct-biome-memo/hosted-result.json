@@ -1,0 +1,41 @@
+{
+  "run": 52877899949,
+  "verdict": "Exact direct query shadow PASS; throughput RED",
+  "shadow": {
+    "job": 163699155503,
+    "rate": [
+      0.417,
+      0.167
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "minTPS": 17.06,
+    "warm": 3.01,
+    "total": 313.14
+  },
+  "memo": {
+    "job": 163699155983,
+    "rate": [
+      0.208,
+      0.208
+    ],
+    "actualBlocks": [
+      94.66,
+      63.996
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "minTPS": 16.27,
+    "warm": 2,
+    "total": 281.38
+  },
+  "both": "Functional native client success, no new release, not sustained travel performance."
+}
