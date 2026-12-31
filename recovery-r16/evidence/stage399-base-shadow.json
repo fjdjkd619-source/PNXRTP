@@ -1,0 +1,84 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 15.012,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 85.591,
+      "clientExit": 0,
+      "receivedCoords": 117,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 1.542,
+          "actualForwardBlocks": 122.658,
+          "flyingSamples": 47,
+          "sampleCount": 47,
+          "minNear3x3": 4,
+          "window6sMin": 7,
+          "window6sCount": 20,
+          "corrections": 0
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.667,
+          "actualForwardBlocks": 100.526,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 2,
+          "window6sCount": 20,
+          "corrections": 299
+        }
+      ],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD 13 -1 bytes=26829 atNanos=227193086511",
+        "LOCAL_RECEIVED_COORD 12 -1 bytes=27893 atNanos=227807036676",
+        "LOCAL_RECEIVED_COORD 11 -1 bytes=24144 atNanos=228378612291",
+        "LOCAL_RECEIVED_COORD 8 -2 bytes=34192 atNanos=229946470064",
+        "LOCAL_RECEIVED_COORD 14 0 bytes=25246 atNanos=230879987237",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 117"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 16.82,
+  "p95TickIntervalMs": 1349.97,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "cohortMode": "true",
+  "cohortWitness": 64,
+  "cohortMaxRoots": 10,
+  "directJoin20s": false,
+  "baseFlightMode": "true",
+  "baseFlightSamples": []
+}

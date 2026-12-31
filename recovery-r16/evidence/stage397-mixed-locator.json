@@ -1,0 +1,193 @@
+{
+  "scope": "native synthetic journal records only, no generated chunks or Nexuz",
+  "mixed": true,
+  "rows": [
+    {
+      "compact": false,
+      "mountableBytes": [
+        [
+          "497074",
+          "2323420",
+          "2820494",
+          "false"
+        ]
+      ],
+      "before": 0,
+      "after": 256,
+      "exit": 0,
+      "wallSeconds": 14.491,
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "18.015"
+        ]
+      ],
+      "phase": [
+        [
+          "256",
+          "8192",
+          "8960",
+          "10771.627"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 1,
+      "diskBytes": 5505942,
+      "leftovers": []
+    },
+    {
+      "compact": true,
+      "mountableBytes": [
+        [
+          "1871091",
+          "6365164",
+          "8236255",
+          "true"
+        ]
+      ],
+      "before": 256,
+      "after": 1024,
+      "exit": 0,
+      "wallSeconds": 46.543,
+      "opens": [
+        [
+          "1",
+          "8960",
+          "8960",
+          "41.597"
+        ]
+      ],
+      "phase": [
+        [
+          "1024",
+          "32768",
+          "35840",
+          "38275.794"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 2,
+      "diskBytes": 20286023,
+      "leftovers": []
+    },
+    {
+      "compact": true,
+      "mountableBytes": [
+        [
+          "4071091",
+          "13019648",
+          "17090739",
+          "true"
+        ],
+        [
+          "6250494",
+          "19674112",
+          "25924606",
+          "true"
+        ],
+        [
+          "7166680",
+          "22487040",
+          "29653720",
+          "true"
+        ]
+      ],
+      "before": 1024,
+      "after": 4096,
+      "exit": 0,
+      "wallSeconds": 139.767,
+      "opens": [
+        [
+          "2",
+          "35840",
+          "35840",
+          "35.712"
+        ]
+      ],
+      "phase": [
+        [
+          "4096",
+          "131072",
+          "143360",
+          "133215.618"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 5,
+      "diskBytes": 116233323,
+      "leftovers": [],
+      "stoppedGc": {
+        "exit": 0,
+        "seconds": 0.889,
+        "diskBefore": 116233323,
+        "diskAfter": 92854331,
+        "savedBytes": 23378992,
+        "rawUnchanged": true,
+        "receiptUnchanged": true,
+        "pointerUnchanged": true,
+        "removed": [
+          [
+            "5",
+            "23378992"
+          ]
+        ]
+      }
+    },
+    {
+      "compact": true,
+      "mountableBytes": [],
+      "before": 4096,
+      "after": 4096,
+      "exit": 0,
+      "wallSeconds": 1.991,
+      "opens": [
+        [
+          "5",
+          "143360",
+          "143360",
+          "41.484"
+        ]
+      ],
+      "phase": [
+        [
+          "4096",
+          "131072",
+          "143360",
+          "718.734"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 5,
+      "diskBytes": 92854331,
+      "leftovers": [],
+      "stoppedGc": {
+        "exit": 0,
+        "seconds": 0.838,
+        "diskBefore": 92854331,
+        "diskAfter": 92854331,
+        "savedBytes": 0,
+        "rawUnchanged": true,
+        "receiptUnchanged": true,
+        "pointerUnchanged": true,
+        "removed": [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      }
+    }
+  ],
+  "error": null,
+  "pass": true
+}
