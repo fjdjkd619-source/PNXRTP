@@ -1,0 +1,110 @@
+import os,pathlib,time,subprocess,json,socket,re
+p=pathlib.Path(__file__).resolve().parent
+root=p/'payload';java=p.parent/'jdk25/bin/java';jar=root/'engine/powernukkitx.jar';addon=root/'plugins/PNX-Terra-1.0.0.jar';env=os.environ.copy()
+for k in ('JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS'):env.pop(k,None)
+with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as tcp:
+ tcp.bind(('127.0.0.1',0));port=tcp.getsockname()[1]
+with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as udp:
+ udp.bind(('127.0.0.1',0));media=udp.getsockname()[1]
+(root/'pnx.yml').write_text(f'settings:\n  ip: 127.0.0.1\n  port: {port}\n  defaultLevelName: world\n  language: eng\n  allowList: false\n  xboxAuth: false\n  maxPlayers: 2\nplayer-settings:\n  spawnRadius: 2\ngameplay-settings:\n  viewDistance: 6\n  forceResources: false\nlevel-settings:\n  levelThread: false\nchunk-settings:\n  tickRadius: 4\nnetwork-settings:\n  enableQuery: false\n  nethernet:\n    signalingMode: builtin\n    signalingPort: {port}\n    udpPort: {media}\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]\n')
+(root/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nwhite-list=false\nxbox-auth=false\nlevel-name=world\nforce-resources=false\n')
+config=root/'worlds/world/config.json'
+world=json.loads(config.read_text())
+assert set(world['generators'])=={'0','1','2'}
+for gen in world['generators'].values():gen['seed']=999
+config.write_text(json.dumps(world,indent=2)+'\n')
+(root/'.pnxterra-local-protocol-fixture').write_text('pnxterra-local-protocol-fixture-v1\n'+str(root)+'\n')
+subprocess.run([str(java),'-Xmx384m','-XX:ActiveProcessorCount=2','-cp',f'{jar}:{addon}','org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld','new-world-immutable-base-v1',str(root),'999'],cwd=root,check=True)
+affinity=sorted(os.sched_getaffinity(0));assert len(affinity)>=3, 'hosted runner lacks 3 CPUs'; server_affinity=set(affinity[:3]);print('P121_FIXTURE_CPU_AFFINITY',sorted(server_affinity),flush=True)
+serverlog=p/'server.log';clientlog=p/'client.log';started=time.monotonic();state='STARTUP_TIMEOUT';client=None;server=None;clientStart=None;spawnElapsed=None;teleports=[];prewarm=None;startupElapsed=None;phaseSamples={};armed=False;profile_started=False
+with serverlog.open('wb') as l:
+ server=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.fixture.computeWorkers='+os.environ['PNX_COMPUTE'],'-Dpnxterra.publisher.window='+os.environ['PNX_WINDOW'],'-jar',str(jar),'--disable-ansi'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=l,stderr=subprocess.STDOUT,preexec_fn=lambda:os.sched_setaffinity(0,server_affinity))
+ try:
+  while time.monotonic()-started<180 and server.poll() is None:
+   data=serverlog.read_text(errors='replace')
+   if 'Done (' in data and 'Opening server on' in data:state='STARTED';break
+   time.sleep(.5)
+  if state=='STARTED':
+   startupElapsed=round(time.monotonic()-started,2)
+   # Bounded optional spawn preparation: same official plugin as owner kit.
+   # All generation remains native, no synthetic ready flags or gate changes.
+   prewarmStart=time.monotonic()
+   def cmd(*lines):
+    for line in lines: server.stdin.write((line+'\n').encode())
+    server.stdin.flush()
+   cmd('rtpgen mode spawn','rtpgen radius 128','rtpgen speed 4','rtpgen start')
+   last=0
+   while server.poll() is None and time.monotonic()-prewarmStart<420:
+    if time.monotonic()-last>=5:cmd('rtpgen status');last=time.monotonic()
+    t=serverlog.read_text(errors='replace')
+    observed=max(map(int,re.findall(r'COMPLETE\+lighting без hold: (\d+)',t)),default=0)
+    if observed>=96:break
+    if 'PNXRTP prefetch paused' in t or 'GENERATION_IDENTITY_REFUSED' in t:break
+    time.sleep(.5)
+   if server.poll() is not None:raise RuntimeError('server exited during prewarm')
+   cmd('rtpgen stop','rtpgen status')
+   drainStart=time.monotonic()
+   while server.poll() is None and time.monotonic()-drainStart<30:
+    t=serverlog.read_text(errors='replace')
+    if 'Незавершённые собственные запросы: 0/2' in t.split('Новые запросы остановлены')[-1]:break
+    time.sleep(2);cmd('rtpgen status')
+   t=serverlog.read_text(errors='replace')
+   prewarm={'seconds':round(time.monotonic()-prewarmStart,2),'nativeCompleteObservations':max(map(int,re.findall(r'COMPLETE\+lighting без hold: (\d+)',t)),default=0),'durableRowsAtJoin':t.count('Cross-chunk target persisted'),'requestCount':max(map(int,re.findall(r'Запросы ядру: (\d+)',t)),default=0),'statusTail':[line for line in t.splitlines() if 'Запросы ядру:' in line or 'записи DONE в LevelDB' in line or 'Незавершённые собственные запросы:' in line][-12:]}
+   print('PREWARM_RESULT',json.dumps(prewarm,ensure_ascii=False),flush=True)
+   def jfrcmd(*args):
+    try:
+     result=subprocess.run([str(java.parent/'jcmd'),str(server.pid),*args],capture_output=True,text=True,timeout=20)
+     with (p/'jfr-control.txt').open('a') as out:out.write(str(args)+' exit='+str(result.returncode)+'\n'+result.stdout+result.stderr+'\n')
+     return result.returncode==0
+    except (OSError,subprocess.TimeoutExpired) as exc:
+     with (p/'jfr-control.txt').open('a') as out:out.write(str(exc)+'\n')
+     return False
+   profile_started=jfrcmd('JFR.start','name=stream','settings=profile','maxsize=128m')
+   with clientlog.open('wb') as f:
+    clientStart=time.monotonic()
+    client=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=2','-Xmx512m','-cp',f'{p/"probe-classes"}:{jar}','NativeTerraOfflineSpawnProbe',str(root),str(port)],cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT)
+    while client.poll() is None and server.poll() is None and time.monotonic()-clientStart<480:
+     data=clientlog.read_text(errors='replace')
+     if spawnElapsed is None and 'LOCAL_TERRA_SPAWN_PACKET_PASS' in data:
+      spawnElapsed=time.monotonic()-clientStart;print('ACTUAL_SPAWN_SECONDS',round(spawnElapsed,2),flush=True)
+     if spawnElapsed is not None:
+      after=time.monotonic()-clientStart-spawnElapsed
+      if after>=1 and not teleports:
+       cmd('gamemode creative R16Fixture','tp R16Fixture 0 130 0')
+       teleports.append({'x':0,'y':130,'z':0,'secondsFromSpawn':round(after,2)})
+      if after>=5 and not armed:
+       if os.getenv('PNX_TRAVEL')=='1':
+        cmd('rtpgen mode travel','rtpgen speed 4','rtpgen start')
+       (root/'.begin-native-motion').write_text('disposable native movement fixture\n')
+       armed=True
+      starts=re.findall(r'LOCAL_MOTION_PHASE_START mode=(\S+)',data)
+      ends=re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+)',data)
+      if len(starts)>len(ends):
+       mode=starts[-1]
+       latest=re.findall(r'R16_MOTION_POS x=([-0-9.]+) y=([-0-9.]+) z=([-0-9.]+) flying=(true|false)',serverlog.read_text(errors='replace'))
+       if latest:
+        x,y,z,fly=latest[-1]
+        coords={(int(xx),int(zz)) for xx,zz in re.findall(r'LOCAL_RECEIVED_COORD (-?\d+) (-?\d+) bytes=',data)}
+        cx,cz=int(float(x)//16),int(float(z)//16)
+        near={(cx+dx,cz+dz) for dx in range(-1,2) for dz in range(-1,2)}
+        phaseSamples.setdefault(mode,[]).append({'x':float(x),'y':float(y),'z':float(z),'fly':fly=='true','near3x3':len(near&coords)})
+     time.sleep(.5)
+    if client.poll() is None:client.terminate();client.wait(timeout=15)
+   state='CLIENT_PASS' if client.returncode==0 and 'LOCAL_CLIENT_DECODE_GATE_PASS' in clientlog.read_text(errors='replace') else 'CLIENT_REFUSED_OR_TIMEOUT'
+  if server.poll() is None:
+   if state=='CLIENT_PASS' and profile_started:jfrcmd('JFR.dump','name=stream','filename='+str(p/'stream.jfr'))
+   server.stdin.write(b'stop\n');server.stdin.flush();server.wait(timeout=90)
+ finally:
+  if client is not None and client.poll() is None:client.kill();client.wait(timeout=15)
+  if server.poll() is None:server.kill();server.wait(timeout=15)
+s=serverlog.read_text(errors='replace');c=clientlog.read_text(errors='replace') if clientlog.exists() else ''
+phaseResults=[]
+for mode,before,after,seconds,x,z,corrections in re.findall(r'LOCAL_MOTION_PHASE_END mode=(\S+) before=(\d+) after=(\d+) seconds=([0-9.]+) x=([-0-9.]+) z=([-0-9.]+) corrections=(\d+)',c):
+ samples=phaseSamples.get(mode,[]);distance=(samples[-1]['x']-samples[0]['x']) if len(samples)>1 else 0
+ phaseResults.append({'mode':mode,'seconds':float(seconds),'newCoords':int(after)-int(before),'packetRate':round((int(after)-int(before))/float(seconds),3),'actualForwardBlocks':round(distance,3),'flyingSamples':sum(t['fly'] for t in samples),'totalSamples':len(samples),'minNear3x3':min((t['near3x3'] for t in samples),default=0),'corrections':int(corrections)})
+
+motionStart=s.find('R16_MOTION_POS ')
+tickSamples=[(float(ms),float(tps)) for ms,tps in re.findall(r'P121_TICK_SAMPLE intervalMs=([0-9.]+) tps=([0-9.]+)',s[motionStart:])] if motionStart>=0 else []
+intervals=sorted(t[0] for t in tickSamples)
+result={'publisherWindow':int(os.environ['PNX_WINDOW']),'windowDefer':'P121_WINDOW_DEFER' in s,'windowPromote':'P121_WINDOW_PROMOTE' in s,'computeWorkers':int(os.environ['PNX_COMPUTE']),'cpuAffinity':sorted(server_affinity),'computeBudgetWitness':('selected='+os.environ['PNX_COMPUTE']+' processors=3') in s,'tickSamples':len(tickSamples),'minTickTps':min((t[1] for t in tickSamples),default=0),'motionP95TickIntervalMs':intervals[min(len(intervals)-1,int(.95*len(intervals)))] if intervals else 99999,'scope':'seed999 actual native PlayerAuthInput motion, creative flight at two speeds after one initial positioning teleport; actual server position and unique packet coverage; hosted self-signed local fixture, no real Xbox or Nexuz; startup+warmup measured separately without shifting hidden work', 'prewarm':prewarm,'startupElapsedSeconds':startupElapsed,'totalToSpawnSeconds':round(startupElapsed+prewarm['seconds']+spawnElapsed,2) if startupElapsed is not None and prewarm is not None and spawnElapsed is not None else None,'state':state,'functionalPass':state=='CLIENT_PASS' and server.returncode==0,'seconds':round(time.monotonic()-started,2),'spawnElapsedSeconds':round(spawnElapsed,2) if spawnElapsed is not None else None,'serverExit':server.returncode,'clientExit':None if client is None else client.returncode,'completedAnchors':s.count('Anchor population durably completed'),'durableRows':s.count('Cross-chunk target persisted'),'receivedCoords':c.count('LOCAL_RECEIVED_COORD'),'teleports':teleports,'phaseResults':phaseResults,'phaseSamples':phaseSamples,'travelEnabled':os.getenv('PNX_TRAVEL')=='1','actualMovementGate':len(phaseResults)==2 and all(t['flyingSamples']>0 and t['actualForwardBlocks']>= (85 if t['mode']=='slow-flight' else 170) for t in phaseResults), 'minimumPacketRateGate':len(phaseResults)==2 and all(t['packetRate']>=1 for t in phaseResults),'networkMetrics':[l for l in s.splitlines() if 'R16_NETWORK_READINESS center=' in l],'errors':[l[:300] for l in s.splitlines() if 'Chunk generation task ' in l and 'failed for chunk' in l]}
+(p/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
