@@ -1,0 +1,49 @@
+{
+  "scope": "actual native scheduler and journal barrier with synthetic marker inputs; no physical chunks or player test",
+  "mixed": false,
+  "rows": [
+    {
+      "phase": "write",
+      "compact": true,
+      "exit": 0,
+      "wall": 0.668,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 1,
+      "expected": true,
+      "sequence": [
+        "39"
+      ],
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "18.334"
+        ]
+      ]
+    },
+    {
+      "phase": "verify",
+      "compact": true,
+      "exit": 0,
+      "wall": 0.367,
+      "oldRaw": true,
+      "receipt": true,
+      "sealed": 2,
+      "expected": true,
+      "sequence": [
+        "40"
+      ],
+      "opens": [
+        [
+          "1",
+          "39",
+          "39",
+          "41.263"
+        ]
+      ]
+    }
+  ],
+  "pass_": true
+}
