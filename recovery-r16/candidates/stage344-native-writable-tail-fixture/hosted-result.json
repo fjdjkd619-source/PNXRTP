@@ -1,0 +1,16 @@
+{
+  "run": 52887565012,
+  "job": 163731395013,
+  "artifact": 18298071546,
+  "verdict": "PASS native unbound writable tail fixture",
+  "prefix": 1240,
+  "initial": 3269,
+  "final": 3277,
+  "exactTargets": 4,
+  "crashAfterForce": true,
+  "tornBytes": 4,
+  "crcRefused": true,
+  "wrongSealRefused": true,
+  "prefixUnchanged": true,
+  "note": "Native complete historical bytes preserved and no production authority. Next explicitly receipt-bound stable historical locator and live native spool separation."
+}
