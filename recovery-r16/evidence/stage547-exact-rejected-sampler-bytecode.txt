@@ -1,0 +1,941 @@
+
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/config/CubicSplinePointTemplate.class 0dd2e9b73238fea97384733dfc6a376451a2e6e27035240e19dda072563456c2
+Compiled from "CubicSplinePointTemplate.java"
+public class com.dfsek.terra.addons.noise.config.CubicSplinePointTemplate implements com.dfsek.tectonic.api.config.template.object.ObjectTemplate<com.dfsek.terra.addons.noise.math.CubicSpline$Point> {
+  private double from;
+    descriptor: D
+
+  private double to;
+    descriptor: D
+
+  private double gradient;
+    descriptor: D
+
+  public com.dfsek.terra.addons.noise.config.CubicSplinePointTemplate();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public com.dfsek.terra.addons.noise.math.CubicSpline$Point get();
+    descriptor: ()Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;
+    Code:
+         0: new           #7                  // class com/dfsek/terra/addons/noise/math/CubicSpline$Point
+         3: dup
+         4: aload_0
+         5: getfield      #9                  // Field from:D
+         8: aload_0
+         9: getfield      #15                 // Field to:D
+        12: aload_0
+        13: getfield      #18                 // Field gradient:D
+        16: invokespecial #21                 // Method com/dfsek/terra/addons/noise/math/CubicSpline$Point."<init>":(DDD)V
+        19: areturn
+
+  public java.lang.Object get();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokevirtual #24                 // Method get:()Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;
+         4: areturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/config/templates/normalizer/CubicSplineNormalizerTemplate.class a7c5917f7338624a4d08286488512d2591b7a0246bd4a5e918034e583ad229f4
+Compiled from "CubicSplineNormalizerTemplate.java"
+public class com.dfsek.terra.addons.noise.config.templates.normalizer.CubicSplineNormalizerTemplate extends com.dfsek.terra.addons.noise.config.templates.normalizer.NormalizerTemplate<com.dfsek.terra.addons.noise.normalizer.CubicSplineNoiseSampler> {
+  private java.util.List<com.dfsek.terra.addons.noise.math.CubicSpline$Point> points;
+    descriptor: Ljava/util/List;
+
+  public com.dfsek.terra.addons.noise.config.templates.normalizer.CubicSplineNormalizerTemplate();
+    descriptor: ()V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method com/dfsek/terra/addons/noise/config/templates/normalizer/NormalizerTemplate."<init>":()V
+         4: return
+
+  public com.dfsek.terra.api.noise.NoiseSampler get();
+    descriptor: ()Lcom/dfsek/terra/api/noise/NoiseSampler;
+    Code:
+         0: new           #7                  // class com/dfsek/terra/addons/noise/normalizer/CubicSplineNoiseSampler
+         3: dup
+         4: aload_0
+         5: getfield      #9                  // Field function:Lcom/dfsek/terra/api/noise/NoiseSampler;
+         8: new           #15                 // class com/dfsek/terra/addons/noise/math/CubicSpline
+        11: dup
+        12: aload_0
+        13: getfield      #17                 // Field points:Ljava/util/List;
+        16: invokespecial #21                 // Method com/dfsek/terra/addons/noise/math/CubicSpline."<init>":(Ljava/util/List;)V
+        19: invokespecial #24                 // Method com/dfsek/terra/addons/noise/normalizer/CubicSplineNoiseSampler."<init>":(Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/addons/noise/math/CubicSpline;)V
+        22: areturn
+
+  public java.lang.Object get();
+    descriptor: ()Ljava/lang/Object;
+    Code:
+         0: aload_0
+         1: invokevirtual #27                 // Method get:()Lcom/dfsek/terra/api/noise/NoiseSampler;
+         4: areturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/math/CubicSpline$Point.class 7c50920a46764f65b65a0a311c00063acce7ccaab58682604fc48f2ae9884227
+Compiled from "CubicSpline.java"
+public final class com.dfsek.terra.addons.noise.math.CubicSpline$Point extends java.lang.Record implements java.lang.Comparable<com.dfsek.terra.addons.noise.math.CubicSpline$Point> {
+  private final double from;
+    descriptor: D
+
+  private final double to;
+    descriptor: D
+
+  private final double gradient;
+    descriptor: D
+
+  public com.dfsek.terra.addons.noise.math.CubicSpline$Point(double, double, double);
+    descriptor: (DDD)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: dload_1
+         6: putfield      #7                  // Field from:D
+         9: aload_0
+        10: dload_3
+        11: putfield      #13                 // Field to:D
+        14: aload_0
+        15: dload         5
+        17: putfield      #16                 // Field gradient:D
+        20: return
+
+  public int compareTo(com.dfsek.terra.addons.noise.math.CubicSpline$Point);
+    descriptor: (Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;)I
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field from:D
+         4: aload_1
+         5: getfield      #7                  // Field from:D
+         8: invokestatic  #19                 // Method java/lang/Double.compare:(DD)I
+        11: ireturn
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+         0: aload_0
+         1: invokedynamic #29,  0             // InvokeDynamic #0:toString:(Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    descriptor: ()I
+    Code:
+         0: aload_0
+         1: invokedynamic #33,  0             // InvokeDynamic #0:hashCode:(Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #36,  0             // InvokeDynamic #0:equals:(Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public double from();
+    descriptor: ()D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field from:D
+         4: dreturn
+
+  public double to();
+    descriptor: ()D
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field to:D
+         4: dreturn
+
+  public double gradient();
+    descriptor: ()D
+    Code:
+         0: aload_0
+         1: getfield      #16                 // Field gradient:D
+         4: dreturn
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #8                  // class com/dfsek/terra/addons/noise/math/CubicSpline$Point
+         5: invokevirtual #25                 // Method compareTo:(Lcom/dfsek/terra/addons/noise/math/CubicSpline$Point;)I
+         8: ireturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/math/CubicSpline.class 8d7d729046babfbfef8c02d1ef65355597404436c0a34b5d4393e21c20ce7fe2
+Compiled from "CubicSpline.java"
+public class com.dfsek.terra.addons.noise.math.CubicSpline {
+  private final double[] fromValues;
+    descriptor: [D
+
+  private final double[] toValues;
+    descriptor: [D
+
+  private final double[] gradients;
+    descriptor: [D
+
+  public com.dfsek.terra.addons.noise.math.CubicSpline(java.util.List<com.dfsek.terra.addons.noise.math.CubicSpline$Point>);
+    descriptor: (Ljava/util/List;)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_1
+         5: invokestatic  #7                  // Method java/util/Collections.sort:(Ljava/util/List;)V
+         8: aload_0
+         9: aload_1
+        10: invokeinterface #13,  1           // InterfaceMethod java/util/List.size:()I
+        15: newarray       double
+        17: putfield      #19                 // Field fromValues:[D
+        20: aload_0
+        21: aload_1
+        22: invokeinterface #13,  1           // InterfaceMethod java/util/List.size:()I
+        27: newarray       double
+        29: putfield      #25                 // Field toValues:[D
+        32: aload_0
+        33: aload_1
+        34: invokeinterface #13,  1           // InterfaceMethod java/util/List.size:()I
+        39: newarray       double
+        41: putfield      #28                 // Field gradients:[D
+        44: iconst_0
+        45: istore_2
+        46: iload_2
+        47: aload_1
+        48: invokeinterface #13,  1           // InterfaceMethod java/util/List.size:()I
+        53: if_icmpge     119
+        56: aload_0
+        57: getfield      #19                 // Field fromValues:[D
+        60: iload_2
+        61: aload_1
+        62: iload_2
+        63: invokeinterface #31,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        68: checkcast     #35                 // class com/dfsek/terra/addons/noise/math/CubicSpline$Point
+        71: getfield      #37                 // Field com/dfsek/terra/addons/noise/math/CubicSpline$Point.from:D
+        74: dastore
+        75: aload_0
+        76: getfield      #25                 // Field toValues:[D
+        79: iload_2
+        80: aload_1
+        81: iload_2
+        82: invokeinterface #31,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        87: checkcast     #35                 // class com/dfsek/terra/addons/noise/math/CubicSpline$Point
+        90: getfield      #41                 // Field com/dfsek/terra/addons/noise/math/CubicSpline$Point.to:D
+        93: dastore
+        94: aload_0
+        95: getfield      #28                 // Field gradients:[D
+        98: iload_2
+        99: aload_1
+       100: iload_2
+       101: invokeinterface #31,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+       106: checkcast     #35                 // class com/dfsek/terra/addons/noise/math/CubicSpline$Point
+       109: getfield      #44                 // Field com/dfsek/terra/addons/noise/math/CubicSpline$Point.gradient:D
+       112: dastore
+       113: iinc          2, 1
+       116: goto          46
+       119: return
+
+  public static double calculate(double, double[], double[], double[]);
+    descriptor: (D[D[D[D)D
+    Code:
+         0: dload_0
+         1: aload_2
+         2: invokestatic  #47                 // Method floorBinarySearch:(D[D)I
+         5: iconst_1
+         6: isub
+         7: istore        5
+         9: aload_2
+        10: arraylength
+        11: iconst_1
+        12: isub
+        13: istore        6
+        15: iload         5
+        17: ifge          35
+        20: aload         4
+        22: iconst_0
+        23: daload
+        24: dload_0
+        25: aload_2
+        26: iconst_0
+        27: daload
+        28: dsub
+        29: dmul
+        30: aload_3
+        31: iconst_0
+        32: daload
+        33: dadd
+        34: dreturn
+        35: iload         5
+        37: iload         6
+        39: if_icmpne     60
+        42: aload         4
+        44: iload         6
+        46: daload
+        47: dload_0
+        48: aload_2
+        49: iload         6
+        51: daload
+        52: dsub
+        53: dmul
+        54: aload_3
+        55: iload         6
+        57: daload
+        58: dadd
+        59: dreturn
+        60: aload_2
+        61: iload         5
+        63: daload
+        64: dstore        7
+        66: aload_2
+        67: iload         5
+        69: iconst_1
+        70: iadd
+        71: daload
+        72: dstore        9
+        74: aload_3
+        75: iload         5
+        77: daload
+        78: dstore        11
+        80: aload_3
+        81: iload         5
+        83: iconst_1
+        84: iadd
+        85: daload
+        86: dstore        13
+        88: aload         4
+        90: iload         5
+        92: daload
+        93: dstore        15
+        95: aload         4
+        97: iload         5
+        99: iconst_1
+       100: iadd
+       101: daload
+       102: dstore        17
+       104: dload         9
+       106: dload         7
+       108: dsub
+       109: dstore        19
+       111: dload         13
+       113: dload         11
+       115: dsub
+       116: dstore        21
+       118: dload_0
+       119: dload         7
+       121: dsub
+       122: dload         19
+       124: ddiv
+       125: dstore        23
+       127: dload         23
+       129: dload         11
+       131: dload         13
+       133: invokestatic  #51                 // Method com/dfsek/terra/api/util/MathUtil.lerp:(DDD)D
+       136: dload         23
+       138: dconst_1
+       139: dload         23
+       141: dsub
+       142: dmul
+       143: dload         23
+       145: dload         15
+       147: dload         19
+       149: dmul
+       150: dload         21
+       152: dsub
+       153: dload         17
+       155: dneg
+       156: dload         19
+       158: dmul
+       159: dload         21
+       161: dadd
+       162: invokestatic  #51                 // Method com/dfsek/terra/api/util/MathUtil.lerp:(DDD)D
+       165: dmul
+       166: dadd
+       167: dreturn
+
+  private static int floorBinarySearch(double, double[]);
+    descriptor: (D[D)I
+    Code:
+         0: iconst_0
+         1: istore_3
+         2: aload_2
+         3: arraylength
+         4: istore        4
+         6: iload         4
+         8: iload_3
+         9: isub
+        10: istore        5
+        12: iload         5
+        14: ifle          62
+        17: iload         5
+        19: iconst_2
+        20: idiv
+        21: istore        6
+        23: iload_3
+        24: iload         6
+        26: iadd
+        27: istore        7
+        29: dload_0
+        30: aload_2
+        31: iload         7
+        33: daload
+        34: dcmpg
+        35: ifge          45
+        38: iload         6
+        40: istore        5
+        42: goto          59
+        45: iload         7
+        47: iconst_1
+        48: iadd
+        49: istore_3
+        50: iload         5
+        52: iload         6
+        54: iconst_1
+        55: iadd
+        56: isub
+        57: istore        5
+        59: goto          12
+        62: iload_3
+        63: ireturn
+
+  public double apply(double);
+    descriptor: (D)D
+    Code:
+         0: dload_1
+         1: aload_0
+         2: getfield      #19                 // Field fromValues:[D
+         5: aload_0
+         6: getfield      #25                 // Field toValues:[D
+         9: aload_0
+        10: getfield      #28                 // Field gradients:[D
+        13: invokestatic  #57                 // Method calculate:(D[D[D[D)D
+        16: dreturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/normalizer/CubicSplineNoiseSampler.class 1999efd5d383bf14265992025652c1acaca126d58d1f72cd95a3dd313fcf136e
+Compiled from "CubicSplineNoiseSampler.java"
+public class com.dfsek.terra.addons.noise.normalizer.CubicSplineNoiseSampler extends com.dfsek.terra.addons.noise.normalizer.Normalizer {
+  private final com.dfsek.terra.addons.noise.math.CubicSpline spline;
+    descriptor: Lcom/dfsek/terra/addons/noise/math/CubicSpline;
+
+  public com.dfsek.terra.addons.noise.normalizer.CubicSplineNoiseSampler(com.dfsek.terra.api.noise.NoiseSampler, com.dfsek.terra.addons.noise.math.CubicSpline);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/addons/noise/math/CubicSpline;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method com/dfsek/terra/addons/noise/normalizer/Normalizer."<init>":(Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+         5: aload_0
+         6: aload_2
+         7: putfield      #7                  // Field spline:Lcom/dfsek/terra/addons/noise/math/CubicSpline;
+        10: return
+
+  public double normalize(double);
+    descriptor: (D)D
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field spline:Lcom/dfsek/terra/addons/noise/math/CubicSpline;
+         4: dload_1
+         5: invokevirtual #13                 // Method com/dfsek/terra/addons/noise/math/CubicSpline.apply:(D)D
+         8: dreturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction.class 0d4ba62255419ba338c0bc2f169fcc7a5559d193afdb469e125af947e88a0d0e
+Compiled from "DistanceSampler.java"
+public final class com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction extends java.lang.Enum<com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction> {
+  public static final com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction Euclidean;
+    descriptor: Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+
+  public static final com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction EuclideanSq;
+    descriptor: Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+
+  public static final com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction Manhattan;
+    descriptor: Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+
+  private static final com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction[] $VALUES;
+    descriptor: [Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+
+  public static com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction[] values();
+    descriptor: ()[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+    Code:
+         0: getstatic     #13                 // Field $VALUES:[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+         3: invokevirtual #17                 // Method "[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;".clone:()Ljava/lang/Object;
+         6: checkcast     #18                 // class "[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;"
+         9: areturn
+
+  public static com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+    Code:
+         0: ldc           #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+         2: aload_0
+         3: invokestatic  #22                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+         6: checkcast     #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+         9: areturn
+
+  private com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction();
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #28                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+         6: return
+
+  private static com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction[] $values();
+    descriptor: ()[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+    Code:
+         0: iconst_3
+         1: anewarray     #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+         4: dup
+         5: iconst_0
+         6: getstatic     #3                  // Field Euclidean:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+         9: aastore
+        10: dup
+        11: iconst_1
+        12: getstatic     #7                  // Field EuclideanSq:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        15: aastore
+        16: dup
+        17: iconst_2
+        18: getstatic     #10                 // Field Manhattan:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        21: aastore
+        22: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+         0: new           #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+         3: dup
+         4: ldc           #32                 // String Euclidean
+         6: iconst_0
+         7: invokespecial #33                 // Method "<init>":(Ljava/lang/String;I)V
+        10: putstatic     #3                  // Field Euclidean:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        13: new           #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+        16: dup
+        17: ldc           #34                 // String EuclideanSq
+        19: iconst_1
+        20: invokespecial #33                 // Method "<init>":(Ljava/lang/String;I)V
+        23: putstatic     #7                  // Field EuclideanSq:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        26: new           #1                  // class com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction
+        29: dup
+        30: ldc           #35                 // String Manhattan
+        32: iconst_2
+        33: invokespecial #33                 // Method "<init>":(Ljava/lang/String;I)V
+        36: putstatic     #10                 // Field Manhattan:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        39: invokestatic  #36                 // Method $values:()[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        42: putstatic     #13                 // Field $VALUES:[Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        45: return
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler.class 237a65e30bfa0527b599731da0e824a3378f783339b453d143d50ee057f20593
+Compiled from "DistanceSampler.java"
+public class com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler extends com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction {
+  private final com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction distanceFunction;
+    descriptor: Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+
+  private final double ox;
+    descriptor: D
+
+  private final double oy;
+    descriptor: D
+
+  private final double oz;
+    descriptor: D
+
+  private final boolean normalize;
+    descriptor: Z
+
+  private final double radius;
+    descriptor: D
+
+  private final double distanceAtRadius;
+    descriptor: D
+
+  public com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler(com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction, double, double, double, boolean, double);
+    descriptor: (Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DDDZD)V
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method com/dfsek/terra/addons/noise/samplers/noise/NoiseFunction."<init>":()V
+         4: aload_0
+         5: dconst_1
+         6: putfield      #7                  // Field frequency:D
+         9: aload_0
+        10: aload_1
+        11: putfield      #13                 // Field distanceFunction:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        14: aload_0
+        15: dload_2
+        16: putfield      #17                 // Field ox:D
+        19: aload_0
+        20: dload         4
+        22: putfield      #20                 // Field oy:D
+        25: aload_0
+        26: dload         6
+        28: putfield      #23                 // Field oz:D
+        31: aload_0
+        32: iload         8
+        34: putfield      #26                 // Field normalize:Z
+        37: aload_0
+        38: dload         9
+        40: putfield      #30                 // Field radius:D
+        43: aload_0
+        44: aload_1
+        45: dload         9
+        47: dconst_0
+        48: invokestatic  #33                 // Method distance2d:(Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DD)D
+        51: putfield      #37                 // Field distanceAtRadius:D
+        54: return
+
+  private static double distance2d(com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction, double, double);
+    descriptor: (Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DD)D
+    Code:
+         0: aload_0
+         1: invokevirtual #40                 // Method com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction.ordinal:()I
+         4: tableswitch   { // 0 to 2
+                       0: 42
+                       1: 55
+                       2: 65
+                 default: 32
+            }
+        32: new           #46                 // class java/lang/MatchException
+        35: dup
+        36: aconst_null
+        37: aconst_null
+        38: invokespecial #48                 // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        41: athrow
+        42: dload_1
+        43: dload_1
+        44: dmul
+        45: dload_3
+        46: dload_3
+        47: dmul
+        48: dadd
+        49: invokestatic  #51                 // Method java/lang/Math.sqrt:(D)D
+        52: goto          74
+        55: dload_1
+        56: dload_1
+        57: dmul
+        58: dload_3
+        59: dload_3
+        60: dmul
+        61: dadd
+        62: goto          74
+        65: dload_1
+        66: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        69: dload_3
+        70: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        73: dadd
+        74: dreturn
+
+  private static double distance3d(com.dfsek.terra.addons.noise.samplers.noise.DistanceSampler$DistanceFunction, double, double, double);
+    descriptor: (Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DDD)D
+    Code:
+         0: aload_0
+         1: invokevirtual #40                 // Method com/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction.ordinal:()I
+         4: tableswitch   { // 0 to 2
+                       0: 42
+                       1: 61
+                       2: 77
+                 default: 32
+            }
+        32: new           #46                 // class java/lang/MatchException
+        35: dup
+        36: aconst_null
+        37: aconst_null
+        38: invokespecial #48                 // Method java/lang/MatchException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        41: athrow
+        42: dload_1
+        43: dload_1
+        44: dmul
+        45: dload_3
+        46: dload_3
+        47: dmul
+        48: dadd
+        49: dload         5
+        51: dload         5
+        53: dmul
+        54: dadd
+        55: invokestatic  #51                 // Method java/lang/Math.sqrt:(D)D
+        58: goto          92
+        61: dload_1
+        62: dload_1
+        63: dmul
+        64: dload_3
+        65: dload_3
+        66: dmul
+        67: dadd
+        68: dload         5
+        70: dload         5
+        72: dmul
+        73: dadd
+        74: goto          92
+        77: dload_1
+        78: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        81: dload_3
+        82: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        85: dadd
+        86: dload         5
+        88: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        91: dadd
+        92: dreturn
+
+  public double getNoiseRaw(long, double, double);
+    descriptor: (JDD)D
+    Code:
+         0: dload_3
+         1: aload_0
+         2: getfield      #17                 // Field ox:D
+         5: dsub
+         6: dstore        7
+         8: dload         5
+        10: aload_0
+        11: getfield      #23                 // Field oz:D
+        14: dsub
+        15: dstore        9
+        17: aload_0
+        18: getfield      #26                 // Field normalize:Z
+        21: ifeq          52
+        24: dload         7
+        26: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        29: aload_0
+        30: getfield      #30                 // Field radius:D
+        33: dcmpl
+        34: ifgt          50
+        37: dload         9
+        39: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        42: aload_0
+        43: getfield      #30                 // Field radius:D
+        46: dcmpl
+        47: ifle          52
+        50: dconst_1
+        51: dreturn
+        52: aload_0
+        53: getfield      #13                 // Field distanceFunction:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        56: dload         7
+        58: dload         9
+        60: invokestatic  #33                 // Method distance2d:(Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DD)D
+        63: dstore        11
+        65: aload_0
+        66: getfield      #26                 // Field normalize:Z
+        69: ifeq          90
+        72: ldc2_w        #60                 // double 2.0d
+        75: dload         11
+        77: dmul
+        78: aload_0
+        79: getfield      #37                 // Field distanceAtRadius:D
+        82: ddiv
+        83: dconst_1
+        84: dsub
+        85: dconst_1
+        86: invokestatic  #62                 // Method java/lang/Math.min:(DD)D
+        89: dreturn
+        90: dload         11
+        92: dreturn
+
+  public double getNoiseRaw(long, double, double, double);
+    descriptor: (JDDD)D
+    Code:
+         0: dload_3
+         1: aload_0
+         2: getfield      #17                 // Field ox:D
+         5: dsub
+         6: dstore        9
+         8: dload         5
+        10: aload_0
+        11: getfield      #20                 // Field oy:D
+        14: dsub
+        15: dstore        11
+        17: dload         7
+        19: aload_0
+        20: getfield      #23                 // Field oz:D
+        23: dsub
+        24: dstore        13
+        26: aload_0
+        27: getfield      #26                 // Field normalize:Z
+        30: ifeq          74
+        33: dload         9
+        35: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        38: aload_0
+        39: getfield      #30                 // Field radius:D
+        42: dcmpl
+        43: ifgt          72
+        46: dload         11
+        48: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        51: aload_0
+        52: getfield      #30                 // Field radius:D
+        55: dcmpl
+        56: ifgt          72
+        59: dload         13
+        61: invokestatic  #57                 // Method java/lang/Math.abs:(D)D
+        64: aload_0
+        65: getfield      #30                 // Field radius:D
+        68: dcmpl
+        69: ifle          74
+        72: dconst_1
+        73: dreturn
+        74: aload_0
+        75: getfield      #13                 // Field distanceFunction:Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;
+        78: dload         9
+        80: dload         11
+        82: dload         13
+        84: invokestatic  #66                 // Method distance3d:(Lcom/dfsek/terra/addons/noise/samplers/noise/DistanceSampler$DistanceFunction;DDD)D
+        87: dstore        15
+        89: aload_0
+        90: getfield      #26                 // Field normalize:Z
+        93: ifeq          114
+        96: ldc2_w        #60                 // double 2.0d
+        99: dload         15
+       101: dmul
+       102: aload_0
+       103: getfield      #37                 // Field distanceAtRadius:D
+       106: ddiv
+       107: dconst_1
+       108: dsub
+       109: dconst_1
+       110: invokestatic  #62                 // Method java/lang/Math.min:(DD)D
+       113: dreturn
+       114: dload         15
+       116: dreturn
+}
+P121_REJECTED_SAMPLER_CLASS com/dfsek/terra/addons/noise/samplers/noise/fractal/RidgedFractalSampler.class 39cf6aec2e73b06b7798d2ba12932061287c67f41b43e2b74f75033a77cc4d3b
+Compiled from "RidgedFractalSampler.java"
+public class com.dfsek.terra.addons.noise.samplers.noise.fractal.RidgedFractalSampler extends com.dfsek.terra.addons.noise.samplers.noise.fractal.FractalNoiseFunction {
+  public com.dfsek.terra.addons.noise.samplers.noise.fractal.RidgedFractalSampler(com.dfsek.terra.api.noise.NoiseSampler);
+    descriptor: (Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method com/dfsek/terra/addons/noise/samplers/noise/fractal/FractalNoiseFunction."<init>":(Lcom/dfsek/terra/api/noise/NoiseSampler;)V
+         5: return
+
+  public double getNoiseRaw(long, double, double);
+    descriptor: (JDD)D
+    Code:
+         0: dconst_0
+         1: dstore        7
+         3: aload_0
+         4: getfield      #7                  // Field fractalBounding:D
+         7: dstore        9
+         9: iconst_0
+        10: istore        11
+        12: iload         11
+        14: aload_0
+        15: getfield      #13                 // Field octaves:I
+        18: if_icmpge     107
+        21: aload_0
+        22: getfield      #17                 // Field input:Lcom/dfsek/terra/api/noise/NoiseSampler;
+        25: lload_1
+        26: dup2
+        27: lconst_1
+        28: ladd
+        29: lstore_1
+        30: dload_3
+        31: dload         5
+        33: invokeinterface #21,  7           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDD)D
+        38: invokestatic  #27                 // Method java/lang/Math.abs:(D)D
+        41: dstore        12
+        43: dload         7
+        45: dload         12
+        47: ldc2_w        #33                 // double -2.0d
+        50: dmul
+        51: dconst_1
+        52: dadd
+        53: dload         9
+        55: dmul
+        56: dadd
+        57: dstore        7
+        59: dload         9
+        61: aload_0
+        62: getfield      #35                 // Field weightedStrength:D
+        65: dconst_1
+        66: dconst_1
+        67: dload         12
+        69: dsub
+        70: invokestatic  #38                 // Method com/dfsek/terra/api/util/MathUtil.lerp:(DDD)D
+        73: dmul
+        74: dstore        9
+        76: dload_3
+        77: aload_0
+        78: getfield      #44                 // Field lacunarity:D
+        81: dmul
+        82: dstore_3
+        83: dload         5
+        85: aload_0
+        86: getfield      #44                 // Field lacunarity:D
+        89: dmul
+        90: dstore        5
+        92: dload         9
+        94: aload_0
+        95: getfield      #47                 // Field gain:D
+        98: dmul
+        99: dstore        9
+       101: iinc          11, 1
+       104: goto          12
+       107: dload         7
+       109: dreturn
+
+  public double getNoiseRaw(long, double, double, double);
+    descriptor: (JDDD)D
+    Code:
+         0: dconst_0
+         1: dstore        9
+         3: aload_0
+         4: getfield      #7                  // Field fractalBounding:D
+         7: dstore        11
+         9: iconst_0
+        10: istore        13
+        12: iload         13
+        14: aload_0
+        15: getfield      #13                 // Field octaves:I
+        18: if_icmpge     118
+        21: aload_0
+        22: getfield      #17                 // Field input:Lcom/dfsek/terra/api/noise/NoiseSampler;
+        25: lload_1
+        26: dup2
+        27: lconst_1
+        28: ladd
+        29: lstore_1
+        30: dload_3
+        31: dload         5
+        33: dload         7
+        35: invokeinterface #50,  9           // InterfaceMethod com/dfsek/terra/api/noise/NoiseSampler.noise:(JDDD)D
+        40: invokestatic  #27                 // Method java/lang/Math.abs:(D)D
+        43: dstore        14
+        45: dload         9
+        47: dload         14
+        49: ldc2_w        #33                 // double -2.0d
+        52: dmul
+        53: dconst_1
+        54: dadd
+        55: dload         11
+        57: dmul
+        58: dadd
+        59: dstore        9
+        61: dload         11
+        63: aload_0
+        64: getfield      #35                 // Field weightedStrength:D
+        67: dconst_1
+        68: dconst_1
+        69: dload         14
+        71: dsub
+        72: invokestatic  #38                 // Method com/dfsek/terra/api/util/MathUtil.lerp:(DDD)D
+        75: dmul
+        76: dstore        11
+        78: dload_3
+        79: aload_0
+        80: getfield      #44                 // Field lacunarity:D
+        83: dmul
+        84: dstore_3
+        85: dload         5
+        87: aload_0
+        88: getfield      #44                 // Field lacunarity:D
+        91: dmul
+        92: dstore        5
+        94: dload         7
+        96: aload_0
+        97: getfield      #44                 // Field lacunarity:D
+       100: dmul
+       101: dstore        7
+       103: dload         11
+       105: aload_0
+       106: getfield      #47                 // Field gain:D
+       109: dmul
+       110: dstore        11
+       112: iinc          13, 1
+       115: goto          12
+       118: dload         9
+       120: dreturn
+}
