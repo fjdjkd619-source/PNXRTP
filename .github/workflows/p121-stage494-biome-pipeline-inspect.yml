@@ -1,0 +1,29 @@
+name: P121 pinned biome pipeline provider cache and layout inspection
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage494-biome-pipeline-inspect.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Inspect exact released Terra addon binary without running generation
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          P=$(find ready/plugins/PNX-Terra/addons -type f -name '*biome-provider-pipeline-v2*.jar')
+          test -n "$P"
+          sha256sum "$P"
+          CP="ready/plugins/PNX-Terra-1.0.0.jar:$P:ready/powernukkitx.jar"
+          for c in com.dfsek.terra.addons.biome.pipeline.v2.PipelineBiomeProvider com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl com.dfsek.terra.addons.biome.pipeline.v2.pipeline.PipelineImpl; do
+            echo "P121_EXACT_BIOME_BYTECODE $c"
+            javap -p -c -classpath "$CP" "$c"
+          done
