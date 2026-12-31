@@ -114,7 +114,7 @@ final class NativeShardCatalog {
    out.writeInt(ROOT);out.writeInt(1);out.writeUTF(identity.world);out.writeUTF(identity.walSha);out.writeLong(identity.frames);out.writeLong(identity.walBytes);
    out.writeLong(total);out.writeInt(count);out.writeInt(BUCKETS);for(String h:pageHashes)out.writeUTF(h);
   }
-  publish(tmp,dest);SealedRegionalWal.forceDirectory(output.getParent());
+  publish(tmp,dest);SealedRegionalWal.forceDirectory(output.toAbsolutePath().normalize().getParent());
   return new Built(new Trust(SealedRegionalWal.sha(dest),identity,total,count),List.copyOf(samples));
  }
  static Open open(Path output,Trust trust)throws IOException{

@@ -1,4 +1,4 @@
-name: P121 actual native derived shard lazy authenticated catalog
+name: P121 actual native derived shard catalog relative-root publication fix
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]

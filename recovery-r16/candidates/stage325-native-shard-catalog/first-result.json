@@ -1,0 +1,6 @@
+{
+  "run": 52879992129,
+  "job": 163706085993,
+  "verdict": "RED fixture publication path NPE after shard copy; no lookup proof yet",
+  "cause": "Relative catalog output has null getParent at final directory force. Use absolute normalized parent, no integrity or authority check loosened."
+}
