@@ -1,0 +1,137 @@
+name: P121 fixed-fanout lazy historic region catalog and bounded tail recovery witness
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-lazy-regional-tail.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build exact isolated source overlays against released test input
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra
+          C=src/main/java/org/powernukkitx/level/generator
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          git apply "$P/stage285-adaptive-reach/adaptive64-128.patch"
+          mkdir -p "$C/object/structures/utils"
+          cp "$V/evidence/routed-art-runtime/stage248-five-native-reservation-geometry/NativeStructureReservations.java" "$C/object/structures/utils/"
+          git apply "$P/stage286-shipwreck-height/shipwreck-target-local.patch"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
+          git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
+          mkdir -p build-candidate/core build-candidate/adapter build-candidate/transform
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java"
+          cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java"
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
+          sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
+      - name: Prepare disposable loopback-only self-signed fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage287-native-network
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          git fetch --depth 1 origin work/r16-true-anchor-priority-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p network-exp/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} network-exp/{auth-classes,probe-classes,metrics-classes,payload}
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java network-exp/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > network-exp/auth.patch
+          (cd network-exp/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o network-exp/lombok.jar
+          javac --release 25 -cp "build-candidate/production-candidate-core.jar:network-exp/lombok.jar" -processorpath network-exp/lombok.jar -implicit:none -sourcepath '' -d network-exp/auth-classes $(find network-exp/auth-src -name '*.java')
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          base=Path('network-exp')
+          with zipfile.ZipFile('build-candidate/production-candidate-core.jar') as old,zipfile.ZipFile(base/'fixture-core.jar','w') as new:
+              changes={p.relative_to(base/'auth-classes').as_posix():p.read_bytes() for p in (base/'auth-classes').rglob('*.class')}
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PY
+          cp "$P/NativeTerraOfflineSpawnProbe.java" network-exp/
+          cp recovery-r16/candidates/stage298-sealed-regional-segments/run.py network-exp/run.py
+          git show "FETCH_HEAD:$V/R16NetworkReadinessProbe.java" > network-exp/R16NetworkReadinessProbe.java
+          sed -i 's/this::sample,400/this::sample,100/' network-exp/R16NetworkReadinessProbe.java
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/probe-classes network-exp/NativeTerraOfflineSpawnProbe.java
+          javac -proc:none -cp network-exp/fixture-core.jar -d network-exp/metrics-classes network-exp/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > network-exp/metrics-classes/plugin.yml
+          jar cf network-exp/NetworkReadinessProbe.jar -C network-exp/metrics-classes .
+          git -C ready archive HEAD | tar -x -C network-exp/payload
+          mkdir network-exp/payload/engine network-exp/payload/plugins/R16StructureRegistry network-exp/payload/plugins/R16NetworkReadinessProbe
+          cp network-exp/fixture-core.jar network-exp/payload/engine/powernukkitx.jar
+          cp build-candidate/production-candidate-adapter.jar network-exp/payload/plugins/PNX-Terra-1.0.0.jar
+          cp network-exp/NetworkReadinessProbe.jar network-exp/payload/plugins/
+          git fetch --depth 1 origin work/r16-p121-pregen-plugin-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 7b9292a765c7c6a5800f8daf2f2e70004d2bd253
+          mkdir -p network-exp/payload/plugins/PNXRTP
+          git show FETCH_HEAD:PNXRTP/dist/PNXRTP-1.2.0-P121.jar > network-exp/payload/plugins/PNXRTP.jar
+          echo '51eb621df7ec3ea634f00ac01467a135f390d5e9030db16ec09aa8dc4fc9b8e7  network-exp/payload/plugins/PNXRTP.jar' | sha256sum -c
+          git show FETCH_HEAD:PNXRTP/examples/config.properties > network-exp/payload/plugins/PNXRTP/config.properties
+          mv network-exp/payload/resource_packs network-exp/resource_packs_backup
+          mkdir network-exp/payload/resource_packs
+          ln -s "$JAVA_HOME" jdk25
+      - name: Actual native protocol client and teleport observations
+        run: python3 -u network-exp/run.py
+      - name: Lazy authenticated regional root and bounded tail exact evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -c 'import json; r=json.load(open("network-exp/result.json")); assert r["serverExit"]==0 and r["functionalPass"]'
+          mapfile -t WALS < <(find network-exp/payload/plugins/PNX-Terra -type f -name '*.wal')
+          test "${#WALS[@]}" -eq 1
+          C=recovery-r16/candidates/stage298-sealed-regional-segments
+          R=recovery-r16/candidates/stage297-region-routing
+          L=recovery-r16/candidates/stage316-lazy-regional-tail
+          mkdir regional-classes
+          CLASSPATH="build-candidate/production-candidate-core.jar:build-candidate/production-candidate-adapter.jar"
+          javac --release 21 -Xlint:all -Werror -cp "$CLASSPATH" -d regional-classes "$R/RegionalEventRouting.java" "$C/SealedRegionalWal.java" "$C/SealedRegionalWalWitness.java" "$L/LazyRegionalTail.java" "$L/LazyRegionalTailWitness.java"
+          java -Xmx512m -cp "regional-classes:$CLASSPATH" org.powernukkitx.terra.crosschunk.journal.LazyRegionalTailWitness lazy-synthetic "${WALS[0]}" actual-lazy 'world|20261228|dimension=0' | tee regional-witness.log
+      - name: Enforce actual functional and target performance gates
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('network-exp/result.json'))
+          print(json.dumps(r,indent=2))
+          assert r['functionalPass'] and len(r['teleports'])==2 and not r['errors'], 'Native functional/teleport gate failed'
+          assert r['prewarm'] is not None and r['prewarm']['nativeCompleteObservations']>=96, 'Optional native spawn preparation target RED' 
+          assert r['spawnElapsedSeconds']<=20, 'Warm client 20-second performance gate RED (startup+prewarm reported separately)'
+          PY
+      - name: Preserve timing and protocol evidence (never publish fixture auth JAR)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-lazy-regional-tail-evidence
+          retention-days: 7
+          path: |
+            build-candidate/production-candidate.sha256
+            network-exp/server.log
+            network-exp/client.log
+            network-exp/result.json
+            regional-witness.log
