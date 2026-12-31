@@ -99,6 +99,7 @@ public final class BoundLocatorWitness {
    for(var p:grouped){targets.addAll(p.targetChunks());j.appendAnchorCompleted(W,p.key().anchor());}
    var separate=record(3002,null);j.appendAnchorStarted(W,separate.key().anchor());j.appendPlacement(separate);j.appendAnchorCompleted(W,separate.key().anchor());targets.addAll(separate.targetChunks());
    var acks=new TreeMap<ChunkPos,String>();for(var p:grouped)for(var t:p.targetChunks())acks.put(t,j.placementDigestFor(t));for(var t:separate.targetChunks())acks.put(t,j.placementDigestFor(t));
+   for(var t:acks.keySet()){j.appendAnchorStarted(W,t);j.appendAnchorCompleted(W,t);}
    j.appendSettledGroupApplied(W,acks);
    long now=Files.size(tail);refuse(()->j.appendPlacement(record(4001,grouped.getFirst().entitySpawns().getFirst().stableUuid())));must(Files.size(tail)==now,"tail actor owner rejected before WAL");
    refuse(()->j.compact());last=j.lastSequence();

@@ -1,4 +1,4 @@
-name: P121 exact receipt-bound stable placement locator with virgin target group
+name: P121 exact receipt-bound stable placement locator with all settled target anchors completed
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
