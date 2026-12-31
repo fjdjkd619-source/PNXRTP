@@ -62,7 +62,7 @@ s=once(s,"        // Check the actual spool bound before any WAL append or expen
         }
         // Check the actual spool bound before any WAL append or expensive maintenance.""")
 s=once(s,"            // Fixture-only crash boundary, never in a production jar.\n            if(writableMountedTail()&&Boolean.getBoolean(\"pnxterra.fixture.haltAfterTailForce\"))Runtime.getRuntime().halt(97);\n","")
-s=once(s,"    public void close() throws IOException {\n        lock.lock();","""    public void close() throws IOException {
+s=once(s,"    @Override public void close() throws IOException {\n        lock.lock();","""    @Override public void close() throws IOException {
         if(!ownsCompositeSession){closeNative();return;}
         var session=readOnlyMount.composite().session();
         // Runtime is drained before this close. A failed seal leaves CURRENT

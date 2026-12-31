@@ -1,4 +1,4 @@
-name: P121 isolated actual server composite journal runtime and cold reopen
+name: P121 isolated actual server composite journal runtime and cold reopen (exact close signature)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
