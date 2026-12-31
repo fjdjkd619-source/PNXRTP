@@ -1,0 +1,275 @@
+ROOT_PROFILE_MODE on fresh True cold False strict False
+ROOT_PROFILE events=288887 joinSeconds=105.1601 motionSeconds=58.7089
+join/compute/alloc_est_bytes total 50059188024
+join/compute/cpu_samples total 6057
+join/compute/monitor_ns total 4590740741
+join/compute/park_ns total 53001273214
+join/main/alloc_est_bytes total 5280570832
+join/main/cpu_samples total 404
+join/main/park_ns total 87419286861
+join/other/alloc_est_bytes total 9641082832
+join/other/cpu_samples total 1183
+join/other/monitor_ns total 273348977
+join/other/park_ns total 1022008365209
+motion/compute/alloc_est_bytes total 30313749664
+  top com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction.getNoiseRaw 3958631424
+  top java.lang.Throwable.fillInStackTrace 1633723392
+  top java.lang.invoke.DirectMethodHandle.allocateInstance 1315436720
+  top java.util.regex.Pattern.compile 1226232848
+  top java.util.regex.Pattern$BitClass.<init> 1095330800
+  top com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl.<init> 967198320
+  top com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler.getNoiseDerivativeRaw 685884936
+  top sun.nio.fs.UnixPath.resolve 662865280
+  top com.dfsek.paralithic.ExpressionIMPL_127.evaluate 608594032
+  top com.dfsek.paralithic.ExpressionIMPL_100.evaluate 599476176
+  top com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer.normalize 458523952
+  top com.dfsek.paralithic.ExpressionIMPL_131.evaluate 407402192
+  journal-exact PlacementJournal.readPlacementBytes 7341370664
+  journal-exact PlacementJournal.lambda$rolloverCompositeInPlaceForFixture$1 1533140280
+  journal-exact PlacementJournal.appendToPlacementStore 798746680
+  journal-exact PlacementJournal.appendPlacementGroupForTest 639859280
+  journal-exact PlacementJournal.readAnchorSequence 613960472
+  journal-exact PlacementJournal.publishLastTargetPlacementIndexes 464095032
+  journal-exact PlacementJournal.lambda$appendPlacementGroupForTest$0 398026048
+  journal-exact PlacementJournal.decode 305863160
+  journal-exact PlacementJournal.loadPlacement 270204328
+  journal-exact PlacementJournal.rolloverCompositeInPlaceForFixture 246025000
+  journal-exact PlacementJournal.readTargetPlacementIds 156183688
+  journal-exact PlacementJournal.readString 122074336
+  nearest ChunkGenerationManager ChunkGenerationManager.executeTaskAsync 23180573256
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 13110964064
+  nearest ExpressionFunction ExpressionFunction.getNoiseRaw 11990613872
+  nearest PlacementJournal PlacementJournal.readPlacementBytes 7341370664
+  nearest P121SparseReach P121SparseReach.sample 4043252936
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$projectForLighting$0 2834498152
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$prepare$1 1645455160
+  nearest PlacementJournal PlacementJournal.lambda$rolloverCompositeInPlaceForFixture$1 1533140280
+  nearest JournalHeapBudget JournalHeapBudget.v2AvailableBytesReference 1500767592
+  nearest CowNativeIndex CowNativeIndex.family 1416838736
+  nearest CowNativeIndex CowNativeIndex.hash 1403782136
+  nearest JournalHeapBudget JournalHeapBudget.readControlReference 1366080400
+  nearest CowNativeIndex CowNativeIndex.read 1318344784
+  nearest CowNativeIndex CowNativeIndex.getAdmitted 1182892328
+  nearest JournalShardedIndex JournalShardedIndex.getLocalForMountedFixture 832465224
+  nearest PlacementJournal PlacementJournal.appendToPlacementStore 798746680
+  nearest JournalShardedIndex JournalShardedIndex.get 718720296
+  nearest PlacementJournal PlacementJournal.appendPlacementGroupForTest 639859280
+  nearest PlacementJournal PlacementJournal.readAnchorSequence 613960472
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.lambda$isAnchorComplete$0 594076024
+  nearest CowNativeIndex CowNativeIndex.selectedRow 484060560
+  nearest PlacementJournal PlacementJournal.publishLastTargetPlacementIndexes 464095032
+  nearest JournalShardedIndex JournalShardedIndex.publishShard 461600296
+  nearest JournalShardedIndex JournalShardedIndex.put 429068744
+  nearest PackedCowObjects PackedCowObjects.find 427704360
+  object [D 10889351168
+  object [B 3903248208
+  object [I 1694612408
+  object [Ljava.lang.Object; 1281273720
+  object com.dfsek.terra.addons.noise.paralithic.noise.SeedContext 1258871480
+  object [Z 1134458616
+  object com.dfsek.terra.addons.biome.pipeline.v2.pipeline.BiomeChunkImpl$ViewPoint 962881832
+  object [J 687538704
+  object org.powernukkitx.block.BlockAir 572878248
+  object java.lang.String 535056848
+  object java.nio.HeapByteBuffer 391308088
+  object java.util.regex.Pattern 333940976
+motion/compute/cpu_samples total 2949
+  top com.dfsek.terra.addons.noise.samplers.noise.simplex.SimplexStyleSampler.gradCoord 364
+  top com.dfsek.terra.addons.noise.samplers.noise.CellularSampler.getNoiseRaw 181
+  top com.dfsek.terra.addons.noise.samplers.noise.NoiseFunction.noise 174
+  top com.dfsek.terra.addons.noise.samplers.noise.PseudoErosionSampler.erosion 154
+  top com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler.getNoiseRaw 151
+  top java.util.regex.Pattern.lambda$union$0 79
+  top com.dfsek.terra.addons.noise.paralithic.defined.UserDefinedFunction.eval 68
+  top com.dfsek.terra.addons.noise.paralithic.noise.NoiseFunction2.eval 62
+  top org.powernukkitx.terra.RleBaseTerrain.get 61
+  top org.powernukkitx.terra.delegate.PNXServerWorld.memoStableView 60
+  top com.dfsek.terra.api.util.collection.ProbabilityCollection.get 49
+  top java.util.HashMap.getNode 45
+  journal-exact PlacementJournal.readPlacementBytes 303
+  journal-exact PlacementJournal.lambda$rolloverCompositeInPlaceForFixture$1 104
+  journal-exact PlacementJournal.appendPlacementGroupForTest 37
+  journal-exact PlacementJournal.decode 21
+  journal-exact PlacementJournal.readAnchorSequence 20
+  journal-exact PlacementJournal.appendToPlacementStore 15
+  journal-exact PlacementJournal.publishLastTargetPlacementIndexes 14
+  journal-exact PlacementJournal.lambda$appendPlacementGroupForTest$0 12
+  journal-exact PlacementJournal.readTargetPlacementIds 8
+  journal-exact PlacementJournal.rolloverCompositeInPlaceForFixture 7
+  journal-exact PlacementJournal.encodeCurrentEvent 7
+  journal-exact PlacementJournal.loadPlacement 7
+  nearest ChunkGenerationManager ChunkGenerationManager.executeTaskAsync 2185
+  nearest ExpressionFunction ExpressionFunction.getNoiseRaw 1437
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 575
+  nearest P121SparseReach P121SparseReach.sample 492
+  nearest PlacementJournal PlacementJournal.readPlacementBytes 303
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$projectForLighting$0 123
+  nearest CowNativeIndex CowNativeIndex.hash 120
+  nearest PlacementJournal PlacementJournal.lambda$rolloverCompositeInPlaceForFixture$1 104
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$prepare$1 70
+  nearest JournalHeapBudget JournalHeapBudget.availableBeforeReservations 51
+  nearest CowNativeIndex CowNativeIndex.family 45
+  nearest CowNativeIndex CowNativeIndex.selectedRow 45
+  nearest PlacementJournal PlacementJournal.appendPlacementGroupForTest 37
+  nearest CowNativeIndex CowNativeIndex.read 31
+  nearest JournalShardedIndex JournalShardedIndex.get 29
+  nearest CowNativeIndex CowNativeIndex.getAdmitted 28
+  nearest CowNativeIndex CowNativeIndex.rows 22
+  nearest PackedCowObjects PackedCowObjects.find 21
+  nearest PlacementJournal PlacementJournal.decode 21
+  nearest PlacementJournal PlacementJournal.readAnchorSequence 20
+  nearest JournalShardedIndex JournalShardedIndex.getLocalForMountedFixture 19
+  nearest JournalShardedIndex JournalShardedIndex.put 18
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.lambda$isAnchorComplete$0 16
+  nearest CowNativeIndex CowNativeIndex.selectedPageRef 15
+  nearest PlacementJournal PlacementJournal.appendToPlacementStore 15
+motion/compute/monitor_ns total 2426437097
+  top org.powernukkitx.terra.crosschunk.bounds.P121SparseReach.target 2426437097
+  nearest P121SparseReach P121SparseReach.target 2426437097
+  nearest ChunkGenerationManager ChunkGenerationManager.executeTaskAsync 2407303690
+  nearest ChunkGenerationManager ChunkGenerationManager.refill 19133407
+motion/compute/park_ns total 39440693725
+  top jdk.internal.misc.Unsafe.park 39440693725
+  journal-exact PlacementJournal.appendPlacementGroupForTest 24722598984
+  journal-exact PlacementJournal.isAnchorCompleted 5891445114
+  journal-exact PlacementJournal.isChunkApplied 3511131444
+  journal-exact PlacementJournal.appendAnchorCompleted 2705392437
+  journal-exact PlacementJournal.placementsFor 934955706
+  journal-exact PlacementJournal.requireNewWorldImmutableGrouping 346161200
+  journal-exact PlacementJournal.appendAnchorStarted 79673844
+  nearest ChunkGenerationManager ChunkGenerationManager.executeTaskAsync 36520307175
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 33361781707
+  nearest PlacementJournal PlacementJournal.appendPlacementGroupForTest 24722598984
+  nearest PlacementJournal PlacementJournal.isAnchorCompleted 5891445114
+  nearest PlacementJournal PlacementJournal.isChunkApplied 3511131444
+  nearest PlacementJournal PlacementJournal.appendAnchorCompleted 2705392437
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.lambda$isAnchorComplete$0 2457566378
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$prepare$2 1402653573
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$projectForLighting$1 1322172582
+  nearest PlacementJournal PlacementJournal.placementsFor 934955706
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$projectForLighting$0 811908679
+  nearest ChunkGenerationManager ChunkGenerationManager.completeChunk 786305289
+  nearest PlacementJournal PlacementJournal.requireNewWorldImmutableGrouping 346161200
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$prepare$1 123047027
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.lambda$openAnchor$0 79673844
+  nearest PlacementJournal PlacementJournal.appendAnchorStarted 79673844
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.registerTarget 78252616
+motion/main/alloc_est_bytes total 4018798872
+  top java.util.regex.Pattern.compile 457895216
+  top java.util.regex.Pattern$BitClass.<init> 316159776
+  top java.lang.Throwable.fillInStackTrace 311187144
+  top java.lang.invoke.DirectMethodHandle.allocateInstance 197454008
+  top sun.nio.ch.FileChannelImpl.open 119440480
+  top java.util.regex.Pattern.matcher 117563984
+  top java.util.Arrays.copyOfRange 117423496
+  top sun.nio.fs.UnixPath.resolve 110644672
+  top sun.nio.ch.FileChannelImpl.<init> 110555112
+  top java.lang.String.encodeUTF8 93368168
+  top java.nio.ByteBuffer.wrap 90225296
+  top org.powernukkitx.terra.crosschunk.journal.JournalHeapBudget.readControlReference 78061224
+  journal-exact PlacementJournal.readPlacementBytes 3155783776
+  journal-exact PlacementJournal.lambda$placementDigestForUnsafe$1 260462816
+  journal-exact PlacementJournal.lambda$placementDigestForUnsafe$0 165617128
+  journal-exact PlacementJournal.readString 24955776
+  journal-exact PlacementJournal.decode 20327272
+  journal-exact PlacementJournal.currentPlacementHeader 11843064
+  journal-exact PlacementJournal.placementDigestForUnsafe 7045800
+  journal-exact PlacementJournal.worldKeyBytes 3422024
+  journal-exact PlacementJournal.readAppliedChunkState 3377200
+  journal-exact PlacementJournal.appendChunkApplied 1334720
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 3654169576
+  nearest PlacementJournal PlacementJournal.readPlacementBytes 3155783776
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$2 1962905776
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$0 1689597264
+  nearest JournalHeapBudget JournalHeapBudget.readControlReference 617957760
+  nearest CowNativeIndex CowNativeIndex.getAdmitted 605362560
+  nearest CowNativeIndex CowNativeIndex.family 449137640
+  nearest JournalHeapBudget JournalHeapBudget.v2AvailableBytesReference 411687456
+  nearest CowNativeIndex CowNativeIndex.hash 396502256
+  nearest CowNativeIndex CowNativeIndex.selectedRow 264657112
+  nearest PlacementJournal PlacementJournal.lambda$placementDigestForUnsafe$1 260462816
+  nearest CowNativeIndex CowNativeIndex.read 240532904
+  nearest JournalShardedIndex JournalShardedIndex.getLocalForMountedFixture 196748576
+  nearest PlacementJournal PlacementJournal.lambda$placementDigestForUnsafe$0 165617128
+  nearest CowNativeIndex CowNativeIndex.utf 141975128
+  nearest JournalShardedIndex JournalShardedIndex.get 122982896
+  nearest PackedCowObjects PackedCowObjects.readCommitted 101508408
+  nearest JournalHeapBudget JournalHeapBudget.availableBeforeReservations 98731768
+  nearest CowNativeIndex CowNativeIndex.selectedPageRef 57921352
+  nearest ChunkGenerationManager ChunkGenerationManager.requestView 48162048
+  nearest ChunkGenerationManager ChunkGenerationManager.reevaluateAround 28518160
+  nearest JournalHeapBudget JournalHeapBudget.cgroupAvailableBytes 25721392
+  nearest PlacementJournal PlacementJournal.readString 24955776
+  nearest CowNativeIndex CowNativeIndex.object 22484432
+  nearest PackedCowObjects PackedCowObjects.find 21246152
+  object [B 793844032
+  object [I 515689152
+  object [Z 319300992
+  object [J 227480856
+  object [Ljava.lang.Object; 169721512
+  object java.lang.String 128314512
+  object java.util.regex.Pattern 121182136
+  object sun.nio.ch.FileChannelImpl 119440480
+  object java.util.regex.Matcher 117563984
+  object sun.nio.ch.NativeThreadSet 96278528
+  object java.nio.HeapByteBuffer 90225296
+  object java.util.regex.Pattern$$Lambda.0x800000028 76574624
+motion/main/cpu_samples total 266
+  top java.util.regex.Pattern.lambda$union$0 32
+  top java.util.regex.Pattern$BmpCharProperty.match 18
+  top java.util.regex.Pattern$Curly.match0 11
+  top java.io.ByteArrayInputStream.read 9
+  top java.lang.ThreadLocal.get 8
+  top java.util.HashMap.containsKey 6
+  top java.util.regex.Pattern.clazz 6
+  top org.powernukkitx.level.PlayerChunkManager.resolvePendingChunk 5
+  top java.security.MessageDigest$Delegate.engineUpdate 5
+  top java.util.regex.Matcher.match 5
+  top java.lang.management.ManagementFactory$PlatformMBeanFinder.lambda$findSingleton$0 5
+  top java.util.regex.Pattern.RemoveQEQuoting 5
+  journal-exact PlacementJournal.readPlacementBytes 168
+  journal-exact PlacementJournal.lambda$placementDigestForUnsafe$1 8
+  journal-exact PlacementJournal.lambda$placementDigestForUnsafe$0 4
+  journal-exact PlacementJournal.readString 1
+  journal-exact PlacementJournal.placementDigestForUnsafe 1
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 182
+  nearest PlacementJournal PlacementJournal.readPlacementBytes 168
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$0 92
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$2 90
+  nearest CowNativeIndex CowNativeIndex.hash 54
+  nearest CowNativeIndex CowNativeIndex.family 18
+  nearest CowNativeIndex CowNativeIndex.read 16
+  nearest CowNativeIndex CowNativeIndex.selectedRow 14
+  nearest JournalHeapBudget JournalHeapBudget.availableBeforeReservations 12
+  nearest JournalHeapBudget JournalHeapBudget.readControlReference 9
+  nearest CowNativeIndex CowNativeIndex.selectedPageRef 8
+  nearest PackedCowObjects PackedCowObjects.find 8
+  nearest PlacementJournal PlacementJournal.lambda$placementDigestForUnsafe$1 8
+  nearest CowNativeIndex CowNativeIndex.getAdmitted 7
+  nearest JournalShardedIndex JournalShardedIndex.get 5
+  nearest ChunkGenerationManager ChunkGenerationManager.requestView 5
+  nearest PackedCowObjects PackedCowObjects.sha 5
+  nearest JournalShardedIndex JournalShardedIndex.getLocalForMountedFixture 5
+  nearest PlacementJournal PlacementJournal.lambda$placementDigestForUnsafe$0 4
+  nearest PackedCowObjects PackedCowObjects.readCommitted 3
+  nearest JournalHeapBudget JournalHeapBudget.cgroupAvailableBytes 2
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.persist 2
+  nearest JournalHeapBudget JournalHeapBudget.parseCgroupBytes 1
+  nearest ChunkGenerationManager ChunkGenerationManager.retainDriven 1
+  nearest JournalHeapBudget JournalHeapBudget.reserve 1
+motion/main/park_ns total 45493897158
+  top jdk.internal.misc.Unsafe.park 45493897158
+  journal-exact PlacementJournal.placementDigestFor 2979122837
+  journal-exact PlacementJournal.appendChunkApplied 1455699736
+  journal-exact PlacementJournal.isChunkApplied 315304843
+  nearest CrossChunkDependencyScheduler CrossChunkDependencyScheduler.journalOperation 4750127416
+  nearest PlacementJournal PlacementJournal.placementDigestFor 2979122837
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$0 2979122837
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$2 1455699736
+  nearest PlacementJournal PlacementJournal.appendChunkApplied 1455699736
+  nearest ChunkFinalizationCoordinator ChunkFinalizationCoordinator.lambda$persist$1 315304843
+  nearest PlacementJournal PlacementJournal.isChunkApplied 315304843
+motion/other/alloc_est_bytes total 327160848
+motion/other/cpu_samples total 39
+motion/other/park_ns total 458697045356
+
