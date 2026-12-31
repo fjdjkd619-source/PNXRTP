@@ -1,0 +1,1930 @@
+{
+  "scope": "Existing isolated flying near-hole fixture samples, not production and not independent speed acceptance",
+  "interpretation": "Across five pairs, all flying samples parsed; observed native readiness deficit essentially equals sent deficit. Majority holes NEEDS_LIGHTING, waiting real neighboring source at active POPULATING state5 vs required8. Demand absence remains strongly player-dependent in opposite travel; not primarily packet send.",
+  "jobs": {
+    "164090699770": {
+      "off": {
+        "seed": 999,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 218,
+            "sentDeficit": 219,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 166,
+            "holes": 219,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 151,
+              "POPULATING": 46,
+              "LIGHTING": 18,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 64,
+              "ready": 17,
+              "11,1@5/8": 15,
+              "12,-2@5/8": 15,
+              "9,0@5/8": 13,
+              "9,-1@5/8": 10,
+              "9,-2@5/8": 8,
+              "11,-1@5/8": 7,
+              "11,0@5/8": 7,
+              "7,-2@5/8": 6,
+              "10,-2@5/8": 6,
+              "11,-2@5/8": 6,
+              "7,0@5/8": 5,
+              "none": 4,
+              "10,-1@5/8": 4,
+              "10,0@5/8": 4
+            },
+            "queue": {
+              "null/false": 215,
+              "NEEDS_LIGHTING/true": 4
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 131,
+              "POPULATING/d0": 32,
+              "NEEDS_LIGHTING/d0": 20,
+              "LIGHTING/d1": 18,
+              "POPULATING/d1": 14,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 1
+            },
+            "waitDemand": {
+              "executing/d1": 32,
+              "executing/d0": 32,
+              "ready/d1": 17,
+              "11,1@5/8/d1": 15,
+              "12,-2@5/8/d1": 13,
+              "9,0@5/8/d1": 12,
+              "9,-1@5/8/d1": 10,
+              "9,-2@5/8/d1": 8,
+              "7,-2@5/8/d1": 6,
+              "11,-1@5/8/d1": 6,
+              "7,0@5/8/d1": 5,
+              "11,0@5/8/d0": 5,
+              "11,-2@5/8/d1": 5,
+              "10,-2@5/8/d0": 4,
+              "10,-1@5/8/d1": 4,
+              "12,-1@5/8/d1": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 151,
+                "p50": 0,
+                "p90": 0,
+                "max": 3051
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 18,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 46,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.759,
+            "sentDeficitMean": 3.776
+          },
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 218,
+            "sentDeficit": 219,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 166,
+            "holes": 219,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 151,
+              "POPULATING": 46,
+              "LIGHTING": 18,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 64,
+              "ready": 17,
+              "11,1@5/8": 15,
+              "12,-2@5/8": 15,
+              "9,0@5/8": 13,
+              "9,-1@5/8": 10,
+              "9,-2@5/8": 8,
+              "11,-1@5/8": 7,
+              "11,0@5/8": 7,
+              "7,-2@5/8": 6,
+              "10,-2@5/8": 6,
+              "11,-2@5/8": 6,
+              "7,0@5/8": 5,
+              "none": 4,
+              "10,-1@5/8": 4,
+              "10,0@5/8": 4
+            },
+            "queue": {
+              "null/false": 215,
+              "NEEDS_LIGHTING/true": 4
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 131,
+              "POPULATING/d0": 32,
+              "NEEDS_LIGHTING/d0": 20,
+              "LIGHTING/d1": 18,
+              "POPULATING/d1": 14,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 1
+            },
+            "waitDemand": {
+              "executing/d1": 32,
+              "executing/d0": 32,
+              "ready/d1": 17,
+              "11,1@5/8/d1": 15,
+              "12,-2@5/8/d1": 13,
+              "9,0@5/8/d1": 12,
+              "9,-1@5/8/d1": 10,
+              "9,-2@5/8/d1": 8,
+              "7,-2@5/8/d1": 6,
+              "11,-1@5/8/d1": 6,
+              "7,0@5/8/d1": 5,
+              "11,0@5/8/d0": 5,
+              "11,-2@5/8/d1": 5,
+              "10,-2@5/8/d0": 4,
+              "10,-1@5/8/d1": 4,
+              "12,-1@5/8/d1": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 151,
+                "p50": 0,
+                "p90": 0,
+                "max": 3051
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 18,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 46,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.759,
+            "sentDeficitMean": 3.776
+          }
+        }
+      },
+      "on": {
+        "seed": 999,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 237,
+            "sentDeficit": 237,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 195,
+            "holes": 237,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 174,
+              "POPULATING": 35,
+              "LIGHTING": 24,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 59,
+              "12,-2@5/8": 24,
+              "ready": 21,
+              "13,2@5/8": 19,
+              "8,-2@5/8": 9,
+              "9,-1@5/8": 9,
+              "9,0@5/8": 8,
+              "7,0@5/8": 7,
+              "14,-1@5/8": 6,
+              "14,-2@5/8": 6,
+              "7,-2@5/8": 5,
+              "7,-1@5/8": 5,
+              "11,-2@5/8": 5,
+              "11,-1@5/8": 5,
+              "11,0@5/8": 5,
+              "12,-1@5/8": 5
+            },
+            "queue": {
+              "null/false": 234,
+              "NEEDS_LIGHTING/true": 3
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 153,
+              "LIGHTING/d1": 24,
+              "NEEDS_LIGHTING/d0": 21,
+              "POPULATING/d0": 21,
+              "POPULATING/d1": 14,
+              "COMPLETE/d1": 4
+            },
+            "waitDemand": {
+              "executing/d1": 38,
+              "ready/d1": 21,
+              "executing/d0": 21,
+              "13,2@5/8/d1": 18,
+              "12,-2@5/8/d1": 17,
+              "9,-1@5/8/d1": 9,
+              "8,-2@5/8/d1": 8,
+              "9,0@5/8/d1": 8,
+              "7,0@5/8/d1": 7,
+              "12,-2@5/8/d0": 7,
+              "14,-2@5/8/d1": 6,
+              "7,-2@5/8/d1": 5,
+              "7,-1@5/8/d1": 5,
+              "11,-1@5/8/d1": 5,
+              "12,-1@5/8/d1": 5,
+              "14,-1@5/8/d1": 5
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 174,
+                "p50": 0,
+                "p90": 0,
+                "max": 486
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 35,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 24,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.086,
+            "sentDeficitMean": 4.086
+          },
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 237,
+            "sentDeficit": 237,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 195,
+            "holes": 237,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 174,
+              "POPULATING": 35,
+              "LIGHTING": 24,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 59,
+              "12,-2@5/8": 24,
+              "ready": 21,
+              "13,2@5/8": 19,
+              "8,-2@5/8": 9,
+              "9,-1@5/8": 9,
+              "9,0@5/8": 8,
+              "7,0@5/8": 7,
+              "14,-1@5/8": 6,
+              "14,-2@5/8": 6,
+              "7,-2@5/8": 5,
+              "7,-1@5/8": 5,
+              "11,-2@5/8": 5,
+              "11,-1@5/8": 5,
+              "11,0@5/8": 5,
+              "12,-1@5/8": 5
+            },
+            "queue": {
+              "null/false": 234,
+              "NEEDS_LIGHTING/true": 3
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 153,
+              "LIGHTING/d1": 24,
+              "NEEDS_LIGHTING/d0": 21,
+              "POPULATING/d0": 21,
+              "POPULATING/d1": 14,
+              "COMPLETE/d1": 4
+            },
+            "waitDemand": {
+              "executing/d1": 38,
+              "ready/d1": 21,
+              "executing/d0": 21,
+              "13,2@5/8/d1": 18,
+              "12,-2@5/8/d1": 17,
+              "9,-1@5/8/d1": 9,
+              "8,-2@5/8/d1": 8,
+              "9,0@5/8/d1": 8,
+              "7,0@5/8/d1": 7,
+              "12,-2@5/8/d0": 7,
+              "14,-2@5/8/d1": 6,
+              "7,-2@5/8/d1": 5,
+              "7,-1@5/8/d1": 5,
+              "11,-1@5/8/d1": 5,
+              "12,-1@5/8/d1": 5,
+              "14,-1@5/8/d1": 5
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 174,
+                "p50": 0,
+                "p90": 0,
+                "max": 486
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 35,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 24,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.086,
+            "sentDeficitMean": 4.086
+          }
+        }
+      }
+    },
+    "164090700117": {
+      "off": {
+        "seed": 20261228,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 56,
+            "readyDeficit": 158,
+            "sentDeficit": 158,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 131,
+            "holes": 158,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 72,
+              "COMPLETE": 38,
+              "LIGHTING": 33,
+              "POPULATING": 15
+            },
+            "wait": {
+              "executing": 48,
+              "none": 38,
+              "ready": 11,
+              "18,1@5/8": 6,
+              "20,-2@5/8": 6,
+              "15,0@5/8": 5,
+              "16,-2@5/8": 5,
+              "18,-2@5/8": 5,
+              "13,1@5/8": 4,
+              "20,-1@5/8": 4,
+              "20,0@5/8": 4,
+              "19,1@5/8": 3,
+              "15,-2@5/8": 2,
+              "15,-1@5/8": 2,
+              "17,-1@5/8": 2,
+              "19,-2@5/8": 2
+            },
+            "queue": {
+              "null/false": 156,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 60,
+              "COMPLETE/d1": 38,
+              "LIGHTING/d1": 32,
+              "POPULATING/d0": 14,
+              "NEEDS_LIGHTING/d0": 12,
+              "LIGHTING/d0": 1,
+              "POPULATING/d1": 1
+            },
+            "waitDemand": {
+              "none/d1": 38,
+              "executing/d1": 33,
+              "executing/d0": 15,
+              "ready/d1": 11,
+              "18,1@5/8/d1": 6,
+              "15,0@5/8/d1": 5,
+              "13,1@5/8/d1": 4,
+              "20,-1@5/8/d1": 4,
+              "20,0@5/8/d1": 4,
+              "20,-2@5/8/d1": 4,
+              "16,-2@5/8/d0": 3,
+              "18,-2@5/8/d1": 3,
+              "15,-2@5/8/d1": 2,
+              "15,-1@5/8/d1": 2,
+              "16,-2@5/8/d1": 2,
+              "17,-1@5/8/d1": 2
+            },
+            "age": {
+              "COMPLETE": {
+                "count": 38,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "NEEDS_LIGHTING": {
+                "count": 72,
+                "p50": 0,
+                "p90": 0,
+                "max": 884
+              },
+              "LIGHTING": {
+                "count": 33,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 15,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.821,
+            "sentDeficitMean": 2.821
+          },
+          "R16FixtureA": {
+            "samples": 56,
+            "readyDeficit": 158,
+            "sentDeficit": 158,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 131,
+            "holes": 158,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 72,
+              "COMPLETE": 38,
+              "LIGHTING": 33,
+              "POPULATING": 15
+            },
+            "wait": {
+              "executing": 48,
+              "none": 38,
+              "ready": 11,
+              "18,1@5/8": 6,
+              "20,-2@5/8": 6,
+              "15,0@5/8": 5,
+              "16,-2@5/8": 5,
+              "18,-2@5/8": 5,
+              "13,1@5/8": 4,
+              "20,-1@5/8": 4,
+              "20,0@5/8": 4,
+              "19,1@5/8": 3,
+              "15,-2@5/8": 2,
+              "15,-1@5/8": 2,
+              "17,-1@5/8": 2,
+              "19,-2@5/8": 2
+            },
+            "queue": {
+              "null/false": 156,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 60,
+              "COMPLETE/d1": 38,
+              "LIGHTING/d1": 32,
+              "POPULATING/d0": 14,
+              "NEEDS_LIGHTING/d0": 12,
+              "LIGHTING/d0": 1,
+              "POPULATING/d1": 1
+            },
+            "waitDemand": {
+              "none/d1": 38,
+              "executing/d1": 33,
+              "executing/d0": 15,
+              "ready/d1": 11,
+              "18,1@5/8/d1": 6,
+              "15,0@5/8/d1": 5,
+              "13,1@5/8/d1": 4,
+              "20,-1@5/8/d1": 4,
+              "20,0@5/8/d1": 4,
+              "20,-2@5/8/d1": 4,
+              "16,-2@5/8/d0": 3,
+              "18,-2@5/8/d1": 3,
+              "15,-2@5/8/d1": 2,
+              "15,-1@5/8/d1": 2,
+              "16,-2@5/8/d1": 2,
+              "17,-1@5/8/d1": 2
+            },
+            "age": {
+              "COMPLETE": {
+                "count": 38,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "NEEDS_LIGHTING": {
+                "count": 72,
+                "p50": 0,
+                "p90": 0,
+                "max": 884
+              },
+              "LIGHTING": {
+                "count": 33,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 15,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.821,
+            "sentDeficitMean": 2.821
+          }
+        }
+      },
+      "on": {
+        "seed": 20261228,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 57,
+            "readyDeficit": 119,
+            "sentDeficit": 121,
+            "readyButUnsentLowerBound": 2,
+            "nearDemand": 99,
+            "holes": 121,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 84,
+              "POPULATING": 19,
+              "LIGHTING": 10,
+              "COMPLETE": 5,
+              "NEEDS_COMPLETION": 3
+            },
+            "wait": {
+              "executing": 29,
+              "ready": 10,
+              "18,-2@5/8": 9,
+              "none": 8,
+              "16,-2@5/8": 7,
+              "20,-2@5/8": 6,
+              "18,-1@5/8": 4,
+              "18,0@5/8": 4,
+              "20,-1@5/8": 4,
+              "20,0@5/8": 4,
+              "13,1@5/8": 3,
+              "16,-1@5/8": 3,
+              "18,1@5/8": 3,
+              "20,1@5/8": 3,
+              "13,-2@5/8": 2,
+              "13,-1@5/8": 2
+            },
+            "queue": {
+              "null/false": 115,
+              "NEEDS_LIGHTING/true": 6
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 71,
+              "NEEDS_LIGHTING/d0": 13,
+              "POPULATING/d1": 12,
+              "LIGHTING/d1": 10,
+              "POPULATING/d0": 7,
+              "NEEDS_COMPLETION/d1": 3,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 2
+            },
+            "waitDemand": {
+              "executing/d1": 22,
+              "ready/d1": 9,
+              "executing/d0": 7,
+              "none/d1": 6,
+              "16,-2@5/8/d1": 6,
+              "18,-2@5/8/d1": 6,
+              "18,-1@5/8/d1": 4,
+              "20,-1@5/8/d1": 4,
+              "20,-2@5/8/d1": 4,
+              "13,1@5/8/d1": 3,
+              "16,-1@5/8/d1": 3,
+              "18,1@5/8/d1": 3,
+              "18,-2@5/8/d0": 3,
+              "20,0@5/8/d1": 3,
+              "20,1@5/8/d1": 3,
+              "13,-2@5/8/d1": 2
+            },
+            "age": {
+              "NEEDS_COMPLETION": {
+                "count": 3,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "NEEDS_LIGHTING": {
+                "count": 84,
+                "p50": 0,
+                "p90": 0,
+                "max": 263
+              },
+              "POPULATING": {
+                "count": 19,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 5,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 10,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.088,
+            "sentDeficitMean": 2.123
+          },
+          "R16FixtureA": {
+            "samples": 57,
+            "readyDeficit": 119,
+            "sentDeficit": 121,
+            "readyButUnsentLowerBound": 2,
+            "nearDemand": 99,
+            "holes": 121,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 84,
+              "POPULATING": 19,
+              "LIGHTING": 10,
+              "COMPLETE": 5,
+              "NEEDS_COMPLETION": 3
+            },
+            "wait": {
+              "executing": 29,
+              "ready": 10,
+              "18,-2@5/8": 9,
+              "none": 8,
+              "16,-2@5/8": 7,
+              "20,-2@5/8": 6,
+              "18,-1@5/8": 4,
+              "18,0@5/8": 4,
+              "20,-1@5/8": 4,
+              "20,0@5/8": 4,
+              "13,1@5/8": 3,
+              "16,-1@5/8": 3,
+              "18,1@5/8": 3,
+              "20,1@5/8": 3,
+              "13,-2@5/8": 2,
+              "13,-1@5/8": 2
+            },
+            "queue": {
+              "null/false": 115,
+              "NEEDS_LIGHTING/true": 6
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 71,
+              "NEEDS_LIGHTING/d0": 13,
+              "POPULATING/d1": 12,
+              "LIGHTING/d1": 10,
+              "POPULATING/d0": 7,
+              "NEEDS_COMPLETION/d1": 3,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 2
+            },
+            "waitDemand": {
+              "executing/d1": 22,
+              "ready/d1": 9,
+              "executing/d0": 7,
+              "none/d1": 6,
+              "16,-2@5/8/d1": 6,
+              "18,-2@5/8/d1": 6,
+              "18,-1@5/8/d1": 4,
+              "20,-1@5/8/d1": 4,
+              "20,-2@5/8/d1": 4,
+              "13,1@5/8/d1": 3,
+              "16,-1@5/8/d1": 3,
+              "18,1@5/8/d1": 3,
+              "18,-2@5/8/d0": 3,
+              "20,0@5/8/d1": 3,
+              "20,1@5/8/d1": 3,
+              "13,-2@5/8/d1": 2
+            },
+            "age": {
+              "NEEDS_COMPLETION": {
+                "count": 3,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "NEEDS_LIGHTING": {
+                "count": 84,
+                "p50": 0,
+                "p90": 0,
+                "max": 263
+              },
+              "POPULATING": {
+                "count": 19,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 5,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 10,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.088,
+            "sentDeficitMean": 2.123
+          }
+        }
+      }
+    },
+    "164090700174": {
+      "off": {
+        "seed": 20261228,
+        "coTravel": false,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 301,
+            "sentDeficit": 304,
+            "readyButUnsentLowerBound": 3,
+            "nearDemand": 53,
+            "holes": 304,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 218,
+              "POPULATING": 76,
+              "COMPLETE": 6,
+              "LIGHTING": 4
+            },
+            "wait": {
+              "executing": 80,
+              "-13,-2@5/8": 19,
+              "-14,-2@5/8": 14,
+              "-13,2@5/8": 14,
+              "-11,-2@5/8": 13,
+              "-14,-1@5/8": 13,
+              "-10,-2@5/8": 11,
+              "-12,-2@5/8": 10,
+              "-14,0@5/8": 9,
+              "-9,-2@5/8": 8,
+              "-9,-1@5/8": 8,
+              "-9,0@5/8": 8,
+              "-10,2@5/8": 8,
+              "-11,-1@5/8": 7,
+              "-11,0@5/8": 7,
+              "-11,2@5/8": 7
+            },
+            "queue": {
+              "null/false": 304
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d0": 169,
+              "POPULATING/d0": 76,
+              "NEEDS_LIGHTING/d1": 49,
+              "COMPLETE/d0": 5,
+              "LIGHTING/d1": 3,
+              "LIGHTING/d0": 1,
+              "COMPLETE/d1": 1
+            },
+            "waitDemand": {
+              "executing/d0": 77,
+              "-13,-2@5/8/d0": 19,
+              "-14,-2@5/8/d0": 14,
+              "-13,2@5/8/d0": 14,
+              "-11,-2@5/8/d0": 13,
+              "-10,-2@5/8/d0": 11,
+              "-14,-1@5/8/d1": 11,
+              "-12,-2@5/8/d0": 10,
+              "-9,-2@5/8/d0": 8,
+              "-9,0@5/8/d0": 8,
+              "-10,2@5/8/d0": 8,
+              "-14,0@5/8/d0": 8,
+              "-9,-1@5/8/d1": 7,
+              "-11,2@5/8/d1": 7,
+              "-12,0@5/8/d0": 6,
+              "-12,2@5/8/d0": 6
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 218,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 76,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 6,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 5.19,
+            "sentDeficitMean": 5.241
+          },
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 279,
+            "sentDeficit": 280,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 208,
+            "holes": 280,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 206,
+              "POPULATING": 63,
+              "LIGHTING": 7,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 70,
+              "9,-2@5/8": 51,
+              "10,2@5/8": 25,
+              "9,2@5/8": 17,
+              "11,-1@5/8": 16,
+              "10,-2@5/8": 14,
+              "12,-1@5/8": 11,
+              "9,-1@5/8": 9,
+              "12,0@5/8": 8,
+              "7,-2@5/8": 7,
+              "9,0@5/8": 7,
+              "ready": 6,
+              "7,1@5/8": 5,
+              "8,-2@5/8": 5,
+              "10,-1@5/8": 5,
+              "none": 4
+            },
+            "queue": {
+              "null/false": 278,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 178,
+              "POPULATING/d0": 43,
+              "NEEDS_LIGHTING/d0": 28,
+              "POPULATING/d1": 20,
+              "LIGHTING/d1": 7,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 1
+            },
+            "waitDemand": {
+              "9,-2@5/8/d1": 50,
+              "executing/d0": 43,
+              "executing/d1": 27,
+              "10,2@5/8/d1": 19,
+              "11,-1@5/8/d1": 14,
+              "12,-1@5/8/d1": 11,
+              "9,2@5/8/d1": 10,
+              "9,-1@5/8/d1": 9,
+              "7,-2@5/8/d1": 7,
+              "9,0@5/8/d1": 7,
+              "9,2@5/8/d0": 7,
+              "10,-2@5/8/d0": 7,
+              "10,-2@5/8/d1": 7,
+              "ready/d1": 6,
+              "10,2@5/8/d0": 6,
+              "7,1@5/8/d1": 5
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 206,
+                "p50": 0,
+                "p90": 0,
+                "max": 1274
+              },
+              "POPULATING": {
+                "count": 63,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 7,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.81,
+            "sentDeficitMean": 4.828
+          }
+        }
+      },
+      "on": {
+        "seed": 20261228,
+        "coTravel": false,
+        "strict": false,
+        "near": {
+          "R16FixtureA": {
+            "samples": 57,
+            "readyDeficit": 276,
+            "sentDeficit": 276,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 251,
+            "holes": 276,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 204,
+              "POPULATING": 62,
+              "LIGHTING": 9,
+              "COMPLETE": 1
+            },
+            "wait": {
+              "executing": 71,
+              "9,-2@5/8": 34,
+              "7,2@5/8": 20,
+              "10,2@5/8": 20,
+              "7,-1@5/8": 19,
+              "7,-2@5/8": 17,
+              "8,-2@5/8": 13,
+              "10,-2@5/8": 13,
+              "12,-1@5/8": 11,
+              "9,2@5/8": 10,
+              "9,-1@5/8": 8,
+              "ready": 5,
+              "10,-1@5/8": 5,
+              "11,-1@5/8": 5,
+              "12,0@5/8": 5,
+              "9,0@5/8": 4
+            },
+            "queue": {
+              "null/false": 274,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 200,
+              "POPULATING/d1": 41,
+              "POPULATING/d0": 21,
+              "LIGHTING/d1": 9,
+              "NEEDS_LIGHTING/d0": 4,
+              "COMPLETE/d1": 1
+            },
+            "waitDemand": {
+              "executing/d1": 50,
+              "9,-2@5/8/d1": 34,
+              "executing/d0": 21,
+              "7,2@5/8/d1": 20,
+              "10,2@5/8/d1": 20,
+              "7,-1@5/8/d1": 19,
+              "7,-2@5/8/d1": 17,
+              "8,-2@5/8/d1": 13,
+              "12,-1@5/8/d1": 11,
+              "9,2@5/8/d1": 10,
+              "10,-2@5/8/d1": 9,
+              "9,-1@5/8/d1": 8,
+              "ready/d1": 5,
+              "10,-1@5/8/d1": 5,
+              "11,-1@5/8/d1": 5,
+              "12,0@5/8/d1": 5
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 204,
+                "p50": 0,
+                "p90": 0,
+                "max": 179
+              },
+              "POPULATING": {
+                "count": 62,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 9,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 1,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.842,
+            "sentDeficitMean": 4.842
+          },
+          "R16FixtureB": {
+            "samples": 57,
+            "readyDeficit": 280,
+            "sentDeficit": 281,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 57,
+            "holes": 281,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 205,
+              "POPULATING": 61,
+              "LIGHTING": 13,
+              "COMPLETE": 2
+            },
+            "wait": {
+              "executing": 74,
+              "-13,-2@5/8": 19,
+              "-11,-2@5/8": 13,
+              "-12,-2@5/8": 12,
+              "-14,-2@5/8": 12,
+              "-14,-1@5/8": 12,
+              "-8,-2@5/8": 11,
+              "-10,-2@5/8": 10,
+              "-12,0@5/8": 10,
+              "-11,2@5/8": 9,
+              "ready": 7,
+              "-9,-2@5/8": 7,
+              "-14,0@5/8": 7,
+              "-7,0@5/8": 6,
+              "-9,-1@5/8": 6,
+              "-9,0@5/8": 6
+            },
+            "queue": {
+              "null/false": 278,
+              "NEEDS_LIGHTING/true": 3
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d0": 154,
+              "POPULATING/d0": 61,
+              "NEEDS_LIGHTING/d1": 51,
+              "LIGHTING/d0": 7,
+              "LIGHTING/d1": 6,
+              "COMPLETE/d0": 2
+            },
+            "waitDemand": {
+              "executing/d0": 68,
+              "-13,-2@5/8/d0": 19,
+              "-11,-2@5/8/d0": 13,
+              "-12,-2@5/8/d0": 12,
+              "-14,-2@5/8/d0": 12,
+              "-8,-2@5/8/d0": 11,
+              "-10,-2@5/8/d0": 10,
+              "-11,2@5/8/d0": 9,
+              "-14,-1@5/8/d1": 9,
+              "-9,-2@5/8/d0": 7,
+              "-12,0@5/8/d1": 7,
+              "-14,0@5/8/d0": 7,
+              "-7,0@5/8/d1": 6,
+              "-9,0@5/8/d0": 6,
+              "executing/d1": 6,
+              "-12,2@5/8/d1": 5
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 205,
+                "p50": 0,
+                "p90": 0,
+                "max": 1281
+              },
+              "POPULATING": {
+                "count": 61,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 2,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 13,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.912,
+            "sentDeficitMean": 4.93
+          }
+        }
+      }
+    },
+    "164090700201": {
+      "off": {
+        "seed": 20261228,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 211,
+            "sentDeficit": 212,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 187,
+            "holes": 212,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 148,
+              "POPULATING": 46,
+              "LIGHTING": 14,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 60,
+              "ready": 13,
+              "9,-1@5/8": 12,
+              "13,1@5/8": 12,
+              "9,-2@5/8": 10,
+              "12,-2@5/8": 10,
+              "12,-1@5/8": 8,
+              "12,0@5/8": 8,
+              "14,-2@5/8": 8,
+              "7,-1@5/8": 7,
+              "11,-1@5/8": 7,
+              "10,2@5/8": 6,
+              "7,-2@5/8": 5,
+              "9,0@5/8": 5,
+              "none": 4,
+              "11,-2@5/8": 4
+            },
+            "queue": {
+              "null/false": 209,
+              "NEEDS_LIGHTING/true": 3
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 142,
+              "POPULATING/d1": 28,
+              "POPULATING/d0": 18,
+              "LIGHTING/d1": 14,
+              "NEEDS_LIGHTING/d0": 6,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 1
+            },
+            "waitDemand": {
+              "executing/d1": 42,
+              "executing/d0": 18,
+              "ready/d1": 13,
+              "9,-1@5/8/d1": 12,
+              "13,1@5/8/d1": 12,
+              "9,-2@5/8/d1": 10,
+              "12,-2@5/8/d1": 9,
+              "12,-1@5/8/d1": 8,
+              "14,-2@5/8/d1": 8,
+              "7,-1@5/8/d1": 7,
+              "11,-1@5/8/d1": 7,
+              "12,0@5/8/d1": 7,
+              "7,-2@5/8/d1": 5,
+              "9,0@5/8/d1": 5,
+              "10,2@5/8/d1": 5,
+              "14,-1@5/8/d1": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 148,
+                "p50": 0,
+                "p90": 0,
+                "max": 594
+              },
+              "LIGHTING": {
+                "count": 14,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 46,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.638,
+            "sentDeficitMean": 3.655
+          },
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 211,
+            "sentDeficit": 212,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 187,
+            "holes": 212,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 148,
+              "POPULATING": 46,
+              "LIGHTING": 14,
+              "COMPLETE": 4
+            },
+            "wait": {
+              "executing": 60,
+              "ready": 13,
+              "9,-1@5/8": 12,
+              "13,1@5/8": 12,
+              "9,-2@5/8": 10,
+              "12,-2@5/8": 10,
+              "12,-1@5/8": 8,
+              "12,0@5/8": 8,
+              "14,-2@5/8": 8,
+              "7,-1@5/8": 7,
+              "11,-1@5/8": 7,
+              "10,2@5/8": 6,
+              "7,-2@5/8": 5,
+              "9,0@5/8": 5,
+              "none": 4,
+              "11,-2@5/8": 4
+            },
+            "queue": {
+              "null/false": 209,
+              "NEEDS_LIGHTING/true": 3
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 142,
+              "POPULATING/d1": 28,
+              "POPULATING/d0": 18,
+              "LIGHTING/d1": 14,
+              "NEEDS_LIGHTING/d0": 6,
+              "COMPLETE/d1": 3,
+              "COMPLETE/d0": 1
+            },
+            "waitDemand": {
+              "executing/d1": 42,
+              "executing/d0": 18,
+              "ready/d1": 13,
+              "9,-1@5/8/d1": 12,
+              "13,1@5/8/d1": 12,
+              "9,-2@5/8/d1": 10,
+              "12,-2@5/8/d1": 9,
+              "12,-1@5/8/d1": 8,
+              "14,-2@5/8/d1": 8,
+              "7,-1@5/8/d1": 7,
+              "11,-1@5/8/d1": 7,
+              "12,0@5/8/d1": 7,
+              "7,-2@5/8/d1": 5,
+              "9,0@5/8/d1": 5,
+              "10,2@5/8/d1": 5,
+              "14,-1@5/8/d1": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 148,
+                "p50": 0,
+                "p90": 0,
+                "max": 594
+              },
+              "LIGHTING": {
+                "count": 14,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 4,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 46,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.638,
+            "sentDeficitMean": 3.655
+          }
+        }
+      },
+      "on": {
+        "seed": 20261228,
+        "coTravel": true,
+        "strict": false,
+        "near": {
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 137,
+            "sentDeficit": 141,
+            "readyButUnsentLowerBound": 4,
+            "nearDemand": 137,
+            "holes": 141,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 103,
+              "LIGHTING": 17,
+              "POPULATING": 13,
+              "COMPLETE": 8
+            },
+            "wait": {
+              "executing": 30,
+              "ready": 13,
+              "9,-2@5/8": 11,
+              "9,-1@5/8": 11,
+              "none": 8,
+              "12,-1@5/8": 8,
+              "11,-1@5/8": 6,
+              "13,1@5/8": 6,
+              "14,-2@5/8": 6,
+              "12,0@5/8": 5,
+              "14,-1@5/8": 5,
+              "11,-2@5/8": 4,
+              "7,2@5/8": 3,
+              "9,0@5/8": 3,
+              "11,1@5/8": 3,
+              "14,0@5/8": 3
+            },
+            "queue": {
+              "null/false": 139,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 103,
+              "LIGHTING/d1": 17,
+              "POPULATING/d1": 13,
+              "COMPLETE/d0": 4,
+              "COMPLETE/d1": 4
+            },
+            "waitDemand": {
+              "executing/d1": 30,
+              "ready/d1": 13,
+              "9,-2@5/8/d1": 11,
+              "9,-1@5/8/d1": 11,
+              "12,-1@5/8/d1": 8,
+              "11,-1@5/8/d1": 6,
+              "13,1@5/8/d1": 6,
+              "14,-2@5/8/d1": 6,
+              "12,0@5/8/d1": 5,
+              "14,-1@5/8/d1": 5,
+              "none/d0": 4,
+              "11,-2@5/8/d1": 4,
+              "none/d1": 4,
+              "7,2@5/8/d1": 3,
+              "9,0@5/8/d1": 3,
+              "11,1@5/8/d1": 3
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 103,
+                "p50": 0,
+                "p90": 0,
+                "max": 816
+              },
+              "LIGHTING": {
+                "count": 17,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 8,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 13,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.362,
+            "sentDeficitMean": 2.431
+          },
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 137,
+            "sentDeficit": 141,
+            "readyButUnsentLowerBound": 4,
+            "nearDemand": 137,
+            "holes": 141,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 103,
+              "LIGHTING": 17,
+              "POPULATING": 13,
+              "COMPLETE": 8
+            },
+            "wait": {
+              "executing": 30,
+              "ready": 13,
+              "9,-2@5/8": 11,
+              "9,-1@5/8": 11,
+              "none": 8,
+              "12,-1@5/8": 8,
+              "11,-1@5/8": 6,
+              "13,1@5/8": 6,
+              "14,-2@5/8": 6,
+              "12,0@5/8": 5,
+              "14,-1@5/8": 5,
+              "11,-2@5/8": 4,
+              "7,2@5/8": 3,
+              "9,0@5/8": 3,
+              "11,1@5/8": 3,
+              "14,0@5/8": 3
+            },
+            "queue": {
+              "null/false": 139,
+              "NEEDS_LIGHTING/true": 2
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 103,
+              "LIGHTING/d1": 17,
+              "POPULATING/d1": 13,
+              "COMPLETE/d0": 4,
+              "COMPLETE/d1": 4
+            },
+            "waitDemand": {
+              "executing/d1": 30,
+              "ready/d1": 13,
+              "9,-2@5/8/d1": 11,
+              "9,-1@5/8/d1": 11,
+              "12,-1@5/8/d1": 8,
+              "11,-1@5/8/d1": 6,
+              "13,1@5/8/d1": 6,
+              "14,-2@5/8/d1": 6,
+              "12,0@5/8/d1": 5,
+              "14,-1@5/8/d1": 5,
+              "none/d0": 4,
+              "11,-2@5/8/d1": 4,
+              "none/d1": 4,
+              "7,2@5/8/d1": 3,
+              "9,0@5/8/d1": 3,
+              "11,1@5/8/d1": 3
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 103,
+                "p50": 0,
+                "p90": 0,
+                "max": 816
+              },
+              "LIGHTING": {
+                "count": 17,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 8,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 13,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 2.362,
+            "sentDeficitMean": 2.431
+          }
+        }
+      }
+    },
+    "164090700216": {
+      "off": {
+        "seed": 999,
+        "coTravel": false,
+        "strict": false,
+        "near": {
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 250,
+            "sentDeficit": 251,
+            "readyButUnsentLowerBound": 1,
+            "nearDemand": 141,
+            "holes": 251,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 188,
+              "POPULATING": 50,
+              "LIGHTING": 10,
+              "COMPLETE": 3
+            },
+            "wait": {
+              "executing": 60,
+              "13,2@5/8": 27,
+              "12,-2@5/8": 24,
+              "10,-2@5/8": 15,
+              "10,2@5/8": 15,
+              "13,-2@5/8": 14,
+              "14,-2@5/8": 10,
+              "14,2@5/8": 8,
+              "ready": 6,
+              "16,-1@5/8": 6,
+              "12,-1@5/8": 5,
+              "14,-1@5/8": 5,
+              "17,1@5/8": 5,
+              "9,0@5/8": 4,
+              "10,0@5/8": 4,
+              "15,-1@5/8": 4
+            },
+            "queue": {
+              "null/false": 251
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 118,
+              "NEEDS_LIGHTING/d0": 70,
+              "POPULATING/d0": 38,
+              "POPULATING/d1": 12,
+              "LIGHTING/d1": 9,
+              "COMPLETE/d1": 2,
+              "COMPLETE/d0": 1,
+              "LIGHTING/d0": 1
+            },
+            "waitDemand": {
+              "executing/d0": 39,
+              "12,-2@5/8/d1": 24,
+              "executing/d1": 21,
+              "10,-2@5/8/d1": 15,
+              "13,2@5/8/d1": 15,
+              "10,2@5/8/d1": 14,
+              "13,-2@5/8/d0": 13,
+              "13,2@5/8/d0": 12,
+              "14,-2@5/8/d0": 10,
+              "14,2@5/8/d0": 8,
+              "ready/d1": 6,
+              "12,-1@5/8/d1": 5,
+              "14,-1@5/8/d1": 5,
+              "9,0@5/8/d1": 4,
+              "10,0@5/8/d1": 4,
+              "15,-1@5/8/d0": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 188,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 10,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 3,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 50,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.31,
+            "sentDeficitMean": 4.328
+          },
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 211,
+            "sentDeficit": 214,
+            "readyButUnsentLowerBound": 3,
+            "nearDemand": 45,
+            "holes": 214,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 166,
+              "POPULATING": 30,
+              "LIGHTING": 15,
+              "COMPLETE": 3
+            },
+            "wait": {
+              "executing": 45,
+              "-15,-2@5/8": 17,
+              "-16,-2@5/8": 15,
+              "ready": 11,
+              "-17,-2@5/8": 10,
+              "-13,-2@5/8": 9,
+              "-14,-2@5/8": 9,
+              "-12,-2@5/8": 8,
+              "-15,1@5/8": 7,
+              "-16,-1@5/8": 7,
+              "-13,-1@5/8": 6,
+              "-17,0@5/8": 6,
+              "-12,-1@5/8": 5,
+              "-13,0@5/8": 5,
+              "-11,-2@5/8": 4,
+              "-11,-1@5/8": 4
+            },
+            "queue": {
+              "null/false": 209,
+              "NEEDS_LIGHTING/true": 5
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d0": 132,
+              "NEEDS_LIGHTING/d1": 34,
+              "POPULATING/d0": 30,
+              "LIGHTING/d1": 11,
+              "LIGHTING/d0": 4,
+              "COMPLETE/d0": 3
+            },
+            "waitDemand": {
+              "executing/d0": 34,
+              "-15,-2@5/8/d0": 17,
+              "-16,-2@5/8/d0": 15,
+              "executing/d1": 11,
+              "-17,-2@5/8/d0": 10,
+              "-14,-2@5/8/d0": 9,
+              "-12,-2@5/8/d0": 8,
+              "ready/d1": 7,
+              "-15,1@5/8/d0": 7,
+              "-17,0@5/8/d0": 6,
+              "-13,-2@5/8/d0": 5,
+              "-13,-1@5/8/d1": 5,
+              "-11,-2@5/8/d0": 4,
+              "-11,-1@5/8/d0": 4,
+              "-12,-1@5/8/d0": 4,
+              "-13,0@5/8/d0": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 166,
+                "p50": 0,
+                "p90": 0,
+                "max": 2186
+              },
+              "LIGHTING": {
+                "count": 15,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 3,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 30,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.638,
+            "sentDeficitMean": 3.69
+          }
+        }
+      },
+      "on": {
+        "seed": 999,
+        "coTravel": false,
+        "strict": false,
+        "near": {
+          "R16FixtureB": {
+            "samples": 58,
+            "readyDeficit": 199,
+            "sentDeficit": 199,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 132,
+            "holes": 199,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 161,
+              "POPULATING": 19,
+              "LIGHTING": 14,
+              "COMPLETE": 5
+            },
+            "wait": {
+              "executing": 33,
+              "-15,-2@5/8": 13,
+              "-16,-2@5/8": 12,
+              "ready": 10,
+              "-12,-2@5/8": 9,
+              "-13,-2@5/8": 9,
+              "-14,-2@5/8": 9,
+              "-16,-1@5/8": 8,
+              "-15,1@5/8": 7,
+              "-17,-2@5/8": 7,
+              "-17,0@5/8": 6,
+              "none": 5,
+              "-12,-1@5/8": 5,
+              "-13,-1@5/8": 5,
+              "-11,-2@5/8": 4,
+              "-11,-1@5/8": 4
+            },
+            "queue": {
+              "null/false": 195,
+              "NEEDS_LIGHTING/true": 4
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d1": 113,
+              "NEEDS_LIGHTING/d0": 48,
+              "POPULATING/d0": 18,
+              "LIGHTING/d1": 13,
+              "COMPLETE/d1": 5,
+              "LIGHTING/d0": 1,
+              "POPULATING/d1": 1
+            },
+            "waitDemand": {
+              "executing/d0": 19,
+              "executing/d1": 14,
+              "ready/d1": 10,
+              "-12,-2@5/8/d1": 9,
+              "-14,-2@5/8/d1": 7,
+              "-16,-2@5/8/d0": 7,
+              "-15,-2@5/8/d1": 7,
+              "-17,-2@5/8/d1": 7,
+              "-15,-2@5/8/d0": 6,
+              "none/d1": 5,
+              "-12,-1@5/8/d1": 5,
+              "-13,-2@5/8/d0": 5,
+              "-13,-1@5/8/d1": 5,
+              "-15,1@5/8/d1": 5,
+              "-16,-2@5/8/d1": 5,
+              "-11,-1@5/8/d1": 4
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 161,
+                "p50": 0,
+                "p90": 0,
+                "max": 601
+              },
+              "COMPLETE": {
+                "count": 5,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 14,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 19,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 3.431,
+            "sentDeficitMean": 3.431
+          },
+          "R16FixtureA": {
+            "samples": 58,
+            "readyDeficit": 245,
+            "sentDeficit": 245,
+            "readyButUnsentLowerBound": 0,
+            "nearDemand": 58,
+            "holes": 245,
+            "unparsedSamples": 0,
+            "states": {
+              "NEEDS_LIGHTING": 180,
+              "POPULATING": 46,
+              "LIGHTING": 17,
+              "COMPLETE": 2
+            },
+            "wait": {
+              "executing": 63,
+              "13,2@5/8": 26,
+              "14,-2@5/8": 24,
+              "12,-2@5/8": 12,
+              "10,-2@5/8": 11,
+              "16,-2@5/8": 10,
+              "10,2@5/8": 8,
+              "14,2@5/8": 8,
+              "ready": 7,
+              "8,-2@5/8": 5,
+              "12,-1@5/8": 5,
+              "12,0@5/8": 5,
+              "12,2@5/8": 5,
+              "14,-1@5/8": 5,
+              "10,0@5/8": 4,
+              "11,-1@5/8": 4
+            },
+            "queue": {
+              "null/false": 245
+            },
+            "stateDemand": {
+              "NEEDS_LIGHTING/d0": 133,
+              "NEEDS_LIGHTING/d1": 47,
+              "POPULATING/d0": 46,
+              "LIGHTING/d1": 9,
+              "LIGHTING/d0": 8,
+              "COMPLETE/d1": 2
+            },
+            "waitDemand": {
+              "executing/d0": 54,
+              "14,-2@5/8/d0": 24,
+              "13,2@5/8/d0": 23,
+              "12,-2@5/8/d0": 11,
+              "10,-2@5/8/d0": 10,
+              "executing/d1": 9,
+              "16,-2@5/8/d0": 9,
+              "14,2@5/8/d0": 8,
+              "ready/d1": 6,
+              "8,-2@5/8/d1": 5,
+              "10,2@5/8/d0": 5,
+              "12,0@5/8/d0": 5,
+              "10,0@5/8/d0": 4,
+              "12,-1@5/8/d0": 4,
+              "7,-2@5/8/d1": 3,
+              "11,-1@5/8/d0": 3
+            },
+            "age": {
+              "NEEDS_LIGHTING": {
+                "count": 180,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "COMPLETE": {
+                "count": 2,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "LIGHTING": {
+                "count": 17,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              },
+              "POPULATING": {
+                "count": 46,
+                "p50": 0,
+                "p90": 0,
+                "max": 0
+              }
+            },
+            "readyDeficitMean": 4.224,
+            "sentDeficitMean": 4.224
+          }
+        }
+      }
+    }
+  }
+}
