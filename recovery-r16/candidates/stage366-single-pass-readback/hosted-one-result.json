@@ -1,0 +1,927 @@
+{
+  "run": 52896442269,
+  "job": 163760632454,
+  "verdict": "native functional; rolling throughput meets 1/s both; strict RED fast movement/near/TPS, shadow not yet complete",
+  "result": {
+    "lightDebtRequested": "true",
+    "lightDebtWitness": true,
+    "prefetchNearRequested": "false",
+    "travelStatusCount": 14,
+    "travelRequestCount": 0,
+    "travelNearRequests": 0,
+    "nearSampleCount": 64,
+    "travelStatusTail": [
+      "\u001b[36m03:53:35\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=2, suspended=11",
+      "\u001b[36m03:53:39\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=19, suspended=14",
+      "\u001b[36m03:53:43\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=17, suspended=9",
+      "\u001b[36m03:53:47\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=11, suspended=18",
+      "\u001b[36m03:53:51\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=15, suspended=24",
+      "\u001b[36m03:53:55\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=37, suspended=34",
+      "\u001b[36m03:53:59\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=34, suspended=36",
+      "\u001b[36m03:54:03\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=39, suspended=34",
+      "\u001b[36m03:54:07\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=10 reason=приоритет игроков: очередь ядра=44, suspended=36",
+      "\u001b[36m03:54:11\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m03:54:15\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста",
+      "\u001b[36m03:54:19\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] [PNXRTP]: P121_TRAVEL_STATUS near=false requests=0 completed=0 pending=0 corridor=0 reason=нет движущихся игроков / цель пуста"
+    ],
+    "nearSamples": [
+      "P121_NEAR_SAMPLE center=0,-1 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,-1 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=0,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=1,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=1,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=1,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=2,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=2,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=2,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=3,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=3,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=3,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=4,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=4,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=4,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=5,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=5,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=5,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=6,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=6,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=6,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=7,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=7,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=7,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=8,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=8,0 ready=9 sent=9 demand=0 holes=[]",
+      "P121_NEAR_SAMPLE center=9,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait11,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait11,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait11,1@5/8/age0]",
+      "P121_NEAR_SAMPLE center=10,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait12,-2@5/8/age0, 1,0:COMPLETE/r11/d1/s0/qnull/queuedfalse/drive11/waitnone/age0, 1,1:COMPLETE/r11/d1/s0/qnull/queuedfalse/drive11/waitnone/age0]",
+      "P121_NEAR_SAMPLE center=10,0 ready=8 sent=8 demand=1 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait12,-2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=11,0 ready=8 sent=8 demand=1 holes=[1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait13,2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=12,0 ready=5 sent=5 demand=4 holes=[0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait13,2@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait13,2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=12,0 ready=5 sent=5 demand=4 holes=[0,1:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=13,0 ready=3 sent=3 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,-1@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,0@5/8/age0, 1,-1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=13,0 ready=3 sent=3 demand=4 holes=[0,-1:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,1@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,1@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait15,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,1@5/8/age0, 1,1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=13,0 ready=5 sent=5 demand=4 holes=[0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,2@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait14,2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=13,0 ready=5 sent=5 demand=4 holes=[0,1:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=14,0 ready=3 sent=3 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-1@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,0@5/8/age0, 1,-1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait15,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=14,0 ready=3 sent=3 demand=5 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,0@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,0@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait15,-2@5/8/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait15,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=14,0 ready=5 sent=5 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=2 sent=2 demand=5 holes=[-1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-1@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 1,-1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=3 sent=3 demand=5 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-1@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 1,-1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=3 sent=3 demand=6 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=3 sent=3 demand=6 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,0@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=5 sent=5 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait16,-2@5/8/age0, 1,0:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait17,2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=15,0 ready=6 sent=6 demand=3 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait17,2@5/8/age0]",
+      "P121_NEAR_SAMPLE center=16,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=17,0 ready=3 sent=3 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,0@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,0@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait18,-2@5/8/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=17,0 ready=3 sent=3 demand=4 holes=[0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 0,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,0@5/8/age0, 0,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,0@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait18,-2@5/8/age0, 1,0:POPULATING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 1,1:POPULATING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=1 sent=0 demand=4 holes=[-1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, -1,0:COMPLETE/r11/d0/s0/qnull/queuedfalse/drive-1/waitnone/age0, -1,1:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 0,-1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/wait18,-2@5/8/age0, 0,0:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0, 0,1:LIGHTING/r11/d0/s0/qnull/queuedfalse/drive8/waitexecuting/age0, 1,-1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive-1/wait18,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive-1/wait20,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=4 sent=4 demand=4 holes=[-1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait18,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive-1/wait20,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=4 sent=4 demand=4 holes=[-1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 0,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0, 1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d0/s0/qnull/queuedfalse/drive-1/wait20,0@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,1@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,1@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,1@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitready/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=6 sent=6 demand=3 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0, 1,1:LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/waitexecuting/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=7 sent=7 demand=2 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0]",
+      "P121_NEAR_SAMPLE center=18,0 ready=7 sent=7 demand=2 holes=[1,-1:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-2@5/8/age0, 1,0:NEEDS_LIGHTING/r11/d1/s0/qnull/queuedfalse/drive11/wait20,-1@5/8/age0]"
+    ],
+    "maxChildRssMiB": 2270,
+    "heapMiB": 2560,
+    "nearReserveRequested": 0,
+    "explicitCapObserved": [
+      16
+    ],
+    "certificateRequested": "true",
+    "certificateHitWitness": true,
+    "memoMode": "memo",
+    "memoEnabled": true,
+    "memoHitWitness": true,
+    "shadowWitness": false,
+    "sharedHits": true,
+    "stableHits": true,
+    "stableShadow": false,
+    "memoMismatch": false,
+    "computeWorkers": 2,
+    "cpuAffinity": [
+      0,
+      1,
+      2
+    ],
+    "computeBudgetWitness": true,
+    "tickSamples": 64,
+    "minTickTps": 17.72,
+    "motionP95TickIntervalMs": 1074.47,
+    "scope": "seed999 actual native PlayerAuthInput motion, creative flight at two speeds after one initial positioning teleport; actual server position and unique packet coverage; hosted self-signed local fixture, no real Xbox or Nexuz; startup+warmup measured separately without shifting hidden work",
+    "prewarm": {
+      "seconds": 240.9,
+      "nativeCompleteObservations": 97,
+      "durableRowsAtJoin": 99,
+      "requestCount": 97,
+      "statusTail": [
+        "\u001b[36m03:52:59\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Запросы ядру: 92; COMPLETE+lighting без hold: 91; ошибок/отмен: 0",
+        "\u001b[36m03:52:59\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 91; готовые в памяти: 0",
+        "\u001b[36m03:52:59\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Незавершённые собственные запросы: 1/2; память 53%; TPS 19.84",
+        "\u001b[36m03:53:04\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Запросы ядру: 94; COMPLETE+lighting без hold: 94; ошибок/отмен: 0",
+        "\u001b[36m03:53:04\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 93; готовые в памяти: 0",
+        "\u001b[36m03:53:04\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Незавершённые собственные запросы: 0/2; память 39%; TPS 20.0",
+        "\u001b[36m03:53:09\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Запросы ядру: 95; COMPLETE+lighting без hold: 95; ошибок/отмен: 0",
+        "\u001b[36m03:53:09\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 96; готовые в памяти: 0",
+        "\u001b[36m03:53:09\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Незавершённые собственные запросы: 0/2; память 43%; TPS 20.0",
+        "\u001b[36m03:53:14\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Запросы ядру: 97; COMPLETE+lighting без hold: 97; ошибок/отмен: 0",
+        "\u001b[36m03:53:14\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 96; готовые в памяти: 0",
+        "\u001b[36m03:53:14\u001b[m [\u001b[33mmain\u001b[m] [\u001b[m\u001b[34mINFO\u001b[m\u001b[m] Незавершённые собственные запросы: 0/2; память 39%; TPS 20.0"
+      ]
+    },
+    "startupElapsedSeconds": 17.01,
+    "totalToSpawnSeconds": 260.91,
+    "state": "CLIENT_PASS",
+    "functionalPass": true,
+    "seconds": 326.9,
+    "spawnElapsedSeconds": 3,
+    "serverExit": 0,
+    "clientExit": 0,
+    "completedAnchors": 572,
+    "durableRows": 204,
+    "receivedCoords": 198,
+    "teleports": [
+      {
+        "x": 0,
+        "y": 130,
+        "z": 0,
+        "secondsFromSpawn": 1
+      }
+    ],
+    "phaseResults": [
+      {
+        "mode": "slow-flight",
+        "seconds": 24,
+        "newCoords": 50,
+        "packetRate": 2.083,
+        "actualForwardBlocks": 122.658,
+        "flyingSamples": 47,
+        "totalSamples": 47,
+        "minNear3x3": 9,
+        "corrections": 0,
+        "window6sMin": 6,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 2.847
+      },
+      {
+        "mode": "fast-flight",
+        "seconds": 24,
+        "newCoords": 44,
+        "packetRate": 1.833,
+        "actualForwardBlocks": 148.523,
+        "flyingSamples": 48,
+        "totalSamples": 48,
+        "minNear3x3": 2,
+        "corrections": 165,
+        "window6sMin": 6,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 2.721
+      }
+    ],
+    "phaseSamples": {
+      "slow-flight": [
+        {
+          "x": 1.067,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 1.067,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 6.666,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 6.666,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 11.733,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 11.733,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 17.066,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 17.066,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 22.399,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 22.399,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 27.732,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 27.732,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 33.065,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 33.065,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 39.198,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 39.198,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 43.731,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 43.731,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 49.064,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 49.064,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 54.663,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 54.663,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 59.996,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 59.996,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 65.596,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 65.596,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 70.662,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 70.662,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 75.729,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 75.729,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 81.062,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 81.062,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 86.394,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 86.394,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 91.727,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 91.727,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 97.06,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 97.06,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 102.393,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 102.393,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 108.526,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 108.526,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 113.059,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 113.059,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 118.392,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 118.392,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 123.725,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        }
+      ],
+      "fast-flight": [
+        {
+          "x": 123.725,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 130.391,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 130.391,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 141.057,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 141.057,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 9
+        },
+        {
+          "x": 151.723,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 151.723,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 162.389,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 162.389,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 8
+        },
+        {
+          "x": 172.522,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 8
+        },
+        {
+          "x": 172.522,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 8
+        },
+        {
+          "x": 183.187,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 8
+        },
+        {
+          "x": 183.187,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 8
+        },
+        {
+          "x": 193.853,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 193.853,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 204.519,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 204.519,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 208.252,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 208.252,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 208.252,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 208.252,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 4
+        },
+        {
+          "x": 211.985,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 211.985,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 220.518,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 220.518,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 224.251,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 224.251,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 224.251,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 224.251,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 234.917,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 234.917,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 5
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 2
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 2
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 240.25,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 4
+        },
+        {
+          "x": 243.983,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 243.983,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 254.649,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 254.649,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 7
+        },
+        {
+          "x": 265.848,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 265.848,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 6
+        },
+        {
+          "x": 272.248,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 272.248,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        },
+        {
+          "x": 272.248,
+          "y": 130,
+          "z": 0,
+          "fly": true,
+          "near3x3": 3
+        }
+      ]
+    },
+    "travelEnabled": true,
+    "actualMovementGate": false,
+    "minimumPacketRateGate": true,
+    "networkMetrics": [
+      "R16_NETWORK_READINESS center=0,0 view=6 visible=165 physical=621 states={CFRD=1, COMPLETE=82, LIGHTING=1, NEEDS_CFRD=1, NEEDS_COMPLETION=3, NEEDS_GENERATION=6, NEEDS_LIGHTING=50, NEEDS_STRUCTURE_PP=13, POPULATING=7, STRUCTURE_PP=1} physicalStates={CFRD=1, COMPLETE=82, GENERATING=3, LIGHTING=1, NEEDS_CFRD=1, NEEDS_COMPLETION=3, NEEDS_GENERATION=328, NEEDS_LIGHTING=50, NEEDS_POPULATION=15, NEEDS_STRUCTURE_PP=122, POPULATING=12, STRUCTURE_PP=3} complete=82 light=85 available=82 publicationPending=0 ready=82 sendQueue=6 readyQueue=86 loading=0 inFlight=86 sentSet=81 sent=81 threshold=56 chunkLoadCount=81 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=1,0 view=6 visible=165 physical=621 states={COMPLETE=113, NEEDS_LIGHTING=43, NEEDS_STRUCTURE_PP=8, POPULATING=1} physicalStates={COMPLETE=113, GENERATING=10, NEEDS_GENERATION=218, NEEDS_LIGHTING=52, NEEDS_POPULATION=39, NEEDS_STRUCTURE_PP=169, POPULATING=18, STRUCTURE_PP=2} complete=113 light=113 available=113 publicationPending=0 ready=113 sendQueue=0 readyQueue=73 loading=0 inFlight=73 sentSet=113 sent=113 threshold=56 chunkLoadCount=113 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=2,0 view=6 visible=165 physical=621 states={COMPLETE=113, LIGHTING=1, NEEDS_LIGHTING=34, NEEDS_STRUCTURE_PP=12, POPULATING=5} physicalStates={COMPLETE=120, LIGHTING=1, NEEDS_GENERATION=127, NEEDS_LIGHTING=56, NEEDS_POPULATION=64, NEEDS_STRUCTURE_PP=223, POPULATING=22, STRUCTURE_PP=8} complete=113 light=113 available=112 publicationPending=1 ready=112 sendQueue=0 readyQueue=80 loading=0 inFlight=80 sentSet=112 sent=119 threshold=56 chunkLoadCount=119 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=4,0 view=6 visible=165 physical=621 states={COMPLETE=104, NEEDS_COMPLETION=2, NEEDS_LIGHTING=24, NEEDS_POPULATION=18, NEEDS_STRUCTURE_PP=8, POPULATING=9} physicalStates={COMPLETE=133, GENERATING=3, NEEDS_COMPLETION=2, NEEDS_GENERATION=137, NEEDS_LIGHTING=64, NEEDS_POPULATION=79, NEEDS_STRUCTURE_PP=191, POPULATING=12} complete=104 light=106 available=103 publicationPending=1 ready=103 sendQueue=0 readyQueue=94 loading=0 inFlight=94 sentSet=103 sent=131 threshold=56 chunkLoadCount=131 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=6,0 view=6 visible=165 physical=621 states={COMPLETE=86, LIGHTING=3, NEEDS_LIGHTING=28, NEEDS_POPULATION=28, NEEDS_STRUCTURE_PP=8, POPULATING=10, STRUCTURE_PP=2} physicalStates={COMPLETE=143, GENERATING=2, LIGHTING=3, NEEDS_GENERATION=135, NEEDS_LIGHTING=64, NEEDS_POPULATION=75, NEEDS_STRUCTURE_PP=183, POPULATING=10, STRUCTURE_PP=6} complete=86 light=86 available=86 publicationPending=0 ready=86 sendQueue=0 readyQueue=111 loading=0 inFlight=111 sentSet=86 sent=140 threshold=56 chunkLoadCount=140 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=7,0 view=6 visible=165 physical=621 states={COMPLETE=80, NEEDS_LIGHTING=27, NEEDS_POPULATION=29, NEEDS_STRUCTURE_PP=9, POPULATING=18, STRUCTURE_PP=2} physicalStates={COMPLETE=148, NEEDS_GENERATION=131, NEEDS_LIGHTING=56, NEEDS_POPULATION=80, NEEDS_STRUCTURE_PP=184, POPULATING=18, STRUCTURE_PP=4} complete=80 light=80 available=80 publicationPending=0 ready=80 sendQueue=0 readyQueue=106 loading=0 inFlight=106 sentSet=80 sent=147 threshold=56 chunkLoadCount=147 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=10,0 view=6 visible=165 physical=621 states={COMPLETE=59, NEEDS_COMPLETION=1, NEEDS_LIGHTING=29, NEEDS_POPULATION=33, NEEDS_STRUCTURE_PP=19, POPULATING=23, STRUCTURE_PP=1} physicalStates={COMPLETE=134, NEEDS_COMPLETION=1, NEEDS_GENERATION=179, NEEDS_LIGHTING=51, NEEDS_POPULATION=67, NEEDS_STRUCTURE_PP=164, POPULATING=23, STRUCTURE_PP=2} complete=59 light=60 available=59 publicationPending=0 ready=59 sendQueue=0 readyQueue=117 loading=0 inFlight=117 sentSet=59 sent=161 threshold=56 chunkLoadCount=161 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=13,0 view=6 visible=165 physical=621 states={COMPLETE=34, LIGHTING=5, NEEDS_GENERATION=1, NEEDS_LIGHTING=25, NEEDS_POPULATION=33, NEEDS_STRUCTURE_PP=28, POPULATING=37, STRUCTURE_PP=2} physicalStates={COMPLETE=101, LIGHTING=5, NEEDS_GENERATION=224, NEEDS_LIGHTING=46, NEEDS_POPULATION=60, NEEDS_STRUCTURE_PP=146, POPULATING=37, STRUCTURE_PP=2} complete=34 light=35 available=34 publicationPending=0 ready=34 sendQueue=1 readyQueue=146 loading=0 inFlight=146 sentSet=34 sent=166 threshold=56 chunkLoadCount=166 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=14,0 view=6 visible=165 physical=621 states={COMPLETE=34, NEEDS_GENERATION=3, NEEDS_LIGHTING=26, NEEDS_POPULATION=38, NEEDS_STRUCTURE_PP=17, POPULATING=42, STRUCTURE_PP=5} physicalStates={COMPLETE=97, GENERATING=2, NEEDS_GENERATION=229, NEEDS_LIGHTING=47, NEEDS_POPULATION=63, NEEDS_STRUCTURE_PP=135, POPULATING=42, STRUCTURE_PP=6} complete=34 light=34 available=34 publicationPending=0 ready=34 sendQueue=3 readyQueue=147 loading=0 inFlight=147 sentSet=34 sent=175 threshold=56 chunkLoadCount=175 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=15,0 view=6 visible=165 physical=621 states={COMPLETE=39, LIGHTING=1, NEEDS_GENERATION=1, NEEDS_LIGHTING=25, NEEDS_POPULATION=42, NEEDS_STRUCTURE_PP=17, POPULATING=35, STRUCTURE_PP=5} physicalStates={COMPLETE=98, GENERATING=2, LIGHTING=1, NEEDS_GENERATION=217, NEEDS_LIGHTING=46, NEEDS_POPULATION=68, NEEDS_STRUCTURE_PP=145, POPULATING=35, STRUCTURE_PP=9} complete=39 light=40 available=39 publicationPending=0 ready=39 sendQueue=1 readyQueue=147 loading=0 inFlight=147 sentSet=39 sent=187 threshold=56 chunkLoadCount=187 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=18,0 view=6 visible=165 physical=621 states={COMPLETE=30, LIGHTING=3, NEEDS_GENERATION=3, NEEDS_LIGHTING=25, NEEDS_POPULATION=38, NEEDS_STRUCTURE_PP=27, POPULATING=38, STRUCTURE_PP=1} physicalStates={COMPLETE=80, LIGHTING=3, NEEDS_GENERATION=245, NEEDS_LIGHTING=43, NEEDS_POPULATION=69, NEEDS_STRUCTURE_PP=142, POPULATING=38, STRUCTURE_PP=1} complete=30 light=33 available=30 publicationPending=0 ready=30 sendQueue=3 readyQueue=163 loading=0 inFlight=163 sentSet=29 sent=191 threshold=56 chunkLoadCount=191 respawnReady=true spawned=true",
+      "R16_NETWORK_READINESS center=18,0 view=6 visible=165 physical=621 states={COMPLETE=28, NEEDS_GENERATION=2, NEEDS_LIGHTING=25, NEEDS_POPULATION=38, NEEDS_STRUCTURE_PP=23, POPULATING=48, STRUCTURE_PP=1} physicalStates={COMPLETE=74, NEEDS_GENERATION=242, NEEDS_LIGHTING=41, NEEDS_POPULATION=72, NEEDS_STRUCTURE_PP=142, POPULATING=48, STRUCTURE_PP=2} complete=28 light=28 available=28 publicationPending=0 ready=28 sendQueue=2 readyQueue=169 loading=0 inFlight=169 sentSet=28 sent=197 threshold=56 chunkLoadCount=197 respawnReady=true spawned=true"
+    ],
+    "errors": [],
+    "rollingRateGate": true,
+    "nearCoverageGate": false,
+    "strictMotionGate": false,
+    "completionLane": "true",
+    "nearCompletionSamples": 27,
+    "laneSamples": 27,
+    "nearCompletionQueueMs": {
+      "n": 27,
+      "p50": 0.734,
+      "p95": 14.232,
+      "max": 50.734
+    },
+    "nearCompletionCallbackMs": {
+      "n": 27,
+      "p50": 9.893,
+      "p95": 50.363,
+      "max": 52.537
+    },
+    "levelQueueSamples": 25,
+    "levelQueueMs": {
+      "n": 25,
+      "p50": 393.332,
+      "p95": 1383.517,
+      "max": 1554.793
+    },
+    "levelCallbackMs": {
+      "n": 25,
+      "p50": 45.834,
+      "p95": 107.653,
+      "max": 347.543
+    },
+    "readbackMode": "one",
+    "rawReadbackSamples": 14,
+    "rawDirectSections": 1666,
+    "rawShadowMatches": 0,
+    "rawReadbackMismatch": false,
+    "durableStorageMs": {
+      "n": 3,
+      "p50": 1.095,
+      "p95": 1.953,
+      "max": 1.953
+    },
+    "durableReadbackMs": {
+      "n": 3,
+      "p50": 0.64,
+      "p95": 0.647,
+      "max": 0.647
+    }
+  }
+}
