@@ -379,3 +379,5 @@ jobs:
 # Native path validation may create directories; unit forbids files, not directories.
 
 # Exact explicit NavigableMap import in native index overlay.
+
+# Expected next fair group follows prior near admission rotation.

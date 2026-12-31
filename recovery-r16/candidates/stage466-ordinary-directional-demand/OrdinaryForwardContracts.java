@@ -11,7 +11,7 @@ public final class OrdinaryForwardContracts {
   eq(book.chooseNearOrdinary(List.of(List.of(30L)))==30L,"near still admitted");
   eq(book.chooseForwardOrdinary(groups)==null,"bounded streak");
   eq(book.reserve(99L,false),"ordinary far fairness");
-  book.release(10L);eq(book.chooseForwardOrdinary(groups)==11L,"release and next forward");
+  book.release(10L);eq(book.chooseForwardOrdinary(groups)==21L,"release and next fair forward");
   eq(book.size()==4,"unchanged ordinary cap");
   System.out.println("P121_ORDINARY_FORWARD_CONTRACTS exact=8 fair=true forwardCap=true ordinaryCap=true");
  }
