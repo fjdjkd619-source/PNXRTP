@@ -1,0 +1,35 @@
+name: P121 original isolated cold population exception only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-cold-population-exception-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-portal-motion-profile-999-opposite
+          run-id: 53022086748
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Actual LAVA_FLOOR exception context (isolated synthetic fixture)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('audit/pair-evidence/on')
+          f=root/'cold-server.log'
+          lines=f.read_text(errors='replace').splitlines()
+          ansi=re.compile(r'\x1b\[[0-9;]*m')
+          idx=[i for i,x in enumerate(lines) if 'Generation diagnostic severity=ERROR' in x or 'Terra population failed for chunk (9, -7)' in x]
+          assert idx,'actual error not found'
+          for i in sorted({n for i in idx for n in range(max(0,i-10),min(len(lines),i+120))}):
+              print(f'{i}: {ansi.sub("",lines[i])}')
+          PY
