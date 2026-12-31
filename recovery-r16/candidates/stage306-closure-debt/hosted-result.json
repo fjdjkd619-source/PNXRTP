@@ -1,0 +1,37 @@
+{
+  "note": "All functional but sustained real movement RED under 3 CPU affinity. No promotion.",
+  "stage305": {
+    "run": 52867793681,
+    "workers2": {
+      "job": 163665310159,
+      "totalToSpawn": 310.08,
+      "slowRate": 0.5,
+      "fastRate": 0,
+      "slowDistance": 96.26,
+      "fastDistance": 0,
+      "minTickTps": 16.68,
+      "p95Interval": 1000.19
+    },
+    "workers3": {
+      "job": 163665310625,
+      "totalToSpawn": 313.09,
+      "slowRate": 0.25,
+      "fastRate": 0,
+      "slowDistance": 95.193,
+      "fastDistance": 0,
+      "minTickTps": 18.02,
+      "p95Interval": 1004.74
+    }
+  },
+  "stage306": {
+    "run": 52867909655,
+    "job": 163665708969,
+    "totalToSpawn": 331.7,
+    "slowRate": 0,
+    "fastRate": 0.333,
+    "slowDistance": 96.26,
+    "fastDistance": 0,
+    "minTickTps": 18.13,
+    "p95Interval": 1001.1
+  }
+}
