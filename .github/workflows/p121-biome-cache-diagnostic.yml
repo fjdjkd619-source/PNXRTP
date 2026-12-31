@@ -396,3 +396,5 @@ jobs:
 # Exact explicit NavigableMap import in native index overlay.
 
 # Flag-off uses original Lease directly, no wrapper or retained optional reservation.
+
+# Attach read-only probe to exact underlying provider after existing shared memo wrapper.

@@ -51,7 +51,7 @@ final class ImmutableLocatorRows implements AutoCloseable{
    byte[] raw=CowNativeIndex.read(root,r.sha(),r.bytes());CowNativeIndex.req(raw.length==r.bytes(),"immutable locator bytes");
    var rows=CowNativeIndex.rows(raw,k); // exact full CRC, ordered canonical route, SHA above
    CowNativeIndex.req(before.equals(stamp(root,r)),"locator object changed during authentication");
-   long charge=JournalHeapBudget.estimateWeight(raw.length,4L,32L*1024);
+   long charge=Math.addExact(JournalHeapBudget.estimateWeight(raw.length,4L,32L*1024),Math.multiplyExact((long)rows.size(),256L));
    while(!cache.isEmpty()&&(cache.size()>=MAX_ENTRIES||weight+charge>CAP)){
     var evicted=cache.remove(cache.keySet().iterator().next());weight-=evicted.weight();
    }
@@ -63,7 +63,7 @@ final class ImmutableLocatorRows implements AutoCloseable{
   if(SHADOW&&shadows<128){
    CowNativeIndex.req(Arrays.equals(out,exact(root,r,k,wanted)),"immutable locator rows exact shadow mismatch");shadows++;
   }
-  long n=hits+misses;if(n<=8||(n&4095)==0)System.out.printf("P121_IMMUTABLE_LOCATOR_ROWS n=%d hits=%d misses=%d entries=%d weight=%d shadows=%d%n",n,hits,misses,cache.size(),weight,shadows);
+  long n=hits+misses;if(n<=8||(n&4095)==0||(SHADOW&&n==128))System.out.printf("P121_IMMUTABLE_LOCATOR_ROWS n=%d hits=%d misses=%d entries=%d weight=%d shadows=%d%n",n,hits,misses,cache.size(),weight,shadows);
   return out;
  }
  synchronized long hits(){return hits;}synchronized long misses(){return misses;}
