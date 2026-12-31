@@ -1,4 +1,4 @@
-name: P121 bounded native tail projection synthetic contract before full actual replay
+name: P121 native tail projection contract with actual target JVM heap budget
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -26,7 +26,7 @@ jobs:
           mkdir tail-classes
           javac --release 21 -Xlint:all -Werror -cp "$CP" -d tail-classes "$R/RegionalEventRouting.java" "$C/SealedRegionalWal.java" "$S/NativeShardCatalog.java" "$O/ProjectionOverlay.java" "$T/NativeTailProjection.java" "$T/NativeTailProjectionWitness.java" "$T/SyntheticTailInput.java"
           java -Xmx512m -cp "tail-classes:$CP" org.powernukkitx.terra.crosschunk.journal.SyntheticTailInput synthetic.wal
-          java -Xmx1024m -cp "tail-classes:$CP" org.powernukkitx.terra.crosschunk.journal.NativeTailProjectionWitness synthetic.wal tail-test 'test|20261231|dimension=0' | tee synthetic-tail-evidence.log
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "tail-classes:$CP" org.powernukkitx.terra.crosschunk.journal.NativeTailProjectionWitness synthetic.wal tail-test 'test|20261231|dimension=0' | tee synthetic-tail-evidence.log
       - uses: actions/upload-artifact@v4
         with:
           name: p121-native-tail-projection-contract
