@@ -1,0 +1,2 @@
+# Stage568 observed runtime profile
+Native corrected portal candidate, actual two-player opposite movement seed999. Same paired direct memo off/on and full raw/ACK/cold checks. Start JFR on the existing JVM just before client movement marker and stop on actual motion completion, collect real compute/main CPU, allocation samples (weights not RSS), monitor/park counts. Profile instrumentation may affect timing, no performance promotion; use profile to identify next substantive optimization. No real server or player data.
