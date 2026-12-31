@@ -48,7 +48,7 @@ s=once(s,"            case JournalEvent.AnchorCompleted e -> point(e.sequence(),
 p.write_text(s)
 p=S/"PlacementJournal.java";s=p.read_text()
 s=once(s,"ANCHOR_STARTED = 3, CHUNK_APPLIED = 4;","ANCHOR_STARTED = 3, CHUNK_APPLIED = 4, ANCHOR_PLAN_READY = 5;")
-s=once(s,"    private final Path path;",'''    // Only the explicitly selected source-plan journal fixture uses these paths.
+s=once(s,"    private final GenerationPolicyReceipt.Identity boundPolicy;",'''    // Only the explicitly selected source-plan journal fixture uses these paths.
     // No source-ready predicate is consumed by the live generation scheduler.
     private final boolean sourcePlanFixture=Boolean.getBoolean("pnxterra.fixture.sourcePlanV1");
     private final Map<AnchorId,FreshSourcePlan> freshSourcePlans=new HashMap<>();
@@ -69,7 +69,7 @@ s=once(s,"    private final Path path;",'''    // Only the explicitly selected s
             last=ordinal;count++;
         }
     }
-    private final Path path;''')
+    private final GenerationPolicyReceipt.Identity boundPolicy;''')
 # Existing lookup is kept exact and indexed; no global journal materialization.
 s=once(s,"    public long appendAnchorStarted(String worldKey, ChunkPos anchor) throws IOException {",'''    private void requireSourcePlanFixture()throws IOException{
         if(!sourcePlanFixture||boundPolicy==null||!useRebuildableWalLive)throw new IOException("source plan requires explicit bound immutable fixture");
