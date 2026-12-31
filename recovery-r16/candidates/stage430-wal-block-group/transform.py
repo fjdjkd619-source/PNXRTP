@@ -76,5 +76,5 @@ new='''                    boolean batch=Boolean.getBoolean("pnxterra.fixture.wa
                         placementStore.publishWalBlockOnlyBatch(finalRows);
                         placementCount=Math.addExact(placementCount,prepared.size());
                         retainedTargetIndexEntries=Math.addExact(retainedTargetIndexEntries,links);
-                    }else'''+old.strip()
+                    }else '''+old.strip()
 x=once(x,old,new);s=s[:a]+x+s[b:];p.write_text(s)
