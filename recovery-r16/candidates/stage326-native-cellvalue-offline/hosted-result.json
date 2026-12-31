@@ -1,0 +1,19 @@
+{
+  "run": 52880264410,
+  "job": 163706995494,
+  "artifact": 18295225259,
+  "shadowChecks": 360000,
+  "clusteredRatios": [
+    1.425,
+    1.424,
+    1.428,
+    1.422
+  ],
+  "scatteredRatios": [
+    0.819,
+    0.823,
+    0.816,
+    0.818
+  ],
+  "note": "Exact isolated native bit shadow; coherent samples faster ~1.42x; random/scattered slower ~18%. Do not modify addon certificate or promote global specialization without adaptive miss fallback and native evidence."
+}

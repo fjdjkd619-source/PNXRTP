@@ -1,0 +1,42 @@
+{
+  "run": 52879380643,
+  "shadow": {
+    "job": 163704073049,
+    "verdict": "PASS exact native sampler and biome shadow",
+    "rate": [
+      0.583,
+      0
+    ],
+    "actualBlocks": [
+      94.393,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "tps": 17.64,
+    "total": 314.25,
+    "warm": 2.5
+  },
+  "memo": {
+    "job": 163704072779,
+    "verdict": "RED strict motion",
+    "rate": [
+      1.667,
+      0.75
+    ],
+    "actualBlocks": [
+      94.927,
+      111.993
+    ],
+    "near": [
+      3,
+      1
+    ],
+    "tps": 17.97,
+    "total": 266.42,
+    "warm": 4
+  },
+  "note": "Improved one run vs Stage321, not yet controlled reproducible promotion. No release."
+}
