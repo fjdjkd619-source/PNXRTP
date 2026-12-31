@@ -1,0 +1,2651 @@
+{
+  "scope": "Exact hosted dual native; no Nexuz/user data, all motion strict red",
+  "stage544": {
+    "run": 53011150037,
+    "jobs": {
+      "164141024330": {
+        "pairs": {
+          "off": {
+            "spawn": {
+              "R16FixtureA": 98.895,
+              "R16FixtureB": 98.895
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.667,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 14,
+                  "window6sZero": 0,
+                  "corrections": 55
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.375,
+                  "actualForwardBlocks": 31.999,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 5,
+                  "corrections": 412
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.708,
+                  "actualForwardBlocks": 93.861,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 13,
+                  "window6sZero": 0,
+                  "corrections": 105
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.208,
+                  "actualForwardBlocks": 32.799,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 10,
+                  "corrections": 359
+                }
+              ]
+            },
+            "tps": 17.46,
+            "p95": 1168.03,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 77.255,
+              "R16FixtureB": 181.506
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=19301520 retained=18252944"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=1769472 thread=ComputeThreadPool-thread-1"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=12 target=7,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=14 target=-10,-1",
+              "P121_ORDINARY_NEAR_PICK n=8 active=16 target=8,1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=-5,-1",
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=-6,1",
+              "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=-6,0"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=226 retained=66310",
+              "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=226 retained=66310",
+              "P121_ANCHOR_WEIGHT_SIZE n=69632 encoded=226 retained=66310"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=331776 rows=27 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=335872 rows=39 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=233472 bytes=113686674 header=233162",
+              "P121_SELECTED_PAYLOAD_REUSE n=237568 bytes=115346310 header=237256"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=1769472",
+              "P121_PLACEMENT_IDENTITY n=1835008"
+            ],
+            "forwardSourceFocus": [],
+            "forwardSourceExit": [],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=154499537 hits=33554432 admitted=14131 rejected=10468 shadows=33280",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=155663668 hits=33816576 admitted=14144 rejected=10479 shadows=33284",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=205129056 hits=40370176 admitted=17284 rejected=12801 shadows=33384",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=156284902 hits=34078720 admitted=14197 rejected=10520 shadows=33288",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=205879252 hits=40632320 admitted=17390 rejected=12886 shadows=33388",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=157100943 hits=34340864 admitted=14283 rejected=10586 shadows=33292",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=157816334 hits=34603008 admitted=14335 rejected=10619 shadows=33296",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=158615191 hits=34865152 admitted=14398 rejected=10671 shadows=33300"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=75467 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=384 lookups=107135 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=6553600 thread=ComputeThreadPool-thread-1",
+              "P121_AIR_TYPE_FAST n=6619136 thread=ComputeThreadPool-thread-1"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=200704 borrowed=944617 fallback=0"
+            ]
+          },
+          "on": {
+            "spawn": {
+              "R16FixtureA": 115.23,
+              "R16FixtureB": 115.23
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.375,
+                  "actualForwardBlocks": 94.927,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 8,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.417,
+                  "actualForwardBlocks": 31.999,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 18,
+                  "window6sZero": 7,
+                  "corrections": 440
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.292,
+                  "actualForwardBlocks": 79.195,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 17,
+                  "window6sZero": 12,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.333,
+                  "actualForwardBlocks": 48.797,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 5,
+                  "corrections": 466
+                }
+              ]
+            },
+            "tps": 17.61,
+            "p95": 1276.82,
+            "strict": false,
+            "cold": {
+              "R16FixtureB": 90.605,
+              "R16FixtureA": 184.34
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=19834324 retained=18785748"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=458752 thread=main"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=15 target=7,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=16 target=-8,0",
+              "P121_ORDINARY_NEAR_PICK n=8 active=16 target=9,0"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=-6,1",
+              "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=6,-1",
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-6,0"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=226 retained=66310",
+              "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=356 retained=67084",
+              "P121_ANCHOR_WEIGHT_SIZE n=65536 encoded=3393 retained=84355"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=274432 rows=2 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=278528 rows=46 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=184320 bytes=94929971 header=184064",
+              "P121_SELECTED_PAYLOAD_REUSE n=188416 bytes=97242996 header=188157"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=1441792",
+              "P121_PLACEMENT_IDENTITY n=1507328"
+            ],
+            "forwardSourceFocus": [
+              "P121_FORWARD_SOURCE_FOCUS n=1 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=2 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=3 roots=4 closure=26 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=4 roots=4 closure=26 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=5 roots=4 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=6 roots=4 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=7 roots=4 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=8 roots=4 closure=27 nearReady=true"
+            ],
+            "forwardSourceExit": [
+              "P121_FORWARD_SOURCE_EXIT n=1 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=2 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=3 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=4 nearHoles=9"
+            ],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=169699344 hits=35913728 admitted=14221 rejected=10531 shadows=33316",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=184652679 hits=36438016 admitted=15220 rejected=11173 shadows=33324",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=186017848 hits=36700160 admitted=15439 rejected=11321 shadows=33328",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=186991857 hits=36962304 admitted=15576 rejected=11416 shadows=33332",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=189928299 hits=37224448 admitted=15775 rejected=11549 shadows=33336",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=192493114 hits=37486592 admitted=16014 rejected=11709 shadows=33340",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=173303278 hits=36175872 admitted=14450 rejected=10688 shadows=33320",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=175004182 hits=36438016 admitted=14546 rejected=10754 shadows=33324"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=31358 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=64726 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=7340032 thread=ComputeThreadPool-thread-1",
+              "P121_AIR_TYPE_FAST n=7405568 thread=ComputeThreadPool-thread-1"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=172032 borrowed=782734 fallback=517"
+            ]
+          }
+        },
+        "proof": [
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedRawProof common= 70 off= 74 on= 72",
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedAckProof common= 70 off= 74 on= 72"
+        ]
+      },
+      "164141024574": {
+        "pairs": {
+          "off": {
+            "spawn": {
+              "R16FixtureA": 97.118,
+              "R16FixtureB": 97.118
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.833,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 11,
+                  "window6sZero": 3,
+                  "corrections": 58
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.75,
+                  "actualForwardBlocks": 63.996,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 17,
+                  "window6sZero": 0,
+                  "corrections": 344
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.833,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 11,
+                  "window6sZero": 3,
+                  "corrections": 58
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.75,
+                  "actualForwardBlocks": 63.996,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 17,
+                  "window6sZero": 0,
+                  "corrections": 344
+                }
+              ]
+            },
+            "tps": 16.84,
+            "p95": 1041.09,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 45.07,
+              "R16FixtureB": 45.07
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=16356956 retained=15308380"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=262144 thread=ComputeThreadPool-thread-1"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=10 target=10,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=12 target=11,0",
+              "P121_ORDINARY_NEAR_PICK n=8 active=14 target=11,-1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,1",
+              "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=7,-1",
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=231 retained=66325",
+              "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=378 retained=67054",
+              "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=433 retained=67507"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=81920 rows=25 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=86016 rows=23 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=25993591 header=57326",
+              "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=27904336 header=61422"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=393216",
+              "P121_PLACEMENT_IDENTITY n=458752"
+            ],
+            "forwardSourceFocus": [],
+            "forwardSourceExit": [],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=41420329 hits=9175040 admitted=2566 rejected=2064 shadows=32908",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=29431557 hits=8388608 admitted=2381 rejected=1920 shadows=32896",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=30124593 hits=8650752 admitted=2445 rejected=1965 shadows=32900",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42066941 hits=9437184 admitted=2598 rejected=2086 shadows=32912",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=43276728 hits=9699328 admitted=2724 rejected=2191 shadows=32916",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=32099292 hits=8912896 admitted=2589 rejected=2079 shadows=32904",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=32765346 hits=9175040 admitted=2633 rejected=2115 shadows=32908",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=33682097 hits=9437184 admitted=2689 rejected=2166 shadows=32912"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1006 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1114 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=53248 borrowed=229329 fallback=0"
+            ]
+          },
+          "on": {
+            "spawn": {
+              "R16FixtureA": 97.112,
+              "R16FixtureB": 97.112
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 1.042,
+                  "actualForwardBlocks": 121.059,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 8,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.75,
+                  "actualForwardBlocks": 49.863,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 12,
+                  "window6sZero": 0,
+                  "corrections": 380
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 1.042,
+                  "actualForwardBlocks": 121.059,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 8,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.75,
+                  "actualForwardBlocks": 49.863,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 12,
+                  "window6sZero": 0,
+                  "corrections": 380
+                }
+              ]
+            },
+            "tps": 17.72,
+            "p95": 1128.99,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 47.068,
+              "R16FixtureB": 47.068
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=19177664 retained=18129088"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-1"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=11 target=11,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=13 target=12,1",
+              "P121_ORDINARY_NEAR_PICK n=8 active=14 target=12,-1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=2 active=16 target=4,2",
+              "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=-4,4",
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=2,4"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=302 retained=66634",
+              "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=493 retained=67783",
+              "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=231 retained=66325"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=94208 rows=19 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=98304 rows=14 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=28059826 header=65528",
+              "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=29301968 header=69624"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=524288",
+              "P121_PLACEMENT_IDENTITY n=589824"
+            ],
+            "forwardSourceFocus": [
+              "P121_FORWARD_SOURCE_FOCUS n=1 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=2 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=3 roots=4 closure=32 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=4 roots=4 closure=32 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=5 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=6 roots=2 closure=12 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=7 roots=3 closure=15 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=8 roots=3 closure=15 nearReady=true"
+            ],
+            "forwardSourceExit": [
+              "P121_FORWARD_SOURCE_EXIT n=1 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=2 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=3 nearHoles=3",
+              "P121_FORWARD_SOURCE_EXIT n=4 nearHoles=3"
+            ],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40120517 hits=9961472 admitted=3302 rejected=2613 shadows=32920",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40756973 hits=10223616 admitted=3356 rejected=2656 shadows=32924",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=41574833 hits=10485760 admitted=3421 rejected=2718 shadows=32928",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42137436 hits=10747904 admitted=3322 rejected=2659 shadows=32932",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=42695266 hits=10747904 admitted=3589 rejected=2862 shadows=32932",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42954750 hits=11010048 admitted=3353 rejected=2680 shadows=32936",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=43575457 hits=11272192 admitted=3439 rejected=2753 shadows=32940",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=46081322 hits=11534336 admitted=3618 rejected=2880 shadows=32944"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1088 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1292 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=61440 borrowed=274757 fallback=0"
+            ]
+          }
+        },
+        "proof": [
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedRawProof common= 75 off= 79 on= 76",
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedAckProof common= 75 off= 79 on= 76"
+        ]
+      },
+      "164141024668": {
+        "pairs": {
+          "off": {
+            "spawn": {
+              "R16FixtureA": 98.121,
+              "R16FixtureB": 98.121
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.875,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 2,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 14,
+                  "window6sZero": 0,
+                  "corrections": 115
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.208,
+                  "actualForwardBlocks": 31.999,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 5,
+                  "corrections": 364
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.75,
+                  "actualForwardBlocks": 81.062,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 18,
+                  "window6sZero": 1,
+                  "corrections": 173
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.125,
+                  "actualForwardBlocks": 47.997,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 9,
+                  "corrections": 333
+                }
+              ]
+            },
+            "tps": 16.91,
+            "p95": 1073.02,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 81.118,
+              "R16FixtureB": 171.785
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=19071528 retained=18022952"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=1376256 thread=ComputeThreadPool-thread-0"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=14 target=7,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=15 target=-10,1",
+              "P121_ORDINARY_NEAR_PICK n=8 active=16 target=8,1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=5,-1",
+              "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=5,1",
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-6,1"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=45056 encoded=218 retained=66286",
+              "P121_ANCHOR_WEIGHT_SIZE n=49152 encoded=302 retained=66634",
+              "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=353 retained=67075"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=258048 rows=38 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=262144 rows=37 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=176128 bytes=81959083 header=176011",
+              "P121_SELECTED_PAYLOAD_REUSE n=180224 bytes=84350840 header=180095"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=1376256",
+              "P121_PLACEMENT_IDENTITY n=1441792"
+            ],
+            "forwardSourceFocus": [],
+            "forwardSourceExit": [],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=175269203 hits=32243712 admitted=13303 rejected=9884 shadows=33260",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=177500933 hits=32505856 admitted=13488 rejected=10006 shadows=33264",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=213742220 hits=33292288 admitted=13770 rejected=10168 shadows=33276",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=181205337 hits=32768000 admitted=13660 rejected=10114 shadows=33268",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=182858279 hits=33030144 admitted=13833 rejected=10225 shadows=33272",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=184316248 hits=33292288 admitted=13997 rejected=10350 shadows=33276",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=218889148 hits=33554432 admitted=14107 rejected=10407 shadows=33280",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=222733224 hits=33816576 admitted=14359 rejected=10572 shadows=33284"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=128 lookups=22919 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=69004 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=151552 borrowed=736068 fallback=0"
+            ]
+          },
+          "on": {
+            "spawn": {
+              "R16FixtureA": 102.634,
+              "R16FixtureB": 102.634
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.708,
+                  "actualForwardBlocks": 95.193,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 11,
+                  "window6sZero": 0,
+                  "corrections": 105
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.458,
+                  "actualForwardBlocks": 47.997,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 1,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 17,
+                  "window6sZero": 0,
+                  "corrections": 369
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 0.875,
+                  "actualForwardBlocks": 91.727,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 2,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 9,
+                  "window6sZero": 0,
+                  "corrections": 118
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 0.208,
+                  "actualForwardBlocks": 52.53,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 0,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 20,
+                  "window6sZero": 1,
+                  "corrections": 354
+                }
+              ]
+            },
+            "tps": 17.47,
+            "p95": 1098.17,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 101.653,
+              "R16FixtureB": 195.837
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=19425000 retained=18376424"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=1703936 thread=ComputeThreadPool-thread-1"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=6 active=10 target=8,-1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=11 target=-11,1",
+              "P121_ORDINARY_NEAR_PICK n=8 active=13 target=9,1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=-5,-1",
+              "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=6,-1",
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=-7,1"
+            ],
+            "forwardCap": [
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=53248 encoded=378 retained=67054",
+              "P121_ANCHOR_WEIGHT_SIZE n=57344 encoded=215 retained=66277",
+              "P121_ANCHOR_WEIGHT_SIZE n=61440 encoded=231 retained=66325"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=307200 rows=45 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=311296 rows=33 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=217088 bytes=99466268 header=216941",
+              "P121_SELECTED_PAYLOAD_REUSE n=221184 bytes=102054168 header=221019"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=1703936",
+              "P121_PLACEMENT_IDENTITY n=1769472"
+            ],
+            "forwardSourceFocus": [
+              "P121_FORWARD_SOURCE_FOCUS n=1 roots=3 closure=21 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=2 roots=3 closure=21 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=3 roots=3 closure=21 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=4 roots=3 closure=21 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=5 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=6 roots=4 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=7 roots=4 closure=27 nearReady=true"
+            ],
+            "forwardSourceExit": [
+              "P121_FORWARD_SOURCE_EXIT n=1 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=2 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=3 nearHoles=1"
+            ],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=226313053 hits=34603008 admitted=16779 rejected=12346 shadows=33296",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=230275344 hits=33816576 admitted=15350 rejected=11493 shadows=33284",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=231012894 hits=34078720 admitted=15383 rejected=11517 shadows=33288",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=231648349 hits=34340864 admitted=15432 rejected=11556 shadows=33292",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=229447526 hits=34865152 admitted=16917 rejected=12441 shadows=33300",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=234217953 hits=34603008 admitted=15572 rejected=11659 shadows=33296",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=234839206 hits=34865152 admitted=15616 rejected=11691 shadows=33300",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=235538528 hits=35127296 admitted=15656 rejected=11719 shadows=33304"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=256 lookups=70971 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=384 lookups=100860 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=184320 borrowed=878066 fallback=0"
+            ]
+          }
+        },
+        "proof": [
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedRawProof common= 75 off= 77 on= 76",
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedAckProof common= 75 off= 77 on= 76"
+        ]
+      },
+      "164141024844": {
+        "pairs": {
+          "off": {
+            "spawn": {
+              "R16FixtureA": 49.553,
+              "R16FixtureB": 49.553
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.333,
+                  "actualForwardBlocks": 122.659,
+                  "flyingSamples": 45,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 8,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.083,
+                  "actualForwardBlocks": 163.988,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 8,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 164
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.333,
+                  "actualForwardBlocks": 122.659,
+                  "flyingSamples": 45,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 8,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.083,
+                  "actualForwardBlocks": 163.988,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 8,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 164
+                }
+              ]
+            },
+            "tps": 16.73,
+            "p95": 1743.22,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 16.029,
+              "R16FixtureB": 16.029
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=7166840 retained=6118264"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=131072 thread=ComputeThreadPool-thread-1"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=4 active=8 target=18,1",
+              "P121_ORDINARY_NEAR_PICK n=5 active=10 target=18,-1",
+              "P121_ORDINARY_NEAR_PICK n=6 active=12 target=19,1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=5,-1",
+              "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=5,1",
+              "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=6,-1"
+            ],
+            "forwardCap": [
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=548 retained=67948",
+              "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=486 retained=67762",
+              "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=291 retained=66601"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=32768 rows=45 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=36864 rows=26 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=14926040 header=24574",
+              "P121_SELECTED_PAYLOAD_REUSE n=28672 bytes=16416021 header=28670"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=131072",
+              "P121_PLACEMENT_IDENTITY n=196608"
+            ],
+            "forwardSourceFocus": [],
+            "forwardSourceExit": [],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=12780997 hits=3407872 admitted=1030 rejected=754 shadows=32820",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=21582653 hits=5767168 admitted=1617 rejected=1170 shadows=32856",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13681304 hits=3670016 admitted=1092 rejected=802 shadows=32824",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=14541065 hits=3932160 admitted=1159 rejected=849 shadows=32828",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=15393876 hits=4194304 admitted=1230 rejected=904 shadows=32832",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=24064613 hits=6029312 admitted=1897 rejected=1390 shadows=32860",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=16244654 hits=4456448 admitted=1299 rejected=952 shadows=32836",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=17764785 hits=4718592 admitted=1478 rejected=1087 shadows=32840"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=2550 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=3372 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=24576 borrowed=106253 fallback=0"
+            ]
+          },
+          "on": {
+            "spawn": {
+              "R16FixtureA": 51.061,
+              "R16FixtureB": 51.061
+            },
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.333,
+                  "actualForwardBlocks": 125.058,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 9,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.875,
+                  "actualForwardBlocks": 138.124,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 216
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.333,
+                  "actualForwardBlocks": 125.325,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 9,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.875,
+                  "actualForwardBlocks": 137.857,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 216
+                }
+              ]
+            },
+            "tps": 17.29,
+            "p95": 1086.85,
+            "strict": false,
+            "cold": {
+              "R16FixtureA": 16.521,
+              "R16FixtureB": 16.521
+            },
+            "pressure": [
+              "P121_ROLL_HEAP_TRIM old=67108864 new=10122484 retained=9073908"
+            ],
+            "freshDeferrals": [],
+            "coldDeferrals": [],
+            "ascii": [
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW name=128",
+              "P121_ASCII_SHADOW hash=128",
+              "P121_ASCII_SHADOW family=128",
+              "P121_ASCII_SHADOW name=128"
+            ],
+            "controlScratch": [
+              "P121_CONTROL_SCRATCH n=131072 thread=ComputeThreadPool-thread-0"
+            ],
+            "near": [
+              "P121_ORDINARY_NEAR_PICK n=5 active=13 target=15,-1",
+              "P121_ORDINARY_NEAR_PICK n=6 active=14 target=16,1",
+              "P121_ORDINARY_NEAR_PICK n=7 active=15 target=16,-1"
+            ],
+            "forward": [
+              "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=5,-1",
+              "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=6,-1",
+              "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=6,1"
+            ],
+            "forwardCap": [
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                1,
+                16
+              ],
+              [
+                4,
+                2,
+                16
+              ],
+              [
+                4,
+                3,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ],
+              [
+                4,
+                4,
+                16
+              ]
+            ],
+            "anchorWeight": [
+              "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=226 retained=66310",
+              "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=636 retained=68404",
+              "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=226 retained=66310"
+            ],
+            "asciiRows": [
+              "P121_ASCII_SELECTED_ROW n=32768 rows=31 fallback=0",
+              "P121_ASCII_SELECTED_ROW n=36864 rows=43 fallback=0"
+            ],
+            "payloadReuse": [
+              "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=9338053 header=20473",
+              "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=11269419 header=24569"
+            ],
+            "placementIdentity": [
+              "P121_PLACEMENT_IDENTITY n=131072",
+              "P121_PLACEMENT_IDENTITY n=196608"
+            ],
+            "forwardSourceFocus": [
+              "P121_FORWARD_SOURCE_FOCUS n=1 roots=1 closure=9 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=2 roots=4 closure=29 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=3 roots=4 closure=29 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=4 roots=3 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=5 roots=3 closure=24 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=6 roots=4 closure=30 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=7 roots=4 closure=30 nearReady=true",
+              "P121_FORWARD_SOURCE_FOCUS n=8 roots=3 closure=15 nearReady=true"
+            ],
+            "forwardSourceExit": [
+              "P121_FORWARD_SOURCE_EXIT n=1 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=2 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=3 nearHoles=0",
+              "P121_FORWARD_SOURCE_EXIT n=4 nearHoles=0"
+            ],
+            "scopedMemoHits": [
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=23227086 hits=5767168 admitted=1519 rejected=1090 shadows=32856",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=24086239 hits=6029312 admitted=1587 rejected=1138 shadows=32860",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=21635309 hits=4980736 admitted=1704 rejected=1288 shadows=32844",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=23116171 hits=5242880 admitted=1903 rejected=1442 shadows=32848",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=25915195 hits=6291456 admitted=1783 rejected=1291 shadows=32864",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=24956319 hits=5505024 admitted=2083 rejected=1577 shadows=32852",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=27104626 hits=6553600 admitted=1909 rejected=1387 shadows=32868",
+              "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=28750996 hits=6815744 admitted=2035 rejected=1491 shadows=32872"
+            ],
+            "scopedMemoShadow": [
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+              "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+            ],
+            "scalarUsed": 2,
+            "digestEnvelope": [
+              "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1930 retries=0",
+              "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=2315 retries=0"
+            ],
+            "airFast": [
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+              "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+            ],
+            "lookupEnvelope": [
+              "P121_LOOKUP_ENVELOPE n=24576 borrowed=91297 fallback=0"
+            ]
+          }
+        },
+        "proof": [
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 80 on= 80",
+          "P121_COMBINED_FORWARD_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 80 on= 80"
+        ]
+      }
+    }
+  },
+  "stage548": {
+    "run": 53013385034,
+    "seed999": {
+      "job": 164148482340,
+      "outcome": "ON cold failure target17,4 raw830; off passes, no valid pair; see stage552 diagnosis"
+    },
+    "seed20261228": {
+      "job": 164148482725,
+      "pairs": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 82.618,
+            "R16FixtureB": 82.618
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1,
+                "actualForwardBlocks": 98.393,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 284
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 120.792,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1,
+                "actualForwardBlocks": 98.126,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 284
+              }
+            ]
+          },
+          "tps": 16.67,
+          "p95": 1067.66,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 29.031,
+            "R16FixtureB": 29.031
+          },
+          "pressure": [
+            "P121_ROLL_HEAP_TRIM old=67108864 new=19480640 retained=18432064"
+          ],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-0"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=11 target=14,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=13 target=15,0",
+            "P121_ORDINARY_NEAR_PICK n=6 active=15 target=15,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=7,0",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=332 retained=66916"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=86016 rows=29 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=90112 rows=26 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=24364519 header=57344",
+            "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=25831673 header=61440"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=458752",
+            "P121_PLACEMENT_IDENTITY n=524288"
+          ],
+          "extraGraphAdmissions": [],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=35928529 hits=8126464 admitted=2663 rejected=2132 shadows=32892",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=38885892 hits=8388608 admitted=2840 rejected=2271 shadows=32896",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34591377 hits=8650752 admitted=2972 rejected=2417 shadows=32900",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=35510482 hits=8912896 admitted=2999 rejected=2435 shadows=32904",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=41664091 hits=8650752 admitted=3021 rejected=2414 shadows=32900",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=36622168 hits=9175040 admitted=3119 rejected=2534 shadows=32908",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=44038010 hits=8912896 admitted=3191 rejected=2545 shadows=32904",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=44820852 hits=9175040 admitted=3250 rejected=2592 shadows=32908"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1600 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1991 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=61440 borrowed=252436 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 66.588,
+            "R16FixtureB": 66.588
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.458,
+                "actualForwardBlocks": 109.326,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 50
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.125,
+                "actualForwardBlocks": 86.661,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 11,
+                "window6sZero": 0,
+                "corrections": 309
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.458,
+                "actualForwardBlocks": 109.326,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 50
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.125,
+                "actualForwardBlocks": 86.661,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 11,
+                "window6sZero": 0,
+                "corrections": 309
+              }
+            ]
+          },
+          "tps": 16.19,
+          "p95": 1095.77,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 24.035,
+            "R16FixtureB": 24.035
+          },
+          "pressure": [
+            "P121_ROLL_HEAP_TRIM old=67108864 new=14187648 retained=13139072"
+          ],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=262144 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=11 target=12,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=14 target=12,-1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=15 target=13,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=8,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=9,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=9,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=356 retained=66700",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=491 retained=67777",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=231 retained=66325"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=77824 rows=19 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=81920 rows=32 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=23317759 header=57344",
+            "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=24592540 header=61440"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=393216",
+            "P121_PLACEMENT_IDENTITY n=458752"
+          ],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=5 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=6 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=7 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=8 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=30336557 hits=8650752 admitted=2368 rejected=1542 shadows=32900",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=31848244 hits=10485760 admitted=2613 rejected=1687 shadows=32928",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=30991348 hits=8912896 admitted=2407 rejected=1568 shadows=32904",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=32421817 hits=10747904 admitted=2666 rejected=1718 shadows=32932",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=32965099 hits=11010048 admitted=2702 rejected=1742 shadows=32936",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=32298691 hits=9175040 admitted=2530 rejected=1647 shadows=32908",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34281741 hits=11272192 admitted=2915 rejected=1878 shadows=32940",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=34990339 hits=11534336 admitted=2973 rejected=1923 shadows=32944"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1242 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1492 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=49152 borrowed=236216 fallback=40"
+          ]
+        }
+      },
+      "fixed": "79/79 common raw and ACK"
+    }
+  },
+  "stage549": {
+    "run": 53013460657,
+    "job": 164148731114,
+    "pairs": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 96.864,
+          "R16FixtureB": 96.864
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 9,
+              "window6sZero": 0,
+              "corrections": 62
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 19,
+              "window6sZero": 3,
+              "corrections": 291
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.75,
+              "actualForwardBlocks": 96.26,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 9,
+              "window6sZero": 0,
+              "corrections": 62
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.625,
+              "actualForwardBlocks": 63.996,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 1,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 19,
+              "window6sZero": 3,
+              "corrections": 290
+            }
+          ]
+        },
+        "tps": 16.88,
+        "p95": 1193.36,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 43.489,
+          "R16FixtureB": 43.489
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19278116 retained=18229540"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=9 target=10,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=11 target=11,0",
+          "P121_ORDINARY_NEAR_PICK n=8 active=13 target=11,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,0",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=251 retained=66481",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=3501 retained=84967",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=398 retained=67210"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=98304 rows=25 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=102400 rows=27 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=27714962 header=65471",
+          "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=29240189 header=69565"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "memoProofRejections": [],
+        "scopedMemoHits": [
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=47797338 hits=12582912 admitted=4337 rejected=3369 shadows=32960",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=48502398 hits=12845056 admitted=4411 rejected=3428 shadows=32964",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=50469367 hits=13107200 admitted=4608 rejected=3575 shadows=32968",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=40713083 hits=9961472 admitted=3453 rejected=2524 shadows=32920",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=51919665 hits=13369344 admitted=4765 rejected=3692 shadows=32972",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=41524988 hits=10223616 admitted=3570 rejected=2611 shadows=32924",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=53058228 hits=13631488 admitted=4917 rejected=3803 shadows=32976",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=42640647 hits=10485760 admitted=3740 rejected=2738 shadows=32928"
+        ],
+        "scopedMemoShadow": [
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1148 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1256 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=983040 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=655360 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=285104 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 97.389,
+          "R16FixtureB": 97.389
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 109.592,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 4,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 52
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 50.397,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 17,
+              "window6sZero": 1,
+              "corrections": 343
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.875,
+              "actualForwardBlocks": 109.859,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 4,
+              "window6sMin": 2,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 52
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 50.13,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 17,
+              "window6sZero": 1,
+              "corrections": 342
+            }
+          ]
+        },
+        "tps": 17.48,
+        "p95": 1041.47,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 42.533,
+          "R16FixtureB": 42.533
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19134512 retained=18085936"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=327680 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=3 active=8 target=10,-1",
+          "P121_ORDINARY_NEAR_PICK n=4 active=11 target=11,0",
+          "P121_ORDINARY_NEAR_PICK n=5 active=13 target=11,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,0",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=8,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=297 retained=66619"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=98304 rows=28 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=102400 rows=23 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=31827887 header=69560",
+          "P121_SELECTED_PAYLOAD_REUSE n=73728 bytes=33263928 header=73656"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "memoProofRejections": [
+          "P121_MEMO_PROOF_REJECT reason=call:184:com/dfsek/paralithic/functions/natives/NativeMath.intPow:(DD)D class=com/dfsek/paralithic/ExpressionIMPL_0",
+          "P121_MEMO_PROOF_REJECT reason=call:184:com/dfsek/paralithic/functions/natives/NativeMath.pow2:(D)D class=com/dfsek/paralithic/ExpressionIMPL_2",
+          "P121_MEMO_PROOF_REJECT reason=call:184:com/dfsek/paralithic/functions/natives/NativeMath.intPow:(DD)D class=com/dfsek/paralithic/ExpressionIMPL_0",
+          "P121_MEMO_PROOF_REJECT reason=call:184:com/dfsek/paralithic/functions/natives/NativeMath.pow2:(D)D class=com/dfsek/paralithic/ExpressionIMPL_2"
+        ],
+        "scopedMemoHits": [
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=40716335 hits=10485760 admitted=3578 rejected=2694 shadows=32928",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=41385797 hits=10747904 admitted=3616 rejected=2720 shadows=32932",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=36146037 hits=10747904 admitted=3290 rejected=2513 shadows=32932",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=36788553 hits=11010048 admitted=3350 rejected=2556 shadows=32936",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=37429036 hits=11272192 admitted=3437 rejected=2620 shadows=32940",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=38079894 hits=11534336 admitted=3497 rejected=2663 shadows=32944",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=39897314 hits=11796480 admitted=3723 rejected=2827 shadows=32948",
+          "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=42892177 hits=11010048 admitted=3802 rejected=2858 shadows=32936"
+        ],
+        "scopedMemoShadow": [
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+          "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+        ],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1346 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1454 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=1048576 thread=ComputeThreadPool-thread-1",
+          "P121_AIR_TYPE_FAST n=1114112 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=269295 fallback=43"
+        ]
+      }
+    },
+    "fixed": "74/74 common",
+    "rejections": [
+      "NativeMath.intPow(DD)D",
+      "NativeMath.pow2(D)D"
+    ]
+  },
+  "stage550": {
+    "run": 53013682009,
+    "job": 164149477999,
+    "pairs": {
+      "off": {
+        "spawn": {
+          "R16FixtureA": 99.664,
+          "R16FixtureB": 99.664
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.917,
+              "actualForwardBlocks": 112.793,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "window6sBelowSix": 5,
+              "window6sZero": 0,
+              "corrections": 34
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 58.129,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 16,
+              "window6sZero": 3,
+              "corrections": 350
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.917,
+              "actualForwardBlocks": 112.793,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "window6sBelowSix": 5,
+              "window6sZero": 0,
+              "corrections": 33
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 58.395,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 16,
+              "window6sZero": 3,
+              "corrections": 349
+            }
+          ]
+        },
+        "tps": 17.62,
+        "p95": 1154.18,
+        "strict": false,
+        "cold": {
+          "R16FixtureB": 48.571,
+          "R16FixtureA": 49.072
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=18942164 retained=17893588"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-0"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=6 active=9 target=11,-1",
+          "P121_ORDINARY_NEAR_PICK n=7 active=11 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=8 active=14 target=12,-1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=7,-1",
+          "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0",
+          "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=8,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=226 retained=66310"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=102400 rows=28 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=106496 rows=31 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=73728 bytes=30711716 header=73672",
+          "P121_SELECTED_PAYLOAD_REUSE n=77824 bytes=33047510 header=77759"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=524288",
+          "P121_PLACEMENT_IDENTITY n=589824"
+        ],
+        "crossScopeObs": [],
+        "scopedMemoHits": [],
+        "scopedMemoShadow": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=742 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=827 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=720896 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=720896 thread=ComputeThreadPool-thread-1"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=61440 borrowed=297862 fallback=0"
+        ]
+      },
+      "on": {
+        "spawn": {
+          "R16FixtureA": 100.24,
+          "R16FixtureB": 100.24
+        },
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.958,
+              "actualForwardBlocks": 114.659,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 20
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 69.328,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 16,
+              "window6sZero": 3,
+              "corrections": 345
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 0.958,
+              "actualForwardBlocks": 114.659,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 3,
+              "window6sMin": 3,
+              "window6sCount": 20,
+              "window6sBelowSix": 10,
+              "window6sZero": 0,
+              "corrections": 21
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 0.5,
+              "actualForwardBlocks": 69.328,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 0,
+              "window6sCount": 20,
+              "window6sBelowSix": 16,
+              "window6sZero": 3,
+              "corrections": 346
+            }
+          ]
+        },
+        "tps": 17.27,
+        "p95": 1117.07,
+        "strict": false,
+        "cold": {
+          "R16FixtureA": 50.072,
+          "R16FixtureB": 50.072
+        },
+        "pressure": [
+          "P121_ROLL_HEAP_TRIM old=67108864 new=19245804 retained=18197228"
+        ],
+        "freshDeferrals": [],
+        "coldDeferrals": [],
+        "ascii": [
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW name=128",
+          "P121_ASCII_SHADOW hash=128",
+          "P121_ASCII_SHADOW family=128",
+          "P121_ASCII_SHADOW name=128"
+        ],
+        "controlScratch": [
+          "P121_CONTROL_SCRATCH n=393216 thread=ComputeThreadPool-thread-1"
+        ],
+        "near": [
+          "P121_ORDINARY_NEAR_PICK n=4 active=10 target=12,1",
+          "P121_ORDINARY_NEAR_PICK n=5 active=11 target=12,-1",
+          "P121_ORDINARY_NEAR_PICK n=6 active=13 target=13,1"
+        ],
+        "forward": [
+          "P121_ORDINARY_FORWARD_PICK n=3 active=16 target=6,-1",
+          "P121_ORDINARY_FORWARD_PICK n=4 active=16 target=6,1",
+          "P121_ORDINARY_FORWARD_PICK n=5 active=16 target=7,-1"
+        ],
+        "forwardCap": [
+          [
+            4,
+            1,
+            16
+          ],
+          [
+            4,
+            2,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ],
+          [
+            4,
+            4,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "anchorWeight": [
+          "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=367 retained=67021",
+          "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=226 retained=66310",
+          "P121_ANCHOR_WEIGHT_SIZE n=20480 encoded=226 retained=66310"
+        ],
+        "asciiRows": [
+          "P121_ASCII_SELECTED_ROW n=90112 rows=20 fallback=0",
+          "P121_ASCII_SELECTED_ROW n=94208 rows=28 fallback=0"
+        ],
+        "payloadReuse": [
+          "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=24709360 header=57297",
+          "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=26916690 header=61375"
+        ],
+        "placementIdentity": [
+          "P121_PLACEMENT_IDENTITY n=458752",
+          "P121_PLACEMENT_IDENTITY n=524288"
+        ],
+        "crossScopeObs": [
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=196608 scopes=37 inner=175863 cross=2997 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=131072 scopes=27 inner=121710 cross=305 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=262144 scopes=48 inner=227467 cross=4382 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=196608 scopes=42 inner=179049 cross=1889 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=262144 scopes=58 inner=230813 cross=5820 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=327680 scopes=64 inner=285687 cross=6620 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=393216 scopes=79 inner=340374 cross=8530 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=327680 scopes=66 inner=257960 cross=17528 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=458752 scopes=95 inner=397669 cross=10412 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=393216 scopes=80 inner=307925 cross=20496 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=524288 scopes=106 inner=437663 cross=17864 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=458752 scopes=101 inner=362031 cross=22398 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=589824 scopes=119 inner=500183 cross=18191 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=655360 scopes=137 inner=556054 cross=20237 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=524288 scopes=118 inner=401454 cross=29394 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=720896 scopes=152 inner=605646 cross=24176 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=589824 scopes=132 inner=452086 cross=32995 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-0 samples=786432 scopes=167 inner=653063 cross=30545 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=655360 scopes=140 inner=486220 cross=40192 mismatch=0 crossMismatch=0",
+          "P121_CROSS_SCOPE_OBS thread=ComputeThreadPool-thread-1 samples=720896 scopes=143 inner=520211 cross=42294 mismatch=0 crossMismatch=0"
+        ],
+        "scopedMemoHits": [],
+        "scopedMemoShadow": [],
+        "scalarUsed": 2,
+        "digestEnvelope": [
+          "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1088 retries=0",
+          "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1401 retries=0"
+        ],
+        "airFast": [
+          "P121_AIR_TYPE_FAST n=786432 thread=ComputeThreadPool-thread-0",
+          "P121_AIR_TYPE_FAST n=851968 thread=ComputeThreadPool-thread-0"
+        ],
+        "lookupEnvelope": [
+          "P121_LOOKUP_ENVELOPE n=57344 borrowed=259890 fallback=0"
+        ]
+      }
+    },
+    "fixed": "68/68 common",
+    "conclusion": "observational cross-scope modest (~3.9–5.9% of sampled keys) and zero mismatch; no production cross-scope caching justified"
+  },
+  "stage552": {
+    "run": 53014706472,
+    "job": 164152902711,
+    "cases": [
+      {
+        "case": "P121_COLD_AUTHORITY_CASE stage541 off exit= 1",
+        "lines": [
+          "P121_COLD_AUTHORITY_CASE stage541 off exit= 1",
+          "1262: P121_FULL_TAIL_SEAL shards=1680 metadata=894137 locator=4084408",
+          "7498: INFO: P121_CLOSE_SCHEDULED_TARGET_DEFER: queued owning callback retains exact prepared target",
+          "LOG cold-server.log lines 1570",
+          "1444: 17:29:42 [main] [ERROR] [PNX-Terra] Durable target persistence failed chunk=ChunkPos[x=17, z=4]",
+          "1445: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1464: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830",
+          "1469: 17:29:42 [main] [ERROR] Permanent chunk generation failure in level 'world'; generation halted until Level reopen/recovery; repeated failures are counted without further stack traces",
+          "1493: Caused by: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1498: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830",
+          "1546: java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain",
+          "1556: Caused by: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1563: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830"
+        ]
+      },
+      {
+        "case": "P121_COLD_AUTHORITY_CASE stage541 on exit= 0",
+        "lines": [
+          "P121_COLD_AUTHORITY_CASE stage541 on exit= 0",
+          "1552: P121_FULL_TAIL_SEAL shards=1778 metadata=875715 locator=3939904",
+          "LOG cold-server.log lines 1752",
+          "1742: P121_FULL_TAIL_SEAL shards=1545 metadata=5318222 locator=23974424"
+        ]
+      },
+      {
+        "case": "P121_COLD_AUTHORITY_CASE stage548 off exit= 0",
+        "lines": [
+          "P121_COLD_AUTHORITY_CASE stage548 off exit= 0",
+          "1435: P121_FULL_TAIL_SEAL shards=1680 metadata=897493 locator=4105420",
+          "7677: INFO: P121_CLOSE_SCHEDULED_TARGET_DEFER: queued owning callback retains exact prepared target",
+          "LOG cold-server.log lines 1921",
+          "1892: INFO: P121_CLOSE_SCHEDULED_TARGET_DEFER: queued owning callback retains exact prepared target",
+          "1911: P121_FULL_TAIL_SEAL shards=1546 metadata=5304489 locator=23904724"
+        ]
+      },
+      {
+        "case": "P121_COLD_AUTHORITY_CASE stage548 on exit= 1",
+        "lines": [
+          "P121_COLD_AUTHORITY_CASE stage548 on exit= 1",
+          "1450: P121_FULL_TAIL_SEAL shards=1719 metadata=886160 locator=4023112",
+          "LOG cold-server.log lines 1854",
+          "1712: 18:07:45 [main] [ERROR] [PNX-Terra] Durable target persistence failed chunk=ChunkPos[x=17, z=4]",
+          "1713: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1732: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830",
+          "1738: 18:07:45 [main] [ERROR] Permanent chunk generation failure in level 'world'; generation halted until Level reopen/recovery; repeated failures are counted without further stack traces",
+          "1762: Caused by: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1767: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830",
+          "1830: java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain",
+          "1840: Caused by: java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=17, z=4]",
+          "1847: Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=17, z=4] cells=830"
+        ]
+      }
+    ]
+  }
+}
