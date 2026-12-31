@@ -1,0 +1,33 @@
+name: P121 selected packed candidate exact cold exception inventory
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-selected-packed-cold-exception-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-selected-packed-scratch-20261228-opposite
+          run-id: 53027768202
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Actual SEAGRASS cold exception context (isolated synthetic fixture)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          lines=Path('audit/pair-evidence/on/cold-server.log').read_text(errors='replace').splitlines()
+          ansi=re.compile(r'\x1b\[[0-9;]*m')
+          idx=[i for i,x in enumerate(lines) if 'Generation diagnostic severity=ERROR' in x or 'Terra population failed for chunk (-11, 7)' in x]
+          assert idx
+          for i in sorted({n for i in idx for n in range(max(0,i-8),min(len(lines),i+90))}):
+              print(f'{i}: {ansi.sub("",lines[i])}')
+          PY
