@@ -59,3 +59,5 @@ jobs:
             block-batch-crash-result.json
             crash-evidence/*.log
           if-no-files-found: warn
+
+# Exact explicit NavigableMap import in native index overlay.

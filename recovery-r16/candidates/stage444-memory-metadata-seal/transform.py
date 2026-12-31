@@ -4,6 +4,7 @@ def once(s,a,b):
  if s.count(a)!=1:raise SystemExit("Stage444 exact preimage "+a[:160]+" count="+str(s.count(a)))
  return s.replace(a,b)
 p=S/"JournalShardedIndex.java";s=p.read_text()
+s=once(s,"import java.util.Map;","import java.util.Map;\nimport java.util.NavigableMap;")
 s=once(s,"    private boolean thinMemory;","    private boolean thinMemory;\n    private final boolean fullTailMemory=Boolean.getBoolean(\"pnxterra.fixture.fullTailMemory\");")
 s=once(s,"            thinLimit=THIN_CAP;","            thinLimit=fullTailMemory?64L*1024*1024:THIN_CAP;")
 s=once(s,'thinMemory=true;System.out.printf("P121_THIN_MEMORY_ADMITTED weight=%d%n",thinLimit);','thinMemory=true;System.out.printf("P121_THIN_MEMORY_ADMITTED weight=%d%n",thinLimit);if(fullTailMemory)System.out.printf("P121_FULL_TAIL_ADMITTED weight=%d%n",thinLimit);')
