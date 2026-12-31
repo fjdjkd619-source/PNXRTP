@@ -1,0 +1,20 @@
+{
+  "run": 52882293747,
+  "job": 163713716168,
+  "artifact": 18296107726,
+  "verdict": "PASS actual native read-only immutable mounted query",
+  "walFrames": 121052,
+  "locatorIds": 119788,
+  "shardCount": 9520,
+  "offlineExportMs": 5678.355,
+  "rootMountMs": 3.801,
+  "exactTargetDigests": 6,
+  "targetRecords": 1813,
+  "checks": 22,
+  "actorOwners": 0,
+  "queryMs": 1791.306,
+  "segmentLoads": 1,
+  "cacheHits": 1812,
+  "originalSHA": "da1ebad6d3309ed1994ff30e1c3e07f3595550dbbb6a7ad2a8d400e387180b6e",
+  "boundary": "Read-only mount and queries only, not actual native server restart; actor-owner proof not exercised on this sample."
+}
