@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: ['999']
+        seed: ['20261228']
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -158,7 +158,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual naturally admitted special source local replay paired same host
+      - name: Actual naturally admitted authored NBT source replay paired same host
         env:
           PNX_TRANSCRIPT_SEED: ${{ matrix.seed }}
         run: python3 -u network-exp/run.py

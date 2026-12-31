@@ -1,0 +1,786 @@
+{
+  "scope": "bounded actual detached natural grid candidate scan; no fabricated spawn, no physical completion",
+  "seed": 20261228,
+  "scan": {
+    "mode": "detached",
+    "boot": 24.515,
+    "wall": 331.809,
+    "done": true,
+    "exit": 0,
+    "rows": [
+      {
+        "x": 462,
+        "z": 357,
+        "ms": 20660.312,
+        "digest": "331172210ed1fb3905f88b6e734e7a64e8590a1876067fb224494990eed6a094",
+        "roots": 846,
+        "writes": 1319210,
+        "local": 17329,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 124,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 16764
+      },
+      {
+        "x": 231,
+        "z": 121,
+        "ms": 9223.969,
+        "digest": "d37034b5d0ef19b3efc5ebf476bec2e8a76e4579ab723b77259ef5a77698be14",
+        "roots": 143,
+        "writes": 283660,
+        "local": 15890,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 45,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 15484
+      },
+      {
+        "x": 230,
+        "z": 157,
+        "ms": 16633.095,
+        "digest": "d45a4fada44f99a89e859211c175b31f3aa15d123994bc9a14a0730dfc5d5ff8",
+        "roots": 26,
+        "writes": 371015,
+        "local": 1986,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 129,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 1986
+      },
+      {
+        "x": -37,
+        "z": -81,
+        "ms": 10852.148,
+        "digest": "3ac80dbd4aa21fa60478cce8c1734495c552f7c5d78398d47470a51852dd0410",
+        "roots": 1094,
+        "writes": 149124,
+        "local": 10935,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 46,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 10935
+      },
+      {
+        "x": -61,
+        "z": -55,
+        "ms": 2798.056,
+        "digest": "49d36fb713217a2074edb5f983a2bb47f456021687e698801d97debbe0f15b4c",
+        "roots": 71,
+        "writes": 970,
+        "local": 839,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 4,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 839
+      },
+      {
+        "x": -63,
+        "z": -8,
+        "ms": 8496.779,
+        "digest": "f92e7a0d53ebd9cf01b7e0b8de61e55db5f4fa1b6fc2f1ac1c4cfc13e9daa738",
+        "roots": 315,
+        "writes": 131102,
+        "local": 4571,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 57,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 4553
+      },
+      {
+        "x": -21,
+        "z": -95,
+        "ms": 5424.372,
+        "digest": "173299ad53816aa74fc0061e25b1f1d63c50248494e8cb4db67da84c89ff5741",
+        "roots": 160,
+        "writes": 600,
+        "local": 545,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 5,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 545
+      },
+      {
+        "x": -59,
+        "z": -41,
+        "ms": 6064.058,
+        "digest": "f414efbe28470bd08b6c641d4e580a50df8ecef5fa51fe6e209227a517d77358",
+        "roots": 33,
+        "writes": 753,
+        "local": 662,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 6,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 662
+      },
+      {
+        "x": -32,
+        "z": 227,
+        "ms": 7466.169,
+        "digest": "d011b52ee823c409eabeb23309bff48801e0a41c7e8281d1d55a253ecd398638",
+        "roots": 1437,
+        "writes": 177098,
+        "local": 13298,
+        "tiles": 3,
+        "physics": 0,
+        "entities": 0,
+        "targets": 34,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 13298
+      },
+      {
+        "x": -75,
+        "z": 91,
+        "ms": 5657.862,
+        "digest": "2147ab7b742d6a4c789928c359e2560065869d9052bc0304667449bef079fdae",
+        "roots": 349,
+        "writes": 53268,
+        "local": 10483,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 18,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 10375
+      },
+      {
+        "x": -411,
+        "z": 216,
+        "ms": 27341.562,
+        "digest": "930694ecf168a7a640f95fb31e27ce7381f77220dbafee24188514907068f4ae",
+        "roots": 726,
+        "writes": 1318626,
+        "local": 15888,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 119,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 15671
+      },
+      {
+        "x": -57,
+        "z": 4,
+        "ms": 9029.833,
+        "digest": "75c1d3e3245f304cfe7917e58a0d6d75fcbba8bbcdff9652299cd67cf7f77d00",
+        "roots": 275,
+        "writes": 1198,
+        "local": 1098,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 4,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 1098
+      },
+      {
+        "x": -35,
+        "z": 726,
+        "ms": 37972.139,
+        "digest": "1747fba667fba278e082e411b9669728fc19c50fc29e4075b32ab40b9e798dc4",
+        "roots": 239,
+        "writes": 1317614,
+        "local": 14830,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 123,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 14495
+      },
+      {
+        "x": 59,
+        "z": -116,
+        "ms": 10906.568,
+        "digest": "b694486e3d94a87170a837466b960182457541e4cdba9987fe8fcdafe9f11ea1",
+        "roots": 262,
+        "writes": 52405,
+        "local": 9473,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 18,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 9217
+      },
+      {
+        "x": 194,
+        "z": -156,
+        "ms": 11190.069,
+        "digest": "08b0f65757e8e931bbe902274121dd0f8343cfb0fe7c1091c1e3f678bf2907c6",
+        "roots": 381,
+        "writes": 2306,
+        "local": 1786,
+        "tiles": 1,
+        "physics": 0,
+        "entities": 0,
+        "targets": 7,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 1786
+      },
+      {
+        "x": 208,
+        "z": 288,
+        "ms": 12740.617,
+        "digest": "a9c995f0d2a78b8199f3321ec5b63efaf691f1e4b3ba2bd8ff813648ee08364d",
+        "roots": 241,
+        "writes": 1347,
+        "local": 1305,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 6,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 1305
+      },
+      {
+        "x": 178,
+        "z": -32,
+        "ms": 7818.42,
+        "digest": "db9bf6dbf37d909ac025caa6fc75a0abc36a949aec1454f6d0fe4c72b09cc7fd",
+        "roots": 175,
+        "writes": 692,
+        "local": 649,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 5,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 649
+      },
+      {
+        "x": 182,
+        "z": 0,
+        "ms": 3724.161,
+        "digest": "e7afccdc961ec5b3d03523e29a1a00c1b4c11961d0c6cf22da4c0ef5821eee43",
+        "roots": 185,
+        "writes": 1073,
+        "local": 923,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 6,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 916
+      },
+      {
+        "x": 417,
+        "z": 512,
+        "ms": 3952.978,
+        "digest": "713d805faa9aa482e5a02e8d2176c6b7291d12a061fa41f55929f95d128c6a03",
+        "roots": 757,
+        "writes": 1688,
+        "local": 1610,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 5,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 1610
+      },
+      {
+        "x": -130,
+        "z": -135,
+        "ms": 10213.946,
+        "digest": "40b58f56082209760a391f17f5e409acc9d56fd4015e965d196e2c14dc74a63c",
+        "roots": 1445,
+        "writes": 2208,
+        "local": 2091,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 4,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 2091
+      },
+      {
+        "x": -103,
+        "z": -29,
+        "ms": 10145.411,
+        "digest": "d92a80bea25ca811e7e2747ffb5fdf1136901ce63867efa10e6685a18607407e",
+        "roots": 102,
+        "writes": 518,
+        "local": 422,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 4,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 422
+      },
+      {
+        "x": -233,
+        "z": -85,
+        "ms": 15464.493,
+        "digest": "a54a90dcd740c48df7fccba671c55b6f3bd3086894c4d1995c95335cd03bcc60",
+        "roots": 159,
+        "writes": 52274,
+        "local": 9171,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 18,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 9031
+      },
+      {
+        "x": -185,
+        "z": -60,
+        "ms": 5762.609,
+        "digest": "34729e4cdc71fa863bc9e14ccb289b5fa602691ca7d5d726eeaba151373625a1",
+        "roots": 113,
+        "writes": 780,
+        "local": 688,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 3,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 688
+      },
+      {
+        "x": -595,
+        "z": -441,
+        "ms": 30668.207,
+        "digest": "ec2c85b66179a4f0a70c9b5d7ecfcf2ddb18d034900e97859fcc457dc6f4a9e9",
+        "roots": 675,
+        "writes": 1318607,
+        "local": 19597,
+        "tiles": 0,
+        "physics": 0,
+        "entities": 0,
+        "targets": 121,
+        "completed": "false",
+        "physical": 0,
+        "stages": 13,
+        "staged": 18826
+      }
+    ],
+    "error": null,
+    "candidates": [
+      {
+        "x": 462,
+        "z": 357,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_GIANT"
+        ]
+      },
+      {
+        "x": 231,
+        "z": 121,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS"
+        ]
+      },
+      {
+        "x": 230,
+        "z": 157,
+        "features": [
+          "FANTASY_ANCIENT_CITIES"
+        ]
+      },
+      {
+        "x": -37,
+        "z": -81,
+        "features": [
+          "FANTASY_CASTLE_KEEPS"
+        ]
+      },
+      {
+        "x": -61,
+        "z": -55,
+        "features": [
+          "FANTASY_CARAVANSERAIS"
+        ]
+      },
+      {
+        "x": -63,
+        "z": -8,
+        "features": [
+          "FANTASY_VILLAGES"
+        ]
+      },
+      {
+        "x": -21,
+        "z": -95,
+        "features": [
+          "FANTASY_CRYSTAL_CHOIRS"
+        ]
+      },
+      {
+        "x": -59,
+        "z": -41,
+        "features": [
+          "FANTASY_GLASSWIND_WAYHOUSES"
+        ]
+      },
+      {
+        "x": -32,
+        "z": 227,
+        "features": [
+          "R16_AUTHOR_SILVERSONG_LYRIC_HOUSE"
+        ]
+      },
+      {
+        "x": -75,
+        "z": 91,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_SMALL"
+        ]
+      },
+      {
+        "x": -411,
+        "z": 216,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_GIANT"
+        ]
+      },
+      {
+        "x": -57,
+        "z": 4,
+        "features": [
+          "FANTASY_VILLAGES"
+        ]
+      },
+      {
+        "x": -35,
+        "z": 726,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_GIANT"
+        ]
+      },
+      {
+        "x": 59,
+        "z": -116,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_SMALL"
+        ]
+      },
+      {
+        "x": 194,
+        "z": -156,
+        "features": [
+          "R16_AUTHOR_VELVETSTAR_MARIONETTE_THEATRE"
+        ]
+      },
+      {
+        "x": 208,
+        "z": 288,
+        "features": [
+          "FANTASY_ANCIENT_CITIES"
+        ]
+      },
+      {
+        "x": 178,
+        "z": -32,
+        "features": [
+          "FANTASY_CASTLE_KEEPS"
+        ]
+      },
+      {
+        "x": 182,
+        "z": 0,
+        "features": [
+          "FANTASY_CASTLE_KEEPS"
+        ]
+      },
+      {
+        "x": 417,
+        "z": 512,
+        "features": [
+          "R16_AUTHOR_SUNSTONE_KILN_DISTRICT"
+        ]
+      },
+      {
+        "x": -130,
+        "z": -135,
+        "features": [
+          "FANTASY_VILLAGES"
+        ]
+      },
+      {
+        "x": -103,
+        "z": -29,
+        "features": [
+          "FANTASY_AQUEDUCTS"
+        ]
+      },
+      {
+        "x": -233,
+        "z": -85,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_SMALL"
+        ]
+      },
+      {
+        "x": -185,
+        "z": -60,
+        "features": [
+          "FANTASY_CASTLE_KEEPS"
+        ]
+      },
+      {
+        "x": -595,
+        "z": -441,
+        "features": [
+          "FANTASY_FLOATING_ISLANDS_GIANT"
+        ]
+      }
+    ],
+    "actorRoots": [
+      {
+        "x": -32,
+        "z": 227,
+        "feature": "R16_AUTHOR_SILVERSONG_LYRIC_HOUSE",
+        "structure": "fantasy_r16_author_silversong_lyric_house",
+        "writes": 175477,
+        "tiles": 3,
+        "physics": 0,
+        "entities": 0
+      },
+      {
+        "x": 194,
+        "z": -156,
+        "feature": "CAVE_SPORE_BLOSSOMS",
+        "structure": "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+        "writes": 1,
+        "tiles": 1,
+        "physics": 0,
+        "entities": 0
+      }
+    ],
+    "largestRoots": [
+      {
+        "x": 462,
+        "z": 357,
+        "feature": "FANTASY_FLOATING_ISLANDS_GIANT",
+        "structure": "fantasy_floating_island_giant",
+        "writes": 1316307
+      },
+      {
+        "x": 231,
+        "z": 121,
+        "feature": "FANTASY_FLOATING_ISLANDS",
+        "structure": "fantasy_floating_island",
+        "writes": 282451
+      },
+      {
+        "x": 230,
+        "z": 157,
+        "feature": "FANTASY_ANCIENT_CITIES",
+        "structure": "fantasy_ancient_city",
+        "writes": 370695
+      },
+      {
+        "x": -37,
+        "z": -81,
+        "feature": "FANTASY_CASTLE_KEEPS",
+        "structure": "fantasy_castle_keep",
+        "writes": 147486
+      },
+      {
+        "x": -61,
+        "z": -55,
+        "feature": "TUFF_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 106
+      },
+      {
+        "x": -63,
+        "z": -8,
+        "feature": "FANTASY_VILLAGES",
+        "structure": "fantasy_village",
+        "writes": 64748
+      },
+      {
+        "x": -21,
+        "z": -95,
+        "feature": "GRAVEL_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 112
+      },
+      {
+        "x": -59,
+        "z": -41,
+        "feature": "TUFF_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 112
+      },
+      {
+        "x": -32,
+        "z": 227,
+        "feature": "R16_AUTHOR_SILVERSONG_LYRIC_HOUSE",
+        "structure": "fantasy_r16_author_silversong_lyric_house",
+        "writes": 175477
+      },
+      {
+        "x": -75,
+        "z": 91,
+        "feature": "FANTASY_FLOATING_ISLANDS_SMALL",
+        "structure": "fantasy_floating_island_small",
+        "writes": 51256
+      },
+      {
+        "x": -411,
+        "z": 216,
+        "feature": "FANTASY_FLOATING_ISLANDS_GIANT",
+        "structure": "fantasy_floating_island_giant",
+        "writes": 1316307
+      },
+      {
+        "x": -57,
+        "z": 4,
+        "feature": "GRAVEL_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 110
+      },
+      {
+        "x": -35,
+        "z": 726,
+        "feature": "FANTASY_FLOATING_ISLANDS_GIANT",
+        "structure": "fantasy_floating_island_giant",
+        "writes": 1316307
+      },
+      {
+        "x": 59,
+        "z": -116,
+        "feature": "FANTASY_FLOATING_ISLANDS_SMALL",
+        "structure": "fantasy_floating_island_small",
+        "writes": 51256
+      },
+      {
+        "x": 194,
+        "z": -156,
+        "feature": "DENSE_DARK_FOREST_TREES",
+        "structure": "large_dark_oak_tree_procedural",
+        "writes": 1160
+      },
+      {
+        "x": 208,
+        "z": 288,
+        "feature": "MONSOON_TREES",
+        "structure": "eucalyptus_tree_procedural",
+        "writes": 200
+      },
+      {
+        "x": 178,
+        "z": -32,
+        "feature": "TUFF_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 117
+      },
+      {
+        "x": 182,
+        "z": 0,
+        "feature": "GRAVEL_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 114
+      },
+      {
+        "x": 417,
+        "z": 512,
+        "feature": "MONSOON_TREES",
+        "structure": "eucalyptus_tree_procedural",
+        "writes": 220
+      },
+      {
+        "x": -130,
+        "z": -135,
+        "feature": "TUFF_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 114
+      },
+      {
+        "x": -103,
+        "z": -29,
+        "feature": "TUFF_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 102
+      },
+      {
+        "x": -233,
+        "z": -85,
+        "feature": "FANTASY_FLOATING_ISLANDS_SMALL",
+        "structure": "fantasy_floating_island_small",
+        "writes": 51256
+      },
+      {
+        "x": -185,
+        "z": -60,
+        "feature": "GRAVEL_DEPOSITS",
+        "structure": "com.dfsek.terra.addons.ore.ores.VanillaOre",
+        "writes": 107
+      },
+      {
+        "x": -595,
+        "z": -441,
+        "feature": "FANTASY_FLOATING_ISLANDS_GIANT",
+        "structure": "fantasy_floating_island_giant",
+        "writes": 1316307
+      }
+    ]
+  },
+  "pass": true,
+  "actorSites": 2
+}

@@ -4,7 +4,7 @@ import org.powernukkitx.level.Level;
 import org.powernukkitx.level.generator.ChunkGenerationState;
 import java.util.*;
 public final class R16NetworkReadinessProbe extends PluginBase{
- private static final int[][] SITES={{946,-33},{130,177},{-33,-96},{167,-64},{179,-157},{711,635}};
+ private int[][] SITES;
  private boolean started;private int index;private Level level;private Object generator;private boolean detached;
  @Override public void onEnable(){
   if(!Boolean.getBoolean("pnxterra.fixture.detachedAnchorTranscript")||Runtime.getRuntime().availableProcessors()!=3)throw new IllegalStateException("fixture only");
@@ -12,7 +12,7 @@ public final class R16NetworkReadinessProbe extends PluginBase{
   getServer().getScheduler().scheduleRepeatingTask(this,this::start,20);
  }
  private void start(){
-  if(started||getServer().getDefaultLevel()==null)return;started=true;level=getServer().getDefaultLevel();generator=level.getGenerator();next();
+  if(started||getServer().getDefaultLevel()==null)return;started=true;level=getServer().getDefaultLevel();generator=level.getGenerator();SITES=level.getSeed()==20261228L?new int[][]{{-32,227},{194,-156},{462,357},{230,157},{-37,-81},{-63,-8}}:new int[][]{{946,-33},{130,177},{-33,-96},{167,-64},{179,-157},{711,635}};next();
  }
  private void next(){
   if(index>=SITES.length){System.out.println("P121_ANCHOR_TRANSCRIPT_DONE mode="+detached+" count="+index);return;}
