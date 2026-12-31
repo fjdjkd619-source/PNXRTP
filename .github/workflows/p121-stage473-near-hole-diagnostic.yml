@@ -22,3 +22,5 @@ jobs:
           path: evidence
       - name: Summarize exact near-hole native state while in flight
         run: python3 recovery-r16/candidates/stage473-near-hole-diagnostic/diagnose.py
+
+# Parse neighbor wait state/required-state slash exactly.

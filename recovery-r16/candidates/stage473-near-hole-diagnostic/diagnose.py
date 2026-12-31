@@ -16,14 +16,15 @@ for path in sorted(Path("evidence").rglob("server.log")):
         r['samples']+=1;r['ready'][int(m[3])]+=1;r['sent'][int(m[4])]+=1;r['demand'][int(m[5])]+=1
         for hole in re.split(r', (?=-?\d+,-?\d+:)',m[6]):
             if not hole:continue
-            h=re.match(r'(-?\d+),(-?\d+):([^/]+)/r([^/]+)/d([01])/s([01])/q([^/]+)/queued([^/]+)/drive([^/]+)/wait([^/]+)/age(.*)',hole)
+            h=re.match(r'(-?\d+),(-?\d+):([^/]+)/r([^/]+)/d([01])/s([01])/q([^/]+)/queued([^/]+)/drive([^/]+)/wait(.*)/age(.*)',hole)
             if not h:
                 r['holes']['UNPARSED '+hole[:100]]+=1
                 continue
             st,role,demand,sent,request,queued,drive,wait,age=h.groups()[2:]
             r['holes'][f'{st}|role={role}|demand={demand}|sent={sent}']+=1
             if sent=='0':
-                r['waiting'][f'{request}|queued={queued}|drive={drive}|wait={wait}']+=1
+                normalized_wait=re.sub(r'-?\d+,-?\d+@','neighbor@',wait)
+                r['waiting'][f'{request}|queued={queued}|drive={drive}|wait={normalized_wait}']+=1
                 if st=='COMPLETE':r['complete_not_sent']+=1
                 try:r['age'].append(int(age))
                 except ValueError:pass
