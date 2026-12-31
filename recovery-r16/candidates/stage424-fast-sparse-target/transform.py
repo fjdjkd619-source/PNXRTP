@@ -6,6 +6,7 @@ b='        var key=new TargetKey(seed,cx,cz);\n        var hit=targetCache.get(k
 c='        targetCache.put(key,result);if(targetCache.size()>4096)targetCache.remove(targetCache.firstEntry().getKey());\n        return result;'
 for x in (a,b,c):
  if s.count(x)!=1:raise SystemExit("Stage424 preimage failure "+x[:100])
+s=s.replace(c,'        return result;')
 s=s.replace(a,'''    private static final boolean FAST_TARGET=Boolean.getBoolean("pnxterra.fixture.fastSparseTarget");
     private final FastSparseTargetCache<TargetKey,Set<ChunkPos>> fastTargets=new FastSparseTargetCache<>(4096);
     public Set<ChunkPos> target(long seed,int cx,int cz){
@@ -23,5 +24,4 @@ s=s.replace(b,'''        var hit=targetCache.get(key);if(hit!=null)return hit;
         return result;
     }
     private Set<ChunkPos> computeTarget(long seed,int cx,int cz){''')
-s=s.replace(c,'        return result;')
 p.write_text(s)

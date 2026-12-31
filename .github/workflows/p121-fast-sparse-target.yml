@@ -191,7 +191,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual dual native sparse cached target comparison
+      - name: Actual dual native sparse cached target comparison (preserve reference LRU)
         env:
           PNX_SPARSE_FAST: ${{ matrix.sparse }}
           PNX_RAW_DIGEST: ${{ matrix.raw }}
