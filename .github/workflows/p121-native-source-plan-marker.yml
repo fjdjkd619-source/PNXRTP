@@ -94,6 +94,7 @@ jobs:
           ASYNC="$P/stage373-deferred-retirement"; python3 "$ASYNC/transform.py"
           python3 "$P/stage397-compact-locator-capacity/transform.py"
           cp "$P/stage339-heap-admission-consistent-sample/JournalHeapBudget.java" "$S/crosschunk/journal/"
+          python3 "$P/stage412-bounded-composite-lookup/transform.py"
           python3 "$P/stage407-source-plan-journal/transform.py"
           python3 "$P/stage409-native-source-plan-marker/transform.py"
           javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$P/stage409-native-source-plan-marker/DetachedAnchorTranscript.java" "$S/RleBaseTerrain.java" "$S/SharedColumnMemo.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$Z/PnxLevelExecutor.java" "$D/PnxDurableProjectionReadback.java" "$D/PnxChunkHandle.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java" "$S/crosschunk/journal/JournalEvent.java" "$S/crosschunk/journal/JournalCheckpoint.java" "$S/crosschunk/journal/JournalEventExternalCompactor.java" "$S/crosschunk/journal/JournalEventSpool.java" "$S/crosschunk/journal/JournalHeapBudget.java" "$ASYNC/JournalCommittedDiskUsage.java" "$R/RegionalEventRouting.java" "$WAL/SealedRegionalWal.java" "$N/NativeShardCatalog.java" "$P/stage328-durable-placement-locator/DurablePlacementLocator.java" "$P/stage398-atomic-capacity-boundary/IncrementalEpoch.java" "$COW/CowNativeIndex.java" "$P/stage386-selected-cow-retire/PackedCowObjects.java" "$P/stage397-compact-locator-capacity/CompositeEpoch.java" "$P/stage356-runtime-composite/EpochPublicationBudget.java"
@@ -171,7 +172,7 @@ jobs:
           mv network-exp/payload/resource_packs network-exp/resource_packs_backup
           mkdir network-exp/payload/resource_packs
           ln -s "$JAVA_HOME" jdk25
-      - name: Actual native WAL source proof SIGKILL and target-index-only cold replay
+      - name: Actual native WAL source proof SIGKILL and bounded nested lookup cold replay
         env:
           PNX_TRANSCRIPT_SEED: ${{ matrix.seed }}
         run: python3 -u network-exp/run.py

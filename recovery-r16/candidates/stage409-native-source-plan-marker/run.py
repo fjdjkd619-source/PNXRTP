@@ -25,7 +25,7 @@ def execute(mode):
 
  serverlog=p/('anchor-'+mode+'.log');started=time.monotonic();error=None;done=False;boot=None
  with serverlog.open('wb') as l:
-  server=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.fixture.detachedAnchorTranscript=true','-Dpnxterra.fixture.planPhase='+mode,'-Dpnxterra.fixture.sourcePlanV1=true','-Dpnxterra.fixture.compositeJournal=true','-Dpnxterra.fixture.retireDerived=true','-Dpnxterra.fixture.deferDerived=true','-Dpnxterra.fixture.rollBytes=1048576','-Dpnxterra.fixture.compactLocator=true','-Dpnxterra.fixture.batchStableDelta=true','-Dpnxterra.rle.base=true','-Dpnxterra.stable.memo=true','-Dpnxterra.shared.column=true','-Dpnxterra.cellvalue.vertical.certificate=true','-jar',str(jar),'--disable-ansi'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=l,stderr=subprocess.STDOUT,preexec_fn=lambda:os.sched_setaffinity(0,server_affinity))
+  server=subprocess.Popen([str(java),'-XX:ActiveProcessorCount=3','-Xms512m','-Xmx2560m','-Dpnx.terra.captureGenerationIdentity=true','-Dpnxterra.fixture.detachedAnchorTranscript=true','-Dpnxterra.fixture.planPhase='+mode,'-Dpnxterra.fixture.sourcePlanV1=true','-Dpnxterra.fixture.compositeJournal=true','-Dpnxterra.fixture.retireDerived=true','-Dpnxterra.fixture.deferDerived=true','-Dpnxterra.fixture.rollBytes=1048576','-Dpnxterra.fixture.compactLocator=true','-Dpnxterra.fixture.batchStableDelta=true','-Dpnxterra.fixture.boundedLookupShadow=true','-Dpnxterra.rle.base=true','-Dpnxterra.stable.memo=true','-Dpnxterra.shared.column=true','-Dpnxterra.cellvalue.vertical.certificate=true','-jar',str(jar),'--disable-ansi'],cwd=root,env=env,stdin=subprocess.PIPE,stdout=l,stderr=subprocess.STDOUT,preexec_fn=lambda:os.sched_setaffinity(0,server_affinity))
   try:
    while time.monotonic()-started<650 and server.poll() is None:
     data=serverlog.read_text(errors='replace')
@@ -51,9 +51,9 @@ def execute(mode):
  opens=re.findall(r'COMPOSITE_RUNTIME_OPEN epoch=(\d+) sealed=(\d+) total=(\d+) mountMs=([0-9.]+)',data)
  rolls=re.findall(r'COMPOSITE_RUNTIME_ROLL epoch=(\d+) sealed=(\d+) tailBytes=(\d+) ms=([0-9.]+)',data)
  for line in data.splitlines():
-  if 'P121_ANCHOR_TRANSCRIPT' in line or 'P121_ANCHOR_PLAN' in line or 'P121_NATIVE_LOCAL_REPLAY' in line or 'P121_RESUMED_PLAN' in line or 'P121_PLAN_PHASE_DONE' in line or 'Exception' in line or 'Caused by:' in line:print(line[:1000],flush=True)
+  if 'P121_ANCHOR_TRANSCRIPT' in line or 'P121_ANCHOR_PLAN' in line or 'P121_NATIVE_LOCAL_REPLAY' in line or 'P121_RESUMED_PLAN' in line or 'P121_PLAN_PHASE_DONE' in line or 'Exception' in line or 'Caused by:' in line or 'P121_BOUNDED_COW' in line or 'COMPOSITE_RUNTIME_OPEN' in line or line.strip().startswith('at '):print(line[:1000],flush=True)
  for line in data.splitlines()[-12:]:print(line[:400],flush=True)
- return dict(mode=mode,boot=boot,wall=round(time.monotonic()-started,3),done=done,exit=server.returncode,rows=rows,plans=plans,resumed=resumed,replays=replays,receipts=receipts,opens=opens,rolls=rolls,error=error)
+ return dict(mode=mode,boot=boot,wall=round(time.monotonic()-started,3),done=done,exit=server.returncode,rows=rows,plans=plans,resumed=resumed,replays=replays,receipts=receipts,opens=opens,rolls=rolls,error=error,boundedShadow=data.count('P121_BOUNDED_COW_SHADOW_PASS'))
 order=['native','plan','replay'] if seed==999 else ['plan','replay','native']
 arms={mode:execute(mode) for mode in order}
 a,b,c=arms['native'],arms['plan'],arms['replay']
