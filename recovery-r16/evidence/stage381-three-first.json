@@ -1,0 +1,88 @@
+{
+  "2": {
+    "computeWorkers": 2,
+    "cpuAffinity": [
+      0,
+      1,
+      2
+    ],
+    "computeBudgetWitness": true,
+    "phaseResults": [
+      {
+        "mode": "slow-flight",
+        "seconds": 24,
+        "newCoords": 42,
+        "packetRate": 1.75,
+        "actualForwardBlocks": 122.125,
+        "flyingSamples": 45,
+        "totalSamples": 47,
+        "minNear3x3": 9,
+        "corrections": 0,
+        "window6sMin": 5,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 2.904
+      },
+      {
+        "mode": "fast-flight",
+        "seconds": 24,
+        "newCoords": 15,
+        "packetRate": 0.625,
+        "actualForwardBlocks": 80.794,
+        "flyingSamples": 48,
+        "totalSamples": 48,
+        "minNear3x3": 1,
+        "corrections": 329,
+        "window6sMin": 1,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 4.831
+      }
+    ],
+    "minTickTps": 17.98,
+    "motionP95TickIntervalMs": 1256.47,
+    "functionalPass": true,
+    "strictMotionGate": false
+  },
+  "3": {
+    "computeWorkers": 3,
+    "cpuAffinity": [
+      0,
+      1,
+      2
+    ],
+    "computeBudgetWitness": true,
+    "phaseResults": [
+      {
+        "mode": "slow-flight",
+        "seconds": 24,
+        "newCoords": 42,
+        "packetRate": 1.75,
+        "actualForwardBlocks": 121.859,
+        "flyingSamples": 46,
+        "totalSamples": 47,
+        "minNear3x3": 9,
+        "corrections": 0,
+        "window6sMin": 2,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 2.874
+      },
+      {
+        "mode": "fast-flight",
+        "seconds": 24,
+        "newCoords": 12,
+        "packetRate": 0.5,
+        "actualForwardBlocks": 81.06,
+        "flyingSamples": 48,
+        "totalSamples": 48,
+        "minNear3x3": 2,
+        "corrections": 236,
+        "window6sMin": 0,
+        "window6sCount": 20,
+        "maxDeliveryGapSeconds": 7.552
+      }
+    ],
+    "minTickTps": 17.18,
+    "motionP95TickIntervalMs": 1212.55,
+    "functionalPass": true,
+    "strictMotionGate": false
+  }
+}

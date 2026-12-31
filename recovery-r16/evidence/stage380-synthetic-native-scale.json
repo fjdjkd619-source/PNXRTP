@@ -1,0 +1,147 @@
+{
+  "scope": "native synthetic journal records only, no generated chunks or Nexuz",
+  "rows": [
+    {
+      "before": 0,
+      "after": 256,
+      "exit": 0,
+      "wallSeconds": 18.415,
+      "opens": [
+        [
+          "0",
+          "0",
+          "0",
+          "26.948"
+        ]
+      ],
+      "phase": [
+        [
+          "256",
+          "8192",
+          "8960",
+          "13865.593"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 1,
+      "diskBytes": 5505942,
+      "leftovers": []
+    },
+    {
+      "before": 256,
+      "after": 1024,
+      "exit": 0,
+      "wallSeconds": 52.79,
+      "opens": [
+        [
+          "1",
+          "8960",
+          "8960",
+          "66.419"
+        ]
+      ],
+      "phase": [
+        [
+          "1024",
+          "32768",
+          "35840",
+          "43137.763"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 2,
+      "diskBytes": 23013959,
+      "leftovers": []
+    },
+    {
+      "before": 1024,
+      "after": 4096,
+      "exit": 0,
+      "wallSeconds": 186.335,
+      "opens": [
+        [
+          "2",
+          "35840",
+          "35840",
+          "71.247"
+        ]
+      ],
+      "phase": [
+        [
+          "4096",
+          "131072",
+          "143360",
+          "177202.590"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 5,
+      "diskBytes": 151374195,
+      "leftovers": []
+    },
+    {
+      "before": 4096,
+      "after": 8192,
+      "exit": 0,
+      "wallSeconds": 262.84,
+      "opens": [
+        [
+          "5",
+          "143360",
+          "143360",
+          "72.411"
+        ]
+      ],
+      "phase": [
+        [
+          "8192",
+          "262144",
+          "286720",
+          "251590.801"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 9,
+      "diskBytes": 465607361,
+      "leftovers": []
+    },
+    {
+      "before": 8192,
+      "after": 8192,
+      "exit": 0,
+      "wallSeconds": 3.526,
+      "opens": [
+        [
+          "9",
+          "286720",
+          "286720",
+          "64.845"
+        ]
+      ],
+      "phase": [
+        [
+          "8192",
+          "262144",
+          "286720",
+          "1218.890"
+        ]
+      ],
+      "oldSealedBytesUnchanged": true,
+      "receiptUnchanged": true,
+      "cleanClose": true,
+      "sealedCount": 9,
+      "diskBytes": 465607361,
+      "leftovers": []
+    }
+  ],
+  "error": null,
+  "pass": true
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "actual fresh no-prewarm isolated Bedrock protocol clients, ordinary native self-signed token with blank XUID, no auth changes beyond frozen diagnostic fixture; no Nexuz or phone",
+  "dual": false,
+  "startupSeconds": 14.509,
+  "firstJoinNoPrewarm": true,
+  "state": "CLIENT_PASS",
+  "error": null,
+  "serverExit": 0,
+  "identityRows": [
+    [
+      "R16FixtureA",
+      "13cec93e-ba60-30df-9f67-b97138b8516d"
+    ]
+  ],
+  "distinctIdentityCount": 1,
+  "maxSimultaneousOnline": 1,
+  "simultaneousDistinctWitness": true,
+  "players": {
+    "R16FixtureA": {
+      "spawnSeconds": 80.693,
+      "clientExit": 0,
+      "receivedCoords": 127,
+      "decodePass": true,
+      "phases": [
+        {
+          "mode": "slow-flight",
+          "packetRate": 1.542,
+          "actualForwardBlocks": 102.927,
+          "flyingSamples": 46,
+          "sampleCount": 47,
+          "minNear3x3": 3,
+          "window6sMin": 2,
+          "window6sCount": 20,
+          "corrections": 68
+        },
+        {
+          "mode": "fast-flight",
+          "packetRate": 0.833,
+          "actualForwardBlocks": 99.193,
+          "flyingSamples": 48,
+          "sampleCount": 48,
+          "minNear3x3": 1,
+          "window6sMin": 3,
+          "window6sCount": 20,
+          "corrections": 245
+        }
+      ],
+      "clientTail": [
+        "LOCAL_RECEIVED_COORD 13 -1 bytes=26829 atNanos=227115839852",
+        "LOCAL_RECEIVED_COORD 13 1 bytes=28188 atNanos=227667222208",
+        "LOCAL_LEVEL_CHUNK unique=125 totalPayload=3747405",
+        "LOCAL_RECEIVED_COORD 14 -1 bytes=22231 atNanos=228598701470",
+        "LOCAL_RECEIVED_COORD 14 1 bytes=28933 atNanos=230397907130",
+        "LOCAL_MOTION_INPUT_COMPLETE ticks=960",
+        "LOCAL_CLIENT_DECODE_GATE_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 127"
+      ]
+    }
+  },
+  "teleports": {
+    "R16FixtureA": {
+      "x": 0,
+      "y": 130,
+      "z": 0,
+      "secondsFromSpawn": 0
+    }
+  },
+  "cpuAffinity": [
+    0,
+    1,
+    2
+  ],
+  "minTickTps": 15.65,
+  "p95TickIntervalMs": 1197.36,
+  "generationErrors": [],
+  "functionalPass": true,
+  "strictMotionGate": false,
+  "cohortMode": "true",
+  "cohortWitness": 64,
+  "cohortMaxRoots": 15,
+  "directJoin20s": false
+}
