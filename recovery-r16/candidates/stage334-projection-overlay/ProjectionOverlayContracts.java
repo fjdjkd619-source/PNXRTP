@@ -16,7 +16,7 @@ public final class ProjectionOverlayContracts {
   Files.createDirectory(to);try(var walk=Files.walk(from)){for(var it=walk.iterator();it.hasNext();){Path f=it.next();if(f.equals(from))continue;Path dst=to.resolve(from.relativize(f));if(Files.isDirectory(f))Files.createDirectory(dst);else Files.copy(f,dst);}}
  }
  static void mainProof(Path root)throws IOException{
-  Files.createDirectory(root);Path nativeBase=root.resolve("native-base"),catalog=root.resolve("catalog"),referencePath=root.resolve("native-reference");
+  Files.createDirectory(root);JournalCommittedDiskUsage.registerRoot(root.toAbsolutePath().normalize());Path nativeBase=root.resolve("native-base"),catalog=root.resolve("catalog"),referencePath=root.resolve("native-reference");
   var allTargets=new TreeSet<ChunkPos>();
   try(var base=new JournalShardedIndex(nativeBase)){
    var planner=new JournalTargetIndex(base);

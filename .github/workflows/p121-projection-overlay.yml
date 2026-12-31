@@ -1,4 +1,4 @@
-name: P121 native target projection read-through immutable base and private overlay
+name: P121 native projection overlay registered fixture quota root
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
