@@ -1,0 +1,47 @@
+name: P121 exact noise sampler graph class purity audit
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-noise-sampler-purity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Read exact native noise sampler implementation and configuration graph
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,subprocess
+          root=Path('ready')
+          exact={'ExpressionFunction','TranslateSampler','DomainWarpedSampler','ProbabilityNormalizer','CellularSampler','ExpressionNormalizer','BrownianMotionSampler','OpenSimplex2Sampler','KernelSampler','NoiseFunction','NoiseSampler','Normalizer','SimplexStyleSampler','SimplexNoiseSampler','FractalSampler','WhiteNoiseSampler','PositiveWhiteNoiseSampler','ConstantSampler'}
+          paths=[root/'plugins/PNX-Terra-1.0.0.jar',*root.joinpath('plugins/PNX-Terra/addons').rglob('*.jar')]
+          found={}
+          for p in paths:
+            with zipfile.ZipFile(p) as z:
+              for n in z.namelist():
+                if not n.endswith('.class') or '$' in n or n.rsplit('/',1)[-1][:-6] not in exact:continue
+                if 'com/dfsek/terra/' not in n:continue
+                found[n]=(p,hashlib.sha256(z.read(n)).hexdigest())
+          need={'ExpressionFunction','TranslateSampler','DomainWarpedSampler','ProbabilityNormalizer','CellularSampler','ExpressionNormalizer','BrownianMotionSampler','OpenSimplex2Sampler'}
+          assert need.issubset({n.rsplit('/',1)[-1][:-6] for n in found}),list(found)
+          with open('noise-purity-bytecode.txt','w') as f:
+            for n,(p,h) in sorted(found.items()):
+              f.write(f'P121_NOISE_PURITY_REFERENCE {p.name} {n} {h}\n')
+              f.write(subprocess.run(['javap','-p','-s','-c','-classpath',str(p),n[:-6].replace('/','.')],check=True,stdout=subprocess.PIPE,text=True).stdout)
+          print(Path('noise-purity-bytecode.txt').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-exact-noise-purity-bytecode
+          path: noise-purity-bytecode.txt

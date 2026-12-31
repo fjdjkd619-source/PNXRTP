@@ -1,0 +1,83 @@
+{
+  "scope": "Stage535 observational only; same real native 2-client coTravel fixture, every original sampler evaluated. No output memoized. Direct mapped 8192 slots, contiguous windows, no user data.",
+  "run": 53005360470,
+  "job": 164121557070,
+  "report": {
+    "fresh": {
+      "ForkJoinPool.commonPool-worker-2": {
+        "calls": 83632128,
+        "windows": 320,
+        "samples": 2621440,
+        "hits": 168110,
+        "twoHits": 168110,
+        "twoSamples": 2589981,
+        "threeHits": 0,
+        "threeSamples": 31459,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:935730/61375/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:468180/31325/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:463360/23011/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:363171/29342/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:212110/7679/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:137352/15361/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:23795/0/0;com.dfsek.terra.addons.noise.samplers.KernelSampler:17722/0/0;"
+      },
+      "ComputeThreadPool-thread-1": {
+        "calls": 133963776,
+        "windows": 512,
+        "samples": 4194304,
+        "hits": 2901286,
+        "twoHits": 2892172,
+        "twoSamples": 4059271,
+        "threeHits": 9114,
+        "threeSamples": 135033,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:1316978/906850/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:683645/461132/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:650271/453297/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:554880/394213/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:322334/261677/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:313343/208607/0;com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler:253595/165117/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:68554/32643/0;"
+      },
+      "ComputeThreadPool-thread-0": {
+        "calls": 133963776,
+        "windows": 512,
+        "samples": 4194304,
+        "hits": 2924911,
+        "twoHits": 2914983,
+        "twoSamples": 4048494,
+        "threeHits": 9928,
+        "threeSamples": 145810,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:1301874/909609/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:694887/471572/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:638887/454999/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:551919/393591/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:323221/261758/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:322700/219727/0;com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler:258721/165393/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:75305/31691/0;"
+      }
+    },
+    "cold": {
+      "ComputeThreadPool-thread-0": {
+        "calls": 37494784,
+        "windows": 144,
+        "samples": 1179648,
+        "hits": 522253,
+        "twoHits": 518701,
+        "twoSamples": 1084849,
+        "threeHits": 3552,
+        "threeSamples": 94799,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:343930/149714/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:193231/80371/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:164244/74831/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:159026/78383/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:96781/69094/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:88764/37895/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:64001/5965/0;com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler:49651/20411/0;"
+      },
+      "ForkJoinPool.commonPool-worker-2": {
+        "calls": 87826432,
+        "windows": 336,
+        "samples": 2752512,
+        "hits": 206714,
+        "twoHits": 206714,
+        "twoSamples": 2719830,
+        "threeHits": 0,
+        "threeSamples": 32682,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:990362/74718/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:485771/39277/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:483617/28030/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:383849/36632/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:219847/9346/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:145000/18688/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:26129/0/0;com.dfsek.terra.addons.noise.samplers.KernelSampler:17910/0/0;"
+      },
+      "ComputeThreadPool-thread-1": {
+        "calls": 41689088,
+        "windows": 160,
+        "samples": 1310720,
+        "hits": 613102,
+        "twoHits": 609945,
+        "twoSamples": 1207364,
+        "threeHits": 3157,
+        "threeSamples": 103356,
+        "mismatches": 0,
+        "classes": "com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction:381914/170969/0;com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler:199734/95049/0;com.dfsek.terra.addons.noise.normalizer.ProbabilityNormalizer:183040/99060/0;com.dfsek.terra.addons.noise.samplers.TranslateSampler:182909/85323/0;com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer:107234/80144/0;com.dfsek.terra.addons.noise.samplers.noise.CellularSampler:91723/43048/0;com.dfsek.terra.addons.noise.samplers.noise.simplex.OpenSimplex2Sampler:84452/14796/0;com.dfsek.terra.addons.noise.samplers.noise.fractal.BrownianMotionSampler:45786/19073/0;"
+      }
+    }
+  }
+}
