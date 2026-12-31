@@ -1,0 +1,41 @@
+{
+  "run": 52877351333,
+  "verdict": "RED despite functional fix",
+  "window24": {
+    "job": 163697331321,
+    "rate": [
+      0,
+      0
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "minTPS": 17.9,
+    "warmSpawn": 3,
+    "total": 332.68
+  },
+  "window48": {
+    "job": 163697330903,
+    "rate": [
+      1.042,
+      0.167
+    ],
+    "actualBlocks": [
+      96.26,
+      0
+    ],
+    "near": [
+      3,
+      3
+    ],
+    "minTPS": 17.67,
+    "warmSpawn": 20.01,
+    "total": 344.64
+  },
+  "both": "Legal roles, actual defer/promote witnesses, client and server exit0; insufficient fast movement, rate, nearby coverage, tick responsiveness. No promotion or release."
+}
