@@ -1,0 +1,21 @@
+{
+  "run": 52883981611,
+  "job": 163719341521,
+  "artifact": 18295453525,
+  "verdict": "PASS exact native synthetic prefix+tail projection comparison",
+  "frames": 3269,
+  "prefix": 1240,
+  "tail": 2029,
+  "basePlacements": 984,
+  "shards": 2164,
+  "offlineExportMs": 4216.232,
+  "mountMs": 2.974,
+  "tailReplayMs": 4955.664,
+  "fullNativeReplayMs": 3758.681,
+  "exactTargets": 16,
+  "exactPlacements": 158,
+  "anchors": 32,
+  "acks": 256,
+  "sourceSHA": "8e13c9ea9e8ee49c6cf9845cc639561730211907f7a630a7afc353cb061c2f52",
+  "note": "Tail is most of tiny synthetic history; tail replay slower than full here, no speed claim. Large actual native prefix next. First fixture Xmx1024 below native 1060MiB exclusive envelope, corrected to 2560MiB target without weakening policy."
+}

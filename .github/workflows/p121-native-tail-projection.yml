@@ -1,4 +1,4 @@
-name: P121 actual native immutable prefix plus bounded private tail projection replay
+name: P121 actual bounded native tail replay with corrected contract and Nexuz heap
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -113,7 +113,7 @@ jobs:
           mkdir regional-classes
           CLASSPATH="build-candidate/production-candidate-core.jar:build-candidate/production-candidate-adapter.jar"
           javac --release 21 -Xlint:all -Werror -cp "$CLASSPATH" -d regional-classes "$R/RegionalEventRouting.java" "$C/SealedRegionalWal.java" "$S/NativeShardCatalog.java" "$O/ProjectionOverlay.java" "$T/NativeTailProjection.java" "$T/NativeTailProjectionWitness.java"
-          java -Xmx1536m -cp "regional-classes:$CLASSPATH" org.powernukkitx.terra.crosschunk.journal.NativeTailProjectionWitness "${WALS[0]}" tail-projection 'world|20261228|dimension=0' | tee regional-witness.log
+          java -XX:ActiveProcessorCount=3 -Xms512m -Xmx2560m -cp "regional-classes:$CLASSPATH" org.powernukkitx.terra.crosschunk.journal.NativeTailProjectionWitness "${WALS[0]}" tail-projection 'world|20261228|dimension=0' | tee regional-witness.log
       - name: Enforce actual functional and target performance gates
         if: always()
         run: |
