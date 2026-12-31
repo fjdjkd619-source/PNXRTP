@@ -1,0 +1,86 @@
+{
+  "scope": "Controlled same seed999 native exact target, old and corrected; no user-host deployment",
+  "stage560": {
+    "run": 53018777956,
+    "job": 164166503262,
+    "conclusion": "old native PopulatorRuinedPortal exact producer confirmed both flags; failure expected",
+    "proof": [
+      "AssertionError: (Counter({(3328490, 110843): 1}), Counter())",
+      "P121_TARGET_NATIVE_MERGE chunk=17,4 netherrack=13 stack=org.powernukkitx.level.generator.object.BlockManager.merge:-1 <- org.powernukkitx.level.generator.populator.Populator.queueObject:24 <- org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal.apply:172 <- org.powernukkitx.level.generator.stages.PopulatorStage.apply:22 <- org.powernukkitx.level.generator.GenerateStage.applyAsync:17 <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0:161 <- java.util.concurrent.CompletableFuture.uniComposeStage:1208 <- java.util.concurrent.CompletableFuture.thenCompose:2368 <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync:161 <- org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync:1395 <- org.powernukkitx.level.generator.ChunkGenerationManager.runTask:1257 <- org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0:1229 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1753 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1745",
+      "P121_TARGET_NATIVE_MERGE chunk=17,4 netherrack=13 stack=org.powernukkitx.level.generator.object.BlockManager.merge:-1 <- org.powernukkitx.level.generator.populator.Populator.queueObject:24 <- org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal.apply:172 <- org.powernukkitx.level.generator.stages.PopulatorStage.apply:22 <- org.powernukkitx.level.generator.GenerateStage.applyAsync:17 <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0:161 <- java.util.concurrent.CompletableFuture.uniComposeStage:1208 <- java.util.concurrent.CompletableFuture.thenCompose:2368 <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync:161 <- org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync:1395 <- org.powernukkitx.level.generator.ChunkGenerationManager.runTask:1257 <- org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0:1229 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1753 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1745",
+      "P121_PROJECTION_MUTATION n=1 chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-0 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511",
+      "P121_PROJECTION_MUTATION n=2 chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-0 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511",
+      "P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2",
+      "P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2",
+      "AssertionError: (Counter({(3328490, 110843): 1}), Counter())",
+      "P121_TARGET_NATIVE_MERGE chunk=17,4 netherrack=13 stack=org.powernukkitx.level.generator.object.BlockManager.merge:-1 <- org.powernukkitx.level.generator.populator.Populator.queueObject:24 <- org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal.apply:172 <- org.powernukkitx.level.generator.stages.PopulatorStage.apply:22 <- org.powernukkitx.level.generator.GenerateStage.applyAsync:17 <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0:161 <- java.util.concurrent.CompletableFuture.uniComposeStage:1208 <- java.util.concurrent.CompletableFuture.thenCompose:2368 <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync:161 <- org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync:1395 <- org.powernukkitx.level.generator.ChunkGenerationManager.runTask:1257 <- org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0:1229 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1753 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1745",
+      "P121_TARGET_NATIVE_MERGE chunk=17,4 netherrack=13 stack=org.powernukkitx.level.generator.object.BlockManager.merge:-1 <- org.powernukkitx.level.generator.populator.Populator.queueObject:24 <- org.powernukkitx.level.generator.populator.generic.PopulatorRuinedPortal.apply:172 <- org.powernukkitx.level.generator.stages.PopulatorStage.apply:22 <- org.powernukkitx.level.generator.GenerateStage.applyAsync:17 <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0:161 <- java.util.concurrent.CompletableFuture.uniComposeStage:1208 <- java.util.concurrent.CompletableFuture.thenCompose:2368 <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync:161 <- org.powernukkitx.level.generator.ChunkGenerationManager.executeTaskAsync:1395 <- org.powernukkitx.level.generator.ChunkGenerationManager.runTask:1257 <- org.powernukkitx.level.generator.ChunkGenerationManager.lambda$launch$0:1229 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1753 <- java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute:1745",
+      "P121_PROJECTION_MUTATION n=1 chunk=17,4 local=0,59,11 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511",
+      "P121_PROJECTION_MUTATION n=2 chunk=17,4 local=0,59,8 layer=0 expected=minecraft:seagrass new=minecraft:netherrack generation=NEEDS_LIGHTING pending=false thread=ComputeThreadPool-thread-1 stack=org.powernukkitx.level.format.UnsafeChunk.getAndSetBlockState:-1 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$11:679 <- org.powernukkitx.level.format.Chunk.batchProcess:1292 <- org.powernukkitx.level.generator.object.BlockManager.lambda$applySubChunkUpdate$10:677 <- java.util.stream.ForEachOps$ForEachOp$OfRef.accept:186 <- java.util.HashMap$EntrySpliterator.forEachRemaining:1859 <- java.util.stream.AbstractPipeline.copyInto:570 <- java.util.stream.ForEachOps$ForEachTask.compute:293 <- java.util.concurrent.CountedCompleter.exec:759 <- java.util.concurrent.ForkJoinTask.doExec:511",
+      "P121_PROJECTION_RAW_MISMATCH chunk=17,4 cells=830 mismatches=2"
+    ]
+  },
+  "stage561": {
+    "run": 53018700407,
+    "job": 164166252154,
+    "conclusion": "both corrected actual controlled partial-to-cold runs PASS, 826 projected raw cells exact, native portal target-origin source16,4 target17,4 writes45 water12, actual reserved footprint; no overwrite, real published COMPLETE/light/availability, exact prior WAL/identity/inventory; diagnostic not speed",
+    "result": {
+      "off": {
+        "freshPartialTarget": [
+          "P121_TARGET_PARTIAL_RESULT chunk=17,4 success=true state=NEEDS_LIGHTING marker=true available=false complete=false"
+        ],
+        "coldTargetTrace": [
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=826 identity=1661450376 native=POPULATING marker=false thread=ComputeThreadPool-thread-0",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=826 identity=1661450376 native=POPULATING marker=false thread=ComputeThreadPool-thread-0",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=remember size=203 identity=1661450376 native=LIGHTING marker=true thread=ComputeThreadPool-thread-1",
+          "P121_TARGET_PROJECTION_CAPTURE chunk=17,4 cells=826 bytes=27907",
+          "P121_TARGET_PROJECTION_MEMORY phase=remember chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=durable-start size=826 identity=1661450376 native=COMPLETE marker=true thread=main",
+          "P121_TARGET_PROJECTION_MEMORY phase=before-save chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=after-save chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_RAW chunk=17,4 cells=826 exact=true direct=true",
+          "P121_TARGET_NATIVE_RESULT chunk=17,4 success=true generation=COMPLETE light=true available=true pending=false"
+        ],
+        "combinedRecoveryAcceptance": true,
+        "inventoryAcceptance": true,
+        "functionalPass": true,
+        "strictMotionGate": false,
+        "portalTargetLocal": [
+          "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+          "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+        ],
+        "portalReservation": [
+          "P121_PORTAL_RESERVATION target=17,4 boxes=1"
+        ]
+      },
+      "on": {
+        "freshPartialTarget": [
+          "P121_TARGET_PARTIAL_RESULT chunk=17,4 success=true state=NEEDS_LIGHTING marker=true available=false complete=false"
+        ],
+        "coldTargetTrace": [
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-start size=826 identity=1998085494 native=POPULATING marker=false thread=ComputeThreadPool-thread-0",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=apply-verified size=826 identity=1998085494 native=POPULATING marker=false thread=ComputeThreadPool-thread-0",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=remember size=203 identity=1998085494 native=LIGHTING marker=true thread=ComputeThreadPool-thread-0",
+          "P121_TARGET_PROJECTION_CAPTURE chunk=17,4 cells=826 bytes=27907",
+          "P121_TARGET_PROJECTION_MEMORY phase=remember chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_LIFECYCLE chunk=17,4 phase=durable-start size=826 identity=1998085494 native=COMPLETE marker=true thread=main",
+          "P121_TARGET_PROJECTION_MEMORY phase=before-save chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_MEMORY phase=after-save chunk=17,4 cells=826 exact=true",
+          "P121_TARGET_PROJECTION_RAW chunk=17,4 cells=826 exact=true direct=true",
+          "P121_TARGET_NATIVE_RESULT chunk=17,4 success=true generation=COMPLETE light=true available=true pending=false"
+        ],
+        "combinedRecoveryAcceptance": true,
+        "inventoryAcceptance": true,
+        "functionalPass": true,
+        "strictMotionGate": false,
+        "portalTargetLocal": [
+          "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+          "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+        ],
+        "portalReservation": [
+          "P121_PORTAL_RESERVATION target=17,4 boxes=1"
+        ]
+      }
+    }
+  }
+}
