@@ -333,7 +333,7 @@ jobs:
             arm="paired-$mode"; test ! -e "$arm"
             cp -a network-exp "$arm"
             echo "P121_PAIRED_BEGIN $mode seed=$PNX_SEED"
-            status=0; PNX_THIN_MEMORY=true PNX_FULL_TAIL_MEMORY=true PNX_AGG_ADMISSION=true PNX_FAST_SMALL_MEM=true PNX_ROLL_RELIEF=true PNX_LOOKUP_ENVELOPE=true PNX_SELECTED_VERIFY=true PNX_COMPUTE_OVERRIDE="$workers" python3 -u "$arm/run.py" || status=$?
+            status=0; PNX_THIN_MEMORY=true PNX_FULL_TAIL_MEMORY=true PNX_AGG_ADMISSION=true PNX_FAST_SMALL_MEM=true PNX_ROLL_RELIEF=true PNX_LOOKUP_ENVELOPE=true PNX_SELECTED_VERIFY=true PNX_COMPUTE_OVERRIDE="$workers" PNX_COMPUTE="$workers" python3 -u "$arm/run.py" || status=$?
             mkdir "pair-evidence/$mode"
             for f in result.json server.log R16FixtureA.log R16FixtureB.log cold-server.log cold-R16FixtureA.log cold-R16FixtureB.log; do
               test ! -f "$arm/$f" || cp "$arm/$f" "pair-evidence/$mode/"
@@ -363,9 +363,11 @@ jobs:
             assert r['fullTailAdmissions'] and r['fullTailSnapshots'] and r['fullTailSeals'] and r['aggregateIndexWitness'] and r['memDirectPut'] and r['memDirectPreflight']
             assert r['lookupEnvelopeWitness'] and r['selectedNativeWitness'], 'actual combined paths absent'
             assert len(r['computeParallelismWitness'])>=2 and all(('actual='+('3' if mode=='on' else '2')+' processors=3') in x for x in r['computeParallelismWitness']), 'actual fresh/cold selected workers absent'
+            assert len(r['computeBudgetWitness'])>=2 and all(('selected='+('3' if mode=='on' else '2')+' processors=3') in x for x in r['computeBudgetWitness']), 'POSTWORLD compute setting did not retain selected count'
+            assert r['tickComputeCounts']==[3 if mode=='on' else 2], 'live tick samples differ from selected count'
             result[mode]=r
           assert result['off']['cpuAffinity']==result['on']['cpuAffinity']
-          summary={mode:{'spawn':{k:v['spawnSeconds'] for k,v in r['players'].items()},'phases':{k:v['phases'] for k,v in r['players'].items()},'tps':r['minTickTps'],'p95':r['p95TickIntervalMs'],'strict':r['strictMotionGate'],'cold':r['coldReconnect']['spawns'],'pressure':r['rollPressureWitness'],'parallelism':r['computeParallelismWitness'],'observedWorkers':r['observedComputeThreads'],'lookupEnvelope':r['lookupEnvelopeWitness'][-1:]}for mode,r in result.items()}
+          summary={mode:{'spawn':{k:v['spawnSeconds'] for k,v in r['players'].items()},'phases':{k:v['phases'] for k,v in r['players'].items()},'tps':r['minTickTps'],'p95':r['p95TickIntervalMs'],'strict':r['strictMotionGate'],'cold':r['coldReconnect']['spawns'],'pressure':r['rollPressureWitness'],'parallelism':r['computeParallelismWitness'],'tickCompute':r['tickComputeCounts'],'observedWorkers':r['observedComputeThreads'],'lookupEnvelope':r['lookupEnvelopeWitness'][-1:]}for mode,r in result.items()}
           Path('pair-evidence/paired-summary.json').write_text(json.dumps(summary,indent=2))
           print('P121_PAIRED_SUMMARY',json.dumps(summary,indent=2))
           PY

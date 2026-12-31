@@ -216,6 +216,8 @@ result['memDirectPreflight']=[line for line in allLogs.splitlines() if 'P121_MEM
 result['aggregateIndexWitness']=[line for line in allLogs.splitlines() if 'P121_AGG_PREFLIGHT n=' in line]
 result['lookupEnvelopeWitness']=[line for line in allLogs.splitlines() if 'P121_LOOKUP_ENVELOPE n=' in line]
 result['computeParallelismWitness']=[line for line in allLogs.splitlines() if 'P121_COMPUTE_PARALLELISM ' in line]
+result['computeBudgetWitness']=[line for line in allLogs.splitlines() if 'P121_COMPUTE_BUDGET ' in line]
+result['tickComputeCounts']=sorted({int(x) for x in __import__('re').findall(r'P121_TICK_SAMPLE .*? compute=(\d+)',allLogs)})
 result['observedComputeThreads']=sorted(set(__import__('re').findall(r'ComputeThreadPool-thread-\d+',allLogs)))
 result['selectedNativeWitness']=[line for line in allLogs.splitlines() if 'P121_SELECTED_NATIVE_VERIFY' in line]
 result['closeRollDeferrals']=[line for line in allLogs.splitlines() if 'P121_CLOSE_ROLL_DEFER' in line]
