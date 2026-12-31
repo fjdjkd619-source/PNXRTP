@@ -23,7 +23,7 @@ final class DurablePlacementLocator {
   int len=ByteBuffer.wrap(frame,4,4).getInt();req(len==frame.length-12&&frame[8]==4&&frame[9]==1,"placement frame shape");
   var event=PlacementJournal.decode(Arrays.copyOfRange(frame,8,len+8));req(event instanceof JournalEvent.PlacementCommitted,"placement expected");return (JournalEvent.PlacementCommitted)event;
  }
- private static String recordSha(byte[] raw){var d=SealedRegionalWal.digest();d.update(raw,10,raw.length-14);return SealedRegionalWal.hex(d.digest());}
+ private static String recordSha(byte[] raw){var d=SealedRegionalWal.digest();d.update(raw,18,raw.length-22);return SealedRegionalWal.hex(d.digest());}
  static Built build(Path sealed,SealedRegionalWal.Root seal,Path output,String world)throws IOException{
   var manifest=SealedRegionalWal.open(sealed,seal);req(manifest.world().equals(world),"wrong manifest world");Files.createDirectory(output);
   var buckets=new ArrayList<TreeMap<String,Location>>(BUCKETS);for(int i=0;i<BUCKETS;i++)buckets.add(new TreeMap<>());

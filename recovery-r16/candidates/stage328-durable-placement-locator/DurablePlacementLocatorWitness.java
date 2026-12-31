@@ -9,6 +9,19 @@ public final class DurablePlacementLocatorWitness {
  static void must(boolean v,String m){if(!v)throw new AssertionError(m);}
  interface IO{void run()throws IOException;}
  static void refuse(IO f)throws IOException{try{f.run();throw new AssertionError("expected refusal");}catch(IOException e){System.out.println("REFUSED "+e.getMessage());}}
+ static byte[] resequence(byte[] original,long sequence){
+  byte[] f=original.clone();ByteBuffer.wrap(f).putLong(10,sequence);var crc=new CRC32C();crc.update(f,8,f.length-12);ByteBuffer.wrap(f).putInt(f.length-4,(int)crc.getValue());return f;
+ }
+ static void duplicate(Path root,String world,String id,byte[] sample)throws IOException{
+  Files.createDirectory(root);Path wal=root.resolve("duplicate.wal");byte[] first=resequence(sample,1),second=resequence(sample,2);
+  try(var out=Files.newOutputStream(wal)){out.write(first);out.write(second);}
+  var seal=SealedRegionalWal.copyStoppedWal(wal,root.resolve("sealed"),world);
+  var built=DurablePlacementLocator.build(root.resolve("sealed"),seal,root.resolve("catalog"),world);
+  must(built.trust().count()==1,"duplicate stable identity not deduplicated");
+  var reader=new DurablePlacementLocator.Reader(root.resolve("sealed"),root.resolve("catalog"),DurablePlacementLocator.open(root.resolve("catalog"),built.trust()));
+  var located=reader.get(id);must(located.location().sequence()==1&&Arrays.equals(located.frame(),first),"duplicate must preserve first authoritative placement");
+  System.out.println("DURABLE_PLACEMENT_DUPLICATE_PASS earliest exact native frame retained");
+ }
  public static void main(String[]args)throws Exception{
   Path wal=Path.of(args[0]),idx=Path.of(args[1]),root=Files.createDirectory(Path.of(args[2]));String world=args[3],sha=SealedRegionalWal.sha(wal);
   var seal=SealedRegionalWal.copyStoppedWal(wal,root.resolve("sealed"),world);var built=DurablePlacementLocator.build(root.resolve("sealed"),seal,root.resolve("catalog"),world);
@@ -34,6 +47,7 @@ public final class DurablePlacementLocatorWitness {
     must(Arrays.equals(reader.get(id).frame(),f),"second exact locator read");
    }
    must(reader.get("0".repeat(64))==null,"unknown stable identity");
+   duplicate(root.resolve("duplicate-proof"),world,built.samples().getFirst(),exact.get(built.samples().getFirst()));
    refuse(()->DurablePlacementLocator.open(root.resolve("catalog"),new DurablePlacementLocator.Trust("0".repeat(64),seal,world,built.trust().count())));
    var first=DurablePlacementLocator.lookup(root.resolve("catalog"),opened,built.samples().getFirst());
    var p=SealedRegionalWal.segmentPath(root.resolve("sealed"),first.segment());
