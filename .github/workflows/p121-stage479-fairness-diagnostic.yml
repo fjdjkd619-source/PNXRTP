@@ -1,0 +1,24 @@
+name: P121 exact fairness near-hole state after ordinary free-slot change
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage479-fairness-diagnostic.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        seed: ['20261228','999']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52970895185
+          name: p121-fair-zero-demand-${{ matrix.seed }}
+          path: evidence
+      - name: Summarize actual native flight demand and dependency distribution
+        run: python3 recovery-r16/candidates/stage473-near-hole-diagnostic/diagnose.py

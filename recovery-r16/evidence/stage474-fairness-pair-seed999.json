@@ -1,0 +1,152 @@
+{
+  "scope": "actual same-host native pair, no strict pass",
+  "pair": {
+    "off": {
+      "spawn": {
+        "R16FixtureA": 117.688,
+        "R16FixtureB": 117.688
+      },
+      "phases": {
+        "R16FixtureA": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 0.333,
+            "actualForwardBlocks": 79.995,
+            "flyingSamples": 47,
+            "sampleCount": 47,
+            "minNear3x3": 3,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 174
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 0.417,
+            "actualForwardBlocks": 47.997,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 1,
+            "window6sMin": 1,
+            "window6sCount": 20,
+            "corrections": 352
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 0.417,
+            "actualForwardBlocks": 80.795,
+            "flyingSamples": 47,
+            "sampleCount": 47,
+            "minNear3x3": 3,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 172
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 0.292,
+            "actualForwardBlocks": 47.997,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 1,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 352
+          }
+        ]
+      },
+      "tps": 18.22,
+      "p95": 1322.37,
+      "strict": false,
+      "cold": {
+        "R16FixtureB": 120.179,
+        "R16FixtureA": 246.454
+      },
+      "pressure": [
+        "P121_ROLL_HEAP_TRIM old=67108864 new=20245440 retained=19196864"
+      ],
+      "fairZero": [],
+      "lookupEnvelope": [
+        "P121_LOOKUP_ENVELOPE n=282624 borrowed=778330 fallback=0"
+      ]
+    },
+    "on": {
+      "spawn": {
+        "R16FixtureA": 123.696,
+        "R16FixtureB": 123.696
+      },
+      "phases": {
+        "R16FixtureA": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 0.375,
+            "actualForwardBlocks": 80.262,
+            "flyingSamples": 44,
+            "sampleCount": 47,
+            "minNear3x3": 3,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 2
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 0.25,
+            "actualForwardBlocks": 47.997,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 1,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 403
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 0.333,
+            "actualForwardBlocks": 80.262,
+            "flyingSamples": 44,
+            "sampleCount": 47,
+            "minNear3x3": 3,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 4
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 0.292,
+            "actualForwardBlocks": 32.798,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 1,
+            "window6sMin": 0,
+            "window6sCount": 20,
+            "corrections": 429
+          }
+        ]
+      },
+      "tps": 17.48,
+      "p95": 1395.63,
+      "strict": false,
+      "cold": {
+        "R16FixtureA": 124.195,
+        "R16FixtureB": 249.453
+      },
+      "pressure": [
+        "P121_ROLL_HEAP_TRIM old=67108864 new=20143408 retained=19094832"
+      ],
+      "fairZero": [
+        "P121_FAIR_ZERO_PICK n=4 group=0 prior=0,5 active=16 target=-7,0",
+        "P121_FAIR_ZERO_PICK n=5 group=0 prior=0,3 active=16 target=-8,0",
+        "P121_FAIR_ZERO_PICK n=6 group=1 prior=1,0 active=16 target=8,0",
+        "P121_FAIR_ZERO_PICK n=7 group=0 prior=0,1 active=16 target=-9,0",
+        "P121_FAIR_ZERO_PICK n=1 group=1 prior=1,0 active=2 target=8,0",
+        "P121_FAIR_ZERO_PICK n=2 group=0 prior=0,2 active=16 target=-10,0"
+      ],
+      "lookupEnvelope": [
+        "P121_LOOKUP_ENVELOPE n=311296 borrowed=856042 fallback=0"
+      ]
+    }
+  }
+}
