@@ -167,3 +167,7 @@ s=once(s,"            } else if (type == CHUNK_APPLIED) {",'''            } else
             } else if (type == CHUNK_APPLIED) {''')
 s=once(s,"        return ((JournalEvent.ChunkApplied)e).sequence();","        if(e instanceof JournalEvent.AnchorPlanReady a)return a.sequence();\n        return ((JournalEvent.ChunkApplied)e).sequence();")
 p.write_text(s)
+
+p=S/"JournalEventSpool.java";s=p.read_text()
+s=once(s,"|| frame[1] < 1 || frame[1] > 4)","|| frame[1] < 1 || frame[1] > 5)")
+p.write_text(s)
