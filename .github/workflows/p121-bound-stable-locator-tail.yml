@@ -1,4 +1,4 @@
-name: P121 exact receipt-bound stable placement locator and native writable-tail crash fixture (recovery batch preserved)
+name: P121 exact receipt-bound stable placement locator with isolated native root processes
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
