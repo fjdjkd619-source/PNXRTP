@@ -342,3 +342,5 @@ jobs:
             build-candidate/production-candidate.sha256
             build-candidate/plugin-candidate.sha256
           if-no-files-found: warn
+
+# Retained thin cache independently admitted, never a borrowed recovery child.

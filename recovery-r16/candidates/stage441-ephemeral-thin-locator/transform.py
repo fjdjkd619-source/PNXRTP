@@ -3,6 +3,20 @@ S=Path("PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/cro
 def once(s,a,b):
  if s.count(a)!=1:raise SystemExit("Stage441 exact preimage "+a[:140]+" count="+str(s.count(a)))
  return s.replace(a,b)
+p=S/"JournalHeapBudget.java";s=p.read_text()
+s=once(s,"    /** The exact same sampled headroom decides admission AND its diagnostic.",'''    /** Independently admitted retained optional envelope. It must not borrow
+     * a constructor-local recovery lease that closes while the live index stays.
+     * One fresh process-wide sample, no forced GC for this optional candidate. */
+    static Lease tryRetainThinEnvelope(long bytes)throws IOException{
+        if(bytes<0)throw new IOException("negative retained thin envelope");
+        synchronized(MONITOR){
+            long available=availableBeforeReservations();Lease lease=tryReserveUnsafe(bytes,available);
+            if(lease==null)throw admissionDenied(bytes,remainingUnsafe(available));return lease;
+        }
+    }
+
+    /** The exact same sampled headroom decides admission AND its diagnostic.''')
+p.write_text(s)
 p=S/"JournalShardedIndex.java";s=p.read_text()
 s=once(s,"    private long mountedBaseBytes;",'''    private long mountedBaseBytes;
     // Only receipt-bound, writable composite active tails select this fixture.
@@ -26,7 +40,7 @@ s=once(s,"    private long mountedBaseBytes;",'''    private long mountedBaseByt
             // Small limit only for explicit isolated spill contract.
             if(Boolean.getBoolean("pnxterra.fixture.thinPlacementSpillUnit"))thinLimit=16L*1024;
             if(JournalFileSystem.exists(root.resolve("placements")))throw new IOException("Thin placement directory not empty");
-            try{thinLease=JournalHeapBudget.reserve(thinLimit+THIN_HEADROOM);}
+            try{thinLease=JournalHeapBudget.tryRetainThinEnvelope(thinLimit+THIN_HEADROOM);}
             catch(IOException insufficient){System.out.println("P121_THIN_MEMORY_REFUSED "+insufficient.getMessage());return;}
             thinMemory=true;System.out.printf("P121_THIN_MEMORY_ADMITTED weight=%d%n",thinLimit);
         }finally{lock.unlock();}
