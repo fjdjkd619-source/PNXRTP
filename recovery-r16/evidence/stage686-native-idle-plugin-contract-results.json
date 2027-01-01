@@ -1,0 +1,46 @@
+{
+  "run": 53189560518,
+  "job": 164711526225,
+  "artifact": 18420604607,
+  "artifactSha256": "f1b3ecd6723fd32dbbdcbdc28017c347cfd6f9158abeee5205e82c81d2d390c7",
+  "conclusion": "success",
+  "nativeViewLink": true,
+  "manualSpawnUnchanged": true,
+  "contracts": {
+    "olderAdmission": 86400,
+    "newForeground": 16279,
+    "geometry": 2021
+  },
+  "nativeIdle": {
+    "off": {
+      "autoStarted": false,
+      "mode": "off",
+      "nativeExit": 0,
+      "nativeTravelEntries": 0,
+      "physicalCpuAffinity": [
+        0,
+        1,
+        2
+      ],
+      "scope": "no clients; not movement or cold login or speed acceptance",
+      "startupReady": true,
+      "statusSamples": 0
+    },
+    "on": {
+      "autoStarted": true,
+      "mode": "on",
+      "nativeExit": 0,
+      "nativeTravelEntries": 0,
+      "physicalCpuAffinity": [
+        0,
+        1,
+        2
+      ],
+      "scope": "no clients; not movement or cold login or speed acceptance",
+      "startupReady": true,
+      "statusSamples": 5
+    }
+  },
+  "selection": "guarded plugin built and idle contracts pass; no actual moving entry/speed or client rendering evidence; do not claim relief during saturated foreground",
+  "productionAcceptance": false
+}
