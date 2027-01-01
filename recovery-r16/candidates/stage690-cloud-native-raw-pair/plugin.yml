@@ -1,0 +1,6 @@
+name: Stage690OwnerBench
+main: org.powernukkitx.terra.cloudbench.Stage690OwnerBench
+version: 1.0.0
+api: ["3.0.0"]
+load: POSTWORLD
+description: Isolated cloud-only exact native fixed-target owner workload
