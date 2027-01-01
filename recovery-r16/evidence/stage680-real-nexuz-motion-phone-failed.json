@@ -1,0 +1,106 @@
+{
+  "scope": "Real Nexuz Stage680 isolated test only; phone screenshots private; no real stored world accessed; not accepted",
+  "test": "2027-01-01 22:25-22:29 MSK",
+  "baseline": {
+    "run": 53180361225,
+    "archiveSha256": "b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72",
+    "seed": 999,
+    "stage": "Stage680 hot-hint + leaf defer + near focus + full inline + safe spawn"
+  },
+  "hardware": {
+    "cpus": 3,
+    "quota": 300000,
+    "period": 100000,
+    "panelRamMiB": 6144,
+    "heapMiB": 2560,
+    "actualCgroupMemoryLimitBytes": 6764572672,
+    "peakSampleMiB": 2096.10546875,
+    "oomKillDelta": 0,
+    "operatorStop": true
+  },
+  "startupSeconds": 17.878,
+  "spawn": {
+    "loginToObservedSpawnMs": 90540,
+    "health": 20,
+    "inDimension": true,
+    "priorMs": 88735
+  },
+  "walk": {
+    "first32": {
+      "samples": 32,
+      "seconds": 31,
+      "netBlocks": 73.689,
+      "newSampledServerUsedLowerBound": 26,
+      "rate": 0.8387096774193549,
+      "priorCount": 10,
+      "priorRate": 0.3225806451612903,
+      "mixedSprintSamples": 7,
+      "nearReadyMin": 6,
+      "nearUsedMin": 6,
+      "minGlobalTPS": 17.16,
+      "minLevelTPS": 2.5,
+      "rolling6sWindows": 26,
+      "below1": 16,
+      "zeroSendWindows": 7,
+      "maxZeroSendPlateauMs": 10999,
+      "allSamplesMissingNearPlateauMs": 7000
+    },
+    "full": {
+      "samples": 44,
+      "seconds": 43.001,
+      "netBlocks": 101.599,
+      "lowerBound": 34,
+      "rate": 0.7906792865282203,
+      "minNear": 6,
+      "below1": 24,
+      "windows": 38,
+      "zeroSendWindows": 14,
+      "missingNearZeroSendPlateauMs": 14000,
+      "health": 20,
+      "mixedSprintSamples": 8
+    }
+  },
+  "sprintDesignatedMixedGait": {
+    "preDeathSamples": 26,
+    "seconds": 25,
+    "netBlocks": 29.219,
+    "lowerBound": 6,
+    "rate": 0.24,
+    "sprintSamples": 5,
+    "nearMin": 4,
+    "rollingWindows": 20,
+    "below1": 19,
+    "zeroSendWindows": 12,
+    "maxZeroSendPlateauMs": 17000,
+    "allSamplesMissingNearPlateauMs": 12000,
+    "minHealth": 1,
+    "minGlobalTPS": 18.56,
+    "minLevelTPS": 14.808,
+    "deathPhaseMs": 26976
+  },
+  "serverTrace": {
+    "acceptedUniqueFullInlineLevelChunks": 131,
+    "subchunksHistogram": {
+      "8": 6,
+      "9": 87,
+      "10": 38
+    },
+    "actorSendRows": 70,
+    "knownColumnActorNativeUsedAndInline": 66,
+    "unknownColumnActorRows": 4,
+    "nearFocusSampleMarkers": 4,
+    "nearDemandSamples": 0,
+    "scope": "accepted server-side sends only; unknown actor rows cannot prove unsent column. native nearDemand is explicit complete-demand, not all retained views."
+  },
+  "phoneUserReport": {
+    "message": "Медленно",
+    "screenshots": "22:27:52..22:28:28 show gray missing land and only partial vegetation, Bedrock fragment still loading warning, zombies/skeletons visibly over missing terrain and health reduced; screenshots are private not attached to repository."
+  },
+  "durability": {
+    "observedErrorFatal": 0,
+    "observedHalt": false,
+    "logScope": "3541 lines before stop",
+    "controlledNativeLeafProof": "stage681-exact-leaf-boundary-native-replay.json; not generic durability"
+  },
+  "conclusion": "Real user trial fails movement, TPS, holes, death, login target. Faster first designated walk window vs previous but bursty and route/gait differ; no production acceptance. Actual server confirmed offline before user's new no-Nexuz window. User directs cloud-only/no Nexuz next 10 hours until approximately Jan2 08:30 MSK. No measurements count as client receipt proof."
+}
