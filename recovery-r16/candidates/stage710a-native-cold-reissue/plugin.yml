@@ -1,0 +1,5 @@
+name: Stage700CloseProbe
+main: org.powernukkitx.terra.cloudbench.Stage700CloseProbe
+version: 0.1.0
+api: ["3.0.0"]
+load: POSTWORLD
