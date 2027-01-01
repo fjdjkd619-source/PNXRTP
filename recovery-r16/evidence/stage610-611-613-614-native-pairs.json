@@ -1,0 +1,2660 @@
+{
+  "scope": "Cloud isolated native protocol tests, not Nexuz; strict gates all false. Stage613 inconclusive zero native motion entry, no promotion.",
+  "jobs": {
+    "164394619871": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 80 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 80 on= 80",
+        "Artifact p121-stationary-reconnect-999-together.zip successfully finalized. Artifact ID 18380893708"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 46.587,
+            "R16FixtureB": 46.587
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.958,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.833,
+                "actualForwardBlocks": 223.717,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 62
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.958,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.833,
+                "actualForwardBlocks": 223.717,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 62
+              }
+            ]
+          },
+          "tps": 16.52,
+          "p95": 1201.88,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 18.527,
+            "R16FixtureB": 18.527
+          },
+          "memoryPeak": 2730975232,
+          "stationaryReconnect": {
+            "pass": true,
+            "bootSeconds": 20.513,
+            "nativeBootStationary": {
+              "packLoadMs": 11415.125489,
+              "serverDoneSeconds": 19.659
+            },
+            "priorAckCoords": 307,
+            "finalAckCoords": 310,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 9.516,
+                "R16FixtureB": 9.516
+              },
+              "actualNewPersistedTargets": [
+                "26,-4"
+              ],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=false visiblePrior=110 ready=23 light=23 sent=23 states={COMPLETE=23, LIGHTING=7, NEEDS_CFRD=7, NEEDS_GENERATION=28, NEEDS_LIGHTING=45}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=false visiblePrior=110 ready=52 light=52 sent=52 states={COMPLETE=52, NEEDS_GENERATION=15, NEEDS_LIGHTING=43}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=110 ready=66 light=66 sent=64 states={CFRD=1, COMPLETE=66, NEEDS_GENERATION=2, NEEDS_LIGHTING=41}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    350.642,
+                    131.62003,
+                    0
+                  ],
+                  "spawnPacketCount": 59,
+                  "preMarkerPackets": 59,
+                  "oldAckPackets": 59,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "16,0",
+                    "17,-1",
+                    "17,-2",
+                    "17,0",
+                    "17,1",
+                    "18,-1",
+                    "18,-2",
+                    "18,0",
+                    "18,1",
+                    "18,2",
+                    "18,3",
+                    "19,-1",
+                    "19,-2",
+                    "19,-3",
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "19,3",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,-4",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "21,4",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "25,-1",
+                    "25,-2",
+                    "25,0",
+                    "25,1"
+                  ],
+                  "startGameToSpawnPacketMs": 5539.443,
+                  "firstPacketToSpawnPacketMs": 3911.315,
+                  "firstToLastPreMarkerMs": 3895.786,
+                  "packetAfterMarkerTimestamp": 16,
+                  "serverLoginToJoinSecondsCoarse": 5,
+                  "loginLog": "04:39:27 [main] [INFO] R16FixtureA[/127.0.0.1:56445] logged in with entity uniqueId -9223372036854775807 at (world, 350.642, 130.0, 0.0)",
+                  "joinLog": "04:39:32 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    350.642,
+                    131.62003,
+                    3
+                  ],
+                  "spawnPacketCount": 53,
+                  "preMarkerPackets": 53,
+                  "oldAckPackets": 53,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "16,0",
+                    "17,-1",
+                    "17,0",
+                    "17,1",
+                    "18,-1",
+                    "18,-2",
+                    "18,0",
+                    "18,1",
+                    "18,2",
+                    "18,3",
+                    "19,-1",
+                    "19,-2",
+                    "19,-3",
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "19,3",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,-4",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3"
+                  ],
+                  "startGameToSpawnPacketMs": 5724.903,
+                  "firstPacketToSpawnPacketMs": 3888.648,
+                  "firstToLastPreMarkerMs": 2470.394,
+                  "packetAfterMarkerTimestamp": 21,
+                  "serverLoginToJoinSecondsCoarse": 6,
+                  "loginLog": "04:39:26 [main] [INFO] R16FixtureB[/127.0.0.1:33147] logged in with entity uniqueId -9223372036854775806 at (world, 350.642, 130.0, 3.0)",
+                  "joinLog": "04:39:32 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            },
+            "warm": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 5.516,
+                "R16FixtureB": 5.516
+              },
+              "actualNewPersistedTargets": [
+                "16,4"
+              ],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=true visiblePrior=110 ready=79 light=79 sent=79 states={COMPLETE=79, NEEDS_LIGHTING=31}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=110 ready=96 light=96 sent=96 states={COMPLETE=96, NEEDS_LIGHTING=14}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    350.642,
+                    131.62003,
+                    0
+                  ],
+                  "spawnPacketCount": 73,
+                  "preMarkerPackets": 73,
+                  "oldAckPackets": 73,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "17,-1",
+                    "17,-2",
+                    "17,0",
+                    "17,1",
+                    "17,2",
+                    "18,-1",
+                    "18,-2",
+                    "18,-3",
+                    "18,0",
+                    "18,1",
+                    "18,2",
+                    "18,3",
+                    "19,-1",
+                    "19,-2",
+                    "19,-3",
+                    "19,-4",
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "19,3",
+                    "19,4",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,-4",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "20,4",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,-4",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "21,4",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,-4",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "22,4",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,-4",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "23,4",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,-4",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,-4",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3"
+                  ],
+                  "startGameToSpawnPacketMs": 645.095,
+                  "firstPacketToSpawnPacketMs": 90.586,
+                  "firstToLastPreMarkerMs": 53.56,
+                  "packetAfterMarkerTimestamp": 25,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:39:40 [main] [INFO] R16FixtureA[/127.0.0.1:36752] logged in with entity uniqueId -9223372036854775807 at (world, 350.642, 130.0, 0.0)",
+                  "joinLog": "04:39:41 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    350.642,
+                    131.62003,
+                    3
+                  ],
+                  "spawnPacketCount": 1,
+                  "preMarkerPackets": 10,
+                  "oldAckPackets": 10,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "20,-1",
+                    "20,0",
+                    "20,1",
+                    "21,-1",
+                    "21,-2",
+                    "21,0",
+                    "21,1",
+                    "22,-1",
+                    "22,0",
+                    "22,1"
+                  ],
+                  "startGameToSpawnPacketMs": 591.239,
+                  "firstPacketToSpawnPacketMs": 5.741,
+                  "firstToLastPreMarkerMs": 5.498,
+                  "packetAfterMarkerTimestamp": 88,
+                  "serverLoginToJoinSecondsCoarse": 0,
+                  "loginLog": "04:39:41 [main] [INFO] R16FixtureB[/127.0.0.1:38088] logged in with entity uniqueId -9223372036854775806 at (world, 350.642, 130.0, 3.0)",
+                  "joinLog": "04:39:41 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 46.561,
+            "R16FixtureB": 46.561
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.208,
+                "actualForwardBlocks": 176.787,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 148
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.208,
+                "actualForwardBlocks": 176.787,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 148
+              }
+            ]
+          },
+          "tps": 17.04,
+          "p95": 1205.73,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 21.529,
+            "R16FixtureB": 21.53
+          },
+          "memoryPeak": 2686439424,
+          "stationaryReconnect": {
+            "pass": true,
+            "bootSeconds": 20.513,
+            "nativeBootStationary": {
+              "packLoadMs": 11159.034922,
+              "serverDoneSeconds": 19.568
+            },
+            "priorAckCoords": 278,
+            "finalAckCoords": 278,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 7.016,
+                "R16FixtureB": 7.016
+              },
+              "actualNewPersistedTargets": [],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=false visiblePrior=119 ready=5 light=5 sent=5 states={COMPLETE=5, NEEDS_CFRD=4, NEEDS_GENERATION=68, NEEDS_LIGHTING=42}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=119 ready=63 light=63 sent=63 states={CFRD=2, COMPLETE=63, LIGHTING=1, NEEDS_CFRD=1, NEEDS_GENERATION=6, NEEDS_LIGHTING=46}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    304.24536,
+                    131.62003,
+                    0
+                  ],
+                  "spawnPacketCount": 55,
+                  "preMarkerPackets": 55,
+                  "oldAckPackets": 55,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "15,0",
+                    "16,-1",
+                    "16,-2",
+                    "16,0",
+                    "16,1",
+                    "16,2",
+                    "16,3",
+                    "17,-1",
+                    "17,-2",
+                    "17,-3",
+                    "17,0",
+                    "17,1",
+                    "17,2",
+                    "17,3",
+                    "18,-1",
+                    "18,-2",
+                    "18,-3",
+                    "18,0",
+                    "18,1",
+                    "18,2",
+                    "18,3",
+                    "19,-1",
+                    "19,-2",
+                    "19,-3",
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "19,3",
+                    "19,4",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,-4",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "21,4",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "23,-1",
+                    "23,0",
+                    "23,1",
+                    "23,2"
+                  ],
+                  "startGameToSpawnPacketMs": 3136.024,
+                  "firstPacketToSpawnPacketMs": 1709.907,
+                  "firstToLastPreMarkerMs": 1377.181,
+                  "packetAfterMarkerTimestamp": 11,
+                  "serverLoginToJoinSecondsCoarse": 3,
+                  "loginLog": "04:35:28 [main] [INFO] R16FixtureA[/127.0.0.1:57595] logged in with entity uniqueId -9223372036854775807 at (world, 304.2454, 130.0, 0.0)",
+                  "joinLog": "04:35:31 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    304.24536,
+                    131.62003,
+                    3
+                  ],
+                  "spawnPacketCount": 58,
+                  "preMarkerPackets": 58,
+                  "oldAckPackets": 58,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "15,0",
+                    "15,1",
+                    "16,-1",
+                    "16,-2",
+                    "16,-3",
+                    "16,0",
+                    "16,1",
+                    "16,2",
+                    "16,3",
+                    "17,-1",
+                    "17,-2",
+                    "17,-3",
+                    "17,0",
+                    "17,1",
+                    "17,2",
+                    "17,3",
+                    "18,-1",
+                    "18,-2",
+                    "18,-3",
+                    "18,0",
+                    "18,1",
+                    "18,2",
+                    "18,3",
+                    "19,-1",
+                    "19,-2",
+                    "19,-3",
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "19,3",
+                    "19,4",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,-4",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "20,4",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "21,4",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "23,-1",
+                    "23,0",
+                    "23,1",
+                    "23,2"
+                  ],
+                  "startGameToSpawnPacketMs": 3367.021,
+                  "firstPacketToSpawnPacketMs": 1723.662,
+                  "firstToLastPreMarkerMs": 1675.048,
+                  "packetAfterMarkerTimestamp": 8,
+                  "serverLoginToJoinSecondsCoarse": 3,
+                  "loginLog": "04:35:28 [main] [INFO] R16FixtureB[/127.0.0.1:41895] logged in with entity uniqueId -9223372036854775806 at (world, 304.2454, 130.0, 3.0)",
+                  "joinLog": "04:35:31 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            },
+            "warm": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 5.017,
+                "R16FixtureB": 6.018
+              },
+              "actualNewPersistedTargets": [],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=true visiblePrior=119 ready=74 light=75 sent=74 states={COMPLETE=74, LIGHTING=5, NEEDS_GENERATION=2, NEEDS_LIGHTING=38}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=119 ready=83 light=83 sent=83 states={COMPLETE=83, NEEDS_LIGHTING=36}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    304.24536,
+                    131.62003,
+                    0
+                  ],
+                  "spawnPacketCount": 1,
+                  "preMarkerPackets": 6,
+                  "oldAckPackets": 6,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "18,0",
+                    "19,-1",
+                    "19,0",
+                    "19,1",
+                    "20,0",
+                    "20,1"
+                  ],
+                  "startGameToSpawnPacketMs": 547.557,
+                  "firstPacketToSpawnPacketMs": 3.742,
+                  "firstToLastPreMarkerMs": 3.649,
+                  "packetAfterMarkerTimestamp": 83,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:35:39 [main] [INFO] R16FixtureA[/127.0.0.1:45026] logged in with entity uniqueId -9223372036854775807 at (world, 304.2454, 130.0, 0.0)",
+                  "joinLog": "04:35:40 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    304.24536,
+                    131.62003,
+                    3
+                  ],
+                  "spawnPacketCount": 1,
+                  "preMarkerPackets": 10,
+                  "oldAckPackets": 10,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "17,0",
+                    "18,-1",
+                    "18,0",
+                    "18,1",
+                    "19,-1",
+                    "19,0",
+                    "19,1",
+                    "20,-1",
+                    "20,0",
+                    "20,1"
+                  ],
+                  "startGameToSpawnPacketMs": 347.094,
+                  "firstPacketToSpawnPacketMs": 3.659,
+                  "firstToLastPreMarkerMs": 2.458,
+                  "packetAfterMarkerTimestamp": 79,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:35:40 [main] [INFO] R16FixtureB[/127.0.0.1:37235] logged in with entity uniqueId -9223372036854775806 at (world, 304.2454, 130.0, 3.0)",
+                  "joinLog": "04:35:41 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            }
+          }
+        }
+      }
+    },
+    "164394620248": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81",
+        "Artifact p121-stationary-reconnect-20261228-together.zip successfully finalized. Artifact ID 18380703858"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 33.044,
+            "R16FixtureB": 33.044
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 5.208,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.25,
+                "actualForwardBlocks": 241.316,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 5,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 2
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 5.125,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.333,
+                "actualForwardBlocks": 241.316,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 5,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 2
+              }
+            ]
+          },
+          "tps": 17.9,
+          "p95": 1262.3,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 12.52,
+            "R16FixtureB": 12.52
+          },
+          "memoryPeak": 3200335872,
+          "stationaryReconnect": {
+            "pass": true,
+            "bootSeconds": 16.01,
+            "nativeBootStationary": {
+              "packLoadMs": 8680.579465,
+              "serverDoneSeconds": 15.288
+            },
+            "priorAckCoords": 357,
+            "finalAckCoords": 364,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 7.512,
+                "R16FixtureB": 7.512
+              },
+              "actualNewPersistedTargets": [],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=false visiblePrior=107 ready=8 light=8 sent=7 states={COMPLETE=8, LIGHTING=4, NEEDS_CFRD=7, NEEDS_GENERATION=54, NEEDS_LIGHTING=34}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=false visiblePrior=107 ready=54 light=54 sent=54 states={CFRD=1, COMPLETE=54, LIGHTING=2, NEEDS_CFRD=1, NEEDS_GENERATION=11, NEEDS_LIGHTING=38}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=107 ready=60 light=60 sent=60 states={COMPLETE=60, LIGHTING=1, NEEDS_CFRD=3, NEEDS_GENERATION=9, NEEDS_LIGHTING=34}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    382.63968,
+                    131.62001,
+                    0
+                  ],
+                  "spawnPacketCount": 54,
+                  "preMarkerPackets": 54,
+                  "oldAckPackets": 54,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "19,-2",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "23,4",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "24,4",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3",
+                    "26,-1",
+                    "26,-2",
+                    "26,0",
+                    "26,1",
+                    "26,2",
+                    "26,3",
+                    "27,-1",
+                    "27,0",
+                    "27,1"
+                  ],
+                  "startGameToSpawnPacketMs": 4515.444,
+                  "firstPacketToSpawnPacketMs": 2656.312,
+                  "firstToLastPreMarkerMs": 1361.607,
+                  "packetAfterMarkerTimestamp": 12,
+                  "serverLoginToJoinSecondsCoarse": 5,
+                  "loginLog": "04:34:28 [main] [INFO] R16FixtureA[/127.0.0.1:51187] logged in with entity uniqueId -9223372036854775806 at (world, 382.6397, 130.0, 0.0)",
+                  "joinLog": "04:34:33 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    382.63968,
+                    131.62001,
+                    3
+                  ],
+                  "spawnPacketCount": 54,
+                  "preMarkerPackets": 54,
+                  "oldAckPackets": 54,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "19,-2",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "23,4",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "24,4",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3",
+                    "26,-1",
+                    "26,-2",
+                    "26,0",
+                    "26,1",
+                    "26,2",
+                    "26,3",
+                    "27,-1",
+                    "27,0",
+                    "27,1"
+                  ],
+                  "startGameToSpawnPacketMs": 4578.288,
+                  "firstPacketToSpawnPacketMs": 2684.672,
+                  "firstToLastPreMarkerMs": 1359.405,
+                  "packetAfterMarkerTimestamp": 10,
+                  "serverLoginToJoinSecondsCoarse": 5,
+                  "loginLog": "04:34:28 [main] [INFO] R16FixtureB[/127.0.0.1:55722] logged in with entity uniqueId -9223372036854775807 at (world, 382.6397, 130.0, 3.0)",
+                  "joinLog": "04:34:33 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            },
+            "warm": {
+              "launchToSpawnSeconds": {
+                "R16FixtureB": 4.012,
+                "R16FixtureA": 4.513
+              },
+              "actualNewPersistedTargets": [
+                "20,5",
+                "21,5",
+                "22,-5",
+                "23,-5",
+                "24,-5",
+                "25,-5",
+                "26,-5"
+              ],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=107 ready=76 light=76 sent=76 states={COMPLETE=76, NEEDS_CFRD=2, NEEDS_GENERATION=8, NEEDS_LIGHTING=21}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=true visiblePrior=107 ready=93 light=93 sent=93 states={COMPLETE=93, NEEDS_LIGHTING=14}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    382.63968,
+                    131.62001,
+                    0
+                  ],
+                  "spawnPacketCount": 72,
+                  "preMarkerPackets": 72,
+                  "oldAckPackets": 72,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "19,-1",
+                    "19,-2",
+                    "19,0",
+                    "19,1",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,-4",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "21,4",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,-4",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "22,4",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,-4",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "23,4",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,-4",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "24,4",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,-4",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3",
+                    "25,4",
+                    "26,-1",
+                    "26,-2",
+                    "26,-3",
+                    "26,-4",
+                    "26,0",
+                    "26,1",
+                    "26,2",
+                    "26,3",
+                    "26,4",
+                    "27,-1",
+                    "27,-2",
+                    "27,0",
+                    "27,1",
+                    "27,2",
+                    "27,3",
+                    "27,4"
+                  ],
+                  "startGameToSpawnPacketMs": 326.53,
+                  "firstPacketToSpawnPacketMs": 18.668,
+                  "firstToLastPreMarkerMs": 12.808,
+                  "packetAfterMarkerTimestamp": 27,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:34:40 [main] [INFO] R16FixtureA[/127.0.0.1:42789] logged in with entity uniqueId -9223372036854775806 at (world, 382.6397, 130.0, 0.0)",
+                  "joinLog": "04:34:41 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    382.63968,
+                    131.62001,
+                    3
+                  ],
+                  "spawnPacketCount": 1,
+                  "preMarkerPackets": 1,
+                  "oldAckPackets": 1,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "23,0"
+                  ],
+                  "startGameToSpawnPacketMs": 331.136,
+                  "firstPacketToSpawnPacketMs": 17.034,
+                  "firstToLastPreMarkerMs": 0,
+                  "packetAfterMarkerTimestamp": 98,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:34:40 [main] [INFO] R16FixtureB[/127.0.0.1:36921] logged in with entity uniqueId -9223372036854775807 at (world, 382.6397, 130.0, 3.0)",
+                  "joinLog": "04:34:41 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 33.538,
+            "R16FixtureB": 33.538
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.833,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.458,
+                "actualForwardBlocks": 239.449,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 14
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.833,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.458,
+                "actualForwardBlocks": 239.449,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 14
+              }
+            ]
+          },
+          "tps": 17.58,
+          "p95": 1102.25,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 14.017,
+            "R16FixtureB": 14.017
+          },
+          "memoryPeak": 2799779840,
+          "stationaryReconnect": {
+            "pass": true,
+            "bootSeconds": 16.01,
+            "nativeBootStationary": {
+              "packLoadMs": 8582.90738,
+              "serverDoneSeconds": 15.319
+            },
+            "priorAckCoords": 354,
+            "finalAckCoords": 361,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 6.016,
+                "R16FixtureB": 6.016
+              },
+              "actualNewPersistedTargets": [],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=false visiblePrior=115 ready=51 light=51 sent=51 states={CFRD=3, COMPLETE=51, LIGHTING=4, NEEDS_CFRD=2, NEEDS_GENERATION=15, NEEDS_LIGHTING=40}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=115 ready=62 light=62 sent=62 states={COMPLETE=62, NEEDS_CFRD=4, NEEDS_GENERATION=9, NEEDS_LIGHTING=40}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    376.24014,
+                    131.62001,
+                    0
+                  ],
+                  "spawnPacketCount": 53,
+                  "preMarkerPackets": 53,
+                  "oldAckPackets": 53,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,-4",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "24,4",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,-4",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3",
+                    "26,-1",
+                    "26,-2",
+                    "26,-3",
+                    "26,0",
+                    "26,1",
+                    "26,2",
+                    "26,3",
+                    "27,-1",
+                    "27,0",
+                    "27,1"
+                  ],
+                  "startGameToSpawnPacketMs": 2700.566,
+                  "firstPacketToSpawnPacketMs": 1259.672,
+                  "firstToLastPreMarkerMs": 1153.822,
+                  "packetAfterMarkerTimestamp": 11,
+                  "serverLoginToJoinSecondsCoarse": 3,
+                  "loginLog": "04:37:56 [main] [INFO] R16FixtureA[/127.0.0.1:51580] logged in with entity uniqueId -9223372036854775806 at (world, 376.2401, 130.0, 0.0)",
+                  "joinLog": "04:37:59 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    376.24014,
+                    131.62001,
+                    3
+                  ],
+                  "spawnPacketCount": 58,
+                  "preMarkerPackets": 58,
+                  "oldAckPackets": 58,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "19,0",
+                    "19,1",
+                    "19,2",
+                    "20,-1",
+                    "20,-2",
+                    "20,-3",
+                    "20,0",
+                    "20,1",
+                    "20,2",
+                    "20,3",
+                    "21,-1",
+                    "21,-2",
+                    "21,-3",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "21,3",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,-4",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "24,4",
+                    "25,-1",
+                    "25,-2",
+                    "25,-3",
+                    "25,-4",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "25,3",
+                    "26,-1",
+                    "26,-2",
+                    "26,-3",
+                    "26,0",
+                    "26,1",
+                    "26,2",
+                    "26,3",
+                    "27,-1",
+                    "27,0",
+                    "27,1"
+                  ],
+                  "startGameToSpawnPacketMs": 2644.974,
+                  "firstPacketToSpawnPacketMs": 1262.814,
+                  "firstToLastPreMarkerMs": 1216.772,
+                  "packetAfterMarkerTimestamp": 6,
+                  "serverLoginToJoinSecondsCoarse": 3,
+                  "loginLog": "04:37:56 [main] [INFO] R16FixtureB[/127.0.0.1:46088] logged in with entity uniqueId -9223372036854775807 at (world, 376.2401, 130.0, 3.0)",
+                  "joinLog": "04:37:59 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            },
+            "warm": {
+              "launchToSpawnSeconds": {
+                "R16FixtureA": 4.51,
+                "R16FixtureB": 4.51
+              },
+              "actualNewPersistedTargets": [
+                "18,-4",
+                "19,5",
+                "20,5",
+                "28,-3",
+                "28,-5",
+                "28,3",
+                "29,-3"
+              ],
+              "priorAckReadiness": [
+                "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=true visiblePrior=115 ready=82 light=82 sent=80 states={COMPLETE=82, GENERATING=3, NEEDS_CFRD=1, NEEDS_GENERATION=1, NEEDS_LIGHTING=28}",
+                "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=115 ready=104 light=104 sent=104 states={COMPLETE=104, NEEDS_LIGHTING=11}"
+              ],
+              "players": {
+                "R16FixtureA": {
+                  "position": [
+                    376.24014,
+                    131.62001,
+                    0
+                  ],
+                  "spawnPacketCount": 34,
+                  "preMarkerPackets": 34,
+                  "oldAckPackets": 34,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "20,0",
+                    "21,-1",
+                    "21,-2",
+                    "21,0",
+                    "21,1",
+                    "21,2",
+                    "22,-1",
+                    "22,-2",
+                    "22,-3",
+                    "22,0",
+                    "22,1",
+                    "22,2",
+                    "22,3",
+                    "23,-1",
+                    "23,-2",
+                    "23,-3",
+                    "23,0",
+                    "23,1",
+                    "23,2",
+                    "23,3",
+                    "24,-1",
+                    "24,-2",
+                    "24,-3",
+                    "24,0",
+                    "24,1",
+                    "24,2",
+                    "24,3",
+                    "25,-1",
+                    "25,-2",
+                    "25,0",
+                    "25,1",
+                    "25,2",
+                    "26,-1",
+                    "26,0"
+                  ],
+                  "startGameToSpawnPacketMs": 453.921,
+                  "firstPacketToSpawnPacketMs": 37.356,
+                  "firstToLastPreMarkerMs": 11.33,
+                  "packetAfterMarkerTimestamp": 77,
+                  "serverLoginToJoinSecondsCoarse": 1,
+                  "loginLog": "04:38:06 [main] [INFO] R16FixtureA[/127.0.0.1:45041] logged in with entity uniqueId -9223372036854775806 at (world, 376.2401, 130.0, 0.0)",
+                  "joinLog": "04:38:07 [main] [INFO] R16FixtureA joined the game"
+                },
+                "R16FixtureB": {
+                  "position": [
+                    376.24014,
+                    131.62001,
+                    3
+                  ],
+                  "spawnPacketCount": 1,
+                  "preMarkerPackets": 9,
+                  "oldAckPackets": 9,
+                  "newAckPackets": 0,
+                  "unknownPackets": 0,
+                  "repeatAckCoords": [],
+                  "allOld": true,
+                  "packetCoords": [
+                    "22,-1",
+                    "22,0",
+                    "22,1",
+                    "23,-1",
+                    "23,0",
+                    "23,1",
+                    "24,-1",
+                    "24,0",
+                    "24,1"
+                  ],
+                  "startGameToSpawnPacketMs": 454.254,
+                  "firstPacketToSpawnPacketMs": 1.742,
+                  "firstToLastPreMarkerMs": 1.614,
+                  "packetAfterMarkerTimestamp": 103,
+                  "serverLoginToJoinSecondsCoarse": 0,
+                  "loginLog": "04:38:07 [main] [INFO] R16FixtureB[/127.0.0.1:44305] logged in with entity uniqueId -9223372036854775807 at (world, 376.2401, 130.0, 3.0)",
+                  "joinLog": "04:38:07 [main] [INFO] R16FixtureB joined the game"
+                }
+              },
+              "allPriorDurable": true,
+              "classification": "saved-region"
+            }
+          }
+        }
+      }
+    },
+    "164393789787": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 78 off= 79 on= 79",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 78 off= 79 on= 79",
+        "Artifact p121-stable-recent-pair-999-together.zip successfully finalized. Artifact ID 18381506372"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 60.615,
+            "R16FixtureB": 60.615
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.167,
+                "actualForwardBlocks": 117.859,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.583,
+                "actualForwardBlocks": 136.523,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 203
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.167,
+                "actualForwardBlocks": 118.126,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.583,
+                "actualForwardBlocks": 136.523,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 203
+              }
+            ]
+          },
+          "tps": 17.02,
+          "p95": 1402.49,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 37.069,
+            "R16FixtureB": 37.069
+          },
+          "memoryPeak": 2323107840,
+          "stableRecent": {
+            "fresh": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "sampledQueries": 72504,
+              "sampledSame": 65536,
+              "sampledBypass": 0,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": false,
+                  "queries": 277,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 2,
+                  "enabled": false,
+                  "queries": 297,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": false,
+                  "queries": 297,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 4,
+                  "enabled": false,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 5,
+                  "enabled": false,
+                  "queries": 281,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 6,
+                  "enabled": false,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 7,
+                  "enabled": false,
+                  "queries": 294,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 8,
+                  "enabled": false,
+                  "queries": 298,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                }
+              ]
+            },
+            "cold": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "sampledQueries": 10406,
+              "sampledSame": 9472,
+              "sampledBypass": 0,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": false,
+                  "queries": 287,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 2,
+                  "enabled": false,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": false,
+                  "queries": 288,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 4,
+                  "enabled": false,
+                  "queries": 274,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 5,
+                  "enabled": false,
+                  "queries": 281,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 6,
+                  "enabled": false,
+                  "queries": 274,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 7,
+                  "enabled": false,
+                  "queries": 285,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 8,
+                  "enabled": false,
+                  "queries": 282,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                }
+              ]
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 57.773,
+            "R16FixtureB": 57.773
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.042,
+                "actualForwardBlocks": 149.589,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 11,
+                "window6sZero": 0,
+                "corrections": 194
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 8,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.042,
+                "actualForwardBlocks": 149.323,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 11,
+                "window6sZero": 0,
+                "corrections": 194
+              }
+            ]
+          },
+          "tps": 17.1,
+          "p95": 1118.07,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 37.052,
+            "R16FixtureB": 37.053
+          },
+          "memoryPeak": 2574860288,
+          "stableRecent": {
+            "fresh": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "sampledQueries": 72364,
+              "sampledSame": 65536,
+              "sampledBypass": 49152,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": true,
+                  "queries": 277,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 2,
+                  "enabled": true,
+                  "queries": 281,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 3,
+                  "enabled": true,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 4,
+                  "enabled": true,
+                  "queries": 297,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 5,
+                  "enabled": true,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 6,
+                  "enabled": true,
+                  "queries": 297,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 7,
+                  "enabled": true,
+                  "queries": 294,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 8,
+                  "enabled": true,
+                  "queries": 298,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ]
+            },
+            "cold": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "sampledQueries": 9213,
+              "sampledSame": 8448,
+              "sampledBypass": 6336,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": true,
+                  "queries": 287,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 2,
+                  "enabled": true,
+                  "queries": 274,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": true,
+                  "queries": 286,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 4,
+                  "enabled": true,
+                  "queries": 284,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 5,
+                  "enabled": true,
+                  "queries": 273,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 6,
+                  "enabled": true,
+                  "queries": 287,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 7,
+                  "enabled": true,
+                  "queries": 278,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 8,
+                  "enabled": true,
+                  "queries": 271,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "164393885910": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 79 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 79 on= 80",
+        "Artifact p121-critical-terrain-minimal-999-together.zip successfully finalized. Artifact ID 18382210265"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 58.577,
+            "R16FixtureB": 58.577
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.167,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.333,
+                "actualForwardBlocks": 138.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 200
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.167,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.333,
+                "actualForwardBlocks": 138.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 200
+              }
+            ]
+          },
+          "tps": 17.21,
+          "p95": 1335.35,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 27.542,
+            "R16FixtureB": 27.542
+          },
+          "memoryPeak": 2496397312,
+          "criticalTerrain": {
+            "fresh": {
+              "actualSubmits": 4,
+              "preferred": 3,
+              "oldest": 1,
+              "sampleAgeUsMax": 342,
+              "examples": [
+                [
+                  "1",
+                  "false",
+                  "-8",
+                  "7",
+                  "-7",
+                  "6",
+                  "-3",
+                  "2",
+                  "preferred",
+                  "1",
+                  "32",
+                  "342"
+                ],
+                [
+                  "2",
+                  "false",
+                  "-8",
+                  "-8",
+                  "-7",
+                  "-7",
+                  "-3",
+                  "-3",
+                  "preferred",
+                  "3",
+                  "32",
+                  "125"
+                ],
+                [
+                  "3",
+                  "false",
+                  "5",
+                  "-10",
+                  "4",
+                  "-9",
+                  "0",
+                  "-5",
+                  "preferred",
+                  "5",
+                  "29",
+                  "110"
+                ],
+                [
+                  "4",
+                  "false",
+                  "22",
+                  "-7",
+                  "21",
+                  "-6",
+                  "18",
+                  "-2",
+                  "oldest",
+                  "5",
+                  "23",
+                  "111"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "sampleAgeUsMax": 0,
+              "examples": []
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 63.582,
+            "R16FixtureB": 63.582
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.75,
+                "actualForwardBlocks": 148.256,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 204
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.75,
+                "actualForwardBlocks": 148.256,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 204
+              }
+            ]
+          },
+          "tps": 16.84,
+          "p95": 1172.15,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 24.039,
+            "R16FixtureB": 24.039
+          },
+          "memoryPeak": 2398527488,
+          "criticalTerrain": {
+            "fresh": {
+              "actualSubmits": 2,
+              "preferred": 1,
+              "oldest": 1,
+              "sampleAgeUsMax": 188,
+              "examples": [
+                [
+                  "1",
+                  "true",
+                  "8",
+                  "-9",
+                  "7",
+                  "-9",
+                  "3",
+                  "-5",
+                  "oldest",
+                  "2",
+                  "3",
+                  "188"
+                ],
+                [
+                  "2",
+                  "true",
+                  "19",
+                  "-5",
+                  "18",
+                  "-4",
+                  "14",
+                  "0",
+                  "preferred",
+                  "1",
+                  "3",
+                  "171"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "sampleAgeUsMax": 0,
+              "examples": []
+            }
+          }
+        }
+      }
+    },
+    "164396287462": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81",
+        "P121_STAGE613_SEPARATE_GATES {\"unassistedStrictNative\": false, \"assistedStrictNative\": false, \"assistedNativeEntryWitness\": false, \"assistanceEvidence\": \"INCONCLUSIVE_ZERO_NATIVE_MOTION_ENTRY\"}",
+        "Artifact p121-stage613-pregen-999-together.zip successfully finalized. Artifact ID 18381717717"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 34.545,
+            "R16FixtureB": 34.545
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.208,
+                "actualForwardBlocks": 251.982,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 2
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.208,
+                "actualForwardBlocks": 251.982,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 2
+              }
+            ]
+          },
+          "tps": 17.34,
+          "p95": 1067.94,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 10.519,
+            "R16FixtureB": 10.519
+          },
+          "memoryPeak": 2897702912,
+          "stage613Plugin": {
+            "assistRequested": false,
+            "firstLoginUnassisted": true,
+            "coldProducerIdle": true,
+            "freshEntries": [],
+            "motionEntries": [],
+            "deferred": 0,
+            "statusSamples": 0,
+            "maxPluginNativeOutstanding": 0,
+            "positiveAssistanceEntryWitness": false,
+            "malformedEntryMarkers": 0,
+            "inactiveProducerEntryViolation": false
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 35.044,
+            "R16FixtureB": 35.044
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.667,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.75,
+                "actualForwardBlocks": 223.717,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 54
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.667,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.75,
+                "actualForwardBlocks": 223.984,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 55
+              }
+            ]
+          },
+          "tps": 17.65,
+          "p95": 1042.08,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 23.534,
+            "R16FixtureB": 23.534
+          },
+          "memoryPeak": 2842038272,
+          "stage613Plugin": {
+            "assistRequested": true,
+            "firstLoginUnassisted": true,
+            "coldProducerIdle": true,
+            "freshEntries": [],
+            "motionEntries": [],
+            "deferred": 0,
+            "statusSamples": 14,
+            "maxPluginNativeOutstanding": 0,
+            "positiveAssistanceEntryWitness": false,
+            "malformedEntryMarkers": 0,
+            "inactiveProducerEntryViolation": false
+          }
+        }
+      }
+    },
+    "164396287765": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 79 on= 79",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 79 on= 79",
+        "P121_STAGE613_SEPARATE_GATES {\"unassistedStrictNative\": false, \"assistedStrictNative\": false, \"assistedNativeEntryWitness\": false, \"assistanceEvidence\": \"INCONCLUSIVE_ZERO_NATIVE_MOTION_ENTRY\"}",
+        "Artifact p121-stage613-pregen-20261228-together.zip successfully finalized. Artifact ID 18380778918"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 48.761,
+            "R16FixtureB": 48.761
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.875,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.083,
+                "actualForwardBlocks": 145.056,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 200
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.875,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.083,
+                "actualForwardBlocks": 145.056,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 200
+              }
+            ]
+          },
+          "tps": 16.66,
+          "p95": 1188.55,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 24.54,
+            "R16FixtureB": 24.541
+          },
+          "memoryPeak": 2796916736,
+          "stage613Plugin": {
+            "assistRequested": false,
+            "firstLoginUnassisted": true,
+            "coldProducerIdle": true,
+            "freshEntries": [],
+            "motionEntries": [],
+            "deferred": 0,
+            "statusSamples": 0,
+            "maxPluginNativeOutstanding": 0,
+            "positiveAssistanceEntryWitness": false,
+            "malformedEntryMarkers": 0,
+            "inactiveProducerEntryViolation": false
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 54.064,
+            "R16FixtureB": 54.064
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.667,
+                "actualForwardBlocks": 120.259,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 146.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 209
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.667,
+                "actualForwardBlocks": 120.259,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 146.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 209
+              }
+            ]
+          },
+          "tps": 16.4,
+          "p95": 1157.89,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 21.062,
+            "R16FixtureB": 21.062
+          },
+          "memoryPeak": 2594971648,
+          "stage613Plugin": {
+            "assistRequested": true,
+            "firstLoginUnassisted": true,
+            "coldProducerIdle": true,
+            "freshEntries": [],
+            "motionEntries": [],
+            "deferred": 0,
+            "statusSamples": 14,
+            "maxPluginNativeOutstanding": 0,
+            "positiveAssistanceEntryWitness": false,
+            "malformedEntryMarkers": 0,
+            "inactiveProducerEntryViolation": false
+          }
+        }
+      }
+    }
+  }
+}
