@@ -1,0 +1,9 @@
+# Stage709 local observer-only atomic serialization, exact Stage703 native solo pair
+
+Stage705 produced three exact interleavings: level cadence, tick sample and RLE capture printf fragments were interrupted by a separate JUL barrier log. Preserve the existing strict parser; do not reconstruct records in CI.
+
+Use exact pinned Stage703 package, same actor cleanup and close owner ON both, full inline ON both, shadow OFF both. Compare RLE+header OFF versus ON, solo seeds 999 and 20261228, counterbalanced. No generator, scheduling, actor, raw persistence, route, thresholds, or sampling behavior changes. Only one local test adapter class (`RleDetachedCache.class` exact Stage703 preimage SHA5181dd5c...) and the generated read-only probe's two diagnostic methods are changed. Original Stage703 package remains untouched. Observer jar is local fixture only and not uploaded.
+
+ASM transformation replaces only each exact marker format constant's trailing %n and printf+discard with String.format(Locale,format,args) then a single PrintStream.println(String). All value evaluation, counter mutation, class fields, other calls, bytecode, nested classes and debug metadata remain unchanged. The proof verifies three exact changed method signatures, canonical full class equivalence with methods omitted, and exact inverse restoration of **full** canonical class including target instructions. A separate synthetic trace formatting witness proves old one printf and patched one println produce exact same marker line (not native terrain evidence). Stage705 probe generator source is exact pinned. No source parser relaxation or gate waiver. Native solo rerun retains raw/ACK, natural close witness, hardware, route, and strict motion gate; red movement remains red.
+
+This is an isolated fixture-observer test, not a production or speed candidate, no Nexuz, no deployment.
