@@ -1,0 +1,596 @@
+{
+  "scope": "Cloud loopback synthetic clients only; native gameplay evidence, not Nexuz/mobile/release.",
+  "run": 53205190714,
+  "runHead": "793604a64aff7afccd407be0bf27435b39cfa60a",
+  "jobs": [
+    164761138840,
+    164761139020
+  ],
+  "conclusion": "RED both jobs; no waiver. YAML fixture correction proven. OFF cold spawn occurs but native survival health falls to zero before actual motion can be armed; actual client failure is retained, no safe fixture-only correction or release acceptance.",
+  "rawAck": {
+    "999": {
+      "off": [
+        225,
+        225,
+        80,
+        305
+      ],
+      "on": [
+        225,
+        225,
+        179,
+        404
+      ]
+    },
+    "20261228": {
+      "off": [
+        127,
+        127,
+        202,
+        329
+      ],
+      "on": [
+        146,
+        146,
+        77,
+        223
+      ]
+    },
+    "schema": [
+      "freshRaw",
+      "freshAck",
+      "coldRaw",
+      "coldAck"
+    ],
+    "allArms": {
+      "priorAckMissing": 0,
+      "coldRawCommon": 0,
+      "unwitnessedAck": 0
+    },
+    "note": "Raw observations are actual writes; zero common cold raw coordinates does not prove cold prior physical cell persistence."
+  },
+  "actualArchiveDetails": "ZIP 2136731 4196074cf148110420e1c305a07976afd60bd78738e837d1f402359a1d38093e\noff {\"freshRaw\": 127, \"freshAck\": 127, \"coldRaw\": 202, \"coldAck\": 329, \"ackMissing\": 0, \"rawCommon\": 0, \"rawMismatch\": 0, \"unwitnessedAck\": 0, \"spawn\": {\"R16FixtureB\": 56.589, \"R16FixtureA\": 69.11}, \"state\": \"CLIENT_FAILED\", \"client\": {\"R16FixtureA\": -9, \"R16FixtureB\": 1}}\nR16FixtureA 189 \nLOCAL_RECEIVED_COORD 2 -9 bytes=36590 atNanos=581002358284\nLOCAL_RECEIVED_COORD 1 -9 bytes=39258 atNanos=581369286017\nLOCAL_RECEIVED_COORD 3 -10 bytes=30755 atNanos=583308239622\nLOCAL_RECEIVED_COORD 3 -11 bytes=30005 atNanos=583468059187\nLOCAL_RECEIVED_COORD 1 -10 bytes=31080 atNanos=583552491335\nLOCAL_RECEIVED_COORD 2 -11 bytes=32957 atNanos=583742398628\nLOCAL_RECEIVED_COORD 2 -10 bytes=31594 atNanos=583835920618\nR16FixtureB 192 \nLOCAL_RECEIVED_COORD 8 10 bytes=27973 atNanos=561260226024\nLOCAL_RECEIVED_COORD 10 10 bytes=26068 atNanos=561343920666\nLOCAL_RECEIVED_COORD 9 10 bytes=26949 atNanos=561574671122\nLOCAL_RECEIVED_COORD 6 10 bytes=28004 atNanos=561821199830\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 165\nException in thread \"main\" java.lang.IllegalStateException: motion fixture not armed\n\tat NativeTerraOfflineSpawnProbe.main(NativeTerraOfflineSpawnProbe.java:223)\ndriver 0 mem low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;\non {\"freshRaw\": 146, \"freshAck\": 146, \"coldRaw\": 77, \"coldAck\": 223, \"ackMissing\": 0, \"rawCommon\": 0, \"rawMismatch\": 0, \"unwitnessedAck\": 0, \"spawn\": {\"R16FixtureA\": 66.609, \"R16FixtureB\": 67.11}, \"state\": \"CLIENT_MOTION_COMPLETE\", \"client\": {\"R16FixtureA\": 0, \"R16FixtureB\": 0}}\nR16FixtureA 209 \nLOCAL_RECEIVED_COORD 8 0 bytes=23070 atNanos=1325971228613\nLOCAL_RECEIVED_COORD 15 -2 bytes=23090 atNanos=1326391659064\nLOCAL_RECEIVED_COORD 15 -1 bytes=22011 atNanos=1326636929917\nLOCAL_RECEIVED_COORD 16 -2 bytes=23060 atNanos=1326929555661\nLOCAL_MOTION_INPUT_COMPLETE ticks=1280\nLOCAL_CLIENT_DECODE_GATE_PASS\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 121\nR16FixtureB 197 \nLOCAL_RECEIVED_COORD 8 0 bytes=23070 atNanos=1325972230590\nLOCAL_RECEIVED_COORD 15 -2 bytes=23090 atNanos=1326391990016\nLOCAL_RECEIVED_COORD 15 -1 bytes=22011 atNanos=1326636628526\nLOCAL_RECEIVED_COORD 16 -2 bytes=23060 atNanos=1326928982477\nLOCAL_MOTION_INPUT_COMPLETE ticks=1280\nLOCAL_CLIENT_DECODE_GATE_PASS\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 115\ndriver 0 mem low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;\nZIP 2265954 728dfe959c2423d711f668e977f0cae7c6960178f68a710b5603576c0b6d90c3\noff {\"freshRaw\": 225, \"freshAck\": 225, \"coldRaw\": 80, \"coldAck\": 305, \"ackMissing\": 0, \"rawCommon\": 0, \"rawMismatch\": 0, \"unwitnessedAck\": 0, \"spawn\": {\"R16FixtureA\": 31.043, \"R16FixtureB\": 31.044}, \"state\": \"CLIENT_FAILED\", \"client\": {\"R16FixtureA\": 1, \"R16FixtureB\": 1}}\nR16FixtureA 192 \nLOCAL_RECEIVED_COORD 7 8 bytes=28087 atNanos=619811480551\nLOCAL_RECEIVED_COORD 19 -1 bytes=23090 atNanos=621265867611\nLOCAL_RECEIVED_COORD 19 0 bytes=22872 atNanos=621477019085\nLOCAL_RECEIVED_COORD 19 -2 bytes=23070 atNanos=622248641615\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 165\nException in thread \"main\" java.lang.IllegalStateException: motion fixture not armed\n\tat NativeTerraOfflineSpawnProbe.main(NativeTerraOfflineSpawnProbe.java:223)\nR16FixtureB 192 \nLOCAL_RECEIVED_COORD 7 8 bytes=28087 atNanos=619811991573\nLOCAL_RECEIVED_COORD 19 -1 bytes=23090 atNanos=621266222064\nLOCAL_RECEIVED_COORD 19 0 bytes=22872 atNanos=621479559555\nLOCAL_RECEIVED_COORD 19 -2 bytes=23070 atNanos=622249468865\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 165\nException in thread \"main\" java.lang.IllegalStateException: motion fixture not armed\n\tat NativeTerraOfflineSpawnProbe.main(NativeTerraOfflineSpawnProbe.java:223)\ndriver 0 mem low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;\non {\"freshRaw\": 225, \"freshAck\": 225, \"coldRaw\": 179, \"coldAck\": 404, \"ackMissing\": 0, \"rawCommon\": 0, \"rawMismatch\": 0, \"unwitnessedAck\": 0, \"spawn\": {\"R16FixtureA\": 21.529, \"R16FixtureB\": 21.529}, \"state\": \"CLIENT_MOTION_COMPLETE\", \"client\": {\"R16FixtureA\": 0, \"R16FixtureB\": 0}}\nR16FixtureA 281 \nLOCAL_RECEIVED_COORD 20 0 bytes=23045 atNanos=370274113579\nLOCAL_RECEIVED_COORD 11 12 bytes=29075 atNanos=371134421800\nLOCAL_RECEIVED_COORD 9 11 bytes=30536 atNanos=371658169393\nLOCAL_RECEIVED_COORD 21 1 bytes=22532 atNanos=375517305827\nLOCAL_MOTION_INPUT_COMPLETE ticks=1280\nLOCAL_CLIENT_DECODE_GATE_PASS\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 205\nR16FixtureB 287 \nLOCAL_RECEIVED_COORD 21 -1 bytes=23523 atNanos=375155601846\nLOCAL_RECEIVED_COORD 21 -2 bytes=23586 atNanos=375269022692\nLOCAL_RECEIVED_COORD 21 -3 bytes=21024 atNanos=375506281867\nLOCAL_RECEIVED_COORD 21 1 bytes=22532 atNanos=375514488688\nLOCAL_MOTION_INPUT_COMPLETE ticks=1280\nLOCAL_CLIENT_DECODE_GATE_PASS\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 198\ndriver 0 mem low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;\n",
+  "runs": [
+    {
+      "seed": 20261228,
+      "artifact": 18427244639,
+      "sha256": "4196074cf148110420e1c305a07976afd60bd78738e837d1f402359a1d38093e",
+      "freshExact": {
+        "raw": 107,
+        "ack": 107,
+        "diff": [],
+        "ackDiff": []
+      },
+      "bypass": 114688,
+      "shadow": 65,
+      "movingRows": 34,
+      "issues": [
+        "off: exact cold reconnect / prior ACK preservation red"
+      ],
+      "motionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red"
+      ],
+      "typedConfigAndRestoreWitness": {
+        "off": {
+          "fresh": {
+            "phase": "fresh",
+            "ip": "127.0.0.1",
+            "port": "34823",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "34823",
+            "udp": "58482",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "cold": {
+            "phase": "cold",
+            "ip": "127.0.0.1",
+            "port": "34823",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "34823",
+            "udp": "58482",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "restore": {
+            "freshStoppedStateSha256": "e9cde183377b38daa12c7659a51ec76fd4a04d3179833484408f49d88df27961",
+            "actualBeforeRestoreSha256": "e9cde183377b38daa12c7659a51ec76fd4a04d3179833484408f49d88df27961",
+            "actualAfterRestoreSha256": "e9cde183377b38daa12c7659a51ec76fd4a04d3179833484408f49d88df27961",
+            "beforePnxSha256": "bacf6d225302c8245a525f2f4ba03f75ee4d4751226e7c2c51369c457664752a",
+            "restoredPnxSha256": "872f6e185137c97c4b712aa87960659d6e736af01a88a21ebfaf8fd2fba4555e",
+            "freshPrebootPnxSha256": "872f6e185137c97c4b712aa87960659d6e736af01a88a21ebfaf8fd2fba4555e",
+            "entries": 9589,
+            "onlyRootPnxRestored": true
+          }
+        },
+        "on": {
+          "fresh": {
+            "phase": "fresh",
+            "ip": "127.0.0.1",
+            "port": "32971",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "32971",
+            "udp": "52716",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "cold": {
+            "phase": "cold",
+            "ip": "127.0.0.1",
+            "port": "32971",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "32971",
+            "udp": "52716",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "restore": {
+            "freshStoppedStateSha256": "17315632e09420129e9036b11435da2b263b7da21c57c762acb7c44a9a5b97dc",
+            "actualBeforeRestoreSha256": "17315632e09420129e9036b11435da2b263b7da21c57c762acb7c44a9a5b97dc",
+            "actualAfterRestoreSha256": "17315632e09420129e9036b11435da2b263b7da21c57c762acb7c44a9a5b97dc",
+            "beforePnxSha256": "12e1290eb2bc121c6fb0713420a80e49bfc0523bf6a300231f0ad1a05632221f",
+            "restoredPnxSha256": "9e0ccb3726a7cb5c7628fd72c0fe4c78d09bd61ec77f428b3452ee6102897b3a",
+            "freshPrebootPnxSha256": "9e0ccb3726a7cb5c7628fd72c0fe4c78d09bd61ec77f428b3452ee6102897b3a",
+            "entries": 9597,
+            "onlyRootPnxRestored": true
+          }
+        }
+      },
+      "hardware": {
+        "off": {
+          "cgroupPeakBytes": 2146312192,
+          "cpuUsec": 473688759,
+          "throttledUsec": 22528,
+          "resourceSamples": {
+            "cgroupSampleCount": 479,
+            "cgroupSampledSeconds": 240.52,
+            "cpuUsec": 473688759,
+            "throttledUsec": 22528,
+            "averageCpuCores": 1.9694360510560451,
+            "peakResidentSampleBytes": 2042245120,
+            "tickSamples": 213,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 15.79,
+            "minLevelTPS": 1.429,
+            "peakHeapUsedBytes": 1439543904,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1418.11
+          },
+          "startupSeconds": 24.526,
+          "spawnSeconds": {
+            "R16FixtureA": 136.868,
+            "R16FixtureB": 136.868
+          }
+        },
+        "on": {
+          "cgroupPeakBytes": 2157387776,
+          "cpuUsec": 439903397,
+          "throttledUsec": 12905,
+          "resourceSamples": {
+            "cgroupSampleCount": 451,
+            "cgroupSampledSeconds": 228.562,
+            "cpuUsec": 439903397,
+            "throttledUsec": 12905,
+            "averageCpuCores": 1.924656753966101,
+            "peakResidentSampleBytes": 2135629824,
+            "tickSamples": 201,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16.08,
+            "minLevelTPS": 1.537,
+            "peakHeapUsedBytes": 1450432248,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1608.67
+          },
+          "startupSeconds": 23.527,
+          "spawnSeconds": {
+            "R16FixtureA": 123.815,
+            "R16FixtureB": 123.815
+          }
+        }
+      },
+      "pairedState": {
+        "off-fresh": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 136.868,
+            "R16FixtureB": 136.868
+          },
+          "walFrames": 109539,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "off-cold": {
+          "state": "CLIENT_FAILED",
+          "armed": false,
+          "clientExit": {
+            "R16FixtureA": -9,
+            "R16FixtureB": 1
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureB": 56.589,
+            "R16FixtureA": 69.11
+          },
+          "walFrames": 196626,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "on-fresh": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 123.815,
+            "R16FixtureB": 123.815
+          },
+          "walFrames": 110294,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "on-cold": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 66.609,
+            "R16FixtureB": 67.11
+          },
+          "walFrames": 165081,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        }
+      }
+    },
+    {
+      "seed": 999,
+      "artifact": 18429165888,
+      "sha256": "728dfe959c2423d711f668e977f0cae7c6960178f68a710b5603576c0b6d90c3",
+      "freshExact": {
+        "raw": 201,
+        "ack": 201,
+        "diff": [],
+        "ackDiff": []
+      },
+      "bypass": 180224,
+      "shadow": 66,
+      "movingRows": 91,
+      "issues": [
+        "off: exact cold reconnect / prior ACK preservation red"
+      ],
+      "motionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red"
+      ],
+      "typedConfigAndRestoreWitness": {
+        "off": {
+          "fresh": {
+            "phase": "fresh",
+            "ip": "127.0.0.1",
+            "port": "58709",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "58709",
+            "udp": "53979",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "cold": {
+            "phase": "cold",
+            "ip": "127.0.0.1",
+            "port": "58709",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "58709",
+            "udp": "53979",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "restore": {
+            "freshStoppedStateSha256": "e409d864f8943be7032ff1aa04098f294d674548dc4e78fe43d00605f907572a",
+            "actualBeforeRestoreSha256": "e409d864f8943be7032ff1aa04098f294d674548dc4e78fe43d00605f907572a",
+            "actualAfterRestoreSha256": "e409d864f8943be7032ff1aa04098f294d674548dc4e78fe43d00605f907572a",
+            "beforePnxSha256": "6a203a6d8f94aeb523e551529d145224e2ef1b90367df8f6b678f12ebef25ca7",
+            "restoredPnxSha256": "c062f867390d41e76659cc1270e4875e40ecbe3f90916588934cb8f035e5ad60",
+            "freshPrebootPnxSha256": "c062f867390d41e76659cc1270e4875e40ecbe3f90916588934cb8f035e5ad60",
+            "entries": 10283,
+            "onlyRootPnxRestored": true
+          }
+        },
+        "on": {
+          "fresh": {
+            "phase": "fresh",
+            "ip": "127.0.0.1",
+            "port": "45325",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "45325",
+            "udp": "33753",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "cold": {
+            "phase": "cold",
+            "ip": "127.0.0.1",
+            "port": "45325",
+            "maxPlayers": "2",
+            "world": "world",
+            "lang": "eng",
+            "allowList": "false",
+            "xboxAuth": "false",
+            "spawnRadius": "2",
+            "viewDistance": "6",
+            "forceResources": "false",
+            "levelThread": "false",
+            "tickRadius": "4",
+            "queue": "-1",
+            "query": "false",
+            "mode": "builtin",
+            "signaling": "45325",
+            "udp": "33753",
+            "stun": "0",
+            "ice": "0",
+            "advertise": "127.0.0.1"
+          },
+          "restore": {
+            "freshStoppedStateSha256": "342ad1388d36de8a4d6b7db2cbd7063dc952ebb27685562be452184411a9314e",
+            "actualBeforeRestoreSha256": "342ad1388d36de8a4d6b7db2cbd7063dc952ebb27685562be452184411a9314e",
+            "actualAfterRestoreSha256": "342ad1388d36de8a4d6b7db2cbd7063dc952ebb27685562be452184411a9314e",
+            "beforePnxSha256": "3beb739d54ac9274b6d0b75089b887edf983bfa4d25b23abd8398503945b29eb",
+            "restoredPnxSha256": "9edf1171d5c76571b6b5b78941fb9ffc51e7c659bce3878b00866950c5610f4a",
+            "freshPrebootPnxSha256": "9edf1171d5c76571b6b5b78941fb9ffc51e7c659bce3878b00866950c5610f4a",
+            "entries": 10323,
+            "onlyRootPnxRestored": true
+          }
+        }
+      },
+      "hardware": {
+        "off": {
+          "cgroupPeakBytes": 2236633088,
+          "cpuUsec": 351229160,
+          "throttledUsec": 8987,
+          "resourceSamples": {
+            "cgroupSampleCount": 313,
+            "cgroupSampledSeconds": 156.388,
+            "cpuUsec": 351229160,
+            "throttledUsec": 8987,
+            "averageCpuCores": 2.245883060081336,
+            "peakResidentSampleBytes": 2236370944,
+            "tickSamples": 138,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 17.17,
+            "minLevelTPS": 5.445,
+            "peakHeapUsedBytes": 1531338608,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1399.34
+          },
+          "startupSeconds": 16.516,
+          "spawnSeconds": {
+            "R16FixtureA": 61.598,
+            "R16FixtureB": 61.598
+          }
+        },
+        "on": {
+          "cgroupPeakBytes": 2439233536,
+          "cpuUsec": 358048825,
+          "throttledUsec": 16169,
+          "resourceSamples": {
+            "cgroupSampleCount": 318,
+            "cgroupSampledSeconds": 158.479,
+            "cpuUsec": 358048825,
+            "throttledUsec": 16169,
+            "averageCpuCores": 2.2592824601366743,
+            "peakResidentSampleBytes": 2437136384,
+            "tickSamples": 139,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16.99,
+            "minLevelTPS": 5.66,
+            "peakHeapUsedBytes": 1507599128,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1313.17
+          },
+          "startupSeconds": 18.519,
+          "spawnSeconds": {
+            "R16FixtureA": 62.115,
+            "R16FixtureB": 62.115
+          }
+        }
+      },
+      "pairedState": {
+        "on-fresh": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 62.115,
+            "R16FixtureB": 62.115
+          },
+          "walFrames": 174707,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "on-cold": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 21.529,
+            "R16FixtureB": 21.529
+          },
+          "walFrames": 244299,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "off-fresh": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "armed": true,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 61.598,
+            "R16FixtureB": 61.598
+          },
+          "walFrames": 171986,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        },
+        "off-cold": {
+          "state": "CLIENT_FAILED",
+          "armed": false,
+          "clientExit": {
+            "R16FixtureA": 1,
+            "R16FixtureB": 1
+          },
+          "serverExit": 0,
+          "error": null,
+          "spawnSeconds": {
+            "R16FixtureA": 31.043,
+            "R16FixtureB": 31.044
+          },
+          "walFrames": 193807,
+          "walError": null,
+          "rawError": null,
+          "durableError": false
+        }
+      }
+    }
+  ]
+}
