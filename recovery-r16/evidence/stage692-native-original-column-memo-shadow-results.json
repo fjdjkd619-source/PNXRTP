@@ -1,0 +1,157 @@
+{
+  "run": 53193300580,
+  "seeds": [
+    {
+      "seed": 999,
+      "job": 164723415106,
+      "artifact": 18424020141,
+      "result": {
+        "cacheWitness": {
+          "off": {
+            "cold": {
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedGroups": 0,
+              "observedMarkers": 0,
+              "shadowChecksLowerBound": 0,
+              "storesLowerBound": 0
+            },
+            "fresh": {
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedGroups": 0,
+              "observedMarkers": 0,
+              "shadowChecksLowerBound": 0,
+              "storesLowerBound": 0
+            }
+          },
+          "on": {
+            "cold": {
+              "closeCleared": true,
+              "hitsLowerBound": 7876563,
+              "maxObservedBytes": 40409600,
+              "maxObservedGroups": 205,
+              "observedMarkers": 19,
+              "shadowChecksLowerBound": 7876563,
+              "storesLowerBound": 8752367
+            },
+            "fresh": {
+              "closeCleared": true,
+              "hitsLowerBound": 114294784,
+              "maxObservedBytes": 50462720,
+              "maxObservedGroups": 256,
+              "observedMarkers": 164,
+              "shadowChecksLowerBound": 114294784,
+              "storesLowerBound": 53623557
+            }
+          }
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage680 core + identical Stage692 original biome Column memo adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim"
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164723415484,
+      "artifact": 18423401081,
+      "result": {
+        "cacheWitness": {
+          "off": {
+            "cold": {
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedGroups": 0,
+              "observedMarkers": 0,
+              "shadowChecksLowerBound": 0,
+              "storesLowerBound": 0
+            },
+            "fresh": {
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedGroups": 0,
+              "observedMarkers": 0,
+              "shadowChecksLowerBound": 0,
+              "storesLowerBound": 0
+            }
+          },
+          "on": {
+            "cold": {
+              "closeCleared": true,
+              "hitsLowerBound": 7522983,
+              "maxObservedBytes": 38832640,
+              "maxObservedGroups": 197,
+              "observedMarkers": 18,
+              "shadowChecksLowerBound": 7522983,
+              "storesLowerBound": 8388608
+            },
+            "fresh": {
+              "closeCleared": true,
+              "hitsLowerBound": 118489088,
+              "maxObservedBytes": 50462720,
+              "maxObservedGroups": 256,
+              "observedMarkers": 168,
+              "shadowChecksLowerBound": 118489088,
+              "storesLowerBound": 54374406
+            }
+          }
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage680 core + identical Stage692 original biome Column memo adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim"
+      }
+    }
+  ],
+  "selection": "Both headless fixed12 native raw/ACK/biome/cold equal; original biome identities exact full shadow (>248m actual shadow hit calls fresh+cold), cap50.46MB, close clear. No motion speed claim; Stage697 no-full-shadow separate native movement test.",
+  "productionAcceptance": false
+}

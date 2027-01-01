@@ -1,0 +1,107 @@
+{
+  "run": 53194880014,
+  "job": 164728474365,
+  "artifact": 18422874019,
+  "conclusion": "success",
+  "composition": {
+    "adapter": {
+      "added": {
+        "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+        "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+        "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+        "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+      },
+      "changed": {
+        "org/powernukkitx/terra/TerraGenerator.class": [
+          "30ec5a24698b905798b2bc3c1b2ebd22e05f117397fd09da092c65529c8283cb",
+          "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1"
+        ],
+        "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback.class": [
+          "6a2eac12a9ed15fa8f1ce6fbdd3d9846434566a903c08fe9a5ff6b57188802ee",
+          "4544e3a1a506e33179fe2dda1c7b1e1f6e0fc2507a22c600110b2da0e390e5f0"
+        ]
+      },
+      "newSHA256": "2adae93746053b0fefe0d013d272c8c7cefb37cea30b423619d49e9e0d7bf603",
+      "oldSHA256": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+      "unchangedEntries": 6331
+    },
+    "cacheEntryEquality": 6337,
+    "combinedRuntimeAcceptance": false,
+    "core": {
+      "added": {
+        "org/powernukkitx/NexuzActorLifecycleTrace.class": "d45e8362c2fd2d70063d04d883e34e56fa4b9094fb517d7b8bcca0a80c8cb3be",
+        "org/powernukkitx/level/ActorViewCleanup.class": "728e7da6aa96ff964d0da45d7dc9d63b3ecbdc989a6043a2244350b91e38e030"
+      },
+      "changed": {
+        "org/powernukkitx/level/PlayerChunkManager.class": [
+          "d89d44a5ad01eb88cc119e3a091350bb34193d440f83c3980d03a02ff535b626",
+          "3f5539749918d335f8b98bf68f59584cae50c230241ca431745dcd5d3525668c"
+        ]
+      },
+      "newSHA256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+      "oldSHA256": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+      "unchangedEntries": 44350
+    },
+    "newFlags": {
+      "pnxterra.detachedRleCache": false,
+      "pnxterra.detachedRleCache.shadow": false,
+      "pnxterra.nexuz.actorLifecycleTrace": false,
+      "pnxterra.readback.stage689.headerReuse": false
+    }
+  },
+  "package": {
+    "added": {
+      "STAGE695-COMPOSITION-PROOF.json": "a174b552415b0ec71cbf5b6317101a821b29f3d21210ccad0127fa211559f4b4"
+    },
+    "archive": "PNXRTP-STAGE695-CLOUD-TEST-ONLY.zip",
+    "archiveBytes": 122463558,
+    "archiveSHA256": "4d55ba86e69a6e2b183a89652211bc63203c6124109737fabfadefec8b3f8dac",
+    "changed": {
+      "ENGINE_SHA256SUMS": [
+        "2a8f33cd26f2ea8995cc5d06dcb8c54488db2b56812693c798e9cc0e719d7a24",
+        "e321269d09fcca8da919356e7061e8e81175c8b2e37c55cb3f3017d8ceae5ae3"
+      ],
+      "MANIFEST.json": [
+        "1d3276e525ed7c2b8f2f61362cdcf172fde8039f981846f5cc1d8a78bd66e602",
+        "a090a4ddb0da0720e125c9f123a6219bc961f83fc6991888affa38f601b446a4"
+      ],
+      "README-START-HERE-RU.md": [
+        "5a884e1c09f69f20a1d607727a3b3ae52fbfdacb880fd634ea1c98ced1a99f7d",
+        "4a393200c425cf076c6c181b6292970bcf130f23be09d23d0196dcc565135c60"
+      ],
+      "SHA256SUMS": [
+        "912b1e012624fbf078a078d47b8dffe47f88ce0202fbdeca6d6e3e65945c389c",
+        "b69a8e300da0a40021592d011c5187364af5b6e4f819e6a9e4b42851d20d7790"
+      ],
+      "plugins/PNX-Terra-1.0.0.jar": [
+        "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+        "2adae93746053b0fefe0d013d272c8c7cefb37cea30b423619d49e9e0d7bf603"
+      ],
+      "pnx.yml": [
+        "41e06b202c294307deff4a667ba3d1c3e3772e39ddca773af2660e5108a5c3b3",
+        "133718a2d5d24bc30e10a3f0b14ba6526c35d09dd9feac6e7370d9a44f2a892a"
+      ],
+      "powernukkitx.jar": [
+        "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+        "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02"
+      ],
+      "server.properties": [
+        "ad444f1f6e53aebb70d6c956d51db8164a6c54585a12547d54e69c8b1d40619e",
+        "14668cc1c68bc08c45235ace3072df23d96eda301104ec160cd86d81ce29c303"
+      ],
+      "start-immutable-new-world.sh": [
+        "3d153b86f22f052c82106d7b9d75dda91a5950214584fe48a91f48a09e5bbd24",
+        "25e28db1fe59bb0900e2ec76edb14b5373c3d3ee98dd0f1a8e1d26dc93c0740e"
+      ]
+    },
+    "combinedRuntimeTested": false,
+    "productionAcceptance": false,
+    "removed": {
+      "start.sh": "2c0e24f88d481f3cf2f2e7d4b3c8e24843253c345bcc08bba0c65147065980c2"
+    },
+    "scope": "cloud-only exact package delta; no server launch",
+    "unchangedRegularEntries": 1975
+  },
+  "link": "11 classes initialization false; fixture auth absent; no combined runtime test",
+  "productionAcceptance": false
+}

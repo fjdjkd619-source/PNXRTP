@@ -1,0 +1,649 @@
+{
+  "run": 53192526262,
+  "solo": {
+    "job": 164720957898,
+    "artifact": 18422867838,
+    "pair": {
+      "issues": [
+        "off: scheduler or lighting actual start absent",
+        "off: incomplete bounded entry trace stage -1",
+        "off: missing/duplicate sampled native queue start",
+        "off: incomplete bounded entry trace stage 8",
+        "off: missing/duplicate sampled native queue start",
+        "off: shutdown accounting mismatch",
+        "on: scheduler or lighting actual start absent",
+        "on: incomplete bounded entry trace stage -1",
+        "on: missing/duplicate sampled native queue start",
+        "on: incomplete bounded entry trace stage 8",
+        "on: missing/duplicate sampled native queue start",
+        "on: shutdown accounting mismatch"
+      ],
+      "actualLifoInversion": true,
+      "actualLongLightingEntry": true,
+      "actualMovementLifoInversion": true,
+      "actualMovementLongLightingEntry": true,
+      "queueEntry": {
+        "off": {
+          "all": {
+            "8": {
+              "count": 121,
+              "p95Ms": 1001.330126,
+              "maxMs": 1124.6552,
+              "over1000Ms": 7,
+              "inverted": 29,
+              "sameWorker": 33
+            },
+            "-1": {
+              "count": 24,
+              "p95Ms": 1731.651686,
+              "maxMs": 3586.385466,
+              "over1000Ms": 4,
+              "inverted": 0,
+              "sameWorker": 10
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "8": {
+                  "count": 44,
+                  "p95Ms": 1026.87313,
+                  "maxMs": 1039.65343,
+                  "over1000Ms": 3,
+                  "inverted": 15,
+                  "sameWorker": 18
+                },
+                "-1": {
+                  "count": 4,
+                  "p95Ms": 1062.768777,
+                  "maxMs": 1062.768777,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 2
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 18,
+                  "p95Ms": 364.283838,
+                  "maxMs": 364.283838,
+                  "over1000Ms": 0,
+                  "inverted": 6,
+                  "sameWorker": 7
+                },
+                "-1": {
+                  "count": 3,
+                  "p95Ms": 244.132856,
+                  "maxMs": 244.132856,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 1
+                }
+              }
+            }
+          }
+        },
+        "on": {
+          "all": {
+            "8": {
+              "count": 123,
+              "p95Ms": 428.464283,
+              "maxMs": 795.931713,
+              "over1000Ms": 0,
+              "inverted": 0,
+              "sameWorker": 90
+            },
+            "-1": {
+              "count": 14,
+              "p95Ms": 4585.975748,
+              "maxMs": 4585.975748,
+              "over1000Ms": 4,
+              "inverted": 0,
+              "sameWorker": 6
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "8": {
+                  "count": 36,
+                  "p95Ms": 414.078752,
+                  "maxMs": 428.464283,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 30
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 429.406355,
+                  "maxMs": 429.406355,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 1
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 26,
+                  "p95Ms": 108.471117,
+                  "maxMs": 156.173177,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 14
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 0.077031,
+                  "maxMs": 0.077031,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 2
+                }
+              }
+            }
+          }
+        }
+      },
+      "rawAckCommon": 102,
+      "rawNonemptyCommon": 102,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "motion": {
+        "off": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834258896,
+                "wallEndMs": 1798834290896,
+                "seconds": 32,
+                "received": 40,
+                "receivedPerSecond": 1.25,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 8,
+                "rollingZero": 0,
+                "maxReceiveGapSeconds": 6.334609195,
+                "radialBlocks": 85.5370769198948,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834290905,
+                "wallEndMs": 1798834322905,
+                "seconds": 32,
+                "received": 14,
+                "receivedPerSecond": 0.4375,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 25,
+                "rollingZero": 15,
+                "maxReceiveGapSeconds": 17.084805451,
+                "radialBlocks": 56.20398142480656,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        },
+        "on": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834515304,
+                "wallEndMs": 1798834547304,
+                "seconds": 32,
+                "received": 36,
+                "receivedPerSecond": 1.125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 11,
+                "rollingZero": 2,
+                "maxReceiveGapSeconds": 7.310704117,
+                "radialBlocks": 100.56838469419701,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 7,
+                "nearUsedMin": 7,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834547308,
+                "wallEndMs": 1798834579308,
+                "seconds": 32,
+                "received": 25,
+                "receivedPerSecond": 0.78125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 20,
+                "rollingZero": 9,
+                "maxReceiveGapSeconds": 11.591608204,
+                "radialBlocks": 93.15147192073779,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        }
+      },
+      "specificQueueProofPass": false,
+      "productionAcceptance": false
+    }
+  },
+  "duo": {
+    "job": 164720958040,
+    "artifact": 18422428095,
+    "pair": {
+      "issues": [
+        "off: scheduler or lighting actual start absent",
+        "off: incomplete bounded entry trace stage -1",
+        "off: missing/duplicate sampled native queue start",
+        "off: incomplete bounded entry trace stage 8",
+        "off: missing/duplicate sampled native queue start",
+        "off: shutdown accounting mismatch",
+        "on: scheduler or lighting actual start absent",
+        "on: incomplete bounded entry trace stage -1",
+        "on: missing/duplicate sampled native queue start",
+        "on: incomplete bounded entry trace stage 8",
+        "on: missing/duplicate sampled native queue start",
+        "on: shutdown accounting mismatch"
+      ],
+      "actualLifoInversion": true,
+      "actualLongLightingEntry": true,
+      "actualMovementLifoInversion": true,
+      "actualMovementLongLightingEntry": true,
+      "queueEntry": {
+        "off": {
+          "all": {
+            "8": {
+              "count": 110,
+              "p95Ms": 1322.008266,
+              "maxMs": 2272.988131,
+              "over1000Ms": 10,
+              "inverted": 21,
+              "sameWorker": 22
+            },
+            "-1": {
+              "count": 18,
+              "p95Ms": 3968.373141,
+              "maxMs": 3968.373141,
+              "over1000Ms": 6,
+              "inverted": 0,
+              "sameWorker": 6
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "8": {
+                  "count": 28,
+                  "p95Ms": 1322.008266,
+                  "maxMs": 1376.340276,
+                  "over1000Ms": 4,
+                  "inverted": 8,
+                  "sameWorker": 8
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 0.003835,
+                  "maxMs": 0.003835,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 2
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 15,
+                  "p95Ms": 990.199555,
+                  "maxMs": 990.199555,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 0
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 2641.409708,
+                  "maxMs": 2641.409708,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "8": {
+                  "count": 28,
+                  "p95Ms": 1322.008266,
+                  "maxMs": 1376.340276,
+                  "over1000Ms": 4,
+                  "inverted": 8,
+                  "sameWorker": 8
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 0.003835,
+                  "maxMs": 0.003835,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 2
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 15,
+                  "p95Ms": 990.199555,
+                  "maxMs": 990.199555,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 0
+                },
+                "-1": {
+                  "count": 2,
+                  "p95Ms": 2641.409708,
+                  "maxMs": 2641.409708,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              }
+            }
+          }
+        },
+        "on": {
+          "all": {
+            "8": {
+              "count": 95,
+              "p95Ms": 246.613824,
+              "maxMs": 642.377369,
+              "over1000Ms": 0,
+              "inverted": 0,
+              "sameWorker": 70
+            },
+            "-1": {
+              "count": 12,
+              "p95Ms": 2992.340061,
+              "maxMs": 2992.340061,
+              "over1000Ms": 6,
+              "inverted": 0,
+              "sameWorker": 4
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "8": {
+                  "count": 9,
+                  "p95Ms": 191.057028,
+                  "maxMs": 191.057028,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 6
+                },
+                "-1": {
+                  "count": 1,
+                  "p95Ms": 1325.296587,
+                  "maxMs": 1325.296587,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 18,
+                  "p95Ms": 642.377369,
+                  "maxMs": 642.377369,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 13
+                },
+                "-1": {
+                  "count": 1,
+                  "p95Ms": 1189.232967,
+                  "maxMs": 1189.232967,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "8": {
+                  "count": 9,
+                  "p95Ms": 191.057028,
+                  "maxMs": 191.057028,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 6
+                },
+                "-1": {
+                  "count": 1,
+                  "p95Ms": 1325.296587,
+                  "maxMs": 1325.296587,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              },
+              "survival-sprint": {
+                "8": {
+                  "count": 18,
+                  "p95Ms": 642.377369,
+                  "maxMs": 642.377369,
+                  "over1000Ms": 0,
+                  "inverted": 0,
+                  "sameWorker": 13
+                },
+                "-1": {
+                  "count": 1,
+                  "p95Ms": 1189.232967,
+                  "maxMs": 1189.232967,
+                  "over1000Ms": 1,
+                  "inverted": 0,
+                  "sameWorker": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "rawAckCommon": 66,
+      "rawNonemptyCommon": 66,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "motion": {
+        "off": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834555712,
+                "wallEndMs": 1798834587712,
+                "seconds": 32,
+                "received": 24,
+                "receivedPerSecond": 0.75,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 18,
+                "rollingZero": 5,
+                "maxReceiveGapSeconds": 11.490281434,
+                "radialBlocks": 96.60745312862771,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834587716,
+                "wallEndMs": 1798834619716,
+                "seconds": 32,
+                "received": 20,
+                "receivedPerSecond": 0.625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 22,
+                "rollingZero": 3,
+                "maxReceiveGapSeconds": 8.754005946,
+                "radialBlocks": 63.197792382329304,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834555764,
+                "wallEndMs": 1798834587764,
+                "seconds": 32,
+                "received": 24,
+                "receivedPerSecond": 0.75,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 18,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 11.490930319,
+                "radialBlocks": 94.98508406060397,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834587767,
+                "wallEndMs": 1798834619768,
+                "seconds": 32,
+                "received": 20,
+                "receivedPerSecond": 0.625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 22,
+                "rollingZero": 3,
+                "maxReceiveGapSeconds": 8.753831202,
+                "radialBlocks": 62.575725141623415,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        },
+        "on": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834286267,
+                "wallEndMs": 1798834318267,
+                "seconds": 32,
+                "received": 15,
+                "receivedPerSecond": 0.46875,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 21,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 11.932957963,
+                "radialBlocks": 82.08087973456425,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 5,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834318274,
+                "wallEndMs": 1798834350274,
+                "seconds": 32,
+                "received": 18,
+                "receivedPerSecond": 0.5625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 20,
+                "rollingZero": 2,
+                "maxReceiveGapSeconds": 7.62314191,
+                "radialBlocks": 65.64456721618325,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798834286292,
+                "wallEndMs": 1798834318292,
+                "seconds": 32,
+                "received": 9,
+                "receivedPerSecond": 0.28125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 27,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 11.89814136,
+                "radialBlocks": 84.91748126269408,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798834318297,
+                "wallEndMs": 1798834350297,
+                "seconds": 32,
+                "received": 18,
+                "receivedPerSecond": 0.5625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 20,
+                "rollingZero": 2,
+                "maxReceiveGapSeconds": 7.626234353,
+                "radialBlocks": 75.35069732922184,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        }
+      },
+      "specificQueueProofPass": false,
+      "productionAcceptance": false
+    }
+  },
+  "selection": "Both actual client motion complete but queue observation incomplete, parser/wrapper diagnostic pending. FIFO actual poolMode witnessed; duo walk worse, mixed solo. No enable or causal claim.",
+  "productionAcceptance": false
+}
