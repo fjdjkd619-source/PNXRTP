@@ -1,0 +1,109 @@
+{
+  "scope": "Stage698 actual native duo OFF post-durable duplicate callback; evidence-only; no Nexuz, no source changes, no runtime acceptance",
+  "productionAcceptance": false,
+  "stage698FunctionalAcceptance": false,
+  "classification": "Same shutdown double persistence ownership witness as Stage696; no separate source fix and no error waiver. ON clean is not causation.",
+  "nativeStack": [
+    "org.powernukkitx.terra.crosschunk.finalize.PnxCrossChunkFinalizer.persistTarget(PnxCrossChunkFinalizer.java:100)",
+    "org.powernukkitx.terra.crosschunk.finalize.PnxCrossChunkFinalizer.lambda$publishAfterStorageComplete$1(PnxCrossChunkFinalizer.java:150)",
+    "org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor$LevelExecutor.drain(PnxLevelExecutor.java:118)",
+    "org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor.drainClosingBatch(PnxLevelExecutor.java:47)",
+    "org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime.close(PnxGenerationJournalRuntime.java:896)",
+    "org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime.lambda$open$0(PnxGenerationJournalRuntime.java:188)",
+    "org.powernukkitx.level.LevelLifecycleHooks.fire(LevelLifecycleHooks.java:70)",
+    "org.powernukkitx.level.Level.close(Level.java:1135)",
+    "org.powernukkitx.level.Level.unload(Level.java:1584)",
+    "org.powernukkitx.Server.unloadLevel(Server.java:3396)",
+    "org.powernukkitx.Server.forceShutdown(Server.java:1176)"
+  ],
+  "observations": [
+    {
+      "seed": 20261228,
+      "job": 164730744265,
+      "artifact": 18423223965,
+      "artifactSHA256": "ce4384a9c942c0208d0ea1bcef8b714cd1f90c8eb0d69a578e1e820a4ee22eef",
+      "artifactBytes": 190523,
+      "target": [
+        7,
+        -4
+      ],
+      "lines1Based": {
+        "unloadingWorld": 7417,
+        "rawPass": 7424,
+        "directClosePersistence": 7426,
+        "failedDuplicate": 7430,
+        "stackStart": 7432,
+        "stackEnd": 7445
+      },
+      "nativeRaw": [
+        1109,
+        "5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+      ],
+      "stoppedCrcWalAck": "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5",
+      "offRaw": 121,
+      "offAck": 121,
+      "onRaw": 119,
+      "onAck": 119,
+      "onTargetObserved": false,
+      "commonRaw": 86,
+      "commonAck": 86,
+      "commonRawAck": 86,
+      "rawDifferences": [],
+      "ackDifferences": []
+    },
+    {
+      "seed": 999,
+      "job": 164730744266,
+      "artifact": 18423298600,
+      "artifactSHA256": "4b8f2e5f75ddd073ddf6ba2af2dbf8b6fb5b00561f4cee3fdb60de41ba43198e",
+      "artifactBytes": 204985,
+      "target": [
+        9,
+        3
+      ],
+      "lines1Based": {
+        "unloadingWorld": 7831,
+        "rawPass": 7845,
+        "directClosePersistence": 7847,
+        "failedDuplicate": 7848,
+        "stackStart": 7850,
+        "stackEnd": 7863
+      },
+      "nativeRaw": [
+        866,
+        "e842f0aede83f495b576c326668fc69b0ca3e69bd0827519d176bfb1d09c969f"
+      ],
+      "stoppedCrcWalAck": "3c7b0fb5a7a25bc9c5dde6f30a7795db332763ba119267bb08402f2854496e5e",
+      "offRaw": 116,
+      "offAck": 116,
+      "onRaw": 160,
+      "onAck": 160,
+      "onTargetObserved": true,
+      "onTargetRawAndAckIdentical": true,
+      "commonRaw": 99,
+      "commonAck": 99,
+      "commonRawAck": 99,
+      "rawDifferences": [],
+      "ackDifferences": []
+    }
+  ],
+  "bothOff": {
+    "state": "CLIENT_MOTION_COMPLETE",
+    "serverExit": 0,
+    "clientExit": {
+      "R16FixtureA": 0,
+      "R16FixtureB": 0
+    },
+    "rawError": null,
+    "walError": null,
+    "durableError": true,
+    "exactError": "Missing prepared cross-chunk finalization",
+    "directCloseLog": "Prepared target durably persisted during shutdown",
+    "strictMotionRed": true
+  },
+  "bothOn": {
+    "durableError": false,
+    "strictMotionRed": true
+  },
+  "interpretation": "The identical target was already persisted by the direct close path (native prephysics proof and stopped CRC WAL ACK survive), then the queued scheduler callback re-entered strict persistTarget during close and found no prepared finalization. This is post-save control ownership, not a witnessed block hash mismatch; nevertheless runtime durability acceptance remains red."
+}
