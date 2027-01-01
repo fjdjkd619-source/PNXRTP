@@ -1,9 +1,9 @@
-"""Only transform exact Stage680 TerraGenerator source after its two pinned patches."""
+"""Only transform exact Stage680 TerraGenerator source after its three pinned patches."""
 from pathlib import Path
 import hashlib,sys
 p=Path(sys.argv[1])
 raw=p.read_bytes()
-assert hashlib.sha256(raw).hexdigest()=="203d6b674bf50638a8461f0596720b5eeebf2904e9e118115222f441bccf47c6","not exact Stage680 post-patch TerraGenerator source"
+assert hashlib.sha256(raw).hexdigest()=="16837cdb4d292dc4a61d56fb76f7ec62851a55797072f263204b47c3cd7c7baa","not exact Stage680 post-patch TerraGenerator source"
 s=raw.decode()
 def once(a,b):
     global s

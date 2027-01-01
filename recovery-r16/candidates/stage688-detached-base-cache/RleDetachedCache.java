@@ -42,6 +42,7 @@ final class RleDetachedCache {
             if(boundLevel.get()!=level||boundRuntime.get()!=runtime||boundSeed!=seed){retire();return false;}
             return true;
         }
+        if(!runtime.worldKey().equals(level.getName()+"|"+seed+"|dimension=0")){retire();return false;}
         try {
             // The hook contains only this cache, which owns weak references to its world and runtime.
             LevelLifecycleHooks.register(level,ignored->retire());

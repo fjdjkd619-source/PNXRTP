@@ -87,7 +87,8 @@ public final class ProveTerra688 implements Opcodes {
     public static void main(String[] args)throws Exception{
         need(args.length==3,"frozen adapter baseline donor candidate donor");
         Path baseline=Path.of(args[1]),candidate=Path.of(args[2]);
-        need(files(baseline).equals(PINS.keySet())&&files(candidate).equals(PINS.keySet()),"generator/nested class set changed");
+        Set<String> baselineFiles=files(baseline),candidateFiles=files(candidate);
+        need(baselineFiles.equals(PINS.keySet())&&candidateFiles.equals(PINS.keySet()),"generator/nested class set changed: frozen="+new TreeSet<>(PINS.keySet())+" baseline="+baselineFiles+" candidate="+candidateFiles);
         try(var jar=new ZipFile(args[0])){
             for(String n:new TreeSet<>(PINS.keySet())){
                 byte[] original=read(jar,n),base=Files.readAllBytes(baseline.resolve(n)),next=Files.readAllBytes(candidate.resolve(n));

@@ -131,7 +131,8 @@ compare('nativePrephysicsCrossArm',arms['off'].get('fresh',{}).get('nativePrephy
 for key in ('seed','core','adapter','cpuAffinity'):
     if arms['off']['driver'].get(key)!=arms['on']['driver'].get(key):issues.append('different exact paired input '+key)
 if arms['off']['driver'].get('policy',{}).get('preparation')!=arms['on']['driver'].get('policy',{}).get('preparation'):issues.append('different generation receipt')
-report={'scope':'cloud-only exact Stage680 core + identical Stage688 detached cache adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim','productionAcceptance':False,'functionalPaired':not issues,'issues':issues,'fixedEquivalence':equivalence,'arms':arms}
+cacheWitness={a:{p:{'hitsLowerBound':arms[a].get(p,{}).get('nativeHitsLowerBound',0),'capturesLowerBound':arms[a].get(p,{}).get('capturesLowerBound',0),'shadowCellsLowerBound':arms[a].get(p,{}).get('shadowCellsLowerBound',0),'observedMarkers':len(arms[a].get(p,{}).get('rleRows',[])),'maxObservedBytes':max((r['bytes'] for r in arms[a].get(p,{}).get('rleRows',[])),default=0),'maxObservedEntries':max((r['entries'] for r in arms[a].get(p,{}).get('rleRows',[])),default=0),'closeCleared':any(r['phase']=='close' and r['entries']==r['bytes']==0 for r in arms[a].get(p,{}).get('rleRows',[]))} for p in ('fresh','cold')} for a in ('off','on')}
+report={'scope':'cloud-only exact Stage680 core + identical Stage688 detached cache adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim','productionAcceptance':False,'functionalPaired':not issues,'issues':issues,'fixedEquivalence':equivalence,'cacheWitness':cacheWitness,'arms':arms}
 (root/'stage688-paired-proof.json').write_text(json.dumps(report,indent=2)+'\n')
 print('P121_STAGE688_RESULT',json.dumps({k:v for k,v in report.items() if k!='arms'},sort_keys=True))
 assert not issues,'native paired functional/identity/durable proof failed'
