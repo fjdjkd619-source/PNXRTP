@@ -1,0 +1,9 @@
+# Stage648: bounded exact root rotation candidate (fixture-only overlay)
+
+Stage645 source profiling mapped frozen FEATURE stages 3 landforms, 10 underwater-flora and 11 flora. In two motion windows stages 10/11 accepted 6746/1357 and 5063/1117 roots; the second window also accepted 5008 landform roots. Attempts not accepted already stop before construction of a root guard for blank and invalid/unsupported bounds profiles. This candidate does not change those checks.
+
+Every root guard rotates write and read envelopes. Replace four-corner integer-array enumeration by exact per-axis endpoint extrema; both negated extrema are considered and Java MIN_VALUE negation overflow stays as before. No rotation conventions, translations, profiles, admission, barriers, RNG, locators, native addon, geometry, content or WAL semantics change. This removes ten small array allocations per guard before JIT elimination; no measured latency claim.
+
+The production source is unchanged. The native fixture builds a single adapter overlay containing both old corner and new endpoint implementations; same JAR for both arms. Off/on use opposite flags; sampled calls compare the exact result against the unused implementation and report proof of actual PlacementRuntimeGuard call stacks. Both arms enable the same bounded stage profile. Candidate does not repin reach. Existing frozen adapter SHA, public ABI diff, enum order and direct reflective execution of frozen jar original rotate ensure the intended source/ABI baseline. The Java contract compares 458564 signed endpoint boxes/turns against original source enumeration and independently loaded unchanged packaged native class in each flag mode. Paired actual two-client cold recovery, fixed block/ACK equalities, resource ceiling and existing strict on gate all remain.
+
+Run workflow .github/workflows/p121-bound-rotation.yml; paired seed999 and seed20261228, opposite arm order. No real Nexuz or phone acceptance.
