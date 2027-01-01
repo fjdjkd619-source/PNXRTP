@@ -1,0 +1,210 @@
+name: P121 Stage701 incremental original Column memo with fixed RLE ON grounded co-travel (cloud)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage701-incremental-two-cache-grounded/**','.github/workflows/p121-stage701-incremental-two-cache-grounded.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '999', motion: together, dual: 'true', order: 'on off'}
+          - {seed: '20261228', motion: together, dual: 'true', order: 'off on'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53180361225
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          path: frozen701
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53196059713
+          name: p121-stage699-two-cache-build-only-NOT-RELEASE
+          path: two-cache701
+      - name: Exact archived Stage680 core and Stage699 composed build-only adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  frozen701/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage680; unzip -q frozen701/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage680
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage680/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage680/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          (cd stage680 && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '1d1fd65d75c6ea757b0713a24ecd67c6227d8ed1a36c4f36d7486496a57900e6  two-cache701/PNX-Terra-Stage699-TWO-CACHE-BUILD-ONLY.jar' | sha256sum -c
+          mkdir build701
+          cp stage680/powernukkitx.jar build701/production-core.jar
+          python3 - <<'PY' | tee build701/exact-input.log
+          import json,hashlib,zipfile
+          from pathlib import Path
+          a=Path('stage680/plugins/PNX-Terra-1.0.0.jar')
+          root=Path('two-cache701')
+          b=root/'PNX-Terra-Stage699-TWO-CACHE-BUILD-ONLY.jar'
+          proof=json.loads((root/'stage699-overlay-proof.json').read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert proof['candidateAdapter']==sha(b.read_bytes()) and proof['sourceAdapter']==sha(a.read_bytes())
+          assert proof['rleActualDonor']=='d6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f'
+          assert proof['columnActualDonor']=='4a8deba92093abfe995026ad77cb0d777e28d70aa81c6d2430b6fc19f14b01f8'
+          assert proof['rleFullEntryDigest']=='999908612963a23f2e2e7c6dcb159d53034f7631db47f57948a24d9695829309'
+          assert proof['columnFullEntryDigest']=='3be4f52905283eeaeb5f8122ea2ad691c568421f27fd86a7a75c9b55d4ddc7b7'
+          assert proof['originalUntouchedEntryBytesRetained'] and proof['exactDonorHelpersAndTerrainBytes']
+          assert proof['defaultOn'] is False and proof['runtimeAcceptance'] is False and proof['productionAcceptance'] is False
+          p='org/powernukkitx/terra/'
+          delta={p+'TerraGenerator.class',p+'TerraGenerator$TerrainStage.class'}
+          added={p+'OriginalColumnMemo'+x+'.class' for x in ('','$Counts','$Group','$Key','$MemoColumn','$Store')}|{p+'RleDetachedCache'+x+'.class' for x in ('','$Reader','$Snapshot','$Store')}
+          with zipfile.ZipFile(a) as old,zipfile.ZipFile(b) as combined:
+              names=set(old.namelist());more=set(combined.namelist())
+              assert len(names)==len(old.namelist()) and len(more)==len(combined.namelist())
+              assert more-names==added and not names-more
+              assert {n for n in names if old.read(n)!=combined.read(n)}==delta
+              assert len(more)==6343 and sum(n.endswith('.class') for n in more)==5810
+              assert set(proof['changed'])==delta and set(proof['added'])==added
+              assert all(proof['changed'][n]=={'before':sha(old.read(n)),'after':sha(combined.read(n))} for n in delta)
+              assert all(proof['added'][n]==sha(combined.read(n)) for n in added)
+              full=sha(''.join(n+'\0'+sha(combined.read(n))+'\n' for n in sorted(more)).encode())
+              assert full==proof['combinedEntryDigest']=='2a0e4b40850ec2106019cefd9d329bdffee9b38e6e0e0c08222b53cc68e095f5'
+              assert sha(combined.read(p+'TerraGenerator.class'))=='19f1e6b80a55765fd4331318d8d16be84ba64669410c400bed0e6a77df30b989'
+              assert sha(combined.read(p+'TerraGenerator$TerrainStage.class'))=='3647ca2188922f022152971242647508a14f5c8d1c41ba6d1d84a6a75c63ca59'
+          assert 'P121_STAGE699_OVERLAP_EXACT' in (root/'bytecode-proof.log').read_text()
+          print('P121_STAGE701_EXACT_INPUT same exact composed adapter all local arms; build-only donor; only Column flag differs')
+          PY
+      - name: Prepare disposable local transport only; pinned Stage699 adapter, exact Stage680 native production core
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage701-incremental-two-cache-grounded
+          I683=recovery-r16/candidates/stage683-live-normal-view-rank
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          P=recovery-r16/candidates/stage659-native-survival-edge-motion
+          git fetch --depth 1 origin 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p build701/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} build701/{auth-classes,probe-classes,metrics-classes}
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java)" = 1c28fc5e4c2829615f226ddd23a5e94b38ab5de8
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java build701/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > build701/auth.patch
+          test "$(git hash-object build701/auth.patch)" = 7beed69d57406e732c47273143c6b3591aaddf4c
+          (cd build701/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 5 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o build701/lombok.jar
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  build701/lombok.jar' | sha256sum -c
+          javac --release 25 -cp "build701/production-core.jar:build701/lombok.jar" -processorpath build701/lombok.jar -implicit:none -sourcepath '' -d build701/auth-classes $(find build701/auth-src -name '*.java')
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          root=pathlib.Path('build701/auth-classes'); p='org/powernukkitx/network/process/'
+          changes={x.relative_to(root).as_posix():x.read_bytes() for x in root.rglob('*.class')}
+          assert changes and all(n.startswith((p+'handler/LoginHandler',p+'auth/OfflineSelfSignedChain')) for n in changes),changes.keys()
+          assert p+'handler/LoginHandler.class' in changes
+          before='build701/production-core.jar';after='build701/fixture-core.jar'
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after,'w') as b:
+              assert len(set(a.namelist()))==len(a.namelist())
+              for e in a.infolist():b.writestr(e,changes[e.filename] if e.filename in changes else a.read(e))
+              for n in sorted(set(changes)-set(a.namelist())):b.writestr(n,changes[n],compress_type=zipfile.ZIP_DEFLATED)
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after) as b:
+              h=lambda z,n:hashlib.sha256(z.read(n)).digest()
+              diff={n for n in a.namelist() if h(a,n)!=h(b,n)}
+              assert diff<=set(changes) and set(b.namelist())-set(a.namelist())==set(changes)-set(a.namelist())
+          print('P121_STAGE701_LOCAL_AUTH_ONLY',sorted(changes))
+          PY
+          # Stage378 is strictly inside the disposable *local* fixture core.
+          # The production-core.jar above stays exact and is never updated.
+          I=recovery-r16/candidates/stage378-offline-identity
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$I/InjectOfflinePlayerUuid.java")" = ed0effd958f01be01971019172027a5a3bb5b171
+          test "$(git hash-object "$I/OfflinePlayerUuid.java")" = 4b1f096c91f83216588165defa51204daf7f7fa5
+          test "$(git hash-object "$I/OfflinePlayerUuidContracts.java")" = 4a8cf46150af5a0162169a5cc6b8c43a1b5a18e7
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          test "$(git hash-object "$I683/ProveFixtureIdentity683.java")" = 59e6c67a8862ded3e22c64a03d2292aca9c77e1b
+          test "$(git hash-object "$I683/fixture-identity-overlay.py")" = e26b3566dbf0a352b647150c06b299f9f617b990
+          mkdir -p build701/{identity-transform,identity-classes,identity-contracts}
+          javac --release 25 -proc:none -cp build701/production-core.jar -d build701/identity-transform "$I/InjectOfflinePlayerUuid.java" "$X" "$I683/ProveFixtureIdentity683.java"
+          mv build701/fixture-core.jar build701/fixture-before-identity.jar
+          java -cp build701/identity-transform:build701/production-core.jar InjectOfflinePlayerUuid build701/fixture-before-identity.jar build701/identity-classes | tee build701/exact-fixture-identity.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build701/fixture-before-identity.jar -d build701/identity-classes "$I/OfflinePlayerUuid.java"
+          java -cp build701/identity-transform:build701/production-core.jar ProveFixtureIdentity683 build701/fixture-before-identity.jar build701/identity-classes | tee -a build701/exact-fixture-identity.log
+          python3 "$I683/fixture-identity-overlay.py" build701/fixture-before-identity.jar build701/identity-classes build701/fixture-core.jar build701/production-core.jar | tee -a build701/exact-fixture-identity.log
+          javac --release 25 -proc:none -cp build701/fixture-core.jar -d build701/identity-contracts "$I/OfflinePlayerUuidContracts.java"
+          java -Xverify:all -cp build701/identity-contracts:build701/fixture-core.jar org.powernukkitx.OfflinePlayerUuidContracts | tee -a build701/exact-fixture-identity.log
+          java -Xverify:all -cp build701/identity-transform:build701/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build701/exact-fixture-identity.log
+          test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
+          test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
+          javac --release 25 -proc:none -cp build701/fixture-core.jar -d build701/probe-classes "$P/NativeTerraOfflineSpawnProbe.java"
+          java -cp build701/probe-classes:build701/fixture-core.jar NativeTerraOfflineSpawnProbe route-contract
+          python3 "$Q/probe.py"
+          echo "d1c09593eb4a8b0430cc89c232d4b8c068f4f7cfda3922a0b6adab7eee962952  build701/R16NetworkReadinessProbe.java" | sha256sum -c
+          javac --release 25 -proc:none -cp build701/fixture-core.jar -d build701/metrics-classes build701/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > build701/metrics-classes/plugin.yml
+          jar cf build701/NetworkReadinessProbe.jar -C build701/metrics-classes .
+          cp -a stage680 build701/fixture-template
+          root=build701/fixture-template
+          mkdir "$root/engine" "$root/plugins/R16NetworkReadinessProbe"
+          cp build701/fixture-core.jar "$root/engine/powernukkitx.jar"
+          cp build701/NetworkReadinessProbe.jar "$root/plugins/"
+          find "$root/resource_packs" -name '*.mcpack' -type f -delete
+          # The exact same Stage699 two-cache adapter is used by OFF and ON, every other generation input unchanged.
+          cp "$PWD/two-cache701/PNX-Terra-Stage699-TWO-CACHE-BUILD-ONLY.jar" "$root/plugins/PNX-Terra-1.0.0.jar"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('build701/fixture-template/ENGINE_SHA256SUMS')
+          old='0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  plugins/PNX-Terra-1.0.0.jar'
+          new='1d1fd65d75c6ea757b0713a24ecd67c6227d8ed1a36c4f36d7486496a57900e6  plugins/PNX-Terra-1.0.0.jar'
+          s=p.read_text();assert s.count(old)==1;p.write_text(s.replace(old,new))
+          PY
+          cmp two-cache701/PNX-Terra-Stage699-TWO-CACHE-BUILD-ONLY.jar "$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp stage680/powernukkitx.jar build701/production-core.jar
+          cmp stage680/powernukkitx.jar "$root/powernukkitx.jar"
+          diff -qr stage680/plugins/PNX-Terra/packs "$root/plugins/PNX-Terra/packs"
+          diff -qr stage680/plugins/PNX-Terra/addons "$root/plugins/PNX-Terra/addons"
+          test ! -e "$root/worlds/world/db" && test ! -e "$root/plugins/PNX-Terra/journal"
+      - name: Actual native grounded co-travel on 3 cores and 6 GiB; RLE fixed ON and Column flag only differs
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage701-incremental-two-cache-grounded
+          mkdir pair-evidence
+          for mode in ${{ matrix.order }}; do
+            cg="/sys/fs/cgroup/pnx-r16-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            root="$PWD/build701/paired-$mode"
+            cp -a build701/fixture-template "$root"
+            mkdir "pair-evidence/$mode"
+            status=0
+            PNX_CGROUP="$cg" PNX_STAGE701_DUAL='${{ matrix.dual }}' PNX_STAGE701_SEED='${{ matrix.seed }}' python3 -u "$Q/run.py" "$root" "$mode" "pair-evidence/$mode" build701/probe-classes || status=$?
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            cat "$cg/cpu.stat" > "pair-evidence/$mode/cgroup-cpu-stat.txt"
+            grep -qx 'populated 0' "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            echo "$status" > "pair-evidence/$mode/driver-exit.txt"
+            rm -rf -- "$root"
+          done
+      - name: Native cache witness, raw/ACK and strict movement metrics independently
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pair-evidence
+          python3 recovery-r16/candidates/stage701-incremental-two-cache-grounded/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage701-incremental-two-cache-grounded-${{ matrix.seed }}-${{ matrix.motion }}
+          path: |
+            build701/exact-input.log
+            build701/exact-fixture-identity.log
+            pair-evidence/
+          if-no-files-found: warn
