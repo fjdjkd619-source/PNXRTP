@@ -1,0 +1,227 @@
+{
+  "scope": "Exact hosted job logs and artifact metadata; no independent artifact re-decoding claimed here. Stable BE sort ON both, dry OFF/ON. No Nexuz, no movement speed claim, no production acceptance.",
+  "run": 53209729873,
+  "head": "ca5b1a078c2b01f14f8032c9f11e03250dba6685",
+  "allThreeFixedParity": true,
+  "normalWaterRichCoverage": true,
+  "originalCoastalCoverageFailureRetained": true,
+  "rows": [
+    {
+      "job": 164775545601,
+      "seed": "999",
+      "artifact": {
+        "id": 18430310455,
+        "name": "stage721-combined-normal-999",
+        "sha256": "sha256:bc28e32650342564d720025f090f068c7cf6e0bb254921df4d507d4a2a73da31",
+        "size": 139434
+      },
+      "conclusion": "success",
+      "result": {
+        "coreProof": {
+          "addedHelperClasses": {
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class": "771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class": "4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class": "e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class": "076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class": "b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631"
+          },
+          "baseCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "changedClass": "org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class",
+          "changedClassSHA": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810",
+          "core": "dad54f114d04e789f0cd245762481719283c26f23f1eb28c9a1d57a343751904",
+          "productionAcceptance": false,
+          "unchangedEntries": 44352
+        },
+        "fixedEquivalence": {
+          "cold_a": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cold_b": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "issues": [],
+        "location": "unchanged normal fixed coords",
+        "nativeCombinedExactParity": true,
+        "nativeRegistryContractsExact": true,
+        "normalWaterRichCoverageClaim": false,
+        "originalCoastalWaterCoverageFailureRetained": false,
+        "productionAcceptance": false,
+        "scope": "native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim",
+        "seed": "999"
+      },
+      "exactResultLine": "2027-01-01T22:37:24.1635188Z P121_STAGE721_RESULT {\"coreProof\": {\"addedHelperClasses\": {\"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class\": \"771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class\": \"4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class\": \"e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class\": \"076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class\": \"b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631\"}, \"baseCore\": \"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\", \"changedClass\": \"org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class\", \"changedClassSHA\": \"b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810\", \"core\": \"dad54f114d04e789f0cd245762481719283c26f23f1eb28c9a1d57a343751904\", \"productionAcceptance\": false, \"unchangedEntries\": 44352}, \"fixedEquivalence\": {\"cold_a\": {\"common\": 12, \"mismatches\": []}, \"cold_b\": {\"common\": 12, \"mismatches\": []}, \"cross_cold\": {\"common\": 12, \"mismatches\": []}, \"cross_fresh\": {\"common\": 12, \"mismatches\": []}, \"nativePrephysicsCrossArm\": {\"common\": 12, \"mismatches\": []}}, \"issues\": [], \"location\": \"unchanged normal fixed coords\", \"nativeCombinedExactParity\": true, \"nativeRegistryContractsExact\": true, \"normalWaterRichCoverageClaim\": false, \"originalCoastalWaterCoverageFailureRetained\": false, \"productionAcceptance\": false, \"scope\": \"native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim\", \"seed\": 999}",
+      "nativeDriverLines": [
+        "2027-01-01T22:34:33.3828991Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"off\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"dad54f114d04e789f0cd245762481719283c26f23f1eb28c9a1d57a343751904\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe\", \"4,12\": \"57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79\", \"4,13\": \"5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded\", \"5,11\": \"15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9\", \"5,12\": \"30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92\", \"5,13\": \"540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866\", \"6,11\": \"d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf\", \"6,12\": \"a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5\", \"6,13\": \"fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b\", \"7,11\": \"d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e\", \"7,12\": \"6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281\", \"7,13\": \"21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742\"}, \"frames\": 40217, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 111.725}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe\", \"4,12\": \"57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79\", \"4,13\": \"5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded\", \"5,11\": \"15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9\", \"5,12\": \"30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92\", \"5,13\": \"540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866\", \"6,11\": \"d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf\", \"6,12\": \"a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5\", \"6,13\": \"fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b\", \"7,11\": \"d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e\", \"7,12\": \"6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281\", \"7,13\": \"21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742\"}, \"frames\": 40217, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 53.142}], \"policy\": {\"cold\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\", \"fresh\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\", \"preparation\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 999}",
+        "2027-01-01T22:37:23.4368548Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"on\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"dad54f114d04e789f0cd245762481719283c26f23f1eb28c9a1d57a343751904\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe\", \"4,12\": \"57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79\", \"4,13\": \"5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded\", \"5,11\": \"15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9\", \"5,12\": \"30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92\", \"5,13\": \"540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866\", \"6,11\": \"d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf\", \"6,12\": \"a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5\", \"6,13\": \"fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b\", \"7,11\": \"d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e\", \"7,12\": \"6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281\", \"7,13\": \"21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742\"}, \"frames\": 40217, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 109.223}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe\", \"4,12\": \"57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79\", \"4,13\": \"5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded\", \"5,11\": \"15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9\", \"5,12\": \"30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92\", \"5,13\": \"540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866\", \"6,11\": \"d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf\", \"6,12\": \"a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5\", \"6,13\": \"fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b\", \"7,11\": \"d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e\", \"7,12\": \"6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281\", \"7,13\": \"21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742\"}, \"frames\": 40217, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 53.19}], \"policy\": {\"cold\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\", \"fresh\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\", \"preparation\": \"a6a81a4d63840b87338bcded3b7a191c36f0ee0225e36e871e093a86db39c392\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 999}"
+      ],
+      "actualPhaseMarkers": [
+        "2027-01-01T22:33:33.8606772Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=84147997758 ownerCpuNs=1375564041 ownerAllocBytes=210750872 processCpuNs=175090000000 peakPending=91 peakSuspended=18 peakFlight=12 minLevelTps=14.333895683288574",
+        "2027-01-01T22:34:27.9477064Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=26498221398 ownerCpuNs=127885679 ownerAllocBytes=2123192 processCpuNs=52740000000 peakPending=20 peakSuspended=3 peakFlight=12 minLevelTps=13.911620140075684",
+        "2027-01-01T22:36:23.3709313Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=82397959824 ownerCpuNs=1286531041 ownerAllocBytes=206609936 processCpuNs=169540000000 peakPending=68 peakSuspended=20 peakFlight=12 minLevelTps=12.0",
+        "2027-01-01T22:37:18.4671463Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=26248450828 ownerCpuNs=123967480 ownerAllocBytes=2109208 processCpuNs=52070000000 peakPending=20 peakSuspended=3 peakFlight=12 minLevelTps=14.166666984558105"
+      ],
+      "actualTerminalRedMarker": []
+    },
+    {
+      "job": 164775545904,
+      "seed": "20261228",
+      "artifact": {
+        "id": 18429673597,
+        "name": "stage721-combined-normal-20261228-water",
+        "sha256": "sha256:d213c2e1619c4286665c7fd9e379265ad21801fa0f197f7d6f75a73a735dc99b",
+        "size": 139360
+      },
+      "conclusion": "success",
+      "result": {
+        "coreProof": {
+          "addedHelperClasses": {
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class": "771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class": "4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class": "e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class": "076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class": "b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631"
+          },
+          "baseCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "changedClass": "org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class",
+          "changedClassSHA": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810",
+          "core": "c3a3e25493ce2f873433ed476c47fe8b39f122419d807c15458ddfd90fac4a29",
+          "productionAcceptance": false,
+          "unchangedEntries": 44352
+        },
+        "fixedEquivalence": {
+          "cold_a": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cold_b": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "issues": [],
+        "location": "unchanged normal fixed coords",
+        "nativeCombinedExactParity": true,
+        "nativeRegistryContractsExact": true,
+        "normalWaterRichCoverageClaim": true,
+        "originalCoastalWaterCoverageFailureRetained": false,
+        "productionAcceptance": false,
+        "scope": "native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim",
+        "seed": "20261228"
+      },
+      "exactResultLine": "2027-01-01T22:35:44.9661000Z P121_STAGE721_RESULT {\"coreProof\": {\"addedHelperClasses\": {\"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class\": \"771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class\": \"4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class\": \"e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class\": \"076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class\": \"b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631\"}, \"baseCore\": \"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\", \"changedClass\": \"org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class\", \"changedClassSHA\": \"b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810\", \"core\": \"c3a3e25493ce2f873433ed476c47fe8b39f122419d807c15458ddfd90fac4a29\", \"productionAcceptance\": false, \"unchangedEntries\": 44352}, \"fixedEquivalence\": {\"cold_a\": {\"common\": 12, \"mismatches\": []}, \"cold_b\": {\"common\": 12, \"mismatches\": []}, \"cross_cold\": {\"common\": 12, \"mismatches\": []}, \"cross_fresh\": {\"common\": 12, \"mismatches\": []}, \"nativePrephysicsCrossArm\": {\"common\": 12, \"mismatches\": []}}, \"issues\": [], \"location\": \"unchanged normal fixed coords\", \"nativeCombinedExactParity\": true, \"nativeRegistryContractsExact\": true, \"normalWaterRichCoverageClaim\": true, \"originalCoastalWaterCoverageFailureRetained\": false, \"productionAcceptance\": false, \"scope\": \"native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim\", \"seed\": 20261228}",
+      "nativeDriverLines": [
+        "2027-01-01T22:33:39.8380145Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"on\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"c3a3e25493ce2f873433ed476c47fe8b39f122419d807c15458ddfd90fac4a29\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8\", \"4,12\": \"f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669\", \"4,13\": \"240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f\", \"5,11\": \"501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318\", \"5,12\": \"6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009\", \"5,13\": \"cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2\", \"6,11\": \"d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250\", \"6,12\": \"e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9\", \"6,13\": \"4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef\", \"7,11\": \"9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d\", \"7,12\": \"c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c\", \"7,13\": \"015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717\"}, \"frames\": 42187, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 83.661}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8\", \"4,12\": \"f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669\", \"4,13\": \"240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f\", \"5,11\": \"501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318\", \"5,12\": \"6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009\", \"5,13\": \"cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2\", \"6,11\": \"d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250\", \"6,12\": \"e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9\", \"6,13\": \"4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef\", \"7,11\": \"9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d\", \"7,12\": \"c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c\", \"7,13\": \"015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717\"}, \"frames\": 42187, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 37.133}], \"policy\": {\"cold\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\", \"fresh\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\", \"preparation\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 20261228}",
+        "2027-01-01T22:35:43.7293651Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"off\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"c3a3e25493ce2f873433ed476c47fe8b39f122419d807c15458ddfd90fac4a29\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8\", \"4,12\": \"f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669\", \"4,13\": \"240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f\", \"5,11\": \"501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318\", \"5,12\": \"6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009\", \"5,13\": \"cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2\", \"6,11\": \"d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250\", \"6,12\": \"e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9\", \"6,13\": \"4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef\", \"7,11\": \"9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d\", \"7,12\": \"c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c\", \"7,13\": \"015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717\"}, \"frames\": 42187, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 80.205}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"4,11\": \"ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8\", \"4,12\": \"f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669\", \"4,13\": \"240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f\", \"5,11\": \"501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318\", \"5,12\": \"6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009\", \"5,13\": \"cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2\", \"6,11\": \"d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250\", \"6,12\": \"e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9\", \"6,13\": \"4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef\", \"7,11\": \"9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d\", \"7,12\": \"c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c\", \"7,13\": \"015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717\"}, \"frames\": 42187, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 38.133}], \"policy\": {\"cold\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\", \"fresh\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\", \"preparation\": \"e4caaf9627aefafca0c388b23a201f9611d663907f24482b7f691c01c7ba48f9\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 20261228}"
+      ],
+      "actualPhaseMarkers": [
+        "2027-01-01T22:32:57.4351185Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=62745398505 ownerCpuNs=1292189823 ownerAllocBytes=331219432 processCpuNs=112650000000 peakPending=121 peakSuspended=17 peakFlight=12 minLevelTps=10.0",
+        "2027-01-01T22:33:35.6856610Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=18198296168 ownerCpuNs=98728721 ownerAllocBytes=1769440 processCpuNs=30620000000 peakPending=20 peakSuspended=5 peakFlight=12 minLevelTps=14.782608985900879",
+        "2027-01-01T22:35:00.7524995Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=62347204565 ownerCpuNs=1248212127 ownerAllocBytes=333842192 processCpuNs=99540000000 peakPending=122 peakSuspended=16 peakFlight=12 minLevelTps=11.428571701049805",
+        "2027-01-01T22:35:39.5517408Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=18748852715 ownerCpuNs=105900564 ownerAllocBytes=1779784 processCpuNs=30480000000 peakPending=18 peakSuspended=2 peakFlight=12 minLevelTps=14.782608985900879"
+      ],
+      "actualTerminalRedMarker": []
+    },
+    {
+      "job": 164775545780,
+      "seed": "7664610908521684819",
+      "artifact": {
+        "id": 18429422431,
+        "name": "stage721-combined-original-coastal-low-water",
+        "sha256": "sha256:119fb2a957625ba3954648d99d3a262c9ed588d4050eeb9c0774d530bdd0512b",
+        "size": 173313
+      },
+      "conclusion": "failure",
+      "result": {
+        "coreProof": {
+          "addedHelperClasses": {
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class": "771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class": "4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class": "e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class": "076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991",
+            "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class": "b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631"
+          },
+          "baseCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "changedClass": "org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class",
+          "changedClassSHA": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810",
+          "core": "d15d7c40600ccdf778a144103684716c72a0125fb2609ddf7b40f4ddd03e34ae",
+          "productionAcceptance": false,
+          "unchangedEntries": 44352
+        },
+        "fixedEquivalence": {
+          "cold_a": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cold_b": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "cross_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "issues": [],
+        "location": "original low-water fixed coastal coords",
+        "nativeCombinedExactParity": true,
+        "nativeRegistryContractsExact": true,
+        "normalWaterRichCoverageClaim": false,
+        "originalCoastalWaterCoverageFailureRetained": true,
+        "productionAcceptance": false,
+        "scope": "native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim",
+        "seed": "7664610908521684819"
+      },
+      "exactResultLine": "2027-01-01T22:38:31.0683584Z P121_STAGE721_RESULT {\"coreProof\": {\"addedHelperClasses\": {\"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class\": \"771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class\": \"4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class\": \"e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class\": \"076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991\", \"org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class\": \"b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631\"}, \"baseCore\": \"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\", \"changedClass\": \"org/powernukkitx/level/format/leveldb/LevelDBChunkSerializer.class\", \"changedClassSHA\": \"b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810\", \"core\": \"d15d7c40600ccdf778a144103684716c72a0125fb2609ddf7b40f4ddd03e34ae\", \"productionAcceptance\": false, \"unchangedEntries\": 44352}, \"fixedEquivalence\": {\"cold_a\": {\"common\": 12, \"mismatches\": []}, \"cold_b\": {\"common\": 12, \"mismatches\": []}, \"cross_cold\": {\"common\": 12, \"mismatches\": []}, \"cross_fresh\": {\"common\": 12, \"mismatches\": []}, \"nativePrephysicsCrossArm\": {\"common\": 12, \"mismatches\": []}}, \"issues\": [], \"location\": \"original low-water fixed coastal coords\", \"nativeCombinedExactParity\": true, \"nativeRegistryContractsExact\": true, \"normalWaterRichCoverageClaim\": false, \"originalCoastalWaterCoverageFailureRetained\": true, \"productionAcceptance\": false, \"scope\": \"native Stage717 exact core donor entries + exact Stage706b adapter; combined dry OFF/ON only, stable BE sort ON both, no speed or release claim\", \"seed\": 7664610908521684819}",
+      "nativeDriverLines": [
+        "2027-01-01T22:35:08.6713459Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"off\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"d15d7c40600ccdf778a144103684716c72a0125fb2609ddf7b40f4ddd03e34ae\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"21736,-71798\": \"37d13021dfd851d1c9420b3966b6f42281a99d2d714d0635c7fb35311a4eb8a3\", \"21736,-71799\": \"52131b6d1c80f35059782a374e4ce90eff5f02579b5569f3872695965ad3e12c\", \"21736,-71800\": \"16d407eb55ecdc18120ebe7d998fb7f5b0df6cac3ae13e876ad815c9d22a8907\", \"21737,-71798\": \"dffa0ceb450afce47bfe30cff86f7cfe436cfba2b3f5883b1ecd75b1a6f04947\", \"21737,-71799\": \"4bb0c1ed516d02faa4b26ddbaeabca41b503d63689cb5b289b27e402be42b535\", \"21737,-71800\": \"0167c3a22d59ac7d38849948afc906f784b263f2329d0312061184adbf1f1ca2\", \"21738,-71798\": \"728c4b08107c45bbdc741e11ad58e47906bb2358cbf2fe323960bfaa7098fc57\", \"21738,-71799\": \"f7948ccb8176beb71fcc1b6e0ce2b8a3d80ab2d21911c73f3467d0161a677976\", \"21738,-71800\": \"0e8ab4f0ad920145a0f5dac937116af1e6cd96c71dbf4c6221d7ecb83215a67d\", \"21739,-71798\": \"2843ac8869bccf30f2bad298ccbe305b6ae84fb87d6d9ad81d07b4e3ea0f26c1\", \"21739,-71799\": \"d1bb991e6978a9ff5c40c27d48f2aad2f62151645987c7b351f8e8863cbfdf1c\", \"21739,-71800\": \"bf4b231f81fdd29ae9d6560c6af0309bc26f1b55e355e91726303211fb528e2c\"}, \"frames\": 68537, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 142.638}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"off\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"21736,-71798\": \"37d13021dfd851d1c9420b3966b6f42281a99d2d714d0635c7fb35311a4eb8a3\", \"21736,-71799\": \"52131b6d1c80f35059782a374e4ce90eff5f02579b5569f3872695965ad3e12c\", \"21736,-71800\": \"16d407eb55ecdc18120ebe7d998fb7f5b0df6cac3ae13e876ad815c9d22a8907\", \"21737,-71798\": \"dffa0ceb450afce47bfe30cff86f7cfe436cfba2b3f5883b1ecd75b1a6f04947\", \"21737,-71799\": \"4bb0c1ed516d02faa4b26ddbaeabca41b503d63689cb5b289b27e402be42b535\", \"21737,-71800\": \"0167c3a22d59ac7d38849948afc906f784b263f2329d0312061184adbf1f1ca2\", \"21738,-71798\": \"728c4b08107c45bbdc741e11ad58e47906bb2358cbf2fe323960bfaa7098fc57\", \"21738,-71799\": \"f7948ccb8176beb71fcc1b6e0ce2b8a3d80ab2d21911c73f3467d0161a677976\", \"21738,-71800\": \"0e8ab4f0ad920145a0f5dac937116af1e6cd96c71dbf4c6221d7ecb83215a67d\", \"21739,-71798\": \"2843ac8869bccf30f2bad298ccbe305b6ae84fb87d6d9ad81d07b4e3ea0f26c1\", \"21739,-71799\": \"d1bb991e6978a9ff5c40c27d48f2aad2f62151645987c7b351f8e8863cbfdf1c\", \"21739,-71800\": \"bf4b231f81fdd29ae9d6560c6af0309bc26f1b55e355e91726303211fb528e2c\"}, \"frames\": 68537, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 48.59}], \"policy\": {\"cold\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\", \"fresh\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\", \"preparation\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 7664610908521684819}",
+        "2027-01-01T22:38:29.5527388Z P121_STAGE706_PROBE_DRIVER {\"adapter\": \"1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37\", \"arm\": \"on\", \"cgroup\": {\"cpu.max\": \"300000 100000\", \"memory.max\": \"6442450944\", \"memory.swap.max\": \"0\"}, \"core\": \"d15d7c40600ccdf778a144103684716c72a0125fb2609ddf7b40f4ddd03e34ae\", \"cpuAffinity\": [0, 1, 2], \"failed\": false, \"phases\": [{\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"fresh\", \"stoppedWal\": {\"fixedAcks\": {\"21736,-71798\": \"37d13021dfd851d1c9420b3966b6f42281a99d2d714d0635c7fb35311a4eb8a3\", \"21736,-71799\": \"52131b6d1c80f35059782a374e4ce90eff5f02579b5569f3872695965ad3e12c\", \"21736,-71800\": \"16d407eb55ecdc18120ebe7d998fb7f5b0df6cac3ae13e876ad815c9d22a8907\", \"21737,-71798\": \"dffa0ceb450afce47bfe30cff86f7cfe436cfba2b3f5883b1ecd75b1a6f04947\", \"21737,-71799\": \"4bb0c1ed516d02faa4b26ddbaeabca41b503d63689cb5b289b27e402be42b535\", \"21737,-71800\": \"0167c3a22d59ac7d38849948afc906f784b263f2329d0312061184adbf1f1ca2\", \"21738,-71798\": \"728c4b08107c45bbdc741e11ad58e47906bb2358cbf2fe323960bfaa7098fc57\", \"21738,-71799\": \"f7948ccb8176beb71fcc1b6e0ce2b8a3d80ab2d21911c73f3467d0161a677976\", \"21738,-71800\": \"0e8ab4f0ad920145a0f5dac937116af1e6cd96c71dbf4c6221d7ecb83215a67d\", \"21739,-71798\": \"2843ac8869bccf30f2bad298ccbe305b6ae84fb87d6d9ad81d07b4e3ea0f26c1\", \"21739,-71799\": \"d1bb991e6978a9ff5c40c27d48f2aad2f62151645987c7b351f8e8863cbfdf1c\", \"21739,-71800\": \"bf4b231f81fdd29ae9d6560c6af0309bc26f1b55e355e91726303211fb528e2c\"}, \"frames\": 68537, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 143.254}, {\"error\": null, \"exit\": 0, \"graceful\": true, \"mode\": \"on\", \"phase\": \"cold\", \"stoppedWal\": {\"fixedAcks\": {\"21736,-71798\": \"37d13021dfd851d1c9420b3966b6f42281a99d2d714d0635c7fb35311a4eb8a3\", \"21736,-71799\": \"52131b6d1c80f35059782a374e4ce90eff5f02579b5569f3872695965ad3e12c\", \"21736,-71800\": \"16d407eb55ecdc18120ebe7d998fb7f5b0df6cac3ae13e876ad815c9d22a8907\", \"21737,-71798\": \"dffa0ceb450afce47bfe30cff86f7cfe436cfba2b3f5883b1ecd75b1a6f04947\", \"21737,-71799\": \"4bb0c1ed516d02faa4b26ddbaeabca41b503d63689cb5b289b27e402be42b535\", \"21737,-71800\": \"0167c3a22d59ac7d38849948afc906f784b263f2329d0312061184adbf1f1ca2\", \"21738,-71798\": \"728c4b08107c45bbdc741e11ad58e47906bb2358cbf2fe323960bfaa7098fc57\", \"21738,-71799\": \"f7948ccb8176beb71fcc1b6e0ce2b8a3d80ab2d21911c73f3467d0161a677976\", \"21738,-71800\": \"0e8ab4f0ad920145a0f5dac937116af1e6cd96c71dbf4c6221d7ecb83215a67d\", \"21739,-71798\": \"2843ac8869bccf30f2bad298ccbe305b6ae84fb87d6d9ad81d07b4e3ea0f26c1\", \"21739,-71799\": \"d1bb991e6978a9ff5c40c27d48f2aad2f62151645987c7b351f8e8863cbfdf1c\", \"21739,-71800\": \"bf4b231f81fdd29ae9d6560c6af0309bc26f1b55e355e91726303211fb528e2c\"}, \"frames\": 68537, \"totalAcks\": 13}, \"success\": true, \"wallSeconds\": 48.04}], \"policy\": {\"cold\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\", \"fresh\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\", \"preparation\": \"e02b2c46da43b47c22e74cf121a6e9f63f02d30ad76b08878b09995b8627b7c6\"}, \"scope\": \"cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim\", \"seed\": 7664610908521684819}"
+      ],
+      "actualPhaseMarkers": [
+        "2027-01-01T22:34:11.8472746Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=114946237974 ownerCpuNs=1425618072 ownerAllocBytes=396201072 processCpuNs=183000000000 peakPending=83 peakSuspended=18 peakFlight=12 minLevelTps=11.0",
+        "2027-01-01T22:35:03.0606408Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=22848004988 ownerCpuNs=136771223 ownerAllocBytes=2151568 processCpuNs=45290000000 peakPending=22 peakSuspended=2 peakFlight=12 minLevelTps=13.934426307678223",
+        "2027-01-01T22:37:33.7163580Z P121_STAGE706_PROBE GEN_DONE phase=fresh targets=12 wallNs=118288839004 ownerCpuNs=1502430432 ownerAllocBytes=396080344 processCpuNs=213330000000 peakPending=86 peakSuspended=18 peakFlight=12 minLevelTps=13.600000381469727",
+        "2027-01-01T22:38:23.9572012Z P121_STAGE706_PROBE GEN_DONE phase=cold targets=12 wallNs=23097901032 ownerCpuNs=148834600 ownerAllocBytes=2164224 processCpuNs=46960000000 peakPending=20 peakSuspended=2 peakFlight=12 minLevelTps=13.923013687133789"
+      ],
+      "actualTerminalRedMarker": [
+        "2027-01-01T22:38:31.0658530Z P121_STAGE714_DIAGNOSTIC {\"diagnosticComparable\": true, \"diagnosticIssues\": [], \"fixedEquivalence\": {\"cold_a\": {\"common\": 12, \"mismatches\": []}, \"cold_b\": {\"common\": 12, \"mismatches\": []}, \"cross_cold\": {\"common\": 12, \"mismatches\": []}, \"cross_fresh\": {\"common\": 12, \"mismatches\": []}, \"nativePrephysicsCrossArm\": {\"common\": 12, \"mismatches\": []}}, \"modeA\": \"off\", \"modeB\": \"on\", \"nativeRegistryContractsExact\": true, \"originalFunctionalPaired\": false, \"originalIssues\": [\"a/fresh: actual water-rich fixed target coverage absent\", \"a/cold: actual water-rich fixed target coverage absent\", \"b/fresh: actual water-rich fixed target coverage absent\", \"b/cold: actual water-rich fixed target coverage absent\"], \"productionAcceptance\": false, \"scope\": \"seed-parameterized exact native Stage706 checker; original coastal gate unchanged, no production or speed claim\", \"seed\": \"7664610908521684819\", \"semanticComparisons\": {\"cold_a\": {\"common\": 12, \"details\": {\"(21736, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}}}, \"cold_b\": {\"common\": 12, \"details\": {\"(21736, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}}}, \"cross_cold\": {\"common\": 12, \"details\": {\"(21736, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}}}, \"cross_fresh\": {\"common\": 12, \"details\": {\"(21736, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21736, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21737, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21738, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71798)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71799)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}, \"(21739, -71800)\": {\"canonicalEqual\": true, \"rawEqual\": true, \"semanticDiff\": [], \"topLevelOrderEqual\": true}}}}, \"waterCoverageIssues\": [\"a/fresh: actual water-rich fixed target coverage absent\", \"a/cold: actual water-rich fixed target coverage absent\", \"b/fresh: actual water-rich fixed target coverage absent\", \"b/cold: actual water-rich fixed target coverage absent\"]}",
+        "2027-01-01T22:38:31.1307567Z     if coastal:raise AssertionError('original coastal water coverage red intentionally retained; no release')",
+        "2027-01-01T22:38:31.1308556Z AssertionError: original coastal water coverage red intentionally retained; no release"
+      ]
+    }
+  ]
+}
