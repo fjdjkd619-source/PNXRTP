@@ -1,0 +1,239 @@
+{
+  "scope": "Actual Nexuz server-side metrics, real user normal Bedrock phone, no client packet receipt proof. User observed ~30s standing in void, underground mobs visible through missing chunks, creeper killed player in void. First walk phase mixed actual sprint flags and stalled; sprint truncated at death, no release.",
+  "nativeParsed": {
+    "scope": "actual host-native server send completion / sampled unique server-used lower bound, NOT client receipt/rendering or durable raw/ACK proof",
+    "boundedStop": "operator",
+    "errors": [],
+    "hardware": {
+      "exactCgroupV2": true,
+      "matches3cpu6GiB_noOomKill": false,
+      "cpus": 3,
+      "maxHeapMiB": 2560,
+      "cpuQuota": 300000,
+      "cpuPeriod": 100000,
+      "memoryLimitMiB": 6451.19921875,
+      "memorySamplePeakMiB": 2390.17578125,
+      "oomKillDelta": 0,
+      "cpuUsageUsDelta": 463795498,
+      "cpuThrottledUsDelta": 0
+    },
+    "spawns": [
+      {
+        "id": "P1",
+        "loginEventToObservedSpawnMs": 88735,
+        "health": 20,
+        "inDimension": true
+      }
+    ],
+    "phases": [
+      {
+        "label": "join",
+        "phaseNo": 1,
+        "samples": 190,
+        "lastSampleMs": 189199,
+        "tpsMin": 16.65,
+        "tpsMedian": 20,
+        "intervalP95Ms": 1007,
+        "probeP95Ms": 0.653,
+        "maxSeparation": null,
+        "lastDirectionCosine": null,
+        "players": {
+          "P1": {
+            "samples": 129,
+            "sampledSeconds": 128,
+            "netBlocks": 103.597,
+            "allNearReadyMin": 1,
+            "allNearUsedMin": 1,
+            "minHealth": 13,
+            "distinctServerUsedLowerBoundPerSec": 0.875,
+            "serverLevelChunkSendsPerSec": 0.8828125,
+            "rollingApprox6s": {
+              "windows": 123,
+              "below1perSec": 71,
+              "minRate": 0
+            },
+            "pendingPeak": 589,
+            "suspendedPeak": 141,
+            "inFlightPeak": 12,
+            "serverSideMotionEvidence": false
+          }
+        }
+      },
+      {
+        "label": "walk",
+        "phaseNo": 2,
+        "samples": 96,
+        "lastSampleMs": 95349,
+        "tpsMin": 16.62,
+        "tpsMedian": 20,
+        "intervalP95Ms": 1063,
+        "probeP95Ms": 0.52,
+        "maxSeparation": null,
+        "lastDirectionCosine": null,
+        "players": {
+          "P1": {
+            "samples": 96,
+            "sampledSeconds": 95,
+            "netBlocks": 109.112,
+            "allNearReadyMin": 6,
+            "allNearUsedMin": 6,
+            "minHealth": 9,
+            "distinctServerUsedLowerBoundPerSec": 1.0842105263157895,
+            "serverLevelChunkSendsPerSec": 1.2526315789473683,
+            "rollingApprox6s": {
+              "windows": 90,
+              "below1perSec": 45,
+              "minRate": 0
+            },
+            "pendingPeak": 252,
+            "suspendedPeak": 138,
+            "inFlightPeak": 12,
+            "serverSideMotionEvidence": false
+          }
+        }
+      },
+      {
+        "label": "sprint",
+        "phaseNo": 3,
+        "samples": 45,
+        "lastSampleMs": 44663,
+        "tpsMin": 16.63,
+        "tpsMedian": 20,
+        "intervalP95Ms": 1000,
+        "probeP95Ms": 0.528,
+        "maxSeparation": null,
+        "lastDirectionCosine": null,
+        "players": {
+          "P1": {
+            "samples": 26,
+            "sampledSeconds": 25,
+            "netBlocks": 173.615,
+            "allNearReadyMin": 8,
+            "allNearUsedMin": 8,
+            "minHealth": 0,
+            "distinctServerUsedLowerBoundPerSec": 3.04,
+            "serverLevelChunkSendsPerSec": 3.84,
+            "rollingApprox6s": {
+              "windows": 20,
+              "below1perSec": 14,
+              "minRate": 0
+            },
+            "pendingPeak": 215,
+            "suspendedPeak": 111,
+            "inFlightPeak": 11,
+            "serverSideMotionEvidence": false
+          }
+        }
+      }
+    ],
+    "releaseAccepted": false
+  },
+  "firstWalk32s": {
+    "samples": 32,
+    "sampledSeconds": 31,
+    "netBlocks": 45.435,
+    "distinctNewServerUsedLower": 10,
+    "serverSends": 10,
+    "nearMin": 6,
+    "minHealth": 16,
+    "sprintSamples": 5,
+    "minGlobalTps": 18.48,
+    "minLevelTps": 17,
+    "peakPending": 252,
+    "peakSuspended": 138,
+    "lowerRate": 0.3225806451612903,
+    "rollingApprox6s": {
+      "n": 26,
+      "below1": 26,
+      "min": 0
+    }
+  },
+  "sprintBeforeDeath": {
+    "samples": 19,
+    "sampledSeconds": 18,
+    "netBlocks": 87.139,
+    "distinctNewServerUsedLower": 18,
+    "serverSends": 18,
+    "nearMin": 8,
+    "minHealth": 3,
+    "sprintSamples": 15,
+    "minGlobalTps": 16.63,
+    "minLevelTps": 5,
+    "peakPending": 215,
+    "peakSuspended": 110,
+    "lowerRate": 1,
+    "rollingApprox6s": {
+      "n": 13,
+      "below1": 9,
+      "min": 0
+    }
+  },
+  "nativeLogStageCounts": {
+    "anchor": 722,
+    "prepared": 235,
+    "persisted": 234
+  },
+  "anchorToPreparedSeconds": {
+    "n": 235,
+    "median": 122,
+    "p90": 2950,
+    "max": 3082
+  },
+  "preparedToPersistedSeconds": {
+    "n": 234,
+    "median": 1,
+    "p90": 3,
+    "max": 5
+  },
+  "exactFailedTarget": {
+    "x": 5,
+    "z": 12,
+    "cells": 844,
+    "nativeAnchorCompleted": "17:59:39",
+    "prepared": "18:01:10",
+    "failed": "18:01:11",
+    "stack": [
+      "2027-01-01 18:01:11 [main] ERROR - [PNX-Terra] Durable target persistence failed chunk=ChunkPos[x=5, z=12]",
+      "java.io.IOException: Target finalization failed; applied acknowledgement withheld for ChunkPos[x=5, z=12]",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.persist(ChunkFinalizationCoordinator.java:155)",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.PnxCrossChunkFinalizer.persistTarget(PnxCrossChunkFinalizer.java:108)",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.PnxCrossChunkFinalizer.lambda$publishAfterStorageComplete$1(PnxCrossChunkFinalizer.java:150)",
+      "\tat org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor$LevelExecutor.drain(PnxLevelExecutor.java:118)",
+      "\tat org.powernukkitx.terra.crosschunk.runtime.PnxLevelExecutor$LevelExecutor.drainScheduled(PnxLevelExecutor.java:87)",
+      "\tat org.powernukkitx.scheduler.TaskHandler.run(TaskHandler.java:92)",
+      "\tat org.powernukkitx.scheduler.ServerScheduler.runTasks(ServerScheduler.java:536)",
+      "\tat org.powernukkitx.scheduler.ServerScheduler.mainThreadHeartbeat(ServerScheduler.java:493)",
+      "\tat org.powernukkitx.level.Level.doTick(Level.java:2221)",
+      "\tat org.powernukkitx.level.Level.tickAndAdjustTickRate(Level.java:2112)",
+      "\tat org.powernukkitx.Server.checkTickUpdates(Server.java:1364)",
+      "\tat org.powernukkitx.Server.tick(Server.java:1503)",
+      "\tat org.powernukkitx.Server.tickProcessor(Server.java:1312)",
+      "\tat org.powernukkitx.Server.start(Server.java:1295)",
+      "\tat org.powernukkitx.Server.<init>(Server.java:832)",
+      "\tat org.powernukkitx.PowerNukkitX.main(PowerNukkitX.java:250)",
+      "\tat org.powernukkitx.JarStart.main(JarStart.java:20)",
+      "Caused by: java.io.IOException: Durable prephysics projected-cell hash mismatch ChunkPos[x=5, z=12] cells=844",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.PnxDurableProjectionReadback.verify(PnxDurableProjectionReadback.java:66)",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle.saveDurably(PnxChunkHandle.java:262)",
+      "\tat org.powernukkitx.terra.crosschunk.finalize.ChunkFinalizationCoordinator.persist(ChunkFinalizationCoordinator.java:141)",
+      "\t... 16 more",
+      "2027-01-01 18:01:11 [main] ERROR - Permanent chunk generation failure in level 'world'; generation halted until Level reopen/recovery; repeated failures are counted without further stack traces",
+      "org.powernukkitx.level.generator.PermanentGenerationException: Durable chunk publication failed",
+      "\tat org.powernukkitx.level.generator.ChunkGenerationManager.failChunkPublication(ChunkGenerationManager.java:1479)"
+    ],
+    "applyReady": "18:00:46"
+  },
+  "applyReadyToPreparedSeconds": {
+    "n": 235,
+    "median": 20,
+    "p90": 62,
+    "max": 2883
+  },
+  "applyReadyToPreparedAfterActualLoginSeconds": {
+    "n": 233,
+    "median": 20,
+    "p90": 59,
+    "max": 127
+  },
+  "applyReadyCount": 404
+}
