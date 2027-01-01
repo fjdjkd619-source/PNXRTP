@@ -1,0 +1,75 @@
+{
+  "scope": "Stage612 diagnostic actual paired native results; verifier stopped at stale inherited assertion before official pair completion. Independent fixed raw/ACK common79 zero diffs both seeds; no promotion. Corrected verifier object 674775ed53c8bc2ded9073afc944e13c5d317c83 not merged: candidate failed positive reduction on seed20261228 and speed regressions. All original gates retained.",
+  "run": 53088786210,
+  "contract": 574430,
+  "seeds": [
+    {
+      "seed": 999,
+      "job": 164395244152,
+      "fresh": {
+        "broad": 4691,
+        "selected": 4537,
+        "reducedTargets": 86
+      },
+      "cold": {
+        "broad": 3611,
+        "selected": 3556,
+        "reducedTargets": 32
+      },
+      "slow": [
+        2.625,
+        2.625
+      ],
+      "fast": [
+        2.208,
+        2
+      ],
+      "tps": [
+        16.92,
+        17.26
+      ],
+      "nearFast": [
+        3,
+        2
+      ],
+      "coldSeconds": [
+        19,
+        23.5
+      ],
+      "strict": false
+    },
+    {
+      "seed": 20261228,
+      "job": 164395243890,
+      "fresh": {
+        "broad": 5073,
+        "selected": 5073
+      },
+      "cold": {
+        "broad": 3543,
+        "selected": 3543
+      },
+      "slow": [
+        2.375,
+        2.042
+      ],
+      "fast": [
+        1.917,
+        1.333
+      ],
+      "tps": [
+        17.49,
+        17.38
+      ],
+      "nearFast": [
+        1,
+        3
+      ],
+      "coldSeconds": [
+        44,
+        43
+      ],
+      "strict": false
+    }
+  ]
+}
