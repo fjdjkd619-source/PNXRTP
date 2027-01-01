@@ -1,0 +1,43 @@
+{
+  "stage": 702,
+  "status": "NEGATIVE_NO_SAFE_REORDER_PROOF",
+  "scope": "Verified local archived GitHub Stage680 kit only. Source audit; no native movement benchmark; no Nexuz or deployment.",
+  "artifact": {
+    "run": 53180361225,
+    "id": 18418112975,
+    "adapterSha256": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74"
+  },
+  "exactNativeClasses": {
+    "PnxLevelExecutor.class": "e97aa3cd6c5c3a8057322472f5b467c41a0716f9b5bc05fdac5569aa1a1495bb",
+    "PnxLevelExecutor$LevelExecutor.class": "b8983f3adbc64708de3ebe309e249cbe5f17bf01690fb4d4ec18d01c6b34ea2f",
+    "PnxCrossChunkFinalizer.class": "76eb95021a1988a1df12c49c6545205ac7b38d5982646f0593108d5fd94cbc18",
+    "ChunkFinalizationCoordinator.class": "0b0ad678cc4b43d02084a281c6d58326e8c967e62168a28d1705b92bf01401c6",
+    "PnxChunkHandle.class": "444766c1ac63566925ef45f0c45ba0a06bde5c39b820ec47c8f97ea4c1aa84e3"
+  },
+  "pinnedSourceBlobs": {
+    "PnxLevelExecutor.java": "c847fd014eb454f1beead3917e8cbbf211426112",
+    "PnxGenerationJournalRuntime.java": "40bef4aeab2d9ed93c47e9190a152904fd1c0230",
+    "PnxCrossChunkFinalizer.java": "5e6aa8c68d641dcfeea3eac908f3fe78c5502878",
+    "ChunkFinalizationCoordinator.java": "658bdb69e40b9e3c2944db39d2c097b7e6abd89b",
+    "PnxChunkHandle.java": "f09fbd3d1e3ff9d1e186a9b1410dec5ea6803b20",
+    "Level.java": "22cc152d6cf79edda366f2273e81d165e3587266",
+    "Stage700CloseProbe.java": "e26a3d06d4334c2a13baf6672d504318e3c05720"
+  },
+  "nativeClassInspection": "Read-only Python ZIP + JVM constant-pool method/field references from exact frozen adapter, not source-only assumption; no write to artifact or host. Native nested executor references pending:ArrayDeque, addLast, pollFirst, scheduleTask, scheduleDelayedTask, drain, Level.isClosing, draining. Native finalizer references scheduleTargetPersistence, beginTargetPersistence, prepareProjected, Executor.execute. Native coordinator references CompletableFuture.thenApplyAsync, ChunkHandle.saveDurably, confirmEntitySpawnIntents, confirmBlockEntityIntents, applyPhysicsIntents and PlacementJournal.appendChunkApplied. Native PnxChunkHandle references Level.updateAround(III). Source gives exact local ordering and semantics; no semantic source-to-class proof of all unrelated instructions asserted.",
+  "sourceFindings": [
+    "PnxLevelExecutor.execute synchronized: scheduler first wake accepted before addLast; normal drain BATCH=4, deadline now+2ms, each command run indivisible, pollFirst FIFO, next heartbeat delayed1. Close drain shares executor and draining guard; close ownership Stage696 separately in flight. Changing dispatcher ordering could interact with lifecycle and cannot be inferred safe from task identity alone.",
+    "PnxCrossChunkFinalizer.prepareTarget uses projected preparation thenAccept putPendingFinalization; prepare's second thenApplyAsync on PnxLevelExecutor is generic CompletableFuture continuation containing staged block/entity intent mutation. Queued runtime type isn't explicit target metadata. Publication hook after storage COMPLETE captures runtime/target/chunk in anonymous lambda and only completes future after durable save+ACK+owner release. Both task families share same FIFO.",
+    "PnxGenerationJournalRuntime.scheduleTargetPersistence excludes prepared groups/boundary/fixture and requires exact pending active target. beginTargetPersistence validates exact prepared identity and exclusivity. These per-target guards do not prove commuting effects across different targets. No crossing opaque/unknown work is permitted.",
+    "ChunkFinalizationCoordinator.persist validates same prepared loaded handle, recomputes digest and existing ACK, then saves; confirms entities and block entities; dispatches physics; appends chunk-applied ACK. PnxChunkHandle.applyPhysicsIntents checks six-neighbor loaded chunks then Level.updateAround queues both layers of adjacent positions through normal Level tick loop. Thus queue order can change cross-target neighbor update observations/order even when unique target coordinate and same runtime; no proved commutativity for actor side effects or publication against shared tick state.",
+    "Stage700CloseProbe existing read-only reflection shows only publication lambdas with captured exact target/chunk/runtime are classifiable under runtime→executor ordered monitor snapshot and exact physical prepared/COMPLETE/unavailable checks. It is not type metadata or evidence that a different target is independent. A generic prepare continuation or opaque Runnable is a hard barrier, cannot skip it."
+  ],
+  "recommendation": "Reject owner FIFO prioritization now. No native code change; no threshold relaxation, no branch deployed. A read-only native movement diagnostic could sample actual current-player centers and existing FIFO snapshots on true owner thread, classify only publication callbacks via exact captures and current runtime-map/physical identity, report a near callback behind preceding far/opaque callbacks, keeping opaque barriers. Use exact archived core/adapter, no writes, no close calls, no inserted tasks, no claim of wait time without real enqueue timestamp and no claim of independence from spatial separation. If such samples show many near-behind-far cases, next experiment must characterize exact dependency footprints and cross-tick effects, not reorder by distance alone.",
+  "notMeasured": [
+    "actual near callback behind far count",
+    "enqueue-to-run time for publication callbacks",
+    "owner queue CPU overhead",
+    "physics/actor commutativity",
+    "Nexuz performance"
+  ],
+  "productionAcceptance": false
+}
