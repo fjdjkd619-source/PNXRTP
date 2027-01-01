@@ -1,0 +1,596 @@
+{
+  "scope": "Exact native cloud Stage700d condition-driven explicit level unload, retained stopped CRC/WAL and native raw proof; separate duplicate callback and anchor scheduler liveness; no Nexuz, phone or production acceptance",
+  "run": 53200331304,
+  "forensicOld": {
+    "job": 164745765773,
+    "conclusion": "success"
+  },
+  "pairs": [
+    {
+      "job": 164745856948,
+      "artifact": 18426625372,
+      "artifactDigest": "3bb18d6106f9a1abf90500bf0d415334967eafd12ec062963d2e7304424b1a8c",
+      "driver": [
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "off",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "off",
+          "nativeError": false,
+          "nativeExit": true,
+          "nativeFailureLines": [],
+          "nativeFileLogSha256": "6a9809d5e7a94fcf2bf3bb105c0c2b0b354caddb54955fae46fa79f789dd4239",
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "0"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "stdoutSha256": "80f54837d2fae573d08be398d065085123f19f62ec167022486c1239e001b5ca",
+          "stoppedWalBytes": 23463828,
+          "stoppedWalSha256": "169405b1eab6449ed934bdd89df6c91d8eab3006a2b9217a31eead3691dfcbc2",
+          "walError": null,
+          "walFrames": 52689,
+          "wallSeconds": 104.034
+        },
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "on",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "on",
+          "nativeError": false,
+          "nativeExit": true,
+          "nativeFailureLines": [],
+          "nativeFileLogSha256": "28604b8ed594ee17c603df186294c12ae3f371d0f68bfb9d66387a48d6e96042",
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "601"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "stdoutSha256": "59a7e48b5ca6193fccd67b14650d5569d7ae66398685bd947de24baad928a4b4",
+          "stoppedWalBytes": 23548331,
+          "stoppedWalSha256": "e5d182489ef05d89c022834cbaef497f6e82691712a28d9f71cd7cd4894bf99e",
+          "walError": null,
+          "walFrames": 52750,
+          "wallSeconds": 99.53
+        }
+      ],
+      "proof": {
+        "arms": {
+          "off": {
+            "actualAck": {
+              "4,-3": "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933",
+              "4,-8": "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f",
+              "5,-3": "4c8580c4c6af4eace1c4d3f214d55bd983c9ce1df91690cc98c8525eedcbe0d9",
+              "5,-8": "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7",
+              "6,-8": "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238",
+              "7,-3": "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e",
+              "7,-8": "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8",
+              "8,-8": "ccf7ef72e76c842ee2f7d4b5be5c3e93b94991e62cf26c87f975d6cb57088ad9",
+              "9,-4": "332c6bafacb4e98b6a00172abf3652324cd4afe3d8286f4a108c63ac56daeefa",
+              "9,-6": "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70",
+              "9,-7": "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be",
+              "9,-8": "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc"
+            },
+            "allNativeDurableClean": false,
+            "callbacks": [
+              "4,-3",
+              "4,-8",
+              "5,-3",
+              "5,-8",
+              "7,-3",
+              "8,-3",
+              "8,-8",
+              "9,-3",
+              "9,-4",
+              "9,-6",
+              "9,-7"
+            ],
+            "conditionReached": true,
+            "duplicates": [
+              "6,-8",
+              "7,-8",
+              "9,-8"
+            ],
+            "elapsedCloseMs": 795,
+            "exactTargets": [
+              "4,-3",
+              "4,-8",
+              "5,-3",
+              "5,-8",
+              "6,-8",
+              "7,-3",
+              "7,-8",
+              "8,-8",
+              "9,-4",
+              "9,-6",
+              "9,-7",
+              "9,-8"
+            ],
+            "fallback": [
+              "6,-8",
+              "7,-8",
+              "9,-8"
+            ],
+            "orderedTargets": [
+              [
+                "8,-8",
+                "ccf7ef72e76c842ee2f7d4b5be5c3e93b94991e62cf26c87f975d6cb57088ad9"
+              ],
+              [
+                "4,-3",
+                "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933"
+              ],
+              [
+                "5,-3",
+                "4c8580c4c6af4eace1c4d3f214d55bd983c9ce1df91690cc98c8525eedcbe0d9"
+              ],
+              [
+                "9,-4",
+                "332c6bafacb4e98b6a00172abf3652324cd4afe3d8286f4a108c63ac56daeefa"
+              ],
+              [
+                "9,-6",
+                "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70"
+              ],
+              [
+                "9,-7",
+                "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be"
+              ],
+              [
+                "9,-8",
+                "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc"
+              ],
+              [
+                "7,-3",
+                "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e"
+              ],
+              [
+                "5,-8",
+                "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7"
+              ],
+              [
+                "4,-8",
+                "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f"
+              ],
+              [
+                "7,-8",
+                "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8"
+              ],
+              [
+                "6,-8",
+                "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238"
+              ]
+            ],
+            "peakBytes": 2261979136,
+            "postRaw": {
+              "4,-3": [
+                1465,
+                "fa5d744c59e06ae52288433300d0958301aee39d1b2414d8a86ee4596acbd59e"
+              ],
+              "4,-8": [
+                1499,
+                "40864b005203f2e93c103bfeb6ed1c8924b5bd03295cf5a0cfa96336278505f7"
+              ],
+              "5,-3": [
+                1191,
+                "cca97f6260c8a6a2dd77837d956ac9c422310f525dec7645090bc1e288f735b5"
+              ],
+              "5,-8": [
+                720,
+                "39de7feedf1c7cbf78b42d6e4038f2f8415df2640e160ad3511ed29e82f8415e"
+              ],
+              "6,-8": [
+                1070,
+                "3e205b0d6b091162eb1daa3f861007638be6771abaab39ba6746a777d17d86e2"
+              ],
+              "7,-3": [
+                1299,
+                "92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+              ],
+              "7,-8": [
+                1657,
+                "e98d5a6f49cc52289082a56c70b50c398fbd6795a2ac499aff3ee2f9c20f1eac"
+              ],
+              "8,-8": [
+                1194,
+                "739e0f3f2356a7c23bd91348934d2c02dccc0bc296d0a5b949579d9304d3ce58"
+              ],
+              "9,-4": [
+                1127,
+                "de667f7eb9cbaaecbdea1115298efa5c08882134347eb44e7a7d6c0d70121064"
+              ],
+              "9,-6": [
+                1117,
+                "94ed117b3efc54e8874ef2e2e52098f3ca722d16ee5764a268a6f9a88da6d621"
+              ],
+              "9,-7": [
+                1468,
+                "0c0cbdcdf39a3231c0ed938cf4a159fdc9691dd0962ac178bfb95b715c5d0e62"
+              ],
+              "9,-8": [
+                1653,
+                "e9cd738e69865fd8a3a2860cb5e82f6d9ac236899d271d07af87444a6730fec4"
+              ]
+            },
+            "skippedScheduled": [],
+            "specificOwnershipPass": true
+          },
+          "on": {
+            "actualAck": {
+              "0,0": "23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98",
+              "4,-3": "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933",
+              "4,-8": "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f",
+              "5,-3": "4c8580c4c6af4eace1c4d3f214d55bd983c9ce1df91690cc98c8525eedcbe0d9",
+              "5,-8": "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7",
+              "6,-3": "f58c66f7e1f4d72a799008ed1222b3f98a1066f96faa45383e9b6e26d27eb96b",
+              "6,-8": "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238",
+              "7,-3": "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e",
+              "7,-8": "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8",
+              "8,-8": "ccf7ef72e76c842ee2f7d4b5be5c3e93b94991e62cf26c87f975d6cb57088ad9",
+              "9,-6": "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70",
+              "9,-7": "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be",
+              "9,-8": "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc"
+            },
+            "allNativeDurableClean": true,
+            "callbacks": [
+              "0,0",
+              "4,-3",
+              "4,-8",
+              "5,-3",
+              "5,-8",
+              "6,-3",
+              "6,-8",
+              "7,-3",
+              "7,-8",
+              "8,-3",
+              "8,-8",
+              "9,-3",
+              "9,-6",
+              "9,-7",
+              "9,-8"
+            ],
+            "conditionReached": true,
+            "duplicates": [],
+            "elapsedCloseMs": 771,
+            "exactTargets": [
+              "0,0",
+              "4,-3",
+              "4,-8",
+              "5,-3",
+              "5,-8",
+              "6,-3",
+              "6,-8",
+              "7,-3",
+              "7,-8",
+              "8,-8",
+              "9,-6",
+              "9,-7",
+              "9,-8"
+            ],
+            "fallback": [],
+            "orderedTargets": [
+              [
+                "4,-3",
+                "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933"
+              ],
+              [
+                "9,-6",
+                "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70"
+              ],
+              [
+                "9,-7",
+                "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be"
+              ],
+              [
+                "5,-3",
+                "4c8580c4c6af4eace1c4d3f214d55bd983c9ce1df91690cc98c8525eedcbe0d9"
+              ],
+              [
+                "4,-8",
+                "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f"
+              ],
+              [
+                "8,-8",
+                "ccf7ef72e76c842ee2f7d4b5be5c3e93b94991e62cf26c87f975d6cb57088ad9"
+              ],
+              [
+                "5,-8",
+                "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7"
+              ],
+              [
+                "6,-8",
+                "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238"
+              ],
+              [
+                "7,-8",
+                "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8"
+              ],
+              [
+                "9,-8",
+                "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc"
+              ],
+              [
+                "6,-3",
+                "f58c66f7e1f4d72a799008ed1222b3f98a1066f96faa45383e9b6e26d27eb96b"
+              ],
+              [
+                "0,0",
+                "23b75388dd6f55ac20ed069c115cde92079fd31d5f7dc0ab028d2d4f01437e98"
+              ],
+              [
+                "7,-3",
+                "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e"
+              ]
+            ],
+            "peakBytes": 2227195904,
+            "postRaw": {
+              "0,0": [
+                972,
+                "92cf3586c62aab3ce2fc5f8f0397bf50e627aa793bb38021edf227957dddcf44"
+              ],
+              "4,-3": [
+                1465,
+                "fa5d744c59e06ae52288433300d0958301aee39d1b2414d8a86ee4596acbd59e"
+              ],
+              "4,-8": [
+                1499,
+                "40864b005203f2e93c103bfeb6ed1c8924b5bd03295cf5a0cfa96336278505f7"
+              ],
+              "5,-3": [
+                1191,
+                "cca97f6260c8a6a2dd77837d956ac9c422310f525dec7645090bc1e288f735b5"
+              ],
+              "5,-8": [
+                720,
+                "39de7feedf1c7cbf78b42d6e4038f2f8415df2640e160ad3511ed29e82f8415e"
+              ],
+              "6,-3": [
+                1068,
+                "4e7bb4c30e921c2284f9f1bf50b9b2bea84e150ea056ee863a84a67a7d8c2156"
+              ],
+              "6,-8": [
+                1070,
+                "3e205b0d6b091162eb1daa3f861007638be6771abaab39ba6746a777d17d86e2"
+              ],
+              "7,-3": [
+                1299,
+                "92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+              ],
+              "7,-8": [
+                1657,
+                "e98d5a6f49cc52289082a56c70b50c398fbd6795a2ac499aff3ee2f9c20f1eac"
+              ],
+              "8,-8": [
+                1194,
+                "739e0f3f2356a7c23bd91348934d2c02dccc0bc296d0a5b949579d9304d3ce58"
+              ],
+              "9,-6": [
+                1117,
+                "94ed117b3efc54e8874ef2e2e52098f3ca722d16ee5764a268a6f9a88da6d621"
+              ],
+              "9,-7": [
+                1468,
+                "0c0cbdcdf39a3231c0ed938cf4a159fdc9691dd0962ac178bfb95b715c5d0e62"
+              ],
+              "9,-8": [
+                1653,
+                "e9cd738e69865fd8a3a2860cb5e82f6d9ac236899d271d07af87444a6730fec4"
+              ]
+            },
+            "skippedScheduled": [
+              "0,0",
+              "4,-8",
+              "5,-8",
+              "6,-3",
+              "6,-8",
+              "7,-3",
+              "7,-8",
+              "8,-3",
+              "8,-8",
+              "9,-3",
+              "9,-8"
+            ],
+            "specificOwnershipPass": true
+          }
+        },
+        "commonDifferences": [],
+        "commonNativeRawAck": 36,
+        "issues": [],
+        "nativeRaceReproducedAndFixed": true,
+        "productionAcceptance": false,
+        "retainedNativeWalReplay": {
+          "off": {
+            "ackCount": 36,
+            "exactStoppedWalAndRawReplay": true,
+            "nativeError": false,
+            "rawCount": 36,
+            "walFrames": 52689
+          },
+          "on": {
+            "ackCount": 37,
+            "exactStoppedWalAndRawReplay": true,
+            "nativeError": false,
+            "rawCount": 37,
+            "walFrames": 52750
+          }
+        },
+        "scope": "native loopback headless conditional close, true prephysics raw and stopped CRC WAL ACK; no performance/mobile/Nexuz acceptance"
+      }
+    },
+    {
+      "job": 164745857098,
+      "artifact": 18426600702,
+      "artifactDigest": "dacbbdf79b765eef136b1b24c8bf0e960b469ac81bb7193cdcf204a084b0faa6",
+      "driver": [
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "on",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "on",
+          "nativeError": true,
+          "nativeExit": true,
+          "nativeFailureLines": [
+            "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+          ],
+          "nativeFileLogSha256": "5afc4df56ac3517da217fa31e57112656e6bbcb62376a293bf47a91976570787",
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "155"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "stdoutSha256": "1b8c470d6d5673e899f2722ddf9af351a5b33b3c98cb6c80438aa88eeab4581b",
+          "stoppedWalBytes": 16940765,
+          "stoppedWalSha256": "47d18bb730a788315343409a2001ca6b0e75e43bfed31aa525455cf430627407",
+          "walError": null,
+          "walFrames": 38589,
+          "wallSeconds": 110.033
+        },
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "off",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "off",
+          "nativeError": true,
+          "nativeExit": true,
+          "nativeFailureLines": [
+            "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+          ],
+          "nativeFileLogSha256": "b1a52bba6d388d731dfe4dc9966ac0150c79fcf8b29c333fea49e54f7ab24f90",
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "801"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "stdoutSha256": "a209a45db9de03f53a749be9e06a902687b3cb7e466d5d295b72481f5d740e8b",
+          "stoppedWalBytes": 16867334,
+          "stoppedWalSha256": "03df6e4a73e026f61b90105bb1a04b2ea6a2f779a55be71d5ad61b6a99c1978d",
+          "walError": null,
+          "walFrames": 38426,
+          "wallSeconds": 105.031
+        }
+      ],
+      "proof": {
+        "arms": {},
+        "commonDifferences": [],
+        "commonNativeRawAck": 10,
+        "issues": [
+          "off: actual native ownership/durability evidence failed ['P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain']",
+          "on: actual native ownership/durability evidence failed ['P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain']"
+        ],
+        "nativeRaceReproducedAndFixed": false,
+        "productionAcceptance": false,
+        "retainedNativeWalReplay": {
+          "off": {
+            "ackCount": 10,
+            "exactStoppedWalAndRawReplay": true,
+            "nativeError": true,
+            "rawCount": 10,
+            "walFrames": 38426
+          },
+          "on": {
+            "ackCount": 12,
+            "exactStoppedWalAndRawReplay": true,
+            "nativeError": true,
+            "rawCount": 12,
+            "walFrames": 38589
+          }
+        },
+        "scope": "native loopback headless conditional close, true prephysics raw and stopped CRC WAL ACK; no performance/mobile/Nexuz acceptance"
+      }
+    }
+  ],
+  "observations": [
+    "Pair a: OFF reproduced three actual duplicate fallback callbacks (6,-8;7,-8;9,-8) with actual raw and stopped CRC WAL ACK; ON all 13 watched raw+ACK exact no fallback/duplicates; 36 common raw/ACK exact. Controlled specific correction positive. Native exit0 alone did not waive OFF duplicate.",
+    "Pair b: explicit unload aborted both arms on lifecycle drain. Retained WAL and raw independently replayed successfully despite abort, 10 common exact. No close acceptance waiver or inference that the duplicate-specific correction fixes separate accepted-anchor drain.",
+    "Stage708 source/bytecode evidence indicates a distinct accepted demand/queue lifecycle fence problem, specific stalled IDs not yet observed. Separate Stage708a actual diagnostic planned."
+  ],
+  "productionAcceptance": false
+}
