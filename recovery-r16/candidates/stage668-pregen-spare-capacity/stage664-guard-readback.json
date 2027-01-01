@@ -1,0 +1,133 @@
+{
+  "scope": "Exact Stage664 native fixture guard snapshot readback, not new release acceptance; two artifacts decoded in memory and SHA verified",
+  "workflowRun": 53159350258,
+  "arms": [
+    {
+      "seed": 20261228,
+      "artifactId": 18409149110,
+      "sha256": "15d9f7dc037ac0f593b9d1074842b6d7a8ab82d1a1b4b724fe6ca2edc33b30f9",
+      "guards": 74,
+      "queue": 53,
+      "flightOver2": 41,
+      "suspendedOver8": 44,
+      "pendingOver32": 1,
+      "allow": 3,
+      "empty": 14,
+      "memoryTPS": 3,
+      "hysteresis": 1,
+      "actualNestedMemoryPercentIntegerRange": [
+        36,
+        38
+      ],
+      "allGuardNearestWithin1000": 74,
+      "maxIntegerReportedMinusActualAbsolute": 17,
+      "actualNested65OrHigher": 0,
+      "allowRows": [
+        {
+          "tick": 31,
+          "reportedMemory": 30,
+          "actualMemory": 37,
+          "nearestMs": 183,
+          "tps": 20,
+          "pending": 0,
+          "suspended": 7,
+          "flight": 2,
+          "cap": 2,
+          "corridor": 20,
+          "next": {
+            "tick": 32,
+            "reason": "QUEUE",
+            "pending": 5,
+            "suspended": 6,
+            "flight": 6
+          }
+        },
+        {
+          "tick": 48,
+          "reportedMemory": 27,
+          "actualMemory": 37,
+          "nearestMs": 22,
+          "tps": 19.87,
+          "pending": 7,
+          "suspended": 5,
+          "flight": 2,
+          "cap": 2,
+          "corridor": 24,
+          "next": {
+            "tick": 49,
+            "reason": "QUEUE",
+            "pending": 4,
+            "suspended": 6,
+            "flight": 3
+          },
+          "status": "проверка LevelDB"
+        },
+        {
+          "tick": 57,
+          "reportedMemory": 29,
+          "actualMemory": 37,
+          "nearestMs": 84,
+          "tps": 20,
+          "pending": 0,
+          "suspended": 5,
+          "flight": 0,
+          "cap": 2,
+          "corridor": 21,
+          "next": {
+            "tick": 58,
+            "reason": "QUEUE",
+            "pending": 7,
+            "suspended": 7,
+            "flight": 12
+          }
+        }
+      ],
+      "issued": 0,
+      "ownerEntries": 0,
+      "completions": 0
+    },
+    {
+      "seed": 999,
+      "artifactId": 18410627313,
+      "sha256": "2aa90b52277507c7f7d5a893a688a07d76a777c10020a3cae8c51c9374ecdce9",
+      "guards": 73,
+      "queue": 45,
+      "flightOver2": 41,
+      "suspendedOver8": 45,
+      "pendingOver32": 12,
+      "allow": 0,
+      "empty": 17,
+      "memoryTPS": 7,
+      "hysteresis": 4,
+      "actualNestedMemoryPercentIntegerRange": [
+        32,
+        33
+      ],
+      "allGuardNearestWithin1000": 73,
+      "maxIntegerReportedMinusActualAbsolute": 13,
+      "actualNested65OrHigher": 0,
+      "issued": 0,
+      "ownerEntries": 0,
+      "completions": 0,
+      "actualFixedProof": {
+        "off": {
+          "raw": 75,
+          "ack": 75,
+          "minX": -4,
+          "maxX": 4,
+          "minZ": -4,
+          "maxZ": 4
+        },
+        "on": {
+          "raw": 81,
+          "ack": 81,
+          "minX": -4,
+          "maxX": 4,
+          "minZ": -4,
+          "maxZ": 4
+        }
+      }
+    }
+  ],
+  "conclusion": "Queue guard blocked real movement; no positive acceleration proof. The actual nested memory remained far below 65% here. Stage664 ON analyzer omitted nativeRecovery expected by global pass; fixed raw/ACK ±4 cannot witness farther directional targets without supplemental exact trace."
+}
