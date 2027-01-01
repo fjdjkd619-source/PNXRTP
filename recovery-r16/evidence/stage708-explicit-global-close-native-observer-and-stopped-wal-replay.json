@@ -1,0 +1,2992 @@
+{
+  "scope": "Cloud-only forensic independent replay of exact Stage708a artifacts. No code change, gate relaxation, Nexuz, release claim.",
+  "stage708Source": "eb44226f7ac424f52afc0a9db1c69e56bdad1ac8",
+  "exactCore": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+  "exactAdapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+  "fixedCloseOwnerFlag": true,
+  "method": "Read original ZIPs independently in memory, parse every original SNAP log marker with unchanged grammar and compare exactly to published JSON snapshots. Replay decompressed stopped original WAL byte streams independently using original size/SHA, gzip size/SHA, frame magic/length, v4 sequence and CRC32C, every ACK coordinate digest and counts. Separate event-origin header analysis confirms origin/anchor/target records for final observed accepted IDs (types 1 PLACEMENT, 2 ANCHOR_COMPLETE, 3 ANCHOR_STARTED, 4 CHUNK_APPLIED); world and placement seed exact. This does not claim absence of incoming cross-chunk writes to these positions, raw world equality outside common checks, actual recovery, or safe cancellation.",
+  "trials": [
+    {
+      "trial": "a",
+      "job": 164748638391,
+      "artifact": 18425303902,
+      "artifactBytes": 5310902,
+      "artifactSha256": "0bff26144c11e5e31bfb0606fe8df71f4f4121d279630a76754b371fb45ce782",
+      "originalProofSha256": "b5c783078db02c8e3591d2bdd1b5bc6ef7213890e940b52435c6347297bd99ed",
+      "issues": [
+        "explicit: native lifecycle failure or incomplete exit"
+      ],
+      "diagnosticIssues": [],
+      "commonNativeRawAck": 12,
+      "commonDifferences": [],
+      "nativeLifecycleAndDurableGate": false,
+      "diagnosticObservationComplete": true,
+      "productionAcceptance": false,
+      "arms": {
+        "explicit": {
+          "serverLogSha256": "470e6b6526f609da54b0d5262fad1adba5851fb0c76a5630166195efed3528e5",
+          "driverSha256": "b72dd7ec3039ce20504171405d7ff72e81671f027d3e3e4f7fdad20fb5aa9a3c",
+          "originalCloseWaitSamples": 70,
+          "originalTimeoutDiagnosticWitness": true,
+          "originalTimeoutRepeatedInactiveRetainedIDs": [
+            "-1,-3",
+            "-1,3",
+            "-2,-3",
+            "-2,-5",
+            "-2,3",
+            "-3,-1",
+            "-3,-3",
+            "-3,-4",
+            "-3,0",
+            "-3,1",
+            "-4,-3",
+            "-4,1",
+            "-5,-2",
+            "-5,-4",
+            "1,3"
+          ],
+          "nativeClean": false,
+          "durableWitnessPass": true,
+          "nativeFailureLines": [
+            {
+              "line": 1651,
+              "text": "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+            },
+            {
+              "line": 1667,
+              "text": "Caused by: java.io.IOException: Dependency scheduler did not drain; WAL left open"
+            },
+            {
+              "line": 1672,
+              "text": "Caused by: java.lang.IllegalStateException: Timed out waiting for already-accepted PNX anchor requests to leave the generation queue"
+            }
+          ],
+          "observerErrors": [],
+          "actualClosePathObserved": true,
+          "acceptedAnchorTimeout": true,
+          "nativeCloseResult": [],
+          "globalRequestReturn": [],
+          "triggerPending": {
+            "6,-7": "1ca2177f0218529e96ad91722e919affb0aa7414424ce46a86930aa47740bf22",
+            "7,-7": "7164e83f62ddbe751af8d2c9b007f0d4cbdc1af5eff1796c772ec5a18ca2a37a",
+            "7,-6": "53a9f2f9d891fe895c53e648cccb3104ace2704ae77658390b72cfedd2a00a3e",
+            "5,-6": "f0bfbceff5d06b32e546cf0142079864f6d147c6b92b2608fc1976193e4a2873",
+            "5,-7": "49f9a14dd1d054ea8731f886de4c3733e7ed603a6d6c9bc0c66b467d79779833",
+            "5,-5": "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06",
+            "5,-4": "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408"
+          },
+          "exactTriggerRawAck": {
+            "5,-4": [
+              [
+                1289,
+                "abf35ddea069a55eae05cd5411278907049a3be9a119110e85eb5f9741607d2d"
+              ],
+              "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408"
+            ],
+            "5,-5": [
+              [
+                1669,
+                "d374f74e6179cccc5b5469c78aede6574738fb36d7750179870fdb224fc2f6b4"
+              ],
+              "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06"
+            ],
+            "5,-6": [
+              [
+                1326,
+                "2f07d4b1457c9bc4546eeb65152c4183b7ba295e077bbf3a46c924e1ed453468"
+              ],
+              "f0bfbceff5d06b32e546cf0142079864f6d147c6b92b2608fc1976193e4a2873"
+            ],
+            "5,-7": [
+              [
+                1110,
+                "235f05a077ec1749184f039b9c37431864554afd8d61e6368b1075703eca2116"
+              ],
+              "49f9a14dd1d054ea8731f886de4c3733e7ed603a6d6c9bc0c66b467d79779833"
+            ],
+            "6,-7": [
+              [
+                1549,
+                "79d69306f21e962f24dab9325d43b712008af1ef4b1d0947895bb5c52a82e5a3"
+              ],
+              "1ca2177f0218529e96ad91722e919affb0aa7414424ce46a86930aa47740bf22"
+            ],
+            "7,-6": [
+              [
+                655,
+                "d2336f5231144a8d7d2f66d73c4035c052ff5df0339b250c558777f47e1f5a67"
+              ],
+              "53a9f2f9d891fe895c53e648cccb3104ace2704ae77658390b72cfedd2a00a3e"
+            ],
+            "7,-7": [
+              [
+                1033,
+                "720ea7da2c0be234847fa5f1baba0eaf91a4cf58916b4be82311467b31fe1f71"
+              ],
+              "7164e83f62ddbe751af8d2c9b007f0d4cbdc1af5eff1796c772ec5a18ca2a37a"
+            ]
+          },
+          "callback": [
+            "5,-4",
+            "5,-5",
+            "5,-6",
+            "5,-7",
+            "6,-7",
+            "7,-6",
+            "7,-7"
+          ],
+          "fallback": [],
+          "scheduledOwner": [
+            "5,-4",
+            "5,-5",
+            "5,-7"
+          ],
+          "walReplay": {
+            "nativeWalBytes": 17116887,
+            "nativeWalSha256": "2d1f0cfe34f573682e5fc6ddcdf049fd566c9e79b32261f7935158aefda2736e",
+            "gzipBytes": 1674119,
+            "gzipSha256": "46c6a5324c9081c326c8f5214f511f1a3d65865654160843fa966b454933ab0a",
+            "actualFrames": 38916,
+            "ackFrames": 12,
+            "uniqueAcks": 12,
+            "independentReplayExact": true
+          },
+          "rawRows": 12,
+          "peakBytes": 2589937664,
+          "snapshotCount": 76,
+          "lastSamples": [
+            {
+              "seq": 71,
+              "elapsedMs": 44833,
+              "line": 1639,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 72,
+              "elapsedMs": 45084,
+              "line": 1641,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 73,
+              "elapsedMs": 45335,
+              "line": 1643,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 74,
+              "elapsedMs": 45585,
+              "line": 1645,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 75,
+              "elapsedMs": 45836,
+              "line": 1647,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 76,
+              "elapsedMs": 46086,
+              "line": 1649,
+              "accepted": 45,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 38,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 15,
+                "1": 24,
+                "2": 2,
+                "4": 4
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 45
+              },
+              "registered": 23,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 56,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            }
+          ],
+          "lastFullSnapshot": {
+            "mode": "explicit",
+            "seq": 76,
+            "elapsedMs": 46086,
+            "serverRunning": true,
+            "levelClosing": true,
+            "runtimeState": "CLOSING",
+            "schedulerClosed": true,
+            "tickets": 0,
+            "requesterCalls": 0,
+            "sessions": 0,
+            "accepted": 45,
+            "submitting": 0,
+            "queueObserved": true,
+            "nativeInFlight": 0,
+            "nativeSuspended": 0,
+            "nativePending": 56,
+            "managerRunning": false,
+            "finalPending": 0,
+            "finalPersisting": 0,
+            "finalScheduled": 0,
+            "finalActive": 0,
+            "ownerInSchedulerClose": true,
+            "ownerInRuntimeClose": true,
+            "ownerInGlobal": false,
+            "rows": {
+              "-1,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-1,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-2,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-2,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-2,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,-1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-3,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-3,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-4,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-4,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-5,-2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-5,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "0,-10": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "0,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-8": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "1,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "1,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-6": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-7": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "10,-11": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "11,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "11,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "13,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "13,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "2,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "2,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "3,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "5,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "7,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "7,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "8,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "9,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "-",
+                "submitting": false
+              }
+            },
+            "line": 1649
+          },
+          "lastWaitStack": [
+            {
+              "line": 1650,
+              "seq": 76,
+              "elapsedMs": 46086,
+              "stack": "java.lang.Thread#sleepNanos0:-2;java.lang.Thread#sleepNanos:509;java.lang.Thread#sleep:540;org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler#close:870;org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime#close:961;org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime#lambda$open$0:189;org.powernukkitx.level.LevelLifecycleHooks#fire:70;org.powernukkitx.level.Level#close:1135;org.powernukkitx.level.Level#unload:1584;org.powernukkitx.Server#unloadLevel:3396;org.powernukkitx.terra.cloudbench.Stage700CloseProbe#tick:214;org.powernukkitx.scheduler.TaskHandler#run:92;org.powernukkitx.scheduler.ServerScheduler#runTasks:536;org.powernukkitx.scheduler.ServerScheduler#mainThreadHeartbeat:493;org.powernukkitx.Server#tick:1501;org.powernukkitx.Server#tickProcessor:1312;org.powernukkitx.Server#start:1295;org.powernukkitx.Server#<init>:832;org.powernukkitx.PowerNukkitX#main:250;org.powernukkitx.JarStart#main:20"
+            }
+          ],
+          "stableFinalSixAllRows": true,
+          "lateWaitSamples": 29,
+          "lateWaitAllAnchorRowsIdentical": true,
+          "walOriginAnalysis": {
+            "counts": {
+              "1": 38572,
+              "2": 166,
+              "3": 166,
+              "4": 12
+            },
+            "worlds": [
+              "world|20261228|dimension=0"
+            ],
+            "placementSeeds": [
+              20261228
+            ],
+            "acceptedLastSnapshot": 45,
+            "observedAcceptedIDsWithAnyWalOriginRecord": {},
+            "observedAcceptedIDsWithNone": [
+              "-1,-3",
+              "-1,3",
+              "-2,-3",
+              "-2,-5",
+              "-2,3",
+              "-3,-1",
+              "-3,-3",
+              "-3,-4",
+              "-3,0",
+              "-3,1",
+              "-4,-3",
+              "-4,1",
+              "-5,-2",
+              "-5,-4",
+              "0,-10",
+              "0,-12",
+              "0,-3",
+              "0,-5",
+              "0,-8",
+              "1,-12",
+              "1,-13",
+              "1,-3",
+              "1,-4",
+              "1,-6",
+              "1,-7",
+              "1,3",
+              "10,-11",
+              "11,-13",
+              "11,2",
+              "13,-13",
+              "13,2",
+              "2,-12",
+              "2,-13",
+              "3,-12",
+              "4,-12",
+              "4,-13",
+              "4,2",
+              "5,-12",
+              "6,-12",
+              "6,1",
+              "6,2",
+              "7,-12",
+              "7,-13",
+              "8,-12",
+              "9,-13"
+            ]
+          }
+        },
+        "global": {
+          "serverLogSha256": "a19ee619557a04b5f5d1a88040dcc3e3bb726c9395c570a38d317a73ee422fc4",
+          "driverSha256": "96d0edcd8804f8849f3cfb4575c70ea71aa61a3811afdf7ab0e923eac7e9c7ee",
+          "originalCloseWaitSamples": 0,
+          "originalTimeoutDiagnosticWitness": false,
+          "originalTimeoutRepeatedInactiveRetainedIDs": [],
+          "nativeClean": true,
+          "durableWitnessPass": true,
+          "nativeFailureLines": [],
+          "observerErrors": [],
+          "actualClosePathObserved": true,
+          "acceptedAnchorTimeout": false,
+          "nativeCloseResult": [],
+          "globalRequestReturn": [
+            [
+              "false",
+              "false"
+            ]
+          ],
+          "triggerPending": {
+            "7,-7": "7164e83f62ddbe751af8d2c9b007f0d4cbdc1af5eff1796c772ec5a18ca2a37a",
+            "7,-4": "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5",
+            "6,-4": "6c8cd03cb389d72d87fbc46039151031af364e863faf2ca572820422dfb13cc9",
+            "7,-5": "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9",
+            "6,-5": "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745",
+            "5,-5": "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06",
+            "5,-4": "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408",
+            "5,-6": "f0bfbceff5d06b32e546cf0142079864f6d147c6b92b2608fc1976193e4a2873",
+            "5,-7": "49f9a14dd1d054ea8731f886de4c3733e7ed603a6d6c9bc0c66b467d79779833"
+          },
+          "exactTriggerRawAck": {
+            "5,-4": [
+              [
+                1289,
+                "abf35ddea069a55eae05cd5411278907049a3be9a119110e85eb5f9741607d2d"
+              ],
+              "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408"
+            ],
+            "5,-5": [
+              [
+                1669,
+                "d374f74e6179cccc5b5469c78aede6574738fb36d7750179870fdb224fc2f6b4"
+              ],
+              "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06"
+            ],
+            "5,-6": [
+              [
+                1326,
+                "2f07d4b1457c9bc4546eeb65152c4183b7ba295e077bbf3a46c924e1ed453468"
+              ],
+              "f0bfbceff5d06b32e546cf0142079864f6d147c6b92b2608fc1976193e4a2873"
+            ],
+            "5,-7": [
+              [
+                1110,
+                "235f05a077ec1749184f039b9c37431864554afd8d61e6368b1075703eca2116"
+              ],
+              "49f9a14dd1d054ea8731f886de4c3733e7ed603a6d6c9bc0c66b467d79779833"
+            ],
+            "6,-4": [
+              [
+                2392,
+                "8eb7f19f1570d16916f6a7f76dd7ea5ab2027af819d5c27296ace3fd7f4bc577"
+              ],
+              "6c8cd03cb389d72d87fbc46039151031af364e863faf2ca572820422dfb13cc9"
+            ],
+            "6,-5": [
+              [
+                1969,
+                "2b5797928ab04b322e481e465e4bb0fbc02a703b68a48990052b6b50798d575c"
+              ],
+              "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745"
+            ],
+            "7,-4": [
+              [
+                1109,
+                "5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+              ],
+              "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5"
+            ],
+            "7,-5": [
+              [
+                1289,
+                "9dbe382561b3718ee9df8e631ac74d3b859eee5433e6a8b61e47c5db1e88e12b"
+              ],
+              "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9"
+            ],
+            "7,-7": [
+              [
+                1033,
+                "720ea7da2c0be234847fa5f1baba0eaf91a4cf58916b4be82311467b31fe1f71"
+              ],
+              "7164e83f62ddbe751af8d2c9b007f0d4cbdc1af5eff1796c772ec5a18ca2a37a"
+            ]
+          },
+          "callback": [
+            "5,-4",
+            "5,-5",
+            "5,-6",
+            "5,-7",
+            "6,-4",
+            "6,-5",
+            "7,-4",
+            "7,-5",
+            "7,-7"
+          ],
+          "fallback": [],
+          "scheduledOwner": [
+            "5,-4",
+            "5,-5",
+            "5,-6",
+            "5,-7",
+            "6,-5"
+          ],
+          "walReplay": {
+            "nativeWalBytes": 17112985,
+            "nativeWalSha256": "af5c69e31e69d355f5e6a15e976b173b617637d6211e339f2eba578395f2d54d",
+            "gzipBytes": 1668398,
+            "gzipSha256": "58def5d4d201b5cb8aeb4fe350879b20429ad2387e1e899a44821cf5688d1f9d",
+            "actualFrames": 38959,
+            "ackFrames": 12,
+            "uniqueAcks": 12,
+            "independentReplayExact": true
+          },
+          "rawRows": 12,
+          "peakBytes": 2473402368,
+          "snapshotCount": 11,
+          "lastSamples": [
+            {
+              "seq": 6,
+              "elapsedMs": 1027,
+              "line": 1564,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 8,
+                "finalPersisting": 1,
+                "finalScheduled": 8,
+                "finalActive": 8,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 7,
+              "elapsedMs": 1228,
+              "line": 1566,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 7,
+                "finalPersisting": 1,
+                "finalScheduled": 7,
+                "finalActive": 7,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 8,
+              "elapsedMs": 1430,
+              "line": 1569,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 7,
+                "finalPersisting": 1,
+                "finalScheduled": 7,
+                "finalActive": 7,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 9,
+              "elapsedMs": 1631,
+              "line": 1571,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 6,
+                "finalPersisting": 1,
+                "finalScheduled": 6,
+                "finalActive": 6,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 10,
+              "elapsedMs": 1832,
+              "line": 1585,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 5,
+                "finalPersisting": 1,
+                "finalScheduled": 5,
+                "finalActive": 5,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 11,
+              "elapsedMs": 2033,
+              "line": 1588,
+              "accepted": 59,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 52,
+                "NEEDS_GENERATION": 7
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "0": 2,
+                "1": 48,
+                "2": 4,
+                "4": 5
+              },
+              "nativeRefTotal": 76,
+              "demandTargetNativeIdCounts": {
+                "4": 59
+              },
+              "registered": 33,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 61,
+                "managerRunning": false,
+                "finalPending": 5,
+                "finalPersisting": 1,
+                "finalScheduled": 5,
+                "finalActive": 5,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            }
+          ],
+          "lastFullSnapshot": {
+            "mode": "global",
+            "seq": 11,
+            "elapsedMs": 2033,
+            "serverRunning": false,
+            "levelClosing": true,
+            "runtimeState": "CLOSING",
+            "schedulerClosed": true,
+            "tickets": 0,
+            "requesterCalls": 0,
+            "sessions": 0,
+            "accepted": 59,
+            "submitting": 0,
+            "queueObserved": true,
+            "nativeInFlight": 0,
+            "nativeSuspended": 0,
+            "nativePending": 61,
+            "managerRunning": false,
+            "finalPending": 5,
+            "finalPersisting": 1,
+            "finalScheduled": 5,
+            "finalActive": 5,
+            "ownerInSchedulerClose": false,
+            "ownerInRuntimeClose": true,
+            "ownerInGlobal": true,
+            "rows": {
+              "-1,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-1,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-2,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-2,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-2,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,-1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-3,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-3,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-3,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-4,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "-4,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "-5,-2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "-5,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "0,-10": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "0,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-8": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "1,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "1,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-6": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-7": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "10,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "11,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "11,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "12,-10": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-6": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-7": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-8": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "12,-9": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "13,-11": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "13,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "13,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "13,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "2,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "2,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "3,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "3,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "3,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "3,3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 0,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "5,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "5,4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "6,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "6,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "7,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "7,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "8,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "9,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "-",
+                "submitting": false
+              }
+            },
+            "line": 1588
+          },
+          "lastWaitStack": [],
+          "stableFinalSixAllRows": true,
+          "lateWaitSamples": 0,
+          "lateWaitAllAnchorRowsIdentical": false,
+          "walOriginAnalysis": {
+            "counts": {
+              "1": 38615,
+              "2": 166,
+              "3": 166,
+              "4": 12
+            },
+            "worlds": [
+              "world|20261228|dimension=0"
+            ],
+            "placementSeeds": [
+              20261228
+            ],
+            "acceptedLastSnapshot": 59,
+            "observedAcceptedIDsWithAnyWalOriginRecord": {},
+            "observedAcceptedIDsWithNone": [
+              "-1,-3",
+              "-1,3",
+              "-2,-3",
+              "-2,-5",
+              "-2,3",
+              "-3,-1",
+              "-3,-3",
+              "-3,-4",
+              "-3,0",
+              "-3,1",
+              "-3,3",
+              "-4,-3",
+              "-4,1",
+              "-5,-2",
+              "-5,-4",
+              "0,-10",
+              "0,-12",
+              "0,-3",
+              "0,-5",
+              "0,-8",
+              "1,-12",
+              "1,-13",
+              "1,-3",
+              "1,-4",
+              "1,-6",
+              "1,-7",
+              "1,3",
+              "10,0",
+              "11,-13",
+              "11,2",
+              "12,-10",
+              "12,-4",
+              "12,-5",
+              "12,-6",
+              "12,-7",
+              "12,-8",
+              "12,-9",
+              "13,-11",
+              "13,-12",
+              "13,-13",
+              "13,2",
+              "2,-12",
+              "2,-13",
+              "3,-12",
+              "3,1",
+              "3,2",
+              "3,3",
+              "4,-12",
+              "4,-13",
+              "4,2",
+              "5,-12",
+              "5,4",
+              "6,-12",
+              "6,1",
+              "6,2",
+              "7,-12",
+              "7,-13",
+              "8,-12",
+              "9,-13"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "trial": "b",
+      "job": 164748638176,
+      "artifact": 18425243822,
+      "artifactBytes": 5407849,
+      "artifactSha256": "d46ef708176aaadc8d3f3c916763da2b8cad5df40e139eedf0e44f6592f809d9",
+      "originalProofSha256": "03cd9cf4d84887b4d5c2bb78ee9c5da4b6727fadb5d2498d3871faafc8304b6c",
+      "issues": [
+        "explicit: native lifecycle failure or incomplete exit"
+      ],
+      "diagnosticIssues": [
+        "explicit: observation incomplete; do not infer missing anchors or safe cancellation"
+      ],
+      "commonNativeRawAck": 10,
+      "commonDifferences": [],
+      "nativeLifecycleAndDurableGate": false,
+      "diagnosticObservationComplete": false,
+      "productionAcceptance": false,
+      "arms": {
+        "explicit": {
+          "serverLogSha256": "b0a76621301667b5fbefbd1b81b8d3ba31a5ee4d1b8cd92661bac03ebf7df376",
+          "driverSha256": "4c9e4e3db8fa8f09e0629dc4cf2f66d296f7afc771dff60f4dd79cf8d15c8534",
+          "originalCloseWaitSamples": 70,
+          "originalTimeoutDiagnosticWitness": false,
+          "originalTimeoutRepeatedInactiveRetainedIDs": [],
+          "nativeClean": false,
+          "durableWitnessPass": true,
+          "nativeFailureLines": [
+            {
+              "line": 1710,
+              "text": "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+            },
+            {
+              "line": 1726,
+              "text": "Caused by: java.io.IOException: Dependency scheduler did not drain; WAL left open"
+            },
+            {
+              "line": 1731,
+              "text": "Caused by: java.lang.IllegalStateException: Timed out waiting for already-accepted PNX anchor requests to leave the generation queue"
+            }
+          ],
+          "observerErrors": [],
+          "actualClosePathObserved": true,
+          "acceptedAnchorTimeout": true,
+          "nativeCloseResult": [],
+          "globalRequestReturn": [],
+          "triggerPending": {
+            "7,-5": "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9",
+            "7,-4": "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5",
+            "6,-5": "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745",
+            "6,-4": "6c8cd03cb389d72d87fbc46039151031af364e863faf2ca572820422dfb13cc9",
+            "5,-4": "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408",
+            "5,-5": "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06"
+          },
+          "exactTriggerRawAck": {
+            "5,-4": [
+              [
+                1289,
+                "abf35ddea069a55eae05cd5411278907049a3be9a119110e85eb5f9741607d2d"
+              ],
+              "607914561674bcc2e52d023164deb787aed919f33151052dfd275ba2034da408"
+            ],
+            "5,-5": [
+              [
+                1669,
+                "d374f74e6179cccc5b5469c78aede6574738fb36d7750179870fdb224fc2f6b4"
+              ],
+              "558efb7be640b0efbffcacb57d28f0a86bba6516e9f0172c1b859f121ee41e06"
+            ],
+            "6,-4": [
+              [
+                2392,
+                "8eb7f19f1570d16916f6a7f76dd7ea5ab2027af819d5c27296ace3fd7f4bc577"
+              ],
+              "6c8cd03cb389d72d87fbc46039151031af364e863faf2ca572820422dfb13cc9"
+            ],
+            "6,-5": [
+              [
+                1969,
+                "2b5797928ab04b322e481e465e4bb0fbc02a703b68a48990052b6b50798d575c"
+              ],
+              "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745"
+            ],
+            "7,-4": [
+              [
+                1109,
+                "5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+              ],
+              "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5"
+            ],
+            "7,-5": [
+              [
+                1289,
+                "9dbe382561b3718ee9df8e631ac74d3b859eee5433e6a8b61e47c5db1e88e12b"
+              ],
+              "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9"
+            ]
+          },
+          "callback": [
+            "5,-4",
+            "5,-5",
+            "6,-4",
+            "6,-5",
+            "7,-4",
+            "7,-5"
+          ],
+          "fallback": [],
+          "scheduledOwner": [
+            "5,-4",
+            "5,-5"
+          ],
+          "walReplay": {
+            "nativeWalBytes": 16987222,
+            "nativeWalSha256": "7a2b72a3eaf977ea3ed6f44c91551e214170cf7450ce6ee5da35b78435906dc5",
+            "gzipBytes": 1656320,
+            "gzipSha256": "c9e3c45d9b1fd8dfcb10300095566c26e7acc9bb629c99982e31657131428ebe",
+            "actualFrames": 38697,
+            "ackFrames": 10,
+            "uniqueAcks": 10,
+            "independentReplayExact": true
+          },
+          "rawRows": 10,
+          "peakBytes": 2365132800,
+          "snapshotCount": 77,
+          "lastSamples": [
+            {
+              "seq": 72,
+              "elapsedMs": 45051,
+              "line": 1698,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 73,
+              "elapsedMs": 45302,
+              "line": 1700,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 74,
+              "elapsedMs": 45552,
+              "line": 1702,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 75,
+              "elapsedMs": 45803,
+              "line": 1704,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 76,
+              "elapsedMs": 46053,
+              "line": 1706,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            },
+            {
+              "seq": 77,
+              "elapsedMs": 46304,
+              "line": 1708,
+              "accepted": 31,
+              "submitting": 0,
+              "states": {
+                "NEEDS_STRUCTURE_PP": 27,
+                "NEEDS_GENERATION": 4
+              },
+              "activeCount": 0,
+              "nativeRefCounts": {
+                "1": 25,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "nativeRefTotal": 44,
+              "demandTargetNativeIdCounts": {
+                "4": 31
+              },
+              "registered": 15,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": true,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 0,
+                "nativePending": 49,
+                "managerRunning": false,
+                "finalPending": 0,
+                "finalPersisting": 0,
+                "finalScheduled": 0,
+                "finalActive": 0,
+                "ownerInSchedulerClose": true,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": false
+              }
+            }
+          ],
+          "lastFullSnapshot": {
+            "mode": "explicit",
+            "seq": 77,
+            "elapsedMs": 46304,
+            "serverRunning": true,
+            "levelClosing": true,
+            "runtimeState": "CLOSING",
+            "schedulerClosed": true,
+            "tickets": 0,
+            "requesterCalls": 0,
+            "sessions": 0,
+            "accepted": 31,
+            "submitting": 0,
+            "queueObserved": true,
+            "nativeInFlight": 0,
+            "nativeSuspended": 0,
+            "nativePending": 49,
+            "managerRunning": false,
+            "finalPending": 0,
+            "finalPersisting": 0,
+            "finalScheduled": 0,
+            "finalActive": 0,
+            "ownerInSchedulerClose": true,
+            "ownerInRuntimeClose": true,
+            "ownerInGlobal": false,
+            "rows": {
+              "0,-10": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-5": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "0,-8": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "1,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 3,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "1,-3": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-4": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-6": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "1,-7": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "10,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "11,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "11,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "13,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "13,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "2,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "2,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "3,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "4,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "5,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "5,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "6,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,0": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "NEEDS_STRUCTURE_PP:true",
+                "submitting": false
+              },
+              "6,1": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "6,2": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_GENERATION",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "NEEDS_GENERATION:true",
+                "submitting": false
+              },
+              "7,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "7,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 4,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "8,-12": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 1,
+                "registeredQueue": "-",
+                "submitting": false
+              },
+              "9,-13": {
+                "demandTargetNativeId": 4,
+                "physicalState": "NEEDS_STRUCTURE_PP",
+                "activeState": false,
+                "generationTaskRefs": 2,
+                "registeredQueue": "-",
+                "submitting": false
+              }
+            },
+            "line": 1708
+          },
+          "lastWaitStack": [
+            {
+              "line": 1709,
+              "seq": 77,
+              "elapsedMs": 46304,
+              "stack": "java.lang.Thread#sleepNanos0:-2;java.lang.Thread#sleepNanos:509;java.lang.Thread#sleep:540;org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler#close:870;org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime#close:961;org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime#lambda$open$0:189;org.powernukkitx.level.LevelLifecycleHooks#fire:70;org.powernukkitx.level.Level#close:1135;org.powernukkitx.level.Level#unload:1584;org.powernukkitx.Server#unloadLevel:3396;org.powernukkitx.terra.cloudbench.Stage700CloseProbe#tick:214;org.powernukkitx.scheduler.TaskHandler#run:92;org.powernukkitx.scheduler.ServerScheduler#runTasks:536;org.powernukkitx.scheduler.ServerScheduler#mainThreadHeartbeat:493;org.powernukkitx.Server#tick:1501;org.powernukkitx.Server#tickProcessor:1312;org.powernukkitx.Server#start:1295;org.powernukkitx.Server#<init>:832;org.powernukkitx.PowerNukkitX#main:250;org.powernukkitx.JarStart#main:20"
+            }
+          ],
+          "stableFinalSixAllRows": true,
+          "lateWaitSamples": 30,
+          "lateWaitAllAnchorRowsIdentical": true,
+          "walOriginAnalysis": {
+            "counts": {
+              "1": 38359,
+              "2": 164,
+              "3": 164,
+              "4": 10
+            },
+            "worlds": [
+              "world|20261228|dimension=0"
+            ],
+            "placementSeeds": [
+              20261228
+            ],
+            "acceptedLastSnapshot": 31,
+            "observedAcceptedIDsWithAnyWalOriginRecord": {},
+            "observedAcceptedIDsWithNone": [
+              "0,-10",
+              "0,-3",
+              "0,-5",
+              "0,-8",
+              "1,-12",
+              "1,-13",
+              "1,-3",
+              "1,-4",
+              "1,-6",
+              "1,-7",
+              "10,0",
+              "11,-13",
+              "11,2",
+              "13,-13",
+              "13,2",
+              "2,-12",
+              "2,-13",
+              "3,-12",
+              "4,-12",
+              "4,-13",
+              "4,2",
+              "5,-12",
+              "5,0",
+              "6,-12",
+              "6,0",
+              "6,1",
+              "6,2",
+              "7,-12",
+              "7,-13",
+              "8,-12",
+              "9,-13"
+            ]
+          }
+        },
+        "global": {
+          "serverLogSha256": "41af040603e12e84e2eeeb99ccab7b1418d7dec76385ae565a4b80cb907e563a",
+          "driverSha256": "a30d889611fdbb68335218c3038f8f6f2d8f2bee0cd318c9da3cb77c3a5f0c71",
+          "originalCloseWaitSamples": 0,
+          "originalTimeoutDiagnosticWitness": false,
+          "originalTimeoutRepeatedInactiveRetainedIDs": [],
+          "nativeClean": true,
+          "durableWitnessPass": true,
+          "nativeFailureLines": [],
+          "observerErrors": [],
+          "actualClosePathObserved": true,
+          "acceptedAnchorTimeout": false,
+          "nativeCloseResult": [],
+          "globalRequestReturn": [
+            [
+              "false",
+              "false"
+            ]
+          ],
+          "triggerPending": {
+            "7,-3": "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e",
+            "4,-3": "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933",
+            "9,-3": "8a176afa553e6326412be8dc5eb33afbc0dbf228173722adbe0918490ca666f9",
+            "9,-8": "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc",
+            "9,-6": "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70",
+            "9,-7": "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be",
+            "5,-8": "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7",
+            "6,-8": "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238",
+            "7,-8": "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8",
+            "4,-8": "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f"
+          },
+          "exactTriggerRawAck": {
+            "4,-3": [
+              [
+                1465,
+                "fa5d744c59e06ae52288433300d0958301aee39d1b2414d8a86ee4596acbd59e"
+              ],
+              "9b53b8eb51a6acc0f17b5e0432b32a922ad3aa71b9618385bcc3d401121c0933"
+            ],
+            "4,-8": [
+              [
+                1499,
+                "40864b005203f2e93c103bfeb6ed1c8924b5bd03295cf5a0cfa96336278505f7"
+              ],
+              "eacf007fbf8827b5b08a9f30064493de7cc2b7ea1b77379018e281b7ce650f9f"
+            ],
+            "5,-8": [
+              [
+                720,
+                "39de7feedf1c7cbf78b42d6e4038f2f8415df2640e160ad3511ed29e82f8415e"
+              ],
+              "30698f853ef810bd72ae10e4a350fc85c2455bf2202b10ac77bf0bf232b20ba7"
+            ],
+            "6,-8": [
+              [
+                1070,
+                "3e205b0d6b091162eb1daa3f861007638be6771abaab39ba6746a777d17d86e2"
+              ],
+              "332059e4ff08b9866406a2b0ffb98949e0b05ef92fa928502044c051b3d05238"
+            ],
+            "7,-3": [
+              [
+                1299,
+                "92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+              ],
+              "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e"
+            ],
+            "7,-8": [
+              [
+                1657,
+                "e98d5a6f49cc52289082a56c70b50c398fbd6795a2ac499aff3ee2f9c20f1eac"
+              ],
+              "e34074c2b2b0e7c2f171c35f85c9cb6b14d5b57c294916f07ffbfc47a6f2e3c8"
+            ],
+            "9,-3": [
+              [
+                674,
+                "edb1b9991bd3aa44f9661f49ab68f030215afa165e7a91a1bade63f20213cbe9"
+              ],
+              "8a176afa553e6326412be8dc5eb33afbc0dbf228173722adbe0918490ca666f9"
+            ],
+            "9,-6": [
+              [
+                1117,
+                "94ed117b3efc54e8874ef2e2e52098f3ca722d16ee5764a268a6f9a88da6d621"
+              ],
+              "13af84af67758110200512e91158029628e3d1f5ed92afae079bbb3b0b591c70"
+            ],
+            "9,-7": [
+              [
+                1468,
+                "0c0cbdcdf39a3231c0ed938cf4a159fdc9691dd0962ac178bfb95b715c5d0e62"
+              ],
+              "beac2061d3de34cc6c2822e63a29d8209a8bc434fd31108d6242a4cdea8944be"
+            ],
+            "9,-8": [
+              [
+                1653,
+                "e9cd738e69865fd8a3a2860cb5e82f6d9ac236899d271d07af87444a6730fec4"
+              ],
+              "3fe3d6a333fcb96c665642fadbe6d90be49471809f42e1e63e5c4ed2ba05bebc"
+            ]
+          },
+          "callback": [
+            "4,-3",
+            "4,-8",
+            "5,-8",
+            "6,-8",
+            "7,-3",
+            "7,-8",
+            "9,-3",
+            "9,-6",
+            "9,-7",
+            "9,-8"
+          ],
+          "fallback": [],
+          "scheduledOwner": [
+            "4,-8",
+            "5,-8",
+            "6,-8",
+            "7,-8",
+            "9,-6",
+            "9,-7"
+          ],
+          "walReplay": {
+            "nativeWalBytes": 23548203,
+            "nativeWalSha256": "bf01eef3379a361ad487e90d62c35c4d94d9697557e88b5ddc813b39cf769e80",
+            "gzipBytes": 2298048,
+            "gzipSha256": "076cc447f7f8ee09c959b1f54e3d67749a71ba78601409cc7e6d8e7ad334e51c",
+            "actualFrames": 52749,
+            "ackFrames": 36,
+            "uniqueAcks": 36,
+            "independentReplayExact": true
+          },
+          "rawRows": 36,
+          "peakBytes": 2404487168,
+          "snapshotCount": 5,
+          "lastSamples": [
+            {
+              "seq": 1,
+              "elapsedMs": 5,
+              "line": 2119,
+              "accepted": 0,
+              "submitting": 0,
+              "states": {},
+              "activeCount": 0,
+              "nativeRefCounts": {},
+              "nativeRefTotal": 0,
+              "demandTargetNativeIdCounts": {},
+              "registered": 0,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": false,
+                "runtimeState": "OPEN",
+                "schedulerClosed": false,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 1,
+                "nativeSuspended": 0,
+                "nativePending": 0,
+                "managerRunning": false,
+                "finalPending": 10,
+                "finalPersisting": 0,
+                "finalScheduled": 10,
+                "finalActive": 11,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": false,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 2,
+              "elapsedMs": 209,
+              "line": 2129,
+              "accepted": 0,
+              "submitting": 0,
+              "states": {},
+              "activeCount": 0,
+              "nativeRefCounts": {},
+              "nativeRefTotal": 0,
+              "demandTargetNativeIdCounts": {},
+              "registered": 0,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 1,
+                "nativePending": 0,
+                "managerRunning": false,
+                "finalPending": 9,
+                "finalPersisting": 1,
+                "finalScheduled": 9,
+                "finalActive": 10,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 3,
+              "elapsedMs": 409,
+              "line": 2152,
+              "accepted": 0,
+              "submitting": 0,
+              "states": {},
+              "activeCount": 0,
+              "nativeRefCounts": {},
+              "nativeRefTotal": 0,
+              "demandTargetNativeIdCounts": {},
+              "registered": 0,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 1,
+                "nativePending": 0,
+                "managerRunning": false,
+                "finalPending": 5,
+                "finalPersisting": 1,
+                "finalScheduled": 5,
+                "finalActive": 6,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 4,
+              "elapsedMs": 609,
+              "line": 2166,
+              "accepted": 0,
+              "submitting": 0,
+              "states": {},
+              "activeCount": 0,
+              "nativeRefCounts": {},
+              "nativeRefTotal": 0,
+              "demandTargetNativeIdCounts": {},
+              "registered": 0,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 1,
+                "nativePending": 0,
+                "managerRunning": false,
+                "finalPending": 2,
+                "finalPersisting": 1,
+                "finalScheduled": 2,
+                "finalActive": 3,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            },
+            {
+              "seq": 5,
+              "elapsedMs": 810,
+              "line": 2172,
+              "accepted": 0,
+              "submitting": 0,
+              "states": {},
+              "activeCount": 0,
+              "nativeRefCounts": {},
+              "nativeRefTotal": 0,
+              "demandTargetNativeIdCounts": {},
+              "registered": 0,
+              "queueUnknown": 0,
+              "runtimeFields": {
+                "serverRunning": false,
+                "levelClosing": true,
+                "runtimeState": "CLOSING",
+                "schedulerClosed": true,
+                "tickets": 0,
+                "requesterCalls": 0,
+                "sessions": 0,
+                "queueObserved": true,
+                "nativeInFlight": 0,
+                "nativeSuspended": 1,
+                "nativePending": 0,
+                "managerRunning": false,
+                "finalPending": 1,
+                "finalPersisting": 1,
+                "finalScheduled": 1,
+                "finalActive": 2,
+                "ownerInSchedulerClose": false,
+                "ownerInRuntimeClose": true,
+                "ownerInGlobal": true
+              }
+            }
+          ],
+          "lastFullSnapshot": {
+            "mode": "global",
+            "seq": 5,
+            "elapsedMs": 810,
+            "serverRunning": false,
+            "levelClosing": true,
+            "runtimeState": "CLOSING",
+            "schedulerClosed": true,
+            "tickets": 0,
+            "requesterCalls": 0,
+            "sessions": 0,
+            "accepted": 0,
+            "submitting": 0,
+            "queueObserved": true,
+            "nativeInFlight": 0,
+            "nativeSuspended": 1,
+            "nativePending": 0,
+            "managerRunning": false,
+            "finalPending": 1,
+            "finalPersisting": 1,
+            "finalScheduled": 1,
+            "finalActive": 2,
+            "ownerInSchedulerClose": false,
+            "ownerInRuntimeClose": true,
+            "ownerInGlobal": true,
+            "rows": {},
+            "line": 2172
+          },
+          "lastWaitStack": [],
+          "stableFinalSixAllRows": true,
+          "lateWaitSamples": 0,
+          "lateWaitAllAnchorRowsIdentical": false,
+          "walOriginAnalysis": {
+            "counts": {
+              "1": 52253,
+              "2": 230,
+              "3": 230,
+              "4": 36
+            },
+            "worlds": [
+              "world|20261228|dimension=0"
+            ],
+            "placementSeeds": [
+              20261228
+            ],
+            "acceptedLastSnapshot": 0,
+            "observedAcceptedIDsWithAnyWalOriginRecord": {},
+            "observedAcceptedIDsWithNone": []
+          }
+        }
+      }
+    }
+  ],
+  "conclusions": [
+    "Both explicit unloads remain genuinely red native dependency scheduler timeout, despite all watched actual callback raw/ACK exact. Both global shutdowns native clean, but no proof of re-driving lost logical queued demands on cold start.",
+    "Explicit a: 29 late wait observations and exact identical 45 anchor rows; stable NEEDS_STRUCTURE_PP38/NEEDS_GENERATION7, active0, demand target4 on45, registered queues23, native generation refs0 on15 and >0 on30 (total44), native inFlight/suspended0, pending56. Explicit b: 30 identical late observations, stable NEEDS_STRUCTURE_PP27/NEEDS_GENERATION4, active0, demand target4 on31, registered15, native refs>0 on31 (total44), inFlight/suspended0, pending49. Both actual owner stack at scheduler.close:870 runtime.close:961, server running and level closing, no submission/tickets/requester/session/native finalization work observed. The original b diagnostic witness was false because the original predicate additionally requires zero generic native refs; its observation is still valid, not evidence that no retained anchors existed.",
+    "Base source ChunkGenerationManager.java retainDriven (411) invokes Level.retainGenerationTask per new per-demand driven edge; releaseDriven (434) releases those same refs. Actual launch and submitCompletion also use the same reference map. Therefore generic generationTaskReferences is not a native execution-only counter; even a stable inactive row with a ref cannot identify which owner remains. Do not remove the conservative zero-ref criterion or infer safe cancellation from aggregate inFlight/suspended0.",
+    "Global a last snapshot at2033ms accepted59 all stable, 57 positive generic refs, no active native generation, pending61, finalization owner still pending5. Global b last snapshot810ms accepted0, native suspended1 and actual finalization owner work still present. Global clean shutdown is not equivalent to explicit unload, nor proof that generic ref retention is safe to drop.",
+    "No final observed accepted coordinate in either explicit or global a has any WAL record as placement origin, anchor started/completed or target ACK. Therefore these specifically observed accepted demands were pre-population/no durable origin event in stopped WAL. They are logical runtime demands, not already recorded WAL work; absence does not prove no incoming cross-chunk writes or no persisted raw terrain. Existing durable watched target callback obligations remain independent and exact."
+  ],
+  "stage710Design": [
+    "Before modifying runtime close behavior, create exact native diagnostic that observes per-coordinate driven owner count from manager.drivenChunks under native monitor plus raw Level reference count, actual launched and suspended task lifecycle and completion owners (instrumentation-only exact pins). Do not use subtraction of non-atomic snapshots as a cancellation predicate.",
+    "Define native lifecycle state OPEN/QUIESCING/CLOSED and atomic registration/admission fence shared with requestToState registration, demand-driving handoff/acquisition, refill/launch stable CAS + execution retain/ref publication and asynchronous completion registration. On close stop new native admissions, wait until all already-crossed admission owners are published, then native execution ownership drains, preserving storage-complete callbacks and current WAL barriers. Avoid lock inversion and any owner-thread blocking needed for callback completion.",
+    "Terminal explicitly controlled cancellation of solely unlaunched native demands only after fence proves no accepted execution or callback owner; release each exact driven edge once, complete demand futures exceptionally (ControlledGenerationShutdownException), not COMPLETE or ACK. Scheduler may remove only terminal acknowledged canceled request identity, never generic requested set clear as proof. Existing started or pending journal events must drain or use existing verified cold replay contract; new pre-population demand has no WAL origin event and cannot be called auto-replayed.",
+    "Cold native fixture: retain exact stopped world and WAL for both baseline/global and candidate explicit close; re-open exact immutable policy and issue original requested target set and identified missing anchor coordinates through actual API (or equivalent ordinary view), observe deterministic barrier re-registration/anchor re-derivation. Compare fixed target and formerly unstarted anchor raw/biome/ACK to uninterrupted control, exact one native anchor start/complete per coordinate, no duplicate/dropped previously durable callback or incoming writes. Distinguish explicit restart invocation vs spontaneous replay of WAL records; never silently claim pre-population queue automatically reconstructs from nonexistent WAL events.",
+    "Race contracts: request arrives while close crosses admission; launch check/CAS/retain atomic relative to close; active population tickets; suspended barriers; Level-owner handoff cancel; in-flight publication after storage COMPLETE; already persisted callback; failed dispatch rollback. Must test both explicit unload while server running and ordinary global shutdown as independent paths, stopped CRC raw/ACK and cold replay; no timeout/bypass, native failures retained. No production patch until exact source/ABI and ownership contract verified."
+  ]
+}
