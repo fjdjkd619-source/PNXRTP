@@ -1,0 +1,178 @@
+name: P121 Stage693 exact native compute deque FIFO and lighting entry
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage693-compute-fifo/**','.github/workflows/p121-stage693-compute-fifo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {motion: solo, dual: 'false', order: 'off on'}
+          - {motion: together, dual: 'true', order: 'on off'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53180361225
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          path: frozen693
+      - name: Exact production native FIFO constructor and queue-entry overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage693-compute-fifo
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  frozen693/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage680; unzip -q frozen693/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage680
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage680/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage680/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          (cd stage680 && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          mkdir -p build693/{injector,overlay,contracts}
+          javac --release 25 -proc:none -cp stage680/powernukkitx.jar -d build693/injector "$X" "$Q/InjectQueueOrder693.java" "$Q/ComposeFixture693.java"
+          java -cp build693/injector:stage680/powernukkitx.jar InjectQueueOrder693 stage680/powernukkitx.jar build693/overlay | tee build693/exact-method.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage680/powernukkitx.jar -d build693/overlay "$Q/QueueOrder693.java"
+          python3 "$Q/apply-overlay.py" stage680/powernukkitx.jar build693/overlay build693/production-fifo.jar | tee build693/exact-core.log
+          java -Xverify:all -cp build693/injector:build693/production-fifo.jar ExactClassComposition verify org.powernukkitx.Server org.powernukkitx.level.generator.ChunkGenerationManager org.powernukkitx.level.generator.QueueOrder693 | tee build693/queue-contract.log
+          cp stage680/powernukkitx.jar build693/production-rank.jar
+      - name: Prepare disposable local transport only; exact unmodified production adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage693-compute-fifo
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          P=recovery-r16/candidates/stage659-native-survival-edge-motion
+          git fetch --depth 1 origin 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p build693/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} build693/{auth-classes,probe-classes,metrics-classes}
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java)" = 1c28fc5e4c2829615f226ddd23a5e94b38ab5de8
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java build693/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > build693/auth.patch
+          test "$(git hash-object build693/auth.patch)" = 7beed69d57406e732c47273143c6b3591aaddf4c
+          (cd build693/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 5 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o build693/lombok.jar
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  build693/lombok.jar' | sha256sum -c
+          javac --release 25 -cp "build693/production-rank.jar:build693/lombok.jar" -processorpath build693/lombok.jar -implicit:none -sourcepath '' -d build693/auth-classes $(find build693/auth-src -name '*.java')
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          root=pathlib.Path('build693/auth-classes'); p='org/powernukkitx/network/process/'
+          changes={x.relative_to(root).as_posix():x.read_bytes() for x in root.rglob('*.class')}
+          assert changes and all(n.startswith((p+'handler/LoginHandler',p+'auth/OfflineSelfSignedChain')) for n in changes),changes.keys()
+          assert p+'handler/LoginHandler.class' in changes
+          before='build693/production-rank.jar';after='build693/fixture-core.jar'
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after,'w') as b:
+              assert len(set(a.namelist()))==len(a.namelist())
+              for e in a.infolist():b.writestr(e,changes[e.filename] if e.filename in changes else a.read(e))
+              for n in sorted(set(changes)-set(a.namelist())):b.writestr(n,changes[n],compress_type=zipfile.ZIP_DEFLATED)
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after) as b:
+              h=lambda z,n:hashlib.sha256(z.read(n)).digest()
+              diff={n for n in a.namelist() if h(a,n)!=h(b,n)}
+              assert diff<=set(changes) and set(b.namelist())-set(a.namelist())==set(changes)-set(a.namelist())
+          print('P121_STAGE693_LOCAL_AUTH_ONLY',sorted(changes))
+          PY
+          # Stage378 is strictly inside the disposable *local* fixture core.
+          # The production-rank.jar above stays exact and is never updated.
+          I=recovery-r16/candidates/stage378-offline-identity
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$I/InjectOfflinePlayerUuid.java")" = ed0effd958f01be01971019172027a5a3bb5b171
+          test "$(git hash-object "$I/OfflinePlayerUuid.java")" = 4b1f096c91f83216588165defa51204daf7f7fa5
+          test "$(git hash-object "$I/OfflinePlayerUuidContracts.java")" = 4a8cf46150af5a0162169a5cc6b8c43a1b5a18e7
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          mkdir -p build693/{identity-transform,identity-classes,identity-contracts}
+          javac --release 25 -proc:none -cp build693/production-rank.jar -d build693/identity-transform "$I/InjectOfflinePlayerUuid.java" "$X" "recovery-r16/candidates/stage683-live-normal-view-rank/ProveFixtureIdentity683.java"
+          mv build693/fixture-core.jar build693/fixture-before-identity.jar
+          java -cp build693/identity-transform:build693/production-rank.jar InjectOfflinePlayerUuid build693/fixture-before-identity.jar build693/identity-classes | tee build693/exact-fixture-identity.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build693/fixture-before-identity.jar -d build693/identity-classes "$I/OfflinePlayerUuid.java"
+          java -cp build693/identity-transform:build693/production-rank.jar ProveFixtureIdentity683 build693/fixture-before-identity.jar build693/identity-classes | tee -a build693/exact-fixture-identity.log
+          python3 "recovery-r16/candidates/stage683-live-normal-view-rank/fixture-identity-overlay.py" build693/fixture-before-identity.jar build693/identity-classes build693/fixture-core.jar build693/production-rank.jar | tee -a build693/exact-fixture-identity.log
+          javac --release 25 -proc:none -cp build693/fixture-core.jar -d build693/identity-contracts "$I/OfflinePlayerUuidContracts.java"
+          java -Xverify:all -cp build693/identity-contracts:build693/fixture-core.jar org.powernukkitx.OfflinePlayerUuidContracts | tee -a build693/exact-fixture-identity.log
+          java -Xverify:all -cp build693/identity-transform:build693/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build693/exact-fixture-identity.log
+          # Prove disjoint constructor composition on the local fixture only.
+          mv build693/fixture-core.jar build693/fixture-before-fifo.jar
+          cp -a build693/overlay build693/fixture-fifo
+          java -cp build693/injector:stage680/powernukkitx.jar ComposeFixture693 stage680/powernukkitx.jar build693/production-fifo.jar build693/fixture-before-fifo.jar build693/fixture-fifo | tee -a build693/queue-contract.log
+          python3 "$Q/apply-overlay.py" build693/fixture-before-fifo.jar build693/fixture-fifo build693/fixture-core.jar | tee -a build693/queue-contract.log
+          java -Xverify:all -cp build693/injector:build693/fixture-core.jar ExactClassComposition verify org.powernukkitx.Server org.powernukkitx.level.generator.ChunkGenerationManager org.powernukkitx.level.generator.QueueOrder693 | tee -a build693/queue-contract.log
+          cmp stage680/powernukkitx.jar build693/production-rank.jar
+          test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
+          test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
+          javac --release 25 -proc:none -cp build693/fixture-core.jar -d build693/probe-classes "$P/NativeTerraOfflineSpawnProbe.java"
+          java -cp build693/probe-classes:build693/fixture-core.jar NativeTerraOfflineSpawnProbe route-contract
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('recovery-r16/candidates/stage659-native-survival-edge-motion/R16NetworkReadinessProbe.java').read_text()
+          old='if(p.spawned && java.nio.file.Files.isRegularFile(java.nio.file.Path.of(".fixture-write-inventory"))) sampleGround(p);'
+          assert src.count(old)==1
+          Path('build693/R16NetworkReadinessProbe.java').write_text(src.replace(old,old.replace('.fixture-write-inventory','.stage693-ground')))
+          PY
+          javac --release 25 -proc:none -cp build693/fixture-core.jar -d build693/metrics-classes build693/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > build693/metrics-classes/plugin.yml
+          jar cf build693/NetworkReadinessProbe.jar -C build693/metrics-classes .
+          cp -a stage680 build693/fixture-template
+          root=build693/fixture-template
+          mkdir "$root/engine" "$root/plugins/R16NetworkReadinessProbe"
+          cp build693/fixture-core.jar "$root/engine/powernukkitx.jar"
+          cp build693/NetworkReadinessProbe.jar "$root/plugins/"
+          find "$root/resource_packs" -name '*.mcpack' -type f -delete
+          # Identical production adapter and all pack/addon inputs in both local arms.
+          cmp stage680/plugins/PNX-Terra-1.0.0.jar "$root/plugins/PNX-Terra-1.0.0.jar"
+          diff -qr stage680/plugins/PNX-Terra/packs "$root/plugins/PNX-Terra/packs"
+          diff -qr stage680/plugins/PNX-Terra/addons "$root/plugins/PNX-Terra/addons"
+          test ! -e "$root/worlds/world/db" && test ! -e "$root/plugins/PNX-Terra/journal"
+      - name: Actual native local survival on 3 cores and 6 GiB; one flag differs
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage693-compute-fifo
+          mkdir pair-evidence
+          for mode in ${{ matrix.order }}; do
+            cg="/sys/fs/cgroup/pnx-r16-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            root="$PWD/build693/paired-$mode"
+            cp -a build693/fixture-template "$root"
+            mkdir "pair-evidence/$mode"
+            status=0
+            PNX_CGROUP="$cg" PNX_STAGE693_DUAL='${{ matrix.dual }}' python3 -u "$Q/run.py" "$root" "$mode" "pair-evidence/$mode" build693/probe-classes || status=$?
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            grep -qx 'populated 0' "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            echo "$status" > "pair-evidence/$mode/driver-exit.txt"
+            rm -rf -- "$root"
+          done
+      - name: Verify native queue entry, raw/ACK and movement independently
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in off on; do test "$(cat pair-evidence/$mode/driver-exit.txt)" = 0; done
+          python3 recovery-r16/candidates/stage693-compute-fifo/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage693-native-compute-fifo-${{ matrix.motion }}
+          path: |
+            build693/overlay/
+            build693/exact-method.log
+            build693/exact-core.log
+            build693/queue-contract.log
+            build693/exact-fixture-identity.log
+            pair-evidence/
+          if-no-files-found: warn
