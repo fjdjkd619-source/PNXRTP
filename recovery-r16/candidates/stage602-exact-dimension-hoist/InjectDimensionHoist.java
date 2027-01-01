@@ -66,7 +66,7 @@ public final class InjectDimensionHoist implements Opcodes {
       mv.visitVarInsn(ALOAD,0);mv.visitFieldInsn(GETFIELD,LEVEL,FIELD,DD);mv.visitInsn(DUP);mv.visitJumpInsn(IFNULL,fallback);
       mv.visitVarInsn(ALOAD,0);mv.visitFieldInsn(GETFIELD,LEVEL,"generator",GG);
       mv.visitMethodInsn(INVOKESTATIC,HELPER,"checked","("+DD+GG+")"+DD,false);mv.visitInsn(ARETURN);
-      mv.visitLabel(fallback);mv.visitFrame(F_SAME1,0,null,1,new Object[]{DATA});mv.visitInsn(POP);
+      mv.visitLabel(fallback);mv.visitFrame(F_SAME1,0,null,1,new Object[]{DATA});mv.visitInsn(Opcodes.POP);
      }
     };
     if(n.equals("<init>"))return new MethodVisitor(ASM9,v){

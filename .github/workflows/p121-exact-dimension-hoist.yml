@@ -1,4 +1,5 @@
 name: P121 exact immutable dimension getter hoist
+# Rerun after explicitly qualifying the ASM POP opcode (not PopulatedGenerator's name).
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
