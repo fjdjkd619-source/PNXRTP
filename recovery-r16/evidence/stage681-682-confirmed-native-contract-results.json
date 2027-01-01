@@ -1,0 +1,87 @@
+{
+  "stage681": {
+    "run": 53187582578,
+    "job": 164705268131,
+    "artifact": 18421325432,
+    "workflowConclusion": "success",
+    "actualTargetGuardPass": true,
+    "exactOfflineProjectionMatch": true,
+    "exactOfflineRawFailureMatch": true,
+    "scope": "controlled native explicit source/target reproduction; not survival"
+  },
+  "stage682": {
+    "run": 53188220817,
+    "job": 164707297622,
+    "artifact": 18420274059,
+    "workflowConclusion": "success",
+    "frozenAdapterSHA256": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+    "candidateAdapterSHA256": "8c33c9c558f3dbc6d18f6a42faafbceab1d4686ed1bebdbd2ba69b1b28cd10fe",
+    "changedOnly": "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.class",
+    "otherEntriesIdentical": 6332,
+    "contracts": {
+      "allCorruptionChecksRetained": true,
+      "exactCases": [
+        "CONTRACT small-hit 050607",
+        "CONTRACT same-shard-miss null",
+        "CONTRACT zero-is-not-miss ",
+        "CONTRACT large-streaming-hit 050607",
+        "CONTRACT value-copy 050607",
+        "CONTRACT rejects-skipped-after-hit-crc CRC32C integrity check failed",
+        "CONTRACT rejects-skipped-malformed-utf8 Invalid UTF-8 key",
+        "CONTRACT rejects-unordered-after-hit duplicated or unordered",
+        "CONTRACT rejects-duplicate-after-hit duplicated or unordered",
+        "CONTRACT rejects-trailing-byte Invalid journal shard header",
+        "CONTRACT rejects-invalid-length Invalid journal shard entry length",
+        "CONTRACT rejects-unconsumed-payload payload length does not match",
+        "CONTRACT rejects-wrong-version Invalid journal shard header",
+        "CONTRACT rejects-too-short file size outside accepted range",
+        "CONTRACT no-cache-after-corruption 050607",
+        "CONTRACT unpaired-surrogate-query-miss null",
+        "CONTRACT literal-replacement-character-hit 0102",
+        "CONTRACT unicode-key 09080706",
+        "CONTRACT missing-file null",
+        "CONTRACT PASS"
+      ],
+      "frozenOffOnEqual": true,
+      "runtimeAcceptance": false,
+      "scope": "native Stage680 adapter get contract only, not movement or speed",
+      "selectiveRows": [
+        [
+          1,
+          1,
+          4,
+          7,
+          1,
+          112
+        ],
+        [
+          2,
+          0,
+          5,
+          10,
+          0,
+          112
+        ],
+        [
+          3,
+          1,
+          4,
+          10,
+          1,
+          112
+        ],
+        [
+          4,
+          1,
+          4,
+          200003,
+          1,
+          200108
+        ]
+      ]
+    },
+    "defaultOff": true,
+    "motionOrWallSpeedUnproven": true
+  },
+  "productionAcceptance": false
+}
