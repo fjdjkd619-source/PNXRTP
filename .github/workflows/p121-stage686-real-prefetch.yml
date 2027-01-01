@@ -1,0 +1,90 @@
+name: PNXRTP Stage686 exact foreground-first predictive travel (cloud only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage686-real-prefetch.yml','recovery-r16/candidates/stage686-real-prefetch/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-stage680-plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage686-frozen
+      - name: Pin exact frozen production-shaped input and rebuild old source independent of candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage686-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          with zipfile.ZipFile('stage686-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for n in ('powernukkitx.jar','plugins/PNX-Terra-1.0.0.jar','plugins/PNXRTP-1.2.0-P121.jar'):
+                  dest=Path('stage686-input')/n;dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          PY
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage686-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage686-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          echo '51eb621df7ec3ea634f00ac01467a135f390d5e9030db16ec09aa8dc4fc9b8e7  stage686-input/plugins/PNXRTP-1.2.0-P121.jar' | sha256sum -c
+          git fetch --depth 1 origin c22604b86bbbb1a5924f780e0f82717cd3c24f8d
+          test "$(git rev-parse FETCH_HEAD)" = c22604b86bbbb1a5924f780e0f82717cd3c24f8d
+          mkdir stage686-source stage686-output
+          git archive FETCH_HEAD PNXRTP/src PNXRTP/build-p121.sh | tar -xf - -C stage686-source
+          P=stage686-source/PNXRTP
+          test "$(git hash-object "$P/build-p121.sh")" = 7961c46a686913cdd917bd83adb853038fa065be
+          test "$(git hash-object "$P/src/main/java/ru/leshaxarisha/pnxrtp/PNXRTP.java")" = b690725f202c2f4c64b4955d7920ad48cc0a1fd8
+          test "$(git hash-object "$P/src/main/java/ru/leshaxarisha/pnxrtp/PrefetchPlanner.java")" = e16e8edc2c4be8180784e88e90ff20f16b74ac11
+          test "$(git hash-object "$P/src/test/java/ru/leshaxarisha/pnxrtp/PrefetchContracts.java")" = b51a3faa5e111d2b7466762f7df53a2975125bd2
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/original-source-contracts.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage686-output/original-source-rebuild.jar
+      - name: Exact Stage352 then Stage613 overlay and strict travel candidate contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=stage686-source/PNXRTP
+          Q=recovery-r16/candidates/stage352-real-forward-corridor
+          R=recovery-r16/candidates/stage613-pregen-admission
+          test "$(git hash-object "$Q/PNXRTP.java")" = 3cccbbacbf6a7acf2c07048205c74ca744bc0a78
+          test "$(git hash-object "$Q/PrefetchPlanner.java")" = 7d885724e4530114e5c5a7e0107fdcf05ebae841
+          test "$(git hash-object "$Q/PrefetchContracts.java")" = d287e772714020e02432f4c02ea7aeef641ceac6
+          test "$(git hash-object "$R/apply.py")" = af9c4d8756b72a75740f8416404632fa27691032
+          cp "$Q/PNXRTP.java" "$Q/PrefetchPlanner.java" "$P/src/main/java/ru/leshaxarisha/pnxrtp/"
+          cp "$Q/PrefetchContracts.java" "$P/src/test/java/ru/leshaxarisha/pnxrtp/"
+          python3 "$R/apply.py" "$P"
+          python3 recovery-r16/candidates/stage686-real-prefetch/transform.py "$P"
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/candidate-contracts.log
+          grep -q '^P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true$' stage686-output/candidate-contracts.log
+          grep -q '^P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true$' stage686-output/candidate-contracts.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/candidate-rebuild.log
+          cmp stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar "$P/target-p121/PNXRTP-1.2.0-P121.jar"
+          sha256sum stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar > stage686-output/plugin-candidate.sha256
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage686-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage686-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+      - name: Exact native local no-client smoke (not a speed or movement benchmark)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage686-real-prefetch/idle-native.py stage686-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar stage686-runtime stage686-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage686-exact-foreground-plugin-unaccepted
+          path: stage686-output/
+          if-no-files-found: warn
