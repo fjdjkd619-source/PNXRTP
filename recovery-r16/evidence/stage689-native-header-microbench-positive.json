@@ -1,0 +1,203 @@
+{
+  "run": 53189830642,
+  "job": 164712396564,
+  "artifact": 18421077809,
+  "workflow": "success",
+  "semanticContracts": {
+    "exactCases": [
+      "CONTRACT width-0-two-layers 844 24b1ad17e739e71fbed6aeb733c20718db2e763fc906ae41e4557f484c1f7366",
+      "CONTRACT width-0-one-layer 844 ebd0e8c7b4f68676155e4f255a38a6fc50cd3496ccd4f12bda1362defcf8ac14",
+      "CONTRACT width-1-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-1-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-2-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-2-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-3-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-3-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-4-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-4-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-5-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-5-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-6-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-6-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-8-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-8-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-16-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-16-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT legacy-known-fallback 844 ad568afa8e31cdd1c96f2d0debc265cab4001cbc8dbeca2c4fc98b2b040343c1",
+      "CONTRACT missing-section-air 1 71a205747fc0668f032bccd13b954312a277a4c046d12fd39f943519e8c10f1d",
+      "CONTRACT rejects-wrong-version",
+      "CONTRACT rejects-zero-layers",
+      "CONTRACT rejects-extra-layers",
+      "CONTRACT rejects-wrong-y",
+      "CONTRACT rejects-runtime-palette-header",
+      "CONTRACT rejects-invalid-width",
+      "CONTRACT rejects-trailing-byte",
+      "CONTRACT rejects-truncated-nbt",
+      "CONTRACT rejects-truncated-words",
+      "CONTRACT rejects-unprojected-slot-out-of-range",
+      "CONTRACT rejects-missing-states",
+      "CONTRACT rejects-unknown-state",
+      "CONTRACT rejects-same-block-different-leaf-bit",
+      "CONTRACT rejects-changed-projected-state",
+      "CONTRACT PASS 34"
+    ],
+    "frozenOffOnEqual": true,
+    "runtimeAcceptance": false,
+    "scope": "native SHA framing capture/readback parity; exact original validator preserved; no LevelDB/ACK/movement claim"
+  },
+  "microbenchmark": {
+    "allocationPass": true,
+    "cpuNoRegressionPass": true,
+    "medianCpuOnOverFrozen": 0.8653763092892549,
+    "medianCpuOnOverOff": 0.8754246309301095,
+    "paired": [
+      {
+        "allocatedBytesSavedVsFrozen": 69923,
+        "allocatedBytesSavedVsOff": 69923,
+        "cpuOnOverFrozen": 0.8342091712257458,
+        "cpuOnOverOff": 0.8722107673607764,
+        "round": 1
+      },
+      {
+        "allocatedBytesSavedVsFrozen": 67679,
+        "allocatedBytesSavedVsOff": 67682,
+        "cpuOnOverFrozen": 0.8563554837935436,
+        "cpuOnOverOff": 0.8786384944994425,
+        "round": 2
+      },
+      {
+        "allocatedBytesSavedVsFrozen": 67682,
+        "allocatedBytesSavedVsOff": 67682,
+        "cpuOnOverFrozen": 0.8743971347849662,
+        "cpuOnOverOff": 0.8923679203153214,
+        "round": 3
+      },
+      {
+        "allocatedBytesSavedVsFrozen": 67497,
+        "allocatedBytesSavedVsOff": 67496,
+        "cpuOnOverFrozen": 0.886159034314875,
+        "cpuOnOverOff": 0.6925331089996439,
+        "round": 4
+      }
+    ],
+    "rows": [
+      {
+        "allocatedBytesMedian": 256705,
+        "arm": "frozen",
+        "cpuNsMedian": 444717,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 444770
+      },
+      {
+        "allocatedBytesMedian": 256705,
+        "arm": "off",
+        "cpuNsMedian": 425341,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 425391
+      },
+      {
+        "allocatedBytesMedian": 186782,
+        "arm": "on",
+        "cpuNsMedian": 370987,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 371176
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "frozen",
+        "cpuNsMedian": 458305,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 458343
+      },
+      {
+        "allocatedBytesMedian": 256707,
+        "arm": "off",
+        "cpuNsMedian": 446682,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 446720
+      },
+      {
+        "allocatedBytesMedian": 189025,
+        "arm": "on",
+        "cpuNsMedian": 392472,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 392521
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "frozen",
+        "cpuNsMedian": 420492,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 3,
+        "wallNsMedian": 420700
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "off",
+        "cpuNsMedian": 412024,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 3,
+        "wallNsMedian": 412068
+      },
+      {
+        "allocatedBytesMedian": 189022,
+        "arm": "on",
+        "cpuNsMedian": 367677,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 3,
+        "wallNsMedian": 368040
+      },
+      {
+        "allocatedBytesMedian": 256705,
+        "arm": "frozen",
+        "cpuNsMedian": 447765,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 4,
+        "wallNsMedian": 447897
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "off",
+        "cpuNsMedian": 572956,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 4,
+        "wallNsMedian": 573016
+      },
+      {
+        "allocatedBytesMedian": 189208,
+        "arm": "on",
+        "cpuNsMedian": 396791,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 4,
+        "wallNsMedian": 396832
+      }
+    ],
+    "runtimeAcceptance": false,
+    "scope": "exact Stage680 SHA header allocation CPU/micro-allocation, no LevelDB/ACK/owner queue/mobile measurements",
+    "selectForNativeTrial": true
+  },
+  "nativeOverlay": {
+    "changedOnly": "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback.class",
+    "flags": {
+      "pnxterra.readback.stage689.headerReuse": false
+    },
+    "newAdapterSHA256": "34e2079527806924dcfef8b0ec9ed5415daa20571bc3cf326ec581add9145f65",
+    "newClassSHA256": "4544e3a1a506e33179fe2dda1c7b1e1f6e0fc2507a22c600110b2da0e390e5f0",
+    "oldAdapterSHA256": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+    "oldClassSHA256": "6a2eac12a9ed15fa8f1ce6fbdd3d9846434566a903c08fe9a5ff6b57188802ee",
+    "otherEntriesIdentical": 6332,
+    "runtimeAcceptance": false,
+    "scope": "native Stage680 SHA header allocation reuse only: exact original raw decoder, validators, digest and ACK; not a release"
+  },
+  "selection": {
+    "nativeTrial": true,
+    "reason": "four pairs reduced CPU vs both baselines, median ratio 0.865/0.875; median allocation saved 67496..69923B per verify; actual raw runtime pending, not full generator speed"
+  },
+  "productionAcceptance": false
+}
