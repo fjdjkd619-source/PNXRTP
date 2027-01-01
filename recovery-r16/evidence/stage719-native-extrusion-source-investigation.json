@@ -1,0 +1,194 @@
+{
+  "stage": 719,
+  "scope": "Source-first native frozen bytecode investigation, cloud only. No generator patch, no new runtime tests, no Nexuz, no release.",
+  "frozen": {
+    "artifact": 18424709368,
+    "run": 53198730789,
+    "outerZipSHA256": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+    "innerZipSHA256": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+    "adapterSHA256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+    "extrusionAddonSHA256": "8b99c0ed889fee1156603e5911553a94acca14ed7c01813e5722b33969a34dc6",
+    "providerSHA256": "45f2750e55746a2407264d26d900447a5d934c6f5bf6cf37a48034cfb64e2b63",
+    "replaceExtrusionSHA256": "3c639f18b11053d3ea7ad4486a829e7f773495e2ff6955aea11c94f3d2c2dd07"
+  },
+  "historical": {
+    "stage692Commit": "ab8350856ba8571464b1c2da8bd72cda5a714e75",
+    "stage692ReadmeBlob": "af5d94648530c72ded9d1e679889cd306d756da6",
+    "stage692Run": 53193300580,
+    "stage692Artifacts": [
+      18424020141,
+      18423401081
+    ],
+    "finding": "Stage681 broad reflection/compiled extrusion and CellValue arithmetic and Stage692 generation-only exact Column memo are already explored. Stage692 full-shadow native proof does not imply speed; later movement mixed."
+  },
+  "profile": {
+    "sourceBlob": "c6dc2c847d4293d7e85adf65675b1832d1e84ae4",
+    "run": 53201374906,
+    "jobs": [
+      {
+        "seed": 999,
+        "job": 164749066203,
+        "artifact": 18427075482,
+        "phases": {
+          "login": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              646
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x000000006a19a938.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x000000006a38c8a8.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                316
+              ],
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.api.util.Column.forRanges <- org.powernukkitx.terra.TerraGenerator$TerrainStage.apply <- org.powernukkitx.level.generator.GenerateStage.applyAsync <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0 <- org.powernukkitx.level.generator.Generator$$Lambda.0x000000006a1dd000.apply <- java.util.concurrent.CompletableFuture.uniComposeStage <- java.util.concurrent.CompletableFuture.thenCompose <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+                175
+              ]
+            ]
+          },
+          "survival-walk": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              323
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x000000006a19a938.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x000000006a38c8a8.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                175
+              ],
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.api.util.Column.forRanges <- org.powernukkitx.terra.TerraGenerator$TerrainStage.apply <- org.powernukkitx.level.generator.GenerateStage.applyAsync <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0 <- org.powernukkitx.level.generator.Generator$$Lambda.0x000000006a1dd000.apply <- java.util.concurrent.CompletableFuture.uniComposeStage <- java.util.concurrent.CompletableFuture.thenCompose <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+                84
+              ]
+            ]
+          },
+          "survival-sprint": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              294
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x000000006a19a938.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x000000006a38c8a8.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                176
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "seed": 20261228,
+        "job": 164749065832,
+        "artifact": 18427290335,
+        "phases": {
+          "login": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              828
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x0000000034196690.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x0000000034356350.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                389
+              ],
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.api.util.Column.forRanges <- org.powernukkitx.terra.TerraGenerator$TerrainStage.apply <- org.powernukkitx.level.generator.GenerateStage.applyAsync <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0 <- org.powernukkitx.level.generator.Generator$$Lambda.0x00000000341d6218.apply <- java.util.concurrent.CompletableFuture.uniComposeStage <- java.util.concurrent.CompletableFuture.thenCompose <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+                202
+              ]
+            ]
+          },
+          "survival-walk": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              219
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x0000000034196690.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x0000000034356350.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                116
+              ],
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.api.util.Column.forRanges <- org.powernukkitx.terra.TerraGenerator$TerrainStage.apply <- org.powernukkitx.level.generator.GenerateStage.applyAsync <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0 <- org.powernukkitx.level.generator.Generator$$Lambda.0x00000000341d6218.apply <- java.util.concurrent.CompletableFuture.uniComposeStage <- java.util.concurrent.CompletableFuture.thenCompose <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+                44
+              ]
+            ]
+          },
+          "survival-sprint": {
+            "leaf": [
+              "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude",
+              221
+            ],
+            "prefixes": [
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.Sampler3D.<init> <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider.lambda$getChunk$0 <- com.dfsek.terra.addons.chunkgenerator.generation.math.samplers.SamplerProvider$$Lambda.0x0000000034196690.apply <- com.github.benmanes.caffeine.cache.BoundedLocalCache.lambda$doComputeIfAbsent$0 <- com.github.benmanes.caffeine.cache.BoundedLocalCache$$Lambda.0x0000000034356350.apply <- java.util.concurrent.ConcurrentHashMap.compute <- com.github.benmanes.caffeine.cache.BoundedLocalCache.doComputeIfAbsent",
+                112
+              ],
+              [
+                "com.dfsek.terra.addons.biome.extrusion.extrusions.ReplaceExtrusion.extrude <- com.dfsek.terra.addons.biome.extrusion.BiomeExtrusionProvider.extrude <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.addons.biome.extrusion.BaseBiomeColumn.get <- com.dfsek.terra.api.util.Column.forRanges <- org.powernukkitx.terra.TerraGenerator$TerrainStage.apply <- org.powernukkitx.level.generator.GenerateStage.applyAsync <- org.powernukkitx.level.generator.Generator.lambda$runGenerationTaskAsync$0 <- org.powernukkitx.level.generator.Generator$$Lambda.0x00000000341d6218.apply <- java.util.concurrent.CompletableFuture.uniComposeStage <- java.util.concurrent.CompletableFuture.thenCompose <- org.powernukkitx.level.generator.Generator.runGenerationTaskAsync",
+                49
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sourceComparison": {
+    "upstreamTag": "016961c19",
+    "url": "https://github.com/PolyhedralDev/Terra/tree/016961c19",
+    "upstreamReplaceExtrusion": "hasTag.test(original) then range.ifInRange(y, lambda, original)",
+    "frozenReplaceExtrusion": "range.isInRange(y) then hasTag.test(original), direct weighted selection; no lambda. Frozen bytes are not identical to upstream source; source-only patch invalid.",
+    "upstreamSingleTagQuery": "mutable lazy index",
+    "frozenSingleTagQuery": "volatile CachedIndex(owner=BiomeTagFlattener,index); fallback tags contains when absent; already guards owner identity."
+  },
+  "nativeDecodedExactPreimage": "extrude (Lcom/dfsek/terra/api/world/biome/Biome;IIIJ)Lcom/dfsek/terra/api/world/biome/Biome; code 2ab4000d1db9001f020099002e2ab4001b2bb9002502009900212ab400112ab400071c871d871504871605b6002bc000312bb900330200b02bb0\n1 0xb4 com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.range.Lcom/dfsek/terra/api/util/Range;\n5 0xb9 com/dfsek/terra/api/util/Range.isInRange.(I)Z\n14 0xb4 com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.hasTag.Ljava/util/function/Predicate;\n18 0xb9 java/util/function/Predicate.test.(Ljava/lang/Object;)Z\n27 0xb4 com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.biomes.Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;\n31 0xb4 com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.sampler.Lcom/dfsek/terra/api/noise/NoiseSampler;\n43 0xb6 com/dfsek/terra/api/util/collection/ProbabilityCollection.get.(Lcom/dfsek/terra/api/noise/NoiseSampler;DDDJ)Ljava/lang/Object;\n46 0xc0 com/dfsek/terra/addons/biome/extrusion/api/ReplaceableBiome\n50 0xb9 com/dfsek/terra/addons/biome/extrusion/api/ReplaceableBiome.get.(Lcom/dfsek/terra/api/world/biome/Biome;)Lcom/dfsek/terra/api/world/biome/Biome;\nSHA 3c639f18b11053d3ea7ad4486a829e7f773495e2ff6955aea11c94f3d2c2dd07\n",
+  "nativeRelatedBytecodeAndPack": "CLASS com/dfsek/terra/api/util/ConstantRange.class 833df7a75fba253b8287ac07d2658bf9395bc5b7bca1f754162e53eecffdb256\nFIELD 0x2 min I\nFIELD 0x2 max I\nget (Ljava/util/Random;)I code 2b2ab400222ab40020b6003aac\n2 0xb4 com/dfsek/terra/api/util/ConstantRange.min.I\n6 0xb4 com/dfsek/terra/api/util/ConstantRange.max.I\n9 0xb6 java/util/Random.nextInt.(II)I\nisInRange (I)Z code 1b2ab40022a1000f1b2ab40020a2000704a7000403ac\n2 0xb4 com/dfsek/terra/api/util/ConstantRange.min.I\n10 0xb4 com/dfsek/terra/api/util/ConstantRange.max.I\nsetMax (I)Lcom/dfsek/terra/api/util/Range; code 2a1bb500202ab0\n2 0xb5 com/dfsek/terra/api/util/ConstantRange.max.I\nsetMin (I)Lcom/dfsek/terra/api/util/Range; code 2a1bb500222ab0\n2 0xb5 com/dfsek/terra/api/util/ConstantRange.min.I\nCLASS com/dfsek/terra/api/util/collection/ProbabilityCollection.class cbb38a355d366b4b0bc45e79b0bad2e1f9018edc695ebe7bee6997084425a70e\nFIELD 0x14 cont Ljava/util/Map;\nFIELD 0x2 array [Ljava/lang/Object;\nFIELD 0x2 size I\nget (Ljava/util/Random;)Ljava/lang/Object; code 2ab40022be9a000501b02ab400222b2ab40022beb6006332b0\n1 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n11 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n16 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n20 0xb6 java/util/Random.nextInt.(I)I\nget (Lcom/dfsek/terra/api/noise/NoiseSampler;DDDJ)Ljava/lang/Object; code 2ab40022be9a000501b02ab400222b16082818041806b9006d09002ab40022beb8007332b0\n1 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n11 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n22 0xb9 com/dfsek/terra/api/noise/NoiseSampler.noise.(JDDD)D\n28 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n32 0xb8 com/dfsek/terra/api/util/MathUtil.normalizeIndex.(DI)I\nget (Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/api/util/vector/Vector3Int;J)Ljava/lang/Object; code 2ab40022be9a000501b02ab400222b212cb600832cb600862cb60089b9008c06002ab40022beb8007332b0\n1 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n11 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n17 0xb6 com/dfsek/terra/api/util/vector/Vector3Int.getX.()I\n21 0xb6 com/dfsek/terra/api/util/vector/Vector3Int.getY.()I\n25 0xb6 com/dfsek/terra/api/util/vector/Vector3Int.getZ.()I\n28 0xb9 com/dfsek/terra/api/noise/NoiseSampler.noise.(JIII)D\n34 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n38 0xb8 com/dfsek/terra/api/util/MathUtil.normalizeIndex.(DI)I\nget (Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/api/util/vector/Vector3;J)Ljava/lang/Object; code 2ab40022be9a000501b02ab400222b212cb600952cb600972cb60099b9006d09002ab40022beb8007332b0\n1 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n11 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n17 0xb6 com/dfsek/terra/api/util/vector/Vector3.getX.()D\n21 0xb6 com/dfsek/terra/api/util/vector/Vector3.getY.()D\n25 0xb6 com/dfsek/terra/api/util/vector/Vector3.getZ.()D\n28 0xb9 com/dfsek/terra/api/noise/NoiseSampler.noise.(JDDD)D\n34 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n38 0xb8 com/dfsek/terra/api/util/MathUtil.normalizeIndex.(DI)I\nget (Lcom/dfsek/terra/api/noise/NoiseSampler;DDJ)Ljava/lang/Object; code 2ab40022be9a000501b02ab400222b1606281804b9009f07002ab40022beb8007332b0\n1 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n11 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n20 0xb9 com/dfsek/terra/api/noise/NoiseSampler.noise.(JDD)D\n26 0xb4 com/dfsek/terra/api/util/collection/ProbabilityCollection.array.[Ljava/lang/Object;\n30 0xb8 com/dfsek/terra/api/util/MathUtil.normalizeIndex.(DI)I\nCLASS com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class 45f2750e55746a2407264d26d900447a5d934c6f5bf6cf37a48034cfb64e2b63\nFIELD 0x12 delegate Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;\nFIELD 0x12 biomes Ljava/util/Set;\nFIELD 0x12 extrusions Ljava/util/List;\nFIELD 0x12 resolution I\nextrude (Lcom/dfsek/terra/api/world/biome/Biome;IIIJ)Lcom/dfsek/terra/api/world/biome/Biome; code 2ab4002fb9003f01003a071907b9004301009900211907b900490100c0004d3a0819082b1c1d15041605b9004f07004ca7ffdb2bb0\n1 0xb4 com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.extrusions.Ljava/util/List;\n4 0xb9 java/util/List.iterator.()Ljava/util/Iterator;\n13 0xb9 java/util/Iterator.hasNext.()Z\n23 0xb9 java/util/Iterator.next.()Ljava/lang/Object;\n28 0xc0 com/dfsek/terra/addons/biome/extrusion/api/Extrusion\n42 0xb9 com/dfsek/terra/addons/biome/extrusion/api/Extrusion.extrude.(Lcom/dfsek/terra/api/world/biome/Biome;IIIJ)Lcom/dfsek/terra/api/world/biome/Biome;\nCLASS com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.class 21d775c67b9e7284bcf630f515f16de29f5b9590a484a7f1f172a5097fc1a4f0\nFIELD 0x12 tag Ljava/lang/String;\nFIELD 0x42 cached Lcom/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex;\ntest (Lcom/dfsek/terra/api/world/biome/Biome;)Z code 2bb9000d0100b20013b60019c0001f4d2cc700132bb9002101002ab40007b900250200ac2cb6002b4e2ab4002f3a041904c6000c1904b600332da5001bbb0034592d2d2ab40007b60038b7003e3a042a1904b5002f1904b600419b00132c1904b60041b6004499000704a7000403ac\n1 0xb9 com/dfsek/terra/api/world/biome/Biome.getContext.()Lcom/dfsek/terra/api/properties/Context;\n6 0xb2 com/dfsek/terra/addons/biome/query/BiomeQueryAPIAddon.BIOME_TAG_KEY.Lcom/dfsek/terra/api/properties/PropertyKey;\n9 0xb6 com/dfsek/terra/api/properties/Context.get.(Lcom/dfsek/terra/api/properties/PropertyKey;)Lcom/dfsek/terra/api/properties/Properties;\n12 0xc0 com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder\n21 0xb9 com/dfsek/terra/api/world/biome/Biome.getTags.()Ljava/util/Set;\n27 0xb4 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.tag.Ljava/lang/String;\n30 0xb9 java/util/Set.contains.(Ljava/lang/Object;)Z\n37 0xb6 com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.getFlattener.()Lcom/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener;\n42 0xb4 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.cached.Lcom/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex;\n54 0xb6 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex.owner.()Lcom/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener;\n68 0xb4 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.tag.Ljava/lang/String;\n71 0xb6 com/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener.index.(Ljava/lang/String;)I\n74 0xb7 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex.<init>.(Lcom/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener;I)V\n82 0xb5 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.cached.Lcom/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex;\n87 0xb6 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex.index.()I\n96 0xb6 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery$CachedIndex.index.()I\n99 0xb6 com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.get.(I)Z\ntest (Ljava/lang/Object;)Z code 2a2bc0000eb60047ac\n2 0xc0 com/dfsek/terra/api/world/biome/Biome\n5 0xb6 com/dfsek/terra/addons/biome/query/impl/SingleTagQuery.test.(Lcom/dfsek/terra/api/world/biome/Biome;)Z\nCLASS com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.class 42ca8fb26433a30d9ddaeef92bd2dc001bfb033930598ba1315d06733e081bb1\nFIELD 0x12 tags [Z\nFIELD 0x12 flattener Lcom/dfsek/terra/addons/biome/query/impl/BiomeTagFlattener;\nget (I)Z code 2ab4000d1b33ac\n1 0xb4 com/dfsek/terra/addons/biome/query/impl/BiomeTagHolder.tags.[Z\nPACK plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/presets/default.yml 866c90c03901db4d95dbb382de011e5514a7466c99c7398c70f8e930b52b1a1a biomes:\n  type: EXTRUSION\n  extrusions:\n    - << biome-distribution/extrusions/add_cave_biomes.yml:extrusions\n    - << biome-distribution/extrusions/add_deep_dark.yml:extrusions\n  provider:\n    type: PIPELINE\n    resolution: 4\n    blend:\n      amplitude: 2\n      sampler:\n        type: OPEN_SIMPLEX_2\n        frequency: 0.1\n    pipeline:\n      source:\n        type: SAMPLER\n        sampler:\n          type: EXPRESSION\n          expression: continents(x, z)\n        biomes:\n          ocean: 1\n          land: 1\n      stages:\n        - << biome-distribution/stages/add_spots.yml:stages\n        - << biome-distribution/stages/add_large_spots.yml:stages\n        - << biome-distribution/stages/add_coast.yml:stages\n        - << biome-distribution/stages/climate/temperature.yml:stages\n        - << biome-distribution/stages/climate/precipitation.yml:stages\n        - << biome-distribution/stages/climate/elevation.yml:stages\n        - << biome-distribution/stages/add_large_spot_coast.yml:stages\n        - << biome-distribution/stages/add_island_shelf.yml:stages\n        - << biome-distribution/stages/add_islands.yml:stages\n        - << biome-distribution/stages/climate/color.yml:stages\n        - << biome-distribution/stages/add_travertine_terraces.yml:stages\n        - << biome-distribution/stages/set_biomes_in_climates.yml:stages\n        - << biome-distribution/stages/add_biome_color_variants.yml:stages\n\n        - type: REPLACE\n          from: todo\n          to: TEMPERATE_GRASSLAND\n          sampler:\n            type: CONSTANT\n\n        - type: FRACTAL_EXPAND\n          sampler:\n            type: WHITE_NOISE\n        - type: FRACTAL_EXPAND\n          sampler:\n            type: WHITE_NOISE\n        - type: FRACTAL_EXPAND\n          sampler:\n            type: WHITE_NOISE\n        - type: FRACTAL_EXPAND\n          sampler:\n            type: WHITE_NOISE\n        - type: SMOOTH\n          sampler:\n            type: WHITE_NOISE\n        - type: SMOOTH\n          sampler:\n            type: WHITE_NOISE\n\n        - << biome-distribution/stages/add_rivers.yml:stages\n        - << biome-distribution/stages/add_trenches.yml:stages\nCONF plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_cave_biomes.yml b9e4bff60eb0152cd9cfb657b01883bf1eef5c45f8bcebbaae52fa02bec54646\nCONF plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_deep_dark.yml 2611b09e12656fd93414c32e48223ab07c21ccfadbe6abf345c3fe6a5b3f01cc\n",
+  "packExtrusionYAML": "ADDON 8b99c0ed889fee1156603e5911553a94acca14ed7c01813e5722b33969a34dc6\nMETA-INF/\nMETA-INF/MANIFEST.MF\ncom/\ncom/dfsek/\ncom/dfsek/terra/\ncom/dfsek/terra/addons/\ncom/dfsek/terra/addons/biome/\ncom/dfsek/terra/addons/biome/extrusion/\ncom/dfsek/terra/addons/biome/extrusion/BaseBiomeColumn.class\ncom/dfsek/terra/addons/biome/extrusion/config/\ncom/dfsek/terra/addons/biome/extrusion/config/ReplaceableBiomeLoader.class\ncom/dfsek/terra/addons/biome/extrusion/config/extrusions/\ncom/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate.class\ncom/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate.class\ncom/dfsek/terra/addons/biome/extrusion/config/extrusions/SetExtrusionTemplate.class\ncom/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate.class\ncom/dfsek/terra/addons/biome/extrusion/extrusions/\ncom/dfsek/terra/addons/biome/extrusion/extrusions/SetExtrusion.class\ncom/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.class\ncom/dfsek/terra/addons/biome/extrusion/api/\ncom/dfsek/terra/addons/biome/extrusion/api/SelfBiome.class\ncom/dfsek/terra/addons/biome/extrusion/api/ReplaceableBiome.class\ncom/dfsek/terra/addons/biome/extrusion/api/Extrusion.class\ncom/dfsek/terra/addons/biome/extrusion/api/PresentBiome.class\ncom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionAddon$1.class\ncom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class\ncom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionAddon.class\ncom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionAddon$2.class\nterra.addon.yml\nCONF plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_cave_biomes.yml \n extrusions:\n  - type: REPLACE\n    from: LAND_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 1252\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 6\n      - LUSH_CAVES: 1\n      - DRIPSTONE_CAVES: 1\n      - FANTASY_CRYSTAL_CAVES: 1\n      - FANTASY_MOSS_GROTTO: 1\n      - FANTASY_DEEPSLATE_ABYSS: 1\n      - LUMEN_MYCOGLEN: 1\n      - ROOTWOUND_HOLLOW: 1\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: ICE_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 4567\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 3\n      - ICE_CAVES: 7\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: JUNGLE_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 3456\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 3\n      - JUNGLE_CAVES: 7\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: SPIDER_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 5673\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 5\n      - SPIDER_CAVES: 1\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: ANCIENT_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 6457\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 3\n      - ANCIENT_CAVES: 1\n    range:\n      min: $meta.yml:bottom-y\n      max: $meta.yml:deepslate-top\n\n  - type: REPLACE\n    from: RESIN_ROOTS\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 8756\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 1\n      - RESIN_ROOTS: 3\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: MUSHROOM_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 5678\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 1\n      - MUSHROOM_CAVES: 3\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: ICE_MUSHROOM_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 5678\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 1\n      - ICE_MUSHROOM_CAVES: 3\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: TROPICAL_MUSHROOM_CAVES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 5678\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - SELF: 1\n      - TROPICAL_MUSHROOM_CAVES: 3\n    range:\n      min: $meta.yml:deepslate-bottom\n      max: ${meta.yml:ocean-level} - 13\n\n  - type: REPLACE\n    from: LAVA_TUBES\n    sampler:\n      type: CELLULAR\n      return: CellValue\n      salt: 5679\n      frequency: 1 / 200 / ${customization.yml:cave-biome-scale} / ${customization.yml:global-scale}\n    to:\n      - LAVA_TUBES: 1\n    range:\n      min: $meta.yml:bottom-y\n      max: ${meta.yml:ocean-level}\n\nCONF plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_deep_dark.yml \n extrusions:\n  - type: REPLACE\n    from: DEEP_DARK\n    sampler:\n      type: CONSTANT\n    to: DEEP_DARK\n    range:\n      min: $meta.yml:bottom-y\n      max: $meta.yml:deepslate-top\n\n  - type: REPLACE\n    from: DEEP_DARK_GROVE\n    sampler:\n      type: CONSTANT\n    to: DEEP_DARK_GROVE\n    range:\n      min: $meta.yml:bottom-y\n      max: $meta.yml:deepslate-top\n",
+  "candidateDisposition": {
+    "selected": false,
+    "reasons": [
+      "Range-first and direct branch already implemented in actual native bytes",
+      "No repeated replacement probability scan: weighted array direct index with full (seed,x,y,z) sampler",
+      "Native SingleTagQuery already compact boolean holder plus flattener-owner guarded cache",
+      "Y-only static rule dispatch would freeze mutable ConstantRange min/max, no exact lifecycle or mutation suppression proof; actual ordered provider list is not universally immutable",
+      "Do not repeat broad column cache or arithmetic approximation",
+      "No native positive operation/performance witness or raw/ACK/cold parity for any distinct change, so no change selected"
+    ],
+    "theoreticalRangeBands": {
+      "meaning": "Config-only arithmetic, not native occurrence or immutable runtime proof; ConstantRange max exclusive",
+      "bands": [
+        [
+          -64,
+          -7,
+          4
+        ],
+        [
+          -7,
+          7,
+          12
+        ],
+        [
+          7,
+          49,
+          9
+        ],
+        [
+          49,
+          62,
+          1
+        ],
+        [
+          62,
+          320,
+          0
+        ]
+      ]
+    }
+  },
+  "nextIndependentTarget": {
+    "description": "Exact native ChunkInterpolator already has two Column.get + Biome.getContext + Context.get call sites, center is same column and Y within the same iteration. A future narrow source/binary proof candidate may reuse generationSettings only for same column identity under exact immutable pack/provider and native BaseBiomeColumn identity; no global cache, no noise or accumulation changes. Do not select without actual loaded positive operation witness and native raw/ACK/cold parity. No current patch.",
+    "classSHA256": "16145d8c7a21b2dbf838f9cc30e59ee93908f88faaa9e52717d88c71fc673a5a",
+    "addonSHA256": "da2e27d591c0bbfd7edd27aee42a15e1ef244f6034c36c600041bc61974faadd",
+    "nativeDecodedPreimage": "ADDON da2e27d591c0bbfd7edd27aee42a15e1ef244f6034c36c600041bc61974faadd CLASS 16145d8c7a21b2dbf838f9cc30e59ee93908f88faaa9e52717d88c71fc673a5a\n<init> (JIILcom/dfsek/terra/api/world/biome/generation/BiomeProvider;IILcom/dfsek/terra/api/properties/PropertyKey;I)V code 2ab700012a1506b500072a1507b5000d1d0778360a15040778360b2ab4000d2ab40007640460360c150c057a360d2a07150d07c5001003b500120808150d0460c50015033a0e10110515096860360f150f150f68bd00173a10033611151108a20194151105783612150a1512603613033614151408a20178151405783615150b15156036161512150960150f15151509606860361719101517323a181918c7001c1905151315161f15061507b9001907003a18191015171918530336191519150da2012615190578150660361a1918151ab9001f0200c00023b9002501001908b60029c0002e3a1b191bb60030361c191bb60034361d0e391e0e3920151d7436221522151da300b2151d7436231523151da300a01522151c6836241523151c6836251512150960152460150f15151509601525606860362619101526323a271927c700221905151315246015161525601f15061507b9001907003a27191015261927531927151ab9001f0200c00023b9002501001908b60029c0002e3a281928b600371928b6003b1513151a15161fb6003f3929181e18291928b600456b63391e18201928b60045633920842301a7ff5f842201a7ff4d181e18206f3922190e15113215143215191822521519150d0464a00010190e151132151432150d182252841901a7fed9841401a7fe88841101a7fe6c033611151107a200ac033612151207a2009d0336131513150da2008d2ab400121511321513321512bb004959190e151132151232151331190e1511046032151232151331190e1511321512321513046031190e15110460321512321513046031190e1511321512046032151331190e15110460321512046032151331190e15113215120460321513046031190e151104603215120460321513046031b7004b53841301a7ff72841201a7ff63841101a7ff54b1\n1 0xb7 java/lang/Object.<init>.()V\n7 0xb5 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.min.I\n13 0xb5 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.max.I\n28 0xb4 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.max.I\n32 0xb4 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.min.I\n55 0xb5 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.interpGrid.[[[Lcom/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator3;\n172 0xb9 com/dfsek/terra/api/world/biome/generation/BiomeProvider.getColumn.(IIJII)Lcom/dfsek/terra/api/util/Column;\n209 0xb9 com/dfsek/terra/api/util/Column.get.(I)Ljava/lang/Object;\n214 0xc0 com/dfsek/terra/api/world/biome/Biome\n217 0xb9 com/dfsek/terra/api/world/biome/Biome.getContext.()Lcom/dfsek/terra/api/properties/Context;\n224 0xb6 com/dfsek/terra/api/properties/Context.get.(Lcom/dfsek/terra/api/properties/PropertyKey;)Lcom/dfsek/terra/api/properties/Properties;\n227 0xc0 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties\n234 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.blendStep.()I\n241 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.blendDistance.()I\n341 0xb9 com/dfsek/terra/api/world/biome/generation/BiomeProvider.getColumn.(IIJII)Lcom/dfsek/terra/api/util/Column;\n359 0xb9 com/dfsek/terra/api/util/Column.get.(I)Ljava/lang/Object;\n364 0xc0 com/dfsek/terra/api/world/biome/Biome\n367 0xb9 com/dfsek/terra/api/world/biome/Biome.getContext.()Lcom/dfsek/terra/api/properties/Context;\n374 0xb6 com/dfsek/terra/api/properties/Context.get.(Lcom/dfsek/terra/api/properties/PropertyKey;)Lcom/dfsek/terra/api/properties/Properties;\n377 0xc0 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties\n384 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.noiseHolder.()Lcom/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder;\n389 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.base.()Lcom/dfsek/terra/api/noise/NoiseSampler;\n399 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder.getNoise.(Lcom/dfsek/terra/api/noise/NoiseSampler;IIIJ)D\n410 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.blendWeight.()D\n421 0xb6 com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.blendWeight.()D\n528 0xb4 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.interpGrid.[[[Lcom/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator3;\n655 0xb7 com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator3.<init>.(DDDDDDDD)V\n"
+  }
+}
