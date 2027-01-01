@@ -1,0 +1,93 @@
+{
+  "scope": "native runtime sampled exact rotation guard; count is lower bound from last observed per-worker prefixes, not number of sampled shadows",
+  "jobs": {
+    "164550055066": [
+      {
+        "seed": 999,
+        "requested": true,
+        "errors": 0,
+        "fresh": {
+          "markers": 126,
+          "workerPrefixCounts": {
+            "30": 245760,
+            "31": 253952
+          },
+          "allMatched": true
+        },
+        "cold": {
+          "markers": 8,
+          "workerPrefixCounts": {
+            "30": 8192,
+            "31": 8192
+          },
+          "allMatched": true
+        }
+      },
+      {
+        "seed": 999,
+        "requested": false,
+        "errors": 0,
+        "fresh": {
+          "markers": 120,
+          "workerPrefixCounts": {
+            "30": 241664,
+            "31": 233472
+          },
+          "allMatched": true
+        },
+        "cold": {
+          "markers": 4,
+          "workerPrefixCounts": {
+            "30": 128,
+            "31": 128
+          },
+          "allMatched": true
+        }
+      }
+    ],
+    "164550055396": [
+      {
+        "seed": 20261228,
+        "requested": false,
+        "errors": 0,
+        "fresh": {
+          "markers": 104,
+          "workerPrefixCounts": {
+            "30": 204800,
+            "31": 204800
+          },
+          "allMatched": true
+        },
+        "cold": {
+          "markers": 7,
+          "workerPrefixCounts": {
+            "30": 4096,
+            "31": 8192
+          },
+          "allMatched": true
+        }
+      },
+      {
+        "seed": 20261228,
+        "requested": true,
+        "errors": 0,
+        "fresh": {
+          "markers": 103,
+          "workerPrefixCounts": {
+            "30": 200704,
+            "31": 204800
+          },
+          "allMatched": true
+        },
+        "cold": {
+          "markers": 13,
+          "workerPrefixCounts": {
+            "30": 20480,
+            "31": 16384
+          },
+          "allMatched": true
+        }
+      }
+    ]
+  }
+}
