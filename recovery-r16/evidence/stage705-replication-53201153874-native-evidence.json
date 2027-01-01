@@ -1,0 +1,2214 @@
+{
+  "scope": "Stage705 replication run53201153874 native cloud artifact-only evidence readback; no source changes, no CI waiver, no Nexuz",
+  "run": 53201153874,
+  "originalCIAllFourRed": true,
+  "productionAcceptance": false,
+  "originalStrictGroundedMotionAllFourRed": true,
+  "originalDuo20261228FunctionalRedRetained": true,
+  "comparison": "close owner enabled both arms (OFF means RLE/header OFF only); actor unconditional, full-inline true, shadow false both",
+  "independentMethod": "Read original server.log and driver result.json within SHA-verified private artifact ZIP. Raw prephysics digests independently re-extracted and compared to all driver raw entries; driver stopped CRC WAL ACK evidence compared independently across shared coordinates, not claim WAL re-read because actual WAL bytes are absent. For malformed cadence accept only exact marker prefix/partial format followed by full JUL retryMissingAnchors header, two consecutive complete barrier log records, and immediate uniquely completing exact grammar tail; all 1-based original lines retained, no timestamp invented. For scheduled ownership target require last marker before one raw proof before one actual callback, no direct fallback or duplicate error, and stopped ACK; direct fallback require exactly one raw proof then one direct-close completion, no scheduled/callback/duplicate, stopped ACK. All18 actual scheduled and3 fallback targets meet strict event order.",
+  "finding": "Seed20261228 solo OFF artifact18427060669: scheduled (-1,-4) and fallback (-1,-5) are different coordinates; sets strictly disjoint. Repeated scheduled marker logs (1–5 per coordinate) merely observe targets in close loop; each target had exactly one native raw proof and one actual callback. All direct fallback targets also persisted exactly once, no duplicate error. No new ownership bug. All eight arms durableError/rawError/walError false and no OOM. Only seed20261228 duo OFF had one observer cadence interleaving, independently unambiguous; original CI functional red remains. Cache evidence positive all ON, but strict native normal movement remains red in all four, walking mixed. No speed/production claim.",
+  "cells": [
+    {
+      "artifact": 18426072855,
+      "outerBytes": 215791,
+      "outerSHA256": "7e4ce9b0b67e0eabbfe4ebe331355c56cfa71f73f60fac20e6901a7c8d1738ac",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "rawAckCommon": 129,
+      "rawCommon": 129,
+      "ackCommon": 129,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "originalFunctionalPass": true,
+      "arms": {
+        "off": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "raw": 142,
+          "ack": 142,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "false",
+              "false",
+              "false",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 213,
+              "level": 207,
+              "rle": 0
+            },
+            "originalRleRows": 0,
+            "positiveHit": false,
+            "positiveCapture": false,
+            "maxHitsLowerBound": 0,
+            "maxCapturesLowerBound": 0,
+            "maxEntries": 0,
+            "maxBytes": 0,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.15625,
+                "rollingBelow1": 8,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 7.845376821,
+                "radialBlocks": 96.77293009927931,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 0,
+                "minHealth": 17.5,
+                "avgCpuCores": 2.256765518570878,
+                "originalGlobalTPS": 16.3,
+                "originalLevelTPS": 4.153,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.3,
+                "independentMinLevelTPS": 4.153
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.78125,
+                "rollingBelow1": 15,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 13.464631285,
+                "radialBlocks": 61.54267593304666,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "minHealth": 19.5,
+                "avgCpuCores": 2.1283552332195677,
+                "originalGlobalTPS": 16.23,
+                "originalLevelTPS": 4,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.23,
+                "independentMinLevelTPS": 4
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.1875,
+                "rollingBelow1": 7,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 7.843580539,
+                "radialBlocks": 101.392438692439,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 2.256765518570878,
+                "originalGlobalTPS": 16.3,
+                "originalLevelTPS": 4.153,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.3,
+                "independentMinLevelTPS": 4.153
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.78125,
+                "rollingBelow1": 15,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 13.465432029,
+                "radialBlocks": 42.054492851537276,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 2.1283552332195677,
+                "originalGlobalTPS": 16.23,
+                "originalLevelTPS": 4,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.23,
+                "independentMinLevelTPS": 4
+              }
+            ]
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 19.841657642445096,
+              "netDirectionCosine": 0.9979743324874553,
+              "matchedRadialBlocks": [
+                93.23210366606558,
+                99.57899763002237
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 33.09018951290549,
+              "netDirectionCosine": 0.936130196444669,
+              "matchedRadialBlocks": [
+                59.3241499728399,
+                42.99745295944866
+              ]
+            }
+          },
+          "independentRawEvidence": {
+            "nativeRawCount": 142,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 120610,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2048000000,
+            "driverExit": 0
+          }
+        },
+        "on": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "raw": 159,
+          "ack": 159,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "true",
+              "false",
+              "true",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 182,
+              "level": 176,
+              "rle": 69
+            },
+            "originalRleRows": 69,
+            "positiveHit": true,
+            "positiveCapture": true,
+            "maxHitsLowerBound": 3678576,
+            "maxCapturesLowerBound": 688,
+            "maxEntries": 680,
+            "maxBytes": 21350810,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [
+              {
+                "line1Based": 8757,
+                "fields": {
+                  "phase": "close",
+                  "hits": 3678576,
+                  "captures": 688,
+                  "refusals": 0,
+                  "shadowCells": 0,
+                  "shadowMismatches": 0,
+                  "entries": 0,
+                  "bytes": 0,
+                  "evictions": 0
+                },
+                "reconstructed": false
+              }
+            ],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.40625,
+                "rollingBelow1": 6,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 7.722122449,
+                "radialBlocks": 92.43916918709297,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.917401041164562,
+                "originalGlobalTPS": 16.26,
+                "originalLevelTPS": 3.959,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.26,
+                "independentMinLevelTPS": 3.959
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.875,
+                "rollingBelow1": 11,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 12.814934509,
+                "radialBlocks": 87.3243549131627,
+                "nearReadyMin": 5,
+                "nearUsedMin": 5,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.9988996967207935,
+                "originalGlobalTPS": 17.78,
+                "originalLevelTPS": 9.737,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.78,
+                "independentMinLevelTPS": 9.737
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.40625,
+                "rollingBelow1": 6,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 7.721940393,
+                "radialBlocks": 89.51545547557696,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.917401041164562,
+                "originalGlobalTPS": 16.26,
+                "originalLevelTPS": 3.959,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.26,
+                "independentMinLevelTPS": 3.959
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.875,
+                "rollingBelow1": 11,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 12.825688623,
+                "radialBlocks": 72.99070628511551,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.9988996967207935,
+                "originalGlobalTPS": 17.78,
+                "originalLevelTPS": 9.737,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.78,
+                "independentMinLevelTPS": 9.737
+              }
+            ]
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 9.214624897411722,
+              "netDirectionCosine": 0.9965717954023764,
+              "matchedRadialBlocks": [
+                90.07151967186964,
+                86.50968020400954
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 13.246092291691157,
+              "netDirectionCosine": 0.9991318513670089,
+              "matchedRadialBlocks": [
+                84.17182854732336,
+                69.66138044138948
+              ]
+            }
+          },
+          "independentRawEvidence": {
+            "nativeRawCount": 159,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 129962,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2090860544,
+            "driverExit": 0
+          }
+        }
+      },
+      "seed": 999,
+      "players": 2,
+      "independentRawAckPair": {
+        "commonRaw": 129,
+        "commonAck": 129,
+        "commonBoth": 129,
+        "rawDiff": [],
+        "ackDiff": []
+      }
+    },
+    {
+      "artifact": 18427060669,
+      "outerBytes": 171556,
+      "outerSHA256": "675d639dac4ce6e71256ed6e23af7d3b41b1a2bd22e22839540f2d753a162fdc",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "rawAckCommon": 89,
+      "rawCommon": 89,
+      "ackCommon": 89,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "originalFunctionalPass": true,
+      "arms": {
+        "off": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0
+          },
+          "raw": 127,
+          "ack": 127,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "false",
+              "false",
+              "false",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 216,
+              "level": 212,
+              "rle": 0
+            },
+            "originalRleRows": 0,
+            "positiveHit": false,
+            "positiveCapture": false,
+            "maxHitsLowerBound": 0,
+            "maxCapturesLowerBound": 0,
+            "maxEntries": 0,
+            "maxBytes": 0,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [
+              "-1,-4",
+              "0,-4",
+              "0,-5",
+              "1,-4",
+              "1,-5",
+              "3,-7",
+              "4,-6",
+              "4,2",
+              "4,3",
+              "5,2",
+              "5,3",
+              "5,4",
+              "6,-5",
+              "7,-1",
+              "7,-2",
+              "7,-3",
+              "7,-4",
+              "7,-5"
+            ],
+            "confirmedCallbackRawAckTargets": [
+              "-1,-4",
+              "0,-4",
+              "0,-5",
+              "1,-4",
+              "1,-5",
+              "3,-7",
+              "4,-6",
+              "4,2",
+              "4,3",
+              "5,2",
+              "5,3",
+              "5,4",
+              "6,-5",
+              "7,-1",
+              "7,-2",
+              "7,-3",
+              "7,-4",
+              "7,-5"
+            ],
+            "shutdownFallbackTargets": [
+              "-1,-5",
+              "4,4",
+              "5,-7"
+            ],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": true,
+            "actualRawAckTargets": {
+              "-1,-4": {
+                "raw": [
+                  1739,
+                  "ceca2281e6670bfd49086f58b77db78110fabd19c33947b59086faa8e3925109"
+                ],
+                "ack": "93370095279d96958a24e084cebe87af80f97f151027e8017ddc97e6c9d8f78d"
+              },
+              "0,-4": {
+                "raw": [
+                  1839,
+                  "3bf87c82e4772e95c4c5670f1bf43ae436511c905f0fe7abd2bafa8f563ab4e6"
+                ],
+                "ack": "ad84fbc13a435e01d98266efd2cb1b66a386f87167db01fcef887cf4adc95bea"
+              },
+              "0,-5": {
+                "raw": [
+                  1042,
+                  "68af6e187c64662acd427a65b15c4ea304738bc723acc9045afd74b6c37b18fa"
+                ],
+                "ack": "3a84687871b235accb353641f28512dd30f19f163e70b4272bd52ac157126428"
+              },
+              "1,-4": {
+                "raw": [
+                  1413,
+                  "ffae48ad4278cdf550f1787df268ed47caed347fbeb857b829534681a9990bf3"
+                ],
+                "ack": "eddfaaf5456f27b74f77f1ed86b9b2e5c3d525043cb03216a367b557e98e9609"
+              },
+              "1,-5": {
+                "raw": [
+                  1344,
+                  "bd8042c1d7c47abb18971a8ea024bb743acb909e8d95ebd8bb03d3a91f762394"
+                ],
+                "ack": "aa5661b7d30d4f4179d6f647c9702e5e4e36ab01f587f8d1e1431a3688fa52d6"
+              },
+              "3,-7": {
+                "raw": [
+                  1036,
+                  "6a64d4d43f6de0e29ddd217f92ead30f7cd247e2af284d8a633460ba3bc33d4c"
+                ],
+                "ack": "2d22336da8cc9879dd857f22729b25983cc39fb2f2752ec1fb649332a740e2dd"
+              },
+              "4,-6": {
+                "raw": [
+                  1607,
+                  "41fabd4eafdbe551e83fb677b6fca8c90643062177db45c62febe2d7a8d2bb3d"
+                ],
+                "ack": "746534fa55ce83839ef4278272006bbca1a708b34c59ae40ec6da8cb548142a9"
+              },
+              "4,2": {
+                "raw": [
+                  2199,
+                  "acee3dbcda9e508b7fd86b6b16cb0f1c600ce358a87e52674a89001b44639189"
+                ],
+                "ack": "7ee1ce9c696fcdd9c14e245bc11a7b021e78edf1348e38e001cc4129af980fcd"
+              },
+              "4,3": {
+                "raw": [
+                  1650,
+                  "c04ef933de5587af5dd76fd00ecf22172d97654c368bbce2646ae0ff638c3825"
+                ],
+                "ack": "35b4e039cacdf6c60e11b37323a12c9dd1b3066aedff9da6fb2047f9cf492de8"
+              },
+              "5,2": {
+                "raw": [
+                  787,
+                  "c12577343c97c10e3ce4eeba31af9f4734db24cb1653743086e5fe78b93498f5"
+                ],
+                "ack": "1ab66271042c70f2c22d13fe30280f53bdd7db4ff413d023704dc647289fe236"
+              },
+              "5,3": {
+                "raw": [
+                  1036,
+                  "ae6bddf6488ef4a6c07771ded89cfa27321028918c5fe609a7494834cbd5eb6d"
+                ],
+                "ack": "dbd96208bbac93d14f00d49e04423d6814ff168b0a760e5752329d92bf3b803f"
+              },
+              "5,4": {
+                "raw": [
+                  971,
+                  "2257d61b596c7e24e6356aa3fe91fb9b06ead02ab0e03daa6192c7e28d5b8f5a"
+                ],
+                "ack": "e23a1868a05fe4d8c301a2736b75627ea7c3f002c50aecdeb859b0f335ab940c"
+              },
+              "6,-5": {
+                "raw": [
+                  1969,
+                  "2b5797928ab04b322e481e465e4bb0fbc02a703b68a48990052b6b50798d575c"
+                ],
+                "ack": "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745"
+              },
+              "7,-1": {
+                "raw": [
+                  1336,
+                  "d698f260dd1cc388d3357b28a8b3326f864c8436488add8cff6dfb1a9d3da5e0"
+                ],
+                "ack": "92872848f5940fe0833efa3e74db06bb86a47efe833206a759bf081f018535dc"
+              },
+              "7,-2": {
+                "raw": [
+                  1377,
+                  "6ce1c6c85d4d732d1d7d413ec3758b0bfaf6d19ce645bb1de8fe8b6570f2c8b5"
+                ],
+                "ack": "727e49547fba30a162a89d29a25d398d18a8e6583e01c2b0d56b3cbc418f704b"
+              },
+              "7,-3": {
+                "raw": [
+                  1299,
+                  "92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+                ],
+                "ack": "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e"
+              },
+              "7,-4": {
+                "raw": [
+                  1109,
+                  "5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+                ],
+                "ack": "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5"
+              },
+              "7,-5": {
+                "raw": [
+                  1289,
+                  "9dbe382561b3718ee9df8e631ac74d3b859eee5433e6a8b61e47c5db1e88e12b"
+                ],
+                "ack": "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9"
+              }
+            }
+          },
+          "closeEventEvidence": {
+            "-1,-4": {
+              "lines1Based": [
+                [
+                  6336,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=-1, z=-4]"
+                ],
+                [
+                  6356,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=-1, z=-4]"
+                ],
+                [
+                  6370,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=-1, z=-4]"
+                ],
+                [
+                  6386,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=-4] cells=1739 sha256=ceca2281e6670bfd49086f58b77db78110fabd19c33947b59086faa8e3925109"
+                ],
+                [
+                  6387,
+                  "21:27:38 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=-1, z=-4]"
+                ]
+              ],
+              "scheduledMarkerCount": 3,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1739,
+                "ceca2281e6670bfd49086f58b77db78110fabd19c33947b59086faa8e3925109"
+              ],
+              "stoppedAck": "93370095279d96958a24e084cebe87af80f97f151027e8017ddc97e6c9d8f78d",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "0,-4": {
+              "lines1Based": [
+                [
+                  6338,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-4]"
+                ],
+                [
+                  6358,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-4]"
+                ],
+                [
+                  6372,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-4]"
+                ],
+                [
+                  6398,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-4]"
+                ],
+                [
+                  6439,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-4] cells=1839 sha256=3bf87c82e4772e95c4c5670f1bf43ae436511c905f0fe7abd2bafa8f563ab4e6"
+                ],
+                [
+                  6440,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-4]"
+                ]
+              ],
+              "scheduledMarkerCount": 4,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1839,
+                "3bf87c82e4772e95c4c5670f1bf43ae436511c905f0fe7abd2bafa8f563ab4e6"
+              ],
+              "stoppedAck": "ad84fbc13a435e01d98266efd2cb1b66a386f87167db01fcef887cf4adc95bea",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "0,-5": {
+              "lines1Based": [
+                [
+                  6360,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-5]"
+                ],
+                [
+                  6375,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-5]"
+                ],
+                [
+                  6400,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=0, z=-5]"
+                ],
+                [
+                  6430,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=0, z=-5] cells=1042 sha256=68af6e187c64662acd427a65b15c4ea304738bc723acc9045afd74b6c37b18fa"
+                ],
+                [
+                  6431,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=-5]"
+                ]
+              ],
+              "scheduledMarkerCount": 3,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1042,
+                "68af6e187c64662acd427a65b15c4ea304738bc723acc9045afd74b6c37b18fa"
+              ],
+              "stoppedAck": "3a84687871b235accb353641f28512dd30f19f163e70b4272bd52ac157126428",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "1,-4": {
+              "lines1Based": [
+                [
+                  6418,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=1, z=-4]"
+                ],
+                [
+                  6436,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=-4] cells=1413 sha256=ffae48ad4278cdf550f1787df268ed47caed347fbeb857b829534681a9990bf3"
+                ],
+                [
+                  6437,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=-4]"
+                ]
+              ],
+              "scheduledMarkerCount": 1,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1413,
+                "ffae48ad4278cdf550f1787df268ed47caed347fbeb857b829534681a9990bf3"
+              ],
+              "stoppedAck": "eddfaaf5456f27b74f77f1ed86b9b2e5c3d525043cb03216a367b557e98e9609",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "1,-5": {
+              "lines1Based": [
+                [
+                  6416,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=1, z=-5]"
+                ],
+                [
+                  6454,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=1, z=-5]"
+                ],
+                [
+                  6466,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=1, z=-5] cells=1344 sha256=bd8042c1d7c47abb18971a8ea024bb743acb909e8d95ebd8bb03d3a91f762394"
+                ],
+                [
+                  6467,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=-5]"
+                ]
+              ],
+              "scheduledMarkerCount": 2,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1344,
+                "bd8042c1d7c47abb18971a8ea024bb743acb909e8d95ebd8bb03d3a91f762394"
+              ],
+              "stoppedAck": "aa5661b7d30d4f4179d6f647c9702e5e4e36ab01f587f8d1e1431a3688fa52d6",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "3,-7": {
+              "lines1Based": [
+                [
+                  6410,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=3, z=-7]"
+                ],
+                [
+                  6448,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=3, z=-7]"
+                ],
+                [
+                  6484,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=3, z=-7]"
+                ],
+                [
+                  6510,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=3, z=-7]"
+                ],
+                [
+                  6520,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=3, z=-7] cells=1036 sha256=6a64d4d43f6de0e29ddd217f92ead30f7cd247e2af284d8a633460ba3bc33d4c"
+                ],
+                [
+                  6521,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=3, z=-7]"
+                ]
+              ],
+              "scheduledMarkerCount": 4,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1036,
+                "6a64d4d43f6de0e29ddd217f92ead30f7cd247e2af284d8a633460ba3bc33d4c"
+              ],
+              "stoppedAck": "2d22336da8cc9879dd857f22729b25983cc39fb2f2752ec1fb649332a740e2dd",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "4,-6": {
+              "lines1Based": [
+                [
+                  6406,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=4, z=-6]"
+                ],
+                [
+                  6433,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=4, z=-6] cells=1607 sha256=41fabd4eafdbe551e83fb677b6fca8c90643062177db45c62febe2d7a8d2bb3d"
+                ],
+                [
+                  6434,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=4, z=-6]"
+                ]
+              ],
+              "scheduledMarkerCount": 1,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1607,
+                "41fabd4eafdbe551e83fb677b6fca8c90643062177db45c62febe2d7a8d2bb3d"
+              ],
+              "stoppedAck": "746534fa55ce83839ef4278272006bbca1a708b34c59ae40ec6da8cb548142a9",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "4,2": {
+              "lines1Based": [
+                [
+                  6422,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=4, z=2]"
+                ],
+                [
+                  6458,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=4, z=2]"
+                ],
+                [
+                  6472,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=4, z=2] cells=2199 sha256=acee3dbcda9e508b7fd86b6b16cb0f1c600ce358a87e52674a89001b44639189"
+                ],
+                [
+                  6473,
+                  "21:27:40 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=4, z=2]"
+                ]
+              ],
+              "scheduledMarkerCount": 2,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                2199,
+                "acee3dbcda9e508b7fd86b6b16cb0f1c600ce358a87e52674a89001b44639189"
+              ],
+              "stoppedAck": "7ee1ce9c696fcdd9c14e245bc11a7b021e78edf1348e38e001cc4129af980fcd",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "4,3": {
+              "lines1Based": [
+                [
+                  6426,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=4, z=3]"
+                ],
+                [
+                  6462,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=4, z=3]"
+                ],
+                [
+                  6475,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=4, z=3] cells=1650 sha256=c04ef933de5587af5dd76fd00ecf22172d97654c368bbce2646ae0ff638c3825"
+                ],
+                [
+                  6476,
+                  "21:27:40 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=4, z=3]"
+                ]
+              ],
+              "scheduledMarkerCount": 2,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1650,
+                "c04ef933de5587af5dd76fd00ecf22172d97654c368bbce2646ae0ff638c3825"
+              ],
+              "stoppedAck": "35b4e039cacdf6c60e11b37323a12c9dd1b3066aedff9da6fb2047f9cf492de8",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "5,2": {
+              "lines1Based": [
+                [
+                  6420,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=2]"
+                ],
+                [
+                  6456,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=2]"
+                ],
+                [
+                  6469,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=5, z=2] cells=787 sha256=c12577343c97c10e3ce4eeba31af9f4734db24cb1653743086e5fe78b93498f5"
+                ],
+                [
+                  6470,
+                  "21:27:40 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=5, z=2]"
+                ]
+              ],
+              "scheduledMarkerCount": 2,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                787,
+                "c12577343c97c10e3ce4eeba31af9f4734db24cb1653743086e5fe78b93498f5"
+              ],
+              "stoppedAck": "1ab66271042c70f2c22d13fe30280f53bdd7db4ff413d023704dc647289fe236",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "5,3": {
+              "lines1Based": [
+                [
+                  6424,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=3]"
+                ],
+                [
+                  6460,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=3]"
+                ],
+                [
+                  6490,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=3]"
+                ],
+                [
+                  6494,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=5, z=3] cells=1036 sha256=ae6bddf6488ef4a6c07771ded89cfa27321028918c5fe609a7494834cbd5eb6d"
+                ],
+                [
+                  6495,
+                  "21:27:40 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=5, z=3]"
+                ]
+              ],
+              "scheduledMarkerCount": 3,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1036,
+                "ae6bddf6488ef4a6c07771ded89cfa27321028918c5fe609a7494834cbd5eb6d"
+              ],
+              "stoppedAck": "dbd96208bbac93d14f00d49e04423d6814ff168b0a760e5752329d92bf3b803f",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "5,4": {
+              "lines1Based": [
+                [
+                  6428,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=4]"
+                ],
+                [
+                  6464,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=4]"
+                ],
+                [
+                  6492,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=5, z=4]"
+                ],
+                [
+                  6497,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=5, z=4] cells=971 sha256=2257d61b596c7e24e6356aa3fe91fb9b06ead02ab0e03daa6192c7e28d5b8f5a"
+                ],
+                [
+                  6498,
+                  "21:27:40 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=5, z=4]"
+                ]
+              ],
+              "scheduledMarkerCount": 3,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                971,
+                "2257d61b596c7e24e6356aa3fe91fb9b06ead02ab0e03daa6192c7e28d5b8f5a"
+              ],
+              "stoppedAck": "e23a1868a05fe4d8c301a2736b75627ea7c3f002c50aecdeb859b0f335ab940c",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "6,-5": {
+              "lines1Based": [
+                [
+                  6380,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=6, z=-5]"
+                ],
+                [
+                  6389,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=6, z=-5] cells=1969 sha256=2b5797928ab04b322e481e465e4bb0fbc02a703b68a48990052b6b50798d575c"
+                ],
+                [
+                  6390,
+                  "21:27:39 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=6, z=-5]"
+                ]
+              ],
+              "scheduledMarkerCount": 1,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1969,
+                "2b5797928ab04b322e481e465e4bb0fbc02a703b68a48990052b6b50798d575c"
+              ],
+              "stoppedAck": "d4bc69a9d24dd5fbbe3f1504533ffc088dd1c0d3d9ebd8fbe9ad9fabc0a4e745",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "7,-1": {
+              "lines1Based": [
+                [
+                  6414,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-1]"
+                ],
+                [
+                  6452,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-1]"
+                ],
+                [
+                  6488,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-1]"
+                ],
+                [
+                  6500,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=7, z=-1] cells=1336 sha256=d698f260dd1cc388d3357b28a8b3326f864c8436488add8cff6dfb1a9d3da5e0"
+                ],
+                [
+                  6501,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=7, z=-1]"
+                ]
+              ],
+              "scheduledMarkerCount": 3,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1336,
+                "d698f260dd1cc388d3357b28a8b3326f864c8436488add8cff6dfb1a9d3da5e0"
+              ],
+              "stoppedAck": "92872848f5940fe0833efa3e74db06bb86a47efe833206a759bf081f018535dc",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "7,-2": {
+              "lines1Based": [
+                [
+                  6412,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-2]"
+                ],
+                [
+                  6450,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-2]"
+                ],
+                [
+                  6486,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-2]"
+                ],
+                [
+                  6512,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-2]"
+                ],
+                [
+                  6523,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=7, z=-2] cells=1377 sha256=6ce1c6c85d4d732d1d7d413ec3758b0bfaf6d19ce645bb1de8fe8b6570f2c8b5"
+                ],
+                [
+                  6524,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=7, z=-2]"
+                ]
+              ],
+              "scheduledMarkerCount": 4,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1377,
+                "6ce1c6c85d4d732d1d7d413ec3758b0bfaf6d19ce645bb1de8fe8b6570f2c8b5"
+              ],
+              "stoppedAck": "727e49547fba30a162a89d29a25d398d18a8e6583e01c2b0d56b3cbc418f704b",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "7,-3": {
+              "lines1Based": [
+                [
+                  6408,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-3]"
+                ],
+                [
+                  6446,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-3]"
+                ],
+                [
+                  6482,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-3]"
+                ],
+                [
+                  6508,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-3]"
+                ],
+                [
+                  6517,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=7, z=-3] cells=1299 sha256=92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+                ],
+                [
+                  6518,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=7, z=-3]"
+                ]
+              ],
+              "scheduledMarkerCount": 4,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1299,
+                "92469a89c6f9aa995c49f9c5538ed8bab44ca9e17eb5817d33eec59ce1e5f453"
+              ],
+              "stoppedAck": "0bd3ab546d4f1a31bba270ff02f9c4e0c977d43f6b37ece86cd3d67efbb0b67e",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "7,-4": {
+              "lines1Based": [
+                [
+                  6382,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-4]"
+                ],
+                [
+                  6404,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-4]"
+                ],
+                [
+                  6444,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-4]"
+                ],
+                [
+                  6480,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-4]"
+                ],
+                [
+                  6506,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-4]"
+                ],
+                [
+                  6514,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=7, z=-4] cells=1109 sha256=5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+                ],
+                [
+                  6515,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=7, z=-4]"
+                ]
+              ],
+              "scheduledMarkerCount": 5,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1109,
+                "5029658ae13c3d44cabfdf37e64852e0f04c8be6bf97b012f2e09cefa591ef03"
+              ],
+              "stoppedAck": "57411577ba95ce4ad9e8f7a1ed31fe716fbbb5d5ae7a2213334e641733fb76d5",
+              "independentStrictOrderedCallbackPositive": true
+            },
+            "7,-5": {
+              "lines1Based": [
+                [
+                  6362,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-5]"
+                ],
+                [
+                  6378,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-5]"
+                ],
+                [
+                  6402,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-5]"
+                ],
+                [
+                  6442,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-5]"
+                ],
+                [
+                  6478,
+                  "INFO: [PNX-Terra] P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk=ChunkPos[x=7, z=-5]"
+                ],
+                [
+                  6503,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=7, z=-5] cells=1289 sha256=9dbe382561b3718ee9df8e631ac74d3b859eee5433e6a8b61e47c5db1e88e12b"
+                ],
+                [
+                  6504,
+                  "21:27:41 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=7, z=-5]"
+                ]
+              ],
+              "scheduledMarkerCount": 5,
+              "rawProofCount": 1,
+              "callbackCount": 1,
+              "directFallbackCount": 0,
+              "raw": [
+                1289,
+                "9dbe382561b3718ee9df8e631ac74d3b859eee5433e6a8b61e47c5db1e88e12b"
+              ],
+              "stoppedAck": "3f5844e39beee79383d5fc6a7449fe2e7343d4da7f898692a13fb0b25a967bf9",
+              "independentStrictOrderedCallbackPositive": true
+            }
+          },
+          "fallbackEventEvidence": {
+            "-1,-5": {
+              "lines1Based": [
+                [
+                  6340,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=-1, z=-5] cells=2233 sha256=06da3eec0d425b1efacf970b9721583bf55263be3ab2bf37020534c430866abf"
+                ],
+                [
+                  6342,
+                  "INFO: [PNX-Terra] Prepared target durably persisted during shutdown chunk=ChunkPos[x=-1, z=-5]"
+                ]
+              ],
+              "raw": [
+                2233,
+                "06da3eec0d425b1efacf970b9721583bf55263be3ab2bf37020534c430866abf"
+              ],
+              "stoppedAck": "73a0b403147b2e6477a158eb9bde943946d0dec42725f49e30d0021f99ad0b41",
+              "independentStrictDirectFallbackPositive": true
+            },
+            "4,4": {
+              "lines1Based": [
+                [
+                  6348,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=4, z=4] cells=642 sha256=1833c38b312a636b18f249b34835d8054eade1596355320e012fdf9e6ef9d2c2"
+                ],
+                [
+                  6350,
+                  "INFO: [PNX-Terra] Prepared target durably persisted during shutdown chunk=ChunkPos[x=4, z=4]"
+                ]
+              ],
+              "raw": [
+                642,
+                "1833c38b312a636b18f249b34835d8054eade1596355320e012fdf9e6ef9d2c2"
+              ],
+              "stoppedAck": "adde8a40c31fa4d97f5d966f97d60bd89b6252b70ac607ba3f26212f600d0872",
+              "independentStrictDirectFallbackPositive": true
+            },
+            "5,-7": {
+              "lines1Based": [
+                [
+                  6364,
+                  "INFO: DURABLE_PREPHYSICS_PROJECTION_PASS ChunkPos[x=5, z=-7] cells=1110 sha256=235f05a077ec1749184f039b9c37431864554afd8d61e6368b1075703eca2116"
+                ],
+                [
+                  6366,
+                  "INFO: [PNX-Terra] Prepared target durably persisted during shutdown chunk=ChunkPos[x=5, z=-7]"
+                ]
+              ],
+              "raw": [
+                1110,
+                "235f05a077ec1749184f039b9c37431864554afd8d61e6368b1075703eca2116"
+              ],
+              "stoppedAck": "49f9a14dd1d054ea8731f886de4c3733e7ed603a6d6c9bc0c66b467d79779833",
+              "independentStrictDirectFallbackPositive": true
+            }
+          },
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.6875,
+                "rollingBelow1": 15,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 16.402112341,
+                "radialBlocks": 81.01182570464636,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 2.0455593906671807,
+                "originalGlobalTPS": 16.22,
+                "originalLevelTPS": 4.708,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.22,
+                "independentMinLevelTPS": 4.708
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.4375,
+                "rollingBelow1": 22,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 15.727243976,
+                "radialBlocks": 39.033471585294585,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 2.0958805691699607,
+                "originalGlobalTPS": 17.71,
+                "originalLevelTPS": 4,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.71,
+                "independentMinLevelTPS": 4
+              }
+            ]
+          },
+          "coTravel": {},
+          "independentRawEvidence": {
+            "nativeRawCount": 127,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 94798,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2494238720,
+            "driverExit": 0
+          }
+        },
+        "on": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0
+          },
+          "raw": 108,
+          "ack": 108,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "true",
+              "false",
+              "true",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 193,
+              "level": 188,
+              "rle": 22
+            },
+            "originalRleRows": 22,
+            "positiveHit": true,
+            "positiveCapture": true,
+            "maxHitsLowerBound": 703876,
+            "maxCapturesLowerBound": 628,
+            "maxEntries": 594,
+            "maxBytes": 18325290,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [
+              {
+                "line1Based": 6702,
+                "fields": {
+                  "phase": "close",
+                  "hits": 703876,
+                  "captures": 628,
+                  "refusals": 0,
+                  "shadowCells": 0,
+                  "shadowMismatches": 0,
+                  "entries": 0,
+                  "bytes": 0,
+                  "evictions": 0
+                },
+                "reconstructed": false
+              }
+            ],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.875,
+                "rollingBelow1": 14,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 12.41863634,
+                "radialBlocks": 81.61111845821009,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "nativeSamples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.7087939181587322,
+                "originalGlobalTPS": 16.47,
+                "originalLevelTPS": 2.342,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.47,
+                "independentMinLevelTPS": 2.342
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.6875,
+                "rollingBelow1": 16,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 8.355533851,
+                "radialBlocks": 85.91663038667194,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.7406903136064744,
+                "originalGlobalTPS": 17.2,
+                "originalLevelTPS": 7.612,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.2,
+                "independentMinLevelTPS": 7.612
+              }
+            ]
+          },
+          "coTravel": {},
+          "independentRawEvidence": {
+            "nativeRawCount": 108,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 107747,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2397831168,
+            "driverExit": 0
+          }
+        }
+      },
+      "seed": 20261228,
+      "players": 1,
+      "independentRawAckPair": {
+        "commonRaw": 89,
+        "commonAck": 89,
+        "commonBoth": 89,
+        "rawDiff": [],
+        "ackDiff": []
+      }
+    },
+    {
+      "artifact": 18426212614,
+      "outerBytes": 178082,
+      "outerSHA256": "ba27969751b3dae63d7dbc538abec963d2e8e53c6629fa3b3b5bab1bf7a11862",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "rawAckCommon": 95,
+      "rawCommon": 95,
+      "ackCommon": 95,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "originalFunctionalPass": true,
+      "arms": {
+        "off": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0
+          },
+          "raw": 123,
+          "ack": 123,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "false",
+              "false",
+              "false",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 228,
+              "level": 226,
+              "rle": 0
+            },
+            "originalRleRows": 0,
+            "positiveHit": false,
+            "positiveCapture": false,
+            "maxHitsLowerBound": 0,
+            "maxCapturesLowerBound": 0,
+            "maxEntries": 0,
+            "maxBytes": 0,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.96875,
+                "rollingBelow1": 13,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 6.869156539,
+                "radialBlocks": 80.5374494815921,
+                "nearReadyMin": 5,
+                "nearUsedMin": 5,
+                "nativeSamples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.6720306438728232,
+                "originalGlobalTPS": 15.91,
+                "originalLevelTPS": 4.367,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 15.91,
+                "independentMinLevelTPS": 4.367
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.5625,
+                "rollingBelow1": 21,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 11.99193691,
+                "radialBlocks": 53.019757864403715,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.4253534019695613,
+                "originalGlobalTPS": 16.94,
+                "originalLevelTPS": 3.527,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.94,
+                "independentMinLevelTPS": 3.527
+              }
+            ]
+          },
+          "coTravel": {},
+          "independentRawEvidence": {
+            "nativeRawCount": 123,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 102700,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2262032384,
+            "driverExit": 0
+          }
+        },
+        "on": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0
+          },
+          "raw": 124,
+          "ack": 124,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "true",
+              "false",
+              "true",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 200,
+              "level": 197,
+              "rle": 60
+            },
+            "originalRleRows": 60,
+            "positiveHit": true,
+            "positiveCapture": true,
+            "maxHitsLowerBound": 3197221,
+            "maxCapturesLowerBound": 619,
+            "maxEntries": 599,
+            "maxBytes": 19172310,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [
+              {
+                "line1Based": 7150,
+                "fields": {
+                  "phase": "close",
+                  "hits": 3197221,
+                  "captures": 619,
+                  "refusals": 0,
+                  "shadowCells": 0,
+                  "shadowMismatches": 0,
+                  "entries": 0,
+                  "bytes": 0,
+                  "evictions": 0
+                },
+                "reconstructed": false
+              }
+            ],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1,
+                "rollingBelow1": 10,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 5.863185434,
+                "radialBlocks": 98.18289448269489,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.2974469773939548,
+                "originalGlobalTPS": 17.39,
+                "originalLevelTPS": 1.494,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.39,
+                "independentMinLevelTPS": 1.494
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.71875,
+                "rollingBelow1": 17,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 8.952541896,
+                "radialBlocks": 86.28985322156946,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.3908997557369673,
+                "originalGlobalTPS": 17.07,
+                "originalLevelTPS": 5.505,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.07,
+                "independentMinLevelTPS": 5.505
+              }
+            ]
+          },
+          "coTravel": {},
+          "independentRawEvidence": {
+            "nativeRawCount": 124,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 116228,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2500468736,
+            "driverExit": 0
+          }
+        }
+      },
+      "seed": 999,
+      "players": 1,
+      "independentRawAckPair": {
+        "commonRaw": 95,
+        "commonAck": 95,
+        "commonBoth": 95,
+        "rawDiff": [],
+        "ackDiff": []
+      }
+    },
+    {
+      "artifact": 18426826933,
+      "outerBytes": 191820,
+      "outerSHA256": "680be0d504384ed249855d937c2355848b208066517e553e5398096ffa91667b",
+      "originalIssues": [
+        "off: native cache/header/close owner flag/shadow/other candidate scope failed"
+      ],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red"
+      ],
+      "rawAckCommon": 83,
+      "rawCommon": 83,
+      "ackCommon": 83,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "originalFunctionalPass": false,
+      "arms": {
+        "off": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "raw": 142,
+          "ack": 142,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": "AssertionError: P121_ACTUAL_LEVEL_CADENCE auto=true threaded=false base=1 limit=20 serverTick=1861 schedulerTick=1858 rate=4 counter=2 lastMs=207.858 levelTps=19.000Jan 01, 2027 9:21:27 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors",
+          "actualFlagWitness": [
+            [
+              "false",
+              "false",
+              "false",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 234,
+              "level": 229,
+              "rle": 0
+            },
+            "originalRleRows": 0,
+            "positiveHit": false,
+            "positiveCapture": false,
+            "maxHitsLowerBound": 0,
+            "maxCapturesLowerBound": 0,
+            "maxEntries": 0,
+            "maxBytes": 0,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [],
+            "unresolved": [],
+            "exactInterleavings": [
+              {
+                "kind": "level",
+                "lines1Based": [
+                  [
+                    3015,
+                    "P121_ACTUAL_LEVEL_CADENCE auto=true threaded=false base=1 limit=20 serverTick=1861 schedulerTick=1858 rate=4 counter=2 lastMs=207.858 levelTps=19.000Jan 01, 2027 9:21:27 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors"
+                  ],
+                  [
+                    3016,
+                    "INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=5, z=-2] expected=37 completed=28 acceptedInFlight=9 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]"
+                  ],
+                  [
+                    3017,
+                    "Jan 01, 2027 9:21:27 PM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors"
+                  ],
+                  [
+                    3018,
+                    "INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=-4, z=-5] expected=46 completed=37 acceptedInFlight=9 retryableMissing=0 activeSessions=0 firstMissing=[] inFlightSamples=[]"
+                  ],
+                  [
+                    3019,
+                    " atMs=1798838487030"
+                  ]
+                ],
+                "reconstructed": "P121_ACTUAL_LEVEL_CADENCE auto=true threaded=false base=1 limit=20 serverTick=1861 schedulerTick=1858 rate=4 counter=2 lastMs=207.858 levelTps=19.000 atMs=1798838487030"
+              }
+            ],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1,
+                "rollingBelow1": 11,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 9.721376061,
+                "radialBlocks": 92.00067338883993,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.6159537607108854,
+                "originalGlobalTPS": null,
+                "originalLevelTPS": null,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.63,
+                "independentMinLevelTPS": 2.904
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.8125,
+                "rollingBelow1": 20,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 6.271668157,
+                "radialBlocks": 21.13836322897305,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 31,
+                "groundedSamples": 29,
+                "sprintSamples": 31,
+                "minHealth": 20,
+                "avgCpuCores": 1.7157667327873047,
+                "originalGlobalTPS": null,
+                "originalLevelTPS": null,
+                "independentTickSamples": 31,
+                "independentLevelSamples": 31,
+                "independentMinGlobalTPS": 16.94,
+                "independentMinLevelTPS": 1.576
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.0625,
+                "rollingBelow1": 11,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 7.796639259,
+                "radialBlocks": 92.6298799308301,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.6159537607108854,
+                "originalGlobalTPS": null,
+                "originalLevelTPS": null,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.63,
+                "independentMinLevelTPS": 2.904
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.8125,
+                "rollingBelow1": 20,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 6.273254095,
+                "radialBlocks": 84.10915916830938,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 31,
+                "groundedSamples": 30,
+                "sprintSamples": 31,
+                "minHealth": 20,
+                "avgCpuCores": 1.7157667327873047,
+                "originalGlobalTPS": null,
+                "originalLevelTPS": null,
+                "independentTickSamples": 31,
+                "independentLevelSamples": 31,
+                "independentMinGlobalTPS": 16.94,
+                "independentMinLevelTPS": 1.576
+              }
+            ]
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.977,
+              "maxHorizontalSeparation": 19.792896932990885,
+              "netDirectionCosine": 0.9880771884344359,
+              "matchedRadialBlocks": [
+                91.0494371207203,
+                90.6697303403953
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 31,
+              "matchedSeconds": 31.068,
+              "maxHorizontalSeparation": 76.38745133200871,
+              "netDirectionCosine": 0.4375029941380764,
+              "matchedRadialBlocks": [
+                21.05793724465908,
+                86.57039171102322
+              ]
+            }
+          },
+          "independentRawEvidence": {
+            "nativeRawCount": 142,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 108094,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2375581696,
+            "driverExit": 0
+          }
+        },
+        "on": {
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "raw": 98,
+          "ack": 98,
+          "rawError": null,
+          "walError": null,
+          "durableError": false,
+          "originalRleError": null,
+          "actualFlagWitness": [
+            [
+              "true",
+              "false",
+              "true",
+              "true"
+            ]
+          ],
+          "rleEvidence": {
+            "counts": {
+              "tick": 180,
+              "level": 175,
+              "rle": 22
+            },
+            "originalRleRows": 22,
+            "positiveHit": true,
+            "positiveCapture": true,
+            "maxHitsLowerBound": 695033,
+            "maxCapturesLowerBound": 605,
+            "maxEntries": 576,
+            "maxBytes": 17980530,
+            "shadowMaxCells": 0,
+            "shadowMaxMismatches": 0,
+            "closeClearRows": [
+              {
+                "line1Based": 7005,
+                "fields": {
+                  "phase": "close",
+                  "hits": 695033,
+                  "captures": 605,
+                  "refusals": 0,
+                  "shadowCells": 0,
+                  "shadowMismatches": 0,
+                  "entries": 0,
+                  "bytes": 0,
+                  "evictions": 0
+                },
+                "reconstructed": false
+              }
+            ],
+            "unresolved": [],
+            "exactInterleavings": [],
+            "cacheEvidenceIndependentPass": true
+          },
+          "closeWitness": {
+            "scheduledCloseTargets": [],
+            "confirmedCallbackRawAckTargets": [],
+            "shutdownFallbackTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "naturalSpecificWitnessObserved": false,
+            "actualRawAckTargets": {}
+          },
+          "closeEventEvidence": {},
+          "fallbackEventEvidence": {},
+          "scheduledAndFallbackIntersection": [],
+          "allScheduledActualStrictOrdered": true,
+          "allFallbackActualStrictOrdered": true,
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.3125,
+                "rollingBelow1": 25,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 17.99445295,
+                "radialBlocks": 76.36753236814714,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.3504791346153846,
+                "originalGlobalTPS": 17.13,
+                "originalLevelTPS": 6.993,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.13,
+                "independentMinLevelTPS": 6.993
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.6874785162963658,
+                "rollingBelow1": 18,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 9.478530466,
+                "radialBlocks": 73.00803355795854,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.430355391769209,
+                "originalGlobalTPS": 16.37,
+                "originalLevelTPS": 2.671,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.37,
+                "independentMinLevelTPS": 2.671
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.375,
+                "rollingBelow1": 25,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 17.656776441,
+                "radialBlocks": 92.63368717696602,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "minHealth": 20,
+                "avgCpuCores": 1.3504791346153846,
+                "originalGlobalTPS": 17.13,
+                "originalLevelTPS": 6.993,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 17.13,
+                "independentMinLevelTPS": 6.993
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.6875,
+                "rollingBelow1": 18,
+                "rollingWindows": 27,
+                "maxReceiveGapSeconds": 9.478015586,
+                "radialBlocks": 50.873289229221264,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "nativeSamples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "minHealth": 20,
+                "avgCpuCores": 1.430355391769209,
+                "originalGlobalTPS": 16.37,
+                "originalLevelTPS": 2.671,
+                "independentTickSamples": 32,
+                "independentLevelSamples": 32,
+                "independentMinGlobalTPS": 16.37,
+                "independentMinLevelTPS": 2.671
+              }
+            ]
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 20.37706477881444,
+              "netDirectionCosine": 0.9999909995798647,
+              "matchedRadialBlocks": [
+                73.73971945295155,
+                90.0015473644759
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 49.81257593218805,
+              "netDirectionCosine": 0.5841830389404328,
+              "matchedRadialBlocks": [
+                69.83176183514205,
+                51.559941088019094
+              ]
+            }
+          },
+          "independentRawEvidence": {
+            "nativeRawCount": 98,
+            "rawHashesEqualDriver": true,
+            "inconsistentRawDuplicate": [],
+            "driverAckSubsetOfRaw": true,
+            "walFrames": 102691,
+            "stoppedWalCRCParserError": null,
+            "cgroupOOM": "0",
+            "cgroupPeakBytes": 2154131456,
+            "driverExit": 0
+          }
+        }
+      },
+      "seed": 20261228,
+      "players": 2,
+      "independentRawAckPair": {
+        "commonRaw": 83,
+        "commonAck": 83,
+        "commonBoth": 83,
+        "rawDiff": [],
+        "ackDiff": []
+      }
+    }
+  ]
+}
