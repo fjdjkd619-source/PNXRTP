@@ -1,0 +1,546 @@
+{
+  "scope": "Stage639 independently SHA-verified artifact readback of both actual native paired arms; strict remains red; hosted only, not Nexuz. Hole states counted among every P121_NEAR_SAMPLE line with center X>=7; repeated observation rows, not unique chunks or exact client motion-time boundary.",
+  "run": 53125795214,
+  "head": "791d0436ed5a0c9ed7233a8c9e29bf6397bf24b2",
+  "decision": "Seed999 candidate ON had zero READY_LIGHT_LANE events throughout fresh/cold logs, including no failed marker, and zero exact-light rank/submission (both effective enabled=true). This is no actual qualifying witness, not evidence that the idle lane was busy: a qualified task that fell back would log compute. Nearby holes observed at center>=7 were LIGHTING or COMPLETE, no NEEDS_LIGHTING; this suggests the relevant tasks had already dispatched or were later in finalization by near observation, but the exact failed admission predicate was not traced. No radius widening or rerun solely to force eligibility. Candidate cold reopen had no new sealed tail; epoch8 sealed=150870, fresh/cold stopped audit exactly identical, native combined recovery true and prior raw receipt unchanged. Formal line11 coldMountableBytes new seal gate remained failed; do not relax it. Seed20261228 actual idle lane positive 12/12 native ready same physical object, much shorter queue, but mixed motion and strict red. Neither arm accepted; no production changes.",
+  "pairs": [
+    {
+      "seed": 999,
+      "artifact": 18395418838,
+      "artifactSHA256": "4edb8f553937d0723fd988faf150923c1fc70176e65a6f5b6138e043dd9e5996",
+      "equiv": {
+        "fixedRawProof": {
+          "off": 79,
+          "on": 80,
+          "common": 79,
+          "mismatched": []
+        },
+        "fixedAckProof": {
+          "off": 79,
+          "on": 80,
+          "common": 79,
+          "mismatched": []
+        }
+      },
+      "off": {
+        "phase": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 4.042,
+              "actualForwardBlocks": 123.992,
+              "flyingSamples": 43,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 20,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2,
+              "actualForwardBlocks": 180.253,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 149
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 4.042,
+              "actualForwardBlocks": 122.658,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 19,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2,
+              "actualForwardBlocks": 180.52,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 149
+            }
+          ]
+        },
+        "tps": 17.65,
+        "p95": 1103.49,
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "coldPass": true,
+        "priorRawAndReceiptUnchanged": true,
+        "coldSpawn": {
+          "R16FixtureA": 12.527,
+          "R16FixtureB": 12.527
+        },
+        "freshColdAuditIdentical": false,
+        "coldMountableBytes": [
+          [
+            "5782762",
+            "26160052",
+            "31942814",
+            "true"
+          ]
+        ],
+        "coldCompositeMarkers": [
+          "COMPOSITE_RUNTIME_OPEN epoch=8 sealed=157164 total=157164 mountMs=33.453",
+          "COMPOSITE_MOUNTABLE_BYTES metadata=5782762 locator=26160052 total=31942814 compact=true",
+          "COMPOSITE_RUNTIME_ROLL epoch=9 sealed=160524 tailBytes=1354626 ms=474.109"
+        ],
+        "freshExactLightEffective": [
+          "P121_EXACT_LIGHT_EFFECTIVE enabled=true"
+        ],
+        "freshRankMarkers": 13,
+        "freshExactSubmitMarkers": 13,
+        "freshReadyLightingMarkers": 54,
+        "coldReadyLightingMarkers": 0,
+        "readyLightingMotionEntryRows": 18,
+        "lanes": {
+          "compute": {
+            "entries": 18,
+            "nativeReadySame": 18,
+            "done": 18,
+            "queueMs": {
+              "n": 18,
+              "median": 173.016755,
+              "p95": 409.730631,
+              "max": 409.730631
+            },
+            "lightingMs": {
+              "n": 18,
+              "median": 0.5230185,
+              "p95": 0.920619,
+              "max": 0.920619
+            }
+          },
+          "idle-completion": {
+            "entries": 0,
+            "nativeReadySame": 0,
+            "done": 0,
+            "queueMs": null,
+            "lightingMs": null
+          }
+        },
+        "nearHoleObservationsCenterXge7": {
+          "NEEDS_COMPLETION": 2,
+          "COMPLETE": 74,
+          "NEEDS_LIGHTING": 50,
+          "LIGHTING": 48,
+          "POPULATING": 2
+        }
+      },
+      "on": {
+        "phase": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 3.833,
+              "actualForwardBlocks": 120.525,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 17,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2.083,
+              "actualForwardBlocks": 122.925,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 5,
+              "window6sCount": 20,
+              "window6sBelowSix": 2,
+              "window6sZero": 0,
+              "corrections": 238
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 3.833,
+              "actualForwardBlocks": 120.525,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 17,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2.083,
+              "actualForwardBlocks": 122.925,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 5,
+              "window6sCount": 20,
+              "window6sBelowSix": 2,
+              "window6sZero": 0,
+              "corrections": 238
+            }
+          ]
+        },
+        "tps": 16.98,
+        "p95": 1390.98,
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "coldPass": true,
+        "priorRawAndReceiptUnchanged": true,
+        "coldSpawn": {
+          "R16FixtureA": 6.513,
+          "R16FixtureB": 6.513
+        },
+        "freshColdAuditIdentical": true,
+        "coldMountableBytes": [],
+        "coldCompositeMarkers": [
+          "COMPOSITE_RUNTIME_OPEN epoch=8 sealed=150870 total=150870 mountMs=31.764"
+        ],
+        "freshExactLightEffective": [
+          "P121_EXACT_LIGHT_EFFECTIVE enabled=true"
+        ],
+        "freshRankMarkers": 0,
+        "freshExactSubmitMarkers": 0,
+        "freshReadyLightingMarkers": 0,
+        "coldReadyLightingMarkers": 0,
+        "readyLightingMotionEntryRows": 0,
+        "lanes": {
+          "compute": {
+            "entries": 0,
+            "nativeReadySame": 0,
+            "done": 0,
+            "queueMs": null,
+            "lightingMs": null
+          },
+          "idle-completion": {
+            "entries": 0,
+            "nativeReadySame": 0,
+            "done": 0,
+            "queueMs": null,
+            "lightingMs": null
+          }
+        },
+        "nearHoleObservationsCenterXge7": {
+          "COMPLETE": 128,
+          "LIGHTING": 66
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "artifact": 18397115559,
+      "artifactSHA256": "45e57c551339b2f58b1b4938fd3b4b0ce109f56aa46e1de479aebdcea74fda36",
+      "equiv": {
+        "fixedRawProof": {
+          "off": 80,
+          "on": 81,
+          "common": 80,
+          "mismatched": []
+        },
+        "fixedAckProof": {
+          "off": 80,
+          "on": 81,
+          "common": 80,
+          "mismatched": []
+        }
+      },
+      "off": {
+        "phase": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 3.917,
+              "actualForwardBlocks": 120.259,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 14,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2.792,
+              "actualForwardBlocks": 226.917,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 10,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 39
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 3.917,
+              "actualForwardBlocks": 120.259,
+              "flyingSamples": 46,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 14,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 2.792,
+              "actualForwardBlocks": 226.917,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 2,
+              "window6sMin": 10,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 39
+            }
+          ]
+        },
+        "tps": 16.6,
+        "p95": 1132.61,
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "coldPass": true,
+        "priorRawAndReceiptUnchanged": true,
+        "coldSpawn": {
+          "R16FixtureA": 16.525,
+          "R16FixtureB": 16.525
+        },
+        "freshColdAuditIdentical": false,
+        "coldMountableBytes": [
+          [
+            "6080492",
+            "27264264",
+            "33344756",
+            "true"
+          ]
+        ],
+        "coldCompositeMarkers": [
+          "COMPOSITE_RUNTIME_OPEN epoch=9 sealed=158730 total=158730 mountMs=31.720",
+          "COMPOSITE_MOUNTABLE_BYTES metadata=6080492 locator=27264264 total=33344756 compact=true",
+          "COMPOSITE_RUNTIME_ROLL epoch=10 sealed=167365 tailBytes=4010498 ms=805.778"
+        ],
+        "freshExactLightEffective": [
+          "P121_EXACT_LIGHT_EFFECTIVE enabled=true"
+        ],
+        "freshRankMarkers": 19,
+        "freshExactSubmitMarkers": 18,
+        "freshReadyLightingMarkers": 66,
+        "coldReadyLightingMarkers": 0,
+        "readyLightingMotionEntryRows": 22,
+        "lanes": {
+          "compute": {
+            "entries": 22,
+            "nativeReadySame": 22,
+            "done": 22,
+            "queueMs": {
+              "n": 22,
+              "median": 87.1662415,
+              "p95": 336.490123,
+              "max": 350.337806
+            },
+            "lightingMs": {
+              "n": 22,
+              "median": 0.5110524999999999,
+              "p95": 1.211506,
+              "max": 2.282404
+            }
+          },
+          "idle-completion": {
+            "entries": 0,
+            "nativeReadySame": 0,
+            "done": 0,
+            "queueMs": null,
+            "lightingMs": null
+          }
+        },
+        "nearHoleObservationsCenterXge7": {
+          "NEEDS_LIGHTING": 88,
+          "NEEDS_COMPLETION": 4,
+          "LIGHTING": 14,
+          "POPULATING": 8,
+          "COMPLETE": 8
+        }
+      },
+      "on": {
+        "phase": {
+          "R16FixtureA": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 2.875,
+              "actualForwardBlocks": 122.392,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 3.125,
+              "actualForwardBlocks": 227.717,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 7,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 43
+            }
+          ],
+          "R16FixtureB": [
+            {
+              "mode": "slow-flight",
+              "packetRate": 2.875,
+              "actualForwardBlocks": 122.659,
+              "flyingSamples": 47,
+              "sampleCount": 47,
+              "minNear3x3": 9,
+              "window6sMin": 6,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 0
+            },
+            {
+              "mode": "fast-flight",
+              "packetRate": 3.125,
+              "actualForwardBlocks": 227.184,
+              "flyingSamples": 48,
+              "sampleCount": 48,
+              "minNear3x3": 3,
+              "window6sMin": 7,
+              "window6sCount": 20,
+              "window6sBelowSix": 0,
+              "window6sZero": 0,
+              "corrections": 44
+            }
+          ]
+        },
+        "tps": 17.59,
+        "p95": 1195.71,
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "coldPass": true,
+        "priorRawAndReceiptUnchanged": true,
+        "coldSpawn": {
+          "R16FixtureA": 17.521,
+          "R16FixtureB": 17.521
+        },
+        "freshColdAuditIdentical": false,
+        "coldMountableBytes": [
+          [
+            "6194831",
+            "27848596",
+            "34043427",
+            "true"
+          ]
+        ],
+        "coldCompositeMarkers": [
+          "COMPOSITE_RUNTIME_OPEN epoch=8 sealed=154084 total=154084 mountMs=34.967",
+          "COMPOSITE_MOUNTABLE_BYTES metadata=6194831 locator=27848596 total=34043427 compact=true",
+          "COMPOSITE_RUNTIME_ROLL epoch=9 sealed=170926 tailBytes=6836438 ms=929.178"
+        ],
+        "freshExactLightEffective": [
+          "P121_EXACT_LIGHT_EFFECTIVE enabled=true"
+        ],
+        "freshRankMarkers": 18,
+        "freshExactSubmitMarkers": 18,
+        "freshReadyLightingMarkers": 72,
+        "coldReadyLightingMarkers": 0,
+        "readyLightingMotionEntryRows": 24,
+        "lanes": {
+          "compute": {
+            "entries": 12,
+            "nativeReadySame": 12,
+            "done": 12,
+            "queueMs": {
+              "n": 12,
+              "median": 130.3396545,
+              "p95": 328.878443,
+              "max": 328.878443
+            },
+            "lightingMs": {
+              "n": 12,
+              "median": 0.3677585,
+              "p95": 0.689339,
+              "max": 0.689339
+            }
+          },
+          "idle-completion": {
+            "entries": 12,
+            "nativeReadySame": 12,
+            "done": 12,
+            "queueMs": {
+              "n": 12,
+              "median": 0.0778845,
+              "p95": 2.049517,
+              "max": 2.049517
+            },
+            "lightingMs": {
+              "n": 12,
+              "median": 0.7769885,
+              "p95": 1.340519,
+              "max": 1.340519
+            }
+          }
+        },
+        "nearHoleObservationsCenterXge7": {
+          "NEEDS_LIGHTING": 84,
+          "COMPLETE": 24,
+          "LIGHTING": 24,
+          "NEEDS_COMPLETION": 1,
+          "POPULATING": 8
+        }
+      }
+    }
+  ]
+}
