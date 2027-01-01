@@ -51,7 +51,9 @@ jobs:
           unzip -q stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip -d stage703-verify
           (cd stage703-verify && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
           test ! -e stage703-verify/start.sh && test ! -e stage703-verify/NEXUZ-root-start.sh
-          test ! -e stage703-verify/.pnxterra-stage695-cloud-test && test ! -e stage703-verify/.pnxterra-nexuz-bench
+          test ! -e stage703-verify/.pnxterra-stage695-cloud-test
+          test -f stage703-verify/.pnxterra-nexuz-bench && test ! -L stage703-verify/.pnxterra-nexuz-bench
+          echo 'a04fc0a6d758afbec9967a3b5c698c6ec27d74ae30fced76facfbc4867cb7db9  stage703-verify/.pnxterra-nexuz-bench' | sha256sum -c
           test ! -e stage703-verify/worlds/world/db && test ! -e stage703-verify/engine && test ! -e stage703-verify/plugins/PNX-Terra/journal
           bash -n stage703-verify/start-immutable-new-world.sh
           # Syntax, class load/link only. Never invoke the launcher or world startup.

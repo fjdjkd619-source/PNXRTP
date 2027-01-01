@@ -109,7 +109,9 @@ def main():
         checks=parse_checksums(base.read(CHECK));need(checks=={n:h for n,h in old.items() if n!=CHECK},'base full checksum coverage')
         engines=parse_checksums(base.read(ENGINE));need(all(old.get(n)==h for n,h in engines.items()),'base invariant checksums')
         need({n for n in old if n.startswith('worlds/')}=={'worlds/world/config.json'},'world state packaged')
-        need(not any(n in old for n in ('start.sh','NEXUZ-root-start.sh','.pnxterra-stage695-cloud-test','.pnxterra-nexuz-bench','server.lock')) and not any(n.startswith(('engine/','keys/','plugins/PNX-Terra/journal/')) for n in old),'live launcher or saved world/marker in base')
+        need(not any(n in old for n in ('start.sh','NEXUZ-root-start.sh','.pnxterra-stage695-cloud-test','server.lock')) and not any(n.startswith(('engine/','keys/','plugins/PNX-Terra/journal/')) for n in old),'live launcher or saved world/marker in base')
+        # Stage695 shipped the 22-byte static benchmark sentinel, not the separate path-bound cloud authorization marker.
+        need(old.get('.pnxterra-nexuz-bench')=='a04fc0a6d758afbec9967a3b5c698c6ec27d74ae30fced76facfbc4867cb7db9' and base.read('.pnxterra-nexuz-bench')==b'PNXRTP-NEXUZ-BENCH-v1\n','unexpected static inherited benchmark sentinel')
         baseproof=read_json(base,'STAGE695-COMPOSITION-PROOF.json')
         need(old['STAGE695-COMPOSITION-PROOF.json']==basepin['stage695Proof'] and baseproof['actorComponent']['passSpecificViewerLifetime'] is True and baseproof['cacheDonorEntryEquality']['identical'] is True and baseproof['productionAcceptance'] is False,'base composition proof')
         core=extract_member(base,CORE,OUT/'powernukkitx.jar',basepin['core'])
