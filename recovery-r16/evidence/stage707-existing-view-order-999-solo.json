@@ -1,0 +1,1830 @@
+{
+  "jobId": 164748049360,
+  "artifactId": 18426711345,
+  "originalConclusion": "failure",
+  "artifactVerification": {
+    "zipSha256": "fbf5a92e600d45d5eaef95327b0db35ca3c447c89cabba7c4433a3749c9dd3e1",
+    "names": [
+      "build705/exact-input.log",
+      "build705/exact-fixture-identity.log",
+      "pair-evidence/off/R16FixtureA.log",
+      "build705/exact-view-order.log",
+      "pair-evidence/off/cgroup-cpu-stat.txt",
+      "pair-evidence/off/cgroup-memory-events.txt",
+      "pair-evidence/off/cgroup-memory-peak.txt",
+      "pair-evidence/off/driver-exit.txt",
+      "pair-evidence/off/result.json",
+      "pair-evidence/off/server.log",
+      "pair-evidence/on/R16FixtureA.log",
+      "pair-evidence/on/cgroup-cpu-stat.txt",
+      "pair-evidence/on/cgroup-memory-events.txt",
+      "pair-evidence/on/cgroup-memory-peak.txt",
+      "pair-evidence/on/driver-exit.txt",
+      "pair-evidence/on/result.json",
+      "pair-evidence/on/server.log",
+      "pair-evidence/paired-stage707.json"
+    ],
+    "pairedSha256": "98fa2060497ff9ab6fd04edb8366dd52f35373c2a36af39fc0545a8a16e74240",
+    "arms": {
+      "off": {
+        "serverLogSha256": "bfe516e3f5074131f2539224f8659ddaee357528e3f5b2b7fca45981cb13e4a6",
+        "resultSha256": "6ca294c02d81773c6c778f08b28cf16aac120d15ba5a9c5166f3cb1b4865beca",
+        "initialEnqueueRows": [
+          "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=2 ring=9 sameKey=true exactContext=true atMs=1798838347489",
+          "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=3 ring=9 sameKey=true exactContext=true atMs=1798838347504",
+          "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=2 ring=11 sameKey=true exactContext=true atMs=1798838347953",
+          "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=4 ring=12 sameKey=true exactContext=true atMs=1798838347959"
+        ],
+        "initialOrderRows": [
+          "P121_STAGE707_ORDER batch=1 enabled=false sorted=false moving=false cells=441 visited=441 firstRing=1 closureSeen=81 closurePrefix=1 atMs=1798838347565",
+          "P121_STAGE707_ORDER batch=2 enabled=false sorted=false moving=false cells=621 visited=621 firstRing=1 closureSeen=81 closurePrefix=1 atMs=1798838347972"
+        ],
+        "movingEnqueues": 36,
+        "movingRingCounts": {
+          "12": 36
+        },
+        "validRleRows": 65,
+        "malformedRleRows": [
+          "P121_STAGE688_RLE phase=Jan 01, 2027 9:20:39 PM org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle saveDurably"
+        ],
+        "rleMaxima": [
+          3501121,
+          691,
+          0,
+          0,
+          0,
+          667,
+          20972530,
+          0
+        ],
+        "closeRows": [
+          "P121_STAGE688_RLE phase=close hits=3501121 captures=691 refusals=0 shadowCells=0 shadowMismatches=0 entries=0 bytes=0 evictions=0"
+        ]
+      },
+      "on": {
+        "serverLogSha256": "72f520ff3fd6657d81ade47ab7c102f0eebfe3911da7084f421e8ee619779df8",
+        "resultSha256": "edbc63733bff845390e7df07564fab9d7506617fa929083544b023d48868c658",
+        "initialEnqueueRows": [
+          "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=2 ring=1 sameKey=true exactContext=true atMs=1798838535405",
+          "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=3 ring=1 sameKey=true exactContext=true atMs=1798838535411",
+          "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=442 ring=11 sameKey=true exactContext=true atMs=1798838535488",
+          "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=443 ring=11 sameKey=true exactContext=true atMs=1798838535488"
+        ],
+        "initialOrderRows": [
+          "P121_STAGE707_ORDER batch=1 enabled=true sorted=true moving=false cells=441 visited=441 firstRing=0 closureSeen=81 closurePrefix=81 atMs=1798838535442",
+          "P121_STAGE707_ORDER batch=2 enabled=true sorted=true moving=false cells=621 visited=621 firstRing=0 closureSeen=81 closurePrefix=81 atMs=1798838535500"
+        ],
+        "movingEnqueues": 28,
+        "movingRingCounts": {
+          "12": 28
+        },
+        "validRleRows": 69,
+        "malformedRleRows": [],
+        "rleMaxima": [
+          3689270,
+          674,
+          0,
+          0,
+          0,
+          674,
+          21243910,
+          0
+        ],
+        "closeRows": [
+          "P121_STAGE688_RLE phase=close hits=3689270 captures=674 refusals=0 shadowCells=0 shadowMismatches=0 entries=0 bytes=0 evictions=0"
+        ]
+      }
+    }
+  },
+  "originalPairedAnalyzer": {
+    "scope": "actual native hosted loopback synthetic clients, exact Stage703b core plus isolated existing acquisition order and enqueue diagnostic, local auth+identity fixture only; identical adapters, RLE/header/close owner ON both, no phone/Nexuz or release",
+    "issues": [
+      "off: native cache/header/close owner flag/shadow/other candidate scope failed",
+      "off: actual positive detached cache reuse absent",
+      "off: exact close clear witness absent"
+    ],
+    "motionIssues": [
+      "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+    ],
+    "specificViewOrderFunctionalProofPass": false,
+    "viewOrderWitness": {
+      "off": {
+        "valid": true,
+        "positiveMotionWitness": true,
+        "actualMovingBatches": [
+          {
+            "batch": 3,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 1,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838436276
+          },
+          {
+            "batch": 4,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838440975
+          },
+          {
+            "batch": 5,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 1,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838441630
+          },
+          {
+            "batch": 6,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 2,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838446826
+          },
+          {
+            "batch": 7,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 2,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838452531
+          },
+          {
+            "batch": 8,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 3,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838454164
+          },
+          {
+            "batch": 9,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 3,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838455725
+          },
+          {
+            "batch": 10,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 3,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838458386
+          },
+          {
+            "batch": 11,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 4,
+            "closureSeen": 81,
+            "closurePrefix": 1,
+            "atMs": 1798838460176
+          },
+          {
+            "batch": 12,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 5,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838466630
+          },
+          {
+            "batch": 13,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 5,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838468725
+          },
+          {
+            "batch": 14,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 5,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838474025
+          },
+          {
+            "batch": 15,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 6,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838480726
+          },
+          {
+            "batch": 16,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 7,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838484276
+          },
+          {
+            "batch": 17,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 7,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838489176
+          },
+          {
+            "batch": 18,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 7,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838492726
+          },
+          {
+            "batch": 19,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 8,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838494025
+          },
+          {
+            "batch": 20,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 9,
+            "closureSeen": 81,
+            "closurePrefix": 0,
+            "atMs": 1798838498327
+          }
+        ],
+        "actualNativeMovingEnqueues": [
+          {
+            "batch": 3,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 2,
+            "ring": 12,
+            "atMs": 1798838436276
+          },
+          {
+            "batch": 3,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 12,
+            "ring": 12,
+            "atMs": 1798838436276
+          },
+          {
+            "batch": 4,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 25,
+            "ring": 12,
+            "atMs": 1798838440975
+          },
+          {
+            "batch": 4,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 82,
+            "ring": 12,
+            "atMs": 1798838440975
+          },
+          {
+            "batch": 5,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 2,
+            "ring": 12,
+            "atMs": 1798838441630
+          },
+          {
+            "batch": 5,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 6,
+            "ring": 12,
+            "atMs": 1798838441630
+          },
+          {
+            "batch": 6,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 2,
+            "ring": 12,
+            "atMs": 1798838446825
+          },
+          {
+            "batch": 6,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 14,
+            "ring": 12,
+            "atMs": 1798838446825
+          },
+          {
+            "batch": 7,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 6,
+            "ring": 12,
+            "atMs": 1798838452531
+          },
+          {
+            "batch": 7,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 32,
+            "ring": 12,
+            "atMs": 1798838452531
+          },
+          {
+            "batch": 8,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 14,
+            "ring": 12,
+            "atMs": 1798838454163
+          },
+          {
+            "batch": 8,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 32,
+            "ring": 12,
+            "atMs": 1798838454163
+          },
+          {
+            "batch": 9,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 4,
+            "ring": 12,
+            "atMs": 1798838455725
+          },
+          {
+            "batch": 9,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 138,
+            "ring": 12,
+            "atMs": 1798838455725
+          },
+          {
+            "batch": 10,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 6,
+            "ring": 12,
+            "atMs": 1798838458386
+          },
+          {
+            "batch": 10,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 34,
+            "ring": 12,
+            "atMs": 1798838458386
+          },
+          {
+            "batch": 11,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 68,
+            "ring": 12,
+            "atMs": 1798838460175
+          },
+          {
+            "batch": 11,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 80,
+            "ring": 12,
+            "atMs": 1798838460175
+          },
+          {
+            "batch": 12,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 50,
+            "ring": 12,
+            "atMs": 1798838466630
+          },
+          {
+            "batch": 12,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 139,
+            "ring": 12,
+            "atMs": 1798838466630
+          },
+          {
+            "batch": 13,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 17,
+            "ring": 12,
+            "atMs": 1798838468725
+          },
+          {
+            "batch": 13,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 25,
+            "ring": 12,
+            "atMs": 1798838468725
+          },
+          {
+            "batch": 14,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 25,
+            "ring": 12,
+            "atMs": 1798838474025
+          },
+          {
+            "batch": 14,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 63,
+            "ring": 12,
+            "atMs": 1798838474025
+          },
+          {
+            "batch": 15,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 10,
+            "ring": 12,
+            "atMs": 1798838480725
+          },
+          {
+            "batch": 15,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 48,
+            "ring": 12,
+            "atMs": 1798838480725
+          },
+          {
+            "batch": 16,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 4,
+            "ring": 12,
+            "atMs": 1798838484275
+          },
+          {
+            "batch": 16,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 32,
+            "ring": 12,
+            "atMs": 1798838484275
+          },
+          {
+            "batch": 17,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 56,
+            "ring": 12,
+            "atMs": 1798838489175
+          },
+          {
+            "batch": 17,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 71,
+            "ring": 12,
+            "atMs": 1798838489175
+          },
+          {
+            "batch": 18,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 18,
+            "ring": 12,
+            "atMs": 1798838492725
+          },
+          {
+            "batch": 18,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 24,
+            "ring": 12,
+            "atMs": 1798838492725
+          },
+          {
+            "batch": 19,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 49,
+            "ring": 12,
+            "atMs": 1798838494025
+          },
+          {
+            "batch": 19,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 69,
+            "ring": 12,
+            "atMs": 1798838494025
+          },
+          {
+            "batch": 20,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 10,
+            "ring": 12,
+            "atMs": 1798838498325
+          },
+          {
+            "batch": 20,
+            "enabled": "false",
+            "sorted": "false",
+            "moving": "true",
+            "rank": 32,
+            "ring": 12,
+            "atMs": 1798838498325
+          }
+        ],
+        "totalOrderRows": 20,
+        "totalNativeEnqueueRows": 40,
+        "modeWitness": [
+          [
+            "false",
+            "true"
+          ]
+        ],
+        "malformed": false,
+        "scope": "actual iterator consumption + native pending.offerLast same-key owner acquisition context; not client rendering or completion order"
+      },
+      "on": {
+        "valid": true,
+        "positiveMotionWitness": true,
+        "actualMovingBatches": [
+          {
+            "batch": 3,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838627894
+          },
+          {
+            "batch": 4,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838630119
+          },
+          {
+            "batch": 5,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838634544
+          },
+          {
+            "batch": 6,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838638194
+          },
+          {
+            "batch": 7,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838639794
+          },
+          {
+            "batch": 8,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838645394
+          },
+          {
+            "batch": 9,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838651494
+          },
+          {
+            "batch": 10,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838658344
+          },
+          {
+            "batch": 11,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838666344
+          },
+          {
+            "batch": 12,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838668746
+          },
+          {
+            "batch": 13,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838677139
+          },
+          {
+            "batch": 14,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838682003
+          },
+          {
+            "batch": 15,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838682292
+          },
+          {
+            "batch": 16,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838683743
+          },
+          {
+            "batch": 17,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "cells": 621,
+            "visited": 621,
+            "firstRing": 0,
+            "closureSeen": 81,
+            "closurePrefix": 81,
+            "atMs": 1798838687944
+          }
+        ],
+        "actualNativeMovingEnqueues": [
+          {
+            "batch": 3,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838627894
+          },
+          {
+            "batch": 3,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838627894
+          },
+          {
+            "batch": 4,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838630118
+          },
+          {
+            "batch": 4,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838630118
+          },
+          {
+            "batch": 5,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838634544
+          },
+          {
+            "batch": 5,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838634544
+          },
+          {
+            "batch": 6,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838638194
+          },
+          {
+            "batch": 6,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838638194
+          },
+          {
+            "batch": 7,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838639794
+          },
+          {
+            "batch": 7,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838639794
+          },
+          {
+            "batch": 8,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838645394
+          },
+          {
+            "batch": 8,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838645394
+          },
+          {
+            "batch": 9,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838651494
+          },
+          {
+            "batch": 9,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838651494
+          },
+          {
+            "batch": 10,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838658344
+          },
+          {
+            "batch": 10,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838658344
+          },
+          {
+            "batch": 11,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838666344
+          },
+          {
+            "batch": 11,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838666344
+          },
+          {
+            "batch": 12,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838668745
+          },
+          {
+            "batch": 12,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838668745
+          },
+          {
+            "batch": 13,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838677139
+          },
+          {
+            "batch": 13,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838677139
+          },
+          {
+            "batch": 14,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838682003
+          },
+          {
+            "batch": 14,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838682003
+          },
+          {
+            "batch": 15,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 548,
+            "ring": 12,
+            "atMs": 1798838682292
+          },
+          {
+            "batch": 15,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 550,
+            "ring": 12,
+            "atMs": 1798838682292
+          },
+          {
+            "batch": 17,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 530,
+            "ring": 12,
+            "atMs": 1798838687944
+          },
+          {
+            "batch": 17,
+            "enabled": "true",
+            "sorted": "true",
+            "moving": "true",
+            "rank": 531,
+            "ring": 12,
+            "atMs": 1798838687944
+          }
+        ],
+        "totalOrderRows": 17,
+        "totalNativeEnqueueRows": 32,
+        "modeWitness": [
+          [
+            "true",
+            "true"
+          ]
+        ],
+        "malformed": false,
+        "scope": "actual iterator consumption + native pending.offerLast same-key owner acquisition context; not client rendering or completion order"
+      }
+    },
+    "cacheWitness": {
+      "off": {
+        "markers": 0,
+        "hitsLowerBound": 0,
+        "capturesLowerBound": 0,
+        "maxObservedBytes": 0,
+        "maxObservedEntries": 0,
+        "closeCleared": false,
+        "shadowCells": 0,
+        "shadowMismatches": 0
+      },
+      "on": {
+        "markers": 69,
+        "hitsLowerBound": 3689270,
+        "capturesLowerBound": 674,
+        "maxObservedBytes": 21243910,
+        "maxObservedEntries": 674,
+        "closeCleared": true,
+        "shadowCells": 0,
+        "shadowMismatches": 0
+      }
+    },
+    "shutdownOwnershipWitness": {
+      "off": {
+        "scheduledCloseTargets": [],
+        "confirmedCallbackRawAckTargets": [],
+        "shutdownFallbackTargets": [],
+        "duplicateMissingTargets": [],
+        "durableError": false,
+        "naturalSpecificWitnessObserved": false,
+        "actualRawAckTargets": {}
+      },
+      "on": {
+        "scheduledCloseTargets": [],
+        "confirmedCallbackRawAckTargets": [],
+        "shutdownFallbackTargets": [],
+        "duplicateMissingTargets": [],
+        "durableError": false,
+        "naturalSpecificWitnessObserved": false,
+        "actualRawAckTargets": {}
+      }
+    },
+    "allNativeDurableClean": true,
+    "positiveNaturalCloseWitnessEitherArm": false,
+    "hardware": {
+      "off": {
+        "cgroupPeakBytes": 2470273024,
+        "cpuUsec": 308456322,
+        "throttledUsec": 11131,
+        "resourceSamples": {
+          "cgroupSampleCount": 366,
+          "cgroupSampledSeconds": 182.495,
+          "cpuUsec": 308456322,
+          "throttledUsec": 11131,
+          "averageCpuCores": 1.690217934737938,
+          "peakResidentSampleBytes": 2443010048,
+          "tickSamples": 95,
+          "computeModes": [
+            2
+          ],
+          "minGlobalTPS": 17.34,
+          "minLevelTPS": 8.182,
+          "peakHeapUsedBytes": 1695528448,
+          "heapMaxBytes": 2684354560,
+          "maxIntervalMs": 1319.1
+        },
+        "startupSeconds": 15.52,
+        "spawnSeconds": {
+          "R16FixtureA": 89.14
+        }
+      },
+      "on": {
+        "cgroupPeakBytes": 2497236992,
+        "cpuUsec": 314725734,
+        "throttledUsec": 6637,
+        "resourceSamples": {
+          "cgroupSampleCount": 368,
+          "cgroupSampledSeconds": 184.815,
+          "cpuUsec": 314725734,
+          "throttledUsec": 6637,
+          "averageCpuCores": 1.7029231068906745,
+          "peakResidentSampleBytes": 2494353408,
+          "tickSamples": 167,
+          "computeModes": [
+            2
+          ],
+          "minGlobalTPS": 16.25,
+          "minLevelTPS": 2.857,
+          "peakHeapUsedBytes": 1484692960,
+          "heapMaxBytes": 2684354560,
+          "maxIntervalMs": 1349.05
+        },
+        "startupSeconds": 14.517,
+        "spawnSeconds": {
+          "R16FixtureA": 91.153
+        }
+      }
+    },
+    "rawAckCommon": 126,
+    "rawCommon": 126,
+    "ackCommon": 126,
+    "rawNonemptyCommon": 126,
+    "rawDifferences": [],
+    "ackDifferences": [],
+    "motion": {
+      "off": {
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "survival-walk",
+              "wallStartMs": 1798838436039,
+              "wallEndMs": 1798838468039,
+              "seconds": 32,
+              "received": 40,
+              "receivedLogCount": 40,
+              "receivedPerSecond": 1.25,
+              "rolling6sWindows": 27,
+              "rollingBelow1": 6,
+              "rollingZero": 0,
+              "maxReceiveGapSeconds": 5.260573378,
+              "radialBlocks": 90.51880654317091,
+              "startXZ": [
+                -0.5,
+                -2.5
+              ],
+              "endXZ": [
+                84.263,
+                29.263
+              ],
+              "samples": 32,
+              "groundedSamples": 30,
+              "sprintSamples": 0,
+              "nearReadyMin": 6,
+              "nearUsedMin": 6,
+              "minHealth": 20,
+              "allSurvivalNonflight": true,
+              "resources": {
+                "cgroupSampleCount": 63,
+                "cgroupSampledSeconds": 31.077,
+                "cpuUsec": 46625093,
+                "throttledUsec": 0,
+                "averageCpuCores": 1.5003086848794929,
+                "peakResidentSampleBytes": 2072403968,
+                "tickSamples": 4,
+                "computeModes": [
+                  2
+                ],
+                "minGlobalTPS": 17.59,
+                "minLevelTPS": 12.381,
+                "peakHeapUsedBytes": 1347753600,
+                "heapMaxBytes": 2684354560,
+                "maxIntervalMs": 1000.45
+              },
+              "boundedCacheHitMarkers": 0,
+              "boundedCacheCaptureMarkers": 0
+            },
+            {
+              "mode": "survival-sprint",
+              "wallStartMs": 1798838468041,
+              "wallEndMs": 1798838500041,
+              "seconds": 32,
+              "received": 34,
+              "receivedLogCount": 34,
+              "receivedPerSecond": 1.0625,
+              "rolling6sWindows": 27,
+              "rollingBelow1": 12,
+              "rollingZero": 4,
+              "maxReceiveGapSeconds": 9.585011497,
+              "radialBlocks": 92.5643586538577,
+              "startXZ": [
+                84.263,
+                29.263
+              ],
+              "endXZ": [
+                152.781,
+                91.5
+              ],
+              "samples": 32,
+              "groundedSamples": 30,
+              "sprintSamples": 32,
+              "nearReadyMin": 4,
+              "nearUsedMin": 4,
+              "minHealth": 20,
+              "allSurvivalNonflight": true,
+              "resources": {
+                "cgroupSampleCount": 64,
+                "cgroupSampledSeconds": 31.598,
+                "cpuUsec": 46268216,
+                "throttledUsec": 518,
+                "averageCpuCores": 1.464276726375087,
+                "peakResidentSampleBytes": 2110480384,
+                "tickSamples": 0,
+                "computeModes": [],
+                "minGlobalTPS": null,
+                "minLevelTPS": null,
+                "peakHeapUsedBytes": 0,
+                "heapMaxBytes": 0,
+                "maxIntervalMs": 0
+              },
+              "boundedCacheHitMarkers": 0,
+              "boundedCacheCaptureMarkers": 0
+            }
+          ]
+        },
+        "coTravel": {},
+        "routeProtocolComplete": true,
+        "strictNearMotion": false,
+        "coTravelPass": true
+      },
+      "on": {
+        "phases": {
+          "R16FixtureA": [
+            {
+              "mode": "survival-walk",
+              "wallStartMs": 1798838626281,
+              "wallEndMs": 1798838658281,
+              "seconds": 32,
+              "received": 35,
+              "receivedLogCount": 35,
+              "receivedPerSecond": 1.09375,
+              "rolling6sWindows": 27,
+              "rollingBelow1": 11,
+              "rollingZero": 7,
+              "maxReceiveGapSeconds": 13.225877663,
+              "radialBlocks": 83.48448133635377,
+              "startXZ": [
+                -4.5,
+                -0.5
+              ],
+              "endXZ": [
+                63.5,
+                47.932
+              ],
+              "samples": 32,
+              "groundedSamples": 32,
+              "sprintSamples": 0,
+              "nearReadyMin": 6,
+              "nearUsedMin": 6,
+              "minHealth": 20,
+              "allSurvivalNonflight": true,
+              "resources": {
+                "cgroupSampleCount": 63,
+                "cgroupSampledSeconds": 31.083,
+                "cpuUsec": 50712326,
+                "throttledUsec": 0,
+                "averageCpuCores": 1.6315132387478686,
+                "peakResidentSampleBytes": 2013163520,
+                "tickSamples": 32,
+                "computeModes": [
+                  2
+                ],
+                "minGlobalTPS": 16.68,
+                "minLevelTPS": 2.857,
+                "peakHeapUsedBytes": 1410317648,
+                "heapMaxBytes": 2684354560,
+                "maxIntervalMs": 1165.5
+              },
+              "boundedCacheHitMarkers": 12,
+              "boundedCacheCaptureMarkers": 2
+            },
+            {
+              "mode": "survival-sprint",
+              "wallStartMs": 1798838658283,
+              "wallEndMs": 1798838690283,
+              "seconds": 32,
+              "received": 56,
+              "receivedLogCount": 56,
+              "receivedPerSecond": 1.75,
+              "rolling6sWindows": 27,
+              "rollingBelow1": 0,
+              "rollingZero": 0,
+              "maxReceiveGapSeconds": 5.36985084,
+              "radialBlocks": 64.47223887069535,
+              "startXZ": [
+                63.5,
+                47.932
+              ],
+              "endXZ": [
+                121.781,
+                75.5
+              ],
+              "samples": 32,
+              "groundedSamples": 28,
+              "sprintSamples": 32,
+              "nearReadyMin": 4,
+              "nearUsedMin": 4,
+              "minHealth": 20,
+              "allSurvivalNonflight": true,
+              "resources": {
+                "cgroupSampleCount": 64,
+                "cgroupSampledSeconds": 31.598,
+                "cpuUsec": 43709403,
+                "throttledUsec": 0,
+                "averageCpuCores": 1.3832965061079816,
+                "peakResidentSampleBytes": 2054664192,
+                "tickSamples": 32,
+                "computeModes": [
+                  2
+                ],
+                "minGlobalTPS": 16.45,
+                "minLevelTPS": 3.81,
+                "peakHeapUsedBytes": 1484692960,
+                "heapMaxBytes": 2684354560,
+                "maxIntervalMs": 1317.6
+              },
+              "boundedCacheHitMarkers": 15,
+              "boundedCacheCaptureMarkers": 2
+            }
+          ]
+        },
+        "coTravel": {},
+        "routeProtocolComplete": true,
+        "strictNearMotion": false,
+        "coTravelPass": true
+      }
+    },
+    "routeStartComparable": true,
+    "comparisons": {
+      "R16FixtureA": {
+        "survival-walk": {
+          "startSeparationBlocks": 4.47213595499958,
+          "sameRouteProtocolNotFixedWaypoints": true,
+          "rateDelta": -0.15625,
+          "maxGapSecondsDelta": 7.965304285,
+          "rollingBelow1Off": 6,
+          "rollingBelow1On": 11,
+          "rollingWindowsOff": 27,
+          "rollingWindowsOn": 27,
+          "nearReadyOff": 6,
+          "nearReadyOn": 6,
+          "nearUsedOff": 6,
+          "nearUsedOn": 6,
+          "relativeRadialProgress": 0.9222887985883654,
+          "averageCpuCoresDelta": 0.1312045538683757,
+          "peakHeapUsedDeltaBytes": 62564048
+        },
+        "survival-sprint": {
+          "startSeparationBlocks": 27.921922032696823,
+          "sameRouteProtocolNotFixedWaypoints": true,
+          "rateDelta": 0.6875,
+          "maxGapSecondsDelta": -4.215160657,
+          "rollingBelow1Off": 12,
+          "rollingBelow1On": 0,
+          "rollingWindowsOff": 27,
+          "rollingWindowsOn": 27,
+          "nearReadyOff": 4,
+          "nearReadyOn": 4,
+          "nearUsedOff": 4,
+          "nearUsedOn": 4,
+          "relativeRadialProgress": 0.6965125649688538,
+          "averageCpuCoresDelta": -0.0809802202671055,
+          "peakHeapUsedDeltaBytes": 1484692960
+        }
+      }
+    },
+    "productionAcceptance": false,
+    "actorLifetimeVerifiedSeparatelyStage684b": true,
+    "combinedFlags": "Only existing acquisition order mode differs; RLE/header/close owner/full-inline true both; trace true both"
+  },
+  "originalArmResults": {
+    "off": {
+      "scope": "Stage707 exact existing view order A/B, Stage703b RLE/header/close owner ON both arms, native hosted loopback synthetic client, not Nexuz, phone rendering or release",
+      "cloudPathMarkerBound": true,
+      "localLoopbackOnly": true,
+      "arm": "off",
+      "seed": 999,
+      "adapterSha": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+      "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+      "localFixtureCoreSha": "d5aeabf240ee3e3b081754a0071bc648278c55a31ccb42a52c1b146c127e55af",
+      "policyBefore": "2969b8a55093c0d7fa17fc5ba64bcd60c7f61a9cb2868e51c1bec3e3c2ec9930",
+      "policyAfter": "2969b8a55093c0d7fa17fc5ba64bcd60c7f61a9cb2868e51c1bec3e3c2ec9930",
+      "names": [
+        "R16FixtureA"
+      ],
+      "fixtureIdentityRows": {
+        "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+      },
+      "expectedFixtureIdentity": {
+        "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+      },
+      "fixtureIndexWitness": {
+        "R16FixtureA": true
+      },
+      "dualIdentityWitness": true,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "startupSeconds": 15.52,
+      "spawnSeconds": {
+        "R16FixtureA": 89.14
+      },
+      "armed": true,
+      "state": "CLIENT_MOTION_COMPLETE",
+      "error": null,
+      "serverExit": 0,
+      "clientExit": {
+        "R16FixtureA": 0
+      },
+      "nativeCgroupAttached": true,
+      "walFrames": 129925,
+      "walError": null,
+      "rawError": null,
+      "rleError": "AssertionError: P121_STAGE688_RLE phase=Jan 01, 2027 9:20:39 PM org.powernukkitx.terra.crosschunk.finalize.PnxChunkHandle saveDurably",
+      "cacheModes": [
+        [
+          "true",
+          "false",
+          "true",
+          "true"
+        ]
+      ],
+      "cacheModeError": false,
+      "hiddenCandidateMarkers": false,
+      "allResources": {
+        "cgroupSampleCount": 366,
+        "cgroupSampledSeconds": 182.495,
+        "cpuUsec": 308456322,
+        "throttledUsec": 11131,
+        "averageCpuCores": 1.690217934737938,
+        "peakResidentSampleBytes": 2443010048,
+        "tickSamples": 95,
+        "computeModes": [
+          2
+        ],
+        "minGlobalTPS": 17.34,
+        "minLevelTPS": 8.182,
+        "peakHeapUsedBytes": 1695528448,
+        "heapMaxBytes": 2684354560,
+        "maxIntervalMs": 1319.1
+      },
+      "phases": {
+        "R16FixtureA": [
+          {
+            "mode": "survival-walk",
+            "wallStartMs": 1798838436039,
+            "wallEndMs": 1798838468039,
+            "seconds": 32,
+            "received": 40,
+            "receivedLogCount": 40,
+            "receivedPerSecond": 1.25,
+            "rolling6sWindows": 27,
+            "rollingBelow1": 6,
+            "rollingZero": 0,
+            "maxReceiveGapSeconds": 5.260573378,
+            "radialBlocks": 90.51880654317091,
+            "startXZ": [
+              -0.5,
+              -2.5
+            ],
+            "endXZ": [
+              84.263,
+              29.263
+            ],
+            "samples": 32,
+            "groundedSamples": 30,
+            "sprintSamples": 0,
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "minHealth": 20,
+            "allSurvivalNonflight": true,
+            "resources": {
+              "cgroupSampleCount": 63,
+              "cgroupSampledSeconds": 31.077,
+              "cpuUsec": 46625093,
+              "throttledUsec": 0,
+              "averageCpuCores": 1.5003086848794929,
+              "peakResidentSampleBytes": 2072403968,
+              "tickSamples": 4,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 17.59,
+              "minLevelTPS": 12.381,
+              "peakHeapUsedBytes": 1347753600,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1000.45
+            },
+            "boundedCacheHitMarkers": 0,
+            "boundedCacheCaptureMarkers": 0
+          },
+          {
+            "mode": "survival-sprint",
+            "wallStartMs": 1798838468041,
+            "wallEndMs": 1798838500041,
+            "seconds": 32,
+            "received": 34,
+            "receivedLogCount": 34,
+            "receivedPerSecond": 1.0625,
+            "rolling6sWindows": 27,
+            "rollingBelow1": 12,
+            "rollingZero": 4,
+            "maxReceiveGapSeconds": 9.585011497,
+            "radialBlocks": 92.5643586538577,
+            "startXZ": [
+              84.263,
+              29.263
+            ],
+            "endXZ": [
+              152.781,
+              91.5
+            ],
+            "samples": 32,
+            "groundedSamples": 30,
+            "sprintSamples": 32,
+            "nearReadyMin": 4,
+            "nearUsedMin": 4,
+            "minHealth": 20,
+            "allSurvivalNonflight": true,
+            "resources": {
+              "cgroupSampleCount": 64,
+              "cgroupSampledSeconds": 31.598,
+              "cpuUsec": 46268216,
+              "throttledUsec": 518,
+              "averageCpuCores": 1.464276726375087,
+              "peakResidentSampleBytes": 2110480384,
+              "tickSamples": 0,
+              "computeModes": [],
+              "minGlobalTPS": null,
+              "minLevelTPS": null,
+              "peakHeapUsedBytes": 0,
+              "heapMaxBytes": 0,
+              "maxIntervalMs": 0
+            },
+            "boundedCacheHitMarkers": 0,
+            "boundedCacheCaptureMarkers": 0
+          }
+        ]
+      },
+      "coTravel": {},
+      "durableError": false
+    },
+    "on": {
+      "scope": "Stage707 exact existing view order A/B, Stage703b RLE/header/close owner ON both arms, native hosted loopback synthetic client, not Nexuz, phone rendering or release",
+      "cloudPathMarkerBound": true,
+      "localLoopbackOnly": true,
+      "arm": "on",
+      "seed": 999,
+      "adapterSha": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+      "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+      "localFixtureCoreSha": "d5aeabf240ee3e3b081754a0071bc648278c55a31ccb42a52c1b146c127e55af",
+      "policyBefore": "2969b8a55093c0d7fa17fc5ba64bcd60c7f61a9cb2868e51c1bec3e3c2ec9930",
+      "policyAfter": "2969b8a55093c0d7fa17fc5ba64bcd60c7f61a9cb2868e51c1bec3e3c2ec9930",
+      "names": [
+        "R16FixtureA"
+      ],
+      "fixtureIdentityRows": {
+        "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+      },
+      "expectedFixtureIdentity": {
+        "R16FixtureA": "88dea874-4338-360c-bfa1-74cc12ed8faa"
+      },
+      "fixtureIndexWitness": {
+        "R16FixtureA": true
+      },
+      "dualIdentityWitness": true,
+      "cpus": [
+        0,
+        1,
+        2
+      ],
+      "startupSeconds": 14.517,
+      "spawnSeconds": {
+        "R16FixtureA": 91.153
+      },
+      "armed": true,
+      "state": "CLIENT_MOTION_COMPLETE",
+      "error": null,
+      "serverExit": 0,
+      "clientExit": {
+        "R16FixtureA": 0
+      },
+      "nativeCgroupAttached": true,
+      "walFrames": 130948,
+      "walError": null,
+      "rawError": null,
+      "rleError": null,
+      "cacheModes": [
+        [
+          "true",
+          "false",
+          "true",
+          "true"
+        ]
+      ],
+      "cacheModeError": false,
+      "hiddenCandidateMarkers": false,
+      "allResources": {
+        "cgroupSampleCount": 368,
+        "cgroupSampledSeconds": 184.815,
+        "cpuUsec": 314725734,
+        "throttledUsec": 6637,
+        "averageCpuCores": 1.7029231068906745,
+        "peakResidentSampleBytes": 2494353408,
+        "tickSamples": 167,
+        "computeModes": [
+          2
+        ],
+        "minGlobalTPS": 16.25,
+        "minLevelTPS": 2.857,
+        "peakHeapUsedBytes": 1484692960,
+        "heapMaxBytes": 2684354560,
+        "maxIntervalMs": 1349.05
+      },
+      "phases": {
+        "R16FixtureA": [
+          {
+            "mode": "survival-walk",
+            "wallStartMs": 1798838626281,
+            "wallEndMs": 1798838658281,
+            "seconds": 32,
+            "received": 35,
+            "receivedLogCount": 35,
+            "receivedPerSecond": 1.09375,
+            "rolling6sWindows": 27,
+            "rollingBelow1": 11,
+            "rollingZero": 7,
+            "maxReceiveGapSeconds": 13.225877663,
+            "radialBlocks": 83.48448133635377,
+            "startXZ": [
+              -4.5,
+              -0.5
+            ],
+            "endXZ": [
+              63.5,
+              47.932
+            ],
+            "samples": 32,
+            "groundedSamples": 32,
+            "sprintSamples": 0,
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "minHealth": 20,
+            "allSurvivalNonflight": true,
+            "resources": {
+              "cgroupSampleCount": 63,
+              "cgroupSampledSeconds": 31.083,
+              "cpuUsec": 50712326,
+              "throttledUsec": 0,
+              "averageCpuCores": 1.6315132387478686,
+              "peakResidentSampleBytes": 2013163520,
+              "tickSamples": 32,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.68,
+              "minLevelTPS": 2.857,
+              "peakHeapUsedBytes": 1410317648,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1165.5
+            },
+            "boundedCacheHitMarkers": 12,
+            "boundedCacheCaptureMarkers": 2
+          },
+          {
+            "mode": "survival-sprint",
+            "wallStartMs": 1798838658283,
+            "wallEndMs": 1798838690283,
+            "seconds": 32,
+            "received": 56,
+            "receivedLogCount": 56,
+            "receivedPerSecond": 1.75,
+            "rolling6sWindows": 27,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "maxReceiveGapSeconds": 5.36985084,
+            "radialBlocks": 64.47223887069535,
+            "startXZ": [
+              63.5,
+              47.932
+            ],
+            "endXZ": [
+              121.781,
+              75.5
+            ],
+            "samples": 32,
+            "groundedSamples": 28,
+            "sprintSamples": 32,
+            "nearReadyMin": 4,
+            "nearUsedMin": 4,
+            "minHealth": 20,
+            "allSurvivalNonflight": true,
+            "resources": {
+              "cgroupSampleCount": 64,
+              "cgroupSampledSeconds": 31.598,
+              "cpuUsec": 43709403,
+              "throttledUsec": 0,
+              "averageCpuCores": 1.3832965061079816,
+              "peakResidentSampleBytes": 2054664192,
+              "tickSamples": 32,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.45,
+              "minLevelTPS": 3.81,
+              "peakHeapUsedBytes": 1484692960,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1317.6
+            },
+            "boundedCacheHitMarkers": 15,
+            "boundedCacheCaptureMarkers": 2
+          }
+        ]
+      },
+      "coTravel": {},
+      "durableError": false
+    }
+  }
+}

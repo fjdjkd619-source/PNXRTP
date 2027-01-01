@@ -1,0 +1,1049 @@
+{
+  "stage": 707,
+  "run": 53201049737,
+  "head": "919f5d8754431a3fb47d28a38e0ac58da4596731",
+  "conclusion": "failure",
+  "decision": "reject; retain default OFF; no rerun or release",
+  "scope": "hosted native loopback only; actual Nexuz/mobile unverified; 3 CPU affinity, 2560MiB heap; no Nexuz access",
+  "sourceInput": "Stage703b kit and Stage705 actual native grounded route, RLE/header/close owner/full-inline ON both; only existing view acquisition order differs",
+  "exactOverlay": {
+    "productionCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+    "PCM": "d690bc6366a1cf8d2595955ab199be98915104db058a6c6fdf46ffcbefeaa6b6",
+    "manager": "70ffc6742ce184bc9be32b9d30c73201b12fa0d9b230852c1af6093a2d21d2a9",
+    "helper": "0563be4b2371d474f15a21defbc8a034e4b3d51fa7e1f540afe303beebc4cab7",
+    "witness": "ec10141c8fd8bcd74854b5e157c105c30bc981d5259df13294d6f71cc4750b16",
+    "otherEntriesIdentical": 44354,
+    "contractsEachArm": 432
+  },
+  "observations": [
+    "All 294 sampled moving native successful pending-offer same-key witnesses ring12 only. Witness logs are bounded, not population census. Initial ON real successful native enqueue at ring1 except 20261228 solo ring2; later view expansion ring10–12. Native traversal complete 621 current view cells, closure prefix81 ON vs0–1 OFF, but existing near retained: reorder does not advance near acquisition during travel. No near9 or stable sprint improvement.",
+    "One 999 solo OFF malformed interleaved RLE record causes strict original parser to zero all cache counts, not a runtime cache-disabled result. Independently exact full-line records 65, hits3501121 captures691, close entries0 bytes0. Do not repair/regrade CI; ambiguous line excluded.",
+    "Actual scheduled close ON 20261228 duo confirmed four exact callback raw/ACK targets, one shutdown fallback; no missing/durable error. Other arms no natural scheduled-close witness; no inference beyond actual records.",
+    "All jobs terminal failure. Native functional proof passes three pairs; one strict functional proof fails due malformed RLE interleaving. All 4 raw/ACK common sets exact; does not establish unseen chunks or production readiness."
+  ],
+  "cases": [
+    {
+      "label": "20261228-together",
+      "jobId": 164748048974,
+      "artifactId": 18426841149,
+      "artifactSha256": "bc061cd9b09cc15ae6abf0265557bca3d6b43813a935b0f46216acc344429f0b",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red"
+      ],
+      "functionalProof": true,
+      "rawAckCommon": 129,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "durableClean": true,
+      "naturalClose": {
+        "off": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        },
+        "on": {
+          "scheduledCloseTargets": [
+            "2,-6",
+            "3,-6",
+            "8,2",
+            "8,4"
+          ],
+          "confirmedCallbackRawAckTargets": [
+            "2,-6",
+            "3,-6",
+            "8,2",
+            "8,4"
+          ],
+          "shutdownFallbackTargets": [
+            "9,-3"
+          ],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": true,
+          "actualRawAckTargets": {
+            "2,-6": {
+              "raw": [
+                1538,
+                "6cd6a41895e5d95de19bd3fd87978372fa1e00298f99e56ad69334a2f32e16e0"
+              ],
+              "ack": "723e248cc8d3b42a936ded034ab1c9bba2295ee194ad3d29eec9254044cfa34d"
+            },
+            "3,-6": {
+              "raw": [
+                1117,
+                "9552b1f4ca9eb832b3fc5957de10fc4b10cb15e0d1149ed589106bfa16c524f9"
+              ],
+              "ack": "4c61677f689a887b5c4a12a71c4a48cc2dce9081991de9d748e1bdf5c5f5ed9b"
+            },
+            "8,2": {
+              "raw": [
+                539,
+                "2f92a65b23388f4948a0d5907aa2577ac7913c6b9309f52ce7a37a3ed2b80231"
+              ],
+              "ack": "3e9399a57c33f293f2b477d9df054eb52e1b0d5808e7a69cda491a973702e6d2"
+            },
+            "8,4": {
+              "raw": [
+                2281,
+                "4c46d865865e3b2759b54aa26b1cceb38a95b5b7daadca3f53fcac0d45f06573"
+              ],
+              "ack": "56d19ab23e91f81db43fbf9cae3b1a82b630dafd17d6f4945fa18a035acbbb95"
+            }
+          }
+        }
+      },
+      "witness": {
+        "off": {
+          "sampledMovingBatches": 28,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            1,
+            0
+          ],
+          "nativeMoveInPhaseCount": 43,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            2,
+            528
+          ],
+          "allSampledMovingEnqueues": 43,
+          "allSampledMovingEnqueueRings": {
+            "12": 43
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=2 ring=10 sameKey=true exactContext=true atMs=1798838370149",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=3 ring=10 sameKey=true exactContext=true atMs=1798838370153",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=false sorted=false moving=false rank=5 ring=11 sameKey=true exactContext=true atMs=1798838370341",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=false sorted=false moving=false rank=6 ring=11 sameKey=true exactContext=true atMs=1798838370341"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2234163200,
+            "cpuUsec": 340860961,
+            "throttledUsec": 14745,
+            "resourceSamples": {
+              "cgroupSampleCount": 414,
+              "cgroupSampledSeconds": 208.227,
+              "cpuUsec": 340860961,
+              "throttledUsec": 14745,
+              "averageCpuCores": 1.6369681213291263,
+              "peakResidentSampleBytes": 2211094528,
+              "tickSamples": 188,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 15.96,
+              "minLevelTPS": 2.404,
+              "peakHeapUsedBytes": 1455697520,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1399.11
+            },
+            "startupSeconds": 18.519,
+            "spawnSeconds": {
+              "R16FixtureA": 111.452,
+              "R16FixtureB": 111.452
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.03125,
+                "gap": 10.090860826,
+                "nearReady": 9,
+                "nearUsed": 9,
+                "radialBlocks": 96.11927956450776,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "rollingBelow1": 14,
+                "rollingZero": 7,
+                "minGlobalTPS": 16.59
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.6875,
+                "gap": 6.92193327,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 68.83978431110894,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 19,
+                "rollingZero": 1,
+                "minGlobalTPS": 15.96
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.21875,
+                "gap": 10.091200341,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 80.64864244362704,
+                "health": 20,
+                "groundedSamples": 28,
+                "sprintSamples": 0,
+                "rollingBelow1": 11,
+                "rollingZero": 7,
+                "minGlobalTPS": 16.59
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.84375,
+                "gap": 6.580845721,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 31.83507695922848,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 22,
+                "rollingZero": 0,
+                "minGlobalTPS": 15.96
+              }
+            ]
+          },
+          "coTravelPass": false,
+          "strictNearMotion": false
+        },
+        "on": {
+          "sampledMovingBatches": 28,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            81
+          ],
+          "nativeMoveInPhaseCount": 47,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            530,
+            554
+          ],
+          "allSampledMovingEnqueues": 47,
+          "allSampledMovingEnqueueRings": {
+            "12": 47
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=3 ring=1 sameKey=true exactContext=true atMs=1798838585345",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=6 ring=1 sameKey=true exactContext=true atMs=1798838585354",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=362 ring=10 sameKey=true exactContext=true atMs=1798838585468",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=366 ring=10 sameKey=true exactContext=true atMs=1798838585469",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=true sorted=true moving=false rank=3 ring=1 sameKey=true exactContext=true atMs=1798838585616",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=true sorted=true moving=false rank=6 ring=1 sameKey=true exactContext=true atMs=1798838585616",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=true sorted=true moving=false rank=530 ring=12 sameKey=true exactContext=true atMs=1798838585684",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=true sorted=true moving=false rank=534 ring=12 sameKey=true exactContext=true atMs=1798838585684"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2262212608,
+            "cpuUsec": 330880689,
+            "throttledUsec": 9945,
+            "resourceSamples": {
+              "cgroupSampleCount": 432,
+              "cgroupSampledSeconds": 217.441,
+              "cpuUsec": 330880689,
+              "throttledUsec": 9945,
+              "averageCpuCores": 1.5217033080237858,
+              "peakResidentSampleBytes": 2239143936,
+              "tickSamples": 197,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 15.52,
+              "minLevelTPS": 3.738,
+              "peakHeapUsedBytes": 1452501720,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1650.66
+            },
+            "startupSeconds": 17.518,
+            "spawnSeconds": {
+              "R16FixtureA": 121.463,
+              "R16FixtureB": 121.463
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.4375,
+                "gap": 6.046396812,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 91.61329545431711,
+                "health": 20,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "rollingBelow1": 7,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.7
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.59375,
+                "gap": 10.670721426,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 28.262269972526976,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "rollingBelow1": 20,
+                "rollingZero": 8,
+                "minGlobalTPS": 15.52
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.40625,
+                "gap": 6.295741329,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 94.20530057273848,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "rollingBelow1": 7,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.7
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.46875,
+                "gap": 16.464639123,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 21.08960322054448,
+                "health": 20,
+                "groundedSamples": 29,
+                "sprintSamples": 32,
+                "rollingBelow1": 20,
+                "rollingZero": 14,
+                "minGlobalTPS": 15.52
+              }
+            ]
+          },
+          "coTravelPass": false,
+          "strictNearMotion": false
+        }
+      },
+      "evidencePath": "recovery-r16/evidence/stage707-existing-view-order-20261228-together.json"
+    },
+    {
+      "label": "999-together",
+      "jobId": 164748049314,
+      "artifactId": 18425393931,
+      "artifactSha256": "ee299e1d404778f45b71663da7feb9b3950ad45f625cc263ebac3dbf5eaf0c77",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red"
+      ],
+      "functionalProof": true,
+      "rawAckCommon": 83,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "durableClean": true,
+      "naturalClose": {
+        "off": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        },
+        "on": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        }
+      },
+      "witness": {
+        "off": {
+          "sampledMovingBatches": 27,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            1,
+            0
+          ],
+          "nativeMoveInPhaseCount": 32,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            2,
+            358
+          ],
+          "allSampledMovingEnqueues": 32,
+          "allSampledMovingEnqueueRings": {
+            "12": 32
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=2 ring=10 sameKey=true exactContext=true atMs=1798838608659",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=3 ring=10 sameKey=true exactContext=true atMs=1798838608661",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=false sorted=false moving=false rank=5 ring=11 sameKey=true exactContext=true atMs=1798838609002",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=false sorted=false moving=false rank=6 ring=11 sameKey=true exactContext=true atMs=1798838609002",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=false sorted=false moving=false rank=145 ring=12 sameKey=true exactContext=true atMs=1798838609013",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=false sorted=false moving=false rank=150 ring=12 sameKey=true exactContext=true atMs=1798838609019"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2043719680,
+            "cpuUsec": 428304648,
+            "throttledUsec": 28881,
+            "resourceSamples": {
+              "cgroupSampleCount": 450,
+              "cgroupSampledSeconds": 224.828,
+              "cpuUsec": 428304648,
+              "throttledUsec": 28881,
+              "averageCpuCores": 1.9050325048481507,
+              "peakResidentSampleBytes": 2043457536,
+              "tickSamples": 199,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.29,
+              "minLevelTPS": 0.908,
+              "peakHeapUsedBytes": 1439229296,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1726.09
+            },
+            "startupSeconds": 23.03,
+            "spawnSeconds": {
+              "R16FixtureA": 123.806,
+              "R16FixtureB": 123.806
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 0.9375,
+                "gap": 4.81808999,
+                "nearReady": 5,
+                "nearUsed": 5,
+                "radialBlocks": 79.75591996209435,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "rollingBelow1": 10,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.98
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.65625,
+                "gap": 18.28340274,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 44.714972537171484,
+                "health": 12.236,
+                "groundedSamples": 28,
+                "sprintSamples": 31,
+                "rollingBelow1": 18,
+                "rollingZero": 12,
+                "minGlobalTPS": 16.29
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "rate": 0.9375,
+                "gap": 4.813911464,
+                "nearReady": 5,
+                "nearUsed": 5,
+                "radialBlocks": 81.7302309797299,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "rollingBelow1": 10,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.98
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.65625,
+                "gap": 18.284586657,
+                "nearReady": 3,
+                "nearUsed": 3,
+                "radialBlocks": 39.26014080463798,
+                "health": 20,
+                "groundedSamples": 27,
+                "sprintSamples": 31,
+                "rollingBelow1": 18,
+                "rollingZero": 12,
+                "minGlobalTPS": 16.29
+              }
+            ]
+          },
+          "coTravelPass": true,
+          "strictNearMotion": false
+        },
+        "on": {
+          "sampledMovingBatches": 28,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            81
+          ],
+          "nativeMoveInPhaseCount": 34,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            530,
+            554
+          ],
+          "allSampledMovingEnqueues": 34,
+          "allSampledMovingEnqueueRings": {
+            "12": 34
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=2 ring=1 sameKey=true exactContext=true atMs=1798838377251",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=6 ring=1 sameKey=true exactContext=true atMs=1798838377255",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=363 ring=10 sameKey=true exactContext=true atMs=1798838377412",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=368 ring=10 sameKey=true exactContext=true atMs=1798838377413",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=true sorted=true moving=false rank=442 ring=11 sameKey=true exactContext=true atMs=1798838377425",
+            "P121_STAGE707_ENQUEUE batch=3 enabled=true sorted=true moving=false rank=444 ring=11 sameKey=true exactContext=true atMs=1798838377425",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=true sorted=true moving=false rank=531 ring=12 sameKey=true exactContext=true atMs=1798838377762",
+            "P121_STAGE707_ENQUEUE batch=4 enabled=true sorted=true moving=false rank=536 ring=12 sameKey=true exactContext=true atMs=1798838377762"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2165252096,
+            "cpuUsec": 434674839,
+            "throttledUsec": 23655,
+            "resourceSamples": {
+              "cgroupSampleCount": 447,
+              "cgroupSampledSeconds": 223.477,
+              "cpuUsec": 434674839,
+              "throttledUsec": 23655,
+              "averageCpuCores": 1.945054027931286,
+              "peakResidentSampleBytes": 2165067776,
+              "tickSamples": 198,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.45,
+              "minLevelTPS": 1.414,
+              "peakHeapUsedBytes": 1545294424,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1985.83
+            },
+            "startupSeconds": 23.026,
+            "spawnSeconds": {
+              "R16FixtureA": 122.298,
+              "R16FixtureB": 122.298
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.0625,
+                "gap": 8.040682552,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 100.23594117880073,
+                "health": 20,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "rollingBelow1": 15,
+                "rollingZero": 2,
+                "minGlobalTPS": 16.45
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.375,
+                "gap": 14.652417722,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 78.94797274154669,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 21,
+                "rollingZero": 9,
+                "minGlobalTPS": 17.77
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.0625,
+                "gap": 8.040459975,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 90.15803156679941,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "rollingBelow1": 15,
+                "rollingZero": 2,
+                "minGlobalTPS": 16.45
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 0.375,
+                "gap": 14.670772953,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 22.317966237988628,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 21,
+                "rollingZero": 9,
+                "minGlobalTPS": 17.77
+              }
+            ]
+          },
+          "coTravelPass": false,
+          "strictNearMotion": false
+        }
+      },
+      "evidencePath": "recovery-r16/evidence/stage707-existing-view-order-999-together.json"
+    },
+    {
+      "label": "999-solo",
+      "jobId": 164748049360,
+      "artifactId": 18426711345,
+      "artifactSha256": "fbf5a92e600d45d5eaef95327b0db35ca3c447c89cabba7c4433a3749c9dd3e1",
+      "originalIssues": [
+        "off: native cache/header/close owner flag/shadow/other candidate scope failed",
+        "off: actual positive detached cache reuse absent",
+        "off: exact close clear witness absent"
+      ],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "functionalProof": false,
+      "rawAckCommon": 126,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "durableClean": true,
+      "naturalClose": {
+        "off": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        },
+        "on": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        }
+      },
+      "witness": {
+        "off": {
+          "sampledMovingBatches": 18,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            1,
+            0
+          ],
+          "nativeMoveInPhaseCount": 36,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            2,
+            139
+          ],
+          "allSampledMovingEnqueues": 36,
+          "allSampledMovingEnqueueRings": {
+            "12": 36
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=2 ring=9 sameKey=true exactContext=true atMs=1798838347489",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=3 ring=9 sameKey=true exactContext=true atMs=1798838347504",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=2 ring=11 sameKey=true exactContext=true atMs=1798838347953",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=4 ring=12 sameKey=true exactContext=true atMs=1798838347959"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2470273024,
+            "cpuUsec": 308456322,
+            "throttledUsec": 11131,
+            "resourceSamples": {
+              "cgroupSampleCount": 366,
+              "cgroupSampledSeconds": 182.495,
+              "cpuUsec": 308456322,
+              "throttledUsec": 11131,
+              "averageCpuCores": 1.690217934737938,
+              "peakResidentSampleBytes": 2443010048,
+              "tickSamples": 95,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 17.34,
+              "minLevelTPS": 8.182,
+              "peakHeapUsedBytes": 1695528448,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1319.1
+            },
+            "startupSeconds": 15.52,
+            "spawnSeconds": {
+              "R16FixtureA": 89.14
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.25,
+                "gap": 5.260573378,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 90.51880654317091,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "rollingBelow1": 6,
+                "rollingZero": 0,
+                "minGlobalTPS": 17.59
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 1.0625,
+                "gap": 9.585011497,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 92.5643586538577,
+                "health": 20,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "rollingBelow1": 12,
+                "rollingZero": 4,
+                "minGlobalTPS": null
+              }
+            ]
+          },
+          "coTravelPass": true,
+          "strictNearMotion": false
+        },
+        "on": {
+          "sampledMovingBatches": 15,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            81
+          ],
+          "nativeMoveInPhaseCount": 28,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            530,
+            550
+          ],
+          "allSampledMovingEnqueues": 28,
+          "allSampledMovingEnqueueRings": {
+            "12": 28
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=2 ring=1 sameKey=true exactContext=true atMs=1798838535405",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=3 ring=1 sameKey=true exactContext=true atMs=1798838535411",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=442 ring=11 sameKey=true exactContext=true atMs=1798838535488",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=443 ring=11 sameKey=true exactContext=true atMs=1798838535488"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2497236992,
+            "cpuUsec": 314725734,
+            "throttledUsec": 6637,
+            "resourceSamples": {
+              "cgroupSampleCount": 368,
+              "cgroupSampledSeconds": 184.815,
+              "cpuUsec": 314725734,
+              "throttledUsec": 6637,
+              "averageCpuCores": 1.7029231068906745,
+              "peakResidentSampleBytes": 2494353408,
+              "tickSamples": 167,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.25,
+              "minLevelTPS": 2.857,
+              "peakHeapUsedBytes": 1484692960,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1349.05
+            },
+            "startupSeconds": 14.517,
+            "spawnSeconds": {
+              "R16FixtureA": 91.153
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.09375,
+                "gap": 13.225877663,
+                "nearReady": 6,
+                "nearUsed": 6,
+                "radialBlocks": 83.48448133635377,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "rollingBelow1": 11,
+                "rollingZero": 7,
+                "minGlobalTPS": 16.68
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 1.75,
+                "gap": 5.36985084,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 64.47223887069535,
+                "health": 20,
+                "groundedSamples": 28,
+                "sprintSamples": 32,
+                "rollingBelow1": 0,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.45
+              }
+            ]
+          },
+          "coTravelPass": true,
+          "strictNearMotion": false
+        }
+      },
+      "evidencePath": "recovery-r16/evidence/stage707-existing-view-order-999-solo.json"
+    },
+    {
+      "label": "20261228-solo",
+      "jobId": 164748049432,
+      "artifactId": 18425708066,
+      "artifactSha256": "aee4a16a5e5a1da6614b97c2e40fbd51df979c71879a7dc34d228dbeb72bc49a",
+      "originalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "functionalProof": true,
+      "rawAckCommon": 120,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "durableClean": true,
+      "naturalClose": {
+        "off": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        },
+        "on": {
+          "scheduledCloseTargets": [],
+          "confirmedCallbackRawAckTargets": [],
+          "shutdownFallbackTargets": [],
+          "duplicateMissingTargets": [],
+          "durableError": false,
+          "naturalSpecificWitnessObserved": false,
+          "actualRawAckTargets": {}
+        }
+      },
+      "witness": {
+        "off": {
+          "sampledMovingBatches": 20,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            1,
+            0
+          ],
+          "nativeMoveInPhaseCount": 40,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            2,
+            203
+          ],
+          "allSampledMovingEnqueues": 40,
+          "allSampledMovingEnqueueRings": {
+            "12": 40
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=2 ring=10 sameKey=true exactContext=true atMs=1798838538444",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=false sorted=false moving=false rank=3 ring=10 sameKey=true exactContext=true atMs=1798838538450",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=5 ring=11 sameKey=true exactContext=true atMs=1798838538581",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=false sorted=false moving=false rank=6 ring=11 sameKey=true exactContext=true atMs=1798838538582"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2429181952,
+            "cpuUsec": 309718715,
+            "throttledUsec": 16311,
+            "resourceSamples": {
+              "cgroupSampleCount": 351,
+              "cgroupSampledSeconds": 175.135,
+              "cpuUsec": 309718715,
+              "throttledUsec": 16311,
+              "averageCpuCores": 1.7684569903217517,
+              "peakResidentSampleBytes": 2235457536,
+              "tickSamples": 159,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.68,
+              "minLevelTPS": 2.708,
+              "peakHeapUsedBytes": 1423987280,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1337.04
+            },
+            "startupSeconds": 15.016,
+            "spawnSeconds": {
+              "R16FixtureA": 82.127
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.21875,
+                "gap": 8.287107013,
+                "nearReady": 5,
+                "nearUsed": 5,
+                "radialBlocks": 99.24303889442322,
+                "health": 20,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "rollingBelow1": 10,
+                "rollingZero": 2,
+                "minGlobalTPS": 17.33
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 1.03125,
+                "gap": 6.975338849,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 92.7609062590486,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 11,
+                "rollingZero": 2,
+                "minGlobalTPS": 17.4
+              }
+            ]
+          },
+          "coTravelPass": true,
+          "strictNearMotion": false
+        },
+        "on": {
+          "sampledMovingBatches": 17,
+          "allVisitedExact": true,
+          "closurePrefixes": [
+            81
+          ],
+          "nativeMoveInPhaseCount": 34,
+          "nativeMoveInPhaseRings": [
+            12
+          ],
+          "nativeMoveInPhaseRankRange": [
+            530,
+            531
+          ],
+          "allSampledMovingEnqueues": 34,
+          "allSampledMovingEnqueueRings": {
+            "12": 34
+          },
+          "initialEnqueueRows": [
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=10 ring=2 sameKey=true exactContext=true atMs=1798838359431",
+            "P121_STAGE707_ENQUEUE batch=1 enabled=true sorted=true moving=false rank=11 ring=2 sameKey=true exactContext=true atMs=1798838359436",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=442 ring=11 sameKey=true exactContext=true atMs=1798838359614",
+            "P121_STAGE707_ENQUEUE batch=2 enabled=true sorted=true moving=false rank=443 ring=11 sameKey=true exactContext=true atMs=1798838359614"
+          ],
+          "hardware": {
+            "cgroupPeakBytes": 2342690816,
+            "cpuUsec": 274795368,
+            "throttledUsec": 14602,
+            "resourceSamples": {
+              "cgroupSampleCount": 350,
+              "cgroupSampledSeconds": 174.582,
+              "cpuUsec": 274795368,
+              "throttledUsec": 14602,
+              "averageCpuCores": 1.5740189022923325,
+              "peakResidentSampleBytes": 2342428672,
+              "tickSamples": 157,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.57,
+              "minLevelTPS": 3.972,
+              "peakHeapUsedBytes": 1650284832,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1309.39
+            },
+            "startupSeconds": 16.519,
+            "spawnSeconds": {
+              "R16FixtureA": 80.122
+            }
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "rate": 1.25,
+                "gap": 4.112371549,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 98.89893831583835,
+                "health": 20,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "rollingBelow1": 9,
+                "rollingZero": 0,
+                "minGlobalTPS": 16.91
+              },
+              {
+                "mode": "survival-sprint",
+                "rate": 1.09375,
+                "gap": 6.411357033,
+                "nearReady": 4,
+                "nearUsed": 4,
+                "radialBlocks": 98.48785184478338,
+                "health": 20,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "rollingBelow1": 10,
+                "rollingZero": 1,
+                "minGlobalTPS": 16.87
+              }
+            ]
+          },
+          "coTravelPass": true,
+          "strictNearMotion": false
+        }
+      },
+      "evidencePath": "recovery-r16/evidence/stage707-existing-view-order-20261228-solo.json"
+    }
+  ]
+}
