@@ -1,0 +1,1085 @@
+{
+  "stage": 723,
+  "run": 53210802498,
+  "status": "FUNCTIONAL_AND_COLD_EXACT_POSITIVE_OPERATION_WITNESS_MIXED_MOVEMENT_REJECT_SELECTION",
+  "scope": "independent downloaded native cloud fixture artifact audit; no Nexuz, phone, release, actual full client cold restart or allocation/lock wall-clock proof",
+  "productionAcceptance": false,
+  "speedAcceptance": false,
+  "selectionRejected": true,
+  "jobs": [
+    {
+      "seed": 999,
+      "job": 164778959990,
+      "artifact": 18430715428,
+      "artifactBytes": 262072,
+      "artifactSHA256": "08b0587a73b9fb4e196039b73b984df78505feffc3d5432960743b5f07a85c6e",
+      "candidateJarSHA256": "fc49defb1bf878cec7461c6cd0e98f90d43463d793c2307425da69a2ed23e03c",
+      "originalJournalClassSHA256": "7556b5afdff483f70377e986d035c34cf8fd9078533f9ad56b395120dd912731",
+      "changedJournalClassSHA256": "6798ea869eb2bad683a7227beef18e53878fc30b9873d3dca48979e09df7d1f0",
+      "otherMethodsByteExact": 128,
+      "controls": {
+        "frozen": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "original": 2
+          }
+        },
+        "off": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "original": 16
+          }
+        },
+        "on": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "reused": 16,
+            "fallback": 2
+          }
+        },
+        "shadow": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "shadow": 16,
+            "reused": 16,
+            "fallback": 2
+          }
+        }
+      },
+      "rawAckCommon": 206,
+      "rawCommon": 206,
+      "ackCommon": 206,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "functionalPass": true,
+      "motionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "routeStartComparable": true,
+      "arms": {
+        "off": {
+          "rawCount": 257,
+          "rawRowsIndependentlyMatchedInUploadedServerLog": 257,
+          "ackCount": 257,
+          "walFrames": 176096,
+          "policySHA256": "cd5967185dc429873fdb8766616ec99e3ece282f4295485a83da6db602f1b282",
+          "witnessKind": "original",
+          "witnessLowerBound": 131072,
+          "cold": {
+            "targets": [
+              "-5,-4",
+              "-5,-3",
+              "-5,-2",
+              "-5,-1",
+              "-5,0",
+              "-5,1",
+              "-5,2",
+              "-5,3",
+              "-5,4",
+              "-5,5",
+              "-5,6",
+              "-4,-5"
+            ],
+            "walBefore": "fcc501b7aa55e3019de9f4531e6c3e5263f928ea79e3d21007dffe04a3b782e0",
+            "walAfter": "fcc501b7aa55e3019de9f4531e6c3e5263f928ea79e3d21007dffe04a3b782e0",
+            "receiptAfter": "cd5967185dc429873fdb8766616ec99e3ece282f4295485a83da6db602f1b282",
+            "ackProjectionExact": true,
+            "nativeJournalColdOnly": true
+          },
+          "coldFixedAckDigests": {
+            "-5,-4": "0346197ff7c183bca291d686087ca906fe872a494656fc6ed7d166025fe994ea",
+            "-5,-3": "a8849ae8dfd6f757f08e8ecc10e159954721361830506bcc4f2a1492654fedd0",
+            "-5,-2": "af3bd2ce49cfed34e10631e8eea47fcff650da5f3a338989555473b2ee29aaa3",
+            "-5,-1": "e1c1794fd8ce54fa5f5dc59fa59b2381b9c19bd0f6d0c996cda741d1f7f2555d",
+            "-5,0": "16d512a3d1019ab288d9b773fe9e29bb96ec0caec0375efef9b62d4d900c0db5",
+            "-5,1": "5de459a0fb32f3ffbcee526d497a64a469ac1947495b145e3f4c6825d9685199",
+            "-5,2": "f707cd8e053fda964f72041549e19142248fd3cc5614dd5d8624fca78375f3ef",
+            "-5,3": "baba92495bab50696799bcfb2a681c518c0273c293c4eaed9c171d4f39e72ed0",
+            "-5,4": "c9ace015af2d27c866b580c593cc51c12da521bbc8dfd09b21956993c1e3e367",
+            "-5,5": "2642f47a4130ba2be3dd42b0506bb115f31c0f47799281d65b5b1937059acf5f",
+            "-5,6": "76d2fcf9a0d1f8eb7d4869f0a1ee51d0c1154914d9a2c7895c40669545e40710",
+            "-4,-5": "53ec6b2fd25bfafe91814a6341bc99895bbf8800e8415addb001ed2474995eba"
+          },
+          "startupSeconds": 17.017,
+          "spawnSeconds": {
+            "R16FixtureA": 73.636,
+            "R16FixtureB": 73.636
+          },
+          "resourceSamples": {
+            "cgroupPeakBytes": 2474856448,
+            "cpuUsec": 378549223,
+            "throttledUsec": 14004,
+            "resourceSamples": {
+              "cgroupSampleCount": 338,
+              "cgroupSampledSeconds": 168.413,
+              "cpuUsec": 378549223,
+              "throttledUsec": 14004,
+              "averageCpuCores": 2.2477434817977233,
+              "peakResidentSampleBytes": 2474856448,
+              "tickSamples": 150,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.78,
+              "minLevelTPS": 4.529,
+              "peakHeapUsedBytes": 1459765000,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1294.07
+            },
+            "startupSeconds": 17.017,
+            "spawnSeconds": {
+              "R16FixtureA": 73.636,
+              "R16FixtureB": 73.636
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 87,
+                "receivedPerSecond": 2.71875,
+                "rollingBelow1": 11,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.591181543,
+                "radialBlocks": 91.7877987534291,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.38,
+                "minLevelTPS": 5,
+                "averageCpuCores": 2.118045941167015,
+                "peakHeapUsedBytes": 1459765000
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 61,
+                "receivedPerSecond": 1.90625,
+                "rollingBelow1": 2,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 3.905116288,
+                "radialBlocks": 128.20691463801788,
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 8,
+                "nearUsedMin": 8,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.83,
+                "minLevelTPS": 7,
+                "averageCpuCores": 2.0355289115108595,
+                "peakHeapUsedBytes": 1457155080
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 94,
+                "receivedPerSecond": 2.9375,
+                "rollingBelow1": 10,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.593364194,
+                "radialBlocks": 96.25434340329791,
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.38,
+                "minLevelTPS": 5,
+                "averageCpuCores": 2.118045941167015,
+                "peakHeapUsedBytes": 1459765000
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 67,
+                "receivedPerSecond": 2.09375,
+                "rollingBelow1": 2,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 3.903858938,
+                "radialBlocks": 128.9664097119866,
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.83,
+                "minLevelTPS": 7,
+                "averageCpuCores": 2.0355289115108595,
+                "peakHeapUsedBytes": 1457155080
+              }
+            }
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.975,
+              "maxHorizontalSeparation": 8.246211251235321,
+              "netDirectionCosine": 0.9984402960220375,
+              "matchedRadialBlocks": [
+                90.16366594144229,
+                93.29523031752481
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31.03,
+              "maxHorizontalSeparation": 22.096627819647054,
+              "netDirectionCosine": 0.9999094908598323,
+              "matchedRadialBlocks": [
+                127.1631264203582,
+                127.08893944793151
+              ]
+            }
+          },
+          "strictNearMotion": false,
+          "coTravelPass": true
+        },
+        "on": {
+          "rawCount": 229,
+          "rawRowsIndependentlyMatchedInUploadedServerLog": 229,
+          "ackCount": 229,
+          "walFrames": 178819,
+          "policySHA256": "cd5967185dc429873fdb8766616ec99e3ece282f4295485a83da6db602f1b282",
+          "witnessKind": "reused",
+          "witnessLowerBound": 131072,
+          "cold": {
+            "targets": [
+              "-5,-4",
+              "-5,-3",
+              "-5,-2",
+              "-5,-1",
+              "-5,0",
+              "-5,1",
+              "-5,2",
+              "-5,3",
+              "-5,4",
+              "-5,5",
+              "-5,6",
+              "-4,-5"
+            ],
+            "walBefore": "7b8204b6776b059665ee9e76d1a1ff0cc469f9f6fd71a8bf2284f623af1191d2",
+            "walAfter": "7b8204b6776b059665ee9e76d1a1ff0cc469f9f6fd71a8bf2284f623af1191d2",
+            "receiptAfter": "cd5967185dc429873fdb8766616ec99e3ece282f4295485a83da6db602f1b282",
+            "ackProjectionExact": true,
+            "nativeJournalColdOnly": true
+          },
+          "coldFixedAckDigests": {
+            "-5,-4": "0346197ff7c183bca291d686087ca906fe872a494656fc6ed7d166025fe994ea",
+            "-5,-3": "a8849ae8dfd6f757f08e8ecc10e159954721361830506bcc4f2a1492654fedd0",
+            "-5,-2": "af3bd2ce49cfed34e10631e8eea47fcff650da5f3a338989555473b2ee29aaa3",
+            "-5,-1": "e1c1794fd8ce54fa5f5dc59fa59b2381b9c19bd0f6d0c996cda741d1f7f2555d",
+            "-5,0": "16d512a3d1019ab288d9b773fe9e29bb96ec0caec0375efef9b62d4d900c0db5",
+            "-5,1": "5de459a0fb32f3ffbcee526d497a64a469ac1947495b145e3f4c6825d9685199",
+            "-5,2": "f707cd8e053fda964f72041549e19142248fd3cc5614dd5d8624fca78375f3ef",
+            "-5,3": "baba92495bab50696799bcfb2a681c518c0273c293c4eaed9c171d4f39e72ed0",
+            "-5,4": "c9ace015af2d27c866b580c593cc51c12da521bbc8dfd09b21956993c1e3e367",
+            "-5,5": "2642f47a4130ba2be3dd42b0506bb115f31c0f47799281d65b5b1937059acf5f",
+            "-5,6": "76d2fcf9a0d1f8eb7d4869f0a1ee51d0c1154914d9a2c7895c40669545e40710",
+            "-4,-5": "53ec6b2fd25bfafe91814a6341bc99895bbf8800e8415addb001ed2474995eba"
+          },
+          "startupSeconds": 17.017,
+          "spawnSeconds": {
+            "R16FixtureA": 60.606,
+            "R16FixtureB": 60.606
+          },
+          "resourceSamples": {
+            "cgroupPeakBytes": 2241077248,
+            "cpuUsec": 335891610,
+            "throttledUsec": 10719,
+            "resourceSamples": {
+              "cgroupSampleCount": 312,
+              "cgroupSampledSeconds": 155.864,
+              "cpuUsec": 335891610,
+              "throttledUsec": 10719,
+              "averageCpuCores": 2.155030090335164,
+              "peakResidentSampleBytes": 2240028672,
+              "tickSamples": 137,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.84,
+              "minLevelTPS": 5.714,
+              "peakHeapUsedBytes": 1508285992,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1269.3
+            },
+            "startupSeconds": 17.017,
+            "spawnSeconds": {
+              "R16FixtureA": 60.606,
+              "R16FixtureB": 60.606
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 76,
+                "receivedPerSecond": 2.375,
+                "rollingBelow1": 6,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 8.728204955,
+                "radialBlocks": 94.52603146223795,
+                "samples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 16.84,
+                "minLevelTPS": 5.714,
+                "averageCpuCores": 2.043250546764441,
+                "peakHeapUsedBytes": 1508285992
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 66,
+                "receivedPerSecond": 2.0625,
+                "rollingBelow1": 4,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.974860013,
+                "radialBlocks": 121.58632581010086,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.38,
+                "minLevelTPS": 10.018,
+                "averageCpuCores": 2.0360332669259718,
+                "peakHeapUsedBytes": 1445919568
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 76,
+                "receivedPerSecond": 2.375,
+                "rollingBelow1": 6,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 8.726939174,
+                "radialBlocks": 94.52603146223795,
+                "samples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 16.84,
+                "minLevelTPS": 5.714,
+                "averageCpuCores": 2.043250546764441,
+                "peakHeapUsedBytes": 1508285992
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 66,
+                "receivedPerSecond": 2.0625,
+                "rollingBelow1": 4,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.97489094,
+                "radialBlocks": 121.58632581010086,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.38,
+                "minLevelTPS": 10.018,
+                "averageCpuCores": 2.0360332669259718,
+                "peakHeapUsedBytes": 1445919568
+              }
+            }
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 0,
+              "netDirectionCosine": 1.0000000000000002,
+              "matchedRadialBlocks": [
+                92.43916918709297,
+                92.43916918709297
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.994,
+              "maxHorizontalSeparation": 0,
+              "netDirectionCosine": 1.0000000000000002,
+              "matchedRadialBlocks": [
+                117.2983239479576,
+                117.2983239479576
+              ]
+            }
+          },
+          "strictNearMotion": false,
+          "coTravelPass": true
+        }
+      },
+      "reportedComparisons": {
+        "R16FixtureA": {
+          "survival-walk": {
+            "startSeparationBlocks": 8.06225774829855,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": -0.34375,
+            "maxGapSecondsDelta": 1.1370234120000005,
+            "rollingBelow1Off": 11,
+            "rollingBelow1On": 6,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 9,
+            "nearReadyOn": 6,
+            "nearUsedOff": 9,
+            "nearUsedOn": 6,
+            "relativeRadialProgress": 1.0298322080494011,
+            "averageCpuCoresDelta": -0.0747953944025741,
+            "peakHeapUsedDeltaBytes": 48520992
+          },
+          "survival-sprint": {
+            "startSeparationBlocks": 6.86575735079532,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": 0.15625,
+            "maxGapSecondsDelta": 4.069743725,
+            "rollingBelow1Off": 2,
+            "rollingBelow1On": 4,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 8,
+            "nearReadyOn": 9,
+            "nearUsedOff": 8,
+            "nearUsedOn": 9,
+            "relativeRadialProgress": 0.9483601267013583,
+            "averageCpuCoresDelta": 0.0005043554151122898,
+            "peakHeapUsedDeltaBytes": -11235512
+          }
+        },
+        "R16FixtureB": {
+          "survival-walk": {
+            "startSeparationBlocks": 9.219544457292887,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": -0.5625,
+            "maxGapSecondsDelta": 1.1335749799999997,
+            "rollingBelow1Off": 10,
+            "rollingBelow1On": 6,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 9,
+            "nearReadyOn": 6,
+            "nearUsedOff": 9,
+            "nearUsedOn": 6,
+            "relativeRadialProgress": 0.982044322573388,
+            "averageCpuCoresDelta": -0.0747953944025741,
+            "peakHeapUsedDeltaBytes": 48520992
+          },
+          "survival-sprint": {
+            "startSeparationBlocks": 10.63014581273465,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": -0.03125,
+            "maxGapSecondsDelta": 4.071032002,
+            "rollingBelow1Off": 2,
+            "rollingBelow1On": 4,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 9,
+            "nearReadyOn": 9,
+            "nearUsedOff": 9,
+            "nearUsedOn": 9,
+            "relativeRadialProgress": 0.9427751465023545,
+            "averageCpuCoresDelta": 0.0005043554151122898,
+            "peakHeapUsedDeltaBytes": -11235512
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164778959572,
+      "artifact": 18430187377,
+      "artifactBytes": 201074,
+      "artifactSHA256": "5eb36eb357e7b56e6ab597be8d1ea7ba3364498efbdc9046a1df567aa23d9085",
+      "candidateJarSHA256": "c7a52a9faba4002c5e46cb6ead560a89a38c1242d21bd1797da986cf910cb748",
+      "originalJournalClassSHA256": "7556b5afdff483f70377e986d035c34cf8fd9078533f9ad56b395120dd912731",
+      "changedJournalClassSHA256": "6798ea869eb2bad683a7227beef18e53878fc30b9873d3dca48979e09df7d1f0",
+      "otherMethodsByteExact": 128,
+      "controls": {
+        "frozen": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "original": 2
+          }
+        },
+        "off": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "original": 16
+          }
+        },
+        "on": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "reused": 16,
+            "fallback": 2
+          }
+        },
+        "shadow": {
+          "walSHA256": "ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+          "witness": {
+            "shadow": 16,
+            "reused": 16,
+            "fallback": 2
+          }
+        }
+      },
+      "rawAckCommon": 105,
+      "rawCommon": 105,
+      "ackCommon": 105,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "functionalPass": true,
+      "motionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "routeStartComparable": true,
+      "arms": {
+        "off": {
+          "rawCount": 112,
+          "rawRowsIndependentlyMatchedInUploadedServerLog": 112,
+          "ackCount": 112,
+          "walFrames": 107937,
+          "policySHA256": "237329baaa26da2eec0693e29373fc800f75987be2824b9194f32c9c97663fa8",
+          "witnessKind": "original",
+          "witnessLowerBound": 65536,
+          "cold": {
+            "targets": [
+              "-7,-1",
+              "-7,0",
+              "-6,-1",
+              "-6,0",
+              "-5,-3",
+              "-5,-2",
+              "-5,-1",
+              "-5,0",
+              "-5,1",
+              "-4,-3",
+              "-4,-2",
+              "-4,-1"
+            ],
+            "walBefore": "d85d5a1c5169acbecf51b7d67a245d0794894a87c637db52b7a1e0948aea5943",
+            "walAfter": "d85d5a1c5169acbecf51b7d67a245d0794894a87c637db52b7a1e0948aea5943",
+            "receiptAfter": "237329baaa26da2eec0693e29373fc800f75987be2824b9194f32c9c97663fa8",
+            "ackProjectionExact": true,
+            "nativeJournalColdOnly": true
+          },
+          "coldFixedAckDigests": {
+            "-7,-1": "81f540ae2e78448e02be406697325e03c1b91aa077c107f6561abed13190d5f9",
+            "-7,0": "4a0c86d5578f9fd3fae6dae5cf51f361e561def3fd86fd7f1663fe4aad82c8fc",
+            "-6,-1": "33fcf582fb9bb104416e39ecc99e15102a931e38ef783814b2baca6f64c898bd",
+            "-6,0": "595fef90a6c0dde9e6837cbbbb140b1df46a26c8486e5ce92797349e2eef5564",
+            "-5,-3": "fcca199982718d84a3d0b6c2c806a5d0a43b8bd42f86b33f9c6b398a1b427e59",
+            "-5,-2": "59fad99eff4f00c026900b4f69a3090b308f1a21e46ba0fbcec8a858d0a512b5",
+            "-5,-1": "756f885f59d711c95a5d62162568324bcaa4cf812ed8f19a196ea3c804398e07",
+            "-5,0": "6b9f6ed0b3a1dcd0107514b046ff5c6403f9e89ed3d8a2d7f8bfa81b8bc1bf6e",
+            "-5,1": "cd7f0c61dd12b38d990f391ca8decfca46d3a93c9af4ee3a9bf1bf1ee93d1ebd",
+            "-4,-3": "7c530a235861544afb7f085d60db2f83d7da5ff104aa038b62e05da6c7121ed2",
+            "-4,-2": "ad46b5fc4ece03d972139ea029b526629dc2b8f987604837bc4c4fbf6843072a",
+            "-4,-1": "37995d48320d0dfdf4642702266fe8d55fb7cb7c5fef8fdeb6fa36f051669ad3"
+          },
+          "startupSeconds": 26.031,
+          "spawnSeconds": {
+            "R16FixtureA": 117.787,
+            "R16FixtureB": 117.787
+          },
+          "resourceSamples": {
+            "cgroupPeakBytes": 2142842880,
+            "cpuUsec": 451248891,
+            "throttledUsec": 82179,
+            "resourceSamples": {
+              "cgroupSampleCount": 444,
+              "cgroupSampledSeconds": 226.278,
+              "cpuUsec": 451248891,
+              "throttledUsec": 82179,
+              "averageCpuCores": 1.9942234375414314,
+              "peakResidentSampleBytes": 2141532160,
+              "tickSamples": 195,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 15.84,
+              "minLevelTPS": 2.938,
+              "peakHeapUsedBytes": 1495193536,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1568.44
+            },
+            "startupSeconds": 26.031,
+            "spawnSeconds": {
+              "R16FixtureA": 117.787,
+              "R16FixtureB": 117.787
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 8,
+                "receivedPerSecond": 0.25,
+                "rollingBelow1": 26,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 18.734279604,
+                "radialBlocks": 89.10667763978185,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.97,
+                "minLevelTPS": 2.938,
+                "averageCpuCores": 1.7402839149154938,
+                "peakHeapUsedBytes": 1495193536
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 21,
+                "receivedPerSecond": 0.65625,
+                "rollingBelow1": 19,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 9.580084722,
+                "radialBlocks": 24.340257352789017,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.28,
+                "minLevelTPS": 3.922,
+                "averageCpuCores": 1.8313015862984263,
+                "peakHeapUsedBytes": 1492463384
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 9,
+                "receivedPerSecond": 0.28125,
+                "rollingBelow1": 26,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 18.733449154,
+                "radialBlocks": 76.39779221940907,
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.97,
+                "minLevelTPS": 2.938,
+                "averageCpuCores": 1.7402839149154938,
+                "peakHeapUsedBytes": 1495193536
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 22,
+                "receivedPerSecond": 0.6875,
+                "rollingBelow1": 19,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 9.579303684,
+                "radialBlocks": 65.05600836971172,
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.28,
+                "minLevelTPS": 3.922,
+                "averageCpuCores": 1.8313015862984263,
+                "peakHeapUsedBytes": 1492463384
+              }
+            }
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.997,
+              "maxHorizontalSeparation": 21.08044781308025,
+              "netDirectionCosine": 0.9847526171690271,
+              "matchedRadialBlocks": [
+                86.26846357736993,
+                73.62739566900353
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 33.39479308215579,
+              "netDirectionCosine": 0.6636444738110909,
+              "matchedRadialBlocks": [
+                22.679347433292698,
+                60.74537019394977
+              ]
+            }
+          },
+          "strictNearMotion": false,
+          "coTravelPass": false
+        },
+        "on": {
+          "rawCount": 122,
+          "rawRowsIndependentlyMatchedInUploadedServerLog": 122,
+          "ackCount": 122,
+          "walFrames": 108761,
+          "policySHA256": "237329baaa26da2eec0693e29373fc800f75987be2824b9194f32c9c97663fa8",
+          "witnessKind": "reused",
+          "witnessLowerBound": 65536,
+          "cold": {
+            "targets": [
+              "-7,-1",
+              "-7,0",
+              "-6,-1",
+              "-6,0",
+              "-5,-3",
+              "-5,-2",
+              "-5,-1",
+              "-5,0",
+              "-5,1",
+              "-4,-3",
+              "-4,-2",
+              "-4,-1"
+            ],
+            "walBefore": "de64846436745b12e03363fe76ad5b27356dc174d8bdfbf383cecb7e1283c065",
+            "walAfter": "de64846436745b12e03363fe76ad5b27356dc174d8bdfbf383cecb7e1283c065",
+            "receiptAfter": "237329baaa26da2eec0693e29373fc800f75987be2824b9194f32c9c97663fa8",
+            "ackProjectionExact": true,
+            "nativeJournalColdOnly": true
+          },
+          "coldFixedAckDigests": {
+            "-7,-1": "81f540ae2e78448e02be406697325e03c1b91aa077c107f6561abed13190d5f9",
+            "-7,0": "4a0c86d5578f9fd3fae6dae5cf51f361e561def3fd86fd7f1663fe4aad82c8fc",
+            "-6,-1": "33fcf582fb9bb104416e39ecc99e15102a931e38ef783814b2baca6f64c898bd",
+            "-6,0": "595fef90a6c0dde9e6837cbbbb140b1df46a26c8486e5ce92797349e2eef5564",
+            "-5,-3": "fcca199982718d84a3d0b6c2c806a5d0a43b8bd42f86b33f9c6b398a1b427e59",
+            "-5,-2": "59fad99eff4f00c026900b4f69a3090b308f1a21e46ba0fbcec8a858d0a512b5",
+            "-5,-1": "756f885f59d711c95a5d62162568324bcaa4cf812ed8f19a196ea3c804398e07",
+            "-5,0": "6b9f6ed0b3a1dcd0107514b046ff5c6403f9e89ed3d8a2d7f8bfa81b8bc1bf6e",
+            "-5,1": "cd7f0c61dd12b38d990f391ca8decfca46d3a93c9af4ee3a9bf1bf1ee93d1ebd",
+            "-4,-3": "7c530a235861544afb7f085d60db2f83d7da5ff104aa038b62e05da6c7121ed2",
+            "-4,-2": "ad46b5fc4ece03d972139ea029b526629dc2b8f987604837bc4c4fbf6843072a",
+            "-4,-1": "37995d48320d0dfdf4642702266fe8d55fb7cb7c5fef8fdeb6fa36f051669ad3"
+          },
+          "startupSeconds": 22.525,
+          "spawnSeconds": {
+            "R16FixtureA": 119.296,
+            "R16FixtureB": 119.296
+          },
+          "resourceSamples": {
+            "cgroupPeakBytes": 2065149952,
+            "cpuUsec": 427777389,
+            "throttledUsec": 30533,
+            "resourceSamples": {
+              "cgroupSampleCount": 440,
+              "cgroupSampledSeconds": 220.777,
+              "cpuUsec": 427777389,
+              "throttledUsec": 30533,
+              "averageCpuCores": 1.9375994283824856,
+              "peakResidentSampleBytes": 2061897728,
+              "tickSamples": 196,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.54,
+              "minLevelTPS": 2.34,
+              "peakHeapUsedBytes": 1462071728,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1569.71
+            },
+            "startupSeconds": 22.525,
+            "spawnSeconds": {
+              "R16FixtureA": 119.296,
+              "R16FixtureB": 119.296
+            }
+          },
+          "phases": {
+            "R16FixtureA": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 34,
+                "receivedPerSecond": 1.0625,
+                "rollingBelow1": 15,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.144527628,
+                "radialBlocks": 94.82752039360726,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 16.54,
+                "minLevelTPS": 2.34,
+                "averageCpuCores": 1.7170815178973073,
+                "peakHeapUsedBytes": 1382129584
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 24,
+                "receivedPerSecond": 0.75,
+                "rollingBelow1": 19,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 11.167371706,
+                "radialBlocks": 54.38493968002539,
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.05,
+                "minLevelTPS": 7.715,
+                "averageCpuCores": 1.8582521406679515,
+                "peakHeapUsedBytes": 1438958504
+              }
+            },
+            "R16FixtureB": {
+              "survival-walk": {
+                "seconds": 32,
+                "received": 36,
+                "receivedPerSecond": 1.125,
+                "rollingBelow1": 15,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 7.144693478,
+                "radialBlocks": 82.60737632923588,
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 16.54,
+                "minLevelTPS": 2.34,
+                "averageCpuCores": 1.7170815178973073,
+                "peakHeapUsedBytes": 1382129584
+              },
+              "survival-sprint": {
+                "seconds": 32,
+                "received": 24,
+                "receivedPerSecond": 0.75,
+                "rollingBelow1": 19,
+                "rolling6sWindows": 27,
+                "maxReceiveGapSeconds": 11.167015454,
+                "radialBlocks": 65.61377980272131,
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "minGlobalTPS": 17.05,
+                "minLevelTPS": 7.715,
+                "averageCpuCores": 1.8582521406679515,
+                "peakHeapUsedBytes": 1438958504
+              }
+            }
+          },
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 15.482719690028624,
+              "netDirectionCosine": 0.9999953432593659,
+              "matchedRadialBlocks": [
+                92.12014850726197,
+                80.05884435838429
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 14.78833070363252,
+              "netDirectionCosine": 0.999582740682177,
+              "matchedRadialBlocks": [
+                49.26719908823719,
+                61.20776305339054
+              ]
+            }
+          },
+          "strictNearMotion": false,
+          "coTravelPass": true
+        }
+      },
+      "reportedComparisons": {
+        "R16FixtureA": {
+          "survival-walk": {
+            "startSeparationBlocks": 8.54400374531753,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": 0.8125,
+            "maxGapSecondsDelta": -11.589751976000002,
+            "rollingBelow1Off": 26,
+            "rollingBelow1On": 15,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 4,
+            "nearReadyOn": 6,
+            "nearUsedOff": 4,
+            "nearUsedOn": 6,
+            "relativeRadialProgress": 1.0642021777195216,
+            "averageCpuCoresDelta": -0.023202397018186494,
+            "peakHeapUsedDeltaBytes": -113063952
+          },
+          "survival-sprint": {
+            "startSeparationBlocks": 1.7466035612009974,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": 0.09375,
+            "maxGapSecondsDelta": 1.5872869840000003,
+            "rollingBelow1Off": 19,
+            "rollingBelow1On": 19,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 4,
+            "nearReadyOn": 4,
+            "nearUsedOff": 4,
+            "nearUsedOn": 4,
+            "relativeRadialProgress": 2.234361736269552,
+            "averageCpuCoresDelta": 0.026950554369525204,
+            "peakHeapUsedDeltaBytes": -53504880
+          }
+        },
+        "R16FixtureB": {
+          "survival-walk": {
+            "startSeparationBlocks": 2,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": 0.84375,
+            "maxGapSecondsDelta": -11.588755675999998,
+            "rollingBelow1Off": 26,
+            "rollingBelow1On": 15,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 6,
+            "nearReadyOn": 6,
+            "nearUsedOff": 6,
+            "nearUsedOn": 6,
+            "relativeRadialProgress": 1.0812796277148078,
+            "averageCpuCoresDelta": -0.023202397018186494,
+            "peakHeapUsedDeltaBytes": -113063952
+          },
+          "survival-sprint": {
+            "startSeparationBlocks": 8.216000000000001,
+            "sameRouteProtocolNotFixedWaypoints": true,
+            "rateDelta": 0.0625,
+            "maxGapSecondsDelta": 1.5877117700000003,
+            "rollingBelow1Off": 19,
+            "rollingBelow1On": 19,
+            "rollingWindowsOff": 27,
+            "rollingWindowsOn": 27,
+            "nearReadyOff": 4,
+            "nearReadyOn": 4,
+            "nearUsedOff": 4,
+            "nearUsedOn": 4,
+            "relativeRadialProgress": 1.0085737112833575,
+            "averageCpuCoresDelta": 0.026950554369525204,
+            "peakHeapUsedDeltaBytes": -53504880
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Both native cloud artifacts downloaded and checked against artifact metadata SHA256, ZIP CRC and unique member names. Independently compared uploaded result rows, native marker logs, cold TSV/digests and cold actual journal logs; actual original WAL/control jars not uploaded, so the exact WAL CRC and byte comparisons are the runner evidence, not an independent second raw-WAL parser here.",
+    "Direct frozen/OFF/ON/shadow controls all reported identical WAL SHA in both jobs; job logs independently include actual file-byte comparison pass. Actual ON reuse lower bounds 131072 and 65536; no native fallback/shadow markers. This proves avoidance of at least those duplicate after-force digest calls, not allocation savings or wall-clock lock reduction.",
+    "Both seeds functional raw/ACK common sets exact (206 and 105); all four cold journal reopens compared 12 common native ACK projections and unchanged WAL/sequence/receipt. Cold is actual journal recovery, not a full Bedrock client rejoin.",
+    "Seed999 walk throughput and near coverage worsened, max gap increased; sprint mixed. Seed20261228 walks improved but strict motion red, sprint still slow and gaps worsened. CPU/sample peak and join improvement on one seed do not compensate. Preserve exact original strict red; not selected or deployed.",
+    "The two per-seed candidate ZIP/JAR SHA values differ (each pair uses its own identical candidate on both arms); the actual changed journal class SHA is identical. Never infer cross-job complete archive bit-identity. No repeat speed trial requested or started."
+  ],
+  "jobStates": [
+    {
+      "job": 164778959572,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Build exact after-force callsite overlay and small real bound journal controls",
+          "conclusion": "success"
+        },
+        {
+          "name": "Actual stopped native journal cold reopen of 12 fixed common ACK targets",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native raw/ACK, cold, operation witness and strict motion independently",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "job": 164778959990,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Build exact after-force callsite overlay and small real bound journal controls",
+          "conclusion": "success"
+        },
+        {
+          "name": "Actual stopped native journal cold reopen of 12 fixed common ACK targets",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native raw/ACK, cold, operation witness and strict motion independently",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "jobLogChecks": [
+    {
+      "job": 164778959990,
+      "actualLines": [
+        "2027-01-01T22:40:53.8967744Z P121_STAGE723_CONTROL_WAL_EXACT ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+        "2027-01-01T22:47:19.9624186Z P121_STAGE723_COLD_VERIFIED off 12",
+        "2027-01-01T22:47:33.1908858Z P121_STAGE723_COLD_VERIFIED on 12",
+        "2027-01-01T22:47:33.5050984Z AssertionError: strict native motion remains red; not release or speed acceptance"
+      ]
+    },
+    {
+      "job": 164778959572,
+      "actualLines": [
+        "2027-01-01T22:40:44.7033962Z P121_STAGE723_CONTROL_WAL_EXACT ade7b4df83cbfafafd2fb2339ef7902d7cba8f687b4475b2f2d325586774ef1a",
+        "2027-01-01T22:49:40.9562655Z P121_STAGE723_COLD_VERIFIED off 12",
+        "2027-01-01T22:50:10.0746314Z P121_STAGE723_COLD_VERIFIED on 12",
+        "2027-01-01T22:50:10.2544596Z AssertionError: strict native motion remains red; not release or speed acceptance"
+      ]
+    }
+  ]
+}
