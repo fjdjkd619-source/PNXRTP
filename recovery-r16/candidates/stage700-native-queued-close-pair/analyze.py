@@ -18,7 +18,8 @@ for arm in ('off','on'):
         cg=dict(x.split() for x in (p/'cgroup-memory-events.txt').read_text().splitlines())
         peak=int((p/'cgroup-memory-peak.txt').read_text())
         assert int(cg['oom'])==int(cg['oom_kill'])==0 and 0<peak<=5905580032
-        assert (p/'exit.txt').read_text().strip()=='0' and d['nativeExit'] and d['exit']==0 and not d['error'] and not d['nativeError'] and not d['nativeRleMarkers']
+        assert (p/'exit.txt').read_text().strip()=='0' and d['nativeExit'] and d['exit']==0 and not d['error'] and not d['nativeError'] and not d['nativeRleMarkers'],d.get('nativeFailureLines') or d.get('error') or 'native process/foreign marker red'
+        assert len(d.get('runtimeOpenRows',[]))==1 and 0<=int(d['runtimeOpenRows'][0])<60000,'no bounded actual native runtime-open witness'
         assert d['walFrames']>0 and not d['walError'] and not d['rawError']
         assert set(d['acks'])<=set(d['raw'])
         trig=re.findall(r'P121_STAGE700 TRIGGER arm=(true|false) fifo=([0-9a-f,;:\-]+) pending=(\d+) queue=(\d+) scheduled=(\d+) prefix4=true scanMustSteal=true ownerPrimary=true storageComplete=true publicationPending=true',log)

@@ -46,6 +46,7 @@ def prepare(template,root,adapter,plugin,seed,java,cg,cpus,evidence):
     subprocess.run(['sha256sum','-c','ENGINE_SHA256SUMS','--quiet'],cwd=root,check=True)
     exact_replace(root/'server.properties','server-ip=0.0.0.0','server-ip=127.0.0.1')
     exact_replace(root/'pnx.yml','ip: 0.0.0.0','ip: 127.0.0.1')
+    exact_replace(root/'pnx.yml','  nethernet:\n    signalingPort: 27052\n    udpPort: 27052','  nethernet:\n    signalingMode: builtin\n    signalingPort: 27052\n    udpPort: 27052\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]')
     p=root/'pnx.yml';s=p.read_text();s,n=re.subn(r'^([ \t]*levelThread:[ \t]*)(?:true|false)[ \t]*$',r'\g<1>false',s,flags=re.M);assert n==1;p.write_text(s)
     cfg=root/'worlds/world/config.json';j=json.loads(cfg.read_text())
     assert set(j['generators'])=={'0','1','2'}
@@ -148,6 +149,8 @@ def run(root,arm,java,cg,cpus,evidence):
     status['coreAfter']=sha(root/'engine/powernukkitx.jar')
     status['nativeError']=any(s in log for s in ('P121_STAGE700 ERROR ','Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Exception while unloading/saving level','keeps its provider open','Timed out draining target finalizations'))
     status['nativeRleMarkers']=log.count('P121_STAGE688_RLE ')
+    status['nativeFailureLines']=[l[-1000:] for l in log.splitlines() if 'P121_STAGE700 ERROR ' in l][:20]
+    status['runtimeOpenRows']=re.findall(r'P121_STAGE700 RUNTIME_OPEN waitMs=(\d+)',log)
     return status
 def main():
     p=argparse.ArgumentParser()

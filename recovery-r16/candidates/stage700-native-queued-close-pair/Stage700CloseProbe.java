@@ -12,7 +12,7 @@ import org.powernukkitx.level.generator.ChunkGenerationState;
 /** Observes the native executor only. No injected command, pause, map writes or fabricated target. */
 public final class Stage700CloseProbe extends PluginBase {
  private Level level;private Object runtime;private boolean requested,finished;
- private long started,ownerTid;private int waves=0,maxQueued=0,maxScheduled=0,maxPending=0;
+ private long started,ownerTid,runtimeWaitStart;private int waves=0,maxQueued=0,maxScheduled=0,maxPending=0;
  private final List<CompletableFuture<IChunk>> futures=new ArrayList<>();
  private static final String P="org.powernukkitx.terra.crosschunk.";
  private static void req(boolean b,String why){if(!b)throw new IllegalStateException(why);}
@@ -30,7 +30,7 @@ public final class Stage700CloseProbe extends PluginBase {
   try{
    req(Boolean.getBoolean("pnxterra.stage700.cloudOnly"),"explicit cloud-only probe flag");
    Path mark=Path.of(".stage700-cloud-only");req(Files.isRegularFile(mark,LinkOption.NOFOLLOW_LINKS)&&Files.readString(mark).equals("stage700-cloud-owner-v1\n"+Path.of("").toAbsolutePath().normalize()+"\n"),"exact cloud marker");
-   req(Files.readString(Path.of("pnx.yml")).contains("ip: 127.0.0.1"),"loopback only");
+   String cfg=Files.readString(Path.of("pnx.yml"));req(cfg.contains("ip: 127.0.0.1")&&cfg.contains("signalingMode: builtin")&&cfg.contains("stun-servers: []")&&cfg.contains("advertise-addresses: [\"127.0.0.1\"]"),"explicit loopback/no STUN only");
    req(Files.readString(Path.of("pnx.yml")).contains("levelThread: false"),"single owner main thread fixture");
    getServer().getScheduler().scheduleRepeatingTask(this,this::tick,1);
    out("ARMED arm="+System.getProperty("pnxterra.stage696.closeScheduled"));
@@ -65,7 +65,16 @@ public final class Stage700CloseProbe extends PluginBase {
     req(level.getName().equals("world")&&level.getSeed()==20261228L&&level.getPlayers().isEmpty()&&level.getGenerator().requiresDurableChunkPublication(),"exact native headless world");
     req(!level.isClosing()&&!getServer().isLevelThreadMode()&&!level.hasTickingAreas()&&getServer().getComputeThreadPool().getParallelism()==2,"native 2 workers, no independent Level thread");
     Object generator=level.getGenerator();req(generator.getClass().getName().equals("org.powernukkitx.terra.TerraGenerator"),"exact Terra generator");
-    runtime=get(generator,"journalRuntime");req(runtime!=null&&runtime.getClass().getName().equals(P+"runtime.PnxGenerationJournalRuntime"),"exact runtime");
+    runtime=get(generator,"journalRuntime");
+    if(runtime==null){
+     if(runtimeWaitStart==0){runtimeWaitStart=System.nanoTime();out("WAIT_RUNTIME native lazy spawn terrain, read-only");}
+     req(System.nanoTime()-runtimeWaitStart<TimeUnit.SECONDS.toNanos(60),"native journal did not naturally open within 60s");
+     return;
+    }
+    req(runtime.getClass().getName().equals(P+"runtime.PnxGenerationJournalRuntime"),"exact runtime class");
+    req(("world|"+level.getSeed()+"|dimension=0").equals(call(runtime,"worldKey",new Class<?>[0])),"exact runtime world identity");
+    long waitMs=runtimeWaitStart==0?0:(System.nanoTime()-runtimeWaitStart)/1_000_000L;req(waitMs<60000,"native runtime opened too late");
+    out("RUNTIME_OPEN waitMs="+waitMs);
     boolean wanted=Boolean.parseBoolean(System.getProperty("pnxterra.stage696.closeScheduled","false"));
     req(field(runtime.getClass(),"CLOSE_SCHEDULED_696").getBoolean(null)==wanted,"actual Stage696 flag");
     ownerTid=Thread.currentThread().threadId();started=System.nanoTime();requested=true;wave();return;
