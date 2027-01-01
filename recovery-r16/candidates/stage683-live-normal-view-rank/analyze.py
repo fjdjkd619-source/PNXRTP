@@ -7,6 +7,7 @@ issues=[]
 for mode,d in r.items():
     p=base/mode
     if d['arm']!=mode or d['state']!='CLIENT_MOTION_COMPLETE' or d['error'] or d['serverExit']!=0 or d['clientExit']!={n:0 for n in d['names']} or not d['dualIdentityWitness']:issues.append(f'{mode}: actual native complete motion or clean close absent')
+    if d.get('fixtureIdentityRows')!=d.get('expectedFixtureIdentity') or set(d.get('fixtureIndexWitness',{}))!=set(d['names']) or not all(d['fixtureIndexWitness'].values()):issues.append(f'{mode}: actual fixture UUID and native name-index consistency absent')
     if not d['nativeCgroupAttached'] or len(d['cpus'])!=3:issues.append(f'{mode}: cgroup/three-core affinity absent')
     events=dict(l.split() for l in (p/'cgroup-memory-events.txt').read_text().splitlines())
     if int(events.get('oom','-1'))!=0 or int(events.get('oom_kill','-1'))!=0:issues.append(f'{mode}: OOM')

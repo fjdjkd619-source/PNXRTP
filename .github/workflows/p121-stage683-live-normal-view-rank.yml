@@ -1,4 +1,4 @@
-name: P121 Stage683 exact live normal-view root priority and local native pair
+name: P121 Stage683b exact live normal-view root priority and isolated fixture identities
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -81,6 +81,24 @@ jobs:
               assert diff<=set(changes) and set(b.namelist())-set(a.namelist())==set(changes)-set(a.namelist())
           print('P121_STAGE683_LOCAL_AUTH_ONLY',sorted(changes))
           PY
+          # Stage378 is strictly inside the disposable *local* fixture core.
+          # The production-rank.jar above stays exact and is never updated.
+          I=recovery-r16/candidates/stage378-offline-identity
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$I/InjectOfflinePlayerUuid.java")" = ed0effd958f01be01971019172027a5a3bb5b171
+          test "$(git hash-object "$I/OfflinePlayerUuid.java")" = 4b1f096c91f83216588165defa51204daf7f7fa5
+          test "$(git hash-object "$I/OfflinePlayerUuidContracts.java")" = 4a8cf46150af5a0162169a5cc6b8c43a1b5a18e7
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          mkdir -p build683/{identity-transform,identity-classes,identity-contracts}
+          javac --release 25 -proc:none -cp build683/production-rank.jar -d build683/identity-transform "$I/InjectOfflinePlayerUuid.java" "$X" "$Q/ProveFixtureIdentity683.java"
+          mv build683/fixture-core.jar build683/fixture-before-identity.jar
+          java -cp build683/identity-transform:build683/production-rank.jar InjectOfflinePlayerUuid build683/fixture-before-identity.jar build683/identity-classes | tee build683/exact-fixture-identity.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build683/fixture-before-identity.jar -d build683/identity-classes "$I/OfflinePlayerUuid.java"
+          java -cp build683/identity-transform:build683/production-rank.jar ProveFixtureIdentity683 build683/fixture-before-identity.jar build683/identity-classes | tee -a build683/exact-fixture-identity.log
+          python3 "$Q/fixture-identity-overlay.py" build683/fixture-before-identity.jar build683/identity-classes build683/fixture-core.jar build683/production-rank.jar | tee -a build683/exact-fixture-identity.log
+          javac --release 25 -proc:none -cp build683/fixture-core.jar -d build683/identity-contracts "$I/OfflinePlayerUuidContracts.java"
+          java -Xverify:all -cp build683/identity-contracts:build683/fixture-core.jar org.powernukkitx.OfflinePlayerUuidContracts | tee -a build683/exact-fixture-identity.log
+          java -Xverify:all -cp build683/identity-transform:build683/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build683/exact-fixture-identity.log
           test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
           test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
           javac --release 25 -proc:none -cp build683/fixture-core.jar -d build683/probe-classes "$P/NativeTerraOfflineSpawnProbe.java"
@@ -140,11 +158,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage683-normal-view-rank-${{ matrix.motion }}
+          name: stage683b-normal-view-rank-${{ matrix.motion }}
           path: |
             build683/overlay/
             build683/exact-method.log
             build683/exact-core.log
             build683/rank-contract.log
+            build683/exact-fixture-identity.log
             pair-evidence/
           if-no-files-found: warn

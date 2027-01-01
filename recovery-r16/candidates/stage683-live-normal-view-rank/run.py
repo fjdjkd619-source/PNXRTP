@@ -1,9 +1,10 @@
 """Disposable loopback, exact Stage680 production-shaped A/B rank test.
 Native auth and raw logger are fixture-only, never an operator kit."""
-import hashlib,json,math,os,pathlib,re,shutil,socket,struct,subprocess,sys,time
+import hashlib,json,math,os,pathlib,re,shutil,socket,struct,subprocess,sys,time,uuid
 ROOT=pathlib.Path(sys.argv[1]).resolve(); ARM=sys.argv[2]; E=pathlib.Path(sys.argv[3]).resolve()
 PROBE=pathlib.Path(sys.argv[4]).resolve(); java=shutil.which('java')
 assert ARM in ('off','on') and ROOT.is_dir() and E.is_dir()
+assert ROOT.name=='paired-'+ARM and ROOT.parent.name=='build683', 'local disposable fixture only'
 CG=pathlib.Path(os.environ['PNX_CGROUP'])
 assert CG.parent==pathlib.Path('/sys/fs/cgroup') and CG.name.startswith('pnx-r16-')
 assert (CG/'memory.max').read_text().strip()=='6442450944'
@@ -46,13 +47,15 @@ network-settings:
 (ROOT/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nwhite-list=false\nxbox-auth=false\nlevel-name=world\nforce-resources=false\n')
 assert all(g['seed']==999 for g in json.loads((ROOT/'worlds/world/config.json').read_text())['generators'].values())
 (ROOT/'.pnxterra-local-protocol-fixture').write_text('pnxterra-local-protocol-fixture-v1\n'+str(ROOT)+'\n')
+assert (ROOT/'.pnxterra-local-protocol-fixture').read_text()=='pnxterra-local-protocol-fixture-v1\n'+str(ROOT)+'\n'
+assert '  ip: 127.0.0.1\n' in (ROOT/'pnx.yml').read_text() and 'server-ip=127.0.0.1\n' in (ROOT/'server.properties').read_text()
 JAR=ROOT/'engine/powernukkitx.jar';ADDON=ROOT/'plugins/PNX-Terra-1.0.0.jar'
 assert JAR.is_file() and ADDON.is_file()
 subprocess.run([java,'-Xmx384m','-XX:ActiveProcessorCount=2','-cp',f'{JAR}:{ADDON}','org.powernukkitx.terra.crosschunk.identity.PrepareNewImmutableWorld','new-world-immutable-base-v1',str(ROOT),'config'],cwd=ROOT,env=env,check=True)
 native=['bash','-ec','printf "%s\\n" "$$" | sudo tee "$1/cgroup.procs" >/dev/null; test "$(cat /proc/$$/cgroup)" = "0::/${1##*/}"; echo P121_HARD_TARGET_CGROUP_ATTACHED; shift; exec "$@"','pnx-cgroup',str(CG)]
 server=None;clients={};spawn={};armed=False;startup=None;error=None;state='STARTUP_TIMEOUT'
 names=['R16FixtureA','R16FixtureB'] if os.getenv('PNX_STAGE683_DUAL')=='true' else ['R16FixtureA']
-# No fixture offline-UUID rewrite; if two local identities are refused/collide this arm remains red.
+# Exact Stage378 identity mapping is confined to this local fixture jar; never an operator core.
 def text(path):return path.read_text(errors='replace') if path.exists() else ''
 def sample_ready(name):
     rows=text(ROOT/('.native-ground-'+name)).splitlines()
@@ -166,6 +169,9 @@ for name in names:
         windows=[sum(1 for n in recv if w<n<=w+6_000_000_000) for w in range(int(startns),int(endns)-6_000_000_000+1,1_000_000_000)]
         gaps=[b-a for a,b in zip([int(startns)]+recv,recv+[int(endns)])]
         phases[name].append({'mode':m,'seconds':float(seconds),'received':int(a)-int(b),'receivedPerSecond':(int(a)-int(b))/float(seconds),'rolling6sWindows':len(windows),'rollingBelow1':sum(v<6 for v in windows),'rollingZero':sum(v==0 for v in windows),'maxReceiveGapSeconds':max(gaps,default=0)/1e9,'radialBlocks':math.hypot(float(xx)-float(x),float(zz)-float(z)),'samples':len(rows),'sprintSamples':sum(r[6]=='true' for r in rows),'nearReadyMin':min((int(r[7]) for r in rows),default=-1),'nearUsedMin':min((int(r[8]) for r in rows),default=-1),'minHealth':min((float(r[10]) for r in rows),default=-1),'allSurvivalNonflight':bool(rows) and all(r[3:5]==('true','false') for r in rows)})
-result={'scope':'actual native hosted loopback synthetic client, not Nexuz, phone rendering or release','arm':ARM,'names':names,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'focus':focus,'nativeLaunch':launch,'phases':phases,'durableError':any(s in log for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}
+identityRows=dict(re.findall(r'P121_LOCAL_IDENTITY name=(\S+) uuid=([0-9a-f-]+)',log))
+expectedIdentity={n:str(uuid.UUID(bytes=hashlib.md5(('pnx-offline-name-v1:'+n.lower()).encode()).digest(),version=3)) for n in names}
+indexWitness={n:bool(re.search(r'P121_LOCAL_NAME_INDEX name='+re.escape(n)+r' uuid='+re.escape(expectedIdentity[n])+r' matched=true',log)) for n in names}
+result={'scope':'actual native hosted loopback synthetic client, not Nexuz, phone rendering or release','arm':ARM,'names':names,'fixtureIdentityRows':identityRows,'expectedFixtureIdentity':expectedIdentity,'fixtureIndexWitness':indexWitness,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'focus':focus,'nativeLaunch':launch,'phases':phases,'durableError':any(s in log for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}
 (E/'result.json').write_text(json.dumps(result,indent=2))
 print('P121_STAGE683_RESULT',json.dumps({k:v for k,v in result.items() if k not in ('raw','acks','focus','nativeLaunch')}),flush=True)

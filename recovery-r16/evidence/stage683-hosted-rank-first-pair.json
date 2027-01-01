@@ -1,0 +1,90 @@
+{
+  "scope": "Actual hosted synthetic local Bedrock protocol tests; not Nexuz, user phone or release. Artifact ZIP SHA independently verified in memory.",
+  "workflowRun": 53189681738,
+  "together": {
+    "job": 164711913765,
+    "artifact": 18422121574,
+    "artifactSHA256": "9a089fe83b00d3b6b5dd382f60b48ebbcbd08bde7d845099eec84ceb5469d491",
+    "bothArms": "R16FixtureA and R16FixtureB logged in successfully with same synthetic native UUID, A disconnected when B logged in; neither spawned before operator test stopped; no positive rank/motion or raw/ACK pair",
+    "syntheticSameUUID": "13cec93e-ba60-30df-9f67-b97138b8516d",
+    "nativeReason": "disconnectionScreen.loggedinOtherLocation",
+    "serverExit": [
+      0,
+      0
+    ],
+    "walFrames": [
+      9076,
+      9354
+    ],
+    "durableError": false
+  },
+  "solo": {
+    "job": 164711913403,
+    "artifact": 18421977931,
+    "artifactSHA256": "a343440ed74ed20690272d8f82b0a88c4dc311858d95026bdeb647b64b8cad38",
+    "commonRawAckNonempty": 107,
+    "rawDiff": 0,
+    "ackDiff": 0,
+    "off": {
+      "spawnSeconds": 97.145,
+      "walk": {
+        "received": 37,
+        "seconds": 32,
+        "nearReadyMin": 6,
+        "nearUsedMin": 6,
+        "rollingBelow1": 7,
+        "rollingZero": 3,
+        "maxReceiveGap": 8.997953245,
+        "minHealth": 13
+      },
+      "sprint": {
+        "received": 33,
+        "seconds": 32,
+        "nearReadyMin": 6,
+        "nearUsedMin": 6,
+        "rollingBelow1": 9,
+        "rollingZero": 4,
+        "maxReceiveGap": 9.885250562,
+        "minHealth": 16
+      }
+    },
+    "on": {
+      "spawnSeconds": 106.154,
+      "walk": {
+        "received": 63,
+        "seconds": 32,
+        "nearReadyMin": 6,
+        "nearUsedMin": 5,
+        "rollingBelow1": 4,
+        "rollingZero": 0,
+        "maxReceiveGap": 4.255873267,
+        "minHealth": 20
+      },
+      "sprint": {
+        "received": 23,
+        "seconds": 32,
+        "nearReadyMin": 3,
+        "nearUsedMin": 3,
+        "rollingBelow1": 18,
+        "rollingZero": 2,
+        "maxReceiveGap": 7.520495172,
+        "minHealth": 20
+      }
+    },
+    "focusRows": 90,
+    "baselineFullRows": 42,
+    "ring1": 50,
+    "ring2": 20,
+    "noEligible": 20,
+    "outsideHintRows": 0,
+    "strongerLaunches": 0,
+    "exactLightNeighborRows": 46,
+    "sourceState5Rows": 55,
+    "observedReadyLightingRequestAgeMs": 15118,
+    "strictMotionPass": false,
+    "causalOutsideHintClaim": false
+  },
+  "fixtureCorrection": "Stage683b exact previously pinned Stage378 only in local fixture core. No production identity change or release.",
+  "nexuzTouched": false,
+  "productionAcceptance": false
+}
