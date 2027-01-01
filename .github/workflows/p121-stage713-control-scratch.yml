@@ -34,9 +34,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir stage685-template build713 pair-evidence
-          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived713/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip' | sha256sum -c
-          unzip -tq archived713/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip
-          unzip -q archived713/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip -d stage685-template
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived713/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip' | sha256sum -c
+          unzip -tq archived713/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip
+          unzip -q archived713/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip -d stage685-template
           (cd stage685-template && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
           C=stage685-template/powernukkitx.jar
           A=stage685-template/plugins/PNX-Terra-1.0.0.jar
