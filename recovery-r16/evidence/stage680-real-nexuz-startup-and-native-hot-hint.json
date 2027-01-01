@@ -1,0 +1,37 @@
+{
+  "scope": "Real isolated Nexuz Stage680 startup, no player motion or release acceptance.",
+  "kitRun": 53180361225,
+  "artifact": 18418112975,
+  "archive": {
+    "outerSha256": "b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0",
+    "innerSha256": "b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72",
+    "innerBytes": 125537436,
+    "remoteHashVerified": true
+  },
+  "actualStartup": {
+    "doneSeconds": 17.878,
+    "metricsReady": true,
+    "errorCount": 0,
+    "explicitFullInline": true,
+    "nearHoleFocus": true,
+    "hotPair": true,
+    "leafBoundaryGuard": true,
+    "anchorsAt71s": 66,
+    "applyReadyAt71s": 9,
+    "preparedAt71s": 1,
+    "persistedAt71s": 1,
+    "reportedRAMMiB": 1796
+  },
+  "actualOwnerHotHint": {
+    "observedAnchors": 30,
+    "sampledExactMarkers": 75,
+    "minimumAvoidedMapGetsInObservedAnchors": 6029160,
+    "scope": "lower bound from actual sampled per-anchor counters with exact shadows; no CPU/wall/speed claim"
+  },
+  "isolation": {
+    "newWorld": true,
+    "oldFailedTestRetained": true,
+    "realWorldUntouched": true
+  },
+  "blocked": "No guarded leaf native positive proof yet; user not invited until targeted verification. No movement or client receipt claim."
+}
