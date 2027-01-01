@@ -1,0 +1,188 @@
+{
+  "scope": "Independent exact stored GitHub artifact ZIP SHA/CRC and raw BE/typed values/native log digest/driver ACK comparison; driver stopped WAL is recorded evidence, not independent WAL bytes; no speed or production claim",
+  "jobs": [
+    {
+      "artifactId": 18429422431,
+      "artifactSha256": "119fb2a957625ba3954648d99d3a262c9ed588d4050eeb9c0774d530bdd0512b",
+      "seed": "7664610908521684819",
+      "nativeCombinedExactParity": true,
+      "coastalOriginalCoverageRed": true,
+      "checks": {
+        "all48NativeProofRowsExact": true,
+        "all48DirectRawAndTypedBESidecarsExact": true,
+        "all48DriverStoppedAckBound": true,
+        "all80NativeContractStateRowsExact": true,
+        "BEEntitySamples": 64,
+        "metrics": {
+          "a_fresh": {
+            "waterCells": 141,
+            "waterColumns": 92,
+            "workerLowerBounds": {
+              "total": 46333952,
+              "eligible": 45948454,
+              "taken": 0,
+              "wet": 385498
+            },
+            "actualFixedAcks": 12
+          },
+          "a_cold": {
+            "waterCells": 141,
+            "waterColumns": 92,
+            "workerLowerBounds": {
+              "total": 2555904,
+              "eligible": 2532939,
+              "taken": 0,
+              "wet": 22965
+            },
+            "actualFixedAcks": 12
+          },
+          "b_fresh": {
+            "waterCells": 141,
+            "waterColumns": 92,
+            "workerLowerBounds": {
+              "total": 47513600,
+              "eligible": 47110860,
+              "taken": 47110860,
+              "wet": 402740
+            },
+            "actualFixedAcks": 12
+          },
+          "b_cold": {
+            "waterCells": 141,
+            "waterColumns": 92,
+            "workerLowerBounds": {
+              "total": 2555904,
+              "eligible": 2532939,
+              "taken": 2532939,
+              "wet": 22965
+            },
+            "actualFixedAcks": 12
+          }
+        },
+        "changedSerializerSha256": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810"
+      }
+    },
+    {
+      "artifactId": 18429673597,
+      "artifactSha256": "d213c2e1619c4286665c7fd9e379265ad21801fa0f197f7d6f75a73a735dc99b",
+      "seed": "20261228",
+      "nativeCombinedExactParity": true,
+      "coastalOriginalCoverageRed": false,
+      "checks": {
+        "all48NativeProofRowsExact": true,
+        "all48DirectRawAndTypedBESidecarsExact": true,
+        "all48DriverStoppedAckBound": true,
+        "all80NativeContractStateRowsExact": true,
+        "BEEntitySamples": 0,
+        "metrics": {
+          "a_fresh": {
+            "waterCells": 4018,
+            "waterColumns": 1504,
+            "workerLowerBounds": {
+              "total": 39321600,
+              "eligible": 39064662,
+              "taken": 0,
+              "wet": 256938
+            },
+            "actualFixedAcks": 12
+          },
+          "a_cold": {
+            "waterCells": 4018,
+            "waterColumns": 1504,
+            "workerLowerBounds": {
+              "total": 2031616,
+              "eligible": 2020403,
+              "taken": 0,
+              "wet": 11213
+            },
+            "actualFixedAcks": 12
+          },
+          "b_fresh": {
+            "waterCells": 4018,
+            "waterColumns": 1504,
+            "workerLowerBounds": {
+              "total": 38338560,
+              "eligible": 38089711,
+              "taken": 38089711,
+              "wet": 248849
+            },
+            "actualFixedAcks": 12
+          },
+          "b_cold": {
+            "waterCells": 4018,
+            "waterColumns": 1504,
+            "workerLowerBounds": {
+              "total": 2031616,
+              "eligible": 2020403,
+              "taken": 2020403,
+              "wet": 11213
+            },
+            "actualFixedAcks": 12
+          }
+        },
+        "changedSerializerSha256": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810"
+      }
+    },
+    {
+      "artifactId": 18430310455,
+      "artifactSha256": "bc28e32650342564d720025f090f068c7cf6e0bb254921df4d507d4a2a73da31",
+      "seed": "999",
+      "nativeCombinedExactParity": true,
+      "coastalOriginalCoverageRed": false,
+      "checks": {
+        "all48NativeProofRowsExact": true,
+        "all48DirectRawAndTypedBESidecarsExact": true,
+        "all48DriverStoppedAckBound": true,
+        "all80NativeContractStateRowsExact": true,
+        "BEEntitySamples": 0,
+        "metrics": {
+          "a_fresh": {
+            "waterCells": 459,
+            "waterColumns": 81,
+            "workerLowerBounds": {
+              "total": 38273024,
+              "eligible": 34104320,
+              "taken": 0,
+              "wet": 4168704
+            },
+            "actualFixedAcks": 12
+          },
+          "a_cold": {
+            "waterCells": 459,
+            "waterColumns": 81,
+            "workerLowerBounds": {
+              "total": 2031616,
+              "eligible": 1913343,
+              "taken": 0,
+              "wet": 118273
+            },
+            "actualFixedAcks": 12
+          },
+          "b_fresh": {
+            "waterCells": 459,
+            "waterColumns": 81,
+            "workerLowerBounds": {
+              "total": 37683200,
+              "eligible": 33544694,
+              "taken": 33544694,
+              "wet": 4138506
+            },
+            "actualFixedAcks": 12
+          },
+          "b_cold": {
+            "waterCells": 459,
+            "waterColumns": 81,
+            "workerLowerBounds": {
+              "total": 2031616,
+              "eligible": 1916191,
+              "taken": 1916191,
+              "wet": 115425
+            },
+            "actualFixedAcks": 12
+          }
+        },
+        "changedSerializerSha256": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810"
+      }
+    }
+  ]
+}
