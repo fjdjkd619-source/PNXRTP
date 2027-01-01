@@ -1,0 +1,39 @@
+{
+  "scope": "Owner-authorized real Nexuz isolated fresh hardware benchmark. Startup only, no client-motion acceptance.",
+  "kitRun": 53170186713,
+  "artifact": 18414445508,
+  "archive": {
+    "outerSha256": "9b35d2ff1793bd16e0c5c646dbf55ec5553e485890c15a45ef6de464fe1489a0",
+    "innerSha256": "0f49aae02a65a0d18e953b96da8f076290537a96bee12f1175be4db18df3d598",
+    "innerBytes": 125511532,
+    "remoteHashVerified": true,
+    "extractedLaunchAndManifestVerified": true
+  },
+  "host": {
+    "cpuQuotaPercent": 300,
+    "memoryMiB": 6144,
+    "diskMiB": 25600,
+    "swapMiB": 0
+  },
+  "oldIdle": {
+    "tps": 20,
+    "players": 0,
+    "heapUsedMiB": 692.68
+  },
+  "newStartup": {
+    "nativeDoneSeconds": 17.672,
+    "metricsReady": true,
+    "errorCount": 0,
+    "observedRAMMiB": 2026,
+    "observedCpuPercent": 3.293,
+    "uptimeMs": 54420
+  },
+  "isolation": {
+    "newWorld": true,
+    "oldLauncherBackupExact": true,
+    "temporaryLauncherMatch": true,
+    "rootLauncherUnchanged": true,
+    "oldWorldDeleted": false
+  },
+  "motion": "Awaiting normal Bedrock player. No packet receipt or speed improvement claimed."
+}
