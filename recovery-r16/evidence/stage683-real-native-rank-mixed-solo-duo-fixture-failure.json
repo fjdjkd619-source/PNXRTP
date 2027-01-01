@@ -1,0 +1,128 @@
+{
+  "run": 53189681738,
+  "solo": {
+    "job": 164711913403,
+    "artifact": 18421977931,
+    "artifactSha256": "a343440ed74ed20690272d8f82b0a88c4dc311858d95026bdeb647b64b8cad38",
+    "conclusion": "failure",
+    "pair": {
+      "issues": [
+        "actual native accepted task with stronger rank from an existing normal root outside old registry not observed"
+      ],
+      "actualOutsideOriginalHintRankWitness": false,
+      "actualFullRegistryStrongerRankWitness": false,
+      "sampledOutsideHintFocusWitness": false,
+      "rawAckCommon": 107,
+      "rawNonemptyCommon": 107,
+      "rawDifferences": [],
+      "ackDifferences": [],
+      "nativeLaunchSamples": [],
+      "motion": {
+        "off": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "seconds": 32,
+                "received": 37,
+                "receivedPerSecond": 1.15625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 7,
+                "rollingZero": 3,
+                "maxReceiveGapSeconds": 8.997953245,
+                "radialBlocks": 95.93989084838485,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 13,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "seconds": 32,
+                "received": 33,
+                "receivedPerSecond": 1.03125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 9,
+                "rollingZero": 4,
+                "maxReceiveGapSeconds": 9.885250562,
+                "radialBlocks": 96.2443640791501,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 16,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        },
+        "on": {
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "seconds": 32,
+                "received": 63,
+                "receivedPerSecond": 1.96875,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 4,
+                "rollingZero": 0,
+                "maxReceiveGapSeconds": 4.255873267,
+                "radialBlocks": 102.90098973770854,
+                "samples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              },
+              {
+                "mode": "survival-sprint",
+                "seconds": 32,
+                "received": 23,
+                "receivedPerSecond": 0.71875,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 18,
+                "rollingZero": 2,
+                "maxReceiveGapSeconds": 7.520495172,
+                "radialBlocks": 62.14020908397396,
+                "samples": 32,
+                "sprintSamples": 32,
+                "nearReadyMin": 3,
+                "nearUsedMin": 3,
+                "minHealth": 20,
+                "allSurvivalNonflight": true
+              }
+            ]
+          },
+          "strictNearMotion": false
+        }
+      },
+      "specificRankProofPass": false,
+      "productionAcceptance": false
+    },
+    "independentReadback": {
+      "onFocusRows": 90,
+      "baselineAt128Rows": 42,
+      "ring1": 50,
+      "ring2": 20,
+      "noEligible": 20,
+      "outsideHintRows": 0,
+      "exactState8LightNeighborRows": 46,
+      "sourceState5Rows": 55,
+      "readyNeedsLightingQueuedAgeSeconds": 15.1,
+      "interpretation": "No actual outside-registry root positive; real near holes waiting state5 neighbors and ready lighting queue. Not a proven cap-causal fix."
+    }
+  },
+  "duo": {
+    "job": 164711913765,
+    "artifact": 18422121574,
+    "conclusion": "failure",
+    "reason": "Fixture duplicate offline Java UUID; first client disconnected on second login. Both START_GAME but no spawn/motion; strictly local identity fixture repair pending."
+  },
+  "productionAcceptance": false,
+  "selection": "do not ship for speed: cloud solo walk faster but sprint slower, near3; exact common raw and ACK 107. No actual stronger-rank witness."
+}
