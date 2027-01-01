@@ -1,0 +1,111 @@
+{
+  "scope": "Cloud-test-only exact donor composition; no release or Nexuz",
+  "artifacts": {
+    "680": {
+      "id": 18418112975,
+      "sha256": "b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0",
+      "member": "PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip",
+      "memberSha256": "b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72"
+    },
+    "689": {
+      "id": 18421077809,
+      "sha256": "7eea61ab3b76029d0b202d939b67c1960ba0710cdcbc6868a6c10a0d16abd430",
+      "member": "PNX-Terra-Stage689-HEADER-TEST.jar",
+      "memberSha256": "34e2079527806924dcfef8b0ec9ed5415daa20571bc3cf326ec581add9145f65"
+    },
+    "684b": {
+      "id": 18421464664,
+      "run": 53191171126,
+      "sha256": "f4e168baa69a576ab534e1c3e0fc55ee1af16483b2910a7b833fd29571b64426"
+    },
+    "688b-999": {
+      "id": 18421942420,
+      "run": 53191060189,
+      "sha256": "de8f89f54bc33f6816cb1507623a1b0b14e5954bb3652124bb103626e1837ff0",
+      "member": "stage688-built/PNX-Terra-Stage688-RLE-TEST.jar",
+      "memberSha256": "d6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f",
+      "seed": 999
+    },
+    "688b-20261228": {
+      "id": 18422810538,
+      "run": 53191060189,
+      "sha256": "c9ee488ace2247af00c535bcf2ef82e1e2d10324536c279d4b30c701defade27",
+      "member": "stage688-built/PNX-Terra-Stage688-RLE-TEST.jar",
+      "memberSha256": "791dfeea8e0ce4624668b908e07debed8b1663ea0c5922b0876425d73ca6e52b",
+      "seed": 20261228
+    },
+    "690-999": {
+      "id": 18421508295,
+      "run": 53190964212,
+      "sha256": "5b747d3faa0cde73b29ab55c9bdab38a7cd4a32a1d5987387234950bccd84ca7",
+      "seed": 999,
+      "cells": 10207
+    },
+    "690-20261228": {
+      "id": 18422067758,
+      "run": 53190964212,
+      "sha256": "3efb9086dded95cb5c26c005aa3b3df46a9eaac4187728bfa14bdcd5aef802f4",
+      "seed": 20261228,
+      "cells": 14714
+    }
+  },
+  "base": {
+    "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+    "adapter": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+    "coreEntries": 44351,
+    "adapterEntries": 6333,
+    "launcher": "3d153b86f22f052c82106d7b9d75dda91a5950214584fe48a91f48a09e5bbd24",
+    "pnxYml": "41e06b202c294307deff4a667ba3d1c3e3772e39ddca773af2660e5108a5c3b3",
+    "properties": "ad444f1f6e53aebb70d6c956d51db8164a6c54585a12547d54e69c8b1d40619e"
+  },
+  "core": {
+    "changed": {
+      "org/powernukkitx/level/PlayerChunkManager.class": [
+        "d89d44a5ad01eb88cc119e3a091350bb34193d440f83c3980d03a02ff535b626",
+        "3f5539749918d335f8b98bf68f59584cae50c230241ca431745dcd5d3525668c"
+      ]
+    },
+    "added": {
+      "org/powernukkitx/level/ActorViewCleanup.class": "728e7da6aa96ff964d0da45d7dc9d63b3ecbdc989a6043a2244350b91e38e030",
+      "org/powernukkitx/NexuzActorLifecycleTrace.class": "d45e8362c2fd2d70063d04d883e34e56fa4b9094fb517d7b8bcca0a80c8cb3be"
+    },
+    "excludedPlayerDonor": {
+      "name": "org/powernukkitx/Player.class",
+      "base": "5f774cb0e0d84a5efac930c6a80db70b7dac5befbcb6040ee33d93630ab621c8",
+      "donor": "c9830bbb2a58e93fcf0d2c200133ffa57a80cefd716b5ae4569800e1b1fc1c73"
+    }
+  },
+  "cache": {
+    "changed": {
+      "org/powernukkitx/terra/TerraGenerator.class": [
+        "30ec5a24698b905798b2bc3c1b2ebd22e05f117397fd09da092c65529c8283cb",
+        "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1"
+      ]
+    },
+    "added": {
+      "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+      "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+      "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+      "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+    }
+  },
+  "header": {
+    "changed": {
+      "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback.class": [
+        "6a2eac12a9ed15fa8f1ce6fbdd3d9846434566a903c08fe9a5ff6b57188802ee",
+        "4544e3a1a506e33179fe2dda1c7b1e1f6e0fc2507a22c600110b2da0e390e5f0"
+      ]
+    },
+    "added": {},
+    "retainedProof": {
+      "name": "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback$Proof.class",
+      "sha256": "311a246864260540400493e236fab954047b7c682ad9363989d2b07dd22ae0e2"
+    }
+  },
+  "newFlags": {
+    "pnxterra.detachedRleCache": false,
+    "pnxterra.detachedRleCache.shadow": false,
+    "pnxterra.readback.stage689.headerReuse": false,
+    "pnxterra.nexuz.actorLifecycleTrace": false
+  }
+}
