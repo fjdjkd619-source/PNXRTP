@@ -57,7 +57,7 @@ jobs:
           python3 "$P/stage311-shared-terrain-memo/transform.py"
           python3 "$P/stage310-stable-state-memo/transform.py"
           python3 "$P/stage315-direct-cached-state/transform.py"
-          python3 "$P/stage651-stable-view-hot-pair/transform.py"
+          python3 "$P/stage662-secondary-hot-pair/source_only.py"
           python3 "$P/stage656-hot-pair-serialized/transform.py"
           python3 "$P/stage662-secondary-hot-pair/transform.py"
           python3 "$P/stage662-secondary-hot-pair/analyze.py" --selftest
