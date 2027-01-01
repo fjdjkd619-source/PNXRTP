@@ -1,0 +1,222 @@
+{
+  "scope": "Cloud-only forensic native source/bytecode audit; no patch, runtime acceptance, Nexuz, or release",
+  "sourceRef": "3e748b1744f1a1d6e1dbcd4dbb0e270646c721a9",
+  "exactInputs": {
+    "stage680Core": {
+      "artifact": 18418112975,
+      "outerSha256": "b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0",
+      "innerSha256": "b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72",
+      "coreSha256": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569"
+    },
+    "stage696Adapter": {
+      "artifact": 18423009610,
+      "outerSha256": "bf170c0bbe5d7600c4e4603f3930ede70b65d95822be8a56da2d9927261c197e",
+      "jarSha256": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae"
+    }
+  },
+  "nativeStage700c": {
+    "run": 53198772809,
+    "originalConclusion": "failure; WAL parser NameError independently being corrected; no stopped CRC proof in this run",
+    "trials": [
+      {
+        "artifact": 18425416983,
+        "bytes": 41159,
+        "zipSha256": "e937b69cfbea41e1f3c28e62c04bb7b638e6e313f902e95615dcd84b0fd02f17",
+        "off": {
+          "logSha256": "40dfe94e8e9cab7eb03942224e3fcbf2bf43a45a3e49471e9e16a409f5ffc00a",
+          "triggerLine": 1465,
+          "fifo": 6,
+          "unloadLine": 1466,
+          "unloadTime": "21:00:34",
+          "closeAbortLine": 1601,
+          "walOpenLine": 1617,
+          "timeoutLine": 1622,
+          "nextUnloadLine": 1632,
+          "nextUnloadTime": "21:01:20"
+        },
+        "on": {
+          "logSha256": "47b54a1f6f3cfaba653ba794877e1920ec2db14095fe129a2163ef582b43c61a",
+          "triggerLine": 2095,
+          "fifo": 8,
+          "unloadLine": 2097,
+          "closeLine": 2239,
+          "closeMs": 759
+        }
+      },
+      {
+        "artifact": 18424498410,
+        "bytes": 43482,
+        "zipSha256": "759c95caa5d1d1542e0bb7a6f5f88f9af5140d5b7682fa7bcb4b190f5f9d787c",
+        "off": {
+          "logSha256": "79b63680502ca11154d57f05ae996de8c1f2e8972ac64bf8f8bbb2fbe489fcd9",
+          "triggerLine": 2099,
+          "fifo": 13,
+          "unloadLine": 2101,
+          "closeLine": 2236,
+          "closeMs": 1139,
+          "duplicateErrorsObservedByExistingStage700Audit": true
+        },
+        "on": {
+          "logSha256": "23a64953c8600816b1217a2e7c5673717811741985d64a67da9207b6580004f2",
+          "triggerLine": 1585,
+          "fifo": 8,
+          "unloadLine": 1586,
+          "unloadTime": "21:01:04",
+          "closeAbortLine": 1861,
+          "walOpenLine": 1877,
+          "timeoutLine": 1882,
+          "nextUnloadLine": 1892,
+          "nextUnloadTime": "21:01:49"
+        }
+      }
+    ]
+  },
+  "classEvidence": [
+    {
+      "name": "org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime$1.class",
+      "sha256": "1f7ca3a45afd45d92e4c9f09512ab5651032c7b24b5201a09947f9f5c6625ef8",
+      "method": "isInFlight(ChunkPos)Z",
+      "codeLength": 75,
+      "instructions": [
+        "4 get shutdownStarted; 7 ifeq 59",
+        "17 Server.isRunning; 20 ifne 59",
+        "35 Level.getChunkGenerationDiagnostic; 38 chunkState; 47 isActive",
+        "71 Level.isChunkGenerating; 74 ireturn"
+      ],
+      "interpretation": "Active-only diagnostic applies only when runtime shutdown and global server not running; explicit unload uses demand/queue-inclusive branch."
+    },
+    {
+      "name": "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.class",
+      "sha256": "fc916edd914b025b1e8e4bd1298519cf79c4fdfc9c911936794e245fbe7b79b6",
+      "method": "close()V",
+      "codeLength": 454,
+      "instructions": [
+        "1 beginClose",
+        "14 retry executor awaitTermination",
+        "97 requestedAnchors",
+        "235 requester.canObserveInFlight",
+        "279 requester.isInFlight",
+        "414 requestedAnchors clear only after drain"
+      ]
+    },
+    {
+      "name": "org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class",
+      "sha256": "b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94",
+      "method": "close()V",
+      "codeLength": 1007,
+      "instructions": [
+        "91 beginShutdown",
+        "135 PnxLevelExecutor.drainClosingBatch",
+        "758 scheduler.close",
+        "783 journal.close"
+      ],
+      "interpretation": "Scheduler timeout occurs before journal close and is not equivalent to successful durable drain."
+    },
+    {
+      "name": "org/powernukkitx/level/Level.class",
+      "sha256": "1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01",
+      "methods": [
+        {
+          "name": "close()V",
+          "codeLength": 148,
+          "instructions": [
+            "5 closing.set(true)",
+            "12 manager.closeReadinessPriority",
+            "19 chunkIoTaskTracker.stopAccepting",
+            "93 or 140 LevelLifecycleHooks.fire",
+            "107 or 144 remove"
+          ]
+        },
+        {
+          "name": "isChunkGenerating(II)Z",
+          "codeLength": 10,
+          "instructions": [
+            "6 manager.isGenerating"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "org/powernukkitx/level/generator/ChunkGenerationManager.class",
+      "sha256": "af42f0a83ed0e783b3ed4c0eb3e46f1c029ed5ae09b955729b25c54f0ac24e35",
+      "methods": [
+        {
+          "name": "isGenerating(II)Z",
+          "codeLength": 159,
+          "instructions": [
+            "14 demands.containsKey; 17 ifeq 22",
+            "62 state.isActive",
+            "74 generationQueueLock.lock; 124 requestsByState.containsKey"
+          ]
+        },
+        {
+          "name": "schedule()V",
+          "codeLength": 110,
+          "instructions": [
+            "4 Level.isClosing; 7 ifne 33 return",
+            "17 Server.isRunning; 20 ifeq 33 return"
+          ]
+        },
+        {
+          "name": "runScheduler()V",
+          "codeLength": 224,
+          "instructions": [
+            "4 Level.isClosing; 7 ifne 33",
+            "17 Server.isRunning; 20 ifeq 33",
+            "75 refill"
+          ]
+        },
+        {
+          "name": "launch(Candidate)Z",
+          "codeLength": 177,
+          "instructions": [
+            "20 Level.isClosing",
+            "72 compareAndSetGenerationState",
+            "84 inFlight.incrementAndGet",
+            "96 Level.retainGenerationTask",
+            "113 ForkJoinPool.execute"
+          ],
+          "interpretation": "Closing gate and CAS+retain+submit are separate operations; no generationQueueLock between them."
+        }
+      ]
+    },
+    {
+      "name": "org/powernukkitx/Server.class",
+      "sha256": "8fe96ae9141c2b6139c0a417d5b3af79aa4c6ab387c80b8462f000fec01efc3b",
+      "methods": [
+        {
+          "name": "unloadLevel(Level,Z)Z",
+          "codeLength": 29,
+          "instructions": [
+            "25 Level.unload"
+          ]
+        },
+        {
+          "name": "shutdown()V",
+          "codeLength": 34,
+          "instructions": [
+            "29 isRunning.compareAndSet(true,false)"
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceNotes": [
+    "Stage700CloseProbe.java exact trigger emits P121_STAGE700 TRIGGER then calls Server.unloadLevel(level,true), logs CLOSE_RESULT and only then calls Server.shutdown. This is explicit level unload, not global shutdown; failure catch calls shutdown after error.",
+    "Base source PnxGenerationJournalRuntime.java 130–145 agrees with exact adapter bytecode; CrossChunkDependencyScheduler.java 772–850 rejects new work/fails pending barriers, waits active tickets/requester calls/sessions then checks requested anchors. Native class is patched, line numbers differ from base.",
+    "Level.java 1092–1121 sets closing before lifecycle hook. Core manager source is prior to some exact Stage680 overlays; exact actual schedule and runScheduler additionally reject !server.isRunning. Base Level.java 9015–9026 and manager 556–597 explicitly classify GenerationDiagnostic as non-atomic and unsuitable for decisions.",
+    "Base ChunkGenerationManager.java 208–267 requestToState registers/coalesces demand and target futures, no close fence. 280–307 driveDemand worker schedules a Level-owner handoff, may fail on cancellation. 1213–1238 launch closing check then CAS then retain; 1241–1348 completion can CAS to stable before finishTask; 1490–1498 finishTask releases generation references; 1544–1599 failDemand releases driven ownership and completes futures exceptionally. Stable-state-only snapshots cannot prove absence of a task with outstanding completion/ref."
+  ],
+  "conclusion": "Strong exact causal liveness lead: a retained accepted demand/queued anchor can remain reported in-flight after explicit unload sets closing and prevents scheduler refill, while adapter still selects normal demand-inclusive isGenerating because global server remains running. This explains a possible permanent wait matching the exact two observed timeouts, but specific stalled anchor identities/states were not sampled at timeout. Do not equate this with proved worker deadlock or change original CI result. Normal global shutdown takes a distinct branch and must be tested separately; it is not a waiver for the explicit unload bug. No safe adapter-only active-state branch expansion.",
+  "rejectedShortcuts": [
+    "Treating level.isClosing alone as sufficient to ignore outstanding demand; diagnostic snapshots are non-atomic, launch can cross the closing flag and async completion may still own references.",
+    "Completing/canceling only returned CompletableFuture without native demand/retention terminal ownership.",
+    "Clearing requestedAnchors or pendingFinalizations, forcing ACK/COMPLETE, lowering timeout, skipping scheduler close, treating successful process exit as durable proof."
+  ],
+  "proposedDesign": [
+    "Native manager explicit lifecycle admission latch synchronized with demand registration, acquisition/handoff, enqueue and launch CAS/retain/submission; closing flag alone does not guarantee no new owners.",
+    "Stop new dequeue/launch and guarantee racing admitted tasks are registered before close examines ownership. Track real submitted and suspended continuations plus publication callbacks with native generation refs until completion or controlled durable deferral. No worker wait under queue lock or callbacks under owner locks.",
+    "Fail only terminal canceled unlaunched demands via ControlledGenerationShutdownException, release their native driven ownership after no launch possible, preserve any already-persisted or pending WAL obligations and cold replay provenance. No normal ready transitions, fabricated ACK, or destructive queue clear without ownership proof.",
+    "Use a separate exact native controlled experiment with headless explicit unload while running and real ordinary shutdown contrasted, ordered active/queued/canceled/replayed witnesses. Test raced request/launch boundary, active suspended stages, Level owner handoff, pending storage-complete callbacks, exact stopped CRC WAL raw/ACK, restart/replay with no duplicate/omission, no retention leak, two seeds. Do not change Stage700d trigger or claim global shutdown equivalent."
+  ]
+}
