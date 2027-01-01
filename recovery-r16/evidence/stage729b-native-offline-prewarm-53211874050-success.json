@@ -1,0 +1,1542 @@
+{
+  "stage": "729b",
+  "scope": "Successful no-client cloud-only exact speed1 manual spawn prewarm and same-world persisted scan. No foreground/mobile/Nexuz or release claim. Original Stage729 red unchanged.",
+  "run": 53211874050,
+  "job": 164782359014,
+  "artifact": 18431196284,
+  "artifactBytes": 42159,
+  "artifactSHA256": "f60847c3c01ceab877b5d852a23eb9122fa70193b61a3842d09b74da7b0bbe71",
+  "runHead": "78a2c361e869dd2ffceac5e07eb589b22fbda519",
+  "conclusion": "success",
+  "method": "Downloaded exact private artifact into memory; outer SHA checked vs Actions metadata and ZIP CRC test passed. Compared result JSON against terminal job marker and both per-phase partial files (exact). Independently parsed all native raw prephysics SHA records, unique native persist callback coords, one each and raw line before callback; exact radius96 circle coords on fresh; zero raw/callback on resume. Native logs confirm same immutable world seed/pack/engine, Stage686 autoTravel false, loopback and no login, clean level unload/stop. WAL bytes not in artifact; no independent CRC/ACK parse or physical old cell retrieval claim.",
+  "actual": {
+    "fresh": {
+      "complete": 112,
+      "deferredBeforeEntry": 0,
+      "errors": 0,
+      "expectedUniqueCursorTargets": 113,
+      "nativeCursorVerified": true,
+      "nativeExit": 0,
+      "pending": 0,
+      "persistedObservations": 113,
+      "phase": "fresh",
+      "physicalCpuAffinity": [
+        0,
+        1,
+        2
+      ],
+      "radiusBlocks": 96,
+      "requests": 112,
+      "runtimeReadySkips": 0,
+      "runtimeTotalBytes": 713286794,
+      "startupSeconds": 29.776,
+      "verifiedCursorSeconds": 700.548,
+      "worldDbBytes": 3205900,
+      "worldTreeBytes": 3212473,
+      "wrappers": 112
+    },
+    "resume": {
+      "complete": 0,
+      "deferredBeforeEntry": 0,
+      "errors": 0,
+      "expectedUniqueCursorTargets": 113,
+      "nativeCursorVerified": true,
+      "nativeExit": 0,
+      "pending": 0,
+      "persistedObservations": 113,
+      "phase": "resume",
+      "physicalCpuAffinity": [
+        0,
+        1,
+        2
+      ],
+      "radiusBlocks": 96,
+      "requests": 0,
+      "runtimeReadySkips": 0,
+      "runtimeTotalBytes": 710213074,
+      "startupSeconds": 25.269,
+      "verifiedCursorSeconds": 36.532,
+      "worldDbBytes": 388664,
+      "worldTreeBytes": 395237,
+      "wrappers": 0
+    },
+    "scope": "No clients; actual native bounded spawn requests and persisted audit, not movement or cold login or production acceptance"
+  },
+  "freshNativeEntriesPerSecond": 0.15987484083888612,
+  "resumeNativeNewRequests": 0,
+  "comparisonOriginal": {
+    "run": 53210263259,
+    "artifact": 18430436993,
+    "sha256": "3c4ea81cd07aad78f213a82ad67f0e92cc9e3469a8c3a824ea7aa83619e179d3",
+    "originalRed": true,
+    "oldFreshSeconds": 688.648,
+    "newFreshSeconds": 700.548,
+    "deltaSeconds": 11.899999999999977,
+    "relativePercent": 1.728023605673723,
+    "oldNativeEntriesPerSecond": 0.16263751582811536,
+    "oldRawRows": 113,
+    "newRawRows": 113,
+    "common": 113,
+    "differences": [],
+    "oldOnly": [],
+    "newOnly": [],
+    "allRawExact": true,
+    "newNonempty": 113,
+    "newTotalProjectedCells": 95643
+  },
+  "diskScope": "Native reported stopped-world sizes only from exact runner partial/result files; bytes themselves absent from archive. DB shrink across restart is measured (likely storage compaction but no specific cause claimed), no world-size extrapolation or phone use.",
+  "identityAndAccessLogs": "fresh\nIMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254; no WAL\n22:50:17 [main] [INFO] [PNXRTP]: PNXRTP Stage686 foreground-first travel; optIn=false; manual spawn remains explicit\n22:50:18 [main] [INFO] Opening server on 127.0.0.1:27052\n22:50:19 [main] [INFO] Радиус генерации: 96 блоков.\n22:50:19 [main] [INFO] Скорость генератора установлена: 1. Чем выше число, тем чаще запросы.\n22:50:19 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254\n22:50:19 [main] [INFO] Режим SPAWN; максимум 2 собственных незавершённых запросов. Радиус спавна: 96 блоков.\n23:02:00 [main] [INFO] Статус: Остановлен остановлен\nplayer login lines []\nresume\nPNXRTP start mode=resume Java25 CPUs=3\n23:02:26 [main] [INFO] [PNXRTP]: PNXRTP Stage686 foreground-first travel; optIn=false; manual spawn remains explicit\n23:02:27 [main] [INFO] Opening server on 127.0.0.1:27052\n23:02:28 [main] [INFO] Радиус генерации: 96 блоков.\n23:02:28 [main] [INFO] Скорость генератора установлена: 1. Чем выше число, тем чаще запросы.\n23:02:29 [main] [INFO] Режим SPAWN; максимум 2 собственных незавершённых запросов. Радиус спавна: 96 блоков.\n23:02:54 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254\n23:03:05 [main] [INFO] Статус: Остановлен остановлен\nplayer login lines []\n",
+  "actualArtifactSummary": "archive 42159 f60847c3c01ceab877b5d852a23eb9122fa70193b61a3842d09b74da7b0bbe71 CRC None ['offline-fresh-partial.json', 'offline-fresh.log', 'offline-native-result.json', 'offline-resume-partial.json', 'offline-resume.log']\nresult {\"scope\": \"No clients; actual native bounded spawn requests and persisted audit, not movement or cold login or production acceptance\", \"fresh\": {\"phase\": \"fresh\", \"radiusBlocks\": 96, \"expectedUniqueCursorTargets\": 113, \"physicalCpuAffinity\": [0, 1, 2], \"startupSeconds\": 29.776, \"verifiedCursorSeconds\": 700.548, \"wrappers\": 112, \"requests\": 112, \"deferredBeforeEntry\": 0, \"complete\": 112, \"errors\": 0, \"persistedObservations\": 113, \"runtimeReadySkips\": 0, \"pending\": 0, \"nativeExit\": 0, \"worldDbBytes\": 3205900, \"worldTreeBytes\": 3212473, \"runtimeTotalBytes\": 713286794, \"nativeCursorVerified\": true}, \"resume\": {\"phase\": \"resume\", \"radiusBlocks\": 96, \"expectedUniqueCursorTargets\": 113, \"physicalCpuAffinity\": [0, 1, 2], \"startupSeconds\": 25.269, \"verifiedCursorSeconds\": 36.532, \"wrappers\": 0, \"requests\": 0, \"deferredBeforeEntry\": 0, \"complete\": 0, \"errors\": 0, \"persistedObservations\": 113, \"runtimeReadySkips\": 0, \"pending\": 0, \"nativeExit\": 0, \"worldDbBytes\": 388664, \"worldTreeBytes\": 395237, \"runtimeTotalBytes\": 710213074, \"nativeCursorVerified\": true}}\nphase fresh lines 4601 stopped [(3, 'IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254; no WAL'), (109, '22:50:18 [main] [INFO] Done (24.007s)! For help, type \"help\" or \"?\"'), (120, '22:50:19 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254'), (4584, '23:02:00 [main] [INFO] [PNXRTP]: PNXRTP: requested spawn area has verified persisted finalization records.'), (4598, '23:02:01 [main] [INFO] Unloading level \"world\"'), (4599, '23:02:01 [main] [INFO] Unloading level \"world\"'), (4600, '23:02:01 [main] [INFO] Unloading level \"world\"'), (4601, '23:02:01 [main] [INFO] Stopping other threads')]\nfinal status\n23:02:00 [main] [INFO] Обёртки запросов: 112; входов в ядро: 112; отложено до входа: 0; COMPLETE+lighting без hold: 112; ошибок/отмен: 0\n23:02:00 [main] [INFO] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 113; готовые в памяти: 0\n23:02:00 [main] [INFO] Незавершённые собственные запросы: 0/2; память 20%; TPS 20.0\nraw 113 expected intersection 113 callback 113 raw callback exact True expected coords exact True\ndurable errors []\npartial exact result True\nphase resume lines 184 stopped [(104, '23:02:27 [main] [INFO] Done (23.891s)! For help, type \"help\" or \"?\"'), (146, '23:02:54 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] IMMUTABLE_BASE_V1_RUNTIME_OPEN world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed engine=1acc7a2a6fb574e3ecbf9a69e67f76563be3d69eabc51e5ea9b7af4f2e285254'), (167, '23:03:05 [main] [INFO] [PNXRTP]: PNXRTP: requested spawn area has verified persisted finalization records.'), (181, '23:03:06 [main] [INFO] Unloading level \"world\"'), (182, '23:03:06 [main] [INFO] Unloading level \"world\"'), (183, '23:03:06 [main] [INFO] Unloading level \"world\"'), (184, '23:03:06 [main] [INFO] Stopping other threads')]\nfinal status\n23:03:05 [main] [INFO] Обёртки запросов: 0; входов в ядро: 0; отложено до входа: 0; COMPLETE+lighting без hold: 0; ошибок/отмен: 0\n23:03:05 [main] [INFO] Подтверждённые записи DONE в LevelDB (наблюдения, не уникальный итог мира): 113; готовые в памяти: 0\n23:03:05 [main] [INFO] Незавершённые собственные запросы: 0/2; память 20%; TPS 20.0\nraw 0 expected intersection 0 callback 0 raw callback exact True expected coords exact False\ndurable errors []\npartial exact result True\n",
+  "actualNativeDetail": {
+    "fresh": {
+      "rawAndCallback": {
+        "0,0": {
+          "cells": 658,
+          "sha256": "e0da522f2c6e8165b0f72ade98f111e2214723dd9735b7d301c78f1366ed1285",
+          "line": 775,
+          "callbackLine": 776
+        },
+        "1,-1": {
+          "cells": 894,
+          "sha256": "15ab5f2588bc8f3775a29f04565e2d087fc14b27d45788767d0e332d0f14e005",
+          "line": 793,
+          "callbackLine": 794
+        },
+        "1,0": {
+          "cells": 897,
+          "sha256": "fc548a3eb7c601b310839c5ef1ad57fdbda571c2405a1a55604f91a32619353e",
+          "line": 808,
+          "callbackLine": 809
+        },
+        "1,1": {
+          "cells": 882,
+          "sha256": "551869a599a117d6625e5eebd1feb4610ec928acf694dada5b8dae72b15f4c48",
+          "line": 885,
+          "callbackLine": 886
+        },
+        "0,1": {
+          "cells": 882,
+          "sha256": "4423f46e9327524778958dd96b10492f97fb31d466c5dbd554d2b4d44de44f72",
+          "line": 905,
+          "callbackLine": 906
+        },
+        "-1,1": {
+          "cells": 486,
+          "sha256": "7438d443d036ab1f613c64787b6d88a0317fcd869c7796d384bd70699a5298d9",
+          "line": 969,
+          "callbackLine": 970
+        },
+        "-1,0": {
+          "cells": 793,
+          "sha256": "238d22d50a33efe34ec6ead729da324db088f687eaeb1ff69b90ef35ca9c9024",
+          "line": 1011,
+          "callbackLine": 1012
+        },
+        "-1,-1": {
+          "cells": 883,
+          "sha256": "52f464b18f1a1646819d7c58047577bd344406d1760b5ae521a86b8e06b3c2c7",
+          "line": 1039,
+          "callbackLine": 1040
+        },
+        "0,-1": {
+          "cells": 418,
+          "sha256": "39a43e7c70af446afdaafe48661229537ab866dd0e38460a3dc6670ca98f0d35",
+          "line": 1043,
+          "callbackLine": 1044
+        },
+        "2,-2": {
+          "cells": 1376,
+          "sha256": "8763100b84449e08249e85e7e87c263dd502538c7905832a755572f9a565448f",
+          "line": 1230,
+          "callbackLine": 1231
+        },
+        "2,-1": {
+          "cells": 1280,
+          "sha256": "949559640b88f37bf3460d7ab9048596b6bfe443a7e149987882f476eac1255e",
+          "line": 1253,
+          "callbackLine": 1254
+        },
+        "2,0": {
+          "cells": 392,
+          "sha256": "54349124dc6e80b84c7de04bc42fdfb0fd17f5d0047f5da0e072bab35df87a5f",
+          "line": 1284,
+          "callbackLine": 1285
+        },
+        "2,1": {
+          "cells": 374,
+          "sha256": "32e7bcd7724da22defa7734738acd1ac953ef4044206e3c36ec8ad96a117fe4e",
+          "line": 1299,
+          "callbackLine": 1300
+        },
+        "2,2": {
+          "cells": 224,
+          "sha256": "6a1cedf7a1fc2caeb4e5f6335e83ff64d3dcaa610a883e226c5b3bf671241853",
+          "line": 1399,
+          "callbackLine": 1401
+        },
+        "1,2": {
+          "cells": 527,
+          "sha256": "31e5e1b21a586a0609ba9da582f2861b139a53a40f6971ec8cae81c37e518902",
+          "line": 1412,
+          "callbackLine": 1413
+        },
+        "0,2": {
+          "cells": 484,
+          "sha256": "beaf09516c8de9d6cf92539fca3e1fabc971bdd7a2c4966324fd71c72cba168b",
+          "line": 1418,
+          "callbackLine": 1419
+        },
+        "-1,2": {
+          "cells": 520,
+          "sha256": "c56b3d5f335dbd5d19e682d5cc9ce2f09b311dccabb10811746ac30d2b0803b2",
+          "line": 1450,
+          "callbackLine": 1451
+        },
+        "-2,2": {
+          "cells": 887,
+          "sha256": "59aae906a7333422b5610adcbc736450b9b416a23d12dde9bd5da6baf0abbcd7",
+          "line": 1549,
+          "callbackLine": 1550
+        },
+        "-2,1": {
+          "cells": 900,
+          "sha256": "46c407aa67e42a5cffaffab1aacc659203b41fbe1944bfadfc8fabab950b810d",
+          "line": 1566,
+          "callbackLine": 1567
+        },
+        "-2,0": {
+          "cells": 836,
+          "sha256": "9f539a142c229c33d31f4942936ea08354b5aa25508f050f078de9f852d97ee3",
+          "line": 1600,
+          "callbackLine": 1601
+        },
+        "-2,-1": {
+          "cells": 802,
+          "sha256": "70ac829ea7ce627c767aabe38ce12a17b72e59c79e2ec89720e1d1094a585e61",
+          "line": 1606,
+          "callbackLine": 1607
+        },
+        "-2,-2": {
+          "cells": 401,
+          "sha256": "06f78c98a9eccf157b01f6eaf58553049207d260443448b3a84c6096448a9d01",
+          "line": 1716,
+          "callbackLine": 1717
+        },
+        "-1,-2": {
+          "cells": 894,
+          "sha256": "37f6aa1aa5eaf666f54752906c70d66406131e3297779683e5f2ac2997feae1c",
+          "line": 1722,
+          "callbackLine": 1723
+        },
+        "0,-2": {
+          "cells": 734,
+          "sha256": "b659a84e68640e2e2396b0b445eb00d69c39c5d3749b62f9bda119e03ad69942",
+          "line": 1726,
+          "callbackLine": 1727
+        },
+        "1,-2": {
+          "cells": 787,
+          "sha256": "99ef455a183e3ccbe2088b9a5476ee66c241c958edf9513b3a20c15f07029cd2",
+          "line": 1730,
+          "callbackLine": 1737
+        },
+        "3,-3": {
+          "cells": 1727,
+          "sha256": "64f02ad44f9b6c674e2e34b4fac23bf018de9beec757c17cbadbb0dd907b252c",
+          "line": 1882,
+          "callbackLine": 1883
+        },
+        "3,-2": {
+          "cells": 1530,
+          "sha256": "30f822d821f9a69a4f5791ccf661af1c7b16e2d1acd4723e646ed1f698b2513b",
+          "line": 1888,
+          "callbackLine": 1889
+        },
+        "3,-1": {
+          "cells": 1807,
+          "sha256": "6798256764a86da2cc43d30e47b79ad654370592d36dd1d68682a816a3303681",
+          "line": 1921,
+          "callbackLine": 1922
+        },
+        "3,0": {
+          "cells": 667,
+          "sha256": "820f6cddd38dc2486cc263ce801d9c4c9c26f5c6aef7b0ce13dd64292deabfbc",
+          "line": 1945,
+          "callbackLine": 1946
+        },
+        "3,1": {
+          "cells": 418,
+          "sha256": "6a3510bc4a24b58435fd2ca18c77d20f1ab75b577d4dacf113ca5d34a3daf24c",
+          "line": 1951,
+          "callbackLine": 1952
+        },
+        "3,2": {
+          "cells": 317,
+          "sha256": "a05320016275ad579f1cd9a46d5751b654c547627fe58ee06b4199fe99cfce59",
+          "line": 1966,
+          "callbackLine": 1967
+        },
+        "3,3": {
+          "cells": 528,
+          "sha256": "1eec66acf6af665243d86dbf38f3870dc93cd9c193990711fd2e4c4feba09a11",
+          "line": 2024,
+          "callbackLine": 2025
+        },
+        "2,3": {
+          "cells": 523,
+          "sha256": "548511232adb61293cd1dac27abc6cfb72eeafd408f08dbe2b7088aa5f05e1c8",
+          "line": 2040,
+          "callbackLine": 2041
+        },
+        "1,3": {
+          "cells": 706,
+          "sha256": "5f1294ea50838a6f3506ea20c5177ecb2c8dbe4d7157b55419ac520c98eb1667",
+          "line": 2062,
+          "callbackLine": 2063
+        },
+        "0,3": {
+          "cells": 523,
+          "sha256": "4e38d8ce64694c3e54d206c59dd0c7c8a76a8304c56bc9504054dd5ffa3464b7",
+          "line": 2086,
+          "callbackLine": 2087
+        },
+        "-1,3": {
+          "cells": 538,
+          "sha256": "71bcb265802062a9a5ac7f9eb84e7dd54f91cce5c97cb65b23fe4ac55e38a53a",
+          "line": 2098,
+          "callbackLine": 2099
+        },
+        "-2,3": {
+          "cells": 710,
+          "sha256": "3bbcae354f53a607635fcb1083aab60b24f4ad36de70d58cc07775f708d072ba",
+          "line": 2112,
+          "callbackLine": 2113
+        },
+        "-3,3": {
+          "cells": 776,
+          "sha256": "521587bbd8a9ab31baca707d747214bdc8339d07c4bd7672162dd19df4827bd1",
+          "line": 2172,
+          "callbackLine": 2173
+        },
+        "-3,2": {
+          "cells": 755,
+          "sha256": "f3294424f5785c533450d7a0013264a7d1ef342a46c0bc6e0e83518f70e93e8f",
+          "line": 2189,
+          "callbackLine": 2190
+        },
+        "-3,1": {
+          "cells": 658,
+          "sha256": "5ff18fbb43fbce25ad96bcb5d24a28d84892a0a9e8be39773b641eebc09493b5",
+          "line": 2195,
+          "callbackLine": 2196
+        },
+        "-3,0": {
+          "cells": 538,
+          "sha256": "29370d9dea2c992f6e4c5ba7bb329e69b459a6a983000d8cc8783a4b3b6defad",
+          "line": 2219,
+          "callbackLine": 2220
+        },
+        "-3,-1": {
+          "cells": 448,
+          "sha256": "262390cb0342d2ad64a05623dbcf4ac459727ddf44a3f58cb8bfdc0bfaf03807",
+          "line": 2235,
+          "callbackLine": 2236
+        },
+        "-3,-2": {
+          "cells": 406,
+          "sha256": "d90b5af4598559f76059dbc60a49dbece97179fd723b52177bcd08463e1d2dfb",
+          "line": 2241,
+          "callbackLine": 2242
+        },
+        "-3,-3": {
+          "cells": 762,
+          "sha256": "073b407fa87292c6c2729fb4e8b75cfdcf8490d3ef2b473c30f5719cb8d15190",
+          "line": 2301,
+          "callbackLine": 2302
+        },
+        "-2,-3": {
+          "cells": 917,
+          "sha256": "da3ea2a0fcf82f579bcdfb3dee0261c40eec11fee11b6172d2e1b1cbe5eb8659",
+          "line": 2307,
+          "callbackLine": 2308
+        },
+        "-1,-3": {
+          "cells": 354,
+          "sha256": "449ae0a28cdc19198c1d3cb0aa522505eb72c45d128c73dc3f28be2445851a94",
+          "line": 2313,
+          "callbackLine": 2314
+        },
+        "0,-3": {
+          "cells": 421,
+          "sha256": "415d92b90131796030fa55a34c4e44599f5249bc6c4df6b3943d42ea1851b3d1",
+          "line": 2333,
+          "callbackLine": 2334
+        },
+        "1,-3": {
+          "cells": 976,
+          "sha256": "f6d274667c562685e797bc288279517e46b92114ea3373d974ddc8a894e90519",
+          "line": 2337,
+          "callbackLine": 2338
+        },
+        "2,-3": {
+          "cells": 1599,
+          "sha256": "8ac3117a6cf7375c64a126d5b522fe22041e5fba4ca185818f293bf16bae9df9",
+          "line": 2353,
+          "callbackLine": 2354
+        },
+        "4,-3": {
+          "cells": 815,
+          "sha256": "3a6bc56bffe48fc991578878bbf0301a532c9bda37ffc5d6f1b0e26037abbaf2",
+          "line": 2543,
+          "callbackLine": 2544
+        },
+        "4,-4": {
+          "cells": 917,
+          "sha256": "71bc48ed64ff421381d71b606678cf9ce1b0f29443dd6f8693c2290fd2784c68",
+          "line": 2548,
+          "callbackLine": 2549
+        },
+        "4,-2": {
+          "cells": 762,
+          "sha256": "4a8ee349703c8d695804fa41457af40d6635e86e758dbc4d763020e6d33343c1",
+          "line": 2572,
+          "callbackLine": 2573
+        },
+        "4,-1": {
+          "cells": 1315,
+          "sha256": "3d37e28f8797ceed2044da3dfe9d4b980ab528fe373889d4e21418ed5fe4f482",
+          "line": 2599,
+          "callbackLine": 2600
+        },
+        "4,0": {
+          "cells": 722,
+          "sha256": "f8a4e97504eb0ad9967e51edbc48f17a93c6bd610a36753a68738b6c66cb9096",
+          "line": 2619,
+          "callbackLine": 2620
+        },
+        "4,1": {
+          "cells": 639,
+          "sha256": "74467ca1b3a9f96a73857254bb4bf60813591ba29bee4ddb91a0fbc07b1ac306",
+          "line": 2634,
+          "callbackLine": 2635
+        },
+        "4,2": {
+          "cells": 440,
+          "sha256": "26662666c9f48f31a9075b66ddd171e959369d17711389d899bcde9ae6aaba33",
+          "line": 2674,
+          "callbackLine": 2675
+        },
+        "4,3": {
+          "cells": 1103,
+          "sha256": "9d34d2316a164983af7c75f7ddb8a871452ad015a1c9cd4c87bc3527f971ec00",
+          "line": 2689,
+          "callbackLine": 2690
+        },
+        "4,4": {
+          "cells": 664,
+          "sha256": "43dea31025f7abe6b203f82e9db99f8f9c24abe67b70c0f945d93b46c0c7060e",
+          "line": 2819,
+          "callbackLine": 2821
+        },
+        "3,4": {
+          "cells": 763,
+          "sha256": "c35b5e81c35f13da794e84fd0de243efe473461d6f92813d7e631a805975c505",
+          "line": 2833,
+          "callbackLine": 2834
+        },
+        "2,4": {
+          "cells": 533,
+          "sha256": "17925907d08c8d4a37b1ab513a6c94b1e8b973e953781320516cb619d3044566",
+          "line": 2848,
+          "callbackLine": 2849
+        },
+        "1,4": {
+          "cells": 675,
+          "sha256": "3fb313ec1b5c6ad72fbe35f57741c4ca18662d7c3a29cd92d3fe474cc8610332",
+          "line": 2882,
+          "callbackLine": 2883
+        },
+        "0,4": {
+          "cells": 618,
+          "sha256": "cfc45931d9e4c69ea1c1448b1500e0d34a33853128207d72ff40f52ae0e411ed",
+          "line": 2898,
+          "callbackLine": 2899
+        },
+        "-1,4": {
+          "cells": 569,
+          "sha256": "f8bfac97127fe26dafc5e20dee8f443350e21f089ca891a6f3b91c3e0a2ecf5b",
+          "line": 2913,
+          "callbackLine": 2914
+        },
+        "-2,4": {
+          "cells": 901,
+          "sha256": "ebf5f32237635d560abca8644f428d08e25e571c4ddefde622bbcd3df0c2d6b7",
+          "line": 2955,
+          "callbackLine": 2956
+        },
+        "-3,4": {
+          "cells": 895,
+          "sha256": "7f71e8a0be6022e5eaabdf0a33bf29c6058f84f43a0a11a9a7a97d4d47a67acd",
+          "line": 2970,
+          "callbackLine": 2971
+        },
+        "-4,4": {
+          "cells": 1029,
+          "sha256": "f2bac07ad4d318b438f03b22dfb736b66c0b6e68456a60b04dac063c698218d0",
+          "line": 3080,
+          "callbackLine": 3081
+        },
+        "-4,3": {
+          "cells": 791,
+          "sha256": "f39827e3e378420ab4d0b6f7ba612c9695461c1fa45485174e4d7a0ad083c04b",
+          "line": 3092,
+          "callbackLine": 3093
+        },
+        "-4,2": {
+          "cells": 798,
+          "sha256": "af763bb60508d6da3efa726310f716759cb6927b3f637d0bf95c97625e693bcc",
+          "line": 3123,
+          "callbackLine": 3124
+        },
+        "-4,1": {
+          "cells": 1166,
+          "sha256": "9c35c27b2b2a6e71362158e4b1d214a8fe23f585f92b101a742a1f1f557c1911",
+          "line": 3140,
+          "callbackLine": 3141
+        },
+        "-4,0": {
+          "cells": 1670,
+          "sha256": "5529328020d86779dc059b4e57a44f51ef89c49e85eff66f537c18cca47c4b6c",
+          "line": 3174,
+          "callbackLine": 3175
+        },
+        "-4,-1": {
+          "cells": 548,
+          "sha256": "43a387f91f177db2e677ecc7cd1033a78bb8ed1a864885212d6cc0d560cdb75b",
+          "line": 3191,
+          "callbackLine": 3192
+        },
+        "-4,-2": {
+          "cells": 1271,
+          "sha256": "5982592c3b2983f140c855329a73ca441400a80833b04417c6f9824f1060ddff",
+          "line": 3226,
+          "callbackLine": 3227
+        },
+        "-4,-3": {
+          "cells": 976,
+          "sha256": "f04f77c5099df4313e259684d9ceca7d7a164ac44699d2d445364bb469cbb6d8",
+          "line": 3238,
+          "callbackLine": 3239
+        },
+        "-4,-4": {
+          "cells": 1461,
+          "sha256": "6d1514654e11b026f69d67fd9a27b1a108e08fea6f6f0ab93deea129377a43d6",
+          "line": 3342,
+          "callbackLine": 3343
+        },
+        "-3,-4": {
+          "cells": 1223,
+          "sha256": "c8cfc3822a8342f1ecaf03dedff1a48e8a863f8e1d7bd6aea54765a10a8dc8c5",
+          "line": 3354,
+          "callbackLine": 3355
+        },
+        "-2,-4": {
+          "cells": 751,
+          "sha256": "1c94d1aefb6c88557ca6878112a9fe2fbac755c33c2f4211eb84e231df19a3eb",
+          "line": 3360,
+          "callbackLine": 3361
+        },
+        "-1,-4": {
+          "cells": 475,
+          "sha256": "a5da76e9aa9cc1acd104f6f1247f6d387ea1fe9023580f69ad28a774bd51ac31",
+          "line": 3366,
+          "callbackLine": 3367
+        },
+        "0,-4": {
+          "cells": 611,
+          "sha256": "e9f6b89c0f3c62c2b49a9456d79ce943dcfc2dec4f980080fc04ffa098b509e6",
+          "line": 3390,
+          "callbackLine": 3391
+        },
+        "1,-4": {
+          "cells": 1619,
+          "sha256": "7ef3ffc9a05a2264b9bf8f25505d2e627ae694bd79d89ba4bd30ad8e5b68e073",
+          "line": 3396,
+          "callbackLine": 3397
+        },
+        "2,-4": {
+          "cells": 1030,
+          "sha256": "72b4ab3aab904f0b45cb7f474373d4d8484894fd0e8cb45eecc6866eb31c5671",
+          "line": 3418,
+          "callbackLine": 3419
+        },
+        "3,-4": {
+          "cells": 585,
+          "sha256": "110e5dde96cb7411e38e13dbfc8d2719a99fa1aecd2370e0aa730e613ed83444",
+          "line": 3422,
+          "callbackLine": 3423
+        },
+        "5,-3": {
+          "cells": 555,
+          "sha256": "4f89465deeff27365f5296e6c3bb3d85a114f437869fb529b9973faa61177672",
+          "line": 3498,
+          "callbackLine": 3499
+        },
+        "5,-2": {
+          "cells": 1149,
+          "sha256": "77032c2e0a53a2ff2438b635555e78f22d3008bc24b8ca7877e3131d803190e7",
+          "line": 3520,
+          "callbackLine": 3521
+        },
+        "5,-1": {
+          "cells": 595,
+          "sha256": "b9730f7acaa3c362384a89d6bb98176ec3593dbcbed15a4d3286ad221fa13b10",
+          "line": 3536,
+          "callbackLine": 3537
+        },
+        "5,0": {
+          "cells": 339,
+          "sha256": "093a05105345c0a459e3e647e1b1bb7612b1370716953ada341df0e708631d85",
+          "line": 3560,
+          "callbackLine": 3561
+        },
+        "5,1": {
+          "cells": 692,
+          "sha256": "bff9281c18003a581d74dfc37191b6fc32421fc16e545dc06608d1288e88c47b",
+          "line": 3572,
+          "callbackLine": 3573
+        },
+        "5,2": {
+          "cells": 950,
+          "sha256": "c07d7725868c570e3177008f7253981f9bffe7d50e2dee986de857cdf96bca29",
+          "line": 3587,
+          "callbackLine": 3588
+        },
+        "5,3": {
+          "cells": 1931,
+          "sha256": "9306a9ab08e7186f2af847425db609ee5d06c9d7b88efc8caa5d12232c4017db",
+          "line": 3620,
+          "callbackLine": 3621
+        },
+        "3,5": {
+          "cells": 1768,
+          "sha256": "b20079eacf5036628c872be32c5ef11d9702f51fd98c6f1a9af9c968a4a72b9f",
+          "line": 3701,
+          "callbackLine": 3702
+        },
+        "2,5": {
+          "cells": 1564,
+          "sha256": "2f772ec305390eeda017222838df2e4a60cc4cbbe91f331193e1535efc5abf1c",
+          "line": 3716,
+          "callbackLine": 3717
+        },
+        "1,5": {
+          "cells": 652,
+          "sha256": "ba12d435fb5835e1672ac125fb4a47cb101b82ac286a52504f20a2ad28469d9b",
+          "line": 3743,
+          "callbackLine": 3744
+        },
+        "0,5": {
+          "cells": 892,
+          "sha256": "2c27d4cb2d0a54604d3e99a69bcaf91e17037d9460bece24d4004b5a482a423c",
+          "line": 3766,
+          "callbackLine": 3767
+        },
+        "-1,5": {
+          "cells": 1035,
+          "sha256": "a869ff1e410ba3e82dda7965f4e4d87377b6a42a65460e082fbf63149e7642ab",
+          "line": 3781,
+          "callbackLine": 3782
+        },
+        "-2,5": {
+          "cells": 751,
+          "sha256": "f6a914ca310fd30b0f26c808f021fc870742a957709a6f352cb329e88a24d8cd",
+          "line": 3807,
+          "callbackLine": 3808
+        },
+        "-3,5": {
+          "cells": 827,
+          "sha256": "01b4a95c3a8819c899fb99c6c9c1f031bd1e41ed19b9add953b86bf50e79de16",
+          "line": 3819,
+          "callbackLine": 3820
+        },
+        "-5,3": {
+          "cells": 672,
+          "sha256": "ff83e92a7b20f0c3707860d1bc67b641e84dd2dd2f8d5e05f04a109b5e287717",
+          "line": 3878,
+          "callbackLine": 3879
+        },
+        "-5,2": {
+          "cells": 1003,
+          "sha256": "362c0c44bbdf2db74d868eb79a3cfac065a0a088de1577fedcef06b042919895",
+          "line": 3909,
+          "callbackLine": 3910
+        },
+        "-5,1": {
+          "cells": 982,
+          "sha256": "314cf34b39b460232cda89f562989838bb99e19f2cbf59ada756367285e57f71",
+          "line": 3926,
+          "callbackLine": 3927
+        },
+        "-5,0": {
+          "cells": 1003,
+          "sha256": "08d73b2bfa88eedc50ca4866134ee40e02187fea7ccf922d7d6ffe88309a8ff0",
+          "line": 3954,
+          "callbackLine": 3955
+        },
+        "-5,-1": {
+          "cells": 1035,
+          "sha256": "2205280b2c94f438904bb83abb5823ca7fda25b71e5d2bdb300ee4f7910b7a69",
+          "line": 3966,
+          "callbackLine": 3967
+        },
+        "-5,-2": {
+          "cells": 1676,
+          "sha256": "e8117021c8b63605516f14aab8d15e93f01d252d98eb3a9a1ae3d138424e22e2",
+          "line": 3988,
+          "callbackLine": 3989
+        },
+        "-5,-3": {
+          "cells": 1819,
+          "sha256": "9e5f57fc2e5814af1e6b32b517515de57a1a96aefb930ee6618ace74efd1c3c6",
+          "line": 4015,
+          "callbackLine": 4016
+        },
+        "-3,-5": {
+          "cells": 1437,
+          "sha256": "d31e00cf3d48b8b750b82f24413272d809bd4b0f640f882de613294ac24a983f",
+          "line": 4092,
+          "callbackLine": 4093
+        },
+        "-2,-5": {
+          "cells": 1111,
+          "sha256": "9d9489c0a98d42036a39d456c16c59b2a9c2460d72892b41ec64bad8450764a7",
+          "line": 4110,
+          "callbackLine": 4111
+        },
+        "-1,-5": {
+          "cells": 600,
+          "sha256": "71e6312e78e31a0bedae189db6bb93ae53b33413ff98c61abcfe6bb059e6db8d",
+          "line": 4131,
+          "callbackLine": 4132
+        },
+        "0,-5": {
+          "cells": 437,
+          "sha256": "e30201e7626350262210e7af274dc262dbda56623904d208046552b344913aa4",
+          "line": 4137,
+          "callbackLine": 4138
+        },
+        "1,-5": {
+          "cells": 710,
+          "sha256": "adb56bb4b37acdedbd3582673053ff77e5e82d2b586e6076ae2ae0560e8502b3",
+          "line": 4165,
+          "callbackLine": 4166
+        },
+        "2,-5": {
+          "cells": 213,
+          "sha256": "aaee29f30ba5dd44004aac278ce178610465ec9a114547a8309db7bc9ad1096d",
+          "line": 4186,
+          "callbackLine": 4187
+        },
+        "3,-5": {
+          "cells": 653,
+          "sha256": "a1b54a1111b317e77750d0018c2a0d3e5ea33e094235080a70f750177ee9990b",
+          "line": 4201,
+          "callbackLine": 4202
+        },
+        "6,0": {
+          "cells": 697,
+          "sha256": "28ff0cf9c08d10deef3b72e570d99ed8acd30aaca189107c4f726be8caf7dc24",
+          "line": 4321,
+          "callbackLine": 4322
+        },
+        "0,6": {
+          "cells": 855,
+          "sha256": "ca0dc974246891fff5215427d87ee99972a8528126b75fbffd64df9fadac3bd7",
+          "line": 4408,
+          "callbackLine": 4409
+        },
+        "-6,0": {
+          "cells": 500,
+          "sha256": "6a9aa24fee173b4441d8adf609e9ba00605f9e041217813faf765d9ad557fea1",
+          "line": 4562,
+          "callbackLine": 4563
+        },
+        "0,-6": {
+          "cells": 1390,
+          "sha256": "e0c4005a32f3b208eeb86656f0d76d912dabf4319a9d31fb875e3e804b992e2d",
+          "line": 4582,
+          "callbackLine": 4583
+        }
+      },
+      "status": {
+        "samples": [
+          {
+            "line": 124,
+            "reason": "Работает ожидание",
+            "detail": "Работает ожидание",
+            "wrappers": 0,
+            "entries": 0,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 20,
+            "globalTps": 19.14
+          },
+          {
+            "line": 215,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=38, suspended=2",
+            "wrappers": 1,
+            "entries": 1,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 35,
+            "globalTps": 20
+          },
+          {
+            "line": 470,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=0, suspended=2",
+            "wrappers": 1,
+            "entries": 1,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 736,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=4, suspended=9",
+            "wrappers": 1,
+            "entries": 1,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 888,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 3,
+            "entries": 3,
+            "deferred": 0,
+            "complete": 2,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 45,
+            "globalTps": 19.25
+          },
+          {
+            "line": 996,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=-1, z=0]",
+            "wrappers": 6,
+            "entries": 6,
+            "deferred": 0,
+            "complete": 5,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 21,
+            "globalTps": 20
+          },
+          {
+            "line": 1058,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 8,
+            "entries": 8,
+            "deferred": 0,
+            "complete": 8,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 20
+          },
+          {
+            "line": 1256,
+            "reason": "autopause",
+            "detail": "Пауза автопауза: память 39%, TPS 19.12, Level TPS 1.9047619",
+            "wrappers": 10,
+            "entries": 10,
+            "deferred": 0,
+            "complete": 10,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 39,
+            "globalTps": 20
+          },
+          {
+            "line": 1314,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 12,
+            "entries": 12,
+            "deferred": 0,
+            "complete": 12,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 36,
+            "globalTps": 20
+          },
+          {
+            "line": 1433,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 15,
+            "entries": 15,
+            "deferred": 0,
+            "complete": 15,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 46,
+            "globalTps": 20
+          },
+          {
+            "line": 1581,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 18,
+            "entries": 18,
+            "deferred": 0,
+            "complete": 18,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 50,
+            "globalTps": 20
+          },
+          {
+            "line": 1700,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 21,
+            "entries": 21,
+            "deferred": 0,
+            "complete": 20,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 39,
+            "globalTps": 20
+          },
+          {
+            "line": 1745,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 24,
+            "entries": 24,
+            "deferred": 0,
+            "complete": 24,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 44,
+            "globalTps": 20
+          },
+          {
+            "line": 1903,
+            "reason": "autopause",
+            "detail": "Пауза автопауза: память 53%, TPS 20.0, Level TPS 2.2271714",
+            "wrappers": 26,
+            "entries": 26,
+            "deferred": 0,
+            "complete": 26,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 53,
+            "globalTps": 20
+          },
+          {
+            "line": 1936,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 27,
+            "entries": 27,
+            "deferred": 0,
+            "complete": 27,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 27,
+            "globalTps": 20
+          },
+          {
+            "line": 1981,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 30,
+            "entries": 30,
+            "deferred": 0,
+            "complete": 30,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 20
+          },
+          {
+            "line": 2077,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 33,
+            "entries": 33,
+            "deferred": 0,
+            "complete": 33,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 52,
+            "globalTps": 20
+          },
+          {
+            "line": 2127,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 36,
+            "entries": 36,
+            "deferred": 0,
+            "complete": 36,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 32,
+            "globalTps": 20
+          },
+          {
+            "line": 2210,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 39,
+            "entries": 39,
+            "deferred": 0,
+            "complete": 39,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 20
+          },
+          {
+            "line": 2256,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 42,
+            "entries": 42,
+            "deferred": 0,
+            "complete": 42,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 53,
+            "globalTps": 20
+          },
+          {
+            "line": 2324,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 45,
+            "entries": 45,
+            "deferred": 0,
+            "complete": 45,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 29,
+            "globalTps": 20
+          },
+          {
+            "line": 2356,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=2, z=-3]",
+            "wrappers": 48,
+            "entries": 48,
+            "deferred": 0,
+            "complete": 47,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 19.1
+          },
+          {
+            "line": 2525,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 49,
+            "entries": 49,
+            "deferred": 0,
+            "complete": 48,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 20
+          },
+          {
+            "line": 2602,
+            "reason": "autopause",
+            "detail": "Пауза автопауза: память 24%, TPS 20.0, Level TPS 14.0",
+            "wrappers": 52,
+            "entries": 52,
+            "deferred": 0,
+            "complete": 52,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 24,
+            "globalTps": 20
+          },
+          {
+            "line": 2650,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=4, z=2]",
+            "wrappers": 55,
+            "entries": 55,
+            "deferred": 0,
+            "complete": 54,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 46,
+            "globalTps": 20
+          },
+          {
+            "line": 2761,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=0, suspended=3",
+            "wrappers": 57,
+            "entries": 57,
+            "deferred": 0,
+            "complete": 56,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 29,
+            "globalTps": 20
+          },
+          {
+            "line": 2865,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=1, z=4]",
+            "wrappers": 60,
+            "entries": 60,
+            "deferred": 0,
+            "complete": 59,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 21,
+            "globalTps": 20
+          },
+          {
+            "line": 2942,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=-2, z=4]",
+            "wrappers": 63,
+            "entries": 63,
+            "deferred": 0,
+            "complete": 62,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 33,
+            "globalTps": 20
+          },
+          {
+            "line": 3083,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 65,
+            "entries": 65,
+            "deferred": 0,
+            "complete": 64,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 39,
+            "globalTps": 19.88
+          },
+          {
+            "line": 3155,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 68,
+            "entries": 68,
+            "deferred": 0,
+            "complete": 68,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 23,
+            "globalTps": 20
+          },
+          {
+            "line": 3229,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 71,
+            "entries": 71,
+            "deferred": 0,
+            "complete": 71,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 36,
+            "globalTps": 20
+          },
+          {
+            "line": 3345,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 73,
+            "entries": 73,
+            "deferred": 0,
+            "complete": 73,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 50,
+            "globalTps": 20
+          },
+          {
+            "line": 3381,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 76,
+            "entries": 76,
+            "deferred": 0,
+            "complete": 76,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 20,
+            "globalTps": 20
+          },
+          {
+            "line": 3411,
+            "reason": "issued",
+            "detail": "Работает выдан запрос Coord[x=2, z=-4]",
+            "wrappers": 79,
+            "entries": 79,
+            "deferred": 0,
+            "complete": 78,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 29,
+            "globalTps": 20
+          },
+          {
+            "line": 3501,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 81,
+            "entries": 81,
+            "deferred": 0,
+            "complete": 81,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 32,
+            "globalTps": 19.78
+          },
+          {
+            "line": 3563,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 84,
+            "entries": 84,
+            "deferred": 0,
+            "complete": 84,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 25,
+            "globalTps": 20
+          },
+          {
+            "line": 3602,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 86,
+            "entries": 86,
+            "deferred": 0,
+            "complete": 86,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 44,
+            "globalTps": 20
+          },
+          {
+            "line": 3685,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=2, suspended=3",
+            "wrappers": 88,
+            "entries": 88,
+            "deferred": 0,
+            "complete": 87,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 20,
+            "globalTps": 20
+          },
+          {
+            "line": 3746,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 90,
+            "entries": 90,
+            "deferred": 0,
+            "complete": 90,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 3810,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 93,
+            "entries": 93,
+            "deferred": 0,
+            "complete": 93,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 25,
+            "globalTps": 20
+          },
+          {
+            "line": 3889,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 95,
+            "entries": 95,
+            "deferred": 0,
+            "complete": 95,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 37,
+            "globalTps": 20
+          },
+          {
+            "line": 3957,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 98,
+            "entries": 98,
+            "deferred": 0,
+            "complete": 98,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 27,
+            "globalTps": 20
+          },
+          {
+            "line": 4018,
+            "reason": "autopause",
+            "detail": "Пауза автопауза: память 31%, TPS 20.0, Level TPS 3.6563072",
+            "wrappers": 101,
+            "entries": 101,
+            "deferred": 0,
+            "complete": 101,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 31,
+            "globalTps": 20
+          },
+          {
+            "line": 4113,
+            "reason": "storage-read",
+            "detail": "Работает проверка LevelDB",
+            "wrappers": 103,
+            "entries": 103,
+            "deferred": 0,
+            "complete": 103,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 47,
+            "globalTps": 20
+          },
+          {
+            "line": 4168,
+            "reason": "frequency-or-pending",
+            "detail": "Работает ограничение частоты/незавершённых запросов",
+            "wrappers": 106,
+            "entries": 106,
+            "deferred": 0,
+            "complete": 106,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 4274,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=1, suspended=3",
+            "wrappers": 109,
+            "entries": 109,
+            "deferred": 0,
+            "complete": 108,
+            "errors": 0,
+            "pending": 1,
+            "cap": 2,
+            "memoryPercent": 36,
+            "globalTps": 20
+          },
+          {
+            "line": 4526,
+            "reason": "native-pressure",
+            "detail": "Работает приоритет игроков: native-pressure, очередь ядра=2, suspended=3",
+            "wrappers": 112,
+            "entries": 112,
+            "deferred": 0,
+            "complete": 110,
+            "errors": 0,
+            "pending": 2,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 4586,
+            "reason": "Остановлен остановлен",
+            "detail": "Остановлен остановлен",
+            "wrappers": 112,
+            "entries": 112,
+            "deferred": 0,
+            "complete": 112,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 20,
+            "globalTps": 20
+          }
+        ],
+        "malformed": 0,
+        "reasons": {
+          "Работает ожидание": 1,
+          "native-pressure": 7,
+          "frequency-or-pending": 13,
+          "issued": 6,
+          "storage-read": 16,
+          "autopause": 4,
+          "Остановлен остановлен": 1
+        },
+        "pendingHistogram": {
+          "0": 31,
+          "1": 16,
+          "2": 1
+        },
+        "maxSampleMemoryPercent": 53,
+        "minSampleGlobalTps": 19.1
+      }
+    },
+    "resume": {
+      "rawAndCallback": {},
+      "status": {
+        "samples": [
+          {
+            "line": 115,
+            "reason": "Работает ожидание",
+            "detail": "Работает ожидание",
+            "wrappers": 0,
+            "entries": 0,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 22,
+            "globalTps": 20
+          },
+          {
+            "line": 137,
+            "reason": "already-ready/busy",
+            "detail": "Работает готовые/занятые чанки",
+            "wrappers": 0,
+            "entries": 0,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 40,
+            "globalTps": 20
+          },
+          {
+            "line": 162,
+            "reason": "already-ready/busy",
+            "detail": "Работает готовые/занятые чанки",
+            "wrappers": 0,
+            "entries": 0,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 17,
+            "globalTps": 20
+          },
+          {
+            "line": 169,
+            "reason": "Остановлен остановлен",
+            "detail": "Остановлен остановлен",
+            "wrappers": 0,
+            "entries": 0,
+            "deferred": 0,
+            "complete": 0,
+            "errors": 0,
+            "pending": 0,
+            "cap": 2,
+            "memoryPercent": 20,
+            "globalTps": 20
+          }
+        ],
+        "malformed": 0,
+        "reasons": {
+          "Работает ожидание": 1,
+          "already-ready/busy": 2,
+          "Остановлен остановлен": 1
+        },
+        "pendingHistogram": {
+          "0": 4
+        },
+        "maxSampleMemoryPercent": 40,
+        "minSampleGlobalTps": 20
+      }
+    }
+  },
+  "productionAcceptance": false
+}
