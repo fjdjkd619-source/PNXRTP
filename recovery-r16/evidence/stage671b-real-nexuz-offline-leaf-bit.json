@@ -1,0 +1,57 @@
+{
+  "stage": "stage671b-real-nexuz-offline-durable-target",
+  "archiveSha256": "1dcb827589d69f968cefa8adbd2674f116d3e9f0062cff3fe7ffca90b3e2e0dd",
+  "archiveBytes": 32496243,
+  "target": [
+    5,
+    12
+  ],
+  "worldSeed": 999,
+  "walFrames": {
+    "placement": 163662,
+    "anchorStarted": 722,
+    "anchorCompleted": 722,
+    "chunkApplied": 234
+  },
+  "targetRecords": 137,
+  "proofCells": 844,
+  "targetAnchorStarted": 108584,
+  "targetAnchorCompleted": 108810,
+  "targetLastPlacement": 112702,
+  "targetAppliedAckAbsent": true,
+  "rawLogWriteSequence": {
+    "start": 12494,
+    "end": 12517
+  },
+  "nativeV9StoredSections": 10,
+  "deletedSections": 14,
+  "expectedCanonicalSha256": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e",
+  "reconstructedRawCanonicalSha256": "eaccfd6af92c5295381ee25dbff092ff164f8fc78a13f06b7c6ebe231884290d",
+  "representationOnlyDirectionalEnums": 26,
+  "actualMismatchCount": 1,
+  "mismatch": {
+    "global": [
+      80,
+      66,
+      192
+    ],
+    "local": [
+      0,
+      66,
+      0
+    ],
+    "layer": 0,
+    "identifier": "minecraft:spruce_leaves",
+    "expected": {
+      "persistent_bit": false,
+      "update_bit": false
+    },
+    "persisted": {
+      "persistent_bit": false,
+      "update_bit": true
+    },
+    "placementSequence": 108672
+  },
+  "method": "Independently streamed CRC32C WAL and LevelDB writebatch physical checksums, resolved stable SHA256 root ordering and final writes, decoded v9 native section persistent palettes/NBT and inverted exact native enum serialization. No database or WAL modification; archived after graceful stop. Not a time-resolved writer trace; creeper causation unproven.",
+  "limits": "Offline view does not prove which native caller mutated UPDATE_BIT or when. SST scans used same target latest log sequences; these are all target sections. Hash reconstructed via exact winner canonical representation and applying the one known bool difference; independent Java registry runtime not rerun."
+}
