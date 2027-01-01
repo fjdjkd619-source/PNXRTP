@@ -1,0 +1,2080 @@
+{
+  "scope": "Stage634 actual independent artifact readback; diagnostic only, never Nexuz or release. Client measures sample matches at coordinate+payload bytes, actor digest from exact reserialized tags. Native wall measurements include scheduler stalls; no causal timing attribution. Samples not complete traffic counts.",
+  "run": 53113372845,
+  "head": "3b1c1c12bba5f750d0e0471dcbae00d1ccbfef25",
+  "decision": "No Stage637 performance patch: actual measured successful send path during motion p95 below 0.2 ms, readiness denial p95 0.002 ms, second actor pass p95 <=0.02ms; cached payload assembly sub-ms; no evidence here of dominant chunk throughput delay. Do not remove duplicate actor semantic path. Seed999 diagnostic formal failure from actual B0 sampled motion accepted-send match, despite both client packet rates >1/s; deterministic per-thread every eighth success sampling aliases two-client send ordering; not a native delivery failure and not strict pass. No rerun needed just to prove negligible path cost. If diagnostic needed in later work, independently stratify by actual player and outcome while preserving gates.",
+  "pairs": [
+    {
+      "seed": 20261228,
+      "sha": "c67cd4c0869d40772adfcc02cfcb90eaad69648126659b8cee1130dec0452019",
+      "equiv": {
+        "fixedRawProof": {
+          "off": 80,
+          "on": 80,
+          "common": 80,
+          "mismatch": []
+        },
+        "fixedAckProof": {
+          "off": 80,
+          "on": 80,
+          "common": 80,
+          "mismatch": []
+        }
+      },
+      "off": {
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "tps": 16.95,
+        "p95": 1055.51,
+        "cold": {
+          "R16FixtureA": 39.06,
+          "R16FixtureB": 39.06
+        },
+        "phase": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 2.375,
+            "actualForwardBlocks": 123.992,
+            "flyingSamples": 46,
+            "sampleCount": 47,
+            "minNear3x3": 9,
+            "window6sMin": 7,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 0
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 1.792,
+            "actualForwardBlocks": 148.255,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 2,
+            "window6sMin": 6,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 181
+          }
+        ],
+        "actorFresh": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 260,
+              "coords": 130,
+              "repeatSameCoordAndBytes": 130,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 260,
+              "coords": 130,
+              "repeatSameCoordAndBytes": 130,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 130,
+          "sameObservedDataSets": 130,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "actorCold": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 46,
+              "coords": 23,
+              "repeatSameCoordAndBytes": 23,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 46,
+              "coords": 23,
+              "repeatSameCoordAndBytes": 23,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 23,
+          "sameObservedDataSets": 23,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "phaseDiag": {
+          "fresh": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          },
+          "motion": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          },
+          "cold": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          }
+        }
+      },
+      "on": {
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "tps": 17.37,
+        "p95": 1143.38,
+        "cold": {
+          "R16FixtureA": 35.559,
+          "R16FixtureB": 35.559
+        },
+        "phase": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 1.958,
+            "actualForwardBlocks": 122.392,
+            "flyingSamples": 47,
+            "sampleCount": 47,
+            "minNear3x3": 6,
+            "window6sMin": 7,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 0
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 1.542,
+            "actualForwardBlocks": 143.99,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 2,
+            "window6sMin": 5,
+            "window6sCount": 20,
+            "window6sBelowSix": 3,
+            "window6sZero": 0,
+            "corrections": 204
+          }
+        ],
+        "actorFresh": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 64,
+              "coords": 32,
+              "repeatSameCoordAndBytes": 32,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 64,
+              "coords": 32,
+              "repeatSameCoordAndBytes": 32,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 32,
+          "sameObservedDataSets": 32,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "actorCold": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 0,
+              "coords": 0,
+              "repeatSameCoordAndBytes": 0,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 0,
+              "coords": 0,
+              "repeatSameCoordAndBytes": 0,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 0,
+          "sameObservedDataSets": 0,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "phaseDiag": {
+          "fresh": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 33,
+              "R16FixtureB": 63
+            },
+            "success": {
+              "samples": 96,
+              "attemptMs": {
+                "n": 96,
+                "p50": 0.091,
+                "p95": 3.112,
+                "max": 39.373
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 96,
+                  "p50": 0.049,
+                  "p95": 2.812,
+                  "max": 35.222
+                },
+                "send": {
+                  "n": 96,
+                  "p50": 0.024,
+                  "p95": 0.086,
+                  "max": 0.841
+                },
+                "blockActorPass": {
+                  "n": 96,
+                  "p50": 0.001,
+                  "p95": 0.01,
+                  "max": 0.031
+                },
+                "cacheAssemble": {
+                  "n": 63,
+                  "p50": 0.026,
+                  "p95": 0.059,
+                  "max": 0.1
+                }
+              }
+            },
+            "denied": {
+              "samples": 3195,
+              "attemptMs": {
+                "n": 3195,
+                "p50": 0.001,
+                "p95": 0.003,
+                "max": 0.285
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 3186,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.281
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 3186,
+              "attemptMs": {
+                "n": 3186,
+                "p50": 0.001,
+                "p95": 0.003,
+                "max": 0.285
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 3186,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.281
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 63,
+              "attemptMs": {
+                "n": 63,
+                "p50": 0.066,
+                "p95": 0.122,
+                "max": 0.195
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 63,
+                  "p50": 0.035,
+                  "p95": 0.068,
+                  "max": 0.128
+                },
+                "send": {
+                  "n": 63,
+                  "p50": 0.02,
+                  "p95": 0.036,
+                  "max": 0.086
+                },
+                "blockActorPass": {
+                  "n": 63,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.031
+                },
+                "cacheAssemble": {
+                  "n": 63,
+                  "p50": 0.026,
+                  "p95": 0.059,
+                  "max": 0.1
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 33,
+              "attemptMs": {
+                "n": 33,
+                "p50": 0.741,
+                "p95": 5.751,
+                "max": 39.373
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 33,
+                  "p50": 0.645,
+                  "p95": 5.607,
+                  "max": 35.222
+                },
+                "send": {
+                  "n": 33,
+                  "p50": 0.047,
+                  "p95": 0.122,
+                  "max": 0.841
+                },
+                "blockActorPass": {
+                  "n": 33,
+                  "p50": 0.001,
+                  "p95": 0.012,
+                  "max": 0.015
+                }
+              }
+            }
+          },
+          "motion": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 1,
+              "R16FixtureB": 22
+            },
+            "success": {
+              "samples": 23,
+              "attemptMs": {
+                "n": 23,
+                "p50": 0.056,
+                "p95": 0.195,
+                "max": 0.392
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 23,
+                  "p50": 0.02,
+                  "p95": 0.11,
+                  "max": 0.363
+                },
+                "send": {
+                  "n": 23,
+                  "p50": 0.019,
+                  "p95": 0.077,
+                  "max": 0.086
+                },
+                "blockActorPass": {
+                  "n": 23,
+                  "p50": 0.001,
+                  "p95": 0.02,
+                  "max": 0.031
+                },
+                "cacheAssemble": {
+                  "n": 22,
+                  "p50": 0.014,
+                  "p95": 0.057,
+                  "max": 0.099
+                }
+              }
+            },
+            "denied": {
+              "samples": 1622,
+              "attemptMs": {
+                "n": 1622,
+                "p50": 0.001,
+                "p95": 0.002,
+                "max": 0.096
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 1616,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.096
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 1616,
+              "attemptMs": {
+                "n": 1616,
+                "p50": 0.001,
+                "p95": 0.002,
+                "max": 0.096
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 1616,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.096
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 22,
+              "attemptMs": {
+                "n": 22,
+                "p50": 0.049,
+                "p95": 0.156,
+                "max": 0.195
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 22,
+                  "p50": 0.02,
+                  "p95": 0.064,
+                  "max": 0.11
+                },
+                "send": {
+                  "n": 22,
+                  "p50": 0.019,
+                  "p95": 0.077,
+                  "max": 0.086
+                },
+                "blockActorPass": {
+                  "n": 22,
+                  "p50": 0.001,
+                  "p95": 0.02,
+                  "max": 0.031
+                },
+                "cacheAssemble": {
+                  "n": 22,
+                  "p50": 0.014,
+                  "p95": 0.057,
+                  "max": 0.099
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 1,
+              "attemptMs": {
+                "n": 1,
+                "p50": 0.392,
+                "p95": 0.392,
+                "max": 0.392
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 1,
+                  "p50": 0.363,
+                  "p95": 0.363,
+                  "max": 0.363
+                },
+                "send": {
+                  "n": 1,
+                  "p50": 0.017,
+                  "p95": 0.017,
+                  "max": 0.017
+                },
+                "blockActorPass": {
+                  "n": 1,
+                  "p50": 0.001,
+                  "p95": 0.001,
+                  "max": 0.001
+                }
+              }
+            }
+          },
+          "cold": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 33,
+              "R16FixtureB": 37
+            },
+            "success": {
+              "samples": 70,
+              "attemptMs": {
+                "n": 70,
+                "p50": 0.145,
+                "p95": 2.976,
+                "max": 49.921
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 70,
+                  "p50": 0.068,
+                  "p95": 2.923,
+                  "max": 43.472
+                },
+                "send": {
+                  "n": 70,
+                  "p50": 0.03,
+                  "p95": 0.13,
+                  "max": 2.163
+                },
+                "blockActorPass": {
+                  "n": 70,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.017
+                },
+                "cacheAssemble": {
+                  "n": 37,
+                  "p50": 0.023,
+                  "p95": 0.061,
+                  "max": 0.084
+                }
+              }
+            },
+            "denied": {
+              "samples": 614,
+              "attemptMs": {
+                "n": 614,
+                "p50": 0.001,
+                "p95": 0.028,
+                "max": 2.115
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 613,
+                  "p50": 0.001,
+                  "p95": 0.025,
+                  "max": 1.917
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 613,
+              "attemptMs": {
+                "n": 613,
+                "p50": 0.001,
+                "p95": 0.028,
+                "max": 2.115
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 613,
+                  "p50": 0.001,
+                  "p95": 0.025,
+                  "max": 1.917
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 37,
+              "attemptMs": {
+                "n": 37,
+                "p50": 0.064,
+                "p95": 0.149,
+                "max": 2.976
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 37,
+                  "p50": 0.032,
+                  "p95": 0.106,
+                  "max": 2.923
+                },
+                "send": {
+                  "n": 37,
+                  "p50": 0.019,
+                  "p95": 0.04,
+                  "max": 0.078
+                },
+                "blockActorPass": {
+                  "n": 37,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.002
+                },
+                "cacheAssemble": {
+                  "n": 37,
+                  "p50": 0.023,
+                  "p95": 0.061,
+                  "max": 0.084
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 33,
+              "attemptMs": {
+                "n": 33,
+                "p50": 0.868,
+                "p95": 6.424,
+                "max": 49.921
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 33,
+                  "p50": 0.784,
+                  "p95": 4.116,
+                  "max": 43.472
+                },
+                "send": {
+                  "n": 33,
+                  "p50": 0.059,
+                  "p95": 0.807,
+                  "max": 2.163
+                },
+                "blockActorPass": {
+                  "n": 33,
+                  "p50": 0.001,
+                  "p95": 0.016,
+                  "max": 0.017
+                }
+              }
+            }
+          }
+        }
+      },
+      "artifact": 18391277576,
+      "job": 164472073301,
+      "formal": "PASS diagnostic; strict false",
+      "extra": {
+        "arm": {
+          "off": {
+            "bothPlayerPhases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.375,
+                  "actualForwardBlocks": 123.992,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 7,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.792,
+                  "actualForwardBlocks": 148.255,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 181
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.375,
+                  "actualForwardBlocks": 123.725,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.792,
+                  "actualForwardBlocks": 148.522,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 181
+                }
+              ]
+            },
+            "diag": {
+              "fresh": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              },
+              "motion": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              },
+              "cold": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              }
+            }
+          },
+          "on": {
+            "bothPlayerPhases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 1.958,
+                  "actualForwardBlocks": 122.392,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 6,
+                  "window6sMin": 7,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.542,
+                  "actualForwardBlocks": 143.99,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 5,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 3,
+                  "window6sZero": 0,
+                  "corrections": 204
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2,
+                  "actualForwardBlocks": 122.125,
+                  "flyingSamples": 45,
+                  "sampleCount": 47,
+                  "minNear3x3": 6,
+                  "window6sMin": 8,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 1.5,
+                  "actualForwardBlocks": 144.523,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 2,
+                  "window6sMin": 5,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 3,
+                  "window6sZero": 0,
+                  "corrections": 203
+                }
+              ]
+            },
+            "diag": {
+              "fresh": {
+                "successByPlayer": {
+                  "R16FixtureA": 33,
+                  "R16FixtureB": 63
+                },
+                "denialByPlayer": {
+                  "R16FixtureA": 1651,
+                  "R16FixtureB": 1544
+                },
+                "successModes": {
+                  "inline": 96
+                },
+                "successPayloadBytes": {
+                  "n": 96,
+                  "min": 21302,
+                  "median": 27248.5,
+                  "max": 31705
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 96
+                }
+              },
+              "motion": {
+                "successByPlayer": {
+                  "R16FixtureB": 22,
+                  "R16FixtureA": 1
+                },
+                "denialByPlayer": {
+                  "R16FixtureA": 837,
+                  "R16FixtureB": 785
+                },
+                "successModes": {
+                  "inline": 23
+                },
+                "successPayloadBytes": {
+                  "n": 23,
+                  "min": 21302,
+                  "median": 24016,
+                  "max": 29564
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 23
+                }
+              },
+              "cold": {
+                "successByPlayer": {
+                  "R16FixtureA": 33,
+                  "R16FixtureB": 37
+                },
+                "denialByPlayer": {
+                  "R16FixtureB": 317,
+                  "R16FixtureA": 297
+                },
+                "successModes": {
+                  "inline": 70
+                },
+                "successPayloadBytes": {
+                  "n": 70,
+                  "min": 21823,
+                  "median": 22662,
+                  "max": 24041
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 70
+                }
+              }
+            }
+          }
+        },
+        "seed": 20261228,
+        "nativeProof": {
+          "scope": "native direct send and cache assembly fixture-only tracing",
+          "changed": {
+            "org/powernukkitx/level/Level.class": [
+              "42647ecdd19e882520c619e3a428f1c35561fde37b74c296d271ec777a5e295d",
+              "23db515b288b46a0f1f9b0abec4d58893940bed808e27756536290dd2593504c"
+            ],
+            "org/powernukkitx/level/format/leveldb/LevelDBProvider.class": [
+              "1f1aa5eea01aa9b29686bfe6dc6f0416cc4ca1920459155be062ed022bf20c70",
+              "4abae1a120551f7450ac25dff81c1bfcdd39aca48348a285e54757e4e4e94bba"
+            ]
+          },
+          "added": {
+            "org/powernukkitx/level/SendPathProbe$State.class": "e13350aac60749411c39e1466148b93b354fd996e6b759b0434875a960d4ff45",
+            "org/powernukkitx/level/SendPathProbe.class": "913a72dc2065897971cfa0a9a34f9c7edfac4e8e4ff4014a746c99a0939d5464"
+          }
+        },
+        "formalEquivKeys": [
+          "off",
+          "on"
+        ]
+      }
+    },
+    {
+      "seed": 999,
+      "sha": "f32f2451110d010ab0d8e45fec33c7ef8ca224e625662b8cf7d84f99e2396685",
+      "equiv": {
+        "fixedRawProof": {
+          "off": 78,
+          "on": 79,
+          "common": 77,
+          "mismatch": []
+        },
+        "fixedAckProof": {
+          "off": 78,
+          "on": 79,
+          "common": 77,
+          "mismatch": []
+        }
+      },
+      "off": {
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "tps": 17.28,
+        "p95": 1076.39,
+        "cold": {
+          "R16FixtureA": 29.041,
+          "R16FixtureB": 29.041
+        },
+        "phase": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 1.292,
+            "actualForwardBlocks": 96.26,
+            "flyingSamples": 46,
+            "sampleCount": 47,
+            "minNear3x3": 3,
+            "window6sMin": 2,
+            "window6sCount": 20,
+            "window6sBelowSix": 7,
+            "window6sZero": 0,
+            "corrections": 103
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 2.25,
+            "actualForwardBlocks": 172.255,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 1,
+            "window6sMin": 7,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 138
+          }
+        ],
+        "actorFresh": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 166,
+              "coords": 83,
+              "repeatSameCoordAndBytes": 83,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 166,
+              "coords": 83,
+              "repeatSameCoordAndBytes": 83,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 83,
+          "sameObservedDataSets": 83,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "actorCold": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 0,
+              "coords": 0,
+              "repeatSameCoordAndBytes": 0,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 0,
+              "coords": 0,
+              "repeatSameCoordAndBytes": 0,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 0,
+          "sameObservedDataSets": 0,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "phaseDiag": {
+          "fresh": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          },
+          "motion": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          },
+          "cold": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 0,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "denied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "prepareDenied": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "cacheHitSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          }
+        }
+      },
+      "on": {
+        "functional": true,
+        "strict": false,
+        "identity": true,
+        "inventory": true,
+        "recovery": true,
+        "tps": 16.99,
+        "p95": 1073.99,
+        "cold": {
+          "R16FixtureA": 28.05,
+          "R16FixtureB": 28.05
+        },
+        "phase": [
+          {
+            "mode": "slow-flight",
+            "packetRate": 2.875,
+            "actualForwardBlocks": 122.658,
+            "flyingSamples": 47,
+            "sampleCount": 47,
+            "minNear3x3": 9,
+            "window6sMin": 13,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 0
+          },
+          {
+            "mode": "fast-flight",
+            "packetRate": 2.375,
+            "actualForwardBlocks": 159.455,
+            "flyingSamples": 48,
+            "sampleCount": 48,
+            "minNear3x3": 3,
+            "window6sMin": 6,
+            "window6sCount": 20,
+            "window6sBelowSix": 0,
+            "window6sZero": 0,
+            "corrections": 175
+          }
+        ],
+        "actorFresh": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 180,
+              "coords": 90,
+              "repeatSameCoordAndBytes": 90,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 180,
+              "coords": 90,
+              "repeatSameCoordAndBytes": 90,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 90,
+          "sameObservedDataSets": 90,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "actorCold": {
+          "errors": 0,
+          "capped": false,
+          "players": {
+            "R16FixtureA": {
+              "packets": 2,
+              "coords": 1,
+              "repeatSameCoordAndBytes": 1,
+              "varyingDigestCoords": 0
+            },
+            "R16FixtureB": {
+              "packets": 2,
+              "coords": 1,
+              "repeatSameCoordAndBytes": 1,
+              "varyingDigestCoords": 0
+            }
+          },
+          "sharedCoords": 1,
+          "sameObservedDataSets": 1,
+          "differentObservedDataSets": 0,
+          "differentExamples": [],
+          "note": "Exact re-serialized actor packet bytes; differing sets may be timing or tag order, not a proof of different gameplay state."
+        },
+        "phaseDiag": {
+          "fresh": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 76,
+              "R16FixtureB": 32
+            },
+            "success": {
+              "samples": 108,
+              "attemptMs": {
+                "n": 108,
+                "p50": 0.133,
+                "p95": 3.867,
+                "max": 47.083
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 108,
+                  "p50": 0.066,
+                  "p95": 3.714,
+                  "max": 38.013
+                },
+                "send": {
+                  "n": 108,
+                  "p50": 0.04,
+                  "p95": 0.087,
+                  "max": 0.939
+                },
+                "blockActorPass": {
+                  "n": 108,
+                  "p50": 0.001,
+                  "p95": 0.014,
+                  "max": 0.041
+                },
+                "cacheAssemble": {
+                  "n": 76,
+                  "p50": 0.042,
+                  "p95": 0.114,
+                  "max": 0.533
+                }
+              }
+            },
+            "denied": {
+              "samples": 2851,
+              "attemptMs": {
+                "n": 2851,
+                "p50": 0.001,
+                "p95": 0.003,
+                "max": 1.137
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 2842,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 1.136
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 2842,
+              "attemptMs": {
+                "n": 2842,
+                "p50": 0.001,
+                "p95": 0.003,
+                "max": 1.137
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 2842,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 1.136
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 76,
+              "attemptMs": {
+                "n": 76,
+                "p50": 0.102,
+                "p95": 0.28,
+                "max": 3.211
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 76,
+                  "p50": 0.055,
+                  "p95": 0.129,
+                  "max": 0.553
+                },
+                "send": {
+                  "n": 76,
+                  "p50": 0.03,
+                  "p95": 0.068,
+                  "max": 0.11
+                },
+                "blockActorPass": {
+                  "n": 76,
+                  "p50": 0.001,
+                  "p95": 0.014,
+                  "max": 0.026
+                },
+                "cacheAssemble": {
+                  "n": 76,
+                  "p50": 0.042,
+                  "p95": 0.114,
+                  "max": 0.533
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 32,
+              "attemptMs": {
+                "n": 32,
+                "p50": 0.69,
+                "p95": 5.683,
+                "max": 47.083
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 32,
+                  "p50": 0.591,
+                  "p95": 5.452,
+                  "max": 38.013
+                },
+                "send": {
+                  "n": 32,
+                  "p50": 0.067,
+                  "p95": 0.114,
+                  "max": 0.939
+                },
+                "blockActorPass": {
+                  "n": 32,
+                  "p50": 0.001,
+                  "p95": 0.016,
+                  "max": 0.041
+                }
+              }
+            }
+          },
+          "motion": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 36,
+              "R16FixtureB": 0
+            },
+            "success": {
+              "samples": 36,
+              "attemptMs": {
+                "n": 36,
+                "p50": 0.069,
+                "p95": 0.166,
+                "max": 0.28
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 36,
+                  "p50": 0.036,
+                  "p95": 0.083,
+                  "max": 0.232
+                },
+                "send": {
+                  "n": 36,
+                  "p50": 0.019,
+                  "p95": 0.042,
+                  "max": 0.051
+                },
+                "blockActorPass": {
+                  "n": 36,
+                  "p50": 0.001,
+                  "p95": 0.011,
+                  "max": 0.014
+                },
+                "cacheAssemble": {
+                  "n": 36,
+                  "p50": 0.029,
+                  "p95": 0.078,
+                  "max": 0.225
+                }
+              }
+            },
+            "denied": {
+              "samples": 1386,
+              "attemptMs": {
+                "n": 1386,
+                "p50": 0.001,
+                "p95": 0.002,
+                "max": 0.645
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 1378,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.644
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 1378,
+              "attemptMs": {
+                "n": 1378,
+                "p50": 0.001,
+                "p95": 0.002,
+                "max": 0.645
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 1378,
+                  "p50": 0.001,
+                  "p95": 0.002,
+                  "max": 0.644
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 36,
+              "attemptMs": {
+                "n": 36,
+                "p50": 0.069,
+                "p95": 0.166,
+                "max": 0.28
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 36,
+                  "p50": 0.036,
+                  "p95": 0.083,
+                  "max": 0.232
+                },
+                "send": {
+                  "n": 36,
+                  "p50": 0.019,
+                  "p95": 0.042,
+                  "max": 0.051
+                },
+                "blockActorPass": {
+                  "n": 36,
+                  "p50": 0.001,
+                  "p95": 0.011,
+                  "max": 0.014
+                },
+                "cacheAssemble": {
+                  "n": 36,
+                  "p50": 0.029,
+                  "p95": 0.078,
+                  "max": 0.225
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 0,
+              "attemptMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "phaseMs": {}
+            }
+          },
+          "cold": {
+            "errors": 0,
+            "matched": {
+              "R16FixtureA": 35,
+              "R16FixtureB": 36
+            },
+            "success": {
+              "samples": 71,
+              "attemptMs": {
+                "n": 71,
+                "p50": 0.394,
+                "p95": 4.79,
+                "max": 57.828
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 71,
+                  "p50": 0.333,
+                  "p95": 4.704,
+                  "max": 48.057
+                },
+                "send": {
+                  "n": 71,
+                  "p50": 0.036,
+                  "p95": 0.087,
+                  "max": 0.783
+                },
+                "blockActorPass": {
+                  "n": 71,
+                  "p50": 0.001,
+                  "p95": 0.001,
+                  "max": 0.014
+                },
+                "cacheAssemble": {
+                  "n": 35,
+                  "p50": 0.037,
+                  "p95": 0.093,
+                  "max": 0.108
+                }
+              }
+            },
+            "denied": {
+              "samples": 442,
+              "attemptMs": {
+                "n": 442,
+                "p50": 0.002,
+                "p95": 0.023,
+                "max": 3.416
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 441,
+                  "p50": 0.001,
+                  "p95": 0.02,
+                  "max": 3.413
+                }
+              }
+            },
+            "prepareDenied": {
+              "samples": 441,
+              "attemptMs": {
+                "n": 441,
+                "p50": 0.002,
+                "p95": 0.023,
+                "max": 3.416
+              },
+              "phaseMs": {
+                "prepare": {
+                  "n": 441,
+                  "p50": 0.001,
+                  "p95": 0.02,
+                  "max": 3.413
+                }
+              }
+            },
+            "cacheHitSuccess": {
+              "samples": 35,
+              "attemptMs": {
+                "n": 35,
+                "p50": 0.072,
+                "p95": 0.209,
+                "max": 0.823
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 35,
+                  "p50": 0.044,
+                  "p95": 0.141,
+                  "max": 0.788
+                },
+                "send": {
+                  "n": 35,
+                  "p50": 0.019,
+                  "p95": 0.059,
+                  "max": 0.061
+                },
+                "blockActorPass": {
+                  "n": 35,
+                  "p50": 0.001,
+                  "p95": 0.001,
+                  "max": 0.001
+                },
+                "cacheAssemble": {
+                  "n": 35,
+                  "p50": 0.037,
+                  "p95": 0.093,
+                  "max": 0.108
+                }
+              }
+            },
+            "uncachedInlineSuccess": {
+              "samples": 36,
+              "attemptMs": {
+                "n": 36,
+                "p50": 0.67,
+                "p95": 8.847,
+                "max": 57.828
+              },
+              "phaseMs": {
+                "inline": {
+                  "n": 36,
+                  "p50": 0.609,
+                  "p95": 8.745,
+                  "max": 48.057
+                },
+                "send": {
+                  "n": 36,
+                  "p50": 0.051,
+                  "p95": 0.127,
+                  "max": 0.783
+                },
+                "blockActorPass": {
+                  "n": 36,
+                  "p50": 0.001,
+                  "p95": 0.01,
+                  "max": 0.014
+                }
+              }
+            }
+          }
+        }
+      },
+      "artifact": 18390658525,
+      "job": 164472073611,
+      "formal": "FAIL diagnostic (no real delivered native path match: motion B=0); strict false",
+      "extra": {
+        "arm": {
+          "off": {
+            "bothPlayerPhases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 1.292,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 2,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 7,
+                  "window6sZero": 0,
+                  "corrections": 103
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.25,
+                  "actualForwardBlocks": 172.255,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 7,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 138
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 1.292,
+                  "actualForwardBlocks": 96.26,
+                  "flyingSamples": 46,
+                  "sampleCount": 47,
+                  "minNear3x3": 3,
+                  "window6sMin": 2,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 7,
+                  "window6sZero": 0,
+                  "corrections": 103
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.25,
+                  "actualForwardBlocks": 172.255,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 1,
+                  "window6sMin": 7,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 138
+                }
+              ]
+            },
+            "diag": {
+              "fresh": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              },
+              "motion": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              },
+              "cold": {
+                "successByPlayer": {},
+                "denialByPlayer": {},
+                "successModes": {},
+                "successPayloadBytes": {
+                  "n": 0,
+                  "min": null,
+                  "median": null,
+                  "max": null
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {}
+              }
+            }
+          },
+          "on": {
+            "bothPlayerPhases": {
+              "R16FixtureA": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.875,
+                  "actualForwardBlocks": 122.658,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 13,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.375,
+                  "actualForwardBlocks": 159.455,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 175
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "slow-flight",
+                  "packetRate": 2.875,
+                  "actualForwardBlocks": 122.659,
+                  "flyingSamples": 47,
+                  "sampleCount": 47,
+                  "minNear3x3": 9,
+                  "window6sMin": 13,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 0
+                },
+                {
+                  "mode": "fast-flight",
+                  "packetRate": 2.375,
+                  "actualForwardBlocks": 158.655,
+                  "flyingSamples": 48,
+                  "sampleCount": 48,
+                  "minNear3x3": 3,
+                  "window6sMin": 6,
+                  "window6sCount": 20,
+                  "window6sBelowSix": 0,
+                  "window6sZero": 0,
+                  "corrections": 175
+                }
+              ]
+            },
+            "diag": {
+              "fresh": {
+                "successByPlayer": {
+                  "R16FixtureB": 32,
+                  "R16FixtureA": 76
+                },
+                "denialByPlayer": {
+                  "R16FixtureB": 1480,
+                  "R16FixtureA": 1371
+                },
+                "successModes": {
+                  "inline": 108
+                },
+                "successPayloadBytes": {
+                  "n": 108,
+                  "min": 22016,
+                  "median": 29969,
+                  "max": 36463
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 108
+                }
+              },
+              "motion": {
+                "successByPlayer": {
+                  "R16FixtureA": 36
+                },
+                "denialByPlayer": {
+                  "R16FixtureB": 723,
+                  "R16FixtureA": 663
+                },
+                "successModes": {
+                  "inline": 36
+                },
+                "successPayloadBytes": {
+                  "n": 36,
+                  "min": 22016,
+                  "median": 28987.5,
+                  "max": 36463
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 36
+                }
+              },
+              "cold": {
+                "successByPlayer": {
+                  "R16FixtureA": 35,
+                  "R16FixtureB": 36
+                },
+                "denialByPlayer": {
+                  "R16FixtureA": 222,
+                  "R16FixtureB": 220
+                },
+                "successModes": {
+                  "inline": 71
+                },
+                "successPayloadBytes": {
+                  "n": 71,
+                  "min": 21400,
+                  "median": 23095,
+                  "max": 26524
+                },
+                "samePlayerCoordBytesRepeatedSamples": 0,
+                "successByActorPassCount": {
+                  "1": 71
+                }
+              }
+            }
+          }
+        },
+        "seed": 999,
+        "nativeProof": {
+          "scope": "native direct send and cache assembly fixture-only tracing",
+          "changed": {
+            "org/powernukkitx/level/Level.class": [
+              "42647ecdd19e882520c619e3a428f1c35561fde37b74c296d271ec777a5e295d",
+              "23db515b288b46a0f1f9b0abec4d58893940bed808e27756536290dd2593504c"
+            ],
+            "org/powernukkitx/level/format/leveldb/LevelDBProvider.class": [
+              "1f1aa5eea01aa9b29686bfe6dc6f0416cc4ca1920459155be062ed022bf20c70",
+              "4abae1a120551f7450ac25dff81c1bfcdd39aca48348a285e54757e4e4e94bba"
+            ]
+          },
+          "added": {
+            "org/powernukkitx/level/SendPathProbe$State.class": "e13350aac60749411c39e1466148b93b354fd996e6b759b0434875a960d4ff45",
+            "org/powernukkitx/level/SendPathProbe.class": "913a72dc2065897971cfa0a9a34f9c7edfac4e8e4ff4014a746c99a0939d5464"
+          }
+        }
+      }
+    }
+  ]
+}
