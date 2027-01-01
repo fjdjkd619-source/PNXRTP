@@ -1,0 +1,342 @@
+{
+  "run": 53189492296,
+  "seeds": [
+    {
+      "seed": 999,
+      "job": 164711312190,
+      "artifact": 18421048790,
+      "conclusion": "success",
+      "result": {
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact production-shaped Stage680 core + identical Stage682 adapter OFF/ON; no player movement, no Nexuz, no release claim",
+        "statistics": {
+          "cold": {
+            "allocBytes": {
+              "medianReductionPct": 1.596,
+              "offMedian": 6296464,
+              "offTotal": 246314640,
+              "onMedian": 6195948,
+              "onTotal": 242283048,
+              "totalReductionPct": 1.637
+            },
+            "cpuNs": {
+              "medianReductionPct": 2.774,
+              "offMedian": 19841684,
+              "offTotal": 778444493,
+              "onMedian": 19291289,
+              "onTotal": 777195247,
+              "totalReductionPct": 0.16
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "14.991181373596191",
+                "ownerAllocBytes": "1776576",
+                "ownerCpuNs": "103490463",
+                "peakFlight": "12",
+                "peakPending": "22",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "33340000000",
+                "targets": "12",
+                "wallNs": "18548586119"
+              },
+              "on": {
+                "minLevelTps": "15.287769317626953",
+                "ownerAllocBytes": "1798016",
+                "ownerCpuNs": "110989979",
+                "peakFlight": "12",
+                "peakPending": "18",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "35460000000",
+                "targets": "12",
+                "wallNs": "18848579180"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "selectiveExactLowerBounds": {
+              "off": {
+                "arrays": 0,
+                "bytes": 0
+              },
+              "on": {
+                "arrays": 37,
+                "bytes": 1160
+              }
+            },
+            "wallNs": {
+              "medianReductionPct": 4.001,
+              "offMedian": 20080112,
+              "offTotal": 788922782,
+              "onMedian": 19276617.5,
+              "onTotal": 776704374,
+              "totalReductionPct": 1.549
+            }
+          },
+          "fresh": {
+            "allocBytes": {
+              "medianReductionPct": 4.531,
+              "offMedian": 6449868,
+              "offTotal": 252321864,
+              "onMedian": 6157624,
+              "onTotal": 240707352,
+              "totalReductionPct": 4.603
+            },
+            "cpuNs": {
+              "medianReductionPct": -3.356,
+              "offMedian": 18003965,
+              "offTotal": 715625938,
+              "onMedian": 18608105.5,
+              "onTotal": 729586557,
+              "totalReductionPct": -1.951
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "15.030945777893066",
+                "ownerAllocBytes": "209011000",
+                "ownerCpuNs": "912695489",
+                "peakFlight": "12",
+                "peakPending": "119",
+                "peakSuspended": "18",
+                "phase": "fresh",
+                "processCpuNs": "98600000000",
+                "targets": "12",
+                "wallNs": "59046357345"
+              },
+              "on": {
+                "minLevelTps": "14.70588207244873",
+                "ownerAllocBytes": "200807752",
+                "ownerCpuNs": "950956995",
+                "peakFlight": "12",
+                "peakPending": "73",
+                "peakSuspended": "18",
+                "phase": "fresh",
+                "processCpuNs": "119800000000",
+                "targets": "12",
+                "wallNs": "61798544343"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "selectiveExactLowerBounds": {
+              "off": {
+                "arrays": 0,
+                "bytes": 0
+              },
+              "on": {
+                "arrays": 106,
+                "bytes": 3392
+              }
+            },
+            "wallNs": {
+              "medianReductionPct": -3.348,
+              "offMedian": 17989808.5,
+              "offTotal": 715079322,
+              "onMedian": 18592046.5,
+              "onTotal": 729057506,
+              "totalReductionPct": -1.955
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164711311798,
+      "artifact": 18420703823,
+      "conclusion": "success",
+      "result": {
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact production-shaped Stage680 core + identical Stage682 adapter OFF/ON; no player movement, no Nexuz, no release claim",
+        "statistics": {
+          "cold": {
+            "allocBytes": {
+              "medianReductionPct": 3.915,
+              "offMedian": 10644248,
+              "offTotal": 461238384,
+              "onMedian": 10227476,
+              "onTotal": 442747656,
+              "totalReductionPct": 4.009
+            },
+            "cpuNs": {
+              "medianReductionPct": -1.144,
+              "offMedian": 46277540.5,
+              "offTotal": 2016269552,
+              "onMedian": 46807033.5,
+              "onTotal": 2032553093,
+              "totalReductionPct": -0.808
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "14.20217227935791",
+                "ownerAllocBytes": "2119000",
+                "ownerCpuNs": "115830431",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "50340000000",
+                "targets": "12",
+                "wallNs": "26548932280"
+              },
+              "on": {
+                "minLevelTps": "14.455781936645508",
+                "ownerAllocBytes": "2091488",
+                "ownerCpuNs": "118945129",
+                "peakFlight": "12",
+                "peakPending": "21",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "50620000000",
+                "targets": "12",
+                "wallNs": "26598683068"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "selectiveExactLowerBounds": {
+              "off": {
+                "arrays": 0,
+                "bytes": 0
+              },
+              "on": {
+                "arrays": 62,
+                "bytes": 1984
+              }
+            },
+            "wallNs": {
+              "medianReductionPct": -1.144,
+              "offMedian": 46266748,
+              "offTotal": 2015909734,
+              "onMedian": 46796206.5,
+              "onTotal": 2033276794,
+              "totalReductionPct": -0.861
+            }
+          },
+          "fresh": {
+            "allocBytes": {
+              "medianReductionPct": 2.411,
+              "offMedian": 10777440,
+              "offTotal": 466409760,
+              "onMedian": 10517612,
+              "onTotal": 455197752,
+              "totalReductionPct": 2.404
+            },
+            "cpuNs": {
+              "medianReductionPct": 1.129,
+              "offMedian": 46656281.5,
+              "offTotal": 2027686784,
+              "onMedian": 46129745,
+              "onTotal": 1999495993,
+              "totalReductionPct": 1.39
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "2.5",
+                "ownerAllocBytes": "345500008",
+                "ownerCpuNs": "2002327974",
+                "peakFlight": "12",
+                "peakPending": "123",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "199930000000",
+                "targets": "12",
+                "wallNs": "97138648301"
+              },
+              "on": {
+                "minLevelTps": "3.762935161590576",
+                "ownerAllocBytes": "336359072",
+                "ownerCpuNs": "1920319068",
+                "peakFlight": "12",
+                "peakPending": "121",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "186600000000",
+                "targets": "12",
+                "wallNs": "89198203624"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "selectiveExactLowerBounds": {
+              "off": {
+                "arrays": 0,
+                "bytes": 0
+              },
+              "on": {
+                "arrays": 155,
+                "bytes": 6096
+              }
+            },
+            "wallNs": {
+              "medianReductionPct": 1.13,
+              "offMedian": 46648105,
+              "offTotal": 2032418521,
+              "onMedian": 46120960.5,
+              "onTotal": 1999284243,
+              "totalReductionPct": 1.63
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selection": {
+    "enableForSpeed": false,
+    "reason": "All 12 fixed raw/ACK/biome/BE/extra/cold and native prephysics proof exact on both seeds, quiet legacy owner workload positive allocation reductions 1.6–4.6%; CPU median mixed -3.36/+2.77/-1.14/+1.13%; inclusive generation999 fresh slower, 20261228 faster. Do not select as stable speed gain. No player movement."
+  },
+  "productionAcceptance": false
+}
