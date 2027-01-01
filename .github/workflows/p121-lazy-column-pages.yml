@@ -2,7 +2,7 @@ name: P121 lazy immutable column page storage
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
-    paths: ['.github/workflows/p121-lazy-column-pages.yml']
+    paths: ['.github/workflows/p121-lazy-column-pages.yml', 'recovery-r16/candidates/stage608-lazy-column-pages/**']
   workflow_dispatch:
 permissions:
   contents: read

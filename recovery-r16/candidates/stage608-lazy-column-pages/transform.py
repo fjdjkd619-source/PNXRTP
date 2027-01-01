@@ -12,6 +12,14 @@ once(r'''    private static final class Group { final AtomicIntegerArray cells=n
     private static final int PAGE_COUNT=16,PAGE_WORDS=16*H/2,TOTAL_WORDS=(256*H+1)/2;
     private static final java.util.concurrent.atomic.AtomicLong GROUPS_CREATED=new java.util.concurrent.atomic.AtomicLong(),
         PAGES_CREATED=new java.util.concurrent.atomic.AtomicLong(),EVICTIONS=new java.util.concurrent.atomic.AtomicLong();
+    // Build the entire small UTF-8 observation (including its line ending)
+    // before acquiring stdout. A single byte-array write prevents formatter
+    // fragments from interleaving with JUL's separate stderr writer.
+    private static void traceRecord(String format,Object... args){
+        byte[] record=String.format(java.util.Locale.ROOT,format,args)
+            .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        System.out.write(record,0,record.length);
+    }
     private static final class Group {
         final AtomicIntegerArray cells=PAGED?null:new AtomicIntegerArray(TOTAL_WORDS);
         final java.util.concurrent.atomic.AtomicReferenceArray<AtomicIntegerArray> pages=PAGED?
@@ -20,7 +28,7 @@ once(r'''    private static final class Group { final AtomicIntegerArray cells=n
         private int pageCount;
         Group(){
             if(id<=8||(id&63)==0)
-                System.out.printf("P121_SHARED_COLUMN_GROUP n=%d lazy=%b initialWords=%d totalWords=%d%n",
+                traceRecord("P121_SHARED_COLUMN_GROUP n=%d lazy=%b initialWords=%d totalWords=%d%n",
                     id,PAGED,PAGED?0:TOTAL_WORDS,TOTAL_WORDS);
         }
         AtomicIntegerArray cellsFor(int slot){
@@ -38,7 +46,7 @@ once(r'''    private static final class Group { final AtomicIntegerArray cells=n
                     int allocated=++pageCount;
                     long n=PAGES_CREATED.incrementAndGet();
                     if(n<=8||(n&255)==0)
-                        System.out.printf("P121_SHARED_COLUMN_PAGE n=%d group=%d page=%d groupPages=%d words=%d%n",
+                        traceRecord("P121_SHARED_COLUMN_PAGE n=%d group=%d page=%d groupPages=%d words=%d%n",
                             n,id,page,allocated,PAGE_WORDS);
                 }
                 return present;
@@ -54,7 +62,7 @@ once(r'''                int word=group.cells.get(slot),code=(word>>>shift)&0xff
 once(r'''                    if(shadow&&source.get(y)!=value)throw new IllegalStateException("Shared immutable column mismatch");''',r'''                    if(shadow&&source.get(y)!=value)throw new IllegalStateException("Shared immutable column mismatch");
                     if(PAGED&&stats.pageShadows<64){
                         if(source.get(y)!=value)throw new IllegalStateException("Paged immutable column native identity mismatch");
-                        if(++stats.pageShadows==64)System.out.printf("P121_SHARED_COLUMN_PAGE_SHADOW n=64 thread=%s%n",Thread.currentThread().getName());
+                        if(++stats.pageShadows==64)traceRecord("P121_SHARED_COLUMN_PAGE_SHADOW n=64 thread=%s%n",Thread.currentThread().getName());
                     }''')
 once(r'''                    if(group.cells.compareAndSet(slot,word,(word&~mask)|(encoded<<shift)))return fresh;
                     word=group.cells.get(slot);''',r'''                    if(cells.compareAndSet(slot,word,(word&~mask)|(encoded<<shift)))return fresh;
@@ -63,7 +71,7 @@ once(r'''        if(groups.size()>=GROUP_CAP)groups.pollFirstEntry();''',r'''   
             var evicted=groups.pollFirstEntry();
             long n=EVICTIONS.incrementAndGet();
             if(n<=8||(n&63)==0)
-                System.out.printf("P121_SHARED_COLUMN_EVICT n=%d group=%d allocatedPages=%d%n",
+                traceRecord("P121_SHARED_COLUMN_EVICT n=%d group=%d allocatedPages=%d%n",
                     n,evicted.getValue().id,evicted.getValue().allocatedPages());
         }''')
 p.write_text(s)

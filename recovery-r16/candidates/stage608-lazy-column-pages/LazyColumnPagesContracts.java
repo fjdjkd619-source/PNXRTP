@@ -109,8 +109,27 @@ public final class LazyColumnPagesContracts {
         req(again!=old&&get(again,0)==0&&get(old,0)==77,"eviction does not reuse or alter live old backing");
         req(((Map<?,?>)map.get(owner)).size()==256,"cap after re-admission");
     }
+    static void completeTraceRecord()throws Exception{
+        Class<?> memo=Class.forName("org.powernukkitx.terra.SharedColumnMemo");
+        Method emit=memo.getDeclaredMethod("traceRecord",String.class,Object[].class);emit.setAccessible(true);
+        var writes=new ArrayList<String>();
+        java.io.OutputStream sink=new java.io.OutputStream(){
+            @Override public void write(int b){throw new AssertionError("fragmented marker byte");}
+            @Override public void write(byte[] b,int offset,int len){
+                writes.add(new String(b,offset,len,java.nio.charset.StandardCharsets.UTF_8));
+            }
+        };
+        java.io.PrintStream original=System.out;
+        try(var capture=new java.io.PrintStream(sink,true,java.nio.charset.StandardCharsets.UTF_8)){
+            System.setOut(capture);
+            emit.invoke(null,"P121_SHARED_COLUMN_EVICT n=%d group=%d allocatedPages=%d%n",new Object[]{2496L,1529L,16});
+        }finally{System.setOut(original);}
+        String expected="P121_SHARED_COLUMN_EVICT n=2496 group=1529 allocatedPages=16"+System.lineSeparator();
+        req(writes.equals(List.of(expected)),"one complete materialized byte-array marker write");
+        System.out.println("P121_SHARED_COLUMN_RECORD_CONTRACT_PASS writes=1");
+    }
     public static void main(String[] args)throws Exception{
-        mapping();race();eviction();
+        completeTraceRecord();mapping();race();eviction();
         System.out.printf("P121_SHARED_COLUMN_PAGE_CONTRACT_PASS lazy=%b words=%d cells=%d%n",LAZY,WORDS,WORDS*2);
     }
 }
