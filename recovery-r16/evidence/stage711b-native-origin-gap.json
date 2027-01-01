@@ -1,0 +1,76 @@
+{
+  "run": 53205235245,
+  "status": "both terminal red; failures are positive verifier/scratch witness, not startup or fixed equality",
+  "scope": "cloud-only native fixed coordinates; not movement/survival/Nexuz/release",
+  "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+  "adapter": "2c4e62fb0a5560b2c52032ec3fc07c6ebb9b7714fdeac11396445f821fe09ce0",
+  "addon": "e005aa8292ea7d1fa924494a0e236b842e5607cb0a59ba32fa0fd0676a3d6181",
+  "frozenKit": {
+    "run": 53198730789,
+    "artifact": 18424709368,
+    "outerSha": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+    "innerSha": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+    "duplicateClasses": {
+      "noiseAndNumberPredicate": {
+        "DynamicClassLoader": "0a5a70ba3d00352eb647b89ba673cbd61c42b050de69d8a1fe358f11035eae11",
+        "ExpressionBuilder": "e6d5b1d55b2d202c93904f55416eae8c548a6c6d71a3227f32960fb8e8d42157",
+        "Expression": "e52f5e9325428a6903475694f69de2c03904e416e579c12515dd4557104ef67c"
+      },
+      "adapter": {
+        "DynamicClassLoader": "9f12360ca7302a7aefcce36cde7b74df74b46292c3d3ba96f0351b7017923adb",
+        "ExpressionBuilder": "f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+        "Expression": "f88840c194717fd9fd51aa92cd8f8a9f9217b2d7be53090cf4179056989cad05"
+      }
+    }
+  },
+  "seeds": {
+    "999": {
+      "artifact": 18428161197,
+      "zipSha": "ed3c19ff2e6d5906a8192126ce49711a8d4e2dab3690db9d437ee63449f9dad2",
+      "freshLogShaOff": "5ce523553f69deae90d80a63098e4a5ecccaf6ec90bb42b3d742c12bcb177d4d",
+      "freshLogShaOn": "0290b5ae3f05c291716a7da6e0182f6a7452e7ad5a996ddf90607e691b49130b",
+      "freshWorkerCallsLowerBoundsOff": [
+        112394240,
+        106954752
+      ],
+      "freshWorkerCallsLowerBoundsOn": [
+        105447424,
+        103809024
+      ],
+      "fixedAcks": 12,
+      "walFrames": 40217
+    },
+    "20261228": {
+      "artifact": 18427252881,
+      "zipSha": "5a9e65af2bbf35ee6444f6281d69864f5c677c097bd2e764279d6581932fe96b",
+      "freshLogShaOff": "7c6a4c6663e5907342f8f80d93fbff9bd815afceb2fa38e73b6fe2b9fcbdc3df",
+      "freshLogShaOn": "a2df7adec8ebe81efa46ea841f4bf01107e9692b4eef9f316b6658c6ca089c9a",
+      "freshWorkerCallsLowerBoundsOff": [
+        103874560,
+        102563840
+      ],
+      "freshWorkerCallsLowerBoundsOn": [
+        102825984,
+        100597760
+      ],
+      "fixedAcks": 12,
+      "walFrames": 42187
+    }
+  },
+  "allFixedProofs": {
+    "crossArmFresh": 12,
+    "crossArmCold": 12,
+    "coldOff": 12,
+    "coldOn": 12,
+    "nativePrephysicsCrossArm": 12,
+    "mismatches": 0
+  },
+  "allFreshVerifierMarkers": 0,
+  "allWorkerScratchEligibleUsed": 0,
+  "standaloneDigest": "a3e003233cdd308dfc962b7bc079a5ded8ac1b3243dcbcd1b3a93edfc59dcdaf",
+  "standaloneOnUsed": 473,
+  "standaloneOnMaxDepth": 64,
+  "standaloneOnOverflow": 7,
+  "hypothesis": "native parser/builder/loader identity may come from different archived JAR (duplicate FQCN). Not yet established; capture runtime provenance and actual evaluator definitions. Stage711b must stay rejected until native positive witness.",
+  "productionAcceptance": false
+}
