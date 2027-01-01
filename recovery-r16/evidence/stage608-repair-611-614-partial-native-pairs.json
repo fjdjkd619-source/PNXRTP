@@ -1,0 +1,2250 @@
+{
+  "scope": "Cloud disposable exact native co-travel only; no Nexuz or mobile acceptance; no selected release, partial results at 07:35 MSK",
+  "runs": [
+    53088158294,
+    53088320067,
+    53088350753
+  ],
+  "jobs": [
+    {
+      "id": 164393282854,
+      "artifact": "Artifact ID 18381880013",
+      "equivalence": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81"
+      ],
+      "functional": [
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,",
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,"
+      ],
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 33.042,
+            "R16FixtureB": 33.042
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.5,
+                "actualForwardBlocks": 125.058,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.542,
+                "actualForwardBlocks": 251.182,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 5,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 4
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.542,
+                "actualForwardBlocks": 125.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.542,
+                "actualForwardBlocks": 250.915,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 5
+              }
+            ]
+          },
+          "tps": 18.15,
+          "p95": 1091.15,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 12.522,
+            "R16FixtureB": 12.522
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "lazyColumnPages": {
+            "fresh": {
+              "shadows": [],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 4544,
+              "lazyPageCountSampleLowerBound": 0,
+              "observedPartialGroupPageEvents": 0,
+              "positivePageWitness": false,
+              "sampledEvictions": 75,
+              "partialEvictions": 0,
+              "unallocatedWordsAtSampledEviction": 0
+            },
+            "cold": {
+              "shadows": [],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 256,
+              "lazyPageCountSampleLowerBound": 0,
+              "observedPartialGroupPageEvents": 0,
+              "positivePageWitness": false,
+              "sampledEvictions": 8,
+              "partialEvictions": 0,
+              "unallocatedWordsAtSampledEviction": 0
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 92,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 92,
+                "p50": 18.939,
+                "p95": 20.038,
+                "max": 27.805
+              },
+              "maxRate": 11,
+              "minRate": 1,
+              "maxSchedulerLag": 10,
+              "throttledSamples": 20,
+              "throttledAndSchedulerLagSamples": 13,
+              "lastTickMs": {
+                "n": 92,
+                "p50": 0.92,
+                "p95": 96.418,
+                "max": 581.951
+              },
+              "executorQueueMs": {
+                "n": 126,
+                "p50": 323.799,
+                "p95": 1041.835,
+                "max": 1153.143
+              },
+              "executorRunMs": {
+                "n": 126,
+                "p50": 1.568,
+                "p95": 92.626,
+                "max": 183.018
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 13,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 13,
+                "p50": 20,
+                "p95": 25.743,
+                "max": 25.743
+              },
+              "maxRate": 3,
+              "minRate": 1,
+              "maxSchedulerLag": 2,
+              "throttledSamples": 1,
+              "throttledAndSchedulerLagSamples": 1,
+              "lastTickMs": {
+                "n": 13,
+                "p50": 0.636,
+                "p95": 83.584,
+                "max": 83.584
+              },
+              "executorQueueMs": {
+                "n": 14,
+                "p50": 43.32,
+                "p95": 737.277,
+                "max": 737.277
+              },
+              "executorRunMs": {
+                "n": 14,
+                "p50": 4.595,
+                "p95": 124.993,
+                "max": 124.993
+              },
+              "throttleWitness": "positive"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 18,
+                "p95": 20.019,
+                "max": 20.076
+              },
+              "maxRate": 3,
+              "minRate": 1,
+              "maxSchedulerLag": 2,
+              "throttledSamples": 12,
+              "throttledAndSchedulerLagSamples": 6,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 0.945,
+                "p95": 93.418,
+                "max": 143.483
+              },
+              "executorQueueMs": {
+                "n": 89,
+                "p50": 354.855,
+                "p95": 1045.208,
+                "max": 1147.947
+              },
+              "executorRunMs": {
+                "n": 89,
+                "p50": 13.701,
+                "p95": 102.206,
+                "max": 183.018
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2699907072
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 32.043,
+            "R16FixtureB": 32.043
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.542,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.042,
+                "actualForwardBlocks": 240.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 8
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.542,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.042,
+                "actualForwardBlocks": 240.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 8
+              }
+            ]
+          },
+          "tps": 17.88,
+          "p95": 1036.21,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 12.519,
+            "R16FixtureB": 12.519
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "lazyColumnPages": {
+            "fresh": {
+              "shadows": [
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-0"
+                }
+              ],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 4352,
+              "lazyPageCountSampleLowerBound": 28416,
+              "observedPartialGroupPageEvents": 115,
+              "positivePageWitness": true,
+              "sampledEvictions": 72,
+              "partialEvictions": 59,
+              "unallocatedWordsAtSampledEviction": 2322320
+            },
+            "cold": {
+              "shadows": [
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 256,
+              "lazyPageCountSampleLowerBound": 2816,
+              "observedPartialGroupPageEvents": 18,
+              "positivePageWitness": true,
+              "sampledEvictions": 8,
+              "partialEvictions": 8,
+              "unallocatedWordsAtSampledEviction": 298760
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 92,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 92,
+                "p50": 18.981,
+                "p95": 20.057,
+                "max": 28.183
+              },
+              "maxRate": 3,
+              "minRate": 1,
+              "maxSchedulerLag": 3,
+              "throttledSamples": 14,
+              "throttledAndSchedulerLagSamples": 7,
+              "lastTickMs": {
+                "n": 92,
+                "p50": 1.04,
+                "p95": 101.309,
+                "max": 173.572
+              },
+              "executorQueueMs": {
+                "n": 119,
+                "p50": 324.417,
+                "p95": 1157.734,
+                "max": 1279.901
+              },
+              "executorRunMs": {
+                "n": 119,
+                "p50": 30.607,
+                "p95": 92.28,
+                "max": 168.936
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 13,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 13,
+                "p50": 19.98,
+                "p95": 27.831,
+                "max": 27.831
+              },
+              "maxRate": 2,
+              "minRate": 1,
+              "maxSchedulerLag": 2,
+              "throttledSamples": 1,
+              "throttledAndSchedulerLagSamples": 1,
+              "lastTickMs": {
+                "n": 13,
+                "p50": 1.176,
+                "p95": 19.662,
+                "max": 19.662
+              },
+              "executorQueueMs": {
+                "n": 14,
+                "p50": 24.273,
+                "p95": 297.852,
+                "max": 297.852
+              },
+              "executorRunMs": {
+                "n": 14,
+                "p50": 4.934,
+                "p95": 191.648,
+                "max": 191.648
+              },
+              "throttleWitness": "positive"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 18,
+                "p95": 20,
+                "max": 24.802
+              },
+              "maxRate": 3,
+              "minRate": 1,
+              "maxSchedulerLag": 3,
+              "throttledSamples": 12,
+              "throttledAndSchedulerLagSamples": 7,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 1.248,
+                "p95": 125.591,
+                "max": 173.572
+              },
+              "executorQueueMs": {
+                "n": 80,
+                "p50": 351.876,
+                "p95": 969.276,
+                "max": 1157.734
+              },
+              "executorRunMs": {
+                "n": 80,
+                "p50": 31.478,
+                "p95": 115.887,
+                "max": 168.936
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2697482240
+        }
+      }
+    },
+    {
+      "id": 164393283426,
+      "artifact": "Artifact ID 18380513569",
+      "equivalence": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 80 on= 80"
+      ],
+      "functional": [
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,",
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,"
+      ],
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 51.164,
+            "R16FixtureB": 50.663
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.833,
+                "actualForwardBlocks": 173.321,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 148
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.833,
+                "actualForwardBlocks": 173.055,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 149
+              }
+            ]
+          },
+          "tps": 17.69,
+          "p95": 1186.38,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 27.043,
+            "R16FixtureB": 27.043
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "lazyColumnPages": {
+            "fresh": {
+              "shadows": [],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 2688,
+              "lazyPageCountSampleLowerBound": 0,
+              "observedPartialGroupPageEvents": 0,
+              "positivePageWitness": false,
+              "sampledEvictions": 46,
+              "partialEvictions": 0,
+              "unallocatedWordsAtSampledEviction": 0
+            },
+            "cold": {
+              "shadows": [],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 640,
+              "lazyPageCountSampleLowerBound": 0,
+              "observedPartialGroupPageEvents": 0,
+              "positivePageWitness": false,
+              "sampledEvictions": 14,
+              "partialEvictions": 0,
+              "unallocatedWordsAtSampledEviction": 0
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 109,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 109,
+                "p50": 18,
+                "p95": 20.019,
+                "max": 28.628
+              },
+              "maxRate": 20,
+              "minRate": 1,
+              "maxSchedulerLag": 17,
+              "throttledSamples": 35,
+              "throttledAndSchedulerLagSamples": 22,
+              "lastTickMs": {
+                "n": 109,
+                "p50": 1.19,
+                "p95": 192.931,
+                "max": 1225.77
+              },
+              "executorQueueMs": {
+                "n": 134,
+                "p50": 442.022,
+                "p95": 2684.628,
+                "max": 2825.792
+              },
+              "executorRunMs": {
+                "n": 134,
+                "p50": 29.556,
+                "p95": 160.684,
+                "max": 337.815
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 27,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 27,
+                "p50": 5,
+                "p95": 20.115,
+                "max": 24.928
+              },
+              "maxRate": 11,
+              "minRate": 1,
+              "maxSchedulerLag": 10,
+              "throttledSamples": 14,
+              "throttledAndSchedulerLagSamples": 11,
+              "lastTickMs": {
+                "n": 27,
+                "p50": 3.84,
+                "p95": 227.114,
+                "max": 414.244
+              },
+              "executorQueueMs": {
+                "n": 60,
+                "p50": 806.689,
+                "p95": 2988.274,
+                "max": 3287.04
+              },
+              "executorRunMs": {
+                "n": 60,
+                "p50": 14.915,
+                "p95": 399.079,
+                "max": 560.116
+              },
+              "throttleWitness": "positive"
+            },
+            "motion": {
+              "count": 57,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 57,
+                "p50": 16,
+                "p95": 20,
+                "max": 21.195
+              },
+              "maxRate": 20,
+              "minRate": 1,
+              "maxSchedulerLag": 17,
+              "throttledSamples": 29,
+              "throttledAndSchedulerLagSamples": 19,
+              "lastTickMs": {
+                "n": 57,
+                "p50": 2.956,
+                "p95": 261.092,
+                "max": 1225.77
+              },
+              "executorQueueMs": {
+                "n": 64,
+                "p50": 475.131,
+                "p95": 2692.31,
+                "max": 2819.763
+              },
+              "executorRunMs": {
+                "n": 64,
+                "p50": 1.537,
+                "p95": 190.647,
+                "max": 337.815
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2584055808
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 49.558,
+            "R16FixtureB": 49.558
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3,
+                "actualForwardBlocks": 122.925,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.25,
+                "actualForwardBlocks": 150.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 191
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3,
+                "actualForwardBlocks": 122.925,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.25,
+                "actualForwardBlocks": 150.656,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 191
+              }
+            ]
+          },
+          "tps": 16.94,
+          "p95": 1213.18,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 19.026,
+            "R16FixtureB": 19.026
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "lazyColumnPages": {
+            "fresh": {
+              "shadows": [
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 2560,
+              "lazyPageCountSampleLowerBound": 19200,
+              "observedPartialGroupPageEvents": 82,
+              "positivePageWitness": true,
+              "sampledEvictions": 44,
+              "partialEvictions": 30,
+              "unallocatedWordsAtSampledEviction": 1170400
+            },
+            "cold": {
+              "shadows": [
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 64,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ],
+              "malformed": 0,
+              "groupCountSampleLowerBound": 320,
+              "lazyPageCountSampleLowerBound": 3584,
+              "observedPartialGroupPageEvents": 22,
+              "positivePageWitness": true,
+              "sampledEvictions": 9,
+              "partialEvictions": 8,
+              "unallocatedWordsAtSampledEviction": 311080
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 107,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 107,
+                "p50": 14.851,
+                "p95": 20.019,
+                "max": 34.826
+              },
+              "maxRate": 16,
+              "minRate": 1,
+              "maxSchedulerLag": 15,
+              "throttledSamples": 54,
+              "throttledAndSchedulerLagSamples": 43,
+              "lastTickMs": {
+                "n": 107,
+                "p50": 2.414,
+                "p95": 303.709,
+                "max": 836.063
+              },
+              "executorQueueMs": {
+                "n": 216,
+                "p50": 818.92,
+                "p95": 2886.454,
+                "max": 4671.015
+              },
+              "executorRunMs": {
+                "n": 216,
+                "p50": 38.377,
+                "p95": 246.704,
+                "max": 835.785
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 19,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 19,
+                "p50": 19.94,
+                "p95": 26.919,
+                "max": 26.919
+              },
+              "maxRate": 6,
+              "minRate": 1,
+              "maxSchedulerLag": 5,
+              "throttledSamples": 3,
+              "throttledAndSchedulerLagSamples": 2,
+              "lastTickMs": {
+                "n": 19,
+                "p50": 0.666,
+                "p95": 161.962,
+                "max": 161.962
+              },
+              "executorQueueMs": {
+                "n": 16,
+                "p50": 32.833,
+                "p95": 294.408,
+                "max": 294.408
+              },
+              "executorRunMs": {
+                "n": 16,
+                "p50": 1.25,
+                "p95": 371.066,
+                "max": 371.066
+              },
+              "throttleWitness": "positive"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 14.851,
+                "p95": 20,
+                "max": 34.826
+              },
+              "maxRate": 9,
+              "minRate": 1,
+              "maxSchedulerLag": 8,
+              "throttledSamples": 33,
+              "throttledAndSchedulerLagSamples": 23,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 2.433,
+                "p95": 402.297,
+                "max": 425.525
+              },
+              "executorQueueMs": {
+                "n": 118,
+                "p50": 653.861,
+                "p95": 1843.807,
+                "max": 2066.126
+              },
+              "executorRunMs": {
+                "n": 118,
+                "p50": 49.364,
+                "p95": 273.313,
+                "max": 401.915
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2585616384
+        }
+      }
+    },
+    {
+      "id": 164393789961,
+      "artifact": "Artifact ID 18379999728",
+      "equivalence": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 81 on= 79",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 81 on= 79"
+      ],
+      "functional": [
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,",
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,"
+      ],
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 35.552,
+            "R16FixtureB": 35.552
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.542,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 17,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.583,
+                "actualForwardBlocks": 240.516,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 7
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.542,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 17,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.583,
+                "actualForwardBlocks": 240.516,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 7
+              }
+            ]
+          },
+          "tps": 17.48,
+          "p95": 1062.7,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 16.022,
+            "R16FixtureB": 16.022
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "stableRecent": {
+            "fresh": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "sampledQueries": 72257,
+              "sampledSame": 65536,
+              "sampledBypass": 0,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": false,
+                  "queries": 282,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 2,
+                  "enabled": false,
+                  "queries": 280,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": false,
+                  "queries": 283,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 4,
+                  "enabled": false,
+                  "queries": 276,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 5,
+                  "enabled": false,
+                  "queries": 276,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 6,
+                  "enabled": false,
+                  "queries": 276,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 7,
+                  "enabled": false,
+                  "queries": 268,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 8,
+                  "enabled": false,
+                  "queries": 283,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                }
+              ]
+            },
+            "cold": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "sampledQueries": 6358,
+              "sampledSame": 5632,
+              "sampledBypass": 0,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": false,
+                  "queries": 293,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 2,
+                  "enabled": false,
+                  "queries": 282,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": false,
+                  "queries": 289,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 4,
+                  "enabled": false,
+                  "queries": 291,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 5,
+                  "enabled": false,
+                  "queries": 272,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 6,
+                  "enabled": false,
+                  "queries": 279,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 7,
+                  "enabled": false,
+                  "queries": 277,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 8,
+                  "enabled": false,
+                  "queries": 292,
+                  "same": 256,
+                  "shadow": 256,
+                  "bypass": 0,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ]
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 94,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 94,
+                "p50": 19,
+                "p95": 20.076,
+                "max": 27.695
+              },
+              "maxRate": 4,
+              "minRate": 1,
+              "maxSchedulerLag": 4,
+              "throttledSamples": 19,
+              "throttledAndSchedulerLagSamples": 15,
+              "lastTickMs": {
+                "n": 94,
+                "p50": 1.089,
+                "p95": 126.103,
+                "max": 210.685
+              },
+              "executorQueueMs": {
+                "n": 145,
+                "p50": 317.31,
+                "p95": 566.333,
+                "max": 718.088
+              },
+              "executorRunMs": {
+                "n": 145,
+                "p50": 22.667,
+                "p95": 111.276,
+                "max": 179.137
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 17,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 17,
+                "p50": 19.96,
+                "p95": 26.012,
+                "max": 26.012
+              },
+              "maxRate": 6,
+              "minRate": 1,
+              "maxSchedulerLag": 3,
+              "throttledSamples": 4,
+              "throttledAndSchedulerLagSamples": 1,
+              "lastTickMs": {
+                "n": 17,
+                "p50": 0.702,
+                "p95": 137.004,
+                "max": 137.004
+              },
+              "executorQueueMs": {
+                "n": 16,
+                "p50": 48.498,
+                "p95": 615.832,
+                "max": 615.832
+              },
+              "executorRunMs": {
+                "n": 16,
+                "p50": 1.58,
+                "p95": 335.773,
+                "max": 335.773
+              },
+              "throttleWitness": "positive"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 18.078,
+                "p95": 24.925,
+                "max": 25.887
+              },
+              "maxRate": 4,
+              "minRate": 1,
+              "maxSchedulerLag": 4,
+              "throttledSamples": 17,
+              "throttledAndSchedulerLagSamples": 13,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 2.282,
+                "p95": 180.752,
+                "max": 210.685
+              },
+              "executorQueueMs": {
+                "n": 101,
+                "p50": 343.799,
+                "p95": 570.786,
+                "max": 718.088
+              },
+              "executorRunMs": {
+                "n": 101,
+                "p50": 21.396,
+                "p95": 134.958,
+                "max": 179.137
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2678116352
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 32.543,
+            "R16FixtureB": 32.543
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.417,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 240.516,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.417,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 240.516,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ]
+          },
+          "tps": 17.9,
+          "p95": 1214.75,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 10.012,
+            "R16FixtureB": 10.012
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "stableRecent": {
+            "fresh": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "sampledQueries": 72283,
+              "sampledSame": 65536,
+              "sampledBypass": 49152,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": true,
+                  "queries": 282,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 2,
+                  "enabled": true,
+                  "queries": 276,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 3,
+                  "enabled": true,
+                  "queries": 280,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 4,
+                  "enabled": true,
+                  "queries": 283,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 5,
+                  "enabled": true,
+                  "queries": 303,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 6,
+                  "enabled": true,
+                  "queries": 283,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 7,
+                  "enabled": true,
+                  "queries": 268,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 8,
+                  "enabled": true,
+                  "queries": 276,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                }
+              ]
+            },
+            "cold": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "sampledQueries": 1646,
+              "sampledSame": 1536,
+              "sampledBypass": 1152,
+              "threads": [
+                "ComputeThreadPool-thread-0",
+                "ComputeThreadPool-thread-1"
+              ],
+              "examples": [
+                {
+                  "n": 1,
+                  "enabled": true,
+                  "queries": 275,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 2,
+                  "enabled": true,
+                  "queries": 277,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 3,
+                  "enabled": true,
+                  "queries": 279,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                },
+                {
+                  "n": 4,
+                  "enabled": true,
+                  "queries": 274,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 5,
+                  "enabled": true,
+                  "queries": 270,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-0"
+                },
+                {
+                  "n": 6,
+                  "enabled": true,
+                  "queries": 271,
+                  "same": 256,
+                  "shadow": 64,
+                  "bypass": 192,
+                  "thread": "ComputeThreadPool-thread-1"
+                }
+              ]
+            }
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 90,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 90,
+                "p50": 18.112,
+                "p95": 20.038,
+                "max": 26.523
+              },
+              "maxRate": 13,
+              "minRate": 1,
+              "maxSchedulerLag": 12,
+              "throttledSamples": 25,
+              "throttledAndSchedulerLagSamples": 18,
+              "lastTickMs": {
+                "n": 90,
+                "p50": 1.843,
+                "p95": 118.572,
+                "max": 684.26
+              },
+              "executorQueueMs": {
+                "n": 170,
+                "p50": 371.78,
+                "p95": 2705.024,
+                "max": 3249.321
+              },
+              "executorRunMs": {
+                "n": 170,
+                "p50": 32.12,
+                "p95": 104.299,
+                "max": 157.995
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 10,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 10,
+                "p50": 19.981,
+                "p95": 26.973,
+                "max": 26.973
+              },
+              "maxRate": 1,
+              "minRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 10,
+                "p50": 1.381,
+                "p95": 6.397,
+                "max": 6.397
+              },
+              "executorQueueMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "executorRunMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "motion": {
+              "count": 57,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 57,
+                "p50": 16.364,
+                "p95": 20,
+                "max": 26.523
+              },
+              "maxRate": 13,
+              "minRate": 1,
+              "maxSchedulerLag": 12,
+              "throttledSamples": 20,
+              "throttledAndSchedulerLagSamples": 15,
+              "lastTickMs": {
+                "n": 57,
+                "p50": 2.676,
+                "p95": 174.746,
+                "max": 684.26
+              },
+              "executorQueueMs": {
+                "n": 127,
+                "p50": 422.191,
+                "p95": 2799.677,
+                "max": 3249.321
+              },
+              "executorRunMs": {
+                "n": 127,
+                "p50": 29.819,
+                "p95": 106.51,
+                "max": 157.995
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2764525568
+        }
+      }
+    },
+    {
+      "id": 164393885657,
+      "artifact": "Artifact ID 18380973949",
+      "equivalence": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 80 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 80 on= 80"
+      ],
+      "functional": [
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,",
+        "  \"functionalPass\": true,",
+        "  \"firstInventoryGate\": true,",
+        "  \"identityGate\": true,",
+        "  \"inventoryAcceptance\": true,"
+      ],
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 37.232,
+            "R16FixtureB": 37.232
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.417,
+                "actualForwardBlocks": 125.058,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.667,
+                "actualForwardBlocks": 204.252,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 93
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.417,
+                "actualForwardBlocks": 125.058,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.667,
+                "actualForwardBlocks": 204.252,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 93
+              }
+            ]
+          },
+          "tps": 17.47,
+          "p95": 1033.07,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 18.028,
+            "R16FixtureB": 18.028
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "criticalTerrain": {
+            "fresh": {
+              "actualSubmits": 4,
+              "preferred": 3,
+              "oldest": 1,
+              "sampleAgeUsMax": 372,
+              "examples": [
+                [
+                  "1",
+                  "false",
+                  "5",
+                  "-7",
+                  "4",
+                  "-6",
+                  "0",
+                  "-2",
+                  "preferred",
+                  "8",
+                  "29",
+                  "372"
+                ],
+                [
+                  "2",
+                  "false",
+                  "-5",
+                  "-8",
+                  "-6",
+                  "-7",
+                  "-3",
+                  "-4",
+                  "oldest",
+                  "5",
+                  "32",
+                  "112"
+                ],
+                [
+                  "3",
+                  "false",
+                  "-10",
+                  "-6",
+                  "-9",
+                  "-5",
+                  "-6",
+                  "-2",
+                  "preferred",
+                  "7",
+                  "33",
+                  "101"
+                ],
+                [
+                  "4",
+                  "false",
+                  "27",
+                  "5",
+                  "26",
+                  "4",
+                  "22",
+                  "1",
+                  "preferred",
+                  "2",
+                  "26",
+                  "175"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "sampleAgeUsMax": 0,
+              "examples": []
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2805522432
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 36.046,
+            "R16FixtureB": 36.046
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.708,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.75,
+                "actualForwardBlocks": 225.317,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 41
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.708,
+                "actualForwardBlocks": 121.859,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.75,
+                "actualForwardBlocks": 225.317,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 41
+              }
+            ]
+          },
+          "tps": 16.39,
+          "p95": 1120.83,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 18.525,
+            "R16FixtureB": 18.525
+          },
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "criticalTerrain": {
+            "fresh": {
+              "actualSubmits": 3,
+              "preferred": 3,
+              "oldest": 0,
+              "sampleAgeUsMax": 251,
+              "examples": [
+                [
+                  "1",
+                  "true",
+                  "6",
+                  "-6",
+                  "5",
+                  "-5",
+                  "1",
+                  "-1",
+                  "preferred",
+                  "0",
+                  "3",
+                  "251"
+                ],
+                [
+                  "2",
+                  "true",
+                  "-6",
+                  "7",
+                  "-6",
+                  "6",
+                  "-2",
+                  "3",
+                  "preferred",
+                  "0",
+                  "3",
+                  "118"
+                ],
+                [
+                  "3",
+                  "true",
+                  "-10",
+                  "6",
+                  "-9",
+                  "5",
+                  "-5",
+                  "1",
+                  "preferred",
+                  "2",
+                  "3",
+                  "160"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "sampleAgeUsMax": 0,
+              "examples": []
+            }
+          },
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2789580800
+        }
+      }
+    }
+  ]
+}
