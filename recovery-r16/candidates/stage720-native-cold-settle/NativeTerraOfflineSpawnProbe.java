@@ -258,11 +258,16 @@ public final class NativeTerraOfflineSpawnProbe {
           }
           double x=predicted.getX(), y=predicted.getY()-map.eye,z=predicted.getZ();
           Cell floor=map.floorBelow(x,y,z,receivedForGround);
+          // A float packet can encode a witnessed floor a few ulps below its integer Y.
+          // Stay still at that known coordinate until native grounded sample proves it;
+          // never move upward to compensate for floating-point representation.
+          Cell atFloor=map.near(x,y,z,.0001);
+          boolean holdingKnownFloor=atFloor!=null&&delivered(atFloor,receivedForGround)&&Math.abs(y-atFloor.y)<=.0001;
           // No movement into unknown chunk, no upward snap; fail safely if not
           // an actual nearby full safe floor (partial block may prevent settle).
-          if(tick>0&&(floor==null||y-floor.y>1.0))throw new IllegalStateException("cold settle has no delivered floor within one block");
+          if(tick>0&&!holdingKnownFloor&&(floor==null||y-floor.y>1.0))throw new IllegalStateException("cold settle has no delivered floor within one block");
           double dy=0;
-          if(tick>0&&floor!=null&&y>floor.y){
+          if(tick>0&&!holdingKnownFloor&&floor!=null&&y>floor.y){
             dy=Math.max(-3.92,velocity==0?-.0784:velocity);
             if(y+dy<=floor.y){dy=floor.y-y;velocity=0;}
             else velocity=(dy-.08)*.98;

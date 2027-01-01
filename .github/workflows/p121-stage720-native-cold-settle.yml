@@ -173,7 +173,7 @@ jobs:
           java -Xverify:all -cp build705/identity-transform:build705/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build705/exact-fixture-identity.log
           test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
           test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
-          echo '2cf6002d759c912c921c334467add2da1bfcc8ef1e2618711900336794e0238d  recovery-r16/candidates/stage720-native-cold-settle/NativeTerraOfflineSpawnProbe.java' | sha256sum -c
+          echo '1034aef09a084d2c8581f7e1fe392f381ab54b44a27b788228d1d1dc2ac46846  recovery-r16/candidates/stage720-native-cold-settle/NativeTerraOfflineSpawnProbe.java' | sha256sum -c
           javac --release 25 -proc:none -cp build705/fixture-core.jar -d build705/probe-classes recovery-r16/candidates/stage720-native-cold-settle/NativeTerraOfflineSpawnProbe.java
           java -cp build705/probe-classes:build705/fixture-core.jar NativeTerraOfflineSpawnProbe route-contract
           python3 "$Q/probe.py"
