@@ -1,0 +1,170 @@
+{
+  "run": 53198730789,
+  "job": 164740720013,
+  "artifact": 18424709368,
+  "conclusion": "success",
+  "composition": {
+    "adapter": {
+      "added": {},
+      "changed": {
+        "org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class": [
+          "42e834bf5a05f0132a3e860ea0d87328c8510bb2cb3bb04522589711466bb489",
+          "b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94"
+        ]
+      },
+      "newSHA256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+      "oldSHA256": "2adae93746053b0fefe0d013d272c8c7cefb37cea30b423619d49e9e0d7bf603",
+      "unchangedEntries": 6336
+    },
+    "artifactPins": {
+      "base": {
+        "id": 18422874019,
+        "member": "stage695-built/PNXRTP-STAGE695-CLOUD-TEST-ONLY.zip",
+        "memberSha256": "4d55ba86e69a6e2b183a89652211bc63203c6124109737fabfadefec8b3f8dac",
+        "run": 53194880014,
+        "sha256": "08554febc751aa22941b8a837f9cc3b8af138e1a66efa1a2d58d733ee89a963a"
+      },
+      "inconclusive": {
+        "id": 18424607293,
+        "run": 53195887320,
+        "sha256": "d6b20a186d0b0f2c9ba4a09a427e71bdc1ccf9bdc63e03dbd9f2c35fc6f48250"
+      },
+      "positive": {
+        "id": 18423009610,
+        "run": 53195887320,
+        "sha256": "bf170c0bbe5d7600c4e4603f3930ede70b65d95822be8a56da2d9927261c197e"
+      }
+    },
+    "combinedRuntimeTested": false,
+    "donorByteEquality": true,
+    "donorEntryEqualityCount": 6337,
+    "donorJarSHA256": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+    "excluded": [
+      "Stage699 Column",
+      "Stage700 controlled contrast pending",
+      "any unverified speed option",
+      "fixture auth",
+      "actual worlds",
+      "live launcher"
+    ],
+    "liveDeploy": false,
+    "nativeCloseEvidence": {
+      "inconclusive": {
+        "actualOwnershipContract": true,
+        "nativeWitness": {
+          "off": {
+            "confirmedCallbackRawAckTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "scheduledCloseTargets": [],
+            "shutdownFallbackTargets": []
+          },
+          "on": {
+            "confirmedCallbackRawAckTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "scheduledCloseTargets": [],
+            "shutdownFallbackTargets": []
+          }
+        },
+        "positiveRawAckTargets": {},
+        "rawAckCommon": 118,
+        "specificPositive": false,
+        "strictMotionRed": true
+      },
+      "positive": {
+        "actualOwnershipContract": true,
+        "nativeWitness": {
+          "off": {
+            "confirmedCallbackRawAckTargets": [],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "scheduledCloseTargets": [],
+            "shutdownFallbackTargets": []
+          },
+          "on": {
+            "confirmedCallbackRawAckTargets": [
+              "8,1",
+              "9,0"
+            ],
+            "duplicateMissingTargets": [],
+            "durableError": false,
+            "scheduledCloseTargets": [
+              "8,1",
+              "9,0"
+            ],
+            "shutdownFallbackTargets": []
+          }
+        },
+        "positiveRawAckTargets": {
+          "8,1": {
+            "ack": "10b95b609f070c9692e36b30f4c92fd52eaccac27d5f60e49fbcf80969f47484",
+            "raw": [
+              1555,
+              "100bc1fdae58eee09ba1b323f2d68b3288df49ffb9f835cda942bc4ee0d531cd"
+            ]
+          },
+          "9,0": {
+            "ack": "44326a6128891629f6801fb8ffc91a6098c93779bcec0dc29f4b3b593a96b493",
+            "raw": [
+              489,
+              "e4ba94893c7998147787bdb0ed6324a6ef61aad4a2e6b85b79f1b98eb098ff6a"
+            ]
+          }
+        },
+        "rawAckCommon": 110,
+        "specificPositive": true,
+        "strictMotionRed": true
+      }
+    },
+    "newFlagDefault": {
+      "pnxterra.stage696.closeScheduled": false
+    },
+    "productionAcceptance": false,
+    "retainedCoreSHA256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "retainedStage695HeaderSHA256": "4544e3a1a506e33179fe2dda1c7b1e1f6e0fc2507a22c600110b2da0e390e5f0",
+    "retainedStage695ProofSHA256": "a174b552415b0ec71cbf5b6317101a821b29f3d21210ccad0127fa211559f4b4",
+    "runtimeNewSHA256": "b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94",
+    "scope": "exact Stage703 build-only composition; Stage696 natural specific positive plus separate no-witness clean arm; controlled Stage700 contrast pending, no runtime claim"
+  },
+  "package": {
+    "added": {
+      "STAGE703-COMPOSITION-PROOF.json": "9b60032c0e2fbfaa01301dc2f53c391b109a77ca8d36d135bddde7865b0af0b1"
+    },
+    "archive": "PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip",
+    "archiveBytes": 122465325,
+    "archiveSHA256": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+    "changed": {
+      "ENGINE_SHA256SUMS": [
+        "e321269d09fcca8da919356e7061e8e81175c8b2e37c55cb3f3017d8ceae5ae3",
+        "f8cb4826accb8d4cb7a6fe5c5b54a0f29565d2a69b3cefe065ebe9b529da0ef1"
+      ],
+      "MANIFEST.json": [
+        "a090a4ddb0da0720e125c9f123a6219bc961f83fc6991888affa38f601b446a4",
+        "64bfeada583340f7c500d53987ed391fc7096bded72796197605cc48b971bcaf"
+      ],
+      "README-START-HERE-RU.md": [
+        "4a393200c425cf076c6c181b6292970bcf130f23be09d23d0196dcc565135c60",
+        "0556db03037d166cabb6587cfbba215a3a8d096f5c86bcf18555aeaa8723ba6b"
+      ],
+      "SHA256SUMS": [
+        "b69a8e300da0a40021592d011c5187364af5b6e4f819e6a9e4b42851d20d7790",
+        "f2c7380b2b6f419ecb99f948e5c96556dea22a1bf55d8b0f30997597c29f9786"
+      ],
+      "plugins/PNX-Terra-1.0.0.jar": [
+        "2adae93746053b0fefe0d013d272c8c7cefb37cea30b423619d49e9e0d7bf603",
+        "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0"
+      ],
+      "start-immutable-new-world.sh": [
+        "25e28db1fe59bb0900e2ec76edb14b5373c3d3ee98dd0f1a8e1d26dc93c0740e",
+        "602102a76e139d7211452bc10f161cc169afa4e8e91fd8ffb0fe48a0b11e3a97"
+      ]
+    },
+    "combinedRuntimeTested": false,
+    "productionAcceptance": false,
+    "scope": "build only; artifact exact delta",
+    "unchangedRegularEntries": 1979
+  },
+  "link": "12 classes initialization false; fixture auth absent; no combined runtime test",
+  "productionAcceptance": false
+}
