@@ -1,7 +1,10 @@
 from pathlib import Path
 import subprocess
 p=Path("network-exp/run.py")
-assert subprocess.check_output(["git","hash-object",str(p)],text=True).strip()=="62572719c6710dbedbcb1c7dedabd6359f74661ec8", "Stage610 exact driver changed"
+expected="62572719c6710dbedbcb1c7dedabd6359f74661e"
+assert len(expected)==40, ("invalid exact Git blob pin",expected)
+actual=subprocess.check_output(["git","hash-object",str(p)],text=True).strip()
+assert actual==expected, ("Stage610 exact driver changed",actual,expected)
 s=p.read_text()
 a="'-Dpnxterra.fixture.startupInventoryTrace=true'"
 b=a+",'-Dpnxterra.fixture.packStartupTiming=true','-Dpnxterra.fixture.packStartupSampling='+str(os.environ['PNX_PACK_STARTUP_SAMPLE']=='on').lower()"
