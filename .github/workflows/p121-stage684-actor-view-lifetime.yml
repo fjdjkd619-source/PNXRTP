@@ -1,0 +1,122 @@
+name: P121 Stage684 exact retained client-view actor lifetime and wire shape
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage684-actor-view-lifetime.yml','recovery-r16/candidates/stage684-actor-view-lifetime/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-actor-view:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage680-download
+      - name: Exact production-only native transform
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage684-actor-view-lifetime
+          test "$(git hash-object src/main/java/org/powernukkitx/Player.java)" = 976db7fed2c78df63d727f07da51903c833a9d3a
+          test "$(git hash-object src/main/java/org/powernukkitx/level/Level.java)" = 22cc152d6cf79edda366f2273e81d165e3587266
+          test "$(git hash-object src/main/java/org/powernukkitx/level/PlayerChunkManager.java)" = 4029ec6e9529b18ce543ceb2bab96743c3b2f091
+          test "$(git hash-object src/main/java/org/powernukkitx/entity/Entity.java)" = 6813559966b9fb82b7a06821bd232577fd6fdc91
+          test "$(git hash-object src/main/java/org/powernukkitx/level/format/leveldb/LevelDBProvider.java)" = c567858a228455516df73d10eb98afb7cd7acdfe
+          test "$(git hash-object src/main/java/org/powernukkitx/level/format/ChunkSection.java)" = 82f38be398a8019834d6a8b3e3cbef4a96266a90
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/PlayerSessionHolder.java)" = aedef89f7fd26aa1241f8ed88d69eec4d172e1a3
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage680-download/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage680-base
+          unzip -q stage680-download/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage680-base
+          (cd stage680-base && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage680-base/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage680-base/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          mkdir injector classes overlay-off overlay-on
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage680-base/powernukkitx.jar -d injector "$P/InjectStage684.java"
+          java -cp injector:stage680-base/powernukkitx.jar InjectStage684 stage680-base/powernukkitx.jar overlay-off overlay-on
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage680-base/powernukkitx.jar -d classes "$P/NexuzActorLifecycleTrace.java" "$P/ActorViewCleanup.java"
+          cp -a classes/. overlay-off/
+          cp -a classes/. overlay-on/
+          python3 "$P/overlay.py" stage680-base/powernukkitx.jar overlay-off production-off.jar off | tee core-off-proof.log
+          python3 "$P/overlay.py" stage680-base/powernukkitx.jar overlay-on production-on.jar on | tee core-on-proof.log
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('production-off.jar') as a,zipfile.ZipFile('production-on.jar') as b:
+              assert set(a.namelist())==set(b.namelist())
+              # Class entry bytes except exact client-view lifecycle method donor class agree.
+              assert [n for n in a.namelist() if a.read(n)!=b.read(n)]==['org/powernukkitx/level/PlayerChunkManager.class']
+              assert 'org/powernukkitx/network/process/auth/OfflineSelfSignedChain.class' not in a.namelist()
+          PY
+      - name: Local-only actual native client fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage684-actor-view-lifetime
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java)" = 1c28fc5e4c2829615f226ddd23a5e94b38ab5de8
+          git fetch --depth 1 origin work/r16-true-anchor-priority-20261230
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} auth-classes probe-classes fixture-plugin
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > auth.patch
+          test "$(git hash-object auth.patch)" = 7beed69d57406e732c47273143c6b3591aaddf4c
+          (cd auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 6 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o lombok.jar
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  lombok.jar' | sha256sum -c
+          javac --release 25 -cp production-off.jar:lombok.jar -processorpath lombok.jar -implicit:none -sourcepath '' -d auth-classes $(find auth-src -name '*.java')
+          for mode in off on; do python3 "$P/overlay.py" "production-$mode.jar" auth-classes "fixture-$mode.jar" auth-fixture; done
+          python3 "$P/client-transform.py" NativeTerraOfflineSpawnProbe.java
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp fixture-off.jar -d probe-classes NativeTerraOfflineSpawnProbe.java "$P/Stage684WireShape.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp production-off.jar -d fixture-plugin "$P/ActorViewFixture.java"
+          printf 'name: ActorViewFixture\nmain: org.powernukkitx.terra.probe.ActorViewFixture\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > fixture-plugin/plugin.yml
+          jar cf ActorViewFixture.jar -C fixture-plugin .
+      - name: Native exact actor view A/B in actual 3CPU 6GiB cgroup
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir pair-evidence
+          for mode in off on; do
+            test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+            cg="/sys/fs/cgroup/pnx-r16-${GITHUB_RUN_ID}-$RANDOM-stage684-$mode"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo "300000 100000" | sudo tee "$cg/cpu.max" >/dev/null
+            status=0
+            PNX_CGROUP="$cg" python3 -u recovery-r16/candidates/stage684-actor-view-lifetime/run.py "$mode" || status=$?
+            mkdir -p "pair-evidence/$mode"
+            echo "$status" > "pair-evidence/$mode/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+          done
+      - name: Require actual client packet lifetime proof and received block biome border wire shape
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -qx 0 pair-evidence/off/exit.txt
+          grep -qx 0 pair-evidence/on/exit.txt
+          python3 recovery-r16/candidates/stage684-actor-view-lifetime/analyze.py pair-evidence
+      - name: Preserve exact candidate proof and native isolated evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p121-stage684-native-actor-view-lifetime
+          path: |
+            core-off-proof.log
+            core-on-proof.log
+            overlay-on/
+            pair-evidence/
+          if-no-files-found: warn
