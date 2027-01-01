@@ -1,0 +1,120 @@
+name: P121 Stage731 exact immutable checked placement ID native owner pair
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage731-checked-placement-id.yml','recovery-r16/candidates/stage731-checked-placement-id/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  owner-native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '999', order: 'off on'}
+          - {seed: '20261228', order: 'on off'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Exact archived Stage703b kit and immutable same-call ID candidate; frozen/off/on contracts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage731-download stage731-base stage731-output pair-evidence
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o stage731-download/base.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  stage731-download/base.zip' | sha256sum -c
+          unzip -p stage731-download/base.zip stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip > stage731-download/kit.zip
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  stage731-download/kit.zip' | sha256sum -c
+          unzip -q stage731-download/kit.zip -d stage731-base
+          (cd stage731-base && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          C=stage731-base/powernukkitx.jar
+          A=stage731-base/plugins/PNX-Terra-1.0.0.jar
+          echo "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  $C" | sha256sum -c
+          echo "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  $A" | sha256sum -c
+          P=recovery-r16/candidates/stage731-checked-placement-id
+          H=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$H")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal
+          test "$(git hash-object "$S/PlacementDigest.java")" = b557d1ddd38c6e9736bb4223fd85f113f681d7f4
+          test "$(git hash-object "$S/PlacementKey.java")" = b1eb219035b80b1477386c694a83fc0661fdbbbe
+          test "$(git hash-object "$S/PlacementRecord.java")" = 7b2e589c2101c4879f5710cf59eb6fbf8b8e2191
+          test "$(git hash-object "$S/PlacementJournal.java")" = eb02198f1c46933a9561bc710f9e398052304d29
+          mkdir -p stage731-classes/{candidate,tools,contracts,probe}
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage731-classes/tools "$H" "$P/Transform731.java"
+          java -Xverify:all -cp "stage731-classes/tools:$C:$A" Transform731 "$A" stage731-classes/candidate | tee stage731-output/compiled-proof.log
+          python3 "$P/overlay.py"
+          B=stage731-output/PNX-Terra-Stage731-TEST.jar
+          java -Xverify:all -cp "stage731-classes/tools:$C:$B" ExactClassComposition verify org.powernukkitx.terra.crosschunk.journal.PlacementDigest | tee stage731-output/link-proof.log
+          cp stage731-output/core-proof.json pair-evidence/core-proof.json
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage731-classes/contracts "$P/CheckedIdContracts731.java"
+          X=org.powernukkitx.terra.crosschunk.journal.CheckedIdContracts731
+          T=stage731-classes/contracts
+          java -Xmx1024m -Xverify:all -cp "$T:$C:$A" "$X" | tee pair-evidence/contract-frozen.log
+          for arm in off on; do
+            f=false; if test "$arm" = on; then f=true; fi
+            java -Xmx1024m -Xverify:all -Dpnxterra.fixture.stage731.reuseCheckedId="$f" -Dpnxterra.fixture.stage731.reuseTrace=true -cp "$T:$C:$B" "$X" | tee "pair-evidence/contract-$arm.log"
+            diff -u <(grep '^CONTRACT ' pair-evidence/contract-frozen.log) <(grep '^CONTRACT ' "pair-evidence/contract-$arm.log")
+            grep -Eq "^P121_STAGE731_CHECKED_ID n=1 reuse=$f tid=[0-9]+$" "pair-evidence/contract-$arm.log"
+          done
+          test "$(grep -c '^CONTRACT ' pair-evidence/contract-on.log)" = 142
+          grep -qx 'CONTRACT PASS' pair-evidence/contract-on.log
+          python3 "$P/fixture.py"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage731-classes/probe stage731-fixture/Stage685OwnerBench.java
+          cp recovery-r16/candidates/stage685-cloud-native-owner-pair/plugin.yml stage731-classes/probe/
+          jar --create --file Stage685OwnerBench.jar -C stage731-classes/probe .
+      - name: Actual cloud native fixed targets, owner workload and graceful cold resume (3 CPU, 6 GiB)
+        shell: bash
+        env:
+          PNX_SEED: ${{ matrix.seed }}
+          PAIR_ORDER: ${{ matrix.order }}
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage731-checked-placement-id
+          PNX_STAGE731_ADAPTER_SHA=$(sha256sum stage731-output/PNX-Terra-Stage731-TEST.jar | cut -d' ' -f1);export PNX_STAGE731_ADAPTER_SHA
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          mkdir cloud-stage685
+          for mode in $PAIR_ORDER; do
+            test "$mode" = off || test "$mode" = on
+            cg="/sys/fs/cgroup/pnx-stage685-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            test -f "$cg/memory.max" && test -f "$cg/cpu.max" && test -f "$cg/memory.swap.max" && test -f "$cg/memory.peak"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo "300000 100000" | sudo tee "$cg/cpu.max" >/dev/null
+            test "$(cat "$cg/memory.max")" = 6442450944 && test "$(cat "$cg/memory.swap.max")" = 0 && test "$(cat "$cg/cpu.max")" = "300000 100000"
+            echo "P121_STAGE685_ARM_BEGIN $mode seed=$PNX_SEED"
+            result=0
+            python3 -u stage731-fixture/run.py --template stage731-base --adapter stage731-output/PNX-Terra-Stage731-TEST.jar --plugin Stage685OwnerBench.jar --seed "$PNX_SEED" --arm "$mode" --cgroup "$cg" --evidence "pair-evidence/$mode" || result=$?
+            test -d "pair-evidence/$mode" || mkdir "pair-evidence/$mode"
+            echo "$result" > "pair-evidence/$mode/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            rm -rf -- "cloud-stage685/paired-$mode"
+          done
+      - name: Compare exact native raw, ACK, identity and quiet owner measurements
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pair-evidence
+          python3 recovery-r16/candidates/stage731-checked-placement-id/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage731-checked-placement-id-${{ matrix.seed }}
+          path: |
+            pair-evidence/
+            stage731-output/
+          if-no-files-found: warn
+          compression-level: 6
