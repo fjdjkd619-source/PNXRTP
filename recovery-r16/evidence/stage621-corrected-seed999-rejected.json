@@ -1,0 +1,43 @@
+{
+  "scope": "Stage621 corrected native seed999 diagnostic actual raw/ACK comparisons independent; formal gate red because no new cold seal control. No promotion.",
+  "run": 53095159622,
+  "job": 164415378660,
+  "artifact": 18383573357,
+  "formal": "coldMountableBytes missing control, previously sealed196634 frames, active empty; no new seal; gate unmodified",
+  "common": {
+    "raw": 80,
+    "ack": 80,
+    "diffs": 0
+  },
+  "functional": true,
+  "identity": true,
+  "inventory": true,
+  "combinedRecovery": true,
+  "arms": {
+    "off": {
+      "slow": 5.375,
+      "fast": 4.625,
+      "nearFast": 8,
+      "tps": 17.38,
+      "cold": 6.512,
+      "queries": 18944,
+      "bypass": 0,
+      "lockWaitSeconds": 8.138,
+      "coldQueries": 264
+    },
+    "on": {
+      "slow": 3,
+      "fast": 3.667,
+      "nearFast": 4,
+      "tps": 16.91,
+      "cold": 14.019,
+      "queries": 15360,
+      "bypass": 3577,
+      "shadows": 29,
+      "lockWaitSeconds": 6.003,
+      "coldQueries": 1792,
+      "coldBypass": 8
+    }
+  },
+  "strict": false
+}
