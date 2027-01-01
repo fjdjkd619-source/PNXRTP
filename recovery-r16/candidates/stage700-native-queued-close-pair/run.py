@@ -46,8 +46,13 @@ def prepare(template,root,adapter,plugin,seed,java,cg,cpus,evidence):
     subprocess.run(['sha256sum','-c','ENGINE_SHA256SUMS','--quiet'],cwd=root,check=True)
     exact_replace(root/'server.properties','server-ip=0.0.0.0','server-ip=127.0.0.1')
     exact_replace(root/'pnx.yml','ip: 0.0.0.0','ip: 127.0.0.1')
-    exact_replace(root/'pnx.yml','  nethernet:\n    signalingPort: 27052\n    udpPort: 27052','  nethernet:\n    signalingMode: builtin\n    signalingPort: 27052\n    udpPort: 27052\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]')
+    exact_replace(root/'pnx.yml','  nethernet:\n    signalingPort: 27052\n    udpPort: 27052','  nethernet:\n    signalingMode: builtin\n    signalingPort: 27052\n    udpPort: 27052\n    ice-servers: []\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]')
     p=root/'pnx.yml';s=p.read_text();s,n=re.subn(r'^([ \t]*levelThread:[ \t]*)(?:true|false)[ \t]*$',r'\g<1>false',s,flags=re.M);assert n==1;p.write_text(s)
+    # Exact pre-boot literal fields from the disposable generated YAML. The
+    # native typed getters, not this lexical input, prove the parsed live settings.
+    network_lines=('  ip: 127.0.0.1','  enableQuery: false','    signalingMode: builtin','    signalingPort: 27052','    udpPort: 27052','    ice-servers: []','    stun-servers: []','    advertise-addresses: ["127.0.0.1"]','  levelThread: false')
+    cfg_lines=(root/'pnx.yml').read_text().splitlines();assert all(cfg_lines.count(x)==1 for x in network_lines)
+    (evidence/'network-preboot.json').write_text(json.dumps(list(network_lines),indent=2)+'\n')
     cfg=root/'worlds/world/config.json';j=json.loads(cfg.read_text())
     assert set(j['generators'])=={'0','1','2'}
     assert j['generators']['0']['preset']['generation-policy']=='immutable-base-v1'
@@ -120,6 +125,7 @@ def run(root,arm,java,cg,cpus,evidence):
          '-Dpnxterra.nearHoleFocus=true','-Dpnxterra.nexuz.fullInline=true','-Dpnxterra.nexuz.entityTrace=true',
          '-Dpnxterra.stage700.cloudOnly=true','-Dpnxterra.detachedRleCache=false','-Dpnxterra.detachedRleCache.shadow=false',
          '-Dpnxterra.stage696.closeScheduled='+flag,'-jar',str(root/'engine/powernukkitx.jar')]
+    expected_network=json.loads((evidence/'network-preboot.json').read_text());before=(root/'pnx.yml').read_text().splitlines();assert all(before.count(x)==1 for x in expected_network)
     path=evidence/'server.log';start=time.monotonic()
     status={'mode':arm,'exit':None,'nativeExit':False,'error':None}
     with path.open('wb') as log:
@@ -151,6 +157,8 @@ def run(root,arm,java,cg,cpus,evidence):
     status['nativeRleMarkers']=log.count('P121_STAGE688_RLE ')
     status['nativeFailureLines']=[l[-1000:] for l in log.splitlines() if 'P121_STAGE700 ERROR ' in l][:20]
     status['runtimeOpenRows']=re.findall(r'P121_STAGE700 RUNTIME_OPEN waitMs=(\d+)',log)
+    status['networkProofRows']=re.findall(r'P121_STAGE700 NETWORK_CONFIG ([^\r\n]+)',log)
+    status['externalStunMarkers']=sum(log.count(s) for s in ('STUN message send failed','stun.cloudflare.com:3478','stun.l.google.com:19302'))
     return status
 def main():
     p=argparse.ArgumentParser()

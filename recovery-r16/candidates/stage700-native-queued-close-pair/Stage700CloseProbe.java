@@ -30,8 +30,13 @@ public final class Stage700CloseProbe extends PluginBase {
   try{
    req(Boolean.getBoolean("pnxterra.stage700.cloudOnly"),"explicit cloud-only probe flag");
    Path mark=Path.of(".stage700-cloud-only");req(Files.isRegularFile(mark,LinkOption.NOFOLLOW_LINKS)&&Files.readString(mark).equals("stage700-cloud-owner-v1\n"+Path.of("").toAbsolutePath().normalize()+"\n"),"exact cloud marker");
-   String cfg=Files.readString(Path.of("pnx.yml"));req(cfg.contains("ip: 127.0.0.1")&&cfg.contains("signalingMode: builtin")&&cfg.contains("stun-servers: []")&&cfg.contains("advertise-addresses: [\"127.0.0.1\"]"),"explicit loopback/no STUN only");
-   req(Files.readString(Path.of("pnx.yml")).contains("levelThread: false"),"single owner main thread fixture");
+   var parsed=getServer().getSettings();
+   var net=parsed.networkSettings();var nn=net.netherNetSettings();
+   req("127.0.0.1".equals(parsed.baseSettings().ip())&&"builtin".equals(nn.signalingMode())
+     &&nn.stunServers().isEmpty()&&nn.iceServers().isEmpty()&&nn.advertiseAddresses().equals(List.of("127.0.0.1"))
+     &&!net.enableQuery()&&nn.signalingPort()==27052&&nn.udpPort()==27052&&!getServer().isLevelThreadMode(),
+     "native parsed loopback/no STUN only ip="+parsed.baseSettings().ip()+" mode="+nn.signalingMode()+" stunCount="+nn.stunServers().size()+" iceCount="+nn.iceServers().size()+" advertise="+nn.advertiseAddresses()+" query="+net.enableQuery()+" levelThread="+getServer().isLevelThreadMode());
+   out("NETWORK_CONFIG ip="+parsed.baseSettings().ip()+" mode="+nn.signalingMode()+" stun="+nn.stunServers().size()+" ice="+nn.iceServers().size()+" advertise="+String.join(",",nn.advertiseAddresses())+" query="+net.enableQuery()+" signaling="+nn.signalingPort()+" udp="+nn.udpPort()+" levelThread="+getServer().isLevelThreadMode());
    getServer().getScheduler().scheduleRepeatingTask(this,this::tick,1);
    out("ARMED arm="+System.getProperty("pnxterra.stage696.closeScheduled"));
   }catch(Exception e){fail(e);}
