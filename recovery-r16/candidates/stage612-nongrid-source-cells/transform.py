@@ -3,7 +3,7 @@ import hashlib
 p=Path("PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.java")
 s=p.read_text()
 before=hashlib.sha256(s.encode()).hexdigest()
-if before!="a15352bc39a870165b19d7418e2bd7fefa603fb6a190539255133d8f880157f5":
+if before!="a59cdb788616eed4d62134571d4f774abe415caa9f29b8df1ed68859521126be":
  raise SystemExit("Stage612 exact Stage531 source hash refused: "+before)
 def once(a,b):
  global s
