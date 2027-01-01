@@ -1,0 +1,55 @@
+name: P121 Stage674 native LevelChunk transport and accepted actor trace
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage674-entity-delivery.yml','recovery-r16/candidates/stage674-entity-delivery/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify native source evidence and construct exact overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage674-entity-delivery
+          test "$(git hash-object src/main/java/org/powernukkitx/Player.java)" = 976db7fed2c78df63d727f07da51903c833a9d3a
+          test "$(git hash-object src/main/java/org/powernukkitx/level/Level.java)" = 22cc152d6cf79edda366f2273e81d165e3587266
+          test "$(git hash-object src/main/java/org/powernukkitx/level/PlayerChunkManager.java)" = 4029ec6e9529b18ce543ceb2bab96743c3b2f091
+          test "$(git hash-object src/main/java/org/powernukkitx/entity/Entity.java)" = 6813559966b9fb82b7a06821bd232577fd6fdc91
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          mkdir -p build-674/injector build-674/overlay build-674/contracts
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-674/injector "$P/InjectEntityDelivery.java"
+          java -cp build-674/injector:ready/powernukkitx.jar InjectEntityDelivery ready/powernukkitx.jar ready/powernukkitx.jar build-674/overlay
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-674/overlay "$P/NexuzChunkDeliveryPolicy.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build-674/overlay:ready/powernukkitx.jar -d build-674/contracts "$P/NexuzChunkDeliveryContracts.java"
+          java -cp build-674/contracts:build-674/overlay:ready/powernukkitx.jar org.powernukkitx.NexuzChunkDeliveryContracts
+          python3 "$P/analyze.py" --selftest
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-674/overlay')
+          names={p.relative_to(root).as_posix() for p in root.rglob('*.class')}
+          expected={'org/powernukkitx/level/Level.class','org/powernukkitx/Player.class','org/powernukkitx/NexuzChunkDeliveryPolicy.class','org/powernukkitx/NexuzChunkDeliveryPolicy$Track.class','org/powernukkitx/NexuzChunkDeliveryPolicy$Column.class'}
+          assert names==expected,(names,expected)
+          with zipfile.ZipFile('P121-STAGE674-ENTITY-DELIVERY-OVERLAY.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for n in sorted(names):z.write(root/n,n)
+          PY
+          sha256sum P121-STAGE674-ENTITY-DELIVERY-OVERLAY.zip > P121-STAGE674-ENTITY-DELIVERY-OVERLAY.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P121-STAGE674-ENTITY-DELIVERY-OVERLAY
+          path: |
+            P121-STAGE674-ENTITY-DELIVERY-OVERLAY.zip
+            P121-STAGE674-ENTITY-DELIVERY-OVERLAY.zip.sha256
+          if-no-files-found: error
