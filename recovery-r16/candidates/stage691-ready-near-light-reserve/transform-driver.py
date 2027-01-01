@@ -1,7 +1,7 @@
 """Reuse the actual Stage683 loopback driver without changing transport/motion/raw/ACK logic."""
 from pathlib import Path
 import subprocess
-p=Path('recovery-r16/candidates/stage683-live-normal-view-rank/run.py')
+p=Path('build691/frozen-stage683-solo-run.py')
 assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='3b157c0e29f2775b74913bfed48b84e567b87f40'
 s=p.read_text()
 def replace(a,b):

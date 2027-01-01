@@ -52,6 +52,10 @@ jobs:
           python3 "$Q/apply-overlay.py" "$C" build691/overlay build691/production-reserve.jar | tee build691/exact-core.log
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build691/production-reserve.jar -d build691/contracts "$Q/ReadyNearLightingReserveContracts.java"
           java -Xverify:all -cp build691/contracts:build691/production-reserve.jar org.powernukkitx.level.generator.ReadyNearLightingReserveContracts | tee build691/rank-contract.log
+          git fetch --depth 1 origin 8ef77cf0ee19f7110527bfc6c11ab26f03c32520
+          test "$(git rev-parse FETCH_HEAD)" = 8ef77cf0ee19f7110527bfc6c11ab26f03c32520
+          git show "FETCH_HEAD:recovery-r16/candidates/stage683-live-normal-view-rank/run.py" > build691/frozen-stage683-solo-run.py
+          test "$(git hash-object build691/frozen-stage683-solo-run.py)" = 3b157c0e29f2775b74913bfed48b84e567b87f40
           python3 "$Q/transform-driver.py"
       - name: Prepare disposable local transport only; exact unmodified production adapter
         shell: bash
