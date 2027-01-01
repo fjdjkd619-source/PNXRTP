@@ -1,0 +1,84 @@
+{
+  "stage": 622,
+  "run": 53106552225,
+  "head": "51e78e64db3e668741eb0a81e48827b916389b13",
+  "status": "REJECTED_RUNTIME_REACH_CERTIFICATE_REFUSAL",
+  "scope": "isolated hosted native startup, exact pack and parser; no Nexuz, no client delivery, no cold or motion acceptance, no speed release",
+  "nativeContract": {
+    "originalAddonSha256": "42db739d500a4282805300e307f70e9efd6d6efcfe34bf39b967af27dd34686e",
+    "candidateAddonSha256": "60bea1404e6d853502ef2c0adfa0250b674a994017c50d4738651a47122defdb",
+    "originalClassSha256": "16645d1add47e8f3b470b7b3a24a9aac5d0dd2fa20ea55623b275130e3aad88b",
+    "candidateClassSha256": "0c06434405936ba1633d538af4a2ac2e30cd1366077a50102654763c88377b02",
+    "donorClassSha256": "a056c9899b693d972036efe90ddfa32d9284f1d3462023890a9f3436027a9a25",
+    "originalZipEntriesUnchanged": 526,
+    "compactSingleCallChanged": true,
+    "parserRawIdentical": true,
+    "directContract": "exact=true collision=true immutable=true concurrency=9000 malformed=true oversized=true",
+    "authorScripts": 151,
+    "guardReplacedEachArm": 180199,
+    "nativeOffOnAuthorDigest": "9284799060c19c240203f94dbe9c7bf3e8c43b9fdf603249690dfa4107d1df30",
+    "wholeFrozenTESFClosureRebuilt": false,
+    "staticStage278ClosureRebuilt": false
+  },
+  "pairs": [
+    {
+      "seed": 999,
+      "job": 164450925970,
+      "artifact": 18388079055,
+      "artifactSha256": "23bbc1aff86e9d07af71983d8bddf1147c20abfdd82efd2753fb86aab995de27",
+      "expectedExpressionOnlyDerivedAddons": "7106c53de94f30ea173b5e60fc30b65e7e83aebc38869034a4bd523c34dcc4d9",
+      "preparedRealAddons": "3e5e103e8d9bf0637e96a3f101ad04694de478c942be52a951da43796d5cb9d5",
+      "off": {
+        "initializationEventWallNs": 10120777620,
+        "ownerCpuNs": 5446984229,
+        "lastObservedCalls": 176128,
+        "hits": 0,
+        "bypass": 0,
+        "shadows": 0
+      },
+      "on": {
+        "initializationEventWallNs": 9159852431,
+        "ownerCpuNs": 6295939258,
+        "lastObservedCalls": 176128,
+        "hits": 176124,
+        "bypass": 176102,
+        "shadows": 22
+      },
+      "bootPassBoth": false,
+      "actualJournalMarkersBoth": 0
+    },
+    {
+      "seed": 20261228,
+      "job": 164450925612,
+      "artifact": 18388557643,
+      "artifactSha256": "2d8329bac7063cab6d38a8c657632db1c729bc7a0af0c1a2f151ec1122f22da4",
+      "expectedExpressionOnlyDerivedAddons": "2fd0837cc1f0cba63109d38929f2b7faf1d7f2d2cea8a734046342632c32ec94",
+      "preparedRealAddons": "088df871b0a671e017b7fa26688c81fa30bbe311a4ff43c2a5fe08a19e92ac05",
+      "off": {
+        "initializationEventWallNs": 13060205162,
+        "ownerCpuNs": 7952416947,
+        "lastObservedCalls": 176129,
+        "hits": 0,
+        "bypass": 0,
+        "shadows": 0
+      },
+      "on": {
+        "initializationEventWallNs": 12046884184,
+        "ownerCpuNs": 7132971940,
+        "lastObservedCalls": 176128,
+        "hits": 176124,
+        "bypass": 176102,
+        "shadows": 22
+      },
+      "bootPassBoth": false,
+      "actualJournalMarkersBoth": 0
+    }
+  ],
+  "refusal": {
+    "allFourArms": "java.lang.IllegalStateException: Exact P121 reach candidate proof refused at PNXPlatform.dependencyReach(PNXPlatform.java:219) → TerraGenerator.<init>(TerraGenerator.java:147)",
+    "consequence": "No default level loaded; Default level could not be admitted; fixture refused to generate over existing/ambiguous LevelDB path. StoppedEpochAudit's single fixture authority root required is downstream and correct. No native world/WAL/motion/ACK/reconnect acceptance.",
+    "why": "Workflow PYPROOF derives candidate addon-tree digest only from exact expression noise/predicate addon replacements and binds it in generated P121ReachCertificate helper; Stage622 later replaces guard addon too, so prepared real addons hash differs. Original certificate pack/config, catalog rows digest, 13 exact loaded stage classes/resolution and subsequent live adaptive registry closure checks must stay intact.",
+    "decision": "Reject runtime; do not re-pin addon SHA or patch/relax certificate. Stage278 static closure has not been regenerated. Preserve exact parser/author contract and real native startup-phase timing as limited attribution, not proof of complete reach or production readiness."
+  },
+  "measurementCaveat": "Sparse last cumulative native markers are lower bounds, wall time of initialization event is not exclusive parser CPU. Both arms have identical candidate addon bytes per job; no complete startup, no motion throughput or speed gate."
+}
