@@ -67,14 +67,14 @@ public final class Stage706ProtoBench extends PluginBase {
             req(Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)&&Files.readString(marker).equals(BASE_MARK+root+"\n"),"exact cloud marker");
             req(phase.equals("fresh")||phase.equals("cold"),"exact phase");
             req(Files.readAllLines(root.resolve("server.properties")).contains("server-ip=127.0.0.1"),"loopback server only");
-            var cfg=getServer().getSettings();var nn=cfg.networkSettings().netherNetSettings();req("127.0.0.1".equals(cfg.baseSettings().ip())&&"builtin".equals(nn.signalingMode())&&nn.stunServers().isEmpty()&&nn.iceServers().isEmpty()&&nn.advertiseAddresses().equals(List.of("127.0.0.1"))&&!cfg.networkSettings().enableQuery(),"actual native local-only network");
+            var cfg=getServer().getSettings();var nn=cfg.networkSettings().netherNetSettings();req("127.0.0.1".equals(cfg.baseSettings().ip())&&"builtin".equals(nn.signalingMode())&&nn.stunServers().isEmpty()&&nn.iceServers().isEmpty()&&nn.advertiseAddresses().equals(List.of("127.0.0.1"))&&!cfg.networkSettings().enableQuery()&&nn.signalingPort()==27052&&nn.udpPort()==27052&&!getServer().isLevelThreadMode(),"actual native local-only network");
             req(Runtime.getRuntime().availableProcessors()==3,"3 CPU profile");
             req(Runtime.getRuntime().maxMemory()>=2400L*1024*1024&&Runtime.getRuntime().maxMemory()<=2560L*1024*1024,"2560 MiB heap profile");
             long seed=Long.getLong("pnxterra.stage706.seed",Long.MIN_VALUE);req(seed==999||seed==20261228||seed==7664610908521684819L,"pinned native seed");
             int bx=seed==7664610908521684819L?21736:4,bz=seed==7664610908521684819L?-71800:11;
             for(int x=bx;x<bx+COLUMNS;x++)for(int z=bz;z<bz+WIDTH;z++)targets.add(new Target(x,z));
             getServer().getScheduler().scheduleRepeatingTask(this,this::bind,10);
-            out("ARMED","phase="+phase+" cpus="+Runtime.getRuntime().availableProcessors()+" heap="+Runtime.getRuntime().maxMemory());
+            out("ARMED","phase="+phase+" cpus="+Runtime.getRuntime().availableProcessors()+" heap="+Runtime.getRuntime().maxMemory()+" ip="+cfg.baseSettings().ip()+" mode="+nn.signalingMode()+" stun="+nn.stunServers().size()+" ice="+nn.iceServers().size()+" advertise="+String.join(",",nn.advertiseAddresses())+" query="+cfg.networkSettings().enableQuery()+" signaling="+nn.signalingPort()+" udp="+nn.udpPort()+" levelThread="+getServer().isLevelThreadMode());
         }catch(Exception e){fail(e);}
     }
     private void fail(Throwable problem){

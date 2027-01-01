@@ -23,7 +23,7 @@ def read_phase(arm,phase,seed):
     def must(ok,msg):
         if not ok:errors.append(msg)
     for i,line in enumerate(path.read_text(errors='replace').splitlines()):
-        for bad in ('Permanent chunk generation failure','generation halted','Durable target persistence failed','Exception while unloading/saving level'):
+        for bad in ('Permanent chunk generation failure','generation halted','Durable target persistence failed','Exception while unloading/saving level','STUN message send failed','stun.cloudflare.com:3478','stun.l.google.com:19302'):
             if bad.lower() in line.lower():errors.append('native durable error '+bad)
         m=MARK.search(line)
         if m:
@@ -71,6 +71,8 @@ def read_phase(arm,phase,seed):
         return out
     armed,begin,gen,journal,done=[single(k) for k in ('ARMED','GEN_BEGIN','GEN_DONE','JOURNAL','DONE')]
     try:
+        want={'ip':'127.0.0.1','mode':'builtin','stun':'0','ice':'0','advertise':'127.0.0.1','query':'false','signaling':'27052','udp':'27052','levelThread':'false'}
+        must(all(armed.get(k)==v for k,v in want.items()),'actual native typed loopback/no STUN/ICE setting')
         must(int(armed['cpus'])==3 and 2400*1024*1024<=int(armed['heap'])<=2560*1024*1024,'native CPU/heap')
         must(begin['levelScheduler']=='true' and int(begin['workers']) in (1,2,3) and int(begin['targets'])==12,'native Level scheduler')
         must(journal['ownerTid']==begin['ownerTid'] and journal['cache']=='detached-rle' and journal['enabled']=='false','actual loaded RLE setting')
@@ -123,6 +125,10 @@ def load_arm(arm):
     if len(set(driver.get('policy',{}).values()))!=1 or set(driver.get('policy',{}))!={'preparation','fresh','cold'}:errors.append('policy changed')
     try:
         assert int((root/arm/'exit.txt').read_text())==0
+        n=json.loads((root/arm/'network-preboot.json').read_text())
+        assert n['archivedPnxSha']=='133718a2d5d24bc30e10a3f0b14ba6526c35d09dd9feac6e7370d9a44f2a892a' and n['archivedServerPropertiesSha']=='14668cc1c68bc08c45235ace3072df23d96eda301104ec160cd86d81ce29c303'
+        assert n['expectedLines']==['  ip: 127.0.0.1','  enableQuery: false','    signalingPort: 27052','    udpPort: 27052','    signalingMode: builtin','    ice-servers: []','    stun-servers: []','    advertise-addresses: ["127.0.0.1"]','  levelThread: false']
+        assert n['fixturePnxSha']=='c24e3e0f8a9b0bf5d765690b13727cb9b09a1b0c0317159c2c9992d0426e244a'
         events=dict(l.split() for l in (root/arm/'cgroup-memory-events.txt').read_text().splitlines())
         peak=int((root/arm/'cgroup-memory-peak.txt').read_text())
         assert events.get('oom_kill')=='0' and events.get('oom')=='0' and peak<=6442450944

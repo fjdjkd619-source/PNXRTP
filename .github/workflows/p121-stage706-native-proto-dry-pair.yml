@@ -62,6 +62,7 @@ jobs:
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage706-classes/tools "$H" "$P/Proof706.java"
           java -cp "stage706-classes/tools:$C" Proof706 "$A" stage706-classes/baseline stage706-classes/candidate | tee stage706-output/compiled-proof.log
           python3 "$P/overlay.py"
+          echo "1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37  stage706-output/PNX-Terra-Stage706-PROTO-TEST.jar" | sha256sum -c
           java -Xverify:all -cp "stage706-classes/tools:$C:stage706-output/PNX-Terra-Stage706-PROTO-TEST.jar" ExactClassComposition verify org.powernukkitx.terra.delegate.PNXProtoChunk | tee stage706-output/link-proof.log
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage706-classes/probe "$P/Stage706ProtoBench.java"
           cp "$P/plugin.yml" stage706-classes/probe/

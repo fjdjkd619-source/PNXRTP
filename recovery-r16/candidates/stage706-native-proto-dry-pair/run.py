@@ -44,9 +44,17 @@ def prepare(template,root,adapter,plugin,seed,java,cg,cpus,evidence):
     # proven adapter replacement, and retain every other manifest line/hash.
     exact_replace(root/'ENGINE_SHA256SUMS',OLD+'  plugins/PNX-Terra-1.0.0.jar',ADAPTER+'  plugins/PNX-Terra-1.0.0.jar')
     subprocess.run(['sha256sum','-c','ENGINE_SHA256SUMS','--quiet'],cwd=root,check=True)
-    exact_replace(root/'server.properties','server-ip=0.0.0.0','server-ip=127.0.0.1')
-    exact_replace(root/'pnx.yml','ip: 0.0.0.0','ip: 127.0.0.1')
-    exact_replace(root/'pnx.yml','  nethernet:\n    signalingPort: 27052\n    udpPort: 27052','  nethernet:\n    signalingMode: builtin\n    signalingPort: 27052\n    udpPort: 27052\n    ice-servers: []\n    stun-servers: []\n    advertise-addresses: ["127.0.0.1"]')
+    # Exact Stage703b cloud kit is already loopback/builtin/no STUN, unlike Stage680.
+    props=root/'server.properties';p=root/'pnx.yml'
+    assert sha(props)=='14668cc1c68bc08c45235ace3072df23d96eda301104ec160cd86d81ce29c303'
+    assert sha(p)=='133718a2d5d24bc30e10a3f0b14ba6526c35d09dd9feac6e7370d9a44f2a892a'
+    assert props.read_text().splitlines().count('server-ip=127.0.0.1')==1 and props.read_text().splitlines().count('server-port=27052')==1
+    # Retain exact archived values; only make the already-empty default ICE list explicit.
+    exact_replace(p,'    stun-servers: []','    ice-servers: []\n    stun-servers: []')
+    expected=('  ip: 127.0.0.1','  enableQuery: false','    signalingPort: 27052','    udpPort: 27052','    signalingMode: builtin','    ice-servers: []','    stun-servers: []','    advertise-addresses: ["127.0.0.1"]','  levelThread: false')
+    lines=p.read_text().splitlines();assert all(lines.count(x)==1 for x in expected)
+    assert sha(p)=='c24e3e0f8a9b0bf5d765690b13727cb9b09a1b0c0317159c2c9992d0426e244a'
+    (evidence/'network-preboot.json').write_text(json.dumps({'archivedPnxSha':'133718a2d5d24bc30e10a3f0b14ba6526c35d09dd9feac6e7370d9a44f2a892a','archivedServerPropertiesSha':'14668cc1c68bc08c45235ace3072df23d96eda301104ec160cd86d81ce29c303','expectedLines':list(expected),'fixturePnxSha':sha(p)},indent=2)+'\n')
     cfg=root/'worlds/world/config.json';j=json.loads(cfg.read_text())
     assert set(j['generators'])=={'0','1','2'}
     assert j['generators']['0']['preset']['generation-policy']=='immutable-base-v1'
@@ -130,6 +138,9 @@ def phase(root,phase_name,arm,seed,java,cg,cpus,evidence):
          '-Dpnxterra.stage706.cloudOnly=true','-Dpnxterra.stage706.phase='+phase_name,'-Dpnxterra.stage706.seed='+str(seed),
          '-Dpnxterra.detachedRleCache=false','-Dpnxterra.detachedRleCache.shadow=false','-Dpnxterra.readback.stage689.headerReuse=false','-Dpnxterra.stage696.closeScheduled=true',
          '-Dpnxterra.stage706.protoDry='+flag,'-Dpnxterra.stage706.protoDry.trace=true','-jar',str(root/'engine/powernukkitx.jar')]
+    if phase_name=='fresh':
+        preboot=json.loads((evidence/'network-preboot.json').read_text())
+        assert sha(root/'pnx.yml')==preboot['fixturePnxSha'] and sha(root/'server.properties')==preboot['archivedServerPropertiesSha']
     path=evidence/(phase_name+'-server.log');start=time.monotonic()
     status={'phase':phase_name,'mode':arm,'success':False,'exit':None,'graceful':False,'error':None}
     with path.open('wb') as log:
