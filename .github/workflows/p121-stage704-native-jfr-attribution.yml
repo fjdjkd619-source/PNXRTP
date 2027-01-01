@@ -1,4 +1,4 @@
-name: P121 Stage704 exact Stage703 native co-travel JFR attribution (cloud only)
+name: P121 Stage704b exact Stage703 live JFR snapshot before native halt (cloud only)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -213,7 +213,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage704-native-jfr-attribution-${{ matrix.seed }}
+          name: stage704b-native-jfr-attribution-${{ matrix.seed }}
           path: |
             build698/exact-input.log
             build698/exact-fixture-identity.log

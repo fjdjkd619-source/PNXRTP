@@ -12,11 +12,13 @@ profile=P/'server.jfr';assert profile.is_file() and 0<profile.stat().st_size<=60
 timeline=d['timeline']; windows={
  'startup':(timeline['serverBeginMs'],timeline['serverStartupMs']),
  'login':(timeline['clientBeginMs'],timeline['jointSpawnMs']),
- 'shutdown':(timeline['stopRequestedMs'],timeline['serverExitMs']),
+ # Native shutdown intentionally NOT profiled: Runtime.halt() prevents exit dump.
 }
 for mode in ('survival-walk','survival-sprint'):
     rows=[next(v for v in d['phases'][n] if v['mode']==mode) for n in d['names']]
     windows[mode]=(max(v['wallStartMs'] for v in rows),min(v['wallEndMs'] for v in rows))
+assert d['profileDump']['verified'] and d['profileDump']['reason']=='live-before-native-stop'
+assert max(b for a,b in windows.values())<=timeline['profileDumpBeginMs']<=timeline['profileDumpCompleteMs']<=timeline['stopRequestedMs']<=timeline['serverExitMs']
 assert all(a<b for a,b in windows.values())
 assert all(windows[m][1]-windows[m][0]>=25000 for m in ('survival-walk','survival-sprint'))
 assert all(a[1]<=b[0] for a,b in zip(sorted(windows.values()),sorted(windows.values())[1:])),windows
@@ -199,15 +201,16 @@ for phase,(a,b) in windows.items():
         if near_summary[phase]['matchedNativeSamples']<30:issues.append(phase+' insufficient paired native near samples')
 # No positive wait event is mandatory: exact event config plus zero waits is a legitimate result.
 if not counts['jdk.ExecutionSample'] or not counts['jdk.ObjectAllocationSample']:issues.append('execution/allocation recording empty')
-if first>timeline['serverBeginMs']+15000 or last<max(windows['survival-sprint'][1],windows['shutdown'][0])-1000:issues.append('recording does not span startup and movement/close')
+if first>timeline['serverBeginMs']+15000 or last<windows['survival-sprint'][1]-1000 or last>timeline['profileDumpCompleteMs']+1000:issues.append('live recording does not span startup and full movement before native stop')
 if not any(k.startswith('levelOwner ') for k in globalThreads) or not any(k.startswith('compute ') for k in globalThreads):
     issues.append('actual Level owner and compute JFR thread IDs not both observed')
 paired=json.loads((P.parent/'paired-stage704.json').read_text()) if (P.parent/'paired-stage704.json').exists() else {}
 with profile.open('rb') as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
+assert sha==d['profileDump']['recordingSHA256'] and profile.stat().st_size==d['profileDump']['recordingBytes']
 report={'scope':'native Stage703 diagnostic profile, actual local co-travel only; no Nexuz, no speed acceptance; timings profiled',
  'seed':d['seed'],'ownerJavaThreadId':owner_tid,'recordingSHA256':sha,'recordingBytes':profile.stat().st_size,
  'profileSettingsSHA':d['profileSettingsSHA'],'eventCounts':dict(counts),'threadEventCounts':dict(globalThreads),
- 'recordingFirstEventMs':first,'recordingLastEventEndMs':last,'phases':result,'nearPairingUnmatchedRows':unmatched,'nativeNearSamples':samples,
+ 'recordingFirstEventMs':first,'recordingLastEventEndMs':last,'profileDump':d['profileDump'],'shutdownProfile':'NOT_MEASURED: snapshot taken before native stop; native shutdown raw/ACK/error gates retained separately','phases':result,'nearPairingUnmatchedRows':unmatched,'nativeNearSamples':samples,
  'issues':issues,'profileAttributionPass':not issues,'profiledFunctionalRawAckPass':paired.get('specificCombinedFunctionalProofPass',False),
  'strictMotionIndependent':paired.get('motionIssues',['missing functional comparison']),
  'limitations':['ExecutionSample and NativeMethodSample counts are sampling observations, not exact CPU nanoseconds. AllocationSample weight is sampled allocation estimate, not live heap.',

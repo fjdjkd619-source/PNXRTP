@@ -80,8 +80,55 @@ def now_ms():return time.time_ns()//1_000_000
 settings=(ROOT.parent/'stage704-profile.jfc').resolve()
 assert settings.is_file() and not settings.is_symlink()
 profile_flags=[] if ARM=='off' else ['-XX:FlightRecorderOptions=stackdepth=128',
- '-XX:StartFlightRecording=name=stage704,settings='+str(settings)+',disk=true,dumponexit=true,maxsize=512m,filename='+str(E/'server.jfr')]
+ '-XX:StartFlightRecording=name=stage704,settings='+str(settings)+',disk=true,dumponexit=false,maxsize=512m']
 assert not (E/'server.jfr').exists()
+profileDump={'attempted':False,'verified':False,'reason':'unprofiled-control' if ARM=='off' else 'native-client-motion-not-complete'}
+def dump_profile_live():
+    # The native Pnx main process explicitly Runtime.halt()s after shutdown.
+    # Do not rely on VM exit hooks. The Popen PID is OUR bash-exec'd Java,
+    # never discovered by process search or attached to another user's server.
+    assert ARM=='on' and server is not None and server.poll() is None
+    proc=pathlib.Path('/proc')/str(server.pid)
+    executable=pathlib.Path(java).resolve()
+    assert (proc/'exe').samefile(executable)
+    assert (proc/'cgroup').read_text().strip()=='0::/'+CG.name
+    jcmd=executable.with_name('jcmd');jfr=executable.with_name('jfr')
+    assert jcmd.is_file() and jfr.is_file()
+    tmp=E/'server-before-stop.jfr';out=E/'server.jfr'
+    assert not tmp.exists() and not tmp.is_symlink() and not out.exists() and not out.is_symlink()
+    timeline['profileDumpBeginMs']=now_ms()
+    profileDump.update(attempted=True,reason='profiled-native-motion-complete')
+    try:
+        dumped=subprocess.run([str(jcmd),str(server.pid),'JFR.dump','name=stage704','filename='+str(tmp)],
+            cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=60)
+        (E/'jfr-live-dump.log').write_text(dumped.stdout)
+        assert dumped.returncode==0 and server.poll() is None and tmp.is_file() and not tmp.is_symlink()
+        assert 0<tmp.stat().st_size<=600*1024*1024
+        checked=subprocess.run([str(jfr),'summary',str(tmp)],cwd=ROOT,env=env,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=60)
+        (E/'jfr-live-summary.txt').write_text(checked.stdout)
+        assert checked.returncode==0 and server.poll() is None
+        forbidden={'jdk.InitialEnvironmentVariable','jdk.InitialSystemProperty','jdk.InitialSecurityProperty',
+            'jdk.SystemProcess','jdk.JVMInformation','jdk.ProcessStart','jdk.FileRead','jdk.FileWrite','jdk.SocketRead','jdk.SocketWrite'}
+        counts={}
+        for line in checked.stdout.splitlines():
+            fields=line.split()
+            if len(fields)>=2 and fields[0].startswith('jdk.') and fields[1].isdigit():
+                counts[fields[0]]=int(fields[1])
+        assert counts.get('jdk.ExecutionSample',0)>0 and counts.get('jdk.ObjectAllocationSample',0)>0
+        assert not any(counts.get(k,0) for k in forbidden),'unexpected private-context JFR event'
+        tmp.replace(out)
+        profileDump.update(verified=True,reason='live-before-native-stop',recordingBytes=out.stat().st_size,
+            recordingSHA256=sha(out),executionSamples=counts['jdk.ExecutionSample'],
+            allocationSamples=counts['jdk.ObjectAllocationSample'])
+        timeline['profileDumpCompleteMs']=now_ms()
+    except Exception as exc:
+        profileDump.update(verified=False,reason=type(exc).__name__+': '+str(exc))
+        # Never retain an unchecked recording, including a partial dump.
+        for f in (tmp,out):
+            if f.exists() or f.is_symlink():f.unlink()
+        timeline['profileDumpFailedMs']=now_ms()
+
 
 names=['R16FixtureA','R16FixtureB'] if os.getenv('PNX_STAGE698_DUAL')=='true' else ['R16FixtureA']
 # Exact Stage378 identity mapping is confined to this local fixture jar; never an operator core.
@@ -150,11 +197,17 @@ finally:
         except subprocess.TimeoutExpired:c.kill();c.wait(timeout=10)
     if server is not None:
         if server.poll() is None:
+            if ARM=='on' and state=='CLIENT_MOTION_COMPLETE' and not error:
+                try:dump_profile_live()
+                except Exception as exc:profileDump.update(attempted=True,verified=False,reason=type(exc).__name__+': '+str(exc))
             try:timeline['stopRequestedMs']=now_ms();server.stdin.write(b'stop\n');server.stdin.flush();server.wait(timeout=180)
             except Exception as exc:
                 error=error or 'native graceful stop: '+str(exc)
                 if server.poll() is None:server.kill();server.wait(timeout=10)
 timeline['serverExitMs']=now_ms()
+if profileDump['verified']:
+    retained=E/'server.jfr'
+    assert retained.is_file() and sha(retained)==profileDump['recordingSHA256'] and retained.stat().st_size==profileDump['recordingBytes']
 sample_cgroup()
 assert sha(ADDON)==ADAPTER_SHA and sha(JAR)==fixture_core_sha and sha(ROOT/'powernukkitx.jar')==CORE_SHA
 receipt_after=sha(policy[0])
@@ -286,6 +339,6 @@ closeEvents={'scheduled':coords(r'P121_STAGE696_SCHEDULED_CLOSE_OWNER chunk='+co
  'shutdownFallback':coords(r'Prepared target durably persisted during shutdown chunk='+coordPattern)}
 ownerRows=re.findall(r'P121_STAGE704_OWNER tid=(\d+) primary=(true|false) levelThread=(true|false) closeFlag=(true|false)',log)
 assert len(names)==2, 'Stage704 requires real co-travel fixture'
-result={'closeEvents':closeEvents,'profileEnabled':ARM=='on','timeline':timeline,'ownerRows':ownerRows,'profileSettingsSHA':sha(settings),'profileFlags':profile_flags,'scope':'Stage703 combined profiled/control actual native hosted loopback synthetic client, not Nexuz, phone rendering or release','cloudPathMarkerBound':marker.read_text()=='PNXRTP-STAGE695-CLOUD-TEST-v1\n'+str(ROOT)+'\n','localLoopbackOnly':True,'arm':ARM,'seed':seed,'adapterSha':ADAPTER_SHA,'frozenCoreSha':CORE_SHA,'localFixtureCoreSha':fixture_core_sha,'policyBefore':receipt_sha,'policyAfter':receipt_after,'names':names,'fixtureIdentityRows':identityRows,'expectedFixtureIdentity':expectedIdentity,'fixtureIndexWitness':indexWitness,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'rleRows':rleRows,'rleError':rleError,'cacheModes':cacheModes,'cacheModeError':'P121_STAGE698_CACHE_MODE_ERROR' in log,'hiddenCandidateMarkers':any(m in log for m in ('P121_STAGE682_SELECTIVE ','P121_STAGE687_RAW ','P121_STAGE693_POOL ','P121_STAGE683_RANK ')),'cgroupSamples':cgroupSamples,'allResources':resource_window(cgroupSamples[0]['atMs'],cgroupSamples[-1]['atMs']),'phases':phases,'coTravel':coTravel,'durableError':any(s in rawLog for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}
+result={'profileDump':profileDump,'closeEvents':closeEvents,'profileEnabled':ARM=='on','timeline':timeline,'ownerRows':ownerRows,'profileSettingsSHA':sha(settings),'profileFlags':profile_flags,'scope':'Stage703 combined profiled/control actual native hosted loopback synthetic client, not Nexuz, phone rendering or release','cloudPathMarkerBound':marker.read_text()=='PNXRTP-STAGE695-CLOUD-TEST-v1\n'+str(ROOT)+'\n','localLoopbackOnly':True,'arm':ARM,'seed':seed,'adapterSha':ADAPTER_SHA,'frozenCoreSha':CORE_SHA,'localFixtureCoreSha':fixture_core_sha,'policyBefore':receipt_sha,'policyAfter':receipt_after,'names':names,'fixtureIdentityRows':identityRows,'expectedFixtureIdentity':expectedIdentity,'fixtureIndexWitness':indexWitness,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\d+) distinct=(\d+) online=(\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'rleRows':rleRows,'rleError':rleError,'cacheModes':cacheModes,'cacheModeError':'P121_STAGE698_CACHE_MODE_ERROR' in log,'hiddenCandidateMarkers':any(m in log for m in ('P121_STAGE682_SELECTIVE ','P121_STAGE687_RAW ','P121_STAGE693_POOL ','P121_STAGE683_RANK ')),'cgroupSamples':cgroupSamples,'allResources':resource_window(cgroupSamples[0]['atMs'],cgroupSamples[-1]['atMs']),'phases':phases,'coTravel':coTravel,'durableError':any(s in rawLog for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}
 (E/'result.json').write_text(json.dumps(result,indent=2))
 print('P121_STAGE704_RESULT',json.dumps({k:v for k,v in result.items() if k not in ('raw','acks','rleRows','cgroupSamples')}),flush=True)

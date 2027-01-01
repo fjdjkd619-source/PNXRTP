@@ -38,6 +38,18 @@ for mode in ('off','on'):
     expected=[["true","false","true"]]
     if d.get('profileEnabled')!=(mode=='on') or (mode=='on')!=bool(d.get('profileFlags')) or (p/'server.jfr').is_file()!=(mode=='on'):
         issues.append(f'{mode}: actual profiler artifact/flag mismatch')
+    dump=d.get('profileDump',{})
+    timeline=d.get('timeline',{})
+    try:
+        if mode=='on':
+            import hashlib
+            assert dump.get('attempted') and dump.get('verified') and dump.get('reason')=='live-before-native-stop'
+            assert dump['recordingBytes']==(p/'server.jfr').stat().st_size>0
+            with (p/'server.jfr').open('rb') as f:assert dump['recordingSHA256']==hashlib.file_digest(f,'sha256').hexdigest()
+            assert dump['executionSamples']>0 and dump['allocationSamples']>0
+            assert max(v['wallEndMs'] for rows in d['phases'].values() for v in rows)<=timeline['profileDumpBeginMs']<=timeline['profileDumpCompleteMs']<=timeline['stopRequestedMs']<=timeline['serverExitMs']
+        else:assert not dump.get('attempted') and not dump.get('verified')
+    except Exception as e:issues.append(f'{mode}: live pre-stop JFR verification failed {type(e).__name__}')
     owner=d.get('ownerRows',[])
     if len(owner)!=1 or len(owner[0])!=4 or not owner[0][0].isdigit() or owner[0][1:]!=['true','false','true']:
         issues.append(f'{mode}: exact owner/close flag witness missing')
