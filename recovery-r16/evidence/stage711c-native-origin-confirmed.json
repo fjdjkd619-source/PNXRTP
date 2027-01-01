@@ -1,0 +1,62 @@
+{
+  "run": 53209371099,
+  "scope": "actual passive native provenance, cloud-only; no release",
+  "jobs": {
+    "999": {
+      "id": 164774422100,
+      "artifact": 18428659696,
+      "zipSha": "56df369d73e1cb608fdce27df74bc62e44c44e808ad63242dbaac0b0856c9e5f",
+      "originsSha": "1f2232151d998295d9d074720ae16433047a97c1f4e5b1ecabd295b46593cdf4",
+      "pairedProofSha": "9583ae1938eeb54420365e403c35cca36ee6a2321f26dc51f1c7c0b3ad0a7308"
+    },
+    "20261228": {
+      "id": 164774421693,
+      "artifact": 18429482431,
+      "zipSha": "ea49607d1948d973a15b477ba9e2603ac854fb64635e15e0292b7785ef2ebbf9",
+      "originsSha": "88208706414fe88e49cce1236f6a982c3b54ebc7d9155bdd7bd67d276ec56bde",
+      "pairedProofSha": "d24994020d9905279585f335ce15d76462d21b2b948eb8fc74085accaa2c9f5d"
+    }
+  },
+  "allNativeOriginDiagnostics": "success (zero issues)",
+  "allStrictFunctionalJobs": "failure",
+  "issues": [
+    "off/fresh: actual native verified expression evaluator unavailable",
+    "on/fresh: actual native verified expression evaluator unavailable",
+    "on/fresh: actual native nested scratch reuse absent"
+  ],
+  "allFixedComparisons": {
+    "crossArmFresh": 12,
+    "crossArmCold": 12,
+    "coldOff": 12,
+    "coldOn": 12,
+    "nativePrephysicsCrossArm": 12,
+    "mismatches": 0
+  },
+  "actualParent": {
+    "type": "org.powernukkitx.plugin.PluginClassLoader",
+    "sourceJar": "plugins/PNX-Terra-1.0.0.jar",
+    "loaderSha": "9f12360ca7302a7aefcce36cde7b74df74b46292c3d3ba96f0351b7017923adb",
+    "builderSha": "f125ba4d741b1918bde103a70ba31507d3e819768a26f441a306e4235508af9c",
+    "parserSha": "e640594421e897f2fc6bfc911fc24e19494e9c397bfd1eb66872922844e80361"
+  },
+  "actualChild": {
+    "type": "com.dfsek.terra.api.addon.bootstrap.BootstrapAddonClassLoader",
+    "sourceJar": "plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar",
+    "expressionFunctionSha": "87d58bd6fc8d0b256723cc9acaa4a232d82cb16048bd657aab08b0bc7526cc77",
+    "scratchHelperSha": "8216872a309ee4ad0025cba22697284f2d5b555e380af97c6ea897cba6ad1835"
+  },
+  "actualGenerated": {
+    "capturedPerFresh": 128,
+    "exactName": "com/dfsek/paralithic/ExpressionIMPL_99",
+    "bytes": 794,
+    "sha": "41dccb2554c139dc0588df01cca9a9489893840dfcd3589baa7ec927328ff5d4",
+    "stack": [
+      "DynamicClassLoader.defineClass",
+      "ExpressionBuilder.get",
+      "Parser.parse",
+      "ExpressionFunction.<init>"
+    ],
+    "actualParent": "org.powernukkitx.plugin.PluginClassLoader"
+  },
+  "productionAcceptance": false
+}
