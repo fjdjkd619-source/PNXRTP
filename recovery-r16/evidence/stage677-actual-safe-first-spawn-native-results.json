@@ -1,0 +1,1450 @@
+{
+  "scope": "Actual native loopback protocol fixture; no real Nexuz client proof. 24 native READY→COMMIT→FIRST positives; strict motion gates red.",
+  "run": 53178814442,
+  "jobs": [
+    {
+      "j": 164677575114,
+      "seed": 999,
+      "dual": false,
+      "actualSpawnProof": {
+        "pass": true,
+        "issues": [],
+        "arms": {
+          "off": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827621367,
+                  "xyz": [
+                    -0.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 1,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827652437,
+                  "xyz": [
+                    -0.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827652445,
+                  "xyz": [
+                    -0.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827757482,
+                  "xyz": [
+                    213.5,
+                    65,
+                    59.3418045
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 6,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827762400,
+                  "xyz": [
+                    213.5,
+                    65,
+                    59.3418045
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 57,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827762436,
+                  "xyz": [
+                    213.5,
+                    65,
+                    59.3418045
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 57,
+                  "threshold": 56
+                }
+              }
+            }
+          },
+          "on": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827439724,
+                  "xyz": [
+                    4.5,
+                    67,
+                    -4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 2,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827468120,
+                  "xyz": [
+                    4.5,
+                    67,
+                    -4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827468130,
+                  "xyz": [
+                    4.5,
+                    67,
+                    -4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827574031,
+                  "xyz": [
+                    202.5,
+                    66,
+                    74.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 6,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827574755,
+                  "xyz": [
+                    202.5,
+                    66,
+                    74.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 73,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827574773,
+                  "xyz": [
+                    202.5,
+                    66,
+                    74.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 73,
+                  "threshold": 56
+                }
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.48,
+          "p95": 1155.58
+        },
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.65,
+          "p95": 1203.09
+        }
+      ],
+      "raw": {
+        "common": 78,
+        "mismatch": []
+      },
+      "ack": {
+        "common": 78,
+        "mismatch": []
+      }
+    },
+    {
+      "j": 164677575394,
+      "seed": 20261228,
+      "dual": false,
+      "actualSpawnProof": {
+        "pass": true,
+        "issues": [],
+        "arms": {
+          "off": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827393046,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 3,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827412417,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827412432,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827511782,
+                  "xyz": [
+                    234.89682007,
+                    63.00000381,
+                    -54.8968277
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 10,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827512361,
+                  "xyz": [
+                    234.89682007,
+                    63.00000381,
+                    -54.8968277
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 58,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827512384,
+                  "xyz": [
+                    234.89682007,
+                    63.00000381,
+                    -54.8968277
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 58,
+                  "threshold": 56
+                }
+              }
+            }
+          },
+          "on": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827553677,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    3.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 1,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827574816,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    3.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827574831,
+                  "xyz": [
+                    -2.5,
+                    69,
+                    3.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827673915,
+                  "xyz": [
+                    221.34178162,
+                    64,
+                    -52.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 13,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827674732,
+                  "xyz": [
+                    221.34178162,
+                    64,
+                    -52.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 59,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827674753,
+                  "xyz": [
+                    221.34178162,
+                    64,
+                    -52.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 59,
+                  "threshold": 56
+                }
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.96,
+          "p95": 1105.8
+        },
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 17.03,
+          "p95": 1080.33
+        }
+      ],
+      "raw": {
+        "common": 81,
+        "mismatch": []
+      },
+      "ack": {
+        "common": 81,
+        "mismatch": []
+      }
+    },
+    {
+      "j": 164677575422,
+      "seed": 999,
+      "dual": true,
+      "actualSpawnProof": {
+        "pass": true,
+        "issues": [],
+        "arms": {
+          "off": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827706622,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 2,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827736445,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827736456,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827710985,
+                  "xyz": [
+                    4.5,
+                    68,
+                    2.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 8,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827736456,
+                  "xyz": [
+                    4.5,
+                    68,
+                    2.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827736457,
+                  "xyz": [
+                    4.5,
+                    68,
+                    2.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827850063,
+                  "xyz": [
+                    198.5,
+                    65,
+                    84.5
+                  ],
+                  "verified": true,
+                  "health": 18.5,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 13,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827863909,
+                  "xyz": [
+                    198.5,
+                    65,
+                    84.5
+                  ],
+                  "verified": true,
+                  "health": 18.5,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 58,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827863930,
+                  "xyz": [
+                    198.5,
+                    65,
+                    84.5
+                  ],
+                  "verified": true,
+                  "health": 18.5,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 58,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827849516,
+                  "xyz": [
+                    217.49206543,
+                    63.00000381,
+                    38.50793839
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 4,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827863931,
+                  "xyz": [
+                    217.49206543,
+                    63.00000381,
+                    38.50793839
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 58,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827863932,
+                  "xyz": [
+                    217.49206543,
+                    63.00000381,
+                    38.50793839
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 58,
+                  "threshold": 56
+                }
+              }
+            }
+          },
+          "on": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827474439,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 2,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827510137,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827510140,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827474437,
+                  "xyz": [
+                    -1.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 2,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827510121,
+                  "xyz": [
+                    -1.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827510137,
+                  "xyz": [
+                    -1.5,
+                    68,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827624603,
+                  "xyz": [
+                    212.5,
+                    64,
+                    62.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 6,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827641704,
+                  "xyz": [
+                    212.5,
+                    64,
+                    62.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 57,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827641707,
+                  "xyz": [
+                    212.5,
+                    64,
+                    62.7806015
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 57,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827624152,
+                  "xyz": [
+                    210.5,
+                    65,
+                    65.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 1,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827641677,
+                  "xyz": [
+                    210.5,
+                    65,
+                    65.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 57,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827641703,
+                  "xyz": [
+                    210.5,
+                    65,
+                    65.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 57,
+                  "threshold": 56
+                }
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.19,
+          "p95": 1124.2
+        },
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.46,
+          "p95": 1221.4
+        }
+      ],
+      "raw": {
+        "common": 79,
+        "mismatch": []
+      },
+      "ack": {
+        "common": 79,
+        "mismatch": []
+      }
+    },
+    {
+      "j": 164677575471,
+      "seed": 20261228,
+      "dual": true,
+      "actualSpawnProof": {
+        "pass": true,
+        "issues": [],
+        "arms": {
+          "off": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827447817,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    -0.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 2,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827476275,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    -0.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827476277,
+                  "xyz": [
+                    -0.5,
+                    69,
+                    -0.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827454029,
+                  "xyz": [
+                    1.5,
+                    69,
+                    -1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 4,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827476263,
+                  "xyz": [
+                    1.5,
+                    69,
+                    -1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827476275,
+                  "xyz": [
+                    1.5,
+                    69,
+                    -1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827582030,
+                  "xyz": [
+                    217.06118774,
+                    65,
+                    -74.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 13,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827583462,
+                  "xyz": [
+                    217.06118774,
+                    65,
+                    -74.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 59,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827583466,
+                  "xyz": [
+                    217.06118774,
+                    65,
+                    -74.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 59,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827582220,
+                  "xyz": [
+                    110.71427155,
+                    64,
+                    -6.28572941
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 24,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827582623,
+                  "xyz": [
+                    110.71427155,
+                    64,
+                    -6.28572941
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 64,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827582644,
+                  "xyz": [
+                    110.71427155,
+                    64,
+                    -6.28572941
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 64,
+                  "threshold": 56
+                }
+              }
+            }
+          },
+          "on": {
+            "fresh": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827629596,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 1,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827655947,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827655958,
+                  "xyz": [
+                    -1.5,
+                    69,
+                    1.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827636037,
+                  "xyz": [
+                    3.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 5,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827655958,
+                  "xyz": [
+                    3.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827655959,
+                  "xyz": [
+                    3.5,
+                    69,
+                    4.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": false,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            },
+            "cold": {
+              "R16FixtureA": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureA",
+                  "ms": 1798827764536,
+                  "xyz": [
+                    115.8968277,
+                    63.00000381,
+                    -0.89682877
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 43,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureA",
+                  "ms": 1798827764685,
+                  "xyz": [
+                    115.8968277,
+                    63.00000381,
+                    -0.89682877
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 66,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureA",
+                  "ms": 1798827764689,
+                  "xyz": [
+                    115.8968277,
+                    63.00000381,
+                    -0.89682877
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 66,
+                  "threshold": 56
+                }
+              },
+              "R16FixtureB": {
+                "pass_": true,
+                "issues": [],
+                "ready": {
+                  "kind": "READY",
+                  "player": "R16FixtureB",
+                  "ms": 1798827761974,
+                  "xyz": [
+                    161.5,
+                    66,
+                    141.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 1,
+                  "threshold": 56
+                },
+                "commit": {
+                  "kind": "COMMIT",
+                  "player": "R16FixtureB",
+                  "ms": 1798827764200,
+                  "xyz": [
+                    161.5,
+                    66,
+                    141.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": false,
+                  "sent": 56,
+                  "threshold": 56
+                },
+                "actual": {
+                  "kind": "FIRST",
+                  "player": "R16FixtureB",
+                  "ms": 1798827764225,
+                  "xyz": [
+                    161.5,
+                    66,
+                    141.5
+                  ],
+                  "verified": true,
+                  "health": 20,
+                  "played": true,
+                  "spawned": true,
+                  "sent": 56,
+                  "threshold": 56
+                }
+              }
+            }
+          }
+        }
+      },
+      "rows": [
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.43,
+          "p95": 1241.39
+        },
+        {
+          "functional": true,
+          "inventory": true,
+          "recovery": true,
+          "survival": false,
+          "tps": 16.5,
+          "p95": 1118.82
+        }
+      ],
+      "raw": {
+        "common": 79,
+        "mismatch": []
+      },
+      "ack": {
+        "common": 79,
+        "mismatch": []
+      }
+    }
+  ]
+}
