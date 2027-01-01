@@ -22,7 +22,7 @@ public final class InjectControllerChurn implements Opcodes {
     MethodVisitor base=super.visitMethod(a,n,d,sig,ex);
     if(base==null)return null;
     boolean run=n.equals("runScheduler")&&d.equals("()V"), refill=n.equals("refill")&&d.equals("()V"),
-     reeval=n.equals("processReevaluations")&&d.equals("()V"), enqueue=n.equals("enqueue")&&d.equals("(L"+M+"$GenerationRequest;)V"),
+     reeval=n.equals("processReevaluations")&&d.equals("()V"), enqueue=n.equals("enqueueLocked")&&d.equals("(L"+M+"$GenerationRequest;)V"),
      schedule=n.equals("schedule")&&d.equals("()V"), around=n.equals("reevaluateAround")&&d.equals("(II)V");
     return new MethodVisitor(ASM9,base){
      String field;
