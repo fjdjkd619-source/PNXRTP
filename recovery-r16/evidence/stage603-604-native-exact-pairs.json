@@ -1,0 +1,4427 @@
+{
+  "scope": "Actual two-player native isolated 3 CPU/6GiB cgroup Stage603 state5 identical diagnostic repeats and Stage604 default vs false level auto tick; native raw/ACK/cold exact, strict all false; no release or promotion.",
+  "rows": [
+    {
+      "job": 164331816333,
+      "stage": 604,
+      "seed": 20261228,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53068999015/artifacts/18372782621",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 33.043,
+            "R16FixtureB": 33.043
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.667,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.375,
+                "actualForwardBlocks": 211.718,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 89
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.625,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.375,
+                "actualForwardBlocks": 211.718,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 89
+              }
+            ]
+          },
+          "tps": 17.74,
+          "p95": 1110.66,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 16.527,
+            "R16FixtureB": 16.527
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-0"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=13 target=20,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=14 target=21,1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=16 target=21,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=15,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=15,0",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=15,1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=231 retained=66325"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=32768 rows=23 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=36864 rows=39 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=16384 bytes=7900634 header=16380",
+            "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=10010155 header=20476"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=131072",
+            "P121_PLACEMENT_IDENTITY n=196608"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 92,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 92,
+                "p50": 18.943,
+                "p95": 20.019,
+                "max": 27.668
+              },
+              "maxRate": 16,
+              "maxSchedulerLag": 11,
+              "throttledSamples": 35,
+              "throttledAndSchedulerLagSamples": 27,
+              "lastTickMs": {
+                "n": 92,
+                "p50": 2.264,
+                "p95": 181.712,
+                "max": 824.648
+              },
+              "executorQueueMs": {
+                "n": 229,
+                "p50": 919.52,
+                "p95": 2355.152,
+                "max": 3301.847
+              },
+              "executorRunMs": {
+                "n": 229,
+                "p50": 28.152,
+                "p95": 102.634,
+                "max": 234.772
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 16,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 16,
+                "p50": 19.98,
+                "p95": 25.813,
+                "max": 25.813
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 16,
+                "p50": 0.674,
+                "p95": 3.469,
+                "max": 3.469
+              },
+              "executorQueueMs": {
+                "n": 16,
+                "p50": 29.251,
+                "p95": 212.352,
+                "max": 212.352
+              },
+              "executorRunMs": {
+                "n": 16,
+                "p50": 4.067,
+                "p95": 118.382,
+                "max": 118.382
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 18,
+                "p95": 20,
+                "max": 27.158
+              },
+              "maxRate": 16,
+              "maxSchedulerLag": 11,
+              "throttledSamples": 26,
+              "throttledAndSchedulerLagSamples": 19,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 2.8,
+                "p95": 198.846,
+                "max": 824.648
+              },
+              "executorQueueMs": {
+                "n": 123,
+                "p50": 1004.473,
+                "p95": 2558.089,
+                "max": 3301.847
+              },
+              "executorRunMs": {
+                "n": 123,
+                "p50": 0.309,
+                "p95": 110.056,
+                "max": 234.772
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2692034560,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.KernelSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_256",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_793"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2176 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2304 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=3866337 hits=1048576 admitted=1237 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3347260 hits=1048576 admitted=1439 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4557933 hits=1310720 admitted=1720 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4986427 hits=1310720 admitted=1822 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5356178 hits=1572864 admitted=2180 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6517899 hits=1572864 admitted=2333 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6857826 hits=1835008 admitted=2586 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6676836 hits=1835008 admitted=2654 rejected=0 shadows=32796 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1768 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=2003 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=28672 borrowed=90596 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 34.047,
+            "R16FixtureB": 34.047
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 5.083,
+                "actualForwardBlocks": 119.992,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 24,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.292,
+                "actualForwardBlocks": 242.916,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 5.083,
+                "actualForwardBlocks": 119.992,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 25,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.292,
+                "actualForwardBlocks": 242.916,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ]
+          },
+          "tps": 16.36,
+          "p95": 1376.22,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 10.019,
+            "R16FixtureB": 10.019
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=main"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=13 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=15 target=22,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=16 target=23,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=18,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=19,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=20,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=491 retained=67777",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=361 retained=67003",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=1153 retained=71395"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=8192 rows=48 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=12288 rows=47 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=8192 bytes=4258983 header=8181",
+            "P121_SELECTED_PAYLOAD_REUSE n=12288 bytes=5994695 header=12277"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=8",
+            "P121_PLACEMENT_IDENTITY n=65536"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "levelCadence": {
+            "configRequested": "false",
+            "errors": 0,
+            "fresh": {
+              "count": 91,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 91,
+                "p50": 20,
+                "p95": 24.857,
+                "max": 35.783
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 91,
+                "p50": 1.021,
+                "p95": 66.615,
+                "max": 97.266
+              },
+              "executorQueueMs": {
+                "n": 127,
+                "p50": 318.444,
+                "p95": 613.966,
+                "max": 1359.067
+              },
+              "executorRunMs": {
+                "n": 127,
+                "p50": 38.625,
+                "p95": 106.376,
+                "max": 874.571
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "cold": {
+              "count": 11,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 11,
+                "p50": 20,
+                "p95": 26.265,
+                "max": 26.265
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 11,
+                "p50": 4.095,
+                "p95": 22.752,
+                "max": 22.752
+              },
+              "executorQueueMs": {
+                "n": 2,
+                "p50": 17.002,
+                "p95": 21.197,
+                "max": 21.197
+              },
+              "executorRunMs": {
+                "n": 2,
+                "p50": 7.662,
+                "p95": 154.798,
+                "max": 154.798
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "motion": {
+              "count": 56,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 56,
+                "p50": 20,
+                "p95": 24.857,
+                "max": 35.783
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 56,
+                "p50": 0.989,
+                "p95": 66.615,
+                "max": 95.106
+              },
+              "executorQueueMs": {
+                "n": 100,
+                "p50": 353.121,
+                "p95": 1279.803,
+                "max": 1359.067
+              },
+              "executorRunMs": {
+                "n": 100,
+                "p50": 39.579,
+                "p95": 126.844,
+                "max": 874.571
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2862718976,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=6 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=7 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=8 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_255",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_812"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=354128 hits=262144 admitted=288 rejected=0 shadows=32772 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=372370 hits=262144 admitted=361 rejected=0 shadows=32772 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=709754 hits=524288 admitted=598 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=731098 hits=524288 admitted=678 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1021624 hits=786432 admitted=878 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1036460 hits=786432 admitted=909 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1336226 hits=1048576 admitted=1100 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1683430 hits=1048576 admitted=1218 rejected=0 shadows=32784 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=1 lookups=0 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=2 lookups=916 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=8192 borrowed=24573 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164331816539,
+      "stage": 604,
+      "seed": 999,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 81 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 81 on= 80"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53068999015/artifacts/18372916806",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 39.148,
+            "R16FixtureB": 39.148
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 14,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 183.72,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 111
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 184.52,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 112
+              }
+            ]
+          },
+          "tps": 16.93,
+          "p95": 1084.4,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 11.015,
+            "R16FixtureB": 11.015
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=main"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=14 target=19,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=15 target=20,1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=11 target=20,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=5,0",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=5,1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=6,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=422 retained=67282",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=462 retained=67498",
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=248 retained=66472"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=12288 rows=34 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=16384 rows=50 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=8192 bytes=4912534 header=8192",
+            "P121_SELECTED_PAYLOAD_REUSE n=12288 bytes=7605290 header=12288"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=8",
+            "P121_PLACEMENT_IDENTITY n=65536"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "levelCadence": {
+            "configRequested": "default",
+            "errors": 0,
+            "fresh": {
+              "count": 99,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 99,
+                "p50": 18,
+                "p95": 20.076,
+                "max": 23.946
+              },
+              "maxRate": 11,
+              "maxSchedulerLag": 9,
+              "throttledSamples": 34,
+              "throttledAndSchedulerLagSamples": 27,
+              "lastTickMs": {
+                "n": 99,
+                "p50": 1.259,
+                "p95": 195.744,
+                "max": 556.401
+              },
+              "executorQueueMs": {
+                "n": 173,
+                "p50": 416.561,
+                "p95": 1794.939,
+                "max": 2057.943
+              },
+              "executorRunMs": {
+                "n": 173,
+                "p50": 28.168,
+                "p95": 208.194,
+                "max": 577.374
+              },
+              "throttleWitness": "positive"
+            },
+            "cold": {
+              "count": 12,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 12,
+                "p50": 20,
+                "p95": 26.759,
+                "max": 26.759
+              },
+              "maxRate": 2,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 1,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 12,
+                "p50": 1.314,
+                "p95": 24.673,
+                "max": 24.673
+              },
+              "executorQueueMs": {
+                "n": 4,
+                "p50": 25.463,
+                "p95": 264.899,
+                "max": 264.899
+              },
+              "executorRunMs": {
+                "n": 4,
+                "p50": 7.684,
+                "p95": 228.94,
+                "max": 228.94
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "motion": {
+              "count": 58,
+              "settings": [
+                [
+                  true,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 58,
+                "p50": 15.702,
+                "p95": 20,
+                "max": 20.019
+              },
+              "maxRate": 11,
+              "maxSchedulerLag": 9,
+              "throttledSamples": 30,
+              "throttledAndSchedulerLagSamples": 25,
+              "lastTickMs": {
+                "n": 58,
+                "p50": 1.936,
+                "p95": 208.661,
+                "max": 556.401
+              },
+              "executorQueueMs": {
+                "n": 118,
+                "p50": 475.626,
+                "p95": 1881.151,
+                "max": 2057.943
+              },
+              "executorRunMs": {
+                "n": 118,
+                "p50": 34.583,
+                "p95": 246.004,
+                "max": 577.374
+              },
+              "throttleWitness": "positive"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2854096896,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_258",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_792"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1280 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.KernelSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2490709 hits=1572864 admitted=1211 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2108970 hits=1310720 admitted=1085 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2877568 hits=1835008 admitted=1396 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=3272672 hits=2097152 admitted=1619 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3473727 hits=1572864 admitted=1440 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5803539 hits=1835008 admitted=1853 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4962136 hits=2359296 admitted=2050 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7488582 hits=2097152 admitted=2261 rejected=0 shadows=32800 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=3 lookups=464 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=4 lookups=633 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=12288 borrowed=37327 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 34.543,
+            "R16FixtureB": 34.543
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.625,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 17,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 219.184,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 48
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.625,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 17,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 219.984,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 47
+              }
+            ]
+          },
+          "tps": 15.03,
+          "p95": 1109.5,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 15.535,
+            "R16FixtureB": 15.535
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=11 target=21,-1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=13 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=14 target=22,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=13,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=13,1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=14,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              2,
+              15
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              1,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=570 retained=68206",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=361 retained=67003",
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=3021 retained=81991"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=32768 rows=38 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=36864 rows=36 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=13173924 header=20480",
+            "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=14812693 header=24576"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=131072",
+            "P121_PLACEMENT_IDENTITY n=196608"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "levelCadence": {
+            "configRequested": "false",
+            "errors": 0,
+            "fresh": {
+              "count": 95,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 95,
+                "p50": 20,
+                "p95": 23.364,
+                "max": 28.183
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 95,
+                "p50": 0.766,
+                "p95": 70.068,
+                "max": 115.076
+              },
+              "executorQueueMs": {
+                "n": 95,
+                "p50": 358.82,
+                "p95": 1517.066,
+                "max": 1677.64
+              },
+              "executorRunMs": {
+                "n": 95,
+                "p50": 32.501,
+                "p95": 152.139,
+                "max": 248.609
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "cold": {
+              "count": 16,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 16,
+                "p50": 20,
+                "p95": 28.074,
+                "max": 28.074
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 16,
+                "p50": 0.658,
+                "p95": 9.527,
+                "max": 9.527
+              },
+              "executorQueueMs": {
+                "n": 17,
+                "p50": 32.436,
+                "p95": 276.414,
+                "max": 276.414
+              },
+              "executorRunMs": {
+                "n": 17,
+                "p50": 2.659,
+                "p95": 308.479,
+                "max": 308.479
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            },
+            "motion": {
+              "count": 59,
+              "settings": [
+                [
+                  false,
+                  false,
+                  1,
+                  20
+                ]
+              ],
+              "measuredTps": {
+                "n": 59,
+                "p50": 20,
+                "p95": 23.364,
+                "max": 27.37
+              },
+              "maxRate": 1,
+              "maxSchedulerLag": 1,
+              "throttledSamples": 0,
+              "throttledAndSchedulerLagSamples": 0,
+              "lastTickMs": {
+                "n": 59,
+                "p50": 0.759,
+                "p95": 73.198,
+                "max": 93.141
+              },
+              "executorQueueMs": {
+                "n": 64,
+                "p50": 394.661,
+                "p95": 1532.794,
+                "max": 1677.64
+              },
+              "executorRunMs": {
+                "n": 64,
+                "p50": 36.786,
+                "p95": 171.533,
+                "max": 248.609
+              },
+              "throttleWitness": "no-sampled-throttle-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2976083968,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_248",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_620"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2048 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2432 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2560 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4832528 hits=1572864 admitted=1598 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5257212 hits=1835008 admitted=1810 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5633139 hits=2097152 admitted=2033 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7313760 hits=2359296 admitted=2505 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=8009491 hits=2359296 admitted=2706 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8701185 hits=2621440 admitted=2998 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9406230 hits=2621440 admitted=3214 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9100699 hits=2883584 admitted=3335 rejected=0 shadows=32812 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=2732 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=3226 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=24576 borrowed=103030 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164332893948,
+      "stage": 603,
+      "seed": 999,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 81 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 81 on= 80"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53069327476/artifacts/18373926038",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 36.052,
+            "R16FixtureB": 36.052
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.708,
+                "actualForwardBlocks": 121.059,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 21,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4,
+                "actualForwardBlocks": 244.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.708,
+                "actualForwardBlocks": 121.059,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 21,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4,
+                "actualForwardBlocks": 244.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ]
+          },
+          "tps": 17.23,
+          "p95": 1305.1,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 13.018,
+            "R16FixtureB": 13.019
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-0"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=11 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=13 target=22,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=14 target=23,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=17,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=18,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=18,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              1,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=476 retained=67540",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=538 retained=67822",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=448 retained=67456"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=28672 rows=37 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=32768 rows=32 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=11763640 header=20480",
+            "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=14539606 header=24576"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=131072",
+            "P121_PLACEMENT_IDENTITY n=196608"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "state5Trace": {
+            "fresh": {
+              "events": 6068,
+              "kinds": {
+                "TASK_SUBMIT": 433,
+                "WORKER_ENTRY": 433,
+                "REGISTER": 433,
+                "ASYNC_SUSPEND": 433,
+                "MISSING": 1738,
+                "BARRIER_READY": 433,
+                "PROJECT_REGISTER": 433,
+                "PROJECT_SUBMIT": 433,
+                "PROJECT_START": 433,
+                "PROJECT_END": 433,
+                "NATIVE_READY": 433
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 433,
+                "complete_ASYNC_SUSPEND": 433
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 433,
+                  "p50": 94.275,
+                  "p95": 420.435,
+                  "max": 1123.994
+                },
+                "workerToRegister": {
+                  "n": 433,
+                  "p50": 0.066,
+                  "p95": 1.01,
+                  "max": 89.216
+                },
+                "barrierWait": {
+                  "n": 433,
+                  "p50": 2386.432,
+                  "p95": 11547.524,
+                  "max": 15254.697
+                },
+                "closureToProject": {
+                  "n": 433,
+                  "p50": 0.043,
+                  "p95": 0.085,
+                  "max": 3.016
+                },
+                "projectRegistration": {
+                  "n": 433,
+                  "p50": 0.009,
+                  "p95": 0.019,
+                  "max": 0.538
+                },
+                "projectQueue": {
+                  "n": 433,
+                  "p50": 0.133,
+                  "p95": 101.446,
+                  "max": 277.324
+                },
+                "projectWork": {
+                  "n": 433,
+                  "p50": 23.225,
+                  "p95": 95.96,
+                  "max": 191.661
+                },
+                "projectEndToNative": {
+                  "n": 433,
+                  "p50": 0.157,
+                  "p95": 0.326,
+                  "max": 7.126
+                },
+                "wholeState5": {
+                  "n": 433,
+                  "p50": 2451.234,
+                  "p95": 11563.161,
+                  "max": 15331.895
+                }
+              },
+              "samples": {
+                "all": 189,
+                "motion": 94
+              },
+              "observed": {
+                "otherObserved": 284,
+                "otherLinked": 284,
+                "otherAt_BARRIER_WAIT": 284,
+                "otherSuspendedWitness": 284,
+                "motionObserved": 32,
+                "motionLinked": 32,
+                "motionAt_PROJECT_RUNNING": 6,
+                "motionSuspendedWitness": 32,
+                "motionAt_BARRIER_WAIT": 26
+              },
+              "distinctMotionDependencies": 9,
+              "examples": [
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4482.728,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4482.728,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4482.728,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4094.109,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=26,6",
+                  "lastMissingAgeMs": 444.988
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4483.543,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4483.543,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "PROJECT_RUNNING",
+                  "suspendedMarker": true,
+                  "ageMs": 4483.543,
+                  "lastMissingSnapshot": null,
+                  "lastMissingAgeMs": null
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4094.924,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=26,6",
+                  "lastMissingAgeMs": 445.803
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    22,
+                    0
+                  ],
+                  "dep": [
+                    23,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2992.4,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=27,4",
+                  "lastMissingAgeMs": 344.378
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    22,
+                    1
+                  ],
+                  "dep": [
+                    23,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2992.4,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=27,4",
+                  "lastMissingAgeMs": 344.378
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    22,
+                    1
+                  ],
+                  "dep": [
+                    23,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2994.635,
+                  "lastMissingSnapshot": "count=2/active=0/inflight=2/retry=0/coords=26,6;27,4",
+                  "lastMissingAgeMs": 808.782
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    22,
+                    0
+                  ],
+                  "dep": [
+                    23,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2992.706,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=27,4",
+                  "lastMissingAgeMs": 344.684
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    22,
+                    1
+                  ],
+                  "dep": [
+                    23,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2992.706,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=27,4",
+                  "lastMissingAgeMs": 344.684
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    22,
+                    1
+                  ],
+                  "dep": [
+                    23,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2994.941,
+                  "lastMissingSnapshot": "count=2/active=0/inflight=2/retry=0/coords=26,6;27,4",
+                  "lastMissingAgeMs": 809.089
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    24,
+                    -1
+                  ],
+                  "dep": [
+                    25,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3132.919,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=29,-4",
+                  "lastMissingAgeMs": 36.834
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    24,
+                    -1
+                  ],
+                  "dep": [
+                    25,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3132.917,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=29,-4",
+                  "lastMissingAgeMs": 37.101
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 575,
+              "kinds": {
+                "TASK_SUBMIT": 57,
+                "WORKER_ENTRY": 57,
+                "REGISTER": 57,
+                "BARRIER_READY": 47,
+                "PROJECT_REGISTER": 47,
+                "PROJECT_SUBMIT": 47,
+                "ASYNC_SUSPEND": 57,
+                "PROJECT_START": 47,
+                "PROJECT_END": 47,
+                "NATIVE_READY": 47,
+                "MISSING": 55,
+                "STATE5_EXIT": 10
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 47,
+                "complete_ASYNC_SUSPEND": 47,
+                "otherExit": 10
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 47,
+                  "p50": 152.283,
+                  "p95": 711.311,
+                  "max": 742.216
+                },
+                "workerToRegister": {
+                  "n": 47,
+                  "p50": 3.12,
+                  "p95": 91.892,
+                  "max": 177.48
+                },
+                "barrierWait": {
+                  "n": 47,
+                  "p50": 8.062,
+                  "p95": 2130.31,
+                  "max": 5195.285
+                },
+                "closureToProject": {
+                  "n": 47,
+                  "p50": 0.074,
+                  "p95": 0.827,
+                  "max": 1.563
+                },
+                "projectRegistration": {
+                  "n": 47,
+                  "p50": 0.014,
+                  "p95": 0.034,
+                  "max": 0.353
+                },
+                "projectQueue": {
+                  "n": 47,
+                  "p50": 0.037,
+                  "p95": 0.876,
+                  "max": 526.233
+                },
+                "projectWork": {
+                  "n": 47,
+                  "p50": 68.234,
+                  "p95": 183.754,
+                  "max": 542.032
+                },
+                "projectEndToNative": {
+                  "n": 47,
+                  "p50": 0.411,
+                  "p95": 2.051,
+                  "max": 2.397
+                },
+                "wholeState5": {
+                  "n": 47,
+                  "p50": 156.535,
+                  "p95": 2198.883,
+                  "max": 5291.667
+                }
+              },
+              "samples": {
+                "all": 26
+              },
+              "observed": {},
+              "distinctMotionDependencies": 0,
+              "examples": [],
+              "motionStatus": "no-state5-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2790539264,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=8 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_242",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_821"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1280 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.CellularSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2340759 hits=1048576 admitted=1049 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2387963 hits=1048576 admitted=1034 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=3685294 hits=1310720 admitted=1357 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2804622 hits=1310720 admitted=1253 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=3538485 hits=1572864 admitted=1611 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4276470 hits=1835008 admitted=2028 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6035349 hits=1572864 admitted=1830 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5015367 hits=2097152 admitted=2367 rejected=0 shadows=32800 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=3452 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=3649 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=20480 borrowed=84776 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 34.046,
+            "R16FixtureB": 34.046
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.5,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 244.248,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 5,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.5,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 243.982,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 5,
+                "window6sMin": 19,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              }
+            ]
+          },
+          "tps": 17.39,
+          "p95": 1058.49,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 11.022,
+            "R16FixtureB": 11.022
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=main"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=13 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=14 target=22,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=15 target=23,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=5,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=6,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=6,1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=226 retained=66310",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=226 retained=66310",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=226 retained=66310"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=8192 rows=47 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=12288 rows=44 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=8192 bytes=6207091 header=8192",
+            "P121_SELECTED_PAYLOAD_REUSE n=12288 bytes=8395019 header=12288"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=8",
+            "P121_PLACEMENT_IDENTITY n=65536"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "state5Trace": {
+            "fresh": {
+              "events": 6389,
+              "kinds": {
+                "TASK_SUBMIT": 446,
+                "WORKER_ENTRY": 446,
+                "REGISTER": 446,
+                "ASYNC_SUSPEND": 446,
+                "MISSING": 1929,
+                "BARRIER_READY": 446,
+                "PROJECT_REGISTER": 446,
+                "PROJECT_SUBMIT": 446,
+                "PROJECT_START": 446,
+                "PROJECT_END": 446,
+                "NATIVE_READY": 446
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 446,
+                "complete_ASYNC_SUSPEND": 446
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 446,
+                  "p50": 118.392,
+                  "p95": 417.77,
+                  "max": 1132.404
+                },
+                "workerToRegister": {
+                  "n": 446,
+                  "p50": 0.078,
+                  "p95": 0.594,
+                  "max": 127.534
+                },
+                "barrierWait": {
+                  "n": 446,
+                  "p50": 2613.604,
+                  "p95": 11379.693,
+                  "max": 18664.852
+                },
+                "closureToProject": {
+                  "n": 446,
+                  "p50": 0.038,
+                  "p95": 0.09,
+                  "max": 2.431
+                },
+                "projectRegistration": {
+                  "n": 446,
+                  "p50": 0.008,
+                  "p95": 0.019,
+                  "max": 3.096
+                },
+                "projectQueue": {
+                  "n": 446,
+                  "p50": 0.252,
+                  "p95": 184.024,
+                  "max": 384.915
+                },
+                "projectWork": {
+                  "n": 446,
+                  "p50": 23.867,
+                  "p95": 106.261,
+                  "max": 200.01
+                },
+                "projectEndToNative": {
+                  "n": 446,
+                  "p50": 0.158,
+                  "p95": 0.309,
+                  "max": 2.362
+                },
+                "wholeState5": {
+                  "n": 446,
+                  "p50": 2693.556,
+                  "p95": 11441.327,
+                  "max": 18696.775
+                }
+              },
+              "samples": {
+                "all": 186,
+                "motion": 96
+              },
+              "observed": {
+                "otherObserved": 218,
+                "otherLinked": 218,
+                "otherAt_BARRIER_WAIT": 218,
+                "otherSuspendedWitness": 218,
+                "motionObserved": 70,
+                "motionLinked": 70,
+                "motionAt_BARRIER_WAIT": 60,
+                "motionSuspendedWitness": 70,
+                "motionAt_PROJECT_RUNNING": 2,
+                "motionAt_PROJECT_QUEUED": 8
+              },
+              "distinctMotionDependencies": 18,
+              "examples": [
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.471,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.003
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.463,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.009
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.461,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.011
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.463,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.009
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.461,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.011
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.464,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.007
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.461,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.011
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.464,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.007
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3687.465,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-2;26,0;26,2;26,6",
+                  "lastMissingAgeMs": 469.005
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.138,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.67
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.13,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.676
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    -1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.128,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.678
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.13,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.676
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.128,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.678
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    0
+                  ],
+                  "dep": [
+                    22,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.131,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.674
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    21,
+                    1
+                  ],
+                  "dep": [
+                    22,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3688.128,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=26,-4;26,-2;26,0;26,2",
+                  "lastMissingAgeMs": 469.678
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 414,
+              "kinds": {
+                "TASK_SUBMIT": 43,
+                "WORKER_ENTRY": 43,
+                "REGISTER": 43,
+                "BARRIER_READY": 38,
+                "PROJECT_REGISTER": 38,
+                "PROJECT_SUBMIT": 38,
+                "ASYNC_SUSPEND": 43,
+                "PROJECT_START": 38,
+                "PROJECT_END": 38,
+                "NATIVE_READY": 38,
+                "MISSING": 9,
+                "STATE5_EXIT": 5
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 38,
+                "complete_ASYNC_SUSPEND": 38,
+                "otherExit": 5
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 38,
+                  "p50": 157.132,
+                  "p95": 643.095,
+                  "max": 665.767
+                },
+                "workerToRegister": {
+                  "n": 38,
+                  "p50": 39.73,
+                  "p95": 207.523,
+                  "max": 295.174
+                },
+                "barrierWait": {
+                  "n": 38,
+                  "p50": 7.494,
+                  "p95": 77.657,
+                  "max": 103.367
+                },
+                "closureToProject": {
+                  "n": 38,
+                  "p50": 0.075,
+                  "p95": 2.276,
+                  "max": 2.313
+                },
+                "projectRegistration": {
+                  "n": 38,
+                  "p50": 0.014,
+                  "p95": 0.28,
+                  "max": 0.755
+                },
+                "projectQueue": {
+                  "n": 38,
+                  "p50": 0.034,
+                  "p95": 2.247,
+                  "max": 180.802
+                },
+                "projectWork": {
+                  "n": 38,
+                  "p50": 102.584,
+                  "p95": 203.907,
+                  "max": 278.921
+                },
+                "projectEndToNative": {
+                  "n": 38,
+                  "p50": 0.436,
+                  "p95": 4.853,
+                  "max": 6.35
+                },
+                "wholeState5": {
+                  "n": 38,
+                  "p50": 183.046,
+                  "p95": 406.718,
+                  "max": 426.988
+                }
+              },
+              "samples": {
+                "all": 22
+              },
+              "observed": {},
+              "distinctMotionDependencies": 0,
+              "examples": [],
+              "motionStatus": "no-state5-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2812239872,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=5 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=6 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=7 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=8 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_265",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_807"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=256 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=768 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=832057 hits=524288 admitted=416 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=834377 hits=524288 admitted=486 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1278970 hits=786432 admitted=674 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1262230 hits=786432 admitted=713 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1691605 hits=1048576 admitted=903 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1698730 hits=1048576 admitted=931 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2122941 hits=1310720 admitted=1136 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2572382 hits=1572864 admitted=1398 rejected=0 shadows=32792 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=5 lookups=1304 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=6 lookups=1557 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=12976128 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=8192 borrowed=24573 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164332894200,
+      "stage": 603,
+      "seed": 20261228,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 79 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 79 on= 80"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53069327476/artifacts/18374040717",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 55.595,
+            "R16FixtureB": 55.595
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.125,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 7,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.333,
+                "actualForwardBlocks": 144.79,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 9,
+                "window6sZero": 0,
+                "corrections": 207
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.125,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 7,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.333,
+                "actualForwardBlocks": 144.79,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 9,
+                "window6sZero": 0,
+                "corrections": 207
+              }
+            ]
+          },
+          "tps": 17.93,
+          "p95": 1111.1,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 40.062,
+            "R16FixtureB": 40.062
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=196608 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=6 active=11 target=18,0",
+            "P121_ORDINARY_NEAR_PICK n=7 active=13 target=18,1",
+            "P121_ORDINARY_NEAR_PICK n=8 active=14 target=18,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=7,1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=437 retained=67423",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=437 retained=67423",
+            "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=468 retained=67516"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=77824 rows=37 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=81920 rows=25 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=57344 bytes=23314931 header=57337",
+            "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=25008785 header=61432"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=393216",
+            "P121_PLACEMENT_IDENTITY n=458752"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "state5Trace": {
+            "fresh": {
+              "events": 5932,
+              "kinds": {
+                "TASK_SUBMIT": 278,
+                "WORKER_ENTRY": 278,
+                "REGISTER": 278,
+                "ASYNC_SUSPEND": 278,
+                "MISSING": 3192,
+                "BARRIER_READY": 270,
+                "PROJECT_REGISTER": 270,
+                "PROJECT_SUBMIT": 270,
+                "PROJECT_START": 270,
+                "PROJECT_END": 270,
+                "NATIVE_READY": 270,
+                "STATE5_EXIT": 8
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 270,
+                "complete_ASYNC_SUSPEND": 270,
+                "otherExit": 8
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 270,
+                  "p50": 155.63,
+                  "p95": 838.694,
+                  "max": 1642.23
+                },
+                "workerToRegister": {
+                  "n": 270,
+                  "p50": 0.096,
+                  "p95": 1.477,
+                  "max": 88.925
+                },
+                "barrierWait": {
+                  "n": 270,
+                  "p50": 9908.484,
+                  "p95": 23332.66,
+                  "max": 32828.031
+                },
+                "closureToProject": {
+                  "n": 270,
+                  "p50": 0.033,
+                  "p95": 0.079,
+                  "max": 1.914
+                },
+                "projectRegistration": {
+                  "n": 270,
+                  "p50": 0.008,
+                  "p95": 0.021,
+                  "max": 0.529
+                },
+                "projectQueue": {
+                  "n": 270,
+                  "p50": 34.924,
+                  "p95": 518.012,
+                  "max": 1211.7
+                },
+                "projectWork": {
+                  "n": 270,
+                  "p50": 61.874,
+                  "p95": 285.553,
+                  "max": 517.623
+                },
+                "projectEndToNative": {
+                  "n": 270,
+                  "p50": 0.183,
+                  "p95": 0.42,
+                  "max": 2.869
+                },
+                "wholeState5": {
+                  "n": 270,
+                  "p50": 10001.54,
+                  "p95": 23850.76,
+                  "max": 32889.625
+                }
+              },
+              "samples": {
+                "all": 224,
+                "motion": 92
+              },
+              "observed": {
+                "otherObserved": 449,
+                "otherLinked": 449,
+                "otherAt_BARRIER_WAIT": 442,
+                "otherSuspendedWitness": 449,
+                "otherAt_PROJECT_RUNNING": 7,
+                "motionObserved": 214,
+                "motionLinked": 214,
+                "motionAt_BARRIER_WAIT": 210,
+                "motionSuspendedWitness": 214,
+                "motionAt_PROJECT_RUNNING": 4
+              },
+              "distinctMotionDependencies": 36,
+              "examples": [
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    6,
+                    1
+                  ],
+                  "dep": [
+                    7,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7718.544,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=11,6",
+                  "lastMissingAgeMs": 234.702
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    6,
+                    1
+                  ],
+                  "dep": [
+                    7,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7719.103,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=11,6",
+                  "lastMissingAgeMs": 235.26
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3004.003,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 914.753
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.121,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 374.083
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.121,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 374.083
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.119,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 374.058
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.119,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 374.058
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3004.039,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 978.21
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3004.212,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 914.962
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.33,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 374.292
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.33,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 374.292
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.327,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 374.266
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 7386.327,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 374.266
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3004.248,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 978.419
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4003.899,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 913.495
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    -1
+                  ],
+                  "dep": [
+                    11,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 8386.017,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,-4",
+                  "lastMissingAgeMs": 372.958
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 1104,
+              "kinds": {
+                "TASK_SUBMIT": 82,
+                "WORKER_ENTRY": 82,
+                "REGISTER": 82,
+                "BARRIER_READY": 74,
+                "PROJECT_REGISTER": 74,
+                "PROJECT_SUBMIT": 74,
+                "ASYNC_SUSPEND": 82,
+                "PROJECT_START": 74,
+                "PROJECT_END": 74,
+                "NATIVE_READY": 74,
+                "MISSING": 324,
+                "STATE5_EXIT": 8
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 74,
+                "complete_ASYNC_SUSPEND": 74,
+                "otherExit": 8
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 74,
+                  "p50": 240.098,
+                  "p95": 1210.638,
+                  "max": 1808.778
+                },
+                "workerToRegister": {
+                  "n": 74,
+                  "p50": 1.47,
+                  "p95": 114.319,
+                  "max": 161.309
+                },
+                "barrierWait": {
+                  "n": 74,
+                  "p50": 178.518,
+                  "p95": 20039.465,
+                  "max": 21418.774
+                },
+                "closureToProject": {
+                  "n": 74,
+                  "p50": 0.066,
+                  "p95": 0.149,
+                  "max": 6.575
+                },
+                "projectRegistration": {
+                  "n": 74,
+                  "p50": 0.016,
+                  "p95": 0.032,
+                  "max": 2.119
+                },
+                "projectQueue": {
+                  "n": 74,
+                  "p50": 0.06,
+                  "p95": 244.227,
+                  "max": 756.188
+                },
+                "projectWork": {
+                  "n": 74,
+                  "p50": 174.098,
+                  "p95": 620.611,
+                  "max": 761.084
+                },
+                "projectEndToNative": {
+                  "n": 74,
+                  "p50": 0.289,
+                  "p95": 2.983,
+                  "max": 5.32
+                },
+                "wholeState5": {
+                  "n": 74,
+                  "p50": 585.628,
+                  "p95": 20215.949,
+                  "max": 21942.703
+                }
+              },
+              "samples": {
+                "all": 78
+              },
+              "observed": {
+                "otherObserved": 48,
+                "otherLinked": 48,
+                "otherAt_WAIT_WORKER": 28,
+                "otherAt_PROJECT_RUNNING": 14,
+                "otherSuspendedWitness": 14,
+                "otherAt_BARRIER_WAIT": 6
+              },
+              "distinctMotionDependencies": 0,
+              "examples": [],
+              "motionStatus": "no-state5-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2761064448,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_291",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_687"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2688 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2816 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3328 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3456 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3584 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=9697029 hits=1835008 admitted=2284 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6498092 hits=2359296 admitted=3056 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10662428 hits=2097152 admitted=2702 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11289237 hits=2359296 admitted=2996 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8110949 hits=2621440 admitted=3740 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8458756 hits=2883584 admitted=4012 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9744308 hits=3145728 admitted=4325 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16527949 hits=2621440 admitted=3801 rejected=0 shadows=32808 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1598 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1778 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=53248 borrowed=239515 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 59.099,
+            "R16FixtureB": 59.099
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 146.39,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 8,
+                "window6sZero": 0,
+                "corrections": 168
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 146.39,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 8,
+                "window6sZero": 0,
+                "corrections": 168
+              }
+            ]
+          },
+          "tps": 16.95,
+          "p95": 1225.26,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 43.567,
+            "R16FixtureB": 43.567
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=196608 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=10 target=18,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=12 target=18,-1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=13 target=19,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=8,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=9,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              1,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=372 retained=67036",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=332 retained=66916",
+            "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=231 retained=66325"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=94208 rows=1 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=98304 rows=38 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=29359582 header=69624",
+            "P121_SELECTED_PAYLOAD_REUSE n=73728 bytes=31484310 header=73717"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=524288",
+            "P121_PLACEMENT_IDENTITY n=589824"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "state5Trace": {
+            "fresh": {
+              "events": 6364,
+              "kinds": {
+                "TASK_SUBMIT": 311,
+                "WORKER_ENTRY": 311,
+                "REGISTER": 311,
+                "ASYNC_SUSPEND": 311,
+                "MISSING": 3504,
+                "BARRIER_READY": 261,
+                "PROJECT_REGISTER": 261,
+                "PROJECT_SUBMIT": 261,
+                "PROJECT_START": 261,
+                "PROJECT_END": 261,
+                "NATIVE_READY": 261,
+                "STATE5_EXIT": 50
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 261,
+                "complete_ASYNC_SUSPEND": 261,
+                "otherExit": 50
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 261,
+                  "p50": 225.032,
+                  "p95": 653.351,
+                  "max": 1134.433
+                },
+                "workerToRegister": {
+                  "n": 261,
+                  "p50": 0.092,
+                  "p95": 1.273,
+                  "max": 190.499
+                },
+                "barrierWait": {
+                  "n": 261,
+                  "p50": 6214.51,
+                  "p95": 22680.65,
+                  "max": 34080.425
+                },
+                "closureToProject": {
+                  "n": 261,
+                  "p50": 0.047,
+                  "p95": 0.086,
+                  "max": 2.384
+                },
+                "projectRegistration": {
+                  "n": 261,
+                  "p50": 0.013,
+                  "p95": 0.022,
+                  "max": 3.199
+                },
+                "projectQueue": {
+                  "n": 261,
+                  "p50": 0.196,
+                  "p95": 202.372,
+                  "max": 474.557
+                },
+                "projectWork": {
+                  "n": 261,
+                  "p50": 59.608,
+                  "p95": 217.832,
+                  "max": 885.055
+                },
+                "projectEndToNative": {
+                  "n": 261,
+                  "p50": 0.178,
+                  "p95": 0.377,
+                  "max": 3.542
+                },
+                "wholeState5": {
+                  "n": 261,
+                  "p50": 6316.962,
+                  "p95": 22946.591,
+                  "max": 34171.532
+                }
+              },
+              "samples": {
+                "all": 234,
+                "motion": 96
+              },
+              "observed": {
+                "otherObserved": 496,
+                "otherLinked": 496,
+                "otherAt_BARRIER_WAIT": 488,
+                "otherSuspendedWitness": 496,
+                "otherAt_PROJECT_RUNNING": 8,
+                "motionObserved": 320,
+                "motionLinked": 320,
+                "motionAt_BARRIER_WAIT": 320,
+                "motionSuspendedWitness": 320
+              },
+              "distinctMotionDependencies": 36,
+              "examples": [
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.098,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 210.221
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.098,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 210.221
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.042,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 253.883
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    0
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.6,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 210.723
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.6,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 210.723
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    10,
+                    1
+                  ],
+                  "dep": [
+                    11,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 4384.544,
+                  "lastMissingSnapshot": "count=1/active=0/inflight=1/retry=0/coords=15,5",
+                  "lastMissingAgeMs": 254.386
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    -1
+                  ],
+                  "dep": [
+                    12,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2613.841,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=14,-4;15,-3;16,-2;16,0",
+                  "lastMissingAgeMs": 36.473
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    -1
+                  ],
+                  "dep": [
+                    12,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.095,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=15,-3;16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.94
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    -1
+                  ],
+                  "dep": [
+                    12,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.08,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.911
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    0
+                  ],
+                  "dep": [
+                    12,
+                    -1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.095,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=15,-3;16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.94
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    0
+                  ],
+                  "dep": [
+                    12,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.08,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.911
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    0
+                  ],
+                  "dep": [
+                    12,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.077,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.903
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    1
+                  ],
+                  "dep": [
+                    12,
+                    0
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.08,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.911
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    1
+                  ],
+                  "dep": [
+                    12,
+                    1
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 3905.077,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 850.903
+                },
+                {
+                  "player": "R16FixtureA",
+                  "wait": [
+                    11,
+                    1
+                  ],
+                  "dep": [
+                    12,
+                    2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2613.838,
+                  "lastMissingSnapshot": "count=3/active=0/inflight=3/retry=0/coords=16,-2;16,0;16,3",
+                  "lastMissingAgeMs": 24.532
+                },
+                {
+                  "player": "R16FixtureB",
+                  "wait": [
+                    11,
+                    -1
+                  ],
+                  "dep": [
+                    12,
+                    -2
+                  ],
+                  "stage": "BARRIER_WAIT",
+                  "suspendedMarker": true,
+                  "ageMs": 2614.061,
+                  "lastMissingSnapshot": "count=4/active=0/inflight=4/retry=0/coords=14,-4;15,-3;16,-2;16,0",
+                  "lastMissingAgeMs": 36.693
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 1451,
+              "kinds": {
+                "TASK_SUBMIT": 105,
+                "WORKER_ENTRY": 105,
+                "REGISTER": 105,
+                "BARRIER_READY": 88,
+                "PROJECT_REGISTER": 88,
+                "PROJECT_SUBMIT": 88,
+                "ASYNC_SUSPEND": 105,
+                "PROJECT_START": 88,
+                "PROJECT_END": 88,
+                "NATIVE_READY": 88,
+                "MISSING": 486,
+                "STATE5_EXIT": 17
+              },
+              "malformed": 0,
+              "dropped": 0,
+              "chains": {
+                "complete": 88,
+                "complete_ASYNC_SUSPEND": 88,
+                "otherExit": 17
+              },
+              "orphanEvents": {},
+              "timingMs": {
+                "submitToWorker": {
+                  "n": 88,
+                  "p50": 331.3,
+                  "p95": 1009.145,
+                  "max": 1069.643
+                },
+                "workerToRegister": {
+                  "n": 88,
+                  "p50": 1.556,
+                  "p95": 118.476,
+                  "max": 196.644
+                },
+                "barrierWait": {
+                  "n": 88,
+                  "p50": 760.025,
+                  "p95": 14211.814,
+                  "max": 24309.592
+                },
+                "closureToProject": {
+                  "n": 88,
+                  "p50": 0.06,
+                  "p95": 0.11,
+                  "max": 4.016
+                },
+                "projectRegistration": {
+                  "n": 88,
+                  "p50": 0.015,
+                  "p95": 0.025,
+                  "max": 2.055
+                },
+                "projectQueue": {
+                  "n": 88,
+                  "p50": 0.169,
+                  "p95": 423.893,
+                  "max": 646.942
+                },
+                "projectWork": {
+                  "n": 88,
+                  "p50": 116.197,
+                  "p95": 359.429,
+                  "max": 810.379
+                },
+                "projectEndToNative": {
+                  "n": 88,
+                  "p50": 0.269,
+                  "p95": 1.517,
+                  "max": 6.289
+                },
+                "wholeState5": {
+                  "n": 88,
+                  "p50": 1135.444,
+                  "p95": 14584.575,
+                  "max": 24340.239
+                }
+              },
+              "samples": {
+                "all": 84
+              },
+              "observed": {
+                "otherObserved": 28,
+                "otherLinked": 28,
+                "otherAt_WAIT_WORKER": 20,
+                "otherAt_PROJECT_RUNNING": 8,
+                "otherSuspendedWitness": 8
+              },
+              "distinctMotionDependencies": 0,
+              "examples": [],
+              "motionStatus": "no-state5-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2599395328,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2432 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_287",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_736"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3328 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3456 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3584 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3712 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3840 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11583180 hits=1835008 admitted=2700 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7805442 hits=3145728 admitted=3664 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13191349 hits=2097152 admitted=3285 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8789115 hits=3407872 admitted=4136 rejected=0 shadows=32820 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=15152386 hits=2359296 admitted=3692 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=9753399 hits=3670016 admitted=4641 rejected=0 shadows=32824 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11683644 hits=3932160 admitted=5103 rejected=0 shadows=32828 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=19291888 hits=2621440 admitted=4428 rejected=0 shadows=32808 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1544 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1862 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=61440 borrowed=278534 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    }
+  ]
+}
