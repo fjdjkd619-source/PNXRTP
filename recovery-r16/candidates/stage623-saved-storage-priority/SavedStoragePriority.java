@@ -20,6 +20,18 @@ final class SavedStoragePriority {
     // Weak level keys, primitive evidence only. No chunk, provider or DB retained.
     private static final Map<Level,Sample> samples=new WeakHashMap<>();
     private static final AtomicLong ROWS=new AtomicLong();
+    private static final AtomicLong SAMPLES=new AtomicLong();
+    // Log the first sixteen actual reserved samples and logarithmic check-ins.
+    // These are reason counts from the existing scan, not new reads or candidates.
+    private static void admission(int roots,int ordered,int scanned,int missing,int discarded,int resolved,
+            int state,int unretained,int provider,int attempted,boolean budget){
+        if(!TRACE)return;
+        long n=SAMPLES.incrementAndGet();
+        if(n<=16||(n&(n-1))==0)emit("P121_SAVED_STORAGE_ADMISSION n="+n+" roots="+roots+
+            " ordered="+ordered+" scanned="+scanned+" missing="+missing+" discarded="+discarded+
+            " resolved="+resolved+" state="+state+" unretained="+unretained+
+            " provider="+provider+" attempted="+attempted+" budget="+budget);
+    }
     private static final int ROW_CAP=4096;
     static void emit(String line){
         byte[] record=(line+"\n").getBytes(StandardCharsets.UTF_8);
@@ -63,15 +75,24 @@ final class SavedStoragePriority {
             return Map.copyOf(live);
         }
         var result=new HashMap<Long,Hint>();
-        int attempted=0,errors=0;
+        int attempted=0,errors=0,scanned=0,missing=0,discarded=0,resolved=0,wrongState=0,unretained=0,wrongProvider=0;
+        boolean budget=false;
         var times=new ArrayList<Long>(CAP);
-        for(long k:ordered(snap,centers)){
-            if(attempted>=CAP||System.nanoTime()-now>=BUDGET_NS||level.isClosing())break;
+        var selected=ordered(snap,centers);
+        for(long k:selected){
+            if(attempted>=CAP||System.nanoTime()-now>=BUDGET_NS||level.isClosing()){
+                budget=System.nanoTime()-now>=BUDGET_NS;
+                break;
+            }
+            scanned++;
             int x=(int)(k>>32),z=(int)k;
             var raw=level.getPhysicalChunkIfLoaded(x,z);
-            if(!(raw instanceof Chunk c)||c.isDiscarded()||c.isStorageResolved()
-                    ||c.getGenerationState().getNativeId()!=0||!level.isChunkViewRetained(k)
-                    ||!(c.getProvider() instanceof LevelDBProvider provider))continue;
+            if(!(raw instanceof Chunk c)){missing++;continue;}
+            if(c.isDiscarded()){discarded++;continue;}
+            if(c.isStorageResolved()){resolved++;continue;}
+            if(c.getGenerationState().getNativeId()!=0){wrongState++;continue;}
+            if(!level.isChunkViewRetained(k)){unretained++;continue;}
+            if(!(c.getProvider() instanceof LevelDBProvider provider)){wrongProvider++;continue;}
             // Precisely the first read in LevelDBChunkSerializer.deserialize.
             // A present key is NOT proof that the rest of the chunk is valid.
             // No provider lock, acquisition, deserialize, or database write here.
@@ -87,6 +108,8 @@ final class SavedStoragePriority {
                 result.put(k,new Hint(tier(snap,k),System.identityHashCode(c),end,elapsed));
             }
         }
+        admission(snap.roots().size(),selected.size(),scanned,missing,discarded,resolved,
+                wrongState,unretained,wrongProvider,attempted,budget);
         var published=Map.copyOf(result);
         synchronized(samples){
             var current=samples.get(level);

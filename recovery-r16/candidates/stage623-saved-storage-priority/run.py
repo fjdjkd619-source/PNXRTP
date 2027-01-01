@@ -447,6 +447,13 @@ def savedStorageEvidence(log,rows=(),oldPacket=()):
  fields=('n','enabled','x','z','id','tier','score','lane','slot','ns','ageNs','probeNs')
  submits=[dict(zip(fields,[int(q[0]),q[1],*map(int,q[2:7]),q[7],*map(int,q[8:])])) for q in re.findall(submitPattern,log)]
  errors=[]
+ admissionPattern=r'P121_SAVED_STORAGE_ADMISSION n=(\d+) roots=(\d+) ordered=(\d+) scanned=(\d+) missing=(\d+) discarded=(\d+) resolved=(\d+) state=(\d+) unretained=(\d+) provider=(\d+) attempted=(\d+) budget=(true|false)'
+ scorePattern=r'P121_SAVED_STORAGE_SCORE0 n=(\d+) roots=(\d+) root=(true|false) closure=(true|false) login=(true|false) hint=(true|false)'
+ admissions=[dict(zip(('n','roots','ordered','scanned','missing','discarded','resolved','state','unretained','provider','attempted','budget'),[*map(int,q[:-1]),q[-1]=='true'])) for q in re.findall(admissionPattern,log)]
+ scores0=[dict(zip(('n','roots','root','closure','login','hint'),[*map(int,q[:2]),*(v=='true' for v in q[2:])])) for q in re.findall(scorePattern,log)]
+ if log.count('P121_SAVED_STORAGE_ADMISSION n=')!=len(admissions) or log.count('P121_SAVED_STORAGE_SCORE0 n=')!=len(scores0):errors.append('malformed storage eligibility record')
+ for q in admissions:
+  if q['ordered']>q['roots'] or q['scanned']>q['ordered'] or q['scanned']!=sum(q[k] for k in ('missing','discarded','resolved','state','unretained','provider','attempted')) or q['attempted']>16:errors.append('invalid storage eligibility partition')
  enabled=os.environ['PNX_SAVED_STORAGE_PRIORITY']
  if log.count('P121_SAVED_STORAGE_PROBE n=')!=len(probes) or log.count('P121_SAVED_STORAGE_SUBMIT n=')!=len(submits):errors.append('malformed storage priority record')
  if 'P121_SAVED_STORAGE_PROBE_CAPPED' in log or 'P121_SAVED_STORAGE_SUBMIT_CAPPED' in log or 'P121_SAVED_STORAGE_PLAN_CAPPED' in log:errors.append('bounded proof capped')
@@ -460,7 +467,7 @@ def savedStorageEvidence(log,rows=(),oldPacket=()):
  real=[r for r in rows if r['event']=='storage' and r['value']==1 and r['coord'] in oldPacket]
  entries=[r for r in rows if r['event']=='entry' and r['stage']==0 and r['coord'] in oldPacket]
  linked=[q for q in submits if any(r['coord']==q['coord'] and r['id']==q['id'] and r['created']>=q['ns'] and any(e['coord']==q['coord'] and e['id']==q['id'] and q['ns']<=e['ns']<=r['created'] for e in entries) for r in real)]
- return {'errors':errors,'probeRows':len(probes),'attempts':sum(p[2] for p in probes),'positive':sum(p[3] for p in probes),'probeErrors':sum(p[4] for p in probes),'probeP50Us':round(times[len(times)//2]/1000,3) if times else None,'probeP95Us':round(times[min(len(times)-1,int(len(times)*.95))]/1000,3) if times else None,'probeMaxUs':round(times[-1]/1000,3) if times else None,'submits':len(submits),'preferred':sum(q['lane']=='preferred' for q in submits),'matchedActualDeliveredNativeReads':len(linked),'matchedPreferred':sum(q['lane']=='preferred' for q in linked),'matchedNear':sum(q['tier']==3 for q in linked),'examples':linked[:8]}
+ return {'errors':errors,'effectiveRows':re.findall(r'P121_SAVED_STORAGE_EFFECTIVE enabled=(true|false)',log),'admissionSamples':admissions,'state0Samples':scores0,'probeRows':len(probes),'attempts':sum(p[2] for p in probes),'positive':sum(p[3] for p in probes),'probeErrors':sum(p[4] for p in probes),'probeP50Us':round(times[len(times)//2]/1000,3) if times else None,'probeP95Us':round(times[min(len(times)-1,int(len(times)*.95))]/1000,3) if times else None,'probeMaxUs':round(times[-1]/1000,3) if times else None,'submits':len(submits),'preferred':sum(q['lane']=='preferred' for q in submits),'matchedActualDeliveredNativeReads':len(linked),'matchedPreferred':sum(q['lane']=='preferred' for q in linked),'matchedNear':sum(q['tier']==3 for q in linked),'examples':linked[:8]}
 
 def savedNativeTrace(log,prior,players):
  fields=('event','x','z','id','stage','created','ns','elapsed','value','flags')

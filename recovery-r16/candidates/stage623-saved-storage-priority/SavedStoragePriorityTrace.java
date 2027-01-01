@@ -10,6 +10,7 @@ import org.powernukkitx.level.format.Chunk;
 public final class SavedStoragePriorityTrace {
     private static final AtomicBoolean EFFECTIVE=new AtomicBoolean();
     private static final AtomicLong COUNT=new AtomicLong();
+    private static final AtomicLong STATE0=new AtomicLong();
     private static final int CAP=2048,PLAN_CAP=64;
     private static final ThreadLocal<Map<Long,SavedStoragePriority.Hint>> HINTS=ThreadLocal.withInitial(HashMap::new);
     private static final ThreadLocal<Map<Long,Integer>> SCORES=ThreadLocal.withInitial(HashMap::new);
@@ -27,6 +28,14 @@ public final class SavedStoragePriorityTrace {
         if(SavedStoragePriority.TRACE&&state==0){
             long k=ScopedViewReadinessPriority.key(x,z);
             var h=snap.saved().get(k);
+            long count=STATE0.incrementAndGet();
+            // The score call itself witnesses a real actual pending state0 candidate.
+            // No provider lookup or hint admission is added in this diagnostic path.
+            if(count<=16||(count&(count-1))==0)SavedStoragePriority.emit(
+                "P121_SAVED_STORAGE_SCORE0 n="+count+" roots="+snap.roots().size()+
+                " root="+snap.roots().contains(k)+" closure="+snap.closure().contains(k)+
+                " login="+snap.login().contains(k)+" hint="+(h!=null));
+
             if(h!=null&&SavedStoragePriority.fresh(h,System.nanoTime())){
                 HINTS.get().put(k,h);SCORES.get().put(k,value);
             }
