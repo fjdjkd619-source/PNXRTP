@@ -1,0 +1,148 @@
+name: PNXRTP Stage687 exact Stage680 strict raw owner readback
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage687-real-strict-raw-readback.yml','recovery-r16/candidates/stage687-real-strict-raw-readback/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-adapter-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage687-frozen
+      - name: Pin exact Stage680 native production-shaped input
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage687-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          with zipfile.ZipFile('stage687-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for n in ('powernukkitx.jar','plugins/PNX-Terra-1.0.0.jar'):
+                  dest=Path('stage687-input')/n;dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          PY
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage687-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage687-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+      - name: Compile exact preimage and candidate, prove untouched native class scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage687-real-strict-raw-readback
+          C=stage687-input/powernukkitx.jar
+          A=stage687-input/plugins/PNX-Terra-1.0.0.jar
+          H=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$H")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          python3 "$P/transform.py"
+          mkdir -p stage687-classes/{baseline,candidate,tools,tests} stage687-output
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage687-classes/baseline stage687-src/baseline/PnxDurableProjectionReadback.java
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage687-classes/candidate stage687-src/candidate/PnxDurableProjectionReadback.java "$P/StrictReadbackSection687.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage687-classes/tools "$H" "$P/Proof687.java"
+          java -cp "stage687-classes/tools:$C" Proof687 "$A" stage687-classes/baseline stage687-classes/candidate | tee stage687-output/compiled-proof.log
+          python3 "$P/overlay.py"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage687-classes/tests "$P/RawReadbackContracts687.java"
+      - name: Native raw verification parity and complete cell shadow
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=stage687-input/powernukkitx.jar
+          A=stage687-input/plugins/PNX-Terra-1.0.0.jar
+          B=stage687-output/PNX-Terra-Stage687-RAW-TEST.jar
+          T=stage687-classes/tests
+          X=org.powernukkitx.terra.crosschunk.finalize.RawReadbackContracts687
+          java -Xmx1024m -Xverify:all -cp "$T:$C:$A" "$X" | tee stage687-output/contract-frozen.log
+          java -Xmx1024m -Xverify:all -Dpnxterra.readback.stage687=false -Dpnxterra.readback.stage687.trace=true -cp "$T:$C:$B" "$X" | tee stage687-output/contract-off.log
+          java -Xmx1024m -Xverify:all -Dpnxterra.readback.stage687=true -Dpnxterra.readback.stage687.trace=true -Dpnxterra.readback.stage687.shadow=true -cp "$T:$C:$B" "$X" | tee stage687-output/contract-shadow.log
+          java -Xmx1024m -Xverify:all -Dpnxterra.readback.stage687=true -Dpnxterra.readback.stage687.trace=true -cp "$T:$C:$B" "$X" | tee stage687-output/contract-on.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          root=Path('stage687-output')
+          logs={arm:(root/f'contract-{arm}.log').read_text().splitlines() for arm in ('frozen','off','shadow','on')}
+          records={arm:[l for l in lines if l.startswith('CONTRACT ')] for arm,lines in logs.items()}
+          assert records['frozen']==records['off']==records['on']==records['shadow'],records
+          assert len(records['on'])==35 and records['on'][-1]=='CONTRACT PASS 34',records
+          assert all('P121_STAGE687_RAW' not in l for arm in ('frozen','off') for l in logs[arm])
+          shape=r'P121_STAGE687_RAW n=(\d+) directSections=(\d+) shadowMatches=(\d+) legacyFallback=(\d+) cells=(\d+) verifyNs=(\d+)'
+          def markers(arm):
+              rows=[]
+              for l in logs[arm]:
+                  if not l.startswith('P121_STAGE687_RAW'):continue
+                  m=re.fullmatch(shape,l);assert m,l
+                  rows.append(tuple(map(int,m.groups())))
+              assert len(rows)==20 and [r[0] for r in rows]==list(range(1,21)),rows
+              # Each of eighteen current cases MUST use direct decode. The exact legacy returns
+              # to native strict path, and the missing-section AIR adds no section.
+              assert [r[1] for r in rows]==list(range(1,19))+[18,18],rows
+              assert [r[3] for r in rows]==[0]*18+[1,1],rows
+              return rows
+          a,b=markers('shadow'),markers('on')
+          assert [r[2] for r in a]==[r[1] for r in a],a
+          assert all(not r[2] for r in b),b
+          proof={'scope':'native raw contract on exact Stage680 classes; no LevelDB/ACK/movement claim',
+                 'frozenOffOnShadowEqual':True,'exactCases':records['on'],'allCellsNativeIdentityShadow':18*8192,
+                 'allCorruptionChecksRetained':True,'runtimeAcceptance':False}
+          (root/'stage687-contract-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+          print('P121_STAGE687_CONTRACT_EXACT',json.dumps(proof,sort_keys=True))
+          PY
+      - name: Paired native readback CPU and allocated-byte microbenchmark; no host acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=stage687-input/powernukkitx.jar
+          A=stage687-input/plugins/PNX-Terra-1.0.0.jar
+          B=stage687-output/PNX-Terra-Stage687-RAW-TEST.jar
+          T=stage687-classes/tests
+          X=org.powernukkitx.terra.crosschunk.finalize.RawReadbackContracts687
+          # Each process does native verification of the same 844 cells / 10 raw sections.
+          # Reverse order for round two to reduce runner drift. Trace/shadow off.
+          for round in 1 2;do
+              if [ "$round" = 1 ];then order='frozen off on';else order='on off frozen';fi
+              for arm in $order;do
+                  J="$A";F=false
+                  if [ "$arm" != frozen ];then J="$B";fi
+                  if [ "$arm" = on ];then F=true;fi
+                  java -Xms512m -Xmx1024m -XX:ActiveProcessorCount=3 -Dpnxterra.readback.stage687="$F" -cp "$T:$C:$J" "$X" bench | tee "stage687-output/bench-$arm-$round.log"
+              done
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          root=Path('stage687-output')
+          shape=r'P121_STAGE687_BENCH proof=([a-f0-9]{64}) cells=(\d+) sections=(\d+) cpuNsMedian=(\d+) allocatedBytesMedian=(\d+) wallNsMedian=(\d+)'
+          rows=[]
+          for r in (1,2):
+              for arm in ('frozen','off','on'):
+                  log=(root/f'bench-{arm}-{r}.log').read_text()
+                  m=re.findall(shape,log);assert len(m)==1,m
+                  digest,cells,sections,cpu,allocation,wall=m[0]
+                  assert (cells,sections)==('844','10') and all(int(v)>0 for v in (cpu,allocation,wall))
+                  rows.append({'round':r,'arm':arm,'digest':digest,'cpuNsMedian':int(cpu),'allocatedBytesMedian':int(allocation),'wallNsMedian':int(wall)})
+          assert len({r['digest'] for r in rows})==1
+          result={'scope':'Hosted exact Stage680 raw verifier CPU/micro-allocation, no LevelDB/ACK/owner queue/mobile measurements',
+                  'rows':rows,'runtimeAcceptance':False}
+          (root/'stage687-microbench.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('P121_STAGE687_MICROBENCH_EXACT',json.dumps(result,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage687-exact-adapter-overlay
+          path: stage687-output/
+          if-no-files-found: warn
+          compression-level: 0
