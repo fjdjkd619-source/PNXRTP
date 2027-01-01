@@ -1,0 +1,356 @@
+{
+  "stage": 726,
+  "scope": "Source-first cloud artifact diagnostic only; no Nexuz, no new native run, no patch or production acceptance.",
+  "sourceHead": "4cd9523cb3ab7a6a089a8e2bb3b29ba50fed951f",
+  "sourceFiles": [
+    "recovery-r16/candidates/stage686-real-prefetch/ForegroundTravelGate.java",
+    "recovery-r16/candidates/stage686-real-prefetch/transform.py",
+    "recovery-r16/candidates/stage686-real-prefetch/README.md",
+    "recovery-r16/candidates/stage613-pregen-admission/README.md",
+    "recovery-r16/candidates/stage613-pregen-low-pressure-witness/README.md",
+    "recovery-r16/candidates/stage680-nexuz-leaf-guard/README-START-HERE-RU.md",
+    "recovery-r16/candidates/stage705-combined-close-grounded-pair/README.md",
+    "recovery-r16/candidates/stage705-combined-close-grounded-pair/run.py",
+    "src/main/java/org/powernukkitx/level/Level.java",
+    "src/main/java/org/powernukkitx/level/generator/ChunkGenerationManager.java"
+  ],
+  "guard": {
+    "required": "all online alive spawned and same selected Level; storage resolved, initiated, COMPLETE, available, lighting ready, not pending/hold/discarded and server-sent near3x3; server/level measured TPS both >=19, memory<65%, native pending=suspended=inFlight=0, cap1 entered native future; predicted outside padded retained view, skip any retained/ceiling/demand/generating",
+    "source": "Stage686 transform exact owner before reserve and final recheck; sampled advisory counts—not atomic lock or wire/render proof. Level API explicitly diagnostic/non-atomic.",
+    "oldStage613": "Actual low-pressure older 15/15 and18/18 native entered/completed, only at 2 blocks/s after45sec settle; old near override not equivalent; formal cold seal still red",
+    "stage686": "Native idle plugin build/contract run53189560518 job164711526225 artifact18420604607 success; no players/no moving entries; actual low-pressure moving/wire benefit not proven.",
+    "stage680": "Prior user phone report archived in stage680-real-nexuz-motion-phone-failed.json; no new live access. Foreground pressure, gaps, low TPS; no grounds to add optional work."
+  },
+  "method": "SHA-verified Stage705 dual artifacts18426072855 and18426826933. Parsed actual per-second P121_TICK_SAMPLE, P121_ACTUAL_LEVEL_CADENCE, P121_SURVIVAL_STATE. For each native paired walk/sprint overlap interval, nearest level and each player's row within750ms to exact global tick; only nearest samples, not truly atomic. Count global and level>=19, both nearReady=nearUsed=9 alive. Compute active and queued are ForkJoinPool metrics, explicitly not same as ChunkGenerationManager pending/suspended/inFlight, cannot substitute to claim exact Stage686 admission closure; no uninterrupted idle window inferred.",
+  "sampled": {
+    "matched": 255,
+    "gateSubset": 29,
+    "queuePositiveAmongSubset": 28,
+    "computeIdle": 0,
+    "allActiveWorkers": 2,
+    "rows": [
+      {
+        "seed": 999,
+        "arm": "off",
+        "phase": "survival-walk",
+        "zipSHA256": "7e4ce9b0b67e0eabbfe4ebe331355c56cfa71f73f60fac20e6901a7c8d1738ac",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 25,
+        "level19": 20,
+        "bothNear9": 14,
+        "gateSubset": 7,
+        "computeIdle": 0,
+        "possible": [
+          [
+            1798838759258,
+            20,
+            20,
+            2,
+            18
+          ],
+          [
+            1798838760258,
+            20,
+            20,
+            2,
+            22
+          ],
+          [
+            1798838764276,
+            19.31,
+            20,
+            2,
+            37
+          ],
+          [
+            1798838768257,
+            20,
+            20,
+            2,
+            30
+          ],
+          [
+            1798838769257,
+            20,
+            20,
+            2,
+            34
+          ],
+          [
+            1798838770288,
+            19.41,
+            20,
+            2,
+            2
+          ],
+          [
+            1798838772257,
+            20,
+            20,
+            2,
+            16
+          ]
+        ]
+      },
+      {
+        "seed": 999,
+        "arm": "off",
+        "phase": "survival-sprint",
+        "zipSHA256": "7e4ce9b0b67e0eabbfe4ebe331355c56cfa71f73f60fac20e6901a7c8d1738ac",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 27,
+        "level19": 24,
+        "bothNear9": 0,
+        "gateSubset": 0,
+        "computeIdle": 0,
+        "possible": []
+      },
+      {
+        "seed": 999,
+        "arm": "on",
+        "phase": "survival-walk",
+        "zipSHA256": "7e4ce9b0b67e0eabbfe4ebe331355c56cfa71f73f60fac20e6901a7c8d1738ac",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 21,
+        "level19": 14,
+        "bothNear9": 23,
+        "gateSubset": 7,
+        "computeIdle": 0,
+        "possible": [
+          [
+            1798838513950,
+            20,
+            20,
+            2,
+            46
+          ],
+          [
+            1798838514950,
+            20,
+            19.98,
+            2,
+            8
+          ],
+          [
+            1798838515950,
+            20,
+            19.962,
+            2,
+            13
+          ],
+          [
+            1798838521950,
+            20,
+            20,
+            2,
+            10
+          ],
+          [
+            1798838522950,
+            20,
+            20,
+            2,
+            17
+          ],
+          [
+            1798838523950,
+            20,
+            19.98,
+            2,
+            22
+          ],
+          [
+            1798838543950,
+            20,
+            20,
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "seed": 999,
+        "arm": "on",
+        "phase": "survival-sprint",
+        "zipSHA256": "7e4ce9b0b67e0eabbfe4ebe331355c56cfa71f73f60fac20e6901a7c8d1738ac",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 27,
+        "level19": 25,
+        "bothNear9": 2,
+        "gateSubset": 1,
+        "computeIdle": 0,
+        "possible": [
+          [
+            1798838544950,
+            20,
+            20,
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "seed": 20261228,
+        "arm": "off",
+        "phase": "survival-walk",
+        "zipSHA256": "680be0d504384ed249855d937c2355848b208066517e553e5398096ffa91667b",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 23,
+        "level19": 16,
+        "bothNear9": 15,
+        "gateSubset": 4,
+        "computeIdle": 0,
+        "possible": [
+          [
+            1798838557964,
+            20,
+            20,
+            2,
+            57
+          ],
+          [
+            1798838558964,
+            19.3,
+            20,
+            2,
+            66
+          ],
+          [
+            1798838568964,
+            20,
+            20,
+            2,
+            11
+          ],
+          [
+            1798838570964,
+            19.93,
+            20,
+            2,
+            15
+          ]
+        ]
+      },
+      {
+        "seed": 20261228,
+        "arm": "off",
+        "phase": "survival-sprint",
+        "zipSHA256": "680be0d504384ed249855d937c2355848b208066517e553e5398096ffa91667b",
+        "matched": 31,
+        "ticks": 31,
+        "global19": 24,
+        "level19": 13,
+        "bothNear9": 0,
+        "gateSubset": 0,
+        "computeIdle": 0,
+        "possible": []
+      },
+      {
+        "seed": 20261228,
+        "arm": "on",
+        "phase": "survival-walk",
+        "zipSHA256": "680be0d504384ed249855d937c2355848b208066517e553e5398096ffa91667b",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 30,
+        "level19": 26,
+        "bothNear9": 13,
+        "gateSubset": 10,
+        "computeIdle": 0,
+        "possible": [
+          [
+            1798838764338,
+            19.26,
+            20,
+            2,
+            17
+          ],
+          [
+            1798838766407,
+            19.42,
+            20,
+            2,
+            24
+          ],
+          [
+            1798838767338,
+            20,
+            19,
+            2,
+            15
+          ],
+          [
+            1798838768338,
+            20,
+            19.98,
+            2,
+            19
+          ],
+          [
+            1798838769338,
+            20,
+            20.019,
+            2,
+            20
+          ],
+          [
+            1798838770338,
+            19.41,
+            20,
+            2,
+            25
+          ],
+          [
+            1798838771338,
+            20,
+            20,
+            2,
+            13
+          ],
+          [
+            1798838774338,
+            20,
+            20,
+            2,
+            14
+          ],
+          [
+            1798838775338,
+            20,
+            20.019,
+            2,
+            18
+          ],
+          [
+            1798838776338,
+            20,
+            20,
+            2,
+            22
+          ]
+        ]
+      },
+      {
+        "seed": 20261228,
+        "arm": "on",
+        "phase": "survival-sprint",
+        "zipSHA256": "680be0d504384ed249855d937c2355848b208066517e553e5398096ffa91667b",
+        "matched": 32,
+        "ticks": 32,
+        "global19": 26,
+        "level19": 18,
+        "bothNear9": 0,
+        "gateSubset": 0,
+        "computeIdle": 0,
+        "possible": []
+      }
+    ]
+  },
+  "conclusion": "No actual spare native scheduler admission demonstrated under present ordinary motion. 29 partial gate samples of255 but both compute workers active at every sample; 28 of29 also queued tasks. One zero queue had two active workers. Real foreground strict gate remains red. No evidence safe pregen can remedy foreground saturation. No Stage726 OFF/ON native test launched because prerequisite spare observed evidence absent. A future low-pressure strict ordinary native test should include direct per-tick sampled actual native scheduler counts and explicit pregen admission/complete/client receipt for matching coordinates, not relax or use older Stage613 witness as equivalence.",
+  "productionAcceptance": false
+}
