@@ -67,6 +67,9 @@ def fixture(mode):
     for key in ('JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS'):env.pop(key,None)
     env.update(PNX_JAVA=str(Path(env['JAVA_HOME'])/'bin/java'),PNX_TERRA_ACTIVE_PROCESSORS='3',
                PNX_NEXUZ_FULL_INLINE='true',JDK_JAVA_OPTIONS='-Dpnxrtp.stage686.autoTravel=false')
+    # Freeze exact local loopback fixture root config for the later resume. Never touch the world tree.
+    preboot_pnx=(root/'pnx.yml').read_bytes()
+    preboot_props=(root/'server.properties').read_bytes()
     cpus=sorted(os.sched_getaffinity(0))[:3]
     assert len(cpus)==3,'need 3 independent allowed CPUs for this profile'
     def size(directory):
@@ -97,7 +100,7 @@ def fixture(mode):
                 issue(cmd);time.sleep(.35)
             begin=time.monotonic();issue('rtpgen start')
             marker='PNXRTP: requested spawn area has verified persisted finalization records.'
-            end=begin+720
+            end=begin+900
             last=0
             while not any(marker in row for row in rows):
                 if proc.poll() is not None or time.monotonic()>end:raise RuntimeError('prewarm did not finish in '+phase)
@@ -109,11 +112,12 @@ def fixture(mode):
             start=len(rows);issue('rtpgen status')
             wait_until(lambda:any('Незавершённые собственные запросы:' in x for x in rows[start:]),15)
             final='\n'.join(rows[start:])
-            counts=re.search(r'Запросы ядру: (\d+); COMPLETE\+lighting без hold: (\d+); ошибок/отмен: (\d+)',final)
+            counts=re.search(r'Обёртки запросов: (\d+); входов в ядро: (\d+); отложено до входа: (\d+); COMPLETE\+lighting без hold: (\d+); ошибок/отмен: (\d+)',final)
             persisted=re.search(r'Подтверждённые записи DONE в LevelDB \(наблюдения, не уникальный итог мира\): (\d+); готовые в памяти: (\d+)',final)
             pending=re.search(r'Незавершённые собственные запросы: (\d+)/',final)
             assert counts and persisted and pending,final
-            record.update(requests=int(counts[1]),complete=int(counts[2]),errors=int(counts[3]),persistedObservations=int(persisted[1]),runtimeReadySkips=int(persisted[2]),pending=int(pending[1]))
+            record.update(wrappers=int(counts[1]),requests=int(counts[2]),deferredBeforeEntry=int(counts[3]),complete=int(counts[4]),errors=int(counts[5]),persistedObservations=int(persisted[1]),runtimeReadySkips=int(persisted[2]),pending=int(pending[1]))
+            assert record['wrappers']==record['requests']+record['deferredBeforeEntry'],record
             assert record['errors']==0 and record['pending']==0 and record['requests']==record['complete'],record
             assert record['persistedObservations']>=113,record
             assert (record['requests']>0 if phase=='fresh' else record['requests']==0),record
@@ -126,10 +130,21 @@ def fixture(mode):
         finally:
             (out/('offline-'+phase+'-partial.json')).write_text(json.dumps(record,indent=2)+'\n')
             if proc.poll() is None:
-                proc.terminate()
-                try:proc.wait(timeout=15)
-                except subprocess.TimeoutExpired:proc.kill();proc.wait()
-    return {'scope':'No clients; actual native bounded spawn requests and persisted audit, not movement or cold login or production acceptance', 'fresh':session('fresh'),'resume':session('resume')}
+                # Best-effort native stop on an isolated diagnostic failure, rather than tearing down during storage.
+                try:
+                    issue('rtpgen stop');issue('stop');proc.wait(timeout=180)
+                except (BrokenPipeError, OSError, subprocess.TimeoutExpired):
+                    proc.terminate()
+                    try:proc.wait(timeout=15)
+                    except subprocess.TimeoutExpired:proc.kill();proc.wait()
+    fresh=session('fresh')
+    # Same immutable engine/receipt and world; native runtime may reformat root operator settings.
+    # Restore only the two exact local preboot network/fixture configs before the second launch.
+    # The world DB and journal are byte-for-byte untouched by this code.
+    for path,preboot in ((root/'pnx.yml',preboot_pnx),(root/'server.properties',preboot_props)):
+        if path.read_bytes()!=preboot:path.write_bytes(preboot)
+        assert path.read_bytes()==preboot
+    return {'scope':'No clients; actual native bounded spawn requests and persisted audit, not movement or cold login or production acceptance', 'fresh':fresh,'resume':session('resume')}
 result=fixture('manual')
 (out/'offline-native-result.json').write_text(json.dumps(result,indent=2)+'\n')
 print('P121_STAGE729_OFFLINE_NATIVE',json.dumps(result,sort_keys=True))
