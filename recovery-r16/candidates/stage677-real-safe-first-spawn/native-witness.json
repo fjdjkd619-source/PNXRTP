@@ -1,0 +1,608 @@
+[
+  {
+    "job": "164648250926",
+    "seed": 999,
+    "dual": false,
+    "player": {
+      "login": [
+        {
+          "kind": "LOGIN_RETURN_5",
+          "seq": 146,
+          "tid": 3,
+          "atMs": 1798823069791,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": false,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": false,
+          "sent": 0,
+          "threshold": 56,
+          "current": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "GENERATING",
+            "height": -64,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "cache": null,
+          "cached": null,
+          "line": 401
+        }
+      ],
+      "resolve": [
+        {
+          "kind": "RESOLVE_RETURN_2",
+          "seq": 156,
+          "tid": 3,
+          "atMs": 1798823069853,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": false,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": false,
+          "sent": 0,
+          "threshold": 56,
+          "current": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "GENERATING",
+            "height": -64,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "cache": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "cached": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "GENERATING",
+            "height": -64,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "result": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "resultState": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "GENERATING",
+            "height": -64,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "line": 412
+        },
+        {
+          "kind": "RESOLVE_RETURN_1",
+          "seq": 161,
+          "tid": 3,
+          "atMs": 1798823117070,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": true,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": true,
+          "sent": 56,
+          "threshold": 56,
+          "current": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 70,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": null
+          },
+          "cache": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "cached": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 70,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": null
+          },
+          "result": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "resultState": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 70,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": null
+          },
+          "line": 3988
+        }
+      ],
+      "firstNative": [
+        {
+          "kind": "FIRST_RETURN",
+          "seq": 162,
+          "tid": 3,
+          "atMs": 1798823117074,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": true,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": true,
+          "sent": 56,
+          "threshold": 56,
+          "current": [
+            0.5,
+            -65,
+            0.5
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 70,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": null
+          },
+          "cache": null,
+          "cached": null,
+          "line": 3989
+        }
+      ],
+      "firstSampleAfterFirstSpawn": {
+        "name": "R16FixtureA",
+        "x": "0.500",
+        "y": "-65.000",
+        "z": "0.500",
+        "survival": "true",
+        "flying": "false",
+        "grounded": "true",
+        "sprint": "false",
+        "nearReady": "9",
+        "nearUsed": "9",
+        "atMs": 1798823118036,
+        "health": 20,
+        "line": 4054,
+        "pos": [
+          0.5,
+          -65,
+          0.5
+        ]
+      },
+      "minimumHealth": 0,
+      "matchedNewPlayerData": [
+        {
+          "row": {
+            "kind": "SAFE_ZERO_RETURN_3",
+            "seq": 72,
+            "tid": 3,
+            "atMs": 1798823069722,
+            "caller": "Server.newPlayerData",
+            "input": null,
+            "livePlayer": "false",
+            "inputState": null,
+            "result": [
+              0.5,
+              -65,
+              0.5
+            ],
+            "resultState": {
+              "minY": -64,
+              "maxY": 319,
+              "state": "GENERATING",
+              "height": -64,
+              "storage": true,
+              "init": true,
+              "complete": false,
+              "pending": false,
+              "lighting": false,
+              "available": false,
+              "discarded": false,
+              "ready": false,
+              "standable": null
+            },
+            "line": 326
+          },
+          "belowDimension": true,
+          "premature": true
+        }
+      ]
+    }
+  },
+  {
+    "job": "164648250686",
+    "seed": 20261228,
+    "dual": true,
+    "player": {
+      "login": [
+        {
+          "kind": "LOGIN_RETURN_5",
+          "seq": 14,
+          "tid": 3,
+          "atMs": 1798822836189,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": false,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": false,
+          "sent": 0,
+          "threshold": 56,
+          "current": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "STRUCTURE_PP",
+            "height": 69,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "cache": null,
+          "cached": null,
+          "line": 310
+        }
+      ],
+      "resolve": [
+        {
+          "kind": "RESOLVE_RETURN_2",
+          "seq": 20,
+          "tid": 3,
+          "atMs": 1798822836229,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": false,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": false,
+          "sent": 0,
+          "threshold": 56,
+          "current": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "STRUCTURE_PP",
+            "height": 69,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "cache": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "cached": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "STRUCTURE_PP",
+            "height": 69,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "result": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "resultState": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "STRUCTURE_PP",
+            "height": 69,
+            "storage": true,
+            "init": true,
+            "complete": false,
+            "pending": false,
+            "lighting": false,
+            "available": false,
+            "discarded": false,
+            "ready": false,
+            "standable": null
+          },
+          "line": 317
+        },
+        {
+          "kind": "RESOLVE_RETURN_1",
+          "seq": 51,
+          "tid": 3,
+          "atMs": 1798822865410,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": true,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": true,
+          "sent": 56,
+          "threshold": 56,
+          "current": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 77,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": false
+          },
+          "cache": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "cached": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 77,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": false
+          },
+          "result": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "resultState": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 77,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": false
+          },
+          "line": 3555
+        }
+      ],
+      "firstNative": [
+        {
+          "kind": "FIRST_RETURN",
+          "seq": 52,
+          "tid": 3,
+          "atMs": 1798822865410,
+          "player": "R16FixtureA",
+          "played": false,
+          "logged": true,
+          "spawned": true,
+          "setting": true,
+          "gamemode": 0,
+          "health": 20,
+          "ready": true,
+          "sent": 56,
+          "threshold": 56,
+          "current": [
+            0.018841,
+            69,
+            4.26394
+          ],
+          "now": {
+            "minY": -64,
+            "maxY": 319,
+            "state": "COMPLETE",
+            "height": 77,
+            "storage": true,
+            "init": true,
+            "complete": true,
+            "pending": false,
+            "lighting": true,
+            "available": true,
+            "discarded": false,
+            "ready": true,
+            "standable": false
+          },
+          "cache": null,
+          "cached": null,
+          "line": 3556
+        }
+      ],
+      "firstSampleAfterFirstSpawn": {
+        "name": "R16FixtureA",
+        "x": "0.019",
+        "y": "69.000",
+        "z": "4.264",
+        "survival": "true",
+        "flying": "false",
+        "grounded": "true",
+        "sprint": "false",
+        "nearReady": "9",
+        "nearUsed": "9",
+        "atMs": 1798822866246,
+        "health": 20,
+        "line": 3673,
+        "pos": [
+          0.019,
+          69,
+          4.264
+        ]
+      },
+      "minimumHealth": 0,
+      "matchedNewPlayerData": [
+        {
+          "row": {
+            "kind": "SAFE_ZERO_RETURN_2",
+            "seq": 6,
+            "tid": 3,
+            "atMs": 1798822836165,
+            "caller": "Server.newPlayerData",
+            "input": null,
+            "livePlayer": "false",
+            "inputState": null,
+            "result": [
+              0.018841,
+              69,
+              4.26394
+            ],
+            "resultState": {
+              "minY": -64,
+              "maxY": 319,
+              "state": "STRUCTURE_PP",
+              "height": 69,
+              "storage": true,
+              "init": true,
+              "complete": false,
+              "pending": false,
+              "lighting": false,
+              "available": false,
+              "discarded": false,
+              "ready": false,
+              "standable": null
+            },
+            "line": 302
+          },
+          "belowDimension": false,
+          "premature": true
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+name: P121 Stage675 exact near-hole rank contract
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage675-real-near-hole-priority/**','.github/workflows/p121-stage675-real-near-hole-priority.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage675-real-near-hole-priority
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/fjdjkd619-source/PNXRTP/e52f4b9e89b86e69b62479a8feeeaef1f7767076/powernukkitx.jar -o frozen.jar
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  frozen.jar' | sha256sum -c
+          mkdir -p build675/{injector,overlay,test}
+          javac --release 25 -proc:none -cp frozen.jar -d build675/injector "$Q/InjectNearHolePriority.java"
+          java -cp build675/injector:frozen.jar InjectNearHolePriority frozen.jar build675/overlay
+          javac --release 25 -proc:none -cp frozen.jar -d build675/overlay "$Q/NearHolePriority.java"
+          javac --release 25 -proc:none -cp build675/overlay:frozen.jar -d build675/test "$Q/NearHolePriorityContracts.java"
+          java -Xverify:all -cp build675/test:build675/overlay:frozen.jar org.powernukkitx.level.generator.NearHolePriorityContracts
+          python3 "$Q/apply-overlay.py" frozen.jar build675/overlay build675/delta-contract.jar
+          java -Xverify:all -cp build675/test:build675/delta-contract.jar org.powernukkitx.level.generator.NearHolePriorityContracts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage675-overlay-exact-contract
+          path: build675/overlay/
+          if-no-files-found: error
