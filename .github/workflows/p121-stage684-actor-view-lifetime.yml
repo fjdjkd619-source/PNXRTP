@@ -41,6 +41,24 @@ jobs:
           (cd stage680-base && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
           echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage680-base/powernukkitx.jar' | sha256sum -c
           echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage680-base/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          python3 - <<'PYCODEC'
+          import zipfile,hashlib
+          pins={
+              "org/cloudburstmc/protocol/bedrock/codec/v2168/serializer/MoveActorDeltaSerializer_v2168.class":"a5742f10dd304b7514e99d578d8388f069cc6ca29a975cef71592f3454cd5652",
+              "org/cloudburstmc/protocol/bedrock/codec/v2192/serializer/MoveActorDeltaSerializer_v2192.class":"b2fdbc1e5eb9b68b2a3a99929ce4286fc29318a24540b37f0ea61e0958847fb7",
+              "org/cloudburstmc/protocol/bedrock/codec/v2192/Bedrock_v2192.class":"44377dd0fb76ce641abed6bcc557f83b0ed80010c4de80c527f1b5fa76d369e6",
+              "org/cloudburstmc/protocol/bedrock/codec/v2207/Bedrock_v2207.class":"338f97078b129d8835c4e5adf28c8fe57735db4a1dce38285540ee47dd26f4fc",
+              "org/cloudburstmc/protocol/bedrock/codec/v2225/Bedrock_v2225.class":"5e1c8d60687636094d152a79928fcf6745244c1150bcccb3ee27a12afe4303bb",
+              "org/cloudburstmc/protocol/bedrock/packet/MoveActorDeltaPacket.class":"b64711d5a21fb804f57e65df5db1a55d9224e1cecca356cdf0a11989d3be29a6",
+              "org/cloudburstmc/protocol/bedrock/data/payload/move/MoveActorDeltaData.class":"47a380e8162f68d7ea564938e474a67382e02eafcfa73e35edc3afd219ad5c40",
+          }
+          with zipfile.ZipFile('stage680-base/powernukkitx.jar') as z:
+              for n,d in pins.items():assert hashlib.sha256(z.read(n)).hexdigest()==d,n
+          print('P121_STAGE684_CODEC_PINS exact')
+          PYCODEC
+          mkdir codec-contract
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage680-base/powernukkitx.jar -d codec-contract "$P/CodecDeltaContract.java"
+          java -cp codec-contract:stage680-base/powernukkitx.jar CodecDeltaContract
           mkdir injector classes overlay-off overlay-on
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage680-base/powernukkitx.jar -d injector "$P/InjectStage684.java"
           java -cp injector:stage680-base/powernukkitx.jar InjectStage684 stage680-base/powernukkitx.jar overlay-off overlay-on

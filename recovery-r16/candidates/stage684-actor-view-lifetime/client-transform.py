@@ -17,7 +17,8 @@ replace('                 @Override public PacketSignal handle(LevelChunkPacket 
                  }
                  @Override public PacketSignal handle(MoveActorDeltaPacket p){
                     var d=p.getMoveData();
-                    if(p.getFlags().contains(MoveActorDeltaPacket.Flag.HAS_X))
+                    // v2168+ decodes optional data fields, not legacy flags.
+                    if(d.getNewPositionX()!=null)
                        System.out.println("LOCAL684_MOVE runtime="+d.getActorRuntimeID()+" x="+d.getNewPositionX());
                     return PacketSignal.HANDLED;
                  }

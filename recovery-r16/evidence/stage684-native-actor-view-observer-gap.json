@@ -1,0 +1,217 @@
+{
+  "artifact": {
+    "id": 18421028570,
+    "sha256": "620ce28c185a668945befd0f00cb33ed659df339243b622685c4100f4a02ae71",
+    "bytes": 173178
+  },
+  "arms": {
+    "off": {
+      "native": [
+        [
+          2602,
+          "P121_STAGE684_ACTOR seq=38 player=P1 actor=A23 kind=ADD wire=actor sourceKnown=true ownerKnown=true ownerUsed=true packetKnown=true packetUsed=true packetEqualsOwner=true entityPositionUsed=true viewer=true moveObservations=7136"
+        ],
+        [
+          2603,
+          "P121_STAGE684_FIXTURE_CREATED runtime=24 unique=-4611686022722355177 ax=-8 az=-8 bx=8 bz=-8"
+        ],
+        [
+          2636,
+          "P121_STAGE684_FIXTURE_PHASE phase=before viewer=true"
+        ],
+        [
+          2637,
+          "P121_STAGE684_FIXTURE_PHASE phase=removed sentA=false sentB=true retained=true noLoader=true alive=true viewer=true"
+        ],
+        [
+          2638,
+          "P121_STAGE684_ACTOR seq=40 player=P1 actor=A23 kind=MOVE wire=delta sourceKnown=true ownerKnown=true ownerUsed=false packetKnown=false packetUsed=false packetEqualsOwner=false entityPositionUsed=false viewer=true moveObservations=7275"
+        ],
+        [
+          2639,
+          "P121_STAGE684_FIXTURE_PHASE phase=withinLost viewer=true"
+        ],
+        [
+          2640,
+          "P121_STAGE684_FIXTURE_PHASE phase=enterSent viewer=true"
+        ],
+        [
+          2641,
+          "P121_STAGE684_ACTOR seq=41 player=P1 actor=A23 kind=REMOVE sourceKnown=true"
+        ],
+        [
+          2642,
+          "P121_STAGE684_FIXTURE_PHASE phase=enterUnsent viewer=false alive=true"
+        ],
+        [
+          2643,
+          "P121_STAGE684_FIXTURE_DONE"
+        ],
+        [
+          2646,
+          "P121_STAGE684_ACTOR seq=42 player=P1 actor=A23 kind=ADD wire=actor sourceKnown=true ownerKnown=true ownerUsed=true packetKnown=true packetUsed=true packetEqualsOwner=true entityPositionUsed=true viewer=true moveObservations=7276"
+        ]
+      ],
+      "clientFixtureActorRows": [
+        [
+          163,
+          "LOCAL684_ADD runtime=24 unique=-4611686022722355177"
+        ],
+        [
+          170,
+          "LOCAL684_REMOVE unique=-4611686022722355177"
+        ],
+        [
+          171,
+          "LOCAL684_ADD runtime=24 unique=-4611686022722355177"
+        ]
+      ],
+      "totalClientMovementRows": 0,
+      "wireShapes": 63,
+      "driver": {
+        "scope": "native loopback actor viewing diagnostic, not regular survival motion or rendering",
+        "mode": "off",
+        "status": "complete",
+        "error": null,
+        "serverExit": 0,
+        "clientExit": 0,
+        "cpuAffinity": [
+          0,
+          1,
+          2
+        ]
+      },
+      "memoryEvents": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0",
+        "sock_throttled": "0"
+      },
+      "peakBytes": 2568822784,
+      "clientDone": 1
+    },
+    "on": {
+      "native": [
+        [
+          2536,
+          "P121_STAGE684_ACTOR seq=30 player=P1 actor=A18 kind=ADD wire=actor sourceKnown=true ownerKnown=true ownerUsed=true packetKnown=true packetUsed=true packetEqualsOwner=true entityPositionUsed=true viewer=true moveObservations=7392"
+        ],
+        [
+          2537,
+          "P121_STAGE684_FIXTURE_CREATED runtime=19 unique=-4611686022722355182 ax=-24 az=8 bx=-8 bz=8"
+        ],
+        [
+          2588,
+          "P121_STAGE684_FIXTURE_PHASE phase=before viewer=true"
+        ],
+        [
+          2589,
+          "P121_STAGE684_ACTOR seq=31 player=P1 actor=A18 kind=REMOVE sourceKnown=true"
+        ],
+        [
+          2591,
+          "P121_STAGE684_RETAINED_VIEW_DETACH wasSent=true unloadAllowed=false viewers=2"
+        ],
+        [
+          2592,
+          "P121_STAGE684_FIXTURE_PHASE phase=removed sentA=false sentB=true retained=true noLoader=true alive=true viewer=false"
+        ],
+        [
+          2593,
+          "P121_STAGE684_FIXTURE_PHASE phase=withinLost viewer=false"
+        ],
+        [
+          2595,
+          "P121_STAGE684_ACTOR seq=33 player=P1 actor=A18 kind=ADD wire=actor sourceKnown=true ownerKnown=true ownerUsed=true packetKnown=true packetUsed=true packetEqualsOwner=true entityPositionUsed=true viewer=true moveObservations=7503"
+        ],
+        [
+          2596,
+          "P121_STAGE684_FIXTURE_PHASE phase=enterSent viewer=true"
+        ],
+        [
+          2597,
+          "P121_STAGE684_ACTOR seq=34 player=P1 actor=A18 kind=REMOVE sourceKnown=true"
+        ],
+        [
+          2598,
+          "P121_STAGE684_FIXTURE_PHASE phase=enterUnsent viewer=false alive=true"
+        ],
+        [
+          2599,
+          "P121_STAGE684_FIXTURE_DONE"
+        ],
+        [
+          2602,
+          "P121_STAGE684_ACTOR seq=35 player=P1 actor=A18 kind=ADD wire=actor sourceKnown=true ownerKnown=true ownerUsed=true packetKnown=true packetUsed=true packetEqualsOwner=true entityPositionUsed=true viewer=true moveObservations=7504"
+        ]
+      ],
+      "clientFixtureActorRows": [
+        [
+          156,
+          "LOCAL684_ADD runtime=19 unique=-4611686022722355182"
+        ],
+        [
+          169,
+          "LOCAL684_REMOVE unique=-4611686022722355182"
+        ],
+        [
+          171,
+          "LOCAL684_ADD runtime=19 unique=-4611686022722355182"
+        ],
+        [
+          172,
+          "LOCAL684_REMOVE unique=-4611686022722355182"
+        ],
+        [
+          173,
+          "LOCAL684_ADD runtime=19 unique=-4611686022722355182"
+        ]
+      ],
+      "totalClientMovementRows": 0,
+      "wireShapes": 64,
+      "driver": {
+        "scope": "native loopback actor viewing diagnostic, not regular survival motion or rendering",
+        "mode": "on",
+        "status": "complete",
+        "error": null,
+        "serverExit": 0,
+        "clientExit": 0,
+        "cpuAffinity": [
+          0,
+          1,
+          2
+        ]
+      },
+      "memoryEvents": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0",
+        "sock_throttled": "0"
+      },
+      "peakBytes": 2259263488,
+      "clientDone": 1
+    }
+  },
+  "workflow": {
+    "run": 53189797538,
+    "job": 164712288771,
+    "conclusion": "failure",
+    "failure": "strict client movement packet sequence incomplete (observer used legacy flags); both native driver arms completed"
+  },
+  "codecPins": {
+    "org/cloudburstmc/protocol/bedrock/codec/v2168/serializer/MoveActorDeltaSerializer_v2168.class": "a5742f10dd304b7514e99d578d8388f069cc6ca29a975cef71592f3454cd5652",
+    "org/cloudburstmc/protocol/bedrock/codec/v2192/serializer/MoveActorDeltaSerializer_v2192.class": "b2fdbc1e5eb9b68b2a3a99929ce4286fc29318a24540b37f0ea61e0958847fb7",
+    "org/cloudburstmc/protocol/bedrock/codec/v2192/Bedrock_v2192.class": "44377dd0fb76ce641abed6bcc557f83b0ed80010c4de80c527f1b5fa76d369e6",
+    "org/cloudburstmc/protocol/bedrock/codec/v2225/Bedrock_v2225.class": "5e1c8d60687636094d152a79928fcf6745244c1150bcccb3ee27a12afe4303bb",
+    "org/cloudburstmc/protocol/bedrock/packet/MoveActorDeltaPacket.class": "b64711d5a21fb804f57e65df5db1a55d9224e1cecca356cdf0a11989d3be29a6",
+    "org/cloudburstmc/protocol/bedrock/data/payload/move/MoveActorDeltaData.class": "47a380e8162f68d7ea564938e474a67382e02eafcfa73e35edc3afd219ad5c40",
+    "org/cloudburstmc/protocol/bedrock/codec/v2207/Bedrock_v2207.class": "338f97078b129d8835c4e5adf28c8fe57735db4a1dce38285540ee47dd26f4fc"
+  },
+  "conclusion": "Native retained-view bug reproduced OFF with an actual accepted stale movement send, and ON removes the client viewer without deleting the world actor; actual client Add/Remove ordering is compatible with cleanup. Original strict movement gate remains red because observer emitted zero movement rows across both clients. Exact v2168/v2192 codec bytecode consumes nullable move data, not legacy flags; fix observer to modern coordinate presence and rerun. No claim mobile renderer, actual Nexuz motion or release."
+}
