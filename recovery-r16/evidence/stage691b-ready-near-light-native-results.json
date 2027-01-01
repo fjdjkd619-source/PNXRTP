@@ -1,0 +1,326 @@
+{
+  "stage": "691b",
+  "scope": "hosted native local only, exact Stage680 base; no Nexuz or phone; no cold phase",
+  "workflowRun": 53192621550,
+  "conclusion": "REJECT_STANDALONE_SPEED_CANDIDATE",
+  "runtimeAcceptance": false,
+  "artifacts": [
+    {
+      "seed": 999,
+      "id": 18423506698,
+      "job": 164721252422,
+      "result": {
+        "scope": "native hosted loopback synthetic clients only; no Nexuz, no phone rendering, cold recovery not run by this fixture",
+        "issues": [],
+        "actualOffReadyNearLowHighGapObserved": false,
+        "actualReservedLaunchAndWorkerEntry": true,
+        "guardSamples": {
+          "off": {
+            "sampledRows": 59,
+            "eligible": 0,
+            "eligibleReservedGap": 0,
+            "oldestAgeMs": 0,
+            "eligibleCapFull": 0,
+            "eligibleAgeSlot": 0
+          },
+          "on": {
+            "sampledRows": 51,
+            "eligible": 1,
+            "eligibleReservedGap": 1,
+            "oldestAgeMs": 6859,
+            "eligibleCapFull": 0,
+            "eligibleAgeSlot": 0
+          }
+        },
+        "nativeReserveWitness": {
+          "off": {
+            "submits": 0,
+            "accepted": 0,
+            "exactState9Entries": 0,
+            "queueMs": null,
+            "samples": []
+          },
+          "on": {
+            "submits": 1,
+            "accepted": 1,
+            "exactState9Entries": 1,
+            "queueMs": {
+              "median": 3.80897,
+              "max": 3.80897
+            },
+            "samples": [
+              {
+                "submit": {
+                  "id": "1",
+                  "state": "8",
+                  "normalView": "true",
+                  "exact3x3": "true",
+                  "ageMs": "6860",
+                  "near": "1",
+                  "active": "4",
+                  "low": "4",
+                  "high": "12",
+                  "opportunity": "1214",
+                  "deferrals": "4"
+                },
+                "launch": {
+                  "id": "1",
+                  "accepted": "true",
+                  "activeAfter": "5"
+                },
+                "entry": {
+                  "id": "1",
+                  "same": "true",
+                  "state": "9",
+                  "queueNs": "3808970"
+                }
+              }
+            ]
+          }
+        },
+        "rawAckCommon": 45,
+        "rawNonemptyCommon": 45,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "motion": {
+          "off": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "seconds": 32,
+                  "received": 7,
+                  "receivedPerSecond": 0.21875,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 27,
+                  "rollingZero": 13,
+                  "maxReceiveGapSeconds": 18.314985667,
+                  "radialBlocks": 86.8205428225371,
+                  "samples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 14,
+                  "allSurvivalNonflight": true
+                },
+                {
+                  "mode": "survival-sprint",
+                  "seconds": 32,
+                  "received": 31,
+                  "receivedPerSecond": 0.96875,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 10,
+                  "rollingZero": 1,
+                  "maxReceiveGapSeconds": 6.717950941,
+                  "radialBlocks": 55.29172321423886,
+                  "samples": 32,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 15,
+                  "allSurvivalNonflight": true
+                }
+              ]
+            },
+            "strictNearMotion": false
+          },
+          "on": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "seconds": 32,
+                  "received": 37,
+                  "receivedPerSecond": 1.15625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 12,
+                  "rollingZero": 6,
+                  "maxReceiveGapSeconds": 9.673961064,
+                  "radialBlocks": 77.66429532932105,
+                  "samples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                },
+                {
+                  "mode": "survival-sprint",
+                  "seconds": 32,
+                  "received": 20,
+                  "receivedPerSecond": 0.625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 23,
+                  "rollingZero": 19,
+                  "maxReceiveGapSeconds": 24.454634185,
+                  "radialBlocks": 54.92525105996331,
+                  "samples": 32,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                }
+              ]
+            },
+            "strictNearMotion": false
+          }
+        },
+        "functionalRawAckPass": true,
+        "reserveWitnessPass": false,
+        "productionAcceptance": false
+      }
+    },
+    {
+      "seed": 20261228,
+      "id": 18423545678,
+      "job": 164721252111,
+      "result": {
+        "scope": "native hosted loopback synthetic clients only; no Nexuz, no phone rendering, cold recovery not run by this fixture",
+        "issues": [],
+        "actualOffReadyNearLowHighGapObserved": false,
+        "actualReservedLaunchAndWorkerEntry": false,
+        "guardSamples": {
+          "off": {
+            "sampledRows": 55,
+            "eligible": 0,
+            "eligibleReservedGap": 0,
+            "oldestAgeMs": 0,
+            "eligibleCapFull": 0,
+            "eligibleAgeSlot": 0
+          },
+          "on": {
+            "sampledRows": 63,
+            "eligible": 0,
+            "eligibleReservedGap": 0,
+            "oldestAgeMs": 0,
+            "eligibleCapFull": 0,
+            "eligibleAgeSlot": 0
+          }
+        },
+        "nativeReserveWitness": {
+          "off": {
+            "submits": 0,
+            "accepted": 0,
+            "exactState9Entries": 0,
+            "queueMs": null,
+            "samples": []
+          },
+          "on": {
+            "submits": 0,
+            "accepted": 0,
+            "exactState9Entries": 0,
+            "queueMs": null,
+            "samples": []
+          }
+        },
+        "rawAckCommon": 96,
+        "rawNonemptyCommon": 96,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "motion": {
+          "off": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "seconds": 32,
+                  "received": 31,
+                  "receivedPerSecond": 0.96875,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 13,
+                  "rollingZero": 1,
+                  "maxReceiveGapSeconds": 7.370892331,
+                  "radialBlocks": 81.02468759581859,
+                  "samples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 8,
+                  "nearUsedMin": 8,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                },
+                {
+                  "mode": "survival-sprint",
+                  "seconds": 32,
+                  "received": 19,
+                  "receivedPerSecond": 0.59375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 21,
+                  "rollingZero": 2,
+                  "maxReceiveGapSeconds": 7.269775142,
+                  "radialBlocks": 32.01562118716424,
+                  "samples": 32,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                }
+              ]
+            },
+            "strictNearMotion": false
+          },
+          "on": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "seconds": 32,
+                  "received": 14,
+                  "receivedPerSecond": 0.4375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 20,
+                  "rollingZero": 8,
+                  "maxReceiveGapSeconds": 11.657055073,
+                  "radialBlocks": 82.50384175297536,
+                  "samples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                },
+                {
+                  "mode": "survival-sprint",
+                  "seconds": 32,
+                  "received": 27,
+                  "receivedPerSecond": 0.84375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 13,
+                  "rollingZero": 4,
+                  "maxReceiveGapSeconds": 8.461793092,
+                  "radialBlocks": 49.76064412766377,
+                  "samples": 32,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true
+                }
+              ]
+            },
+            "strictNearMotion": false
+          }
+        },
+        "functionalRawAckPass": true,
+        "reserveWitnessPass": false,
+        "productionAcceptance": false
+      }
+    }
+  ],
+  "exactCore": {
+    "pre": "af42f0a83ed0e783b3ed4c0eb3e46f1c029ed5ae09b955729b25c54f0ac24e35",
+    "post": "a0eda505d17c069257a6da9e8aaf4b520501b7db34b0eb58d93f212580aecc04",
+    "unchangedZipEntries": 44350,
+    "reverseNativeExact": true,
+    "donorPollContract": true,
+    "nativeLinkGateContract": true
+  },
+  "interpretation": [
+    "Native positive state8→accepted state9 identity correlation on seed999 ON proves trace wiring and actual reservation, one launch only.",
+    "All OFF gate samples zero eligible. OFF sample is rate-limited to one second across managers, ONLY after active>=low, pending>0, not closing, permanentFailure null, readiness priority enabled; off samples not exhaustive. ON can scan on each valid refill, not sampled-only, so possible scan overhead and performance causality unmeasured.",
+    "Seed20261228 zero sampled eligibility and no submissions/launch/worker entries; no mechanism witness.",
+    "45/96 common nonempty raw+ACK exact; strict motion gate failed across both pairs; no cold/restart acceptance. No threshold relaxation or repeated test warranted for this sparse mechanism."
+  ],
+  "scanReview": "Safe candidate-only acceleration may precheck unchanged per-refill static/atomic cap and age-slot conditions before choose (already done); avoid querying expensive diagnostic until physical identity, current view, exact3x3 are confirmed (already done). Reordering a read-only check can reduce wasted neighbor lookups for recently queued or absent requests, but is not equivalent to snapshot/expiry caching under concurrent moving players and dependencies. A time delay or miss cache does not affect correctness of native readiness/publication but can skip valid short-lived candidate opportunities, hence changes candidate scheduling behavior and risks reducing an already sparse rescue. No performance claim or code change justified."
+}
