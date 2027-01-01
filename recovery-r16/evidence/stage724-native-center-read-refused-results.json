@@ -1,0 +1,1434 @@
+{
+  "stage": 724,
+  "scope": "Cloud-only exact source constructor candidate; no native center operation, no runtime parity, no deployment or release.",
+  "source": "098135ce3ed03e234fbbdbb676352bb52bdb1658",
+  "run": 53210750266,
+  "decision": "Original red remains. Source/native inverse/class overlay and link passed; six native fresh starts rejected before ARMED by exact reach certificate addon identity. No performance/native parity result or selection. No safety-cert bypass or fallback.",
+  "certificate": {
+    "source": "recovery-r16/candidates/stage285-adaptive-reach/adaptive64-128.patch",
+    "blob": "c3f503209e9528e73d4e1df29810e9e37cbd797a",
+    "expectedAddonsSHA": "2c776e2ab8c34f9e705e8647a50122aec8bd31da0b991e726b1deda62480a57e",
+    "packSHA": "08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed",
+    "configSHA": "c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0",
+    "actualFailure": "PNXPlatform.dependencyReach(PNXPlatform.java:197) exact certifiedP121 refuses modified addon aggregate. Refusal persisted across all modes including OFF."
+  },
+  "allAddonEntryContentsIdentical": true,
+  "results": [
+    {
+      "seed": 999,
+      "job": 164778805338,
+      "artifact": 18430140862,
+      "zipSHA": "28783eb6e48c74460e4536315aed0a8a08a79d489da2260b65e42a40946a930d",
+      "zipSize": 58992,
+      "crc": null,
+      "addonSHA": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+      "addonEntryHashes": {
+        "META-INF/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "META-INF/MANIFEST.MF": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+        "com/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/NoiseChunkGenerator3DAddon.class": "29ab3840f8a479c1f2c98eafc9e4c1d9275a36d949bf692a975c23fffb44dd97",
+        "com/dfsek/terra/addons/chunkgenerator/config/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/NoiseChunkGeneratorPackConfigTemplate.class": "2e84b49d3d02b4fdac76a3c3a6c62b912c95df5ceddc41377853ebab052eb128",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.class": "43f391286b822924fc4d579865e3f948eb45d60d49e60faf3b12e814e7317b42",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder.class": "e08097e7eb850fe7306dda525d3e0e52966336e502e03c92c87c220232b0974b",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseConfigTemplate.class": "2f0ed4c9595e429fe947ec9ba03e59e42d75154aff6a084471cf9a55eee02985",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder$Holder.class": "646e2bc135f38e33ddffe75cd6f9d349f89b2e97f08d961399add6945f171d26",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/BiomePaletteTemplate$1.class": "d1d4a17432fad1ddcbc951b737185e84faa7c573f1fd3e486633620d574345f9",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/BiomePaletteTemplate.class": "6332ec4d67cdbb15a31e71b73ad6cc87f981a8ccb82d6c633d5a92f2894bc43d",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/slant/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/slant/SlantLayerTemplate.class": "cb1edafd3d6629215c2d9c8867ffffa9354be06ac609e768bb19f476f52e1388",
+        "com/dfsek/terra/addons/chunkgenerator/palette/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/palette/PaletteHolder$PaletteHolderBuilder.class": "878d9c64b24493928cf0bba0124760560782552bfdb36550012df7fab5d4d8c6",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder$Layer.class": "6d9a650ae325fe0ea7f4a936f3cba16fa17b4a4175b1a1cc4a597517bec1a1de",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder.class": "7921d429fba4454165bbcbd911e6bfcd3b28a91cbb15e197bef19a5522d57d11",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SingleSlantHolder.class": "79d48d13b599274d0cac586ae40d2babe8f7da70789a4c3673476fc220276d02",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/MultipleSlantHolder.class": "6893b6516a8bb7cadbd062a0017f4b2d6be08bdf09d624b35a4ce8f16fb1d3bd",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolderImpl.class": "f0c37960ff9038519d162a7651314b8c02bf78872329b351382b1d6d08237426",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder$1.class": "5711cce7be5b7bc67bec2266c2530c8e134e745c9f886e39ea376d7348929efa",
+        "com/dfsek/terra/addons/chunkgenerator/palette/PaletteHolder.class": "47d83fe0aeb79c404cfa3e4b61de5bc646dfa26604522e9a0006b0e2dafd1918",
+        "com/dfsek/terra/addons/chunkgenerator/palette/BiomePaletteInfo.class": "db23da429958a53452eecc25788d8118d7b89ac5bb2d690e018407053bf9e22c",
+        "com/dfsek/terra/addons/chunkgenerator/generation/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator.class": "e7ae37bf262d6a7204c27df7f01aa83a530ed8f6ca9160a5800ec02a75198803",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/LazilyEvaluatedInterpolator.class": "a8aa2d86d6deb1500ff99ba3430f93bdc959019b7b7fe9b3a8f205780926f41a",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.class": "6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator3.class": "aac3fb23565393f0c5fb955d9dc5953fcf5380c24c2482adce1a2b2ee36e639d",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ElevationInterpolator.class": "3e0ac56b957077a244cc0f5861a418f7c03a402a0f6ebf30c062ee426d3884cc",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod$1.class": "b752b44e74a078045424fde0af3ec512ee7208cad7c598a75359ca99604c2d44",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/Sampler3D.class": "5ad4bb9f407c019a00656a2fc7de4014746a469d84b9e3fb630f89266a0e6345",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/SamplerProvider$WorldContext.class": "3f819c4fa0778fd835643e8f3a250c99db865d871f46363ecc2b26541da53638",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/SamplerProvider.class": "f22f8ab4c37b167a898196ac92dff78c3c82c8b05fd5a46388cccfc2d4e54a8a",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod.class": "f103783731bbf1b938f308118ec2aae9e9970e64e956653dcf3d88b8f9845bca",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod$2.class": "516449287291d5695ed97f65c24e2ba9518d2af559391645e7239c49ed005fc7",
+        "com/dfsek/terra/addons/chunkgenerator/generation/NoiseChunkGenerator3D.class": "12d8c540792efe044d5b2ea1c677b14787d28c78ef89b6124b8e8c397c10f2f1",
+        "terra.addon.yml": "6439e1665c82c3ed49e3484d824a4f07d80f7fbd24c94abd6f4d4efa533964b3",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724$1.class": "f1fbd0facd9e655c2684149afacf586da0f645a48f460e3401876bf70e00482c",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724.class": "5e9a6ed6ec7ee4a39fc978d267e0d88a699e6f2a9b0f4306d1400aa93e202fb8"
+      },
+      "addonCRC": null,
+      "overlayProof": {
+        "frozenAddon": "da2e27d591c0bbfd7edd27aee42a15e1ef244f6034c36c600041bc61974faadd",
+        "candidateAddon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+        "unchangedEntries": 47,
+        "changed": {
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.class": "6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa"
+        },
+        "added": {
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724$1.class": "f1fbd0facd9e655c2684149afacf586da0f645a48f460e3401876bf70e00482c",
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724.class": "5e9a6ed6ec7ee4a39fc978d267e0d88a699e6f2a9b0f4306d1400aa93e202fb8"
+        },
+        "productionAcceptance": false
+      },
+      "methodProof": "P121_STAGE724_EXACT_NATIVE_SOURCE original=16145d8c7a21b2dbf838f9cc30e59ee93908f88faaa9e52717d88c71fc673a5a compiled=c60a56feb7f92e985c90c4e4f15a00db7bdf77951338c09bbe558dee845fd517 overlay=6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa only=<init>(JIILcom/dfsek/terra/api/world/biome/generation/BiomeProvider;IILcom/dfsek/terra/api/properties/PropertyKey;I)V\n",
+      "linkProof": "P121_STAGE679_LINK_VERIFIED com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator\nP121_STAGE679_LINK_VERIFIED com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.CenterRead724\n",
+      "pair": {
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage703 core and adapter + identical Stage724 fixture addon OFF/ON/SHADOW; no movement or Nexuz or release claim",
+        "functionalPaired": false,
+        "issues": [
+          "off: driver failure",
+          "off: policy changed or missing",
+          "off: actual cgroup/exit proof failed",
+          "off/fresh: marker ARMED expected once",
+          "off/fresh: marker GEN_BEGIN expected once",
+          "off/fresh: marker GEN_DONE expected once",
+          "off/fresh: marker JOURNAL expected once",
+          "off/fresh: marker DONE expected once",
+          "off/fresh: malformed phase summary 'cpus'",
+          "off/fresh: coordinate set REQUEST",
+          "off/fresh: coordinate set READY",
+          "off/fresh: coordinate set PROOF",
+          "off/fresh: coordinate set MEASURE",
+          "off/fresh: malformed coordinate (4, 11) (4, 11)",
+          "off/fresh: malformed coordinate (4, 12) (4, 12)",
+          "off/fresh: malformed coordinate (4, 13) (4, 13)",
+          "off/fresh: malformed coordinate (5, 11) (5, 11)",
+          "off/fresh: malformed coordinate (5, 12) (5, 12)",
+          "off/fresh: malformed coordinate (5, 13) (5, 13)",
+          "off/fresh: malformed coordinate (6, 11) (6, 11)",
+          "off/fresh: malformed coordinate (6, 12) (6, 12)",
+          "off/fresh: malformed coordinate (6, 13) (6, 13)",
+          "off/fresh: malformed coordinate (7, 11) (7, 11)",
+          "off/fresh: malformed coordinate (7, 12) (7, 12)",
+          "off/fresh: malformed coordinate (7, 13) (7, 13)",
+          "off/fresh: nonempty native actual journal workload",
+          "off/fresh: record sum malformed",
+          "off/fresh: fresh raw and native persisted target sets",
+          "off/fresh: actual native addon constructor witness absent",
+          "off/cold: missing native log",
+          "on: driver failure",
+          "on: policy changed or missing",
+          "on: actual cgroup/exit proof failed",
+          "on/fresh: marker ARMED expected once",
+          "on/fresh: marker GEN_BEGIN expected once",
+          "on/fresh: marker GEN_DONE expected once",
+          "on/fresh: marker JOURNAL expected once",
+          "on/fresh: marker DONE expected once",
+          "on/fresh: malformed phase summary 'cpus'",
+          "on/fresh: coordinate set REQUEST",
+          "on/fresh: coordinate set READY",
+          "on/fresh: coordinate set PROOF",
+          "on/fresh: coordinate set MEASURE",
+          "on/fresh: malformed coordinate (4, 11) (4, 11)",
+          "on/fresh: malformed coordinate (4, 12) (4, 12)",
+          "on/fresh: malformed coordinate (4, 13) (4, 13)",
+          "on/fresh: malformed coordinate (5, 11) (5, 11)",
+          "on/fresh: malformed coordinate (5, 12) (5, 12)",
+          "on/fresh: malformed coordinate (5, 13) (5, 13)",
+          "on/fresh: malformed coordinate (6, 11) (6, 11)",
+          "on/fresh: malformed coordinate (6, 12) (6, 12)",
+          "on/fresh: malformed coordinate (6, 13) (6, 13)",
+          "on/fresh: malformed coordinate (7, 11) (7, 11)",
+          "on/fresh: malformed coordinate (7, 12) (7, 12)",
+          "on/fresh: malformed coordinate (7, 13) (7, 13)",
+          "on/fresh: nonempty native actual journal workload",
+          "on/fresh: record sum malformed",
+          "on/fresh: fresh raw and native persisted target sets",
+          "on/fresh: actual native addon constructor witness absent",
+          "on/fresh: actual native positive skipped read witness absent",
+          "on/cold: missing native log",
+          "shadow: driver failure",
+          "shadow: policy changed or missing",
+          "shadow: actual cgroup/exit proof failed",
+          "shadow/fresh: marker ARMED expected once",
+          "shadow/fresh: marker GEN_BEGIN expected once",
+          "shadow/fresh: marker GEN_DONE expected once",
+          "shadow/fresh: marker JOURNAL expected once",
+          "shadow/fresh: marker DONE expected once",
+          "shadow/fresh: malformed phase summary 'cpus'",
+          "shadow/fresh: coordinate set REQUEST",
+          "shadow/fresh: coordinate set READY",
+          "shadow/fresh: coordinate set PROOF",
+          "shadow/fresh: coordinate set MEASURE",
+          "shadow/fresh: malformed coordinate (4, 11) (4, 11)",
+          "shadow/fresh: malformed coordinate (4, 12) (4, 12)",
+          "shadow/fresh: malformed coordinate (4, 13) (4, 13)",
+          "shadow/fresh: malformed coordinate (5, 11) (5, 11)",
+          "shadow/fresh: malformed coordinate (5, 12) (5, 12)",
+          "shadow/fresh: malformed coordinate (5, 13) (5, 13)",
+          "shadow/fresh: malformed coordinate (6, 11) (6, 11)",
+          "shadow/fresh: malformed coordinate (6, 12) (6, 12)",
+          "shadow/fresh: malformed coordinate (6, 13) (6, 13)",
+          "shadow/fresh: malformed coordinate (7, 11) (7, 11)",
+          "shadow/fresh: malformed coordinate (7, 12) (7, 12)",
+          "shadow/fresh: malformed coordinate (7, 13) (7, 13)",
+          "shadow/fresh: nonempty native actual journal workload",
+          "shadow/fresh: record sum malformed",
+          "shadow/fresh: fresh raw and native persisted target sets",
+          "shadow/fresh: actual native addon constructor witness absent",
+          "shadow/fresh: actual native every-hit identity witness absent",
+          "shadow/cold: missing native log",
+          "fixedCrossArm_on_fresh mismatch",
+          "fixedCrossArm_shadow_fresh mismatch",
+          "fixedCrossArm_on_cold mismatch",
+          "fixedCrossArm_shadow_cold mismatch",
+          "fixedCold_off mismatch",
+          "off fresh fixed route was entirely ready before request",
+          "fixedCold_on mismatch",
+          "on fresh fixed route was entirely ready before request",
+          "fixedCold_shadow mismatch",
+          "shadow fresh fixed route was entirely ready before request",
+          "nativePrephysicsCrossArm_on mismatch",
+          "nativePrephysicsCrossArm_shadow mismatch"
+        ],
+        "fixedEquivalence": {
+          "fixedCrossArm_on_fresh": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_shadow_fresh": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_on_cold": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_shadow_cold": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_off": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_on": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_shadow": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "nativePrephysicsCrossArm_on": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "nativePrephysicsCrossArm_shadow": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          }
+        },
+        "actualCenterWitness": {
+          "off": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          },
+          "on": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          },
+          "shadow": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          }
+        },
+        "arms": {
+          "off": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 999,
+              "arm": "off",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "off",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 26.514
+                }
+              ],
+              "policy": {
+                "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+                "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "off",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          },
+          "on": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 999,
+              "arm": "on",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "on",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 22.514
+                }
+              ],
+              "policy": {
+                "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+                "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent",
+                "actual native positive skipped read witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "on",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          },
+          "shadow": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 999,
+              "arm": "shadow",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "shadow",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 24.512
+                }
+              ],
+              "policy": {
+                "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+                "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent",
+                "actual native every-hit identity witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "shadow",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          }
+        }
+      },
+      "arms": {
+        "off": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 999,
+            "arm": "off",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "off",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 26.514
+              }
+            ],
+            "policy": {
+              "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+              "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "bb10260c909695a5cc5adef28756dc542cd57ed8f24233b2e3375e4eee875e46",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=104bd03121c26692b8b3bef5f45ce6df386f4825bc5b16bfd8d6d64f6c376b4d config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        },
+        "on": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 999,
+            "arm": "on",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "on",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 22.514
+              }
+            ],
+            "policy": {
+              "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+              "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "9b1a314078c570dd97a76325db075508dafeefddae844588798175d34bd0a3d1",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=104bd03121c26692b8b3bef5f45ce6df386f4825bc5b16bfd8d6d64f6c376b4d config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        },
+        "shadow": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 999,
+            "arm": "shadow",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "b050b9db2e7300f57cce74be9cba0814eba6f635e2bfd0b0c8172c627458574f",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "shadow",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 24.512
+              }
+            ],
+            "policy": {
+              "preparation": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c",
+              "fresh": "c969b66f5af98bc319f7a0779a6806e88b30fc436b19edf76d32cbfc75648a9c"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "c1f03a3140711fbb1dca2d4d6469ad329043cfa9199f72d29818ffa722bb3b9a",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|999|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=104bd03121c26692b8b3bef5f45ce6df386f4825bc5b16bfd8d6d64f6c376b4d config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164778805561,
+      "artifact": 18430127566,
+      "zipSHA": "01a120e424d885b80c1a319945b20aaf93fffd8d318bf317f8cb0e4022a2c291",
+      "zipSize": 59005,
+      "crc": null,
+      "addonSHA": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+      "addonEntryHashes": {
+        "META-INF/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "META-INF/MANIFEST.MF": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+        "com/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/NoiseChunkGenerator3DAddon.class": "29ab3840f8a479c1f2c98eafc9e4c1d9275a36d949bf692a975c23fffb44dd97",
+        "com/dfsek/terra/addons/chunkgenerator/config/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/NoiseChunkGeneratorPackConfigTemplate.class": "2e84b49d3d02b4fdac76a3c3a6c62b912c95df5ceddc41377853ebab052eb128",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseProperties.class": "43f391286b822924fc4d579865e3f948eb45d60d49e60faf3b12e814e7317b42",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder.class": "e08097e7eb850fe7306dda525d3e0e52966336e502e03c92c87c220232b0974b",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/BiomeNoiseConfigTemplate.class": "2f0ed4c9595e429fe947ec9ba03e59e42d75154aff6a084471cf9a55eee02985",
+        "com/dfsek/terra/addons/chunkgenerator/config/noise/ThreadLocalNoiseHolder$Holder.class": "646e2bc135f38e33ddffe75cd6f9d349f89b2e97f08d961399add6945f171d26",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/BiomePaletteTemplate$1.class": "d1d4a17432fad1ddcbc951b737185e84faa7c573f1fd3e486633620d574345f9",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/BiomePaletteTemplate.class": "6332ec4d67cdbb15a31e71b73ad6cc87f981a8ccb82d6c633d5a92f2894bc43d",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/slant/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/config/palette/slant/SlantLayerTemplate.class": "cb1edafd3d6629215c2d9c8867ffffa9354be06ac609e768bb19f476f52e1388",
+        "com/dfsek/terra/addons/chunkgenerator/palette/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/palette/PaletteHolder$PaletteHolderBuilder.class": "878d9c64b24493928cf0bba0124760560782552bfdb36550012df7fab5d4d8c6",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder$Layer.class": "6d9a650ae325fe0ea7f4a936f3cba16fa17b4a4175b1a1cc4a597517bec1a1de",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder.class": "7921d429fba4454165bbcbd911e6bfcd3b28a91cbb15e197bef19a5522d57d11",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SingleSlantHolder.class": "79d48d13b599274d0cac586ae40d2babe8f7da70789a4c3673476fc220276d02",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/MultipleSlantHolder.class": "6893b6516a8bb7cadbd062a0017f4b2d6be08bdf09d624b35a4ce8f16fb1d3bd",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolderImpl.class": "f0c37960ff9038519d162a7651314b8c02bf78872329b351382b1d6d08237426",
+        "com/dfsek/terra/addons/chunkgenerator/palette/slant/SlantHolder$1.class": "5711cce7be5b7bc67bec2266c2530c8e134e745c9f886e39ea376d7348929efa",
+        "com/dfsek/terra/addons/chunkgenerator/palette/PaletteHolder.class": "47d83fe0aeb79c404cfa3e4b61de5bc646dfa26604522e9a0006b0e2dafd1918",
+        "com/dfsek/terra/addons/chunkgenerator/palette/BiomePaletteInfo.class": "db23da429958a53452eecc25788d8118d7b89ac5bb2d690e018407053bf9e22c",
+        "com/dfsek/terra/addons/chunkgenerator/generation/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator.class": "e7ae37bf262d6a7204c27df7f01aa83a530ed8f6ca9160a5800ec02a75198803",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/LazilyEvaluatedInterpolator.class": "a8aa2d86d6deb1500ff99ba3430f93bdc959019b7b7fe9b3a8f205780926f41a",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.class": "6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/Interpolator3.class": "aac3fb23565393f0c5fb955d9dc5953fcf5380c24c2482adce1a2b2ee36e639d",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ElevationInterpolator.class": "3e0ac56b957077a244cc0f5861a418f7c03a402a0f6ebf30c062ee426d3884cc",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod$1.class": "b752b44e74a078045424fde0af3ec512ee7208cad7c598a75359ca99604c2d44",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/Sampler3D.class": "5ad4bb9f407c019a00656a2fc7de4014746a469d84b9e3fb630f89266a0e6345",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/SamplerProvider$WorldContext.class": "3f819c4fa0778fd835643e8f3a250c99db865d871f46363ecc2b26541da53638",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/samplers/SamplerProvider.class": "f22f8ab4c37b167a898196ac92dff78c3c82c8b05fd5a46388cccfc2d4e54a8a",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod.class": "f103783731bbf1b938f308118ec2aae9e9970e64e956653dcf3d88b8f9845bca",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/SlantCalculationMethod$2.class": "516449287291d5695ed97f65c24e2ba9518d2af559391645e7239c49ed005fc7",
+        "com/dfsek/terra/addons/chunkgenerator/generation/NoiseChunkGenerator3D.class": "12d8c540792efe044d5b2ea1c677b14787d28c78ef89b6124b8e8c397c10f2f1",
+        "terra.addon.yml": "6439e1665c82c3ed49e3484d824a4f07d80f7fbd24c94abd6f4d4efa533964b3",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724$1.class": "f1fbd0facd9e655c2684149afacf586da0f645a48f460e3401876bf70e00482c",
+        "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724.class": "5e9a6ed6ec7ee4a39fc978d267e0d88a699e6f2a9b0f4306d1400aa93e202fb8"
+      },
+      "addonCRC": null,
+      "overlayProof": {
+        "frozenAddon": "da2e27d591c0bbfd7edd27aee42a15e1ef244f6034c36c600041bc61974faadd",
+        "candidateAddon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+        "unchangedEntries": 47,
+        "changed": {
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/ChunkInterpolator.class": "6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa"
+        },
+        "added": {
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724$1.class": "f1fbd0facd9e655c2684149afacf586da0f645a48f460e3401876bf70e00482c",
+          "com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation/CenterRead724.class": "5e9a6ed6ec7ee4a39fc978d267e0d88a699e6f2a9b0f4306d1400aa93e202fb8"
+        },
+        "productionAcceptance": false
+      },
+      "methodProof": "P121_STAGE724_EXACT_NATIVE_SOURCE original=16145d8c7a21b2dbf838f9cc30e59ee93908f88faaa9e52717d88c71fc673a5a compiled=c60a56feb7f92e985c90c4e4f15a00db7bdf77951338c09bbe558dee845fd517 overlay=6e836781d62c06cf56ac97948de6284d1465ae15e824fd2e0e213d31d9b3ceaa only=<init>(JIILcom/dfsek/terra/api/world/biome/generation/BiomeProvider;IILcom/dfsek/terra/api/properties/PropertyKey;I)V\n",
+      "linkProof": "P121_STAGE679_LINK_VERIFIED com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator\nP121_STAGE679_LINK_VERIFIED com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.CenterRead724\n",
+      "pair": {
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage703 core and adapter + identical Stage724 fixture addon OFF/ON/SHADOW; no movement or Nexuz or release claim",
+        "functionalPaired": false,
+        "issues": [
+          "off: driver failure",
+          "off: policy changed or missing",
+          "off: actual cgroup/exit proof failed",
+          "off/fresh: marker ARMED expected once",
+          "off/fresh: marker GEN_BEGIN expected once",
+          "off/fresh: marker GEN_DONE expected once",
+          "off/fresh: marker JOURNAL expected once",
+          "off/fresh: marker DONE expected once",
+          "off/fresh: malformed phase summary 'cpus'",
+          "off/fresh: coordinate set REQUEST",
+          "off/fresh: coordinate set READY",
+          "off/fresh: coordinate set PROOF",
+          "off/fresh: coordinate set MEASURE",
+          "off/fresh: malformed coordinate (4, 11) (4, 11)",
+          "off/fresh: malformed coordinate (4, 12) (4, 12)",
+          "off/fresh: malformed coordinate (4, 13) (4, 13)",
+          "off/fresh: malformed coordinate (5, 11) (5, 11)",
+          "off/fresh: malformed coordinate (5, 12) (5, 12)",
+          "off/fresh: malformed coordinate (5, 13) (5, 13)",
+          "off/fresh: malformed coordinate (6, 11) (6, 11)",
+          "off/fresh: malformed coordinate (6, 12) (6, 12)",
+          "off/fresh: malformed coordinate (6, 13) (6, 13)",
+          "off/fresh: malformed coordinate (7, 11) (7, 11)",
+          "off/fresh: malformed coordinate (7, 12) (7, 12)",
+          "off/fresh: malformed coordinate (7, 13) (7, 13)",
+          "off/fresh: nonempty native actual journal workload",
+          "off/fresh: record sum malformed",
+          "off/fresh: fresh raw and native persisted target sets",
+          "off/fresh: actual native addon constructor witness absent",
+          "off/cold: missing native log",
+          "on: driver failure",
+          "on: policy changed or missing",
+          "on: actual cgroup/exit proof failed",
+          "on/fresh: marker ARMED expected once",
+          "on/fresh: marker GEN_BEGIN expected once",
+          "on/fresh: marker GEN_DONE expected once",
+          "on/fresh: marker JOURNAL expected once",
+          "on/fresh: marker DONE expected once",
+          "on/fresh: malformed phase summary 'cpus'",
+          "on/fresh: coordinate set REQUEST",
+          "on/fresh: coordinate set READY",
+          "on/fresh: coordinate set PROOF",
+          "on/fresh: coordinate set MEASURE",
+          "on/fresh: malformed coordinate (4, 11) (4, 11)",
+          "on/fresh: malformed coordinate (4, 12) (4, 12)",
+          "on/fresh: malformed coordinate (4, 13) (4, 13)",
+          "on/fresh: malformed coordinate (5, 11) (5, 11)",
+          "on/fresh: malformed coordinate (5, 12) (5, 12)",
+          "on/fresh: malformed coordinate (5, 13) (5, 13)",
+          "on/fresh: malformed coordinate (6, 11) (6, 11)",
+          "on/fresh: malformed coordinate (6, 12) (6, 12)",
+          "on/fresh: malformed coordinate (6, 13) (6, 13)",
+          "on/fresh: malformed coordinate (7, 11) (7, 11)",
+          "on/fresh: malformed coordinate (7, 12) (7, 12)",
+          "on/fresh: malformed coordinate (7, 13) (7, 13)",
+          "on/fresh: nonempty native actual journal workload",
+          "on/fresh: record sum malformed",
+          "on/fresh: fresh raw and native persisted target sets",
+          "on/fresh: actual native addon constructor witness absent",
+          "on/fresh: actual native positive skipped read witness absent",
+          "on/cold: missing native log",
+          "shadow: driver failure",
+          "shadow: policy changed or missing",
+          "shadow: actual cgroup/exit proof failed",
+          "shadow/fresh: marker ARMED expected once",
+          "shadow/fresh: marker GEN_BEGIN expected once",
+          "shadow/fresh: marker GEN_DONE expected once",
+          "shadow/fresh: marker JOURNAL expected once",
+          "shadow/fresh: marker DONE expected once",
+          "shadow/fresh: malformed phase summary 'cpus'",
+          "shadow/fresh: coordinate set REQUEST",
+          "shadow/fresh: coordinate set READY",
+          "shadow/fresh: coordinate set PROOF",
+          "shadow/fresh: coordinate set MEASURE",
+          "shadow/fresh: malformed coordinate (4, 11) (4, 11)",
+          "shadow/fresh: malformed coordinate (4, 12) (4, 12)",
+          "shadow/fresh: malformed coordinate (4, 13) (4, 13)",
+          "shadow/fresh: malformed coordinate (5, 11) (5, 11)",
+          "shadow/fresh: malformed coordinate (5, 12) (5, 12)",
+          "shadow/fresh: malformed coordinate (5, 13) (5, 13)",
+          "shadow/fresh: malformed coordinate (6, 11) (6, 11)",
+          "shadow/fresh: malformed coordinate (6, 12) (6, 12)",
+          "shadow/fresh: malformed coordinate (6, 13) (6, 13)",
+          "shadow/fresh: malformed coordinate (7, 11) (7, 11)",
+          "shadow/fresh: malformed coordinate (7, 12) (7, 12)",
+          "shadow/fresh: malformed coordinate (7, 13) (7, 13)",
+          "shadow/fresh: nonempty native actual journal workload",
+          "shadow/fresh: record sum malformed",
+          "shadow/fresh: fresh raw and native persisted target sets",
+          "shadow/fresh: actual native addon constructor witness absent",
+          "shadow/fresh: actual native every-hit identity witness absent",
+          "shadow/cold: missing native log",
+          "fixedCrossArm_on_fresh mismatch",
+          "fixedCrossArm_shadow_fresh mismatch",
+          "fixedCrossArm_on_cold mismatch",
+          "fixedCrossArm_shadow_cold mismatch",
+          "fixedCold_off mismatch",
+          "off fresh fixed route was entirely ready before request",
+          "fixedCold_on mismatch",
+          "on fresh fixed route was entirely ready before request",
+          "fixedCold_shadow mismatch",
+          "shadow fresh fixed route was entirely ready before request",
+          "nativePrephysicsCrossArm_on mismatch",
+          "nativePrephysicsCrossArm_shadow mismatch"
+        ],
+        "fixedEquivalence": {
+          "fixedCrossArm_on_fresh": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_shadow_fresh": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_on_cold": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCrossArm_shadow_cold": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_off": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_on": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "fixedCold_shadow": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "nativePrephysicsCrossArm_on": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          },
+          "nativePrephysicsCrossArm_shadow": {
+            "common": 0,
+            "mismatches": [
+              "missing fixed coordinates"
+            ]
+          }
+        },
+        "actualCenterWitness": {
+          "off": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          },
+          "on": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          },
+          "shadow": {
+            "fresh": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            }
+          }
+        },
+        "arms": {
+          "off": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 20261228,
+              "arm": "off",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "off",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 18.008
+                }
+              ],
+              "policy": {
+                "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+                "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "off",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          },
+          "on": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 20261228,
+              "arm": "on",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "on",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 17.513
+                }
+              ],
+              "policy": {
+                "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+                "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent",
+                "actual native positive skipped read witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "on",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          },
+          "shadow": {
+            "driver": {
+              "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+              "seed": 20261228,
+              "arm": "shadow",
+              "cgroup": {
+                "memory.max": "6442450944",
+                "memory.swap.max": "0",
+                "cpu.max": "300000 100000"
+              },
+              "cpuAffinity": [
+                0,
+                1,
+                2
+              ],
+              "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+              "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+              "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+              "phases": [
+                {
+                  "phase": "fresh",
+                  "mode": "shadow",
+                  "success": false,
+                  "exit": 1,
+                  "graceful": false,
+                  "error": "startup failed None",
+                  "wallSeconds": 18.509
+                }
+              ],
+              "policy": {
+                "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+                "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+              },
+              "failed": true
+            },
+            "errors": [
+              "driver failure",
+              "policy changed or missing",
+              "actual cgroup/exit proof failed"
+            ],
+            "peakMemoryBytes": null,
+            "fresh": {
+              "errors": [
+                "marker ARMED expected once",
+                "marker GEN_BEGIN expected once",
+                "marker GEN_DONE expected once",
+                "marker JOURNAL expected once",
+                "marker DONE expected once",
+                "malformed phase summary 'cpus'",
+                "coordinate set REQUEST",
+                "coordinate set READY",
+                "coordinate set PROOF",
+                "coordinate set MEASURE",
+                "malformed coordinate (4, 11) (4, 11)",
+                "malformed coordinate (4, 12) (4, 12)",
+                "malformed coordinate (4, 13) (4, 13)",
+                "malformed coordinate (5, 11) (5, 11)",
+                "malformed coordinate (5, 12) (5, 12)",
+                "malformed coordinate (5, 13) (5, 13)",
+                "malformed coordinate (6, 11) (6, 11)",
+                "malformed coordinate (6, 12) (6, 12)",
+                "malformed coordinate (6, 13) (6, 13)",
+                "malformed coordinate (7, 11) (7, 11)",
+                "malformed coordinate (7, 12) (7, 12)",
+                "malformed coordinate (7, 13) (7, 13)",
+                "nonempty native actual journal workload",
+                "record sum malformed",
+                "fresh raw and native persisted target sets",
+                "actual native addon constructor witness absent",
+                "actual native every-hit identity witness absent"
+              ],
+              "phase": "fresh",
+              "arm": "shadow",
+              "journal": {},
+              "generation": {},
+              "proof": {},
+              "nativePrephysics": {},
+              "nativeRawCount": 0,
+              "nativePreparedCount": 0,
+              "nativePersistedCount": 0,
+              "measures": [],
+              "sampleCount": 0,
+              "quietMeasurement": false,
+              "centerMarkers": 0,
+              "centerReuses": 0,
+              "actualSkippedReads": 0,
+              "exactShadowReads": 0
+            },
+            "cold": {
+              "errors": [
+                "missing native log"
+              ]
+            }
+          }
+        }
+      },
+      "arms": {
+        "off": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 20261228,
+            "arm": "off",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "off",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 18.008
+              }
+            ],
+            "policy": {
+              "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+              "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "76a779b5a6840104d653bdd888e8caea48c181a653a0ef0319abc863f8bb54bd",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|20261228|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=73a0c03b15559be5614b3b221be98bac86c0092320d6b4578cb299cfee7d67cf config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        },
+        "on": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 20261228,
+            "arm": "on",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "on",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 17.513
+              }
+            ],
+            "policy": {
+              "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+              "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "5811d1dc3df2d67b47667c37bb27dc2fb952c81bbaf2797b4d7262726d86d213",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|20261228|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=73a0c03b15559be5614b3b221be98bac86c0092320d6b4578cb299cfee7d67cf config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        },
+        "shadow": {
+          "driver": {
+            "scope": "cloud-only native headless explicit COMPLETE plus real owner read workload; Stage703 exact local center read comparison; no movement or Nexuz",
+            "seed": 20261228,
+            "arm": "shadow",
+            "cgroup": {
+              "memory.max": "6442450944",
+              "memory.swap.max": "0",
+              "cpu.max": "300000 100000"
+            },
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "adapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+            "addon": "c731a4a5cfda4b783460a6927766c42cc2af6643b93c82e423fc7c532eedf231",
+            "phases": [
+              {
+                "phase": "fresh",
+                "mode": "shadow",
+                "success": false,
+                "exit": 1,
+                "graceful": false,
+                "error": "startup failed None",
+                "wallSeconds": 18.509
+              }
+            ],
+            "policy": {
+              "preparation": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3",
+              "fresh": "58956d024943b159ca887023ad8a0cf749be4c67e3a16e1714945991d8ef93a3"
+            },
+            "failed": true
+          },
+          "nativeLogSHA": "2824a0a479877351518ef96804762dfeef8baf09a0afdf38bc7178cf202b6a10",
+          "policyPreparation": "IMMUTABLE_BASE_V1_NEW_WORLD_PREPARED world=world|20261228|dimension=0 pack=08801fd46d99a554dcaa07d09dfb874010b915490cbb566f66963675be84d6ed addons=73a0c03b15559be5614b3b221be98bac86c0092320d6b4578cb299cfee7d67cf config=c0e458789be1b2ce7a960e82b7936b18cd19bda503068a18831df118cd8044d0 engine=c52b34ec689cd018ce8202a67a268de7236903fbbb4eaa4d09566e602e2c4325; no WAL\n",
+          "errorLines": [
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "Caused by: java.lang.IllegalStateException: Exact P121 reach candidate proof refused",
+            "java.lang.IllegalStateException: Default level could not be admitted"
+          ],
+          "actualCenterMarkers": 0,
+          "armed": 0
+        }
+      }
+    }
+  ]
+}
