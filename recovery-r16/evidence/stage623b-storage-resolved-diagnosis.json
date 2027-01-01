@@ -1,0 +1,1942 @@
+{
+  "scope": "Stage623b actual native diagnostics; sample counts may repeat coordinates; no new native VERSION calls; not Nexuz, no release. Independent raw/ACK maps parsed from actual result console JSONs despite formal positive gate failure.",
+  "run": 53106752106,
+  "aggregation": "fresh + frontier + full stationary process; exclude duplicate stationary subset and warm",
+  "totals": {
+    "scanned": 6841,
+    "resolved": 6841,
+    "attempted": 0,
+    "scoreSamples": 275,
+    "root": 1,
+    "closure": 104,
+    "login": 0,
+    "hint": 0,
+    "budget": 0
+  },
+  "source": "Actual state0 pending physical chunk not proof of persistence; only native full loadPersistentChunk can decide. Old scoped send root snapshot all storage resolved at sampled admission; no broad additional DB probe.",
+  "disposition": "Reject Stage623b positive-admission path. Stage631 tests actual unresolved direct near-login score based only on native current in-memory state, never saved inference.",
+  "arms": [
+    {
+      "id": 164451532358,
+      "artifact": "18387764994",
+      "seed": 20261228,
+      "arm": "false",
+      "rows": {
+        "fresh": {
+          "effective": [
+            "false"
+          ],
+          "n": 19,
+          "counts": {
+            "roots": 1355,
+            "ordered": 931,
+            "scanned": 931,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 931,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 24,
+          "root": 0,
+          "closure": 8,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "frontier": {
+          "effective": [
+            "false"
+          ],
+          "n": 18,
+          "counts": {
+            "roots": 1071,
+            "ordered": 682,
+            "scanned": 682,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 682,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 11,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationaryProcess": {
+          "effective": [
+            "false"
+          ],
+          "n": 16,
+          "counts": {
+            "roots": 786,
+            "ordered": 168,
+            "scanned": 168,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 168,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationary": {
+          "effective": [],
+          "n": 15,
+          "counts": {
+            "roots": 711,
+            "ordered": 168,
+            "scanned": 168,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 168,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "warm": {
+          "effective": [],
+          "n": 1,
+          "counts": {
+            "roots": 75,
+            "ordered": 0,
+            "scanned": 0,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 0,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 0,
+          "root": 0,
+          "closure": 0,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        }
+      },
+      "native": {
+        "frontier": {
+          "old": 25,
+          "matched": 25,
+          "calls": {
+            "storage": {
+              "successCoords": 24,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 24,
+                "p50Ms": 3.762,
+                "p95Ms": 35.255,
+                "maxMs": 40.365
+              },
+              "successfulCallTime": {
+                "n": 24,
+                "p50Ms": 3.762,
+                "p95Ms": 35.255,
+                "maxMs": 40.365
+              }
+            },
+            "lighting": {
+              "successCoords": 25,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 25,
+                "p50Ms": 5.755,
+                "p95Ms": 42.962,
+                "maxMs": 47.273
+              },
+              "successfulCallTime": {
+                "n": 25,
+                "p50Ms": 5.755,
+                "p95Ms": 42.962,
+                "maxMs": 47.273
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 24,
+                "p50Ms": 3610.472,
+                "p95Ms": 8939.79,
+                "maxMs": 9117.243
+              },
+              "workerToCallbackEntry": {
+                "n": 24,
+                "p50Ms": 3.858,
+                "p95Ms": 35.355,
+                "maxMs": 40.477
+              },
+              "callbackResults": {
+                "6": 24
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 25,
+                "p50Ms": 138.132,
+                "p95Ms": 1321.621,
+                "maxMs": 3179.253
+              },
+              "workerToCallbackEntry": {
+                "n": 25,
+                "p50Ms": 0.02,
+                "p95Ms": 0.055,
+                "maxMs": 0.063
+              },
+              "callbackResults": {
+                "8": 25
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 25,
+                "p50Ms": 388.573,
+                "p95Ms": 1197.019,
+                "maxMs": 1228.379
+              },
+              "workerToCallbackEntry": {
+                "n": 25,
+                "p50Ms": 7.46,
+                "p95Ms": 69.326,
+                "maxMs": 304.677
+              },
+              "callbackResults": {
+                "10": 25
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationary": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 2.442,
+                "p95Ms": 26.04,
+                "maxMs": 35.309
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 2.442,
+                "p95Ms": 26.04,
+                "maxMs": 35.309
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 3.05,
+                "p95Ms": 20.5,
+                "maxMs": 59.88
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 3.05,
+                "p95Ms": 20.5,
+                "maxMs": 59.88
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2359.902,
+                "p95Ms": 2993.697,
+                "maxMs": 3440.597
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 2.639,
+                "p95Ms": 26.118,
+                "maxMs": 35.379
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 18.462,
+                "p95Ms": 2175.222,
+                "maxMs": 2186.334
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.013,
+                "p95Ms": 0.048,
+                "maxMs": 0.067
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 31.16,
+                "p95Ms": 368.113,
+                "maxMs": 402.555
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 5.03,
+                "p95Ms": 22.719,
+                "maxMs": 61.707
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "warm": {
+          "old": 70,
+          "matched": 3,
+          "calls": {
+            "storage": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            },
+            "lighting": {
+              "successCoords": 3,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 3,
+                "p50Ms": 4.193,
+                "p95Ms": 8.994,
+                "maxMs": 8.994
+              },
+              "successfulCallTime": {
+                "n": 3,
+                "p50Ms": 4.193,
+                "p95Ms": 8.994,
+                "maxMs": 8.994
+              }
+            }
+          },
+          "stages": {
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 3,
+                "p50Ms": 499.104,
+                "p95Ms": 3445.477,
+                "maxMs": 3445.477
+              },
+              "workerToCallbackEntry": {
+                "n": 3,
+                "p50Ms": 7.19,
+                "p95Ms": 9.983,
+                "maxMs": 9.983
+              },
+              "callbackResults": {
+                "10": 3
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationaryProcess": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 2.442,
+                "p95Ms": 26.04,
+                "maxMs": 35.309
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 2.442,
+                "p95Ms": 26.04,
+                "maxMs": 35.309
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 3.05,
+                "p95Ms": 20.5,
+                "maxMs": 59.88
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 3.05,
+                "p95Ms": 20.5,
+                "maxMs": 59.88
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2359.902,
+                "p95Ms": 2993.697,
+                "maxMs": 3440.597
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 2.639,
+                "p95Ms": 26.118,
+                "maxMs": 35.379
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 18.462,
+                "p95Ms": 2175.222,
+                "maxMs": 2186.334
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.013,
+                "p95Ms": 0.048,
+                "maxMs": 0.067
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 31.16,
+                "p95Ms": 368.113,
+                "maxMs": 402.555
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 5.03,
+                "p95Ms": 22.719,
+                "maxMs": 61.707
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        }
+      },
+      "strict": false,
+      "identity": true,
+      "inventory": true,
+      "combined": true,
+      "compared": {
+        "fixedRawProof": {
+          "common": 79,
+          "mismatched": 0
+        },
+        "fixedAckProof": {
+          "common": 79,
+          "mismatched": 0
+        }
+      }
+    },
+    {
+      "id": 164451532358,
+      "artifact": "18387764994",
+      "seed": 20261228,
+      "arm": "true",
+      "rows": {
+        "fresh": {
+          "effective": [
+            "true"
+          ],
+          "n": 19,
+          "counts": {
+            "roots": 1276,
+            "ordered": 810,
+            "scanned": 810,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 810,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 24,
+          "root": 1,
+          "closure": 7,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "frontier": {
+          "effective": [
+            "true"
+          ],
+          "n": 18,
+          "counts": {
+            "roots": 1068,
+            "ordered": 689,
+            "scanned": 689,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 689,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 23,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationaryProcess": {
+          "effective": [
+            "true"
+          ],
+          "n": 16,
+          "counts": {
+            "roots": 695,
+            "ordered": 258,
+            "scanned": 258,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 258,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationary": {
+          "effective": [],
+          "n": 16,
+          "counts": {
+            "roots": 695,
+            "ordered": 258,
+            "scanned": 258,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 258,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "warm": {
+          "effective": [],
+          "n": 0,
+          "counts": {
+            "roots": 0,
+            "ordered": 0,
+            "scanned": 0,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 0,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 0,
+          "root": 0,
+          "closure": 0,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        }
+      },
+      "native": {
+        "frontier": {
+          "old": 24,
+          "matched": 24,
+          "calls": {
+            "storage": {
+              "successCoords": 23,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 23,
+                "p50Ms": 3.654,
+                "p95Ms": 6.107,
+                "maxMs": 38.148
+              },
+              "successfulCallTime": {
+                "n": 23,
+                "p50Ms": 3.654,
+                "p95Ms": 6.107,
+                "maxMs": 38.148
+              }
+            },
+            "lighting": {
+              "successCoords": 24,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 24,
+                "p50Ms": 7.081,
+                "p95Ms": 23.887,
+                "maxMs": 25.817
+              },
+              "successfulCallTime": {
+                "n": 24,
+                "p50Ms": 7.081,
+                "p95Ms": 23.887,
+                "maxMs": 25.817
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 23,
+                "p50Ms": 3952.087,
+                "p95Ms": 7328.046,
+                "maxMs": 7441.718
+              },
+              "workerToCallbackEntry": {
+                "n": 23,
+                "p50Ms": 3.695,
+                "p95Ms": 6.171,
+                "maxMs": 38.308
+              },
+              "callbackResults": {
+                "6": 23
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 24,
+                "p50Ms": 258.617,
+                "p95Ms": 1004.701,
+                "maxMs": 3678.403
+              },
+              "workerToCallbackEntry": {
+                "n": 24,
+                "p50Ms": 0.012,
+                "p95Ms": 0.057,
+                "maxMs": 0.08
+              },
+              "callbackResults": {
+                "8": 24
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 24,
+                "p50Ms": 164.916,
+                "p95Ms": 683.745,
+                "maxMs": 1302.136
+              },
+              "workerToCallbackEntry": {
+                "n": 24,
+                "p50Ms": 8.015,
+                "p95Ms": 28.916,
+                "maxMs": 37.306
+              },
+              "callbackResults": {
+                "10": 24
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationary": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 2.658,
+                "p95Ms": 26.923,
+                "maxMs": 30.717
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 2.658,
+                "p95Ms": 26.923,
+                "maxMs": 30.717
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 4.65,
+                "p95Ms": 16.445,
+                "maxMs": 74.411
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 4.65,
+                "p95Ms": 16.445,
+                "maxMs": 74.411
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2191.407,
+                "p95Ms": 3385.113,
+                "maxMs": 3657.923
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 3.845,
+                "p95Ms": 28.525,
+                "maxMs": 30.809
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 29.507,
+                "p95Ms": 1943.115,
+                "maxMs": 1949.556
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.012,
+                "p95Ms": 0.044,
+                "maxMs": 0.055
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 35.8,
+                "p95Ms": 178.529,
+                "maxMs": 271.037
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 6.994,
+                "p95Ms": 20.388,
+                "maxMs": 76.823
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "warm": {
+          "old": 4,
+          "matched": 0,
+          "calls": {
+            "storage": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            },
+            "lighting": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            }
+          },
+          "stages": {},
+          "errors": []
+        },
+        "stationaryProcess": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 2.658,
+                "p95Ms": 26.923,
+                "maxMs": 30.717
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 2.658,
+                "p95Ms": 26.923,
+                "maxMs": 30.717
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 4.65,
+                "p95Ms": 16.445,
+                "maxMs": 74.411
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 4.65,
+                "p95Ms": 16.445,
+                "maxMs": 74.411
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2191.407,
+                "p95Ms": 3385.113,
+                "maxMs": 3657.923
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 3.845,
+                "p95Ms": 28.525,
+                "maxMs": 30.809
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 29.507,
+                "p95Ms": 1943.115,
+                "maxMs": 1949.556
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.012,
+                "p95Ms": 0.044,
+                "maxMs": 0.055
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 35.8,
+                "p95Ms": 178.529,
+                "maxMs": 271.037
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 6.994,
+                "p95Ms": 20.388,
+                "maxMs": 76.823
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        }
+      },
+      "strict": false,
+      "identity": true,
+      "inventory": true,
+      "combined": true,
+      "compared": {
+        "fixedRawProof": {
+          "common": 79,
+          "mismatched": 0
+        },
+        "fixedAckProof": {
+          "common": 79,
+          "mismatched": 0
+        }
+      }
+    },
+    {
+      "id": 164451532571,
+      "artifact": "18387964457",
+      "seed": 999,
+      "arm": "true",
+      "rows": {
+        "fresh": {
+          "effective": [
+            "true"
+          ],
+          "n": 19,
+          "counts": {
+            "roots": 1341,
+            "ordered": 918,
+            "scanned": 918,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 918,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 24,
+          "root": 0,
+          "closure": 8,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "frontier": {
+          "effective": [
+            "true"
+          ],
+          "n": 18,
+          "counts": {
+            "roots": 895,
+            "ordered": 549,
+            "scanned": 549,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 549,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 23,
+          "root": 0,
+          "closure": 9,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationaryProcess": {
+          "effective": [
+            "true"
+          ],
+          "n": 16,
+          "counts": {
+            "roots": 794,
+            "ordered": 275,
+            "scanned": 275,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 275,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 9,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationary": {
+          "effective": [],
+          "n": 16,
+          "counts": {
+            "roots": 794,
+            "ordered": 275,
+            "scanned": 275,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 275,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 9,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "warm": {
+          "effective": [],
+          "n": 0,
+          "counts": {
+            "roots": 0,
+            "ordered": 0,
+            "scanned": 0,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 0,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 0,
+          "root": 0,
+          "closure": 0,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        }
+      },
+      "native": {
+        "frontier": {
+          "old": 47,
+          "matched": 47,
+          "calls": {
+            "storage": {
+              "successCoords": 46,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 46,
+                "p50Ms": 4.571,
+                "p95Ms": 19.161,
+                "maxMs": 23.293
+              },
+              "successfulCallTime": {
+                "n": 46,
+                "p50Ms": 4.571,
+                "p95Ms": 19.161,
+                "maxMs": 23.293
+              }
+            },
+            "lighting": {
+              "successCoords": 47,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 47,
+                "p50Ms": 4.04,
+                "p95Ms": 30.331,
+                "maxMs": 50.946
+              },
+              "successfulCallTime": {
+                "n": 47,
+                "p50Ms": 4.04,
+                "p95Ms": 30.331,
+                "maxMs": 50.946
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 46,
+                "p50Ms": 3423.371,
+                "p95Ms": 10260.118,
+                "maxMs": 11459.102
+              },
+              "workerToCallbackEntry": {
+                "n": 46,
+                "p50Ms": 4.6,
+                "p95Ms": 20.138,
+                "maxMs": 23.378
+              },
+              "callbackResults": {
+                "6": 46
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 47,
+                "p50Ms": 233.267,
+                "p95Ms": 3123.382,
+                "maxMs": 3175.108
+              },
+              "workerToCallbackEntry": {
+                "n": 47,
+                "p50Ms": 0.018,
+                "p95Ms": 0.049,
+                "maxMs": 0.058
+              },
+              "callbackResults": {
+                "8": 47
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 47,
+                "p50Ms": 284.021,
+                "p95Ms": 900.181,
+                "maxMs": 1382.643
+              },
+              "workerToCallbackEntry": {
+                "n": 47,
+                "p50Ms": 6.988,
+                "p95Ms": 156.479,
+                "maxMs": 205.805
+              },
+              "callbackResults": {
+                "10": 47
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationary": {
+          "old": 57,
+          "matched": 57,
+          "calls": {
+            "storage": {
+              "successCoords": 56,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 56,
+                "p50Ms": 2.637,
+                "p95Ms": 30.692,
+                "maxMs": 40.06
+              },
+              "successfulCallTime": {
+                "n": 56,
+                "p50Ms": 2.637,
+                "p95Ms": 30.692,
+                "maxMs": 40.06
+              }
+            },
+            "lighting": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 4.702,
+                "p95Ms": 20.828,
+                "maxMs": 52.182
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 4.702,
+                "p95Ms": 20.828,
+                "maxMs": 52.182
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 56,
+                "p50Ms": 2048.036,
+                "p95Ms": 3323.315,
+                "maxMs": 3654.938
+              },
+              "workerToCallbackEntry": {
+                "n": 56,
+                "p50Ms": 2.679,
+                "p95Ms": 30.754,
+                "maxMs": 40.204
+              },
+              "callbackResults": {
+                "6": 56
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 61.218,
+                "p95Ms": 1810.965,
+                "maxMs": 1843.703
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 0.017,
+                "p95Ms": 0.208,
+                "maxMs": 0.56
+              },
+              "callbackResults": {
+                "8": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 145.988,
+                "p95Ms": 651.435,
+                "maxMs": 1570.987
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 8.155,
+                "p95Ms": 36.065,
+                "maxMs": 73.657
+              },
+              "callbackResults": {
+                "10": 57
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "warm": {
+          "old": 46,
+          "matched": 0,
+          "calls": {
+            "storage": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            },
+            "lighting": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            }
+          },
+          "stages": {},
+          "errors": []
+        },
+        "stationaryProcess": {
+          "old": 57,
+          "matched": 57,
+          "calls": {
+            "storage": {
+              "successCoords": 56,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 56,
+                "p50Ms": 2.637,
+                "p95Ms": 30.692,
+                "maxMs": 40.06
+              },
+              "successfulCallTime": {
+                "n": 56,
+                "p50Ms": 2.637,
+                "p95Ms": 30.692,
+                "maxMs": 40.06
+              }
+            },
+            "lighting": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 4.702,
+                "p95Ms": 20.828,
+                "maxMs": 52.182
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 4.702,
+                "p95Ms": 20.828,
+                "maxMs": 52.182
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 56,
+                "p50Ms": 2048.036,
+                "p95Ms": 3323.315,
+                "maxMs": 3654.938
+              },
+              "workerToCallbackEntry": {
+                "n": 56,
+                "p50Ms": 2.679,
+                "p95Ms": 30.754,
+                "maxMs": 40.204
+              },
+              "callbackResults": {
+                "6": 56
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 61.218,
+                "p95Ms": 1810.965,
+                "maxMs": 1843.703
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 0.017,
+                "p95Ms": 0.208,
+                "maxMs": 0.56
+              },
+              "callbackResults": {
+                "8": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 145.988,
+                "p95Ms": 651.435,
+                "maxMs": 1570.987
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 8.155,
+                "p95Ms": 36.065,
+                "maxMs": 73.657
+              },
+              "callbackResults": {
+                "10": 57
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        }
+      },
+      "strict": false,
+      "identity": true,
+      "inventory": true,
+      "combined": true,
+      "compared": {
+        "fixedRawProof": {
+          "common": 79,
+          "mismatched": 0
+        },
+        "fixedAckProof": {
+          "common": 79,
+          "mismatched": 0
+        }
+      }
+    },
+    {
+      "id": 164451532571,
+      "artifact": "18387964457",
+      "seed": 999,
+      "arm": "false",
+      "rows": {
+        "fresh": {
+          "effective": [
+            "false"
+          ],
+          "n": 19,
+          "counts": {
+            "roots": 1273,
+            "ordered": 796,
+            "scanned": 796,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 796,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 24,
+          "root": 0,
+          "closure": 6,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "frontier": {
+          "effective": [
+            "false"
+          ],
+          "n": 18,
+          "counts": {
+            "roots": 952,
+            "ordered": 508,
+            "scanned": 508,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 508,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 23,
+          "root": 0,
+          "closure": 6,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationaryProcess": {
+          "effective": [
+            "false"
+          ],
+          "n": 16,
+          "counts": {
+            "roots": 696,
+            "ordered": 257,
+            "scanned": 257,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 257,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "stationary": {
+          "effective": [],
+          "n": 16,
+          "counts": {
+            "roots": 696,
+            "ordered": 257,
+            "scanned": 257,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 257,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 22,
+          "root": 0,
+          "closure": 10,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        },
+        "warm": {
+          "effective": [],
+          "n": 0,
+          "counts": {
+            "roots": 0,
+            "ordered": 0,
+            "scanned": 0,
+            "missing": 0,
+            "discarded": 0,
+            "resolved": 0,
+            "state": 0,
+            "unretained": 0,
+            "provider": 0,
+            "attempted": 0
+          },
+          "budget": 0,
+          "scoreSamples": 0,
+          "root": 0,
+          "closure": 0,
+          "login": 0,
+          "hint": 0,
+          "attempts": 0,
+          "positive": 0,
+          "rows": 0
+        }
+      },
+      "native": {
+        "frontier": {
+          "old": 53,
+          "matched": 53,
+          "calls": {
+            "storage": {
+              "successCoords": 52,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 52,
+                "p50Ms": 2.983,
+                "p95Ms": 38.47,
+                "maxMs": 92.658
+              },
+              "successfulCallTime": {
+                "n": 52,
+                "p50Ms": 2.983,
+                "p95Ms": 38.47,
+                "maxMs": 92.658
+              }
+            },
+            "lighting": {
+              "successCoords": 53,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 53,
+                "p50Ms": 4.869,
+                "p95Ms": 23.187,
+                "maxMs": 27.947
+              },
+              "successfulCallTime": {
+                "n": 53,
+                "p50Ms": 4.869,
+                "p95Ms": 23.187,
+                "maxMs": 27.947
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 52,
+                "p50Ms": 2070.766,
+                "p95Ms": 6802.02,
+                "maxMs": 8827.321
+              },
+              "workerToCallbackEntry": {
+                "n": 52,
+                "p50Ms": 3.154,
+                "p95Ms": 38.525,
+                "maxMs": 92.73
+              },
+              "callbackResults": {
+                "6": 52
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 53,
+                "p50Ms": 422.395,
+                "p95Ms": 1865.509,
+                "maxMs": 1881.447
+              },
+              "workerToCallbackEntry": {
+                "n": 53,
+                "p50Ms": 0.016,
+                "p95Ms": 0.041,
+                "maxMs": 0.047
+              },
+              "callbackResults": {
+                "8": 53
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 53,
+                "p50Ms": 208.345,
+                "p95Ms": 558.356,
+                "maxMs": 1269.733
+              },
+              "workerToCallbackEntry": {
+                "n": 53,
+                "p50Ms": 6.518,
+                "p95Ms": 29.667,
+                "maxMs": 149.546
+              },
+              "callbackResults": {
+                "10": 53
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationary": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 3.558,
+                "p95Ms": 18.979,
+                "maxMs": 26.354
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 3.558,
+                "p95Ms": 18.979,
+                "maxMs": 26.354
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 3.524,
+                "p95Ms": 22.452,
+                "maxMs": 29.179
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 3.524,
+                "p95Ms": 22.452,
+                "maxMs": 29.179
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2026.756,
+                "p95Ms": 3509.016,
+                "maxMs": 3677.498
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 3.819,
+                "p95Ms": 19.02,
+                "maxMs": 26.403
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 66.101,
+                "p95Ms": 354.022,
+                "maxMs": 1723.865
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.012,
+                "p95Ms": 0.044,
+                "maxMs": 0.509
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 87.488,
+                "p95Ms": 684.309,
+                "maxMs": 838.237
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 5.889,
+                "p95Ms": 30.591,
+                "maxMs": 193.969
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "warm": {
+          "old": 69,
+          "matched": 2,
+          "calls": {
+            "storage": {
+              "successCoords": 0,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 0
+              },
+              "successfulCallTime": {
+                "n": 0
+              }
+            },
+            "lighting": {
+              "successCoords": 2,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 2,
+                "p50Ms": 6.069,
+                "p95Ms": 6.069,
+                "maxMs": 6.069
+              },
+              "successfulCallTime": {
+                "n": 2,
+                "p50Ms": 6.069,
+                "p95Ms": 6.069,
+                "maxMs": 6.069
+              }
+            }
+          },
+          "stages": {
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 2,
+                "p50Ms": 3208.588,
+                "p95Ms": 3208.588,
+                "maxMs": 3208.588
+              },
+              "workerToCallbackEntry": {
+                "n": 2,
+                "p50Ms": 7.088,
+                "p95Ms": 7.088,
+                "maxMs": 7.088
+              },
+              "callbackResults": {
+                "10": 2
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        },
+        "stationaryProcess": {
+          "old": 58,
+          "matched": 58,
+          "calls": {
+            "storage": {
+              "successCoords": 57,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 57,
+                "p50Ms": 3.558,
+                "p95Ms": 18.979,
+                "maxMs": 26.354
+              },
+              "successfulCallTime": {
+                "n": 57,
+                "p50Ms": 3.558,
+                "p95Ms": 18.979,
+                "maxMs": 26.354
+              }
+            },
+            "lighting": {
+              "successCoords": 58,
+              "falseCoords": 0,
+              "actualCallTime": {
+                "n": 58,
+                "p50Ms": 3.524,
+                "p95Ms": 22.452,
+                "maxMs": 29.179
+              },
+              "successfulCallTime": {
+                "n": 58,
+                "p50Ms": 3.524,
+                "p95Ms": 22.452,
+                "maxMs": 29.179
+              }
+            }
+          },
+          "stages": {
+            "0": {
+              "requestAgeAtEntry": {
+                "n": 57,
+                "p50Ms": 2026.756,
+                "p95Ms": 3509.016,
+                "maxMs": 3677.498
+              },
+              "workerToCallbackEntry": {
+                "n": 57,
+                "p50Ms": 3.819,
+                "p95Ms": 19.02,
+                "maxMs": 26.403
+              },
+              "callbackResults": {
+                "6": 57
+              },
+              "suspendedCallbacks": 0
+            },
+            "6": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 66.101,
+                "p95Ms": 354.022,
+                "maxMs": 1723.865
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 0.012,
+                "p95Ms": 0.044,
+                "maxMs": 0.509
+              },
+              "callbackResults": {
+                "8": 58
+              },
+              "suspendedCallbacks": 0
+            },
+            "8": {
+              "requestAgeAtEntry": {
+                "n": 58,
+                "p50Ms": 87.488,
+                "p95Ms": 684.309,
+                "maxMs": 838.237
+              },
+              "workerToCallbackEntry": {
+                "n": 58,
+                "p50Ms": 5.889,
+                "p95Ms": 30.591,
+                "maxMs": 193.969
+              },
+              "callbackResults": {
+                "10": 58
+              },
+              "suspendedCallbacks": 0
+            }
+          },
+          "errors": []
+        }
+      },
+      "strict": false,
+      "identity": true,
+      "inventory": true,
+      "combined": true,
+      "compared": {
+        "fixedRawProof": {
+          "common": 79,
+          "mismatched": 0
+        },
+        "fixedAckProof": {
+          "common": 79,
+          "mismatched": 0
+        }
+      }
+    }
+  ]
+}
