@@ -111,7 +111,7 @@ public final class R16NetworkReadinessProbe extends PluginBase implements Listen
  private void sampleGround(Player p){
   try{
    var level=p.getLevel(); var b=new StringBuilder();
-   b.append(String.format(Locale.ROOT,"%.6f %.6f %.6f %.6f %s %s%n",p.getX(),p.getY(),p.getZ(),p.getEyeHeight(),p.isSurvival(),p.getAdventureSettings().get(org.powernukkitx.AdventureSettings.Type.FLYING)));
+   b.append(String.format(Locale.ROOT,"%.6f %.6f %.6f %.6f %s %s%n",p.getX(),p.getY(),p.getZ(),p.getBaseOffset(),p.isSurvival(),p.getAdventureSettings().get(org.powernukkitx.AdventureSettings.Type.FLYING)));
    int cx=p.getFloorX(),cz=p.getFloorZ(),cy=(int)Math.round(p.getY());
    var readyCache=new HashMap<Long,Chunk>();
    for(int x=cx-3;x<=cx+13;x++)for(int z=cz-4;z<=cz+4;z++){
