@@ -1,0 +1,175 @@
+{
+  "run": 53191060189,
+  "seeds": [
+    {
+      "seed": 999,
+      "job": 164716295557,
+      "artifact": 18421942420,
+      "result": {
+        "cacheWitness": {
+          "off": {
+            "cold": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            },
+            "fresh": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            }
+          },
+          "on": {
+            "cold": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            },
+            "fresh": {
+              "capturesLowerBound": 306,
+              "closeCleared": true,
+              "hitsLowerBound": 549386,
+              "maxObservedBytes": 8772490,
+              "maxObservedEntries": 279,
+              "observedMarkers": 16,
+              "shadowCellsLowerBound": 61145088
+            }
+          }
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage680 core + identical Stage688 detached cache adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim"
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164716295782,
+      "artifact": 18422810538,
+      "result": {
+        "cacheWitness": {
+          "off": {
+            "cold": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            },
+            "fresh": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            }
+          },
+          "on": {
+            "cold": {
+              "capturesLowerBound": 0,
+              "closeCleared": false,
+              "hitsLowerBound": 0,
+              "maxObservedBytes": 0,
+              "maxObservedEntries": 0,
+              "observedMarkers": 0,
+              "shadowCellsLowerBound": 0
+            },
+            "fresh": {
+              "capturesLowerBound": 309,
+              "closeCleared": true,
+              "hitsLowerBound": 247571,
+              "maxObservedBytes": 7395660,
+              "maxObservedEntries": 256,
+              "observedMarkers": 11,
+              "shadowCellsLowerBound": 60948480
+            }
+          }
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "scope": "cloud-only exact Stage680 core + identical Stage688 detached cache adapter; ON full shadow enabled. No player movement, Nexuz, speed or release claim"
+      }
+    }
+  ],
+  "adapter": {
+    "added": {
+      "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+      "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+      "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+      "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+    },
+    "candidateAdapter": "d6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f",
+    "changed": {
+      "org/powernukkitx/terra/TerraGenerator.class": {
+        "after": "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1",
+        "before": "30ec5a24698b905798b2bc3c1b2ebd22e05f117397fd09da092c65529c8283cb"
+      }
+    },
+    "originalNestedBytesRetained": true,
+    "productionAcceptance": false,
+    "sourceAdapter": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74"
+  },
+  "selection": "Positive actual RLE detached-only cache hits and native identity shadow >122 million cells total. Exact native fixed12 raw/ACK/biome/cold on two seeds; ON shadow deliberately diagnostic, no motion/speed acceptance. Next same adapter OFF/ON without shadow and actual local grounded travel.",
+  "productionAcceptance": false
+}

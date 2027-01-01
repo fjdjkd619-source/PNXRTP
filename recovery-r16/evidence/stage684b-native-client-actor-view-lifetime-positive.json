@@ -1,0 +1,95 @@
+{
+  "run": 53191171126,
+  "job": 164716648435,
+  "artifact": 18421464664,
+  "sha256": "f4e168baa69a576ab534e1c3e0fc55ee1af16483b2910a7b833fd29571b64426",
+  "conclusion": "success",
+  "pair": {
+    "off": {
+      "nativePhases": {
+        "before": {
+          "viewer": "true"
+        },
+        "removed": {
+          "sentA": "false",
+          "sentB": "true",
+          "retained": "true",
+          "noLoader": "true",
+          "alive": "true",
+          "viewer": "true"
+        },
+        "withinLost": {
+          "viewer": "true"
+        },
+        "enterSent": {
+          "viewer": "true"
+        },
+        "enterUnsent": {
+          "viewer": "false",
+          "alive": "true"
+        }
+      },
+      "actualClientActorPackets": [
+        "add",
+        "before",
+        "lost",
+        "sent",
+        "remove",
+        "add"
+      ],
+      "retainedCleanupObservations": 0,
+      "acceptedStaleMoveObservations": 1,
+      "receivedWireStructureColumns": 58,
+      "nativeServerExit": 0,
+      "clientExit": 0,
+      "cgroupPeakBytes": 2034040832,
+      "oomKill": 0
+    },
+    "on": {
+      "nativePhases": {
+        "before": {
+          "viewer": "true"
+        },
+        "removed": {
+          "sentA": "false",
+          "sentB": "true",
+          "retained": "true",
+          "noLoader": "true",
+          "alive": "true",
+          "viewer": "false"
+        },
+        "withinLost": {
+          "viewer": "false"
+        },
+        "enterSent": {
+          "viewer": "true"
+        },
+        "enterUnsent": {
+          "viewer": "false",
+          "alive": "true"
+        }
+      },
+      "actualClientActorPackets": [
+        "add",
+        "before",
+        "remove",
+        "add",
+        "sent",
+        "remove",
+        "add"
+      ],
+      "retainedCleanupObservations": 1,
+      "acceptedStaleMoveObservations": 0,
+      "receivedWireStructureColumns": 59,
+      "nativeServerExit": 0,
+      "clientExit": 0,
+      "cgroupPeakBytes": 2035986432,
+      "oomKill": 0
+    },
+    "passSpecificViewerLifetime": true,
+    "scope": "actual hosted loopback client native packets + controlled exact sent-radius removal; not ordinary survival, actual mobile renderer or speed proof",
+    "productionAcceptance": false
+  },
+  "selection": "Specific native actor viewer lifetime bug confirmed BOTH sender and actual client received packets. ON removes stale viewer while physical chunk and actor remain, no stale move; correct actor add in sent neighbor/remove unsent. Eligible for combined nonrelease test. No actual user phone proof or generator speed claim.",
+  "productionAcceptance": false
+}

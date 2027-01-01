@@ -1,0 +1,529 @@
+{
+  "run": 53190964212,
+  "seeds": [
+    {
+      "seed": 999,
+      "job": 164715986204,
+      "artifact": 18421508295,
+      "result": {
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact Stage680 core + identical Stage689 adapter OFF/ON, owner-level capture and strict verification over actual checksummed stored raw snapshots that match unchanged native journal proof; no movement or Nexuz or release",
+        "statistics": {
+          "cold": {
+            "captureAllocBytes": {
+              "meanReductionPct": 12.562,
+              "medianReductionPct": 12.287,
+              "offMeanPerOperation": 162061.61111111112,
+              "offMedianPerOperation": 146920,
+              "onMeanPerOperation": 141703.22222222222,
+              "onMedianPerOperation": 128868
+            },
+            "captureCpuNs": {
+              "meanReductionPct": 0.689,
+              "medianReductionPct": 6.998,
+              "offMeanPerOperation": 223696.23611111112,
+              "offMedianPerOperation": 202552.0625,
+              "onMeanPerOperation": 222154.47569444444,
+              "onMedianPerOperation": 188377.4375
+            },
+            "captureWallNs": {
+              "meanReductionPct": 0.703,
+              "medianReductionPct": 6.812,
+              "offMeanPerOperation": 222694.54166666666,
+              "offMedianPerOperation": 201184.3125,
+              "onMeanPerOperation": 221129.77430555556,
+              "onMedianPerOperation": 187479.75
+            },
+            "eligibleCellsOff": 10207,
+            "eligibleCellsOn": 10207,
+            "eligibleTargetsOff": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "eligibleTargetsOn": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "generationInclusive": {
+              "off": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "13.854930877685547",
+                "ownerAllocBytes": "1797688",
+                "ownerCpuNs": "82013893",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "2",
+                "phase": "cold",
+                "processCpuNs": "40070000000",
+                "targets": "12",
+                "wallNs": "18548640038"
+              },
+              "on": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "13.312451362609863",
+                "ownerAllocBytes": "1842056",
+                "ownerCpuNs": "88595788",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "2",
+                "phase": "cold",
+                "processCpuNs": "44130000000",
+                "targets": "12",
+                "wallNs": "19698538192"
+              }
+            },
+            "quietComparable": true,
+            "repsPerSample": 8,
+            "sameMeasuredSet": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "verifyAllocBytes": {
+              "meanReductionPct": 10.98,
+              "medianReductionPct": 9.683,
+              "offMeanPerOperation": 179390.30555555556,
+              "offMedianPerOperation": 182096,
+              "onMeanPerOperation": 159694.02777777778,
+              "onMedianPerOperation": 164464
+            },
+            "verifyCpuNs": {
+              "meanReductionPct": 11.894,
+              "medianReductionPct": 8.376,
+              "offMeanPerOperation": 289466.1666666667,
+              "offMedianPerOperation": 262348.3125,
+              "onMeanPerOperation": 255036.02430555556,
+              "onMedianPerOperation": 240373.9375
+            },
+            "verifyWallNs": {
+              "meanReductionPct": 10.878,
+              "medianReductionPct": 8.819,
+              "offMeanPerOperation": 289259.5798611111,
+              "offMedianPerOperation": 264033.1875,
+              "onMeanPerOperation": 257792.63541666666,
+              "onMedianPerOperation": 240748.125
+            }
+          },
+          "fresh": {
+            "captureAllocBytes": {
+              "meanReductionPct": 12.586,
+              "medianReductionPct": 12.314,
+              "offMeanPerOperation": 162069.22222222222,
+              "offMedianPerOperation": 146928,
+              "onMeanPerOperation": 141671.61111111112,
+              "onMedianPerOperation": 128836
+            },
+            "captureCpuNs": {
+              "meanReductionPct": -1.012,
+              "medianReductionPct": 11.544,
+              "offMeanPerOperation": 210770.89583333334,
+              "offMedianPerOperation": 198028.8125,
+              "onMeanPerOperation": 212903.33333333334,
+              "onMedianPerOperation": 175168.125
+            },
+            "captureWallNs": {
+              "meanReductionPct": -1.014,
+              "medianReductionPct": 11.559,
+              "offMeanPerOperation": 209714.86111111112,
+              "offMedianPerOperation": 197162.5625,
+              "onMeanPerOperation": 211840.94097222222,
+              "onMedianPerOperation": 174372.8125
+            },
+            "eligibleCellsOff": 10207,
+            "eligibleCellsOn": 10207,
+            "eligibleTargetsOff": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "eligibleTargetsOn": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "generationInclusive": {
+              "off": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "13.776336669921875",
+                "ownerAllocBytes": "208960576",
+                "ownerCpuNs": "928406303",
+                "peakFlight": "12",
+                "peakPending": "71",
+                "peakSuspended": "20",
+                "phase": "fresh",
+                "processCpuNs": "153430000000",
+                "targets": "12",
+                "wallNs": "70147323259"
+              },
+              "on": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "12.753188133239746",
+                "ownerAllocBytes": "205198456",
+                "ownerCpuNs": "865218409",
+                "peakFlight": "12",
+                "peakPending": "72",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "152430000000",
+                "targets": "12",
+                "wallNs": "70033986211"
+              }
+            },
+            "quietComparable": true,
+            "repsPerSample": 8,
+            "sameMeasuredSet": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "verifyAllocBytes": {
+              "meanReductionPct": 10.519,
+              "medianReductionPct": 9.405,
+              "offMeanPerOperation": 177316.22222222222,
+              "offMedianPerOperation": 180152,
+              "onMeanPerOperation": 158664.66666666666,
+              "onMedianPerOperation": 163208
+            },
+            "verifyCpuNs": {
+              "meanReductionPct": -2.975,
+              "medianReductionPct": -0.263,
+              "offMeanPerOperation": 236513.00347222222,
+              "offMedianPerOperation": 243940.4375,
+              "onMeanPerOperation": 243550.29513888888,
+              "onMedianPerOperation": 244582.4375
+            },
+            "verifyWallNs": {
+              "meanReductionPct": -2.994,
+              "medianReductionPct": -0.262,
+              "offMeanPerOperation": 235888.22569444444,
+              "offMedianPerOperation": 243382.625,
+              "onMeanPerOperation": 242949.79861111112,
+              "onMedianPerOperation": 244020.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 20261228,
+      "job": 164715986551,
+      "artifact": 18422067758,
+      "result": {
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact Stage680 core + identical Stage689 adapter OFF/ON, owner-level capture and strict verification over actual checksummed stored raw snapshots that match unchanged native journal proof; no movement or Nexuz or release",
+        "statistics": {
+          "cold": {
+            "captureAllocBytes": {
+              "meanReductionPct": 35.956,
+              "medianReductionPct": 35.135,
+              "offMeanPerOperation": 272812.94444444444,
+              "offMedianPerOperation": 240616,
+              "onMeanPerOperation": 174719.22222222222,
+              "onMedianPerOperation": 156076
+            },
+            "captureCpuNs": {
+              "meanReductionPct": 4.704,
+              "medianReductionPct": 6.38,
+              "offMeanPerOperation": 226419.92708333334,
+              "offMedianPerOperation": 185559.6875,
+              "onMeanPerOperation": 215769.89236111112,
+              "onMedianPerOperation": 173720.25
+            },
+            "captureWallNs": {
+              "meanReductionPct": 4.803,
+              "medianReductionPct": 6.448,
+              "offMeanPerOperation": 224932.04513888888,
+              "offMedianPerOperation": 184139.625,
+              "onMeanPerOperation": 214128.73263888888,
+              "onMedianPerOperation": 172265.5
+            },
+            "eligibleCellsOff": 14714,
+            "eligibleCellsOn": 14714,
+            "eligibleTargetsOff": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "eligibleTargetsOn": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "generationInclusive": {
+              "off": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "14.693172454833984",
+                "ownerAllocBytes": "1874392",
+                "ownerCpuNs": "102036050",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "2",
+                "phase": "cold",
+                "processCpuNs": "36860000000",
+                "targets": "12",
+                "wallNs": "20898424403"
+              },
+              "on": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "14.925373077392578",
+                "ownerAllocBytes": "1873360",
+                "ownerCpuNs": "103523165",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "38100000000",
+                "targets": "12",
+                "wallNs": "20798960973"
+              }
+            },
+            "quietComparable": true,
+            "repsPerSample": 8,
+            "sameMeasuredSet": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "verifyAllocBytes": {
+              "meanReductionPct": 41.626,
+              "medianReductionPct": 39.7,
+              "offMeanPerOperation": 239546.30555555556,
+              "offMedianPerOperation": 221944,
+              "onMeanPerOperation": 139832,
+              "onMedianPerOperation": 133832
+            },
+            "verifyCpuNs": {
+              "meanReductionPct": 7.138,
+              "medianReductionPct": 8.762,
+              "offMeanPerOperation": 209929.57986111112,
+              "offMedianPerOperation": 201742.5,
+              "onMeanPerOperation": 194945.66319444444,
+              "onMedianPerOperation": 184066.375
+            },
+            "verifyWallNs": {
+              "meanReductionPct": 1.492,
+              "medianReductionPct": 10.192,
+              "offMeanPerOperation": 244117.96527777778,
+              "offMedianPerOperation": 204442.0625,
+              "onMeanPerOperation": 240475.08333333334,
+              "onMedianPerOperation": 183606.25
+            }
+          },
+          "fresh": {
+            "captureAllocBytes": {
+              "meanReductionPct": 35.949,
+              "medianReductionPct": 35.126,
+              "offMeanPerOperation": 272780.55555555556,
+              "offMedianPerOperation": 240584,
+              "onMeanPerOperation": 174719.22222222222,
+              "onMedianPerOperation": 156076
+            },
+            "captureCpuNs": {
+              "meanReductionPct": -3.511,
+              "medianReductionPct": -2.583,
+              "offMeanPerOperation": 229881.41666666666,
+              "offMedianPerOperation": 197011.125,
+              "onMeanPerOperation": 237953.35763888888,
+              "onMedianPerOperation": 202099.9375
+            },
+            "captureWallNs": {
+              "meanReductionPct": -3.555,
+              "medianReductionPct": -2.511,
+              "offMeanPerOperation": 228283.10416666666,
+              "offMedianPerOperation": 195740.1875,
+              "onMeanPerOperation": 236398.98958333334,
+              "onMedianPerOperation": 200654.5
+            },
+            "eligibleCellsOff": 14714,
+            "eligibleCellsOn": 14714,
+            "eligibleTargetsOff": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "eligibleTargetsOn": [
+              "(4, 11)",
+              "(4, 12)",
+              "(4, 13)",
+              "(5, 11)",
+              "(5, 12)",
+              "(5, 13)",
+              "(6, 11)",
+              "(6, 12)",
+              "(6, 13)",
+              "(7, 11)",
+              "(7, 12)",
+              "(7, 13)"
+            ],
+            "generationInclusive": {
+              "off": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "7.2727274894714355",
+                "ownerAllocBytes": "335500056",
+                "ownerCpuNs": "1489632075",
+                "peakFlight": "12",
+                "peakPending": "122",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "127080000000",
+                "targets": "12",
+                "wallNs": "72854255795"
+              },
+              "on": {
+                "_kind": "GEN_DONE",
+                "minLevelTps": "6.666666507720947",
+                "ownerAllocBytes": "339024504",
+                "ownerCpuNs": "1523456387",
+                "peakFlight": "12",
+                "peakPending": "93",
+                "peakSuspended": "16",
+                "phase": "fresh",
+                "processCpuNs": "139340000000",
+                "targets": "12",
+                "wallNs": "95644358628"
+              }
+            },
+            "quietComparable": true,
+            "repsPerSample": 8,
+            "sameMeasuredSet": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "verifyAllocBytes": {
+              "meanReductionPct": 40.945,
+              "medianReductionPct": 38.98,
+              "offMeanPerOperation": 237997.11111111112,
+              "offMedianPerOperation": 220408,
+              "onMeanPerOperation": 140549.77777777778,
+              "onMedianPerOperation": 134492
+            },
+            "verifyCpuNs": {
+              "meanReductionPct": 6.74,
+              "medianReductionPct": 5.834,
+              "offMeanPerOperation": 189704.50694444444,
+              "offMedianPerOperation": 177517.125,
+              "onMeanPerOperation": 176917.77083333334,
+              "onMedianPerOperation": 167160.5
+            },
+            "verifyWallNs": {
+              "meanReductionPct": 6.768,
+              "medianReductionPct": 6.381,
+              "offMeanPerOperation": 189186.45486111112,
+              "offMedianPerOperation": 177074,
+              "onMeanPerOperation": 176381.62152777778,
+              "onMedianPerOperation": 165775.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selection": "Actual matched journal→stored raw 10207 and14714 cells each seed, all12/12 exact native prephysics/cold/cross-arm raw+ACK+biome. Allocation reduction capture12–35% verify9–40%, median CPU mostly smaller but one negative phase per operation; generation-inclusive mixed. Header-only correctness proved and reduced allocation, consider in combined paired test, no standalone motion speed claim.",
+  "productionAcceptance": false
+}
