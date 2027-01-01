@@ -1,0 +1,17 @@
+{
+  "actualDonorsEntryEqual": true,
+  "unchangedEntries": 44352,
+  "additions": {
+    "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Coord.class": "771c58dd357764ccda6bddf84ae73aafd7ed7b6d91c6d82b9ceeae4823fe126d",
+    "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Root.class": "4b8647932293bc5da3bbd0eb95fe24d26849f0027c67064e0c61c768a61c103a",
+    "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Scanner.class": "e05ea54054c4393e49079cdc205f586b3358d4e8f64d090aa7d857e8ae0d969b",
+    "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717$Slice.class": "076010b262c24537922354917219b20a882660e17b397705d1166ae419e58991",
+    "org/powernukkitx/level/format/leveldb/StableBlockEntityOrder717.class": "b826bbede212cf741bb047bf3838c45e2a1533925f2ba0fb29824416946e7631"
+  },
+  "changedSHA": "b5fd7765dbe7012e82eb8882e06bab73e150de156c968fbf307e0be0d844d810",
+  "reconstructedCoreSHA": "fae0992df143c9962207fca34f91539ea6a39b74948ee001d5a76f1893ff23f9",
+  "baseCoreSHA": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+  "adapterSHA": "1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37",
+  "productionAcceptance": false,
+  "scope": "Cloud in-memory exact donor reconstruction; actual downloaded four archives; no native Java run"
+}
