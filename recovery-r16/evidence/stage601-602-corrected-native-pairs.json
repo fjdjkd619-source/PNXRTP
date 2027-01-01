@@ -1,0 +1,3096 @@
+{
+  "scope": "Corrected Stage601 publication trace and Stage602 exact dimension hoist; both actual native paired identity/cold/raw/ACK successful, all strict red, no release/no candidate selected. Stage601 diagnostic timings not release.",
+  "rows": [
+    {
+      "job": 164307783437,
+      "stage": 602,
+      "seed": 999,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 76 off= 79 on= 77",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 76 off= 79 on= 77"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53061631930/artifacts/18370551192",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 60.079,
+            "R16FixtureB": 60.079
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 125.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 8,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.417,
+                "actualForwardBlocks": 128.791,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 214
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 125.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 8,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.417,
+                "actualForwardBlocks": 128.791,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 214
+              }
+            ]
+          },
+          "tps": 16.73,
+          "p95": 1231.45,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 34.049,
+            "R16FixtureB": 34.05
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=PNX-Terra-dependency-retry"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=10 target=15,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=13 target=16,-1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=14 target=17,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=8,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              1,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=226 retained=66310",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=538 retained=67918",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=240 retained=66448"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=57344 rows=26 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=61440 rows=32 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=40960 bytes=16755751 header=40959",
+            "P121_SELECTED_PAYLOAD_REUSE n=45056 bytes=18935445 header=45053"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=262144",
+            "P121_PLACEMENT_IDENTITY n=327680"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "dimensionHoist": {
+            "fresh": {
+              "admit": 0,
+              "shadow128": 0,
+              "hot": 0
+            },
+            "cold": {
+              "admit": 0,
+              "shadow128": 0,
+              "hot": 0
+            },
+            "mismatches": 0
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2775048192,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.KernelSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.KernelSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_280",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_793"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3328 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3456 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3584 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3712 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3840 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12820844 hits=2621440 admitted=3071 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11114468 hits=3932160 admitted=4341 rejected=0 shadows=32828 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13182197 hits=2883584 admitted=3236 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14222450 hits=3145728 admitted=3518 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=15648794 hits=3407872 admitted=3874 rejected=0 shadows=32820 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=16416114 hits=3670016 admitted=4308 rejected=0 shadows=32824 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13176470 hits=4194304 admitted=4802 rejected=0 shadows=32832 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=21463693 hits=3932160 admitted=5264 rejected=0 shadows=32828 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1106 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1744 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=131072 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=196608 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=36864 borrowed=168547 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 58.581,
+            "R16FixtureB": 58.581
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.5,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 165.055,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 160
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.5,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 165.055,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 160
+              }
+            ]
+          },
+          "tps": 16.44,
+          "p95": 1057.64,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 37.074,
+            "R16FixtureB": 37.074
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=196608 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=9 target=18,1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=11 target=18,-1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=13 target=19,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=7,1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=226 retained=66310",
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=226 retained=66310",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=226 retained=66310"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=81920 rows=33 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=86016 rows=35 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=34756918 header=65528",
+            "P121_SELECTED_PAYLOAD_REUSE n=69632 bytes=36861265 header=69624"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=458752",
+            "P121_PLACEMENT_IDENTITY n=524288"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "dimensionHoist": {
+            "fresh": {
+              "admit": 1,
+              "shadow128": 1,
+              "hot": 1
+            },
+            "cold": {
+              "admit": 1,
+              "shadow128": 1,
+              "hot": 1
+            },
+            "mismatches": 0
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2490585088,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_283",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_795"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2816 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3328 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3456 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3584 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3712 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=10947017 hits=3670016 admitted=3914 rejected=0 shadows=32824 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10093828 hits=3145728 admitted=3223 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=10821945 hits=3407872 admitted=3639 rejected=0 shadows=32820 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=15309991 hits=3932160 admitted=4701 rejected=0 shadows=32828 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11277640 hits=3670016 admitted=3940 rejected=0 shadows=32824 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=12591369 hits=3932160 admitted=4228 rejected=0 shadows=32828 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=13243933 hits=4194304 admitted=4540 rejected=0 shadows=32832 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=17646025 hits=4194304 admitted=5364 rejected=0 shadows=32832 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1102 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1335 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=65536 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=49152 borrowed=230517 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164307783783,
+      "stage": 602,
+      "seed": 20261228,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53061631930/artifacts/18369434969",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 32.541,
+            "R16FixtureB": 32.541
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.542,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.375,
+                "actualForwardBlocks": 240.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 22
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.542,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.375,
+                "actualForwardBlocks": 240.249,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 4,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 22
+              }
+            ]
+          },
+          "tps": 17.21,
+          "p95": 1037.43,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 11.518,
+            "R16FixtureB": 11.518
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=main"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=13 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=14 target=22,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=15 target=23,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=12,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=13,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=13,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=553 retained=67963",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=589 retained=68071",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=361 retained=67003"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=12288 rows=38 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=16384 rows=47 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=8192 bytes=3852804 header=8190",
+            "P121_SELECTED_PAYLOAD_REUSE n=12288 bytes=5827560 header=12285"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=8",
+            "P121_PLACEMENT_IDENTITY n=65536"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "dimensionHoist": {
+            "fresh": {
+              "admit": 0,
+              "shadow128": 0,
+              "hot": 0
+            },
+            "cold": {
+              "admit": 0,
+              "shadow128": 0,
+              "hot": 0
+            },
+            "mismatches": 0
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2723594240,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=7 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=8 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_251",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_728"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=640 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1280 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4896 hits=8 admitted=17 rejected=0 shadows=8 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1656916 hits=262144 admitted=373 rejected=0 shadows=32772 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=355797 hits=262144 admitted=292 rejected=0 shadows=32772 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=2021275 hits=524288 admitted=708 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=725594 hits=524288 admitted=646 rejected=0 shadows=32776 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1100101 hits=786432 admitted=1016 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=4993339 hits=786432 admitted=1201 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=5970866 hits=1048576 admitted=1556 rejected=0 shadows=32784 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=2838 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=3090 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=12288 borrowed=48268 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 38.549,
+            "R16FixtureB": 38.549
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.292,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 19,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.583,
+                "actualForwardBlocks": 231.183,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 26
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.292,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 19,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.583,
+                "actualForwardBlocks": 231.183,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 27
+              }
+            ]
+          },
+          "tps": 17.74,
+          "p95": 1048.14,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 13.527,
+            "R16FixtureB": 13.527
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=13 target=22,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=15 target=23,1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=16 target=24,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=18,-1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=19,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=19,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=231 retained=66325"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=20480 rows=4 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=24576 rows=31 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=16384 bytes=8443757 header=16376",
+            "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=10190139 header=20470"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=65536",
+            "P121_PLACEMENT_IDENTITY n=131072"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "dimensionHoist": {
+            "fresh": {
+              "admit": 1,
+              "shadow128": 1,
+              "hot": 1
+            },
+            "cold": {
+              "admit": 1,
+              "shadow128": 1,
+              "hot": 1
+            },
+            "mismatches": 0
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2926981120,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_278",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_769"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=1698810 hits=786432 admitted=951 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=1682303 hits=786432 admitted=950 rejected=0 shadows=32780 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2011285 hits=1048576 admitted=1153 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2330114 hits=1310720 admitted=1373 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2652115 hits=1572864 admitted=1644 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=3632001 hits=1048576 admitted=1292 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=5815780 hits=1835008 admitted=2021 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6784526 hits=2097152 admitted=2390 rejected=0 shadows=32800 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1626 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1899 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=20480 borrowed=69578 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164308049314,
+      "stage": 601,
+      "seed": 999,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 80 on= 81"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53061711816/artifacts/18370530837",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 37.132,
+            "R16FixtureB": 37.132
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.75,
+                "actualForwardBlocks": 120.259,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.042,
+                "actualForwardBlocks": 220.518,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 62
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.75,
+                "actualForwardBlocks": 120.259,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.042,
+                "actualForwardBlocks": 220.518,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 62
+              }
+            ]
+          },
+          "tps": 17.07,
+          "p95": 1089.74,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 12.525,
+            "R16FixtureB": 12.525
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-0"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=2 active=11 target=0,-2",
+            "P121_ORDINARY_NEAR_PICK n=3 active=12 target=1,-2",
+            "P121_ORDINARY_NEAR_PICK n=4 active=16 target=22,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=14,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=15,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=15,0"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=6 encoded=448 retained=67456",
+            "P121_ANCHOR_WEIGHT_SIZE n=7 encoded=368 retained=67024",
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=557 retained=67975"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=24576 rows=1 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=28672 rows=38 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=20480 bytes=13920866 header=20480",
+            "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=16549901 header=24576"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=131072",
+            "P121_PLACEMENT_IDENTITY n=196608"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "publicationTrace": {
+            "fresh": {
+              "events": 3212,
+              "kinds": {
+                "STORAGE": 268,
+                "SCHEDULE": 268,
+                "PERSIST_START": 268,
+                "DIGEST_START": 268,
+                "DIGEST_END": 268,
+                "NATIVE_SAVE": 268,
+                "INTENTS_END": 268,
+                "ACK_DURABLE": 268,
+                "OWNER_CLEAR": 268,
+                "PERSIST_END": 268,
+                "CONFIRM": 267,
+                "AVAILABLE": 265
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "freshDurable": 265
+              },
+              "invalidChains": 0,
+              "partialChains": 3,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 193,
+                "motion": 96
+              },
+              "held": {
+                "motionHeld": 10,
+                "motionLinked": 10,
+                "motionAt_SCHEDULE": 10
+              },
+              "distinctMotionHeldCoords": 5,
+              "timingMs": {
+                "storageHold": {
+                  "n": 265,
+                  "p50": 242.827,
+                  "p95": 1641.554,
+                  "max": 2600.624
+                },
+                "scheduleDelay": {
+                  "n": 265,
+                  "p50": 153.021,
+                  "p95": 1532.54,
+                  "max": 2542.72
+                },
+                "digest": {
+                  "n": 265,
+                  "p50": 24.58,
+                  "p95": 112.171,
+                  "max": 257.662
+                },
+                "save": {
+                  "n": 265,
+                  "p50": 7.575,
+                  "p95": 19.414,
+                  "max": 134.287
+                },
+                "intent": {
+                  "n": 265,
+                  "p50": 0.018,
+                  "p95": 0.183,
+                  "max": 6.2
+                },
+                "ack": {
+                  "n": 265,
+                  "p50": 22.604,
+                  "p95": 103.15,
+                  "max": 221.529
+                },
+                "ownerRelease": {
+                  "n": 265,
+                  "p50": 0.09,
+                  "p95": 0.326,
+                  "max": 2.677
+                },
+                "coreExpose": {
+                  "n": 265,
+                  "p50": 0.025,
+                  "p95": 0.049,
+                  "max": 1.403
+                }
+              },
+              "examples": [
+                {
+                  "x": 17,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 359.397,
+                  "flags": "1101"
+                },
+                {
+                  "x": 18,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 398.258,
+                  "flags": "1101"
+                },
+                {
+                  "x": 17,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 359.557,
+                  "flags": "1101"
+                },
+                {
+                  "x": 18,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 398.418,
+                  "flags": "1101"
+                },
+                {
+                  "x": 20,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 310.597,
+                  "flags": "1101"
+                },
+                {
+                  "x": 20,
+                  "z": 1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 310.376,
+                  "flags": "1101"
+                },
+                {
+                  "x": 20,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 310.758,
+                  "flags": "1101"
+                },
+                {
+                  "x": 20,
+                  "z": 1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 310.537,
+                  "flags": "1101"
+                },
+                {
+                  "x": 21,
+                  "z": 0,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 139.925,
+                  "flags": "1101"
+                },
+                {
+                  "x": 21,
+                  "z": 0,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 140.587,
+                  "flags": "1101"
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 354,
+              "kinds": {
+                "STORAGE": 73,
+                "CONFIRM": 73,
+                "AVAILABLE": 73,
+                "SCHEDULE": 15,
+                "PERSIST_START": 15,
+                "DIGEST_START": 15,
+                "DIGEST_END": 15,
+                "NATIVE_SAVE": 15,
+                "INTENTS_END": 15,
+                "ACK_DURABLE": 15,
+                "OWNER_CLEAR": 15,
+                "PERSIST_END": 15
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "noNewSchedule": 58,
+                "freshDurable": 15
+              },
+              "invalidChains": 0,
+              "partialChains": 0,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 28
+              },
+              "held": {},
+              "distinctMotionHeldCoords": 0,
+              "timingMs": {
+                "storageHold": {
+                  "n": 15,
+                  "p50": 321.537,
+                  "p95": 953.732,
+                  "max": 953.732
+                },
+                "scheduleDelay": {
+                  "n": 15,
+                  "p50": 220.755,
+                  "p95": 817.107,
+                  "max": 817.107
+                },
+                "digest": {
+                  "n": 15,
+                  "p50": 54.403,
+                  "p95": 128.71,
+                  "max": 128.71
+                },
+                "save": {
+                  "n": 15,
+                  "p50": 13.064,
+                  "p95": 135.414,
+                  "max": 135.414
+                },
+                "intent": {
+                  "n": 15,
+                  "p50": 0.028,
+                  "p95": 0.063,
+                  "max": 0.063
+                },
+                "ack": {
+                  "n": 15,
+                  "p50": 39.087,
+                  "p95": 164.962,
+                  "max": 164.962
+                },
+                "ownerRelease": {
+                  "n": 15,
+                  "p50": 0.314,
+                  "p95": 0.504,
+                  "max": 0.504
+                },
+                "coreExpose": {
+                  "n": 15,
+                  "p50": 0.028,
+                  "p95": 1.108,
+                  "max": 1.108
+                }
+              },
+              "examples": [],
+              "motionStatus": "no-hold-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2892095488,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=128 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=256 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=384 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=512 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=640 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=768 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_244",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_647"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1536 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1664 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2094311 hits=1310720 admitted=1088 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=2493609 hits=1572864 admitted=1287 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6182413 hits=1835008 admitted=1582 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6460330 hits=1835008 admitted=1857 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7212109 hits=2097152 admitted=1881 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=6870873 hits=2097152 admitted=2164 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7298854 hits=2359296 admitted=2390 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7633267 hits=2359296 admitted=2105 rejected=0 shadows=32804 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1886 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=2042 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=16384 borrowed=62069 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 38.05,
+            "R16FixtureB": 38.05
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 125.058,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 16,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 220.784,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 61
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 125.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 16,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 220.517,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 61
+              }
+            ]
+          },
+          "tps": 17.38,
+          "p95": 1168.47,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 19.028,
+            "R16FixtureB": 19.028
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=65536 thread=ComputeThreadPool-thread-0"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=5 active=15 target=22,0",
+            "P121_ORDINARY_NEAR_PICK n=6 active=16 target=22,1",
+            "P121_ORDINARY_NEAR_PICK n=7 active=15 target=22,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=4,4",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=5,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,-1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=373 retained=67039",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=216 retained=66376",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=226 retained=66310"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=40960 rows=32 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=45056 rows=36 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=24576 bytes=14374279 header=24576",
+            "P121_SELECTED_PAYLOAD_REUSE n=28672 bytes=17791145 header=28672"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=196608",
+            "P121_PLACEMENT_IDENTITY n=262144"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                4,
+                4,
+                4,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                4,
+                4,
+                4,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "publicationTrace": {
+            "fresh": {
+              "events": 3029,
+              "kinds": {
+                "STORAGE": 255,
+                "SCHEDULE": 254,
+                "PERSIST_START": 254,
+                "DIGEST_START": 254,
+                "DIGEST_END": 254,
+                "NATIVE_SAVE": 254,
+                "INTENTS_END": 254,
+                "ACK_DURABLE": 254,
+                "OWNER_CLEAR": 254,
+                "PERSIST_END": 254,
+                "CONFIRM": 244,
+                "AVAILABLE": 244
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "freshDurable": 244
+              },
+              "invalidChains": 0,
+              "partialChains": 11,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 194,
+                "motion": 96
+              },
+              "held": {
+                "otherHeld": 4,
+                "otherLinked": 4,
+                "otherAt_SCHEDULE": 4,
+                "motionHeld": 6,
+                "motionLinked": 6,
+                "motionAt_SCHEDULE": 6
+              },
+              "distinctMotionHeldCoords": 3,
+              "timingMs": {
+                "storageHold": {
+                  "n": 244,
+                  "p50": 174.806,
+                  "p95": 781.699,
+                  "max": 1745.589
+                },
+                "scheduleDelay": {
+                  "n": 244,
+                  "p50": 64.806,
+                  "p95": 694.21,
+                  "max": 1691.813
+                },
+                "digest": {
+                  "n": 244,
+                  "p50": 23.817,
+                  "p95": 117.762,
+                  "max": 230.871
+                },
+                "save": {
+                  "n": 244,
+                  "p50": 7.241,
+                  "p95": 23.521,
+                  "max": 252.268
+                },
+                "intent": {
+                  "n": 244,
+                  "p50": 0.017,
+                  "p95": 0.156,
+                  "max": 5.169
+                },
+                "ack": {
+                  "n": 244,
+                  "p50": 24.705,
+                  "p95": 103.078,
+                  "max": 208.377
+                },
+                "ownerRelease": {
+                  "n": 244,
+                  "p50": 0.088,
+                  "p95": 0.268,
+                  "max": 1.114
+                },
+                "coreExpose": {
+                  "n": 244,
+                  "p50": 0.025,
+                  "p95": 0.039,
+                  "max": 0.151
+                }
+              },
+              "examples": [
+                {
+                  "x": 15,
+                  "z": 0,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 218.334,
+                  "flags": "1101"
+                },
+                {
+                  "x": 15,
+                  "z": 0,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 218.487,
+                  "flags": "1101"
+                },
+                {
+                  "x": 15,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 14.807,
+                  "flags": "1101"
+                },
+                {
+                  "x": 15,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 14.911,
+                  "flags": "1101"
+                },
+                {
+                  "x": 21,
+                  "z": 1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 50.145,
+                  "flags": "1101"
+                },
+                {
+                  "x": 21,
+                  "z": 1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 50.282,
+                  "flags": "1101"
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 362,
+              "kinds": {
+                "STORAGE": 70,
+                "CONFIRM": 70,
+                "AVAILABLE": 69,
+                "SCHEDULE": 17,
+                "PERSIST_START": 17,
+                "DIGEST_START": 17,
+                "DIGEST_END": 17,
+                "NATIVE_SAVE": 17,
+                "INTENTS_END": 17,
+                "ACK_DURABLE": 17,
+                "OWNER_CLEAR": 17,
+                "PERSIST_END": 17
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "noNewSchedule": 53,
+                "freshDurable": 16
+              },
+              "invalidChains": 0,
+              "partialChains": 1,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 38
+              },
+              "held": {},
+              "distinctMotionHeldCoords": 0,
+              "timingMs": {
+                "storageHold": {
+                  "n": 16,
+                  "p50": 176.341,
+                  "p95": 326.01,
+                  "max": 326.01
+                },
+                "scheduleDelay": {
+                  "n": 16,
+                  "p50": 31.356,
+                  "p95": 206.78,
+                  "max": 206.78
+                },
+                "digest": {
+                  "n": 16,
+                  "p50": 42.54,
+                  "p95": 89.932,
+                  "max": 89.932
+                },
+                "save": {
+                  "n": 16,
+                  "p50": 9.171,
+                  "p95": 34.016,
+                  "max": 34.016
+                },
+                "intent": {
+                  "n": 16,
+                  "p50": 0.027,
+                  "p95": 0.729,
+                  "max": 0.729
+                },
+                "ack": {
+                  "n": 16,
+                  "p50": 36.162,
+                  "p95": 100.597,
+                  "max": 100.597
+                },
+                "ownerRelease": {
+                  "n": 16,
+                  "p50": 0.33,
+                  "p95": 1.136,
+                  "max": 1.136
+                },
+                "coreExpose": {
+                  "n": 16,
+                  "p50": 0.031,
+                  "p95": 0.05,
+                  "max": 0.05
+                }
+              },
+              "examples": [],
+              "motionStatus": "no-hold-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2796589056,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=16,4 writes=556 water=118 loot=1 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77",
+            "P121_PORTAL_TARGET_LOCAL source=16,4 target=17,4 writes=45 water=12 loot=0 bounds=263,58,71:272,67,77"
+          ],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=896 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1024 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_264",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_674"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2048 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2176 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2432 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2560 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2688 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2816 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=5688025 hits=1835008 admitted=2022 rejected=0 shadows=32796 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12026800 hits=2621440 admitted=3190 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7105603 hits=2097152 admitted=2639 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13437212 hits=2883584 admitted=3602 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7506107 hits=2359296 admitted=2826 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13860518 hits=3145728 admitted=3832 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8876084 hits=2621440 admitted=3258 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=11905637 hits=2883584 admitted=3816 rejected=0 shadows=32812 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=2314 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=2546 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=32768 borrowed=115307 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    },
+    {
+      "job": 164308049577,
+      "stage": 601,
+      "seed": 20261228,
+      "exact": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 77 off= 80 on= 77",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 77 off= 80 on= 77"
+      ],
+      "artifact": "https://github.com/fjdjkd619-source/PNXRTP/actions/runs/53061711816/artifacts/18369834574",
+      "summary": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 46.569,
+            "R16FixtureB": 46.569
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.167,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.208,
+                "actualForwardBlocks": 177.053,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 111
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.167,
+                "actualForwardBlocks": 122.125,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.208,
+                "actualForwardBlocks": 177.053,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 111
+              }
+            ]
+          },
+          "tps": 17.27,
+          "p95": 1066.37,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 30.546,
+            "R16FixtureB": 30.546
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=1 thread=PNX-Terra-dependency-retry"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=4 active=12 target=19,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=13 target=20,1",
+            "P121_ORDINARY_NEAR_PICK n=6 active=15 target=20,-1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=10,1",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=11,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=11,1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              3,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ],
+            [
+              4,
+              2,
+              16
+            ],
+            [
+              4,
+              1,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=378 retained=67054",
+            "P121_ANCHOR_WEIGHT_SIZE n=12288 encoded=378 retained=67054",
+            "P121_ANCHOR_WEIGHT_SIZE n=16384 encoded=302 retained=66634"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=81920 rows=30 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=86016 rows=30 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=28109663 header=61430",
+            "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=30186467 header=65526"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=458752",
+            "P121_PLACEMENT_IDENTITY n=524288"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                -1,
+                4,
+                12,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "publicationTrace": {
+            "fresh": {
+              "events": 2634,
+              "kinds": {
+                "STORAGE": 220,
+                "SCHEDULE": 220,
+                "PERSIST_START": 220,
+                "DIGEST_START": 220,
+                "DIGEST_END": 220,
+                "NATIVE_SAVE": 220,
+                "INTENTS_END": 220,
+                "ACK_DURABLE": 220,
+                "OWNER_CLEAR": 220,
+                "PERSIST_END": 220,
+                "CONFIRM": 217,
+                "AVAILABLE": 217
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "freshDurable": 217
+              },
+              "invalidChains": 0,
+              "partialChains": 3,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 210,
+                "motion": 96
+              },
+              "held": {
+                "motionHeld": 2,
+                "motionLinked": 2,
+                "motionAt_STORAGE": 2,
+                "otherHeld": 2,
+                "otherLinked": 2,
+                "otherAt_SCHEDULE": 2
+              },
+              "distinctMotionHeldCoords": 1,
+              "timingMs": {
+                "storageHold": {
+                  "n": 217,
+                  "p50": 198.809,
+                  "p95": 740.887,
+                  "max": 1263.158
+                },
+                "scheduleDelay": {
+                  "n": 217,
+                  "p50": 114.373,
+                  "p95": 682.287,
+                  "max": 1196.646
+                },
+                "digest": {
+                  "n": 217,
+                  "p50": 28.782,
+                  "p95": 107.268,
+                  "max": 266.604
+                },
+                "save": {
+                  "n": 217,
+                  "p50": 6.614,
+                  "p95": 24.714,
+                  "max": 127.506
+                },
+                "intent": {
+                  "n": 217,
+                  "p50": 0.018,
+                  "p95": 0.179,
+                  "max": 3.952
+                },
+                "ack": {
+                  "n": 217,
+                  "p50": 27.176,
+                  "p95": 92.176,
+                  "max": 153.489
+                },
+                "ownerRelease": {
+                  "n": 217,
+                  "p50": 0.098,
+                  "p95": 0.365,
+                  "max": 3.44
+                },
+                "coreExpose": {
+                  "n": 217,
+                  "p50": 0.028,
+                  "p95": 0.052,
+                  "max": 0.092
+                }
+              },
+              "examples": [
+                {
+                  "x": 16,
+                  "z": 1,
+                  "name": "R16FixtureA",
+                  "stage": "STORAGE",
+                  "ageMs": 50.3,
+                  "flags": "1101"
+                },
+                {
+                  "x": 16,
+                  "z": 1,
+                  "name": "R16FixtureB",
+                  "stage": "STORAGE",
+                  "ageMs": 50.504,
+                  "flags": "1101"
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 581,
+              "kinds": {
+                "STORAGE": 71,
+                "CONFIRM": 66,
+                "AVAILABLE": 66,
+                "SCHEDULE": 42,
+                "PERSIST_START": 42,
+                "DIGEST_START": 42,
+                "DIGEST_END": 42,
+                "NATIVE_SAVE": 42,
+                "INTENTS_END": 42,
+                "ACK_DURABLE": 42,
+                "OWNER_CLEAR": 42,
+                "PERSIST_END": 42
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "noNewSchedule": 29,
+                "freshDurable": 37
+              },
+              "invalidChains": 0,
+              "partialChains": 5,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 59
+              },
+              "held": {},
+              "distinctMotionHeldCoords": 0,
+              "timingMs": {
+                "storageHold": {
+                  "n": 37,
+                  "p50": 234.011,
+                  "p95": 596.425,
+                  "max": 842.683
+                },
+                "scheduleDelay": {
+                  "n": 37,
+                  "p50": 118.302,
+                  "p95": 499.01,
+                  "max": 556.835
+                },
+                "digest": {
+                  "n": 37,
+                  "p50": 47.925,
+                  "p95": 178.311,
+                  "max": 219.547
+                },
+                "save": {
+                  "n": 37,
+                  "p50": 8.462,
+                  "p95": 31.824,
+                  "max": 57.18
+                },
+                "intent": {
+                  "n": 37,
+                  "p50": 0.026,
+                  "p95": 0.132,
+                  "max": 3.945
+                },
+                "ack": {
+                  "n": 37,
+                  "p50": 40.119,
+                  "p95": 150.068,
+                  "max": 217.795
+                },
+                "ownerRelease": {
+                  "n": 37,
+                  "p50": 0.202,
+                  "p95": 2.231,
+                  "max": 2.491
+                },
+                "coreExpose": {
+                  "n": 37,
+                  "p50": 0.034,
+                  "p95": 0.062,
+                  "max": 0.355
+                }
+              },
+              "examples": [],
+              "motionStatus": "no-hold-witness"
+            }
+          },
+          "emptyTailRetry": [],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2704830464,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1152 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.KernelSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_255",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_761"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2304 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2432 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2560 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2688 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2816 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=4960007 hits=1048576 admitted=1433 rejected=0 shadows=32784 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7576367 hits=1310720 admitted=1982 rejected=0 shadows=32788 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=6885297 hits=2097152 admitted=2900 rejected=0 shadows=32800 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=7894492 hits=1572864 admitted=2204 rejected=0 shadows=32792 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7204986 hits=2359296 admitted=3108 rejected=0 shadows=32804 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=7543549 hits=2621440 admitted=3394 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=8864539 hits=2883584 admitted=3904 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=14346735 hits=1835008 admitted=3422 rejected=0 shadows=32796 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=12288",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=16384",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=3614 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=3838 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=53248 borrowed=233306 fallback=0"
+          ]
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 47.572,
+            "R16FixtureB": 47.572
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.917,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 149.323,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 206
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.917,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.292,
+                "actualForwardBlocks": 149.323,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 1,
+                "window6sCount": 20,
+                "window6sBelowSix": 2,
+                "window6sZero": 0,
+                "corrections": 206
+              }
+            ]
+          },
+          "tps": 18.11,
+          "p95": 1017.68,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 31.039,
+            "R16FixtureB": 31.039
+          },
+          "pressure": [],
+          "freshDeferrals": [],
+          "coldDeferrals": [],
+          "ascii": [
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW name=128",
+            "P121_ASCII_SHADOW hash=128",
+            "P121_ASCII_SHADOW family=128",
+            "P121_ASCII_SHADOW name=128"
+          ],
+          "controlScratch": [
+            "P121_CONTROL_SCRATCH n=131072 thread=ComputeThreadPool-thread-1"
+          ],
+          "near": [
+            "P121_ORDINARY_NEAR_PICK n=3 active=8 target=16,1",
+            "P121_ORDINARY_NEAR_PICK n=4 active=9 target=16,-1",
+            "P121_ORDINARY_NEAR_PICK n=5 active=10 target=17,1"
+          ],
+          "forward": [
+            "P121_ORDINARY_FORWARD_PICK n=6 active=16 target=7,0",
+            "P121_ORDINARY_FORWARD_PICK n=7 active=16 target=8,-1",
+            "P121_ORDINARY_FORWARD_PICK n=8 active=16 target=8,1"
+          ],
+          "forwardCap": [
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ],
+            [
+              4,
+              4,
+              16
+            ]
+          ],
+          "anchorWeight": [
+            "P121_ANCHOR_WEIGHT_SIZE n=8 encoded=231 retained=66325",
+            "P121_ANCHOR_WEIGHT_SIZE n=4096 encoded=332 retained=66916",
+            "P121_ANCHOR_WEIGHT_SIZE n=8192 encoded=302 retained=66634"
+          ],
+          "asciiRows": [
+            "P121_ASCII_SELECTED_ROW n=81920 rows=32 fallback=0",
+            "P121_ASCII_SELECTED_ROW n=86016 rows=24 fallback=0"
+          ],
+          "payloadReuse": [
+            "P121_SELECTED_PAYLOAD_REUSE n=61440 bytes=25841137 header=61437",
+            "P121_SELECTED_PAYLOAD_REUSE n=65536 bytes=27306187 header=65533"
+          ],
+          "placementIdentity": [
+            "P121_PLACEMENT_IDENTITY n=458752",
+            "P121_PLACEMENT_IDENTITY n=524288"
+          ],
+          "taskSubmit": {
+            "budgetFresh": [
+              [
+                4,
+                4,
+                4,
+                2
+              ]
+            ],
+            "budgetCold": [
+              [
+                4,
+                4,
+                4,
+                2
+              ]
+            ],
+            "traceMarkers": 0,
+            "budgetFailures": 0
+          },
+          "publicationTrace": {
+            "fresh": {
+              "events": 1824,
+              "kinds": {
+                "STORAGE": 152,
+                "SCHEDULE": 152,
+                "PERSIST_START": 152,
+                "DIGEST_START": 152,
+                "DIGEST_END": 152,
+                "NATIVE_SAVE": 152,
+                "INTENTS_END": 152,
+                "ACK_DURABLE": 152,
+                "OWNER_CLEAR": 152,
+                "PERSIST_END": 152,
+                "CONFIRM": 152,
+                "AVAILABLE": 152
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "freshDurable": 152
+              },
+              "invalidChains": 0,
+              "partialChains": 0,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 210,
+                "motion": 96
+              },
+              "held": {
+                "otherHeld": 1,
+                "otherLinked": 1,
+                "otherAt_SCHEDULE": 1,
+                "motionHeld": 8,
+                "motionLinked": 8,
+                "motionAt_SCHEDULE": 8
+              },
+              "distinctMotionHeldCoords": 2,
+              "timingMs": {
+                "storageHold": {
+                  "n": 152,
+                  "p50": 172.526,
+                  "p95": 5104.664,
+                  "max": 5513.676
+                },
+                "scheduleDelay": {
+                  "n": 152,
+                  "p50": 86.426,
+                  "p95": 5049.598,
+                  "max": 5449.255
+                },
+                "digest": {
+                  "n": 152,
+                  "p50": 24.174,
+                  "p95": 63.8,
+                  "max": 135.325
+                },
+                "save": {
+                  "n": 152,
+                  "p50": 5.803,
+                  "p95": 20.527,
+                  "max": 59.223
+                },
+                "intent": {
+                  "n": 152,
+                  "p50": 0.017,
+                  "p95": 0.182,
+                  "max": 6.86
+                },
+                "ack": {
+                  "n": 152,
+                  "p50": 23.056,
+                  "p95": 69.611,
+                  "max": 913.686
+                },
+                "ownerRelease": {
+                  "n": 152,
+                  "p50": 0.104,
+                  "p95": 0.467,
+                  "max": 2.899
+                },
+                "coreExpose": {
+                  "n": 152,
+                  "p50": 0.027,
+                  "p95": 0.055,
+                  "max": 0.08
+                }
+              },
+              "examples": [
+                {
+                  "x": 6,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 3749.515,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": 0,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 3749.428,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 3750.475,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": 0,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 3750.388,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": -1,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 4767.261,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": 0,
+                  "name": "R16FixtureB",
+                  "stage": "SCHEDULE",
+                  "ageMs": 4767.175,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": -1,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 4767.433,
+                  "flags": "1101"
+                },
+                {
+                  "x": 6,
+                  "z": 0,
+                  "name": "R16FixtureA",
+                  "stage": "SCHEDULE",
+                  "ageMs": 4767.346,
+                  "flags": "1101"
+                }
+              ],
+              "motionStatus": "positive"
+            },
+            "cold": {
+              "events": 550,
+              "kinds": {
+                "STORAGE": 64,
+                "CONFIRM": 63,
+                "AVAILABLE": 63,
+                "SCHEDULE": 40,
+                "PERSIST_START": 40,
+                "DIGEST_START": 40,
+                "DIGEST_END": 40,
+                "NATIVE_SAVE": 40,
+                "INTENTS_END": 40,
+                "ACK_DURABLE": 40,
+                "OWNER_CLEAR": 40,
+                "PERSIST_END": 40
+              },
+              "dropped": 0,
+              "malformed": 0,
+              "completeChains": {
+                "noNewSchedule": 24,
+                "freshDurable": 39
+              },
+              "invalidChains": 0,
+              "partialChains": 1,
+              "orphanAuthorityEvents": {},
+              "samples": {
+                "all": 60
+              },
+              "held": {},
+              "distinctMotionHeldCoords": 0,
+              "timingMs": {
+                "storageHold": {
+                  "n": 39,
+                  "p50": 193.506,
+                  "p95": 645.232,
+                  "max": 734.411
+                },
+                "scheduleDelay": {
+                  "n": 39,
+                  "p50": 48.636,
+                  "p95": 399.145,
+                  "max": 570.749
+                },
+                "digest": {
+                  "n": 39,
+                  "p50": 53.693,
+                  "p95": 166.671,
+                  "max": 319.69
+                },
+                "save": {
+                  "n": 39,
+                  "p50": 8.172,
+                  "p95": 87.209,
+                  "max": 104.481
+                },
+                "intent": {
+                  "n": 39,
+                  "p50": 0.027,
+                  "p95": 0.055,
+                  "max": 1.089
+                },
+                "ack": {
+                  "n": 39,
+                  "p50": 56.931,
+                  "p95": 151.617,
+                  "max": 152.103
+                },
+                "ownerRelease": {
+                  "n": 39,
+                  "p50": 0.328,
+                  "p95": 3.024,
+                  "max": 4.191
+                },
+                "coreExpose": {
+                  "n": 39,
+                  "p50": 0.033,
+                  "p95": 0.059,
+                  "max": 0.085
+                }
+              },
+              "examples": [],
+              "motionStatus": "no-hold-witness"
+            }
+          },
+          "emptyTailRetry": [
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true",
+            "P121_EMPTY_TAIL_READMISSION admitted=true exactEmpty=true"
+          ],
+          "fullTailAdmissions": [
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864",
+            "P121_FULL_TAIL_ADMITTED weight=67108864"
+          ],
+          "targetCgroup": {
+            "memoryMax": 6442450944,
+            "swapMax": 0,
+            "cpuMax": "300000 100000",
+            "heapMiB": 3328,
+            "freshAttached": true,
+            "coldAttached": true
+          },
+          "memoryPeak": 2543026176,
+          "preflightSizeDelta": [],
+          "preflightSizeShadow": [],
+          "anchorStagingWait": [],
+          "anchorStagingResumed": [],
+          "portalTargetLocal": [],
+          "directExprMemo": [],
+          "directExprShadow": [],
+          "extraGraphAdmissions": [
+            "P121_MEMO_EXTRA_GRAPH n=1280 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1408 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=1536 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1664 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1792 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=1920 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_EXTRA_GRAPH n=2048 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_EXTRA_GRAPH n=2176 root=com.dfsek.terra.addons.noise.samplers.TranslateSampler"
+          ],
+          "nativeMathMarks": [
+            "P121_MEMO_NATIVE_MATH_MARK n=3 class=com/dfsek/paralithic/ExpressionIMPL_3",
+            "P121_MEMO_NATIVE_MATH_MARK n=4 class=com/dfsek/paralithic/ExpressionIMPL_4",
+            "P121_MEMO_NATIVE_MATH_MARK n=5 class=com/dfsek/paralithic/ExpressionIMPL_6",
+            "P121_MEMO_NATIVE_MATH_MARK n=6 class=com/dfsek/paralithic/ExpressionIMPL_13",
+            "P121_MEMO_NATIVE_MATH_MARK n=7 class=com/dfsek/paralithic/ExpressionIMPL_14",
+            "P121_MEMO_NATIVE_MATH_MARK n=8 class=com/dfsek/paralithic/ExpressionIMPL_22",
+            "P121_MEMO_NATIVE_MATH_MARK n=32 class=com/dfsek/paralithic/ExpressionIMPL_260",
+            "P121_MEMO_NATIVE_MATH_MARK n=64 class=com/dfsek/paralithic/ExpressionIMPL_693"
+          ],
+          "nativeMathGraph": [
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2688 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2816 root=com.dfsek.terra.addons.noise.samplers.noise.ExpressionFunction",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=2944 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3072 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3200 root=com.dfsek.terra.addons.noise.samplers.DomainWarpedSampler",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3328 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3456 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer",
+            "P121_MEMO_NATIVE_MATH_GRAPH n=3584 root=com.dfsek.terra.addons.noise.normalizer.ExpressionNormalizer"
+          ],
+          "scopedMemoHits": [
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=14196806 hits=2621440 admitted=3170 rejected=0 shadows=32808 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=11896466 hits=2883584 admitted=3563 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=15784224 hits=2883584 admitted=3617 rejected=0 shadows=32812 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=17450500 hits=3145728 admitted=4037 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=12249615 hits=3145728 admitted=3889 rejected=0 shadows=32816 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=19355717 hits=3407872 admitted=4425 rejected=0 shadows=32820 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-1 calls=13556047 hits=3407872 admitted=4360 rejected=0 shadows=32820 slots=8192",
+            "P121_SCOPED_NOISE_MEMO thread=ComputeThreadPool-thread-0 calls=19690693 hits=3670016 admitted=4692 rejected=0 shadows=32824 slots=8192"
+          ],
+          "scopedMemoShadow": [
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=20480",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=24576",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-1 n=32768",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=28672",
+            "P121_SCOPED_NOISE_MEMO_SHADOW thread=ComputeThreadPool-thread-0 n=32768"
+          ],
+          "scalarUsed": 2,
+          "digestEnvelope": [
+            "P121_TARGET_DIGEST_ENVELOPE n=7 lookups=1646 retries=0",
+            "P121_TARGET_DIGEST_ENVELOPE n=8 lookups=1964 retries=0"
+          ],
+          "airFast": [
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-0",
+            "P121_AIR_TYPE_FAST n=1 thread=ComputeThreadPool-thread-1"
+          ],
+          "lookupEnvelope": [
+            "P121_LOOKUP_ENVELOPE n=49152 borrowed=244410 fallback=0"
+          ]
+        }
+      },
+      "release": false
+    }
+  ]
+}
