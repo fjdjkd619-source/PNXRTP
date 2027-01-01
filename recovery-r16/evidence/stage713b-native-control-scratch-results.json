@@ -1,0 +1,537 @@
+{
+  "stage": "713b",
+  "run": 53203643464,
+  "status": "NATIVE_FIXED_COLD_FUNCTIONAL_AND_ALLOCATION_POSITIVE_CPU_MIXED",
+  "scope": "native cloud-only headless fixed12 paired fresh/cold, Stage703 base; no movement or Nexuz or release",
+  "jobs": [
+    {
+      "seed": 999,
+      "job": 164756258434,
+      "artifact": 18426384621,
+      "result": {
+        "actualControlAllocationProof": {
+          "frozen": {
+            "bytes": 8482632,
+            "iterations": 10000,
+            "wallNs": 116851103
+          },
+          "off": {
+            "bytes": 8478816,
+            "iterations": 10000,
+            "wallNs": 115901373
+          },
+          "on": {
+            "bytes": 4979008,
+            "iterations": 10000,
+            "wallNs": 102584048
+          },
+          "savedBytesOffToOn": 3499808
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact production-shaped Stage703 core + identical Stage713 scratch adapter OFF/ON; no player movement, no Nexuz, no release claim",
+        "statistics": {
+          "cold": {
+            "allocBytes": {
+              "medianReductionPct": 8.289,
+              "offMedian": 6303772,
+              "offTotal": 246600672,
+              "onMedian": 5781256,
+              "onTotal": 225536040,
+              "totalReductionPct": 8.542
+            },
+            "controlExactLowerBounds": {
+              "off": {
+                "expandedReads": 0,
+                "shortReads": 0
+              },
+              "on": {
+                "expandedReads": 0,
+                "shortReads": 304128
+              }
+            },
+            "cpuNs": {
+              "medianReductionPct": -1.661,
+              "offMedian": 28545195,
+              "offTotal": 1146486917,
+              "onMedian": 29019195,
+              "onTotal": 1145361377,
+              "totalReductionPct": 0.098
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "14.285714149475098",
+                "ownerAllocBytes": "2085992",
+                "ownerCpuNs": "128394338",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "2",
+                "phase": "cold",
+                "processCpuNs": "52050000000",
+                "targets": "12",
+                "wallNs": "26397796245"
+              },
+              "on": {
+                "minLevelTps": "14.109347343444824",
+                "ownerAllocBytes": "2112336",
+                "ownerCpuNs": "130420034",
+                "peakFlight": "12",
+                "peakPending": "22",
+                "peakSuspended": "2",
+                "phase": "cold",
+                "processCpuNs": "52400000000",
+                "targets": "12",
+                "wallNs": "26348168845"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "wallNs": {
+              "medianReductionPct": -0.688,
+              "offMedian": 29041200,
+              "offTotal": 1163380500,
+              "onMedian": 29241041,
+              "onTotal": 1158102475,
+              "totalReductionPct": 0.454
+            }
+          },
+          "fresh": {
+            "allocBytes": {
+              "medianReductionPct": 6.761,
+              "offMedian": 6420416,
+              "offTotal": 251162232,
+              "onMedian": 5986308,
+              "onTotal": 233666576,
+              "totalReductionPct": 6.966
+            },
+            "controlExactLowerBounds": {
+              "off": {
+                "expandedReads": 0,
+                "shortReads": 0
+              },
+              "on": {
+                "expandedReads": 0,
+                "shortReads": 842752
+              }
+            },
+            "cpuNs": {
+              "medianReductionPct": -4.396,
+              "offMedian": 28251527.5,
+              "offTotal": 1109789628,
+              "onMedian": 29493591,
+              "onTotal": 1157961895,
+              "totalReductionPct": -4.341
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "14.261744499206543",
+                "ownerAllocBytes": "208561144",
+                "ownerCpuNs": "1375695516",
+                "peakFlight": "12",
+                "peakPending": "90",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "163330000000",
+                "targets": "12",
+                "wallNs": "77948236737"
+              },
+              "on": {
+                "minLevelTps": "14.0",
+                "ownerAllocBytes": "194703736",
+                "ownerCpuNs": "1353488812",
+                "peakFlight": "12",
+                "peakPending": "112",
+                "peakSuspended": "17",
+                "phase": "fresh",
+                "processCpuNs": "154280000000",
+                "targets": "12",
+                "wallNs": "75997551915"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "wallNs": {
+              "medianReductionPct": -4.381,
+              "offMedian": 28238716.5,
+              "offTotal": 1117934753,
+              "onMedian": 29475857.5,
+              "onTotal": 1165809055,
+              "totalReductionPct": -4.282
+            }
+          }
+        }
+      },
+      "overlay": {
+        "nativeOld": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+        "nativeNew": "7f70a68cc6dbdebde2ec78c36d08d76d281524c6cd6efb4bf35eac5f43d294a6",
+        "changed": [
+          "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.class"
+        ],
+        "added": [
+          "org/powernukkitx/terra/crosschunk/journal/JournalControlScratch$Scratch.class",
+          "org/powernukkitx/terra/crosschunk/journal/JournalControlScratch.class"
+        ],
+        "unchanged": 6336,
+        "productionAcceptance": false
+      },
+      "methodProof": "before=d6f1f56c17a42551f2c23c565c342d11325301232f2f04ecf566e1a0374af925 after=c9be371d0245ca353258e081b1a9d8991a711408759eeccee30fbc6897eb8bd1 method=readControl(Ljava/nio/file/Path;)Ljava/lang/String; nestedFrozen=true",
+      "streamProof": "cases=192 reentrant=true",
+      "contractOutput": [
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS",
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS",
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS"
+      ],
+      "allocationReductionPct": 41.27708397021471,
+      "artifactDigest": "sha256:15e8f2a7e230b0b06f2922798042594bda76ee107e568a9a373a619378cfb4d6",
+      "contractsFrozenOffOnExact": true
+    },
+    {
+      "seed": 20261228,
+      "job": 164756258780,
+      "artifact": 18426788644,
+      "result": {
+        "actualControlAllocationProof": {
+          "frozen": {
+            "bytes": 8484648,
+            "iterations": 10000,
+            "wallNs": 74915787
+          },
+          "off": {
+            "bytes": 8481912,
+            "iterations": 10000,
+            "wallNs": 84839278
+          },
+          "on": {
+            "bytes": 4966088,
+            "iterations": 10000,
+            "wallNs": 101732369
+          },
+          "savedBytesOffToOn": 3515824
+        },
+        "fixedEquivalence": {
+          "fixedCold_off": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCold_on": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_cold": {
+            "common": 12,
+            "mismatches": []
+          },
+          "fixedCrossArm_fresh": {
+            "common": 12,
+            "mismatches": []
+          },
+          "nativePrephysicsCrossArm": {
+            "common": 12,
+            "mismatches": []
+          }
+        },
+        "functionalPaired": true,
+        "issues": [],
+        "productionAcceptance": false,
+        "quietOwnerMeasurementComparable": true,
+        "scope": "cloud-only exact production-shaped Stage703 core + identical Stage713 scratch adapter OFF/ON; no player movement, no Nexuz, no release claim",
+        "statistics": {
+          "cold": {
+            "allocBytes": {
+              "medianReductionPct": 11.367,
+              "offMedian": 10718124,
+              "offTotal": 463891104,
+              "onMedian": 9499788,
+              "onTotal": 411417168,
+              "totalReductionPct": 11.312
+            },
+            "controlExactLowerBounds": {
+              "off": {
+                "expandedReads": 0,
+                "shortReads": 0
+              },
+              "on": {
+                "expandedReads": 0,
+                "shortReads": 394240
+              }
+            },
+            "cpuNs": {
+              "medianReductionPct": 1.325,
+              "offMedian": 47026881,
+              "offTotal": 2059892624,
+              "onMedian": 46403940,
+              "onTotal": 2030144640,
+              "totalReductionPct": 1.444
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "13.687601089477539",
+                "ownerAllocBytes": "2108816",
+                "ownerCpuNs": "115646588",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "50450000000",
+                "targets": "12",
+                "wallNs": "26348083651"
+              },
+              "on": {
+                "minLevelTps": "14.178482055664062",
+                "ownerAllocBytes": "2063208",
+                "ownerCpuNs": "98507029",
+                "peakFlight": "12",
+                "peakPending": "20",
+                "peakSuspended": "3",
+                "phase": "cold",
+                "processCpuNs": "47960000000",
+                "targets": "12",
+                "wallNs": "25298186495"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "wallNs": {
+              "medianReductionPct": 1.309,
+              "offMedian": 47014875,
+              "offTotal": 2068643420,
+              "onMedian": 46399270.5,
+              "onTotal": 2030688199,
+              "totalReductionPct": 1.835
+            }
+          },
+          "fresh": {
+            "allocBytes": {
+              "medianReductionPct": 6.955,
+              "offMedian": 10668688,
+              "offTotal": 461720928,
+              "onMedian": 9926696,
+              "onTotal": 429758256,
+              "totalReductionPct": 6.923
+            },
+            "controlExactLowerBounds": {
+              "off": {
+                "expandedReads": 0,
+                "shortReads": 0
+              },
+              "on": {
+                "expandedReads": 0,
+                "shortReads": 1016832
+              }
+            },
+            "cpuNs": {
+              "medianReductionPct": -0.203,
+              "offMedian": 46911591.5,
+              "offTotal": 2101493241,
+              "onMedian": 47006988.5,
+              "onTotal": 2028063289,
+              "totalReductionPct": 3.494
+            },
+            "generationInclusive": {
+              "off": {
+                "minLevelTps": "11.191046714782715",
+                "ownerAllocBytes": "340113200",
+                "ownerCpuNs": "1884695796",
+                "peakFlight": "12",
+                "peakPending": "80",
+                "peakSuspended": "15",
+                "phase": "fresh",
+                "processCpuNs": "156560000000",
+                "targets": "12",
+                "wallNs": "76298098701"
+              },
+              "on": {
+                "minLevelTps": "3.809523820877075",
+                "ownerAllocBytes": "316906848",
+                "ownerCpuNs": "1838481351",
+                "peakFlight": "12",
+                "peakPending": "121",
+                "peakSuspended": "16",
+                "phase": "fresh",
+                "processCpuNs": "137170000000",
+                "targets": "12",
+                "wallNs": "72598915197"
+              }
+            },
+            "quietComparable": true,
+            "samplesOff": 36,
+            "samplesOn": 36,
+            "wallNs": {
+              "medianReductionPct": -0.217,
+              "offMedian": 46903521.5,
+              "offTotal": 2117856436,
+              "onMedian": 47005186,
+              "onTotal": 2027815135,
+              "totalReductionPct": 4.252
+            }
+          }
+        }
+      },
+      "overlay": {
+        "nativeOld": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+        "nativeNew": "a505ef0ec151b27ee07aafffa49c8620f2048cb9a5c9afb82d741fe63e3cfe20",
+        "changed": [
+          "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.class"
+        ],
+        "added": [
+          "org/powernukkitx/terra/crosschunk/journal/JournalControlScratch$Scratch.class",
+          "org/powernukkitx/terra/crosschunk/journal/JournalControlScratch.class"
+        ],
+        "unchanged": 6336,
+        "productionAcceptance": false
+      },
+      "methodProof": "before=d6f1f56c17a42551f2c23c565c342d11325301232f2f04ecf566e1a0374af925 after=c9be371d0245ca353258e081b1a9d8991a711408759eeccee30fbc6897eb8bd1 method=readControl(Ljava/nio/file/Path;)Ljava/lang/String; nestedFrozen=true",
+      "streamProof": "cases=192 reentrant=true",
+      "contractOutput": [
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS",
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS",
+        "CONTRACT valid-0 0",
+        "CONTRACT valid-1 14",
+        "CONTRACT valid-2 4",
+        "CONTRACT valid-3 6",
+        "CONTRACT valid-4 127",
+        "CONTRACT valid-5 128",
+        "CONTRACT valid-6 129",
+        "CONTRACT valid-7 65535",
+        "CONTRACT invalid-0 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-1 java.nio.charset.MalformedInputException:Input length = 1",
+        "CONTRACT invalid-2 java.nio.charset.MalformedInputException:Input length = 2",
+        "CONTRACT invalid-3 java.nio.charset.MalformedInputException:Input length = 3",
+        "CONTRACT invalid-4 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT invalid-5 java.io.IOException:Oversized cgroup control: <path>",
+        "CONTRACT missing java.nio.file.NoSuchFileException:<path>",
+        "CONTRACT partial-pair java.nio.file.NoSuchFileException",
+        "CONTRACT dynamic-headroom 50,400,100,1,100",
+        "CONTRACT bad-membership Invalid cgroup v2 membership",
+        "CONTRACT PASS"
+      ],
+      "allocationReductionPct": 41.45084268735634,
+      "artifactDigest": "sha256:48b16dee53b10514e6e908981955978b581628d8cd835d596faac59e4222647a",
+      "contractsFrozenOffOnExact": true
+    }
+  ],
+  "interpretation": [
+    "Both native headless fixed12 phase and native prephysics proof before persisted, raw+ACK+biome+actor+extra+identity exact across arms and cold. Each fixed phase contains 36 actual quiet owner digest measurements.",
+    "Actual 10000 repeated file reads save ~3.50M/3.52M allocated bytes (41.3/41.45%). Wall timings mixed; not a speed claim.",
+    "Real repeated successful short control reads lower bound842752/1016832 fresh,304128/394240 cold; zero expanded path in native trace. This is measured path reduction, not all journal allocations or CPU saved.",
+    "Quiet owner allocation total lower6.966%/8.542% fresh/cold seed999, 6.923%/11.312% seed20261228. CPU total mixed: fresh999 slower4.341%, cold999 approximately equal +0.098%; fresh20261228 +3.494%, cold +1.444%. Movement test necessary."
+  ],
+  "productionAcceptance": false
+}
