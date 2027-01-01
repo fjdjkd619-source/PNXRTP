@@ -1,0 +1,2257 @@
+{
+  "scope": "Stage704 diagnostic profile-only native exact Stage703 two-player cloud pair; JFR empty; no profile attribution/speed/release",
+  "run": 53200021269,
+  "pairs": [
+    {
+      "job": 164744800731,
+      "artifact": 18426196870,
+      "artifactDigest": "0b921cdc3933de868fab63ca1c3065856677a034bda8cfb79bfcc3f66ec69ff1",
+      "proof": {
+        "scope": "actual native hosted loopback synthetic clients, exact Stage703 combined production core with disposable local auth+identity only, identical Stage703 adapter and actor cleanup in each arm; no phone/Nexuz or release",
+        "issues": [],
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off: actual co-travel overlap/separation/direction gate red",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on: actual co-travel overlap/separation/direction gate red"
+        ],
+        "specificCombinedFunctionalProofPass": true,
+        "cacheWitness": {
+          "off": {
+            "markers": 71,
+            "hitsLowerBound": 3761341,
+            "capturesLowerBound": 720,
+            "maxObservedBytes": 22023880,
+            "maxObservedEntries": 704,
+            "closeCleared": true,
+            "shadowCells": 0,
+            "shadowMismatches": 0
+          },
+          "on": {
+            "markers": 66,
+            "hitsLowerBound": 3507724,
+            "capturesLowerBound": 669,
+            "maxObservedBytes": 20676830,
+            "maxObservedEntries": 657,
+            "closeCleared": true,
+            "shadowCells": 0,
+            "shadowMismatches": 0
+          }
+        },
+        "hardware": {
+          "off": {
+            "cgroupPeakBytes": 2336632832,
+            "cpuUsec": 323769633,
+            "throttledUsec": 3467,
+            "resourceSamples": {
+              "cgroupSampleCount": 388,
+              "cgroupSampledSeconds": 193.833,
+              "cpuUsec": 323769633,
+              "throttledUsec": 3467,
+              "averageCpuCores": 1.670353515655229,
+              "peakResidentSampleBytes": 2308583424,
+              "tickSamples": 178,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16,
+              "minLevelTPS": 2.901,
+              "peakHeapUsedBytes": 1460313816,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1314.94
+            },
+            "startupSeconds": 14.015,
+            "spawnSeconds": {
+              "R16FixtureA": 100.689,
+              "R16FixtureB": 101.692
+            }
+          },
+          "on": {
+            "cgroupPeakBytes": 2481639424,
+            "cpuUsec": 293679125,
+            "throttledUsec": 2154,
+            "resourceSamples": {
+              "cgroupSampleCount": 356,
+              "cgroupSampledSeconds": 177.527,
+              "cpuUsec": 293679125,
+              "throttledUsec": 2154,
+              "averageCpuCores": 1.6542786449385163,
+              "peakResidentSampleBytes": 2457260032,
+              "tickSamples": 161,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.9,
+              "minLevelTPS": 3,
+              "peakHeapUsedBytes": 1513614632,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1595.62
+            },
+            "startupSeconds": 15.016,
+            "spawnSeconds": {
+              "R16FixtureA": 84.651,
+              "R16FixtureB": 84.651
+            }
+          }
+        },
+        "rawAckCommon": 126,
+        "rawCommon": 126,
+        "ackCommon": 126,
+        "rawNonemptyCommon": 126,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "motion": {
+          "off": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798838109597,
+                  "wallEndMs": 1798838141597,
+                  "seconds": 32,
+                  "received": 64,
+                  "receivedLogCount": 64,
+                  "receivedPerSecond": 2,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 5,
+                  "rollingZero": 3,
+                  "maxReceiveGapSeconds": 8.843707728,
+                  "radialBlocks": 95.02293234793379,
+                  "startXZ": [
+                    1.457,
+                    2.094
+                  ],
+                  "endXZ": [
+                    79.363,
+                    56.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.097,
+                    "cpuUsec": 49275740,
+                    "throttledUsec": 214,
+                    "averageCpuCores": 1.5845817924558638,
+                    "peakResidentSampleBytes": 2050650112,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.16,
+                    "minLevelTPS": 3.333,
+                    "peakHeapUsedBytes": 1454894360,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1194.6
+                  },
+                  "boundedCacheHitMarkers": 15,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838141600,
+                  "wallEndMs": 1798838173600,
+                  "seconds": 32,
+                  "received": 23,
+                  "receivedLogCount": 23,
+                  "receivedPerSecond": 0.71875,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 19,
+                  "rollingZero": 13,
+                  "maxReceiveGapSeconds": 19.658520045,
+                  "radialBlocks": 89.67991285120654,
+                  "startXZ": [
+                    79.363,
+                    56.5
+                  ],
+                  "endXZ": [
+                    161.5,
+                    92.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 29,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.609,
+                    "cpuUsec": 49471767,
+                    "throttledUsec": 864,
+                    "averageCpuCores": 1.5651164858110032,
+                    "peakResidentSampleBytes": 2076405760,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16,
+                    "minLevelTPS": 9,
+                    "peakHeapUsedBytes": 1453462936,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1235.51
+                  },
+                  "boundedCacheHitMarkers": 7,
+                  "boundedCacheCaptureMarkers": 2
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798838109559,
+                  "wallEndMs": 1798838141559,
+                  "seconds": 32,
+                  "received": 61,
+                  "receivedLogCount": 61,
+                  "receivedPerSecond": 1.90625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 8,
+                  "rollingZero": 3,
+                  "maxReceiveGapSeconds": 8.806928394,
+                  "radialBlocks": 96.85944212104465,
+                  "startXZ": [
+                    3.5,
+                    -4.5
+                  ],
+                  "endXZ": [
+                    91.958,
+                    34.958
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.097,
+                    "cpuUsec": 49275740,
+                    "throttledUsec": 214,
+                    "averageCpuCores": 1.5845817924558638,
+                    "peakResidentSampleBytes": 2050650112,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.16,
+                    "minLevelTPS": 3.333,
+                    "peakHeapUsedBytes": 1454894360,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1194.6
+                  },
+                  "boundedCacheHitMarkers": 15,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838141562,
+                  "wallEndMs": 1798838173562,
+                  "seconds": 32,
+                  "received": 23,
+                  "receivedLogCount": 23,
+                  "receivedPerSecond": 0.71875,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 18,
+                  "rollingZero": 13,
+                  "maxReceiveGapSeconds": 19.656477007,
+                  "radialBlocks": 101.38276589243362,
+                  "startXZ": [
+                    91.958,
+                    34.958
+                  ],
+                  "endXZ": [
+                    141.342,
+                    123.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.609,
+                    "cpuUsec": 49471767,
+                    "throttledUsec": 864,
+                    "averageCpuCores": 1.5651164858110032,
+                    "peakResidentSampleBytes": 2076405760,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16,
+                    "minLevelTPS": 9,
+                    "peakHeapUsedBytes": 1453462936,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1235.51
+                  },
+                  "boundedCacheHitMarkers": 7,
+                  "boundedCacheCaptureMarkers": 2
+                }
+              ]
+            },
+            "coTravel": {
+              "survival-walk": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 30.999,
+                "maxHorizontalSeparation": 29.154759474226502,
+                "netDirectionCosine": 0.9739745016002609,
+                "matchedRadialBlocks": [
+                  92.06729399737998,
+                  94.53006227121614
+                ]
+              },
+              "survival-sprint": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 31.181,
+                "maxHorizontalSeparation": 35.927592808313776,
+                "netDirectionCosine": 0.8008080920171392,
+                "matchedRadialBlocks": [
+                  90.68164621906683,
+                  99.15353566061073
+                ]
+              }
+            },
+            "routeProtocolComplete": true,
+            "strictNearMotion": false,
+            "coTravelPass": false
+          },
+          "on": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798837909443,
+                  "wallEndMs": 1798837941445,
+                  "seconds": 32.002,
+                  "received": 49,
+                  "receivedLogCount": 49,
+                  "receivedPerSecond": 1.5311543028560715,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 7,
+                  "rollingZero": 0,
+                  "maxReceiveGapSeconds": 5.29481913,
+                  "radialBlocks": 102.7861858422619,
+                  "startXZ": [
+                    -2.5,
+                    -4.5
+                  ],
+                  "endXZ": [
+                    95.5,
+                    26.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.087,
+                    "cpuUsec": 46781264,
+                    "throttledUsec": 273,
+                    "averageCpuCores": 1.504849744266092,
+                    "peakResidentSampleBytes": 2163048448,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.9,
+                    "minLevelTPS": 3,
+                    "peakHeapUsedBytes": 1421768640,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1595.62
+                  },
+                  "boundedCacheHitMarkers": 13,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798837941447,
+                  "wallEndMs": 1798837973448,
+                  "seconds": 32,
+                  "received": 35,
+                  "receivedLogCount": 35,
+                  "receivedPerSecond": 1.09375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 13,
+                  "rollingZero": 6,
+                  "maxReceiveGapSeconds": 8.763882642,
+                  "radialBlocks": 93.70110309382702,
+                  "startXZ": [
+                    95.5,
+                    26.5
+                  ],
+                  "endXZ": [
+                    159.5,
+                    94.939
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 16.5,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.608,
+                    "cpuUsec": 49467532,
+                    "throttledUsec": 0,
+                    "averageCpuCores": 1.5650320172108327,
+                    "peakResidentSampleBytes": 2204164096,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.99,
+                    "minLevelTPS": 10,
+                    "peakHeapUsedBytes": 1513614632,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1322.66
+                  },
+                  "boundedCacheHitMarkers": 10,
+                  "boundedCacheCaptureMarkers": 2
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798837909436,
+                  "wallEndMs": 1798837941436,
+                  "seconds": 32,
+                  "received": 48,
+                  "receivedLogCount": 48,
+                  "receivedPerSecond": 1.5,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 7,
+                  "rollingZero": 0,
+                  "maxReceiveGapSeconds": 5.294817707,
+                  "radialBlocks": 99.33124331246438,
+                  "startXZ": [
+                    3.385,
+                    4.723
+                  ],
+                  "endXZ": [
+                    98.148,
+                    34.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 31,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.087,
+                    "cpuUsec": 46781264,
+                    "throttledUsec": 273,
+                    "averageCpuCores": 1.504849744266092,
+                    "peakResidentSampleBytes": 2163048448,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.9,
+                    "minLevelTPS": 3,
+                    "peakHeapUsedBytes": 1421768640,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1595.62
+                  },
+                  "boundedCacheHitMarkers": 13,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798837941440,
+                  "wallEndMs": 1798837973440,
+                  "seconds": 32,
+                  "received": 35,
+                  "receivedLogCount": 35,
+                  "receivedPerSecond": 1.09375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 13,
+                  "rollingZero": 6,
+                  "maxReceiveGapSeconds": 8.765387628,
+                  "radialBlocks": 82.40594377227896,
+                  "startXZ": [
+                    98.148,
+                    34.5
+                  ],
+                  "endXZ": [
+                    180.061,
+                    25.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 31,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.608,
+                    "cpuUsec": 49467532,
+                    "throttledUsec": 0,
+                    "averageCpuCores": 1.5650320172108327,
+                    "peakResidentSampleBytes": 2204164096,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.99,
+                    "minLevelTPS": 10,
+                    "peakHeapUsedBytes": 1513614632,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1322.66
+                  },
+                  "boundedCacheHitMarkers": 10,
+                  "boundedCacheCaptureMarkers": 2
+                }
+              ]
+            },
+            "coTravel": {
+              "survival-walk": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 30.998,
+                "maxHorizontalSeparation": 14.182649188356878,
+                "netDirectionCosine": 0.999996180003891,
+                "matchedRadialBlocks": [
+                  99.83028927134289,
+                  95.93424375060242
+                ]
+              },
+              "survival-sprint": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 31.323,
+                "maxHorizontalSeparation": 73.12770312268805,
+                "netDirectionCosine": 0.5817227052987374,
+                "matchedRadialBlocks": [
+                  92.44854744667437,
+                  80.57620730712014
+                ]
+              }
+            },
+            "routeProtocolComplete": true,
+            "strictNearMotion": false,
+            "coTravelPass": false
+          }
+        },
+        "routeStartComparable": true,
+        "comparisons": {
+          "R16FixtureA": {
+            "survival-walk": {
+              "startSeparationBlocks": 7.690168073585908,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.46884569714392854,
+              "maxGapSecondsDelta": -3.5488885980000004,
+              "rollingBelow1Off": 5,
+              "rollingBelow1On": 7,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 9,
+              "nearReadyOn": 6,
+              "nearUsedOff": 9,
+              "nearUsedOn": 6,
+              "relativeRadialProgress": 1.0816987363208532,
+              "averageCpuCoresDelta": -0.07973204818977186,
+              "peakHeapUsedDeltaBytes": -33125720
+            },
+            "survival-sprint": {
+              "startSeparationBlocks": 34.06468507119947,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": 0.375,
+              "maxGapSecondsDelta": -10.894637402999999,
+              "rollingBelow1Off": 19,
+              "rollingBelow1On": 13,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 5,
+              "nearReadyOn": 4,
+              "nearUsedOff": 5,
+              "nearUsedOn": 4,
+              "relativeRadialProgress": 1.0448393638527758,
+              "averageCpuCoresDelta": -0.00008446860017041757,
+              "peakHeapUsedDeltaBytes": 60151696
+            }
+          },
+          "R16FixtureB": {
+            "survival-walk": {
+              "startSeparationBlocks": 9.223716929741501,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.40625,
+              "maxGapSecondsDelta": -3.512110687,
+              "rollingBelow1Off": 8,
+              "rollingBelow1On": 7,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 7,
+              "nearReadyOn": 6,
+              "nearUsedOff": 7,
+              "nearUsedOn": 6,
+              "relativeRadialProgress": 1.0255194654985802,
+              "averageCpuCoresDelta": -0.07973204818977186,
+              "peakHeapUsedDeltaBytes": -33125720
+            },
+            "survival-sprint": {
+              "startSeparationBlocks": 6.206920653593049,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": 0.375,
+              "maxGapSecondsDelta": -10.891089379,
+              "rollingBelow1Off": 18,
+              "rollingBelow1On": 13,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 4,
+              "nearReadyOn": 5,
+              "nearUsedOff": 4,
+              "nearUsedOn": 5,
+              "relativeRadialProgress": 0.8128200394504039,
+              "averageCpuCoresDelta": -0.00008446860017041757,
+              "peakHeapUsedDeltaBytes": 60151696
+            }
+          }
+        },
+        "productionAcceptance": false,
+        "actorLifetimeVerifiedSeparatelyStage684b": true,
+        "combinedFlags": "RLE, header, close flag ON; full shadow OFF in both; only JFR differs",
+        "profileAttributionOnly": true,
+        "speedAcceptance": false
+      },
+      "driver": [
+        {
+          "arm": "on",
+          "seed": 999,
+          "profileEnabled": true,
+          "spawns": {
+            "R16FixtureA": 84.651,
+            "R16FixtureB": 84.651
+          },
+          "timeline": {
+            "serverBeginMs": 1798837807756,
+            "serverStartupMs": 1798837822772,
+            "clientBeginMs": 1798837822772,
+            "jointSpawnMs": 1798837907423,
+            "stopRequestedMs": 1798837984167,
+            "serverExitMs": 1798837985283
+          },
+          "ownerRows": [
+            [
+              "3",
+              "true",
+              "false",
+              "true"
+            ]
+          ],
+          "resources": {
+            "cgroupSampleCount": 356,
+            "cgroupSampledSeconds": 177.527,
+            "cpuUsec": 293679125,
+            "throttledUsec": 2154,
+            "averageCpuCores": 1.6542786449385163,
+            "peakResidentSampleBytes": 2457260032,
+            "tickSamples": 161,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16.9,
+            "minLevelTPS": 3,
+            "peakHeapUsedBytes": 1513614632,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1595.62
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798837909443,
+                "wallEndMs": 1798837941445,
+                "seconds": 32.002,
+                "received": 49,
+                "receivedLogCount": 49,
+                "receivedPerSecond": 1.5311543028560715,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 7,
+                "rollingZero": 0,
+                "maxReceiveGapSeconds": 5.29481913,
+                "radialBlocks": 102.7861858422619,
+                "startXZ": [
+                  -2.5,
+                  -4.5
+                ],
+                "endXZ": [
+                  95.5,
+                  26.5
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.087,
+                  "cpuUsec": 46781264,
+                  "throttledUsec": 273,
+                  "averageCpuCores": 1.504849744266092,
+                  "peakResidentSampleBytes": 2163048448,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.9,
+                  "minLevelTPS": 3,
+                  "peakHeapUsedBytes": 1421768640,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1595.62
+                },
+                "boundedCacheHitMarkers": 13,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798837941447,
+                "wallEndMs": 1798837973448,
+                "seconds": 32,
+                "received": 35,
+                "receivedLogCount": 35,
+                "receivedPerSecond": 1.09375,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 13,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 8.763882642,
+                "radialBlocks": 93.70110309382702,
+                "startXZ": [
+                  95.5,
+                  26.5
+                ],
+                "endXZ": [
+                  159.5,
+                  94.939
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 16.5,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.608,
+                  "cpuUsec": 49467532,
+                  "throttledUsec": 0,
+                  "averageCpuCores": 1.5650320172108327,
+                  "peakResidentSampleBytes": 2204164096,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.99,
+                  "minLevelTPS": 10,
+                  "peakHeapUsedBytes": 1513614632,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1322.66
+                },
+                "boundedCacheHitMarkers": 10,
+                "boundedCacheCaptureMarkers": 2
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798837909436,
+                "wallEndMs": 1798837941436,
+                "seconds": 32,
+                "received": 48,
+                "receivedLogCount": 48,
+                "receivedPerSecond": 1.5,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 7,
+                "rollingZero": 0,
+                "maxReceiveGapSeconds": 5.294817707,
+                "radialBlocks": 99.33124331246438,
+                "startXZ": [
+                  3.385,
+                  4.723
+                ],
+                "endXZ": [
+                  98.148,
+                  34.5
+                ],
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.087,
+                  "cpuUsec": 46781264,
+                  "throttledUsec": 273,
+                  "averageCpuCores": 1.504849744266092,
+                  "peakResidentSampleBytes": 2163048448,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.9,
+                  "minLevelTPS": 3,
+                  "peakHeapUsedBytes": 1421768640,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1595.62
+                },
+                "boundedCacheHitMarkers": 13,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798837941440,
+                "wallEndMs": 1798837973440,
+                "seconds": 32,
+                "received": 35,
+                "receivedLogCount": 35,
+                "receivedPerSecond": 1.09375,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 13,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 8.765387628,
+                "radialBlocks": 82.40594377227896,
+                "startXZ": [
+                  98.148,
+                  34.5
+                ],
+                "endXZ": [
+                  180.061,
+                  25.5
+                ],
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 32,
+                "nearReadyMin": 5,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.608,
+                  "cpuUsec": 49467532,
+                  "throttledUsec": 0,
+                  "averageCpuCores": 1.5650320172108327,
+                  "peakResidentSampleBytes": 2204164096,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.99,
+                  "minLevelTPS": 10,
+                  "peakHeapUsedBytes": 1513614632,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1322.66
+                },
+                "boundedCacheHitMarkers": 10,
+                "boundedCacheCaptureMarkers": 2
+              }
+            ]
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null
+        },
+        {
+          "arm": "off",
+          "seed": 999,
+          "profileEnabled": false,
+          "spawns": {
+            "R16FixtureA": 100.689,
+            "R16FixtureB": 101.692
+          },
+          "timeline": {
+            "serverBeginMs": 1798837991838,
+            "serverStartupMs": 1798838005853,
+            "clientBeginMs": 1798838005853,
+            "jointSpawnMs": 1798838107545,
+            "stopRequestedMs": 1798838184305,
+            "serverExitMs": 1798838185670
+          },
+          "ownerRows": [
+            [
+              "3",
+              "true",
+              "false",
+              "true"
+            ]
+          ],
+          "resources": {
+            "cgroupSampleCount": 388,
+            "cgroupSampledSeconds": 193.833,
+            "cpuUsec": 323769633,
+            "throttledUsec": 3467,
+            "averageCpuCores": 1.670353515655229,
+            "peakResidentSampleBytes": 2308583424,
+            "tickSamples": 178,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16,
+            "minLevelTPS": 2.901,
+            "peakHeapUsedBytes": 1460313816,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1314.94
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798838109597,
+                "wallEndMs": 1798838141597,
+                "seconds": 32,
+                "received": 64,
+                "receivedLogCount": 64,
+                "receivedPerSecond": 2,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 5,
+                "rollingZero": 3,
+                "maxReceiveGapSeconds": 8.843707728,
+                "radialBlocks": 95.02293234793379,
+                "startXZ": [
+                  1.457,
+                  2.094
+                ],
+                "endXZ": [
+                  79.363,
+                  56.5
+                ],
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 9,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.097,
+                  "cpuUsec": 49275740,
+                  "throttledUsec": 214,
+                  "averageCpuCores": 1.5845817924558638,
+                  "peakResidentSampleBytes": 2050650112,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.16,
+                  "minLevelTPS": 3.333,
+                  "peakHeapUsedBytes": 1454894360,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1194.6
+                },
+                "boundedCacheHitMarkers": 15,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838141600,
+                "wallEndMs": 1798838173600,
+                "seconds": 32,
+                "received": 23,
+                "receivedLogCount": 23,
+                "receivedPerSecond": 0.71875,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 19,
+                "rollingZero": 13,
+                "maxReceiveGapSeconds": 19.658520045,
+                "radialBlocks": 89.67991285120654,
+                "startXZ": [
+                  79.363,
+                  56.5
+                ],
+                "endXZ": [
+                  161.5,
+                  92.5
+                ],
+                "samples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 32,
+                "nearReadyMin": 5,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.609,
+                  "cpuUsec": 49471767,
+                  "throttledUsec": 864,
+                  "averageCpuCores": 1.5651164858110032,
+                  "peakResidentSampleBytes": 2076405760,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16,
+                  "minLevelTPS": 9,
+                  "peakHeapUsedBytes": 1453462936,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1235.51
+                },
+                "boundedCacheHitMarkers": 7,
+                "boundedCacheCaptureMarkers": 2
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798838109559,
+                "wallEndMs": 1798838141559,
+                "seconds": 32,
+                "received": 61,
+                "receivedLogCount": 61,
+                "receivedPerSecond": 1.90625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 8,
+                "rollingZero": 3,
+                "maxReceiveGapSeconds": 8.806928394,
+                "radialBlocks": 96.85944212104465,
+                "startXZ": [
+                  3.5,
+                  -4.5
+                ],
+                "endXZ": [
+                  91.958,
+                  34.958
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 0,
+                "nearReadyMin": 7,
+                "nearUsedMin": 7,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.097,
+                  "cpuUsec": 49275740,
+                  "throttledUsec": 214,
+                  "averageCpuCores": 1.5845817924558638,
+                  "peakResidentSampleBytes": 2050650112,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.16,
+                  "minLevelTPS": 3.333,
+                  "peakHeapUsedBytes": 1454894360,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1194.6
+                },
+                "boundedCacheHitMarkers": 15,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838141562,
+                "wallEndMs": 1798838173562,
+                "seconds": 32,
+                "received": 23,
+                "receivedLogCount": 23,
+                "receivedPerSecond": 0.71875,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 18,
+                "rollingZero": 13,
+                "maxReceiveGapSeconds": 19.656477007,
+                "radialBlocks": 101.38276589243362,
+                "startXZ": [
+                  91.958,
+                  34.958
+                ],
+                "endXZ": [
+                  141.342,
+                  123.5
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "nearReadyMin": 4,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.609,
+                  "cpuUsec": 49471767,
+                  "throttledUsec": 864,
+                  "averageCpuCores": 1.5651164858110032,
+                  "peakResidentSampleBytes": 2076405760,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16,
+                  "minLevelTPS": 9,
+                  "peakHeapUsedBytes": 1453462936,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1235.51
+                },
+                "boundedCacheHitMarkers": 7,
+                "boundedCacheCaptureMarkers": 2
+              }
+            ]
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null
+        }
+      ],
+      "actualJfrSummary": "file is empty",
+      "profileAttributionValid": false
+    },
+    {
+      "job": 164744800418,
+      "artifact": 18426506645,
+      "artifactDigest": "6a937beb6f8077bc5101babcbe3656f405e8b0cf6714eaf73ef1dc1cae20e58f",
+      "proof": {
+        "scope": "actual native hosted loopback synthetic clients, exact Stage703 combined production core with disposable local auth+identity only, identical Stage703 adapter and actor cleanup in each arm; no phone/Nexuz or release",
+        "issues": [],
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off: actual co-travel overlap/separation/direction gate red",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on: actual co-travel overlap/separation/direction gate red"
+        ],
+        "specificCombinedFunctionalProofPass": true,
+        "cacheWitness": {
+          "off": {
+            "markers": 22,
+            "hitsLowerBound": 700644,
+            "capturesLowerBound": 609,
+            "maxObservedBytes": 17842360,
+            "maxObservedEntries": 576,
+            "closeCleared": true,
+            "shadowCells": 0,
+            "shadowMismatches": 0
+          },
+          "on": {
+            "markers": 20,
+            "hitsLowerBound": 634985,
+            "capturesLowerBound": 559,
+            "maxObservedBytes": 16275070,
+            "maxObservedEntries": 516,
+            "closeCleared": true,
+            "shadowCells": 0,
+            "shadowMismatches": 0
+          }
+        },
+        "hardware": {
+          "off": {
+            "cgroupPeakBytes": 2299248640,
+            "cpuUsec": 461104879,
+            "throttledUsec": 18923,
+            "resourceSamples": {
+              "cgroupSampleCount": 461,
+              "cgroupSampledSeconds": 231.171,
+              "cpuUsec": 461104879,
+              "throttledUsec": 18923,
+              "averageCpuCores": 1.9946484593655778,
+              "peakResidentSampleBytes": 2298724352,
+              "tickSamples": 204,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.37,
+              "minLevelTPS": 2.234,
+              "peakHeapUsedBytes": 1463510048,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1567.38
+            },
+            "startupSeconds": 25.029,
+            "spawnSeconds": {
+              "R16FixtureA": 127.324,
+              "R16FixtureB": 127.324
+            }
+          },
+          "on": {
+            "cgroupPeakBytes": 2184916992,
+            "cpuUsec": 450784707,
+            "throttledUsec": 20073,
+            "resourceSamples": {
+              "cgroupSampleCount": 458,
+              "cgroupSampledSeconds": 230.117,
+              "cpuUsec": 450784707,
+              "throttledUsec": 20073,
+              "averageCpuCores": 1.9589370059578388,
+              "peakResidentSampleBytes": 2183618560,
+              "tickSamples": 204,
+              "computeModes": [
+                2
+              ],
+              "minGlobalTPS": 16.47,
+              "minLevelTPS": 1.676,
+              "peakHeapUsedBytes": 1514133216,
+              "heapMaxBytes": 2684354560,
+              "maxIntervalMs": 1559.16
+            },
+            "startupSeconds": 23.529,
+            "spawnSeconds": {
+              "R16FixtureA": 126.821,
+              "R16FixtureB": 127.324
+            }
+          }
+        },
+        "rawAckCommon": 101,
+        "rawCommon": 101,
+        "ackCommon": 101,
+        "rawNonemptyCommon": 101,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "motion": {
+          "off": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798837980556,
+                  "wallEndMs": 1798838012556,
+                  "seconds": 32,
+                  "received": 35,
+                  "receivedLogCount": 35,
+                  "receivedPerSecond": 1.09375,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 15,
+                  "rollingZero": 5,
+                  "maxReceiveGapSeconds": 11.414744325,
+                  "radialBlocks": 90.27181176868004,
+                  "startXZ": [
+                    -4.5,
+                    -4.5
+                  ],
+                  "endXZ": [
+                    85.5,
+                    2.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 31,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.131,
+                    "cpuUsec": 54507462,
+                    "throttledUsec": 1587,
+                    "averageCpuCores": 1.7509062349426616,
+                    "peakResidentSampleBytes": 2026074112,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.37,
+                    "minLevelTPS": 2.611,
+                    "peakHeapUsedBytes": 1463510048,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1277.2
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838012563,
+                  "wallEndMs": 1798838044563,
+                  "seconds": 32,
+                  "received": 25,
+                  "receivedLogCount": 25,
+                  "receivedPerSecond": 0.78125,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 19,
+                  "rollingZero": 10,
+                  "maxReceiveGapSeconds": 10.532783715,
+                  "radialBlocks": 28.861739379323623,
+                  "startXZ": [
+                    85.5,
+                    2.5
+                  ],
+                  "endXZ": [
+                    113.5,
+                    -4.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 27,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.648,
+                    "cpuUsec": 56625110,
+                    "throttledUsec": 0,
+                    "averageCpuCores": 1.7892160642062689,
+                    "peakResidentSampleBytes": 2048577536,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.89,
+                    "minLevelTPS": 2.857,
+                    "peakHeapUsedBytes": 1448464360,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1384.75
+                  },
+                  "boundedCacheHitMarkers": 2,
+                  "boundedCacheCaptureMarkers": 1
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798837980508,
+                  "wallEndMs": 1798838012508,
+                  "seconds": 32,
+                  "received": 37,
+                  "receivedLogCount": 37,
+                  "receivedPerSecond": 1.15625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 15,
+                  "rollingZero": 5,
+                  "maxReceiveGapSeconds": 11.415165368,
+                  "radialBlocks": 69.02305887165535,
+                  "startXZ": [
+                    -3.5,
+                    4.5
+                  ],
+                  "endXZ": [
+                    65.5,
+                    6.284
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 29,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.131,
+                    "cpuUsec": 54507462,
+                    "throttledUsec": 1587,
+                    "averageCpuCores": 1.7509062349426616,
+                    "peakResidentSampleBytes": 2026074112,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.37,
+                    "minLevelTPS": 2.611,
+                    "peakHeapUsedBytes": 1463510048,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1277.2
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838012515,
+                  "wallEndMs": 1798838044515,
+                  "seconds": 32,
+                  "received": 25,
+                  "receivedLogCount": 25,
+                  "receivedPerSecond": 0.78125,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 19,
+                  "rollingZero": 9,
+                  "maxReceiveGapSeconds": 10.533612378,
+                  "radialBlocks": 51.22388755258624,
+                  "startXZ": [
+                    65.5,
+                    6.284
+                  ],
+                  "endXZ": [
+                    116.5,
+                    1.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.648,
+                    "cpuUsec": 56625110,
+                    "throttledUsec": 0,
+                    "averageCpuCores": 1.7892160642062689,
+                    "peakResidentSampleBytes": 2048577536,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.89,
+                    "minLevelTPS": 2.857,
+                    "peakHeapUsedBytes": 1448464360,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1384.75
+                  },
+                  "boundedCacheHitMarkers": 2,
+                  "boundedCacheCaptureMarkers": 1
+                }
+              ]
+            },
+            "coTravel": {
+              "survival-walk": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 30.995,
+                "maxHorizontalSeparation": 28.271543891340638,
+                "netDirectionCosine": 0.9994563609595037,
+                "matchedRadialBlocks": [
+                  87.79723585626145,
+                  68.6845734062606
+                ]
+              },
+              "survival-sprint": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 31.166,
+                "maxHorizontalSeparation": 20.314544567870577,
+                "netDirectionCosine": 0.9837351592251766,
+                "matchedRadialBlocks": [
+                  30.596471692010507,
+                  51.00695015387609
+                ]
+              }
+            },
+            "routeProtocolComplete": true,
+            "strictNearMotion": false,
+            "coTravelPass": false
+          },
+          "on": {
+            "phases": {
+              "R16FixtureA": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798838219080,
+                  "wallEndMs": 1798838251080,
+                  "seconds": 32,
+                  "received": 24,
+                  "receivedLogCount": 24,
+                  "receivedPerSecond": 0.75,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 14,
+                  "rollingZero": 9,
+                  "maxReceiveGapSeconds": 13.831751864,
+                  "radialBlocks": 96.08329719571451,
+                  "startXZ": [
+                    -3.5,
+                    -0.5
+                  ],
+                  "endXZ": [
+                    92.5,
+                    3.5
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 32,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 15.5,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.128,
+                    "cpuUsec": 58262510,
+                    "throttledUsec": 920,
+                    "averageCpuCores": 1.8717074659470574,
+                    "peakResidentSampleBytes": 2154602496,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.47,
+                    "minLevelTPS": 2.58,
+                    "peakHeapUsedBytes": 1486209528,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1412.77
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838251085,
+                  "wallEndMs": 1798838283085,
+                  "seconds": 32,
+                  "received": 21,
+                  "receivedLogCount": 21,
+                  "receivedPerSecond": 0.65625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 15,
+                  "rollingZero": 6,
+                  "maxReceiveGapSeconds": 10.297489109,
+                  "radialBlocks": 76.55330798861667,
+                  "startXZ": [
+                    92.5,
+                    3.5
+                  ],
+                  "endXZ": [
+                    111.5,
+                    -70.658
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 30,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 3,
+                  "nearUsedMin": 3,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.65,
+                    "cpuUsec": 60933507,
+                    "throttledUsec": 933,
+                    "averageCpuCores": 1.9252292890995262,
+                    "peakResidentSampleBytes": 2178404352,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.44,
+                    "minLevelTPS": 1.676,
+                    "peakHeapUsedBytes": 1493029232,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1449.21
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                }
+              ],
+              "R16FixtureB": [
+                {
+                  "mode": "survival-walk",
+                  "wallStartMs": 1798838219063,
+                  "wallEndMs": 1798838251063,
+                  "seconds": 32,
+                  "received": 24,
+                  "receivedLogCount": 24,
+                  "receivedPerSecond": 0.75,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 15,
+                  "rollingZero": 9,
+                  "maxReceiveGapSeconds": 13.848379327,
+                  "radialBlocks": 92.34742071113843,
+                  "startXZ": [
+                    2.5,
+                    1.5
+                  ],
+                  "endXZ": [
+                    94.416,
+                    -7.416
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 31,
+                  "sprintSamples": 0,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 15.5,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 63,
+                    "cgroupSampledSeconds": 31.128,
+                    "cpuUsec": 58262510,
+                    "throttledUsec": 920,
+                    "averageCpuCores": 1.8717074659470574,
+                    "peakResidentSampleBytes": 2154602496,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 16.47,
+                    "minLevelTPS": 2.58,
+                    "peakHeapUsedBytes": 1486209528,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1412.77
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                },
+                {
+                  "mode": "survival-sprint",
+                  "wallStartMs": 1798838251067,
+                  "wallEndMs": 1798838283067,
+                  "seconds": 32,
+                  "received": 21,
+                  "receivedLogCount": 21,
+                  "receivedPerSecond": 0.65625,
+                  "rolling6sWindows": 27,
+                  "rollingBelow1": 15,
+                  "rollingZero": 6,
+                  "maxReceiveGapSeconds": 10.314938763,
+                  "radialBlocks": 19.450491510499166,
+                  "startXZ": [
+                    94.416,
+                    -7.416
+                  ],
+                  "endXZ": [
+                    113.5,
+                    -3.658
+                  ],
+                  "samples": 32,
+                  "groundedSamples": 29,
+                  "sprintSamples": 32,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20,
+                  "allSurvivalNonflight": true,
+                  "resources": {
+                    "cgroupSampleCount": 64,
+                    "cgroupSampledSeconds": 31.65,
+                    "cpuUsec": 60933507,
+                    "throttledUsec": 933,
+                    "averageCpuCores": 1.9252292890995262,
+                    "peakResidentSampleBytes": 2178404352,
+                    "tickSamples": 32,
+                    "computeModes": [
+                      2
+                    ],
+                    "minGlobalTPS": 17.44,
+                    "minLevelTPS": 1.676,
+                    "peakHeapUsedBytes": 1493029232,
+                    "heapMaxBytes": 2684354560,
+                    "maxIntervalMs": 1449.21
+                  },
+                  "boundedCacheHitMarkers": 1,
+                  "boundedCacheCaptureMarkers": 1
+                }
+              ]
+            },
+            "coTravel": {
+              "survival-walk": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 30.999,
+                "maxHorizontalSeparation": 9.219544457292887,
+                "netDirectionCosine": 0.9931566100285302,
+                "matchedRadialBlocks": [
+                  92.7333090588274,
+                  90.02978707072455
+                ]
+              },
+              "survival-sprint": {
+                "matchedNativeSamples": 32,
+                "matchedSeconds": 31.002,
+                "maxHorizontalSeparation": 84.36381425706166,
+                "netDirectionCosine": 0.11984984598971733,
+                "matchedRadialBlocks": [
+                  79.53937191730897,
+                  18.115852174269914
+                ]
+              }
+            },
+            "routeProtocolComplete": true,
+            "strictNearMotion": false,
+            "coTravelPass": false
+          }
+        },
+        "routeStartComparable": true,
+        "comparisons": {
+          "R16FixtureA": {
+            "survival-walk": {
+              "startSeparationBlocks": 4.123105625617661,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.34375,
+              "maxGapSecondsDelta": 2.417007539,
+              "rollingBelow1Off": 15,
+              "rollingBelow1On": 14,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 7,
+              "nearReadyOn": 6,
+              "nearUsedOff": 7,
+              "nearUsedOn": 6,
+              "relativeRadialProgress": 1.0643776314352291,
+              "averageCpuCoresDelta": 0.12080123100439577,
+              "peakHeapUsedDeltaBytes": 22699480
+            },
+            "survival-sprint": {
+              "startSeparationBlocks": 7.0710678118654755,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.125,
+              "maxGapSecondsDelta": -0.23529460600000007,
+              "rollingBelow1Off": 19,
+              "rollingBelow1On": 15,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 6,
+              "nearReadyOn": 3,
+              "nearUsedOff": 6,
+              "nearUsedOn": 3,
+              "relativeRadialProgress": 2.652414914516864,
+              "averageCpuCoresDelta": 0.1360132248932573,
+              "peakHeapUsedDeltaBytes": 44564872
+            }
+          },
+          "R16FixtureB": {
+            "survival-walk": {
+              "startSeparationBlocks": 6.708203932499369,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.40625,
+              "maxGapSecondsDelta": 2.4332139589999997,
+              "rollingBelow1Off": 15,
+              "rollingBelow1On": 15,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 6,
+              "nearReadyOn": 6,
+              "nearUsedOff": 6,
+              "nearUsedOn": 6,
+              "relativeRadialProgress": 1.337921300805481,
+              "averageCpuCoresDelta": 0.12080123100439577,
+              "peakHeapUsedDeltaBytes": 22699480
+            },
+            "survival-sprint": {
+              "startSeparationBlocks": 31.997266383239676,
+              "sameRouteProtocolNotFixedWaypoints": true,
+              "rateDelta": -0.125,
+              "maxGapSecondsDelta": -0.21867361500000015,
+              "rollingBelow1Off": 19,
+              "rollingBelow1On": 15,
+              "rollingWindowsOff": 27,
+              "rollingWindowsOn": 27,
+              "nearReadyOff": 6,
+              "nearReadyOn": 6,
+              "nearUsedOff": 6,
+              "nearUsedOn": 6,
+              "relativeRadialProgress": 0.3797152547340607,
+              "averageCpuCoresDelta": 0.1360132248932573,
+              "peakHeapUsedDeltaBytes": 44564872
+            }
+          }
+        },
+        "productionAcceptance": false,
+        "actorLifetimeVerifiedSeparatelyStage684b": true,
+        "combinedFlags": "RLE, header, close flag ON; full shadow OFF in both; only JFR differs",
+        "profileAttributionOnly": true,
+        "speedAcceptance": false
+      },
+      "driver": [
+        {
+          "arm": "off",
+          "seed": 20261228,
+          "profileEnabled": false,
+          "spawns": {
+            "R16FixtureA": 127.324,
+            "R16FixtureB": 127.324
+          },
+          "timeline": {
+            "serverBeginMs": 1798837826138,
+            "serverStartupMs": 1798837851167,
+            "clientBeginMs": 1798837851167,
+            "jointSpawnMs": 1798837978491,
+            "stopRequestedMs": 1798838055341,
+            "serverExitMs": 1798838057309
+          },
+          "ownerRows": [
+            [
+              "3",
+              "true",
+              "false",
+              "true"
+            ]
+          ],
+          "resources": {
+            "cgroupSampleCount": 461,
+            "cgroupSampledSeconds": 231.171,
+            "cpuUsec": 461104879,
+            "throttledUsec": 18923,
+            "averageCpuCores": 1.9946484593655778,
+            "peakResidentSampleBytes": 2298724352,
+            "tickSamples": 204,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16.37,
+            "minLevelTPS": 2.234,
+            "peakHeapUsedBytes": 1463510048,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1567.38
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798837980556,
+                "wallEndMs": 1798838012556,
+                "seconds": 32,
+                "received": 35,
+                "receivedLogCount": 35,
+                "receivedPerSecond": 1.09375,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 15,
+                "rollingZero": 5,
+                "maxReceiveGapSeconds": 11.414744325,
+                "radialBlocks": 90.27181176868004,
+                "startXZ": [
+                  -4.5,
+                  -4.5
+                ],
+                "endXZ": [
+                  85.5,
+                  2.5
+                ],
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 7,
+                "nearUsedMin": 7,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.131,
+                  "cpuUsec": 54507462,
+                  "throttledUsec": 1587,
+                  "averageCpuCores": 1.7509062349426616,
+                  "peakResidentSampleBytes": 2026074112,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.37,
+                  "minLevelTPS": 2.611,
+                  "peakHeapUsedBytes": 1463510048,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1277.2
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838012563,
+                "wallEndMs": 1798838044563,
+                "seconds": 32,
+                "received": 25,
+                "receivedLogCount": 25,
+                "receivedPerSecond": 0.78125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 19,
+                "rollingZero": 10,
+                "maxReceiveGapSeconds": 10.532783715,
+                "radialBlocks": 28.861739379323623,
+                "startXZ": [
+                  85.5,
+                  2.5
+                ],
+                "endXZ": [
+                  113.5,
+                  -4.5
+                ],
+                "samples": 32,
+                "groundedSamples": 27,
+                "sprintSamples": 32,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.648,
+                  "cpuUsec": 56625110,
+                  "throttledUsec": 0,
+                  "averageCpuCores": 1.7892160642062689,
+                  "peakResidentSampleBytes": 2048577536,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.89,
+                  "minLevelTPS": 2.857,
+                  "peakHeapUsedBytes": 1448464360,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1384.75
+                },
+                "boundedCacheHitMarkers": 2,
+                "boundedCacheCaptureMarkers": 1
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798837980508,
+                "wallEndMs": 1798838012508,
+                "seconds": 32,
+                "received": 37,
+                "receivedLogCount": 37,
+                "receivedPerSecond": 1.15625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 15,
+                "rollingZero": 5,
+                "maxReceiveGapSeconds": 11.415165368,
+                "radialBlocks": 69.02305887165535,
+                "startXZ": [
+                  -3.5,
+                  4.5
+                ],
+                "endXZ": [
+                  65.5,
+                  6.284
+                ],
+                "samples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.131,
+                  "cpuUsec": 54507462,
+                  "throttledUsec": 1587,
+                  "averageCpuCores": 1.7509062349426616,
+                  "peakResidentSampleBytes": 2026074112,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.37,
+                  "minLevelTPS": 2.611,
+                  "peakHeapUsedBytes": 1463510048,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1277.2
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838012515,
+                "wallEndMs": 1798838044515,
+                "seconds": 32,
+                "received": 25,
+                "receivedLogCount": 25,
+                "receivedPerSecond": 0.78125,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 19,
+                "rollingZero": 9,
+                "maxReceiveGapSeconds": 10.533612378,
+                "radialBlocks": 51.22388755258624,
+                "startXZ": [
+                  65.5,
+                  6.284
+                ],
+                "endXZ": [
+                  116.5,
+                  1.5
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.648,
+                  "cpuUsec": 56625110,
+                  "throttledUsec": 0,
+                  "averageCpuCores": 1.7892160642062689,
+                  "peakResidentSampleBytes": 2048577536,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.89,
+                  "minLevelTPS": 2.857,
+                  "peakHeapUsedBytes": 1448464360,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1384.75
+                },
+                "boundedCacheHitMarkers": 2,
+                "boundedCacheCaptureMarkers": 1
+              }
+            ]
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null
+        },
+        {
+          "arm": "on",
+          "seed": 20261228,
+          "profileEnabled": true,
+          "spawns": {
+            "R16FixtureA": 126.821,
+            "R16FixtureB": 127.324
+          },
+          "timeline": {
+            "serverBeginMs": 1798838066192,
+            "serverStartupMs": 1798838089720,
+            "clientBeginMs": 1798838089720,
+            "jointSpawnMs": 1798838217044,
+            "stopRequestedMs": 1798838293890,
+            "serverExitMs": 1798838296308
+          },
+          "ownerRows": [
+            [
+              "3",
+              "true",
+              "false",
+              "true"
+            ]
+          ],
+          "resources": {
+            "cgroupSampleCount": 458,
+            "cgroupSampledSeconds": 230.117,
+            "cpuUsec": 450784707,
+            "throttledUsec": 20073,
+            "averageCpuCores": 1.9589370059578388,
+            "peakResidentSampleBytes": 2183618560,
+            "tickSamples": 204,
+            "computeModes": [
+              2
+            ],
+            "minGlobalTPS": 16.47,
+            "minLevelTPS": 1.676,
+            "peakHeapUsedBytes": 1514133216,
+            "heapMaxBytes": 2684354560,
+            "maxIntervalMs": 1559.16
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798838219080,
+                "wallEndMs": 1798838251080,
+                "seconds": 32,
+                "received": 24,
+                "receivedLogCount": 24,
+                "receivedPerSecond": 0.75,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 14,
+                "rollingZero": 9,
+                "maxReceiveGapSeconds": 13.831751864,
+                "radialBlocks": 96.08329719571451,
+                "startXZ": [
+                  -3.5,
+                  -0.5
+                ],
+                "endXZ": [
+                  92.5,
+                  3.5
+                ],
+                "samples": 32,
+                "groundedSamples": 32,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 15.5,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.128,
+                  "cpuUsec": 58262510,
+                  "throttledUsec": 920,
+                  "averageCpuCores": 1.8717074659470574,
+                  "peakResidentSampleBytes": 2154602496,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.47,
+                  "minLevelTPS": 2.58,
+                  "peakHeapUsedBytes": 1486209528,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1412.77
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838251085,
+                "wallEndMs": 1798838283085,
+                "seconds": 32,
+                "received": 21,
+                "receivedLogCount": 21,
+                "receivedPerSecond": 0.65625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 15,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 10.297489109,
+                "radialBlocks": 76.55330798861667,
+                "startXZ": [
+                  92.5,
+                  3.5
+                ],
+                "endXZ": [
+                  111.5,
+                  -70.658
+                ],
+                "samples": 32,
+                "groundedSamples": 30,
+                "sprintSamples": 32,
+                "nearReadyMin": 3,
+                "nearUsedMin": 3,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.65,
+                  "cpuUsec": 60933507,
+                  "throttledUsec": 933,
+                  "averageCpuCores": 1.9252292890995262,
+                  "peakResidentSampleBytes": 2178404352,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.44,
+                  "minLevelTPS": 1.676,
+                  "peakHeapUsedBytes": 1493029232,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1449.21
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798838219063,
+                "wallEndMs": 1798838251063,
+                "seconds": 32,
+                "received": 24,
+                "receivedLogCount": 24,
+                "receivedPerSecond": 0.75,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 15,
+                "rollingZero": 9,
+                "maxReceiveGapSeconds": 13.848379327,
+                "radialBlocks": 92.34742071113843,
+                "startXZ": [
+                  2.5,
+                  1.5
+                ],
+                "endXZ": [
+                  94.416,
+                  -7.416
+                ],
+                "samples": 32,
+                "groundedSamples": 31,
+                "sprintSamples": 0,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 15.5,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 63,
+                  "cgroupSampledSeconds": 31.128,
+                  "cpuUsec": 58262510,
+                  "throttledUsec": 920,
+                  "averageCpuCores": 1.8717074659470574,
+                  "peakResidentSampleBytes": 2154602496,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 16.47,
+                  "minLevelTPS": 2.58,
+                  "peakHeapUsedBytes": 1486209528,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1412.77
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798838251067,
+                "wallEndMs": 1798838283067,
+                "seconds": 32,
+                "received": 21,
+                "receivedLogCount": 21,
+                "receivedPerSecond": 0.65625,
+                "rolling6sWindows": 27,
+                "rollingBelow1": 15,
+                "rollingZero": 6,
+                "maxReceiveGapSeconds": 10.314938763,
+                "radialBlocks": 19.450491510499166,
+                "startXZ": [
+                  94.416,
+                  -7.416
+                ],
+                "endXZ": [
+                  113.5,
+                  -3.658
+                ],
+                "samples": 32,
+                "groundedSamples": 29,
+                "sprintSamples": 32,
+                "nearReadyMin": 6,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "allSurvivalNonflight": true,
+                "resources": {
+                  "cgroupSampleCount": 64,
+                  "cgroupSampledSeconds": 31.65,
+                  "cpuUsec": 60933507,
+                  "throttledUsec": 933,
+                  "averageCpuCores": 1.9252292890995262,
+                  "peakResidentSampleBytes": 2178404352,
+                  "tickSamples": 32,
+                  "computeModes": [
+                    2
+                  ],
+                  "minGlobalTPS": 17.44,
+                  "minLevelTPS": 1.676,
+                  "peakHeapUsedBytes": 1493029232,
+                  "heapMaxBytes": 2684354560,
+                  "maxIntervalMs": 1449.21
+                },
+                "boundedCacheHitMarkers": 1,
+                "boundedCacheCaptureMarkers": 1
+              }
+            ]
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null
+        }
+      ],
+      "actualJfrSummary": "file is empty",
+      "profileAttributionValid": false
+    }
+  ],
+  "cause": "Native source PowerNukkitX.java blob b8fc6f1325cc331413587246a8f560200f25c191 calls LogManager.shutdown() then Runtime.getRuntime().halt(serverExitStatus), so shutdown hook dumponexit cannot be assumed. Both actual JFR files empty; no profile evidence. Live dump after exact motion before native stop planned separately.",
+  "productionAcceptance": false,
+  "speedAcceptance": false
+}
