@@ -1,0 +1,15 @@
+# Stage647 root-phase attribution (diagnostic only)
+
+Frozen ready pack (e52f4b9e89b86e69b62479a8feeeaef1f7767076; pack.yml blob 3aa8896c4b875659ea4d976ef803c606bab08973):
+0 global-preprocessors, 1 preprocessors, 2 structures, 3 landforms, 4 slabs, 5 ores, 6 deposits, 7 river-decoration, 8 trees, 9 processors, 10 underwater-flora, 11 flora, 12 postprocessors.
+
+BASE extends ORES_DEFAULT and DEPOSITS_DEFAULT. Stage0 contains LAVA_FLOOR, UNDERGROUND_LAVA_COLUMNS, CONTAIN_FLOATING_WATER, CONTAIN_FLOATING_WATER_DEEPSLATE, CAVE_GLOW_LICHEN, TEXTURED_STONE_SLANT, SPARSE_HORNITOS, UNDERGROUND_WATER_LAKES, UNDERGROUND_WATER_STREAMS, UNDERGROUND_LAVA_LAKES, UNDERGROUND_LAVA_STREAMS, CAVE_ENTRANCES, CAVE_CARVERS, SPARSE_PROCEDURAL_COBWEBS. Stage0 is not just lava. Stage5 is ore features.
+
+No feature paths bypassed, no RNG changes, no native addon changes, no source changes except measurement wrappers. Stage647 retains Stage645 phase profile and adds root begin/commit inclusive current-thread CPU+wall measured at ordinals 0/5/10/11, public state read/write sampled once per 16 calls with anchor-dependent offset, blank/unsupported rejection and water-layer decisions (existing booleans only). Avoid summing inclusive CPU blindly; nested calls may overlap and sampled time is an estimate, not hard speed evidence. All other stages preserve old Stage645 timing and get only rejection/water counts. No candidate optimization or release claims.
+
+Integration:
+1. In existing exact paired Stage645 workflow, immediately after its source transform run python3 "$P/stage647-root-phase-profile/transform.py". This patches Stage645 SourceStageProfile.java and run.py in place in checkout. Keep all existing source/native reach, exact common chunks, durability and motion/cold gates.
+2. After compiling adapter, compile RootPhaseContracts.java alongside SourceStageProfileContracts.java. Run twice with -Dpnxterra.fixture.sourceStageProfile=true and -Dpnxterra.fixture.sourceRootPhaseProfile=false / true. Both require positive P121_ROOT_PHASE_CONTRACTS marker.
+3. Set PNX_SOURCE_ROOT_PHASE_PROFILE="$sourceStage" for actual paired fresh and cold subprocesses; stage647 profile disabled by default, both inherited options independent. Existing Stage645 parser ignores new prefix.
+4. For fresh actual enabled arm, run analyze.py on fresh server.log (each seed separately). Require positive witness begin+commit at stage0 and stage5, root begin count equality with Stage645 attempts, valid 1/16 read/write coverage, stage alignment, water decisions and source identity. Audit cold separately only when naturally positive; do not require positive anchors from zero-generation cold restart. No performance conclusions unless strict native movement gate and actual native equivalence checks pass. No Nexuz/live deployment.
+5. The safest small candidate after attribution is to reuse staged.getBlocks() snapshot in root commit, provided no mutation after capture, and skip empty tile reconciliation only when side effects proven empty. Do not directly bypass BlockManager anchor-local merge: fastutil putAll capacity/iteration can differ.
