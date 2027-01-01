@@ -1,0 +1,104 @@
+name: PNXRTP Stage682 exact real selective shard read
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage682-real-selective-shard-read.yml','recovery-r16/candidates/stage682-real-selective-shard-read/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-adapter-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage682-frozen
+      - name: Pin exact Stage680 native production-shaped input
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage682-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          with zipfile.ZipFile('stage682-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for n in ('powernukkitx.jar','plugins/PNX-Terra-1.0.0.jar'):
+                  dest=Path('stage682-input')/n;dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          PY
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage682-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage682-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+      - name: Compile exact preimage and candidate, prove untouched native class scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage682-real-selective-shard-read
+          C=stage682-input/powernukkitx.jar
+          A=stage682-input/plugins/PNX-Terra-1.0.0.jar
+          H=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$H")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          python3 "$P/transform.py"
+          mkdir -p stage682-classes/{baseline,candidate,tools,tests} stage682-output
+          for arm in baseline candidate; do
+              javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d "stage682-classes/$arm" "stage682-src/$arm/JournalShardedIndex.java"
+          done
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage682-classes/tools "$H" "$P/Proof682.java"
+          java -cp "stage682-classes/tools:$C" Proof682 "$A" stage682-classes/baseline stage682-classes/candidate | tee stage682-output/compiled-proof.log
+          python3 "$P/overlay.py"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage682-classes/tests "$P/SelectiveShardContracts.java"
+      - name: Real native get entrypoint parity and corruption refusal (not a speed benchmark)
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=stage682-input/powernukkitx.jar
+          A=stage682-input/plugins/PNX-Terra-1.0.0.jar
+          B=stage682-output/PNX-Terra-Stage682-SELECTIVE-TEST.jar
+          T=stage682-classes/tests
+          X=org.powernukkitx.terra.crosschunk.journal.SelectiveShardContracts
+          java -Xmx1024m -Xverify:all -cp "$T:$C:$A" "$X" | tee stage682-output/contract-frozen.log
+          java -Xmx1024m -Xverify:all -Dpnxterra.shard.selectiveGet=false -Dpnxterra.shard.selectiveTrace=true -cp "$T:$C:$B" "$X" | tee stage682-output/contract-off.log
+          java -Xmx1024m -Xverify:all -Dpnxterra.shard.selectiveGet=true -Dpnxterra.shard.selectiveTrace=true -cp "$T:$C:$B" "$X" | tee stage682-output/contract-on.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          root=Path('stage682-output')
+          logs={arm:(root/f'contract-{arm}.log').read_text().splitlines() for arm in ('frozen','off','on')}
+          records={arm:[l for l in lines if l.startswith('CONTRACT ')] for arm,lines in logs.items()}
+          assert records['frozen']==records['off']==records['on'],records
+          assert len(records['on'])==20 and records['on'][-1]=='CONTRACT PASS',records['on']
+          assert all('P121_STAGE682_SELECTIVE' not in l for arm in ('frozen','off') for l in logs[arm])
+          shape=r'P121_STAGE682_SELECTIVE n=(\d+) materializedRows=(\d+) avoidedRows=(\d+) avoidedValueBytes=(\d+) returnedRows=(\d+) checkedBytes=(\d+)'
+          rows=[]
+          for l in logs['on']:
+              if 'P121_STAGE682_SELECTIVE' not in l:continue
+              m=re.fullmatch(shape,l);assert m,l
+              rows.append(tuple(map(int,m.groups())))
+          assert len(rows)==4 and [r[0] for r in rows]==[1,2,3,4],rows
+          assert rows[0][1:5]==(1,4,7,1),rows   # 5 rows; target is 3 bytes
+          assert rows[1][1:5]==(0,5,10,0),rows  # same-shard miss still verifies all bytes
+          assert rows[2][1:5]==(1,4,10,1),rows  # zero-length stored value is distinct from miss
+          assert rows[3][1:5]==(1,4,200003,1),rows # >128 KiB streaming, skip after hit
+          proof={'scope':'native Stage680 adapter get contract only, not movement or speed',
+                 'frozenOffOnEqual':True,'exactCases':records['on'],'selectiveRows':rows,
+                 'allCorruptionChecksRetained':True,'runtimeAcceptance':False}
+          (root/'stage682-contract-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+          print('P121_STAGE682_CONTRACT_EXACT',json.dumps(proof,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage682-exact-adapter-overlay
+          path: stage682-output/
+          if-no-files-found: warn
+          compression-level: 0
