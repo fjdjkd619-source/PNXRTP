@@ -1,0 +1,6 @@
+name: Stage692BiomeBench
+main: org.powernukkitx.terra.cloudbench.Stage692BiomeBench
+version: 1.0.0
+api: ["3.0.0"]
+load: POSTWORLD
+description: Isolated cloud-only exact native biome column parity workload
