@@ -44,15 +44,14 @@ jobs:
           git apply "$P/stage292-operator-kit/operator-seed.patch"
           mkdir -p build-candidate/core build-candidate/adapter
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java" "$C/populator/generic/PopulatorRuinedPortal.java" "$C/populator/generic/PortalTargetGeometry.java"
-          cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
-          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          python3 "$Q/overlay-core.py"
           mkdir -p build-candidate/registry-injector build-candidate/registry-test
           javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/registry-injector "$Q/InjectItemRegistryDependency.java"
           java -cp build-candidate/registry-injector:ready/powernukkitx.jar InjectItemRegistryDependency ready/powernukkitx.jar build-candidate/production-candidate-core.jar build-candidate/core
           javac --release 25 -proc:none -d build-candidate/core "$Q/ItemRegistryDependency.java"
           javac --release 25 -proc:none -cp build-candidate/core -d build-candidate/registry-test "$Q/ItemRegistryDependencyContracts.java"
           java -cp build-candidate/registry-test:build-candidate/core org.powernukkitx.ItemRegistryDependencyContracts
-          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          python3 "$Q/overlay-core.py"
           python3 "$Q/verify-core.py"
           mkdir -p build-bench/classes
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-bench/classes "$P/stage672-nexuz-readonly-bench/NexuzBench.java"
