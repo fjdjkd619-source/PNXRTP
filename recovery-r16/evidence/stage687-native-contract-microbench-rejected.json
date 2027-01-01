@@ -1,0 +1,128 @@
+{
+  "run": 53189470970,
+  "job": 164711243641,
+  "artifact": 18420764121,
+  "workflow": "success",
+  "semanticContracts": {
+    "allCellsNativeIdentityShadow": 147456,
+    "allCorruptionChecksRetained": true,
+    "exactCases": [
+      "CONTRACT width-0-two-layers 844 24b1ad17e739e71fbed6aeb733c20718db2e763fc906ae41e4557f484c1f7366",
+      "CONTRACT width-0-one-layer 844 ebd0e8c7b4f68676155e4f255a38a6fc50cd3496ccd4f12bda1362defcf8ac14",
+      "CONTRACT width-1-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-1-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-2-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-2-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-3-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-3-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-4-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-4-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-5-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-5-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-6-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-6-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-8-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-8-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT width-16-two-layers 844 37e0d46fd18925db29d2fc166a030f9e9aaef4b800fd8c4802ff6345d05bf187",
+      "CONTRACT width-16-one-layer 844 5f22661b692053e076d2a6bbbaa16224dc0f42c566641bf30d665d4184470343",
+      "CONTRACT legacy-known-fallback 844 ad568afa8e31cdd1c96f2d0debc265cab4001cbc8dbeca2c4fc98b2b040343c1",
+      "CONTRACT missing-section-air 1 71a205747fc0668f032bccd13b954312a277a4c046d12fd39f943519e8c10f1d",
+      "CONTRACT rejects-wrong-version",
+      "CONTRACT rejects-zero-layers",
+      "CONTRACT rejects-extra-layers",
+      "CONTRACT rejects-wrong-y",
+      "CONTRACT rejects-runtime-palette-header",
+      "CONTRACT rejects-invalid-width",
+      "CONTRACT rejects-trailing-byte",
+      "CONTRACT rejects-truncated-nbt",
+      "CONTRACT rejects-truncated-words",
+      "CONTRACT rejects-unprojected-slot-out-of-range",
+      "CONTRACT rejects-missing-states",
+      "CONTRACT rejects-unknown-state",
+      "CONTRACT rejects-same-block-different-leaf-bit",
+      "CONTRACT rejects-changed-projected-state",
+      "CONTRACT PASS 34"
+    ],
+    "frozenOffOnShadowEqual": true,
+    "runtimeAcceptance": false,
+    "scope": "native raw contract on exact Stage680 classes; no LevelDB/ACK/movement claim"
+  },
+  "microbenchmark": {
+    "rows": [
+      {
+        "allocatedBytesMedian": 256705,
+        "arm": "frozen",
+        "cpuNsMedian": 286847,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 286928
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "off",
+        "cpuNsMedian": 263268,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 263314
+      },
+      {
+        "allocatedBytesMedian": 155384,
+        "arm": "on",
+        "cpuNsMedian": 973323,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 1,
+        "wallNsMedian": 973446
+      },
+      {
+        "allocatedBytesMedian": 256704,
+        "arm": "frozen",
+        "cpuNsMedian": 271133,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 271191
+      },
+      {
+        "allocatedBytesMedian": 256705,
+        "arm": "off",
+        "cpuNsMedian": 283172,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 283227
+      },
+      {
+        "allocatedBytesMedian": 151722,
+        "arm": "on",
+        "cpuNsMedian": 403684,
+        "digest": "35ed5915746a1bbb1cfd775ce103968aaa2d2fcc2d06e4934639e16bfeef36c7",
+        "round": 2,
+        "wallNsMedian": 403768
+      }
+    ],
+    "runtimeAcceptance": false,
+    "scope": "Hosted exact Stage680 raw verifier CPU/micro-allocation, no LevelDB/ACK/owner queue/mobile measurements"
+  },
+  "selection": {
+    "enableForSpeed": false,
+    "reason": "ON CPU 973323ns and 403684ns versus OFF 263268ns and 283172ns. Allocation median ~39–41% lower but CPU 3.70x/1.43x worse. Keep exact baseline; no motion claims."
+  },
+  "nativeOverlay": {
+    "changedOnly": "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback.class",
+    "flags": {
+      "pnxterra.readback.stage687": false,
+      "pnxterra.readback.stage687.shadow": false,
+      "pnxterra.readback.stage687.trace": false
+    },
+    "newAdapterSHA256": "abb412163b577d74824fd92089f01f6527edfa8165c9058ab2f440168c076266",
+    "newClassSHA256": "f5beb4c171a83b275350adbf76ae8f4be380855978ab239a6b7bb13941d1fb34",
+    "newHelpers": [
+      "org/powernukkitx/terra/crosschunk/finalize/StrictReadbackSection687.class",
+      "org/powernukkitx/terra/crosschunk/finalize/StrictReadbackSection687$RawLayer.class"
+    ],
+    "oldAdapterSHA256": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+    "oldClassSHA256": "6a2eac12a9ed15fa8f1ce6fbdd3d9846434566a903c08fe9a5ff6b57188802ee",
+    "otherEntriesIdentical": 6332,
+    "runtimeAcceptance": false,
+    "scope": "native Stage680 raw verification only; canonical digest, strict original decoder/fallback, LevelDB save and ACK unchanged; not a release"
+  },
+  "productionAcceptance": false
+}
