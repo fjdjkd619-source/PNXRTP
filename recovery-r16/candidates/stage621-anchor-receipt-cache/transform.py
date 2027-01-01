@@ -104,18 +104,21 @@ once("""    public boolean isAnchorCompleted(String worldKey, ChunkPos anchor) {
         long waitStart=trace==null?0:System.nanoTime();
         lock.lock();
         long wait=trace==null?0:System.nanoTime()-waitStart;
+        boolean completed,shadow;
         try {
             ensureOpen();
             Long actual=readAnchorSequence("completed-anchors", new AnchorId(worldKey, anchor));
-            boolean shadow=hit!=null&&anchorReceiptHealthy(cache,generation);
+            shadow=hit!=null&&anchorReceiptHealthy(cache,generation);
             if(shadow&&(actual==null||actual.longValue()!=hit.sequence())){
                 retireAnchorReceipts();poisoned=true;
                 throw new IOException("Stage621 authoritative completion receipt differs from exact native index");
             }
-            if(trace!=null)trace.record(start,wait,false,actual!=null,shadow);
-            return actual!=null;
+            completed=actual!=null;
         }catch(IOException failure){throw new IllegalStateException("Could not read completed-anchor index",failure);}
         finally{lock.unlock();}
+        // Measurement output is not part of journal lock ownership in either arm.
+        if(trace!=null)trace.record(start,wait,false,completed,shadow);
+        return completed;
     }""")
 once("    @Override public void close() throws IOException {\n        if(!ownsCompositeSession){closeNative();return;}",
 """    @Override public void close() throws IOException {
@@ -125,6 +128,6 @@ once("            closed = true;\n            if(!nativeResourcesOpen)return;nat
 """            closed = true;retireAnchorReceipts();
             if(!nativeResourcesOpen)return;nativeResourcesOpen=false;""")
 actual=sha256(s.encode()).hexdigest()
-if actual!="cec569bc3e4332ec3ed039e9818940ecc3e8ef05809888d3252d303933662ebd":raise SystemExit("Stage621 exact postimage mismatch: "+actual)
+if actual!="0d3532a667eaf6fe7b969e62fc80b195520c6393a548e688f769628cb18a6347":raise SystemExit("Stage621 exact postimage mismatch: "+actual)
 p.write_text(s)
 print("P121_ANCHOR_RECEIPT_SOURCE_SHA",actual)
