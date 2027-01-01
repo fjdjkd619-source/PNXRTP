@@ -1,0 +1,95 @@
+name: P121 Stage688 detached immutable base cache, exact native cloud parity
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage688-detached-base-cache.yml','recovery-r16/candidates/stage688-detached-base-cache/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '999', order: 'off on'}
+          - {seed: '20261228', order: 'on off'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage688-frozen
+      - name: Pinned actual Stage680 inputs and independent Java native build
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage688-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage688-template
+          unzip -tq stage688-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip
+          unzip -q stage688-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage688-template
+          (cd stage688-template && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          P=recovery-r16/candidates/stage688-detached-base-cache
+          bash "$P/build.sh" stage688-template stage688-built
+          mkdir pair-evidence
+      - name: Actual cloud native fixed raw/ACK/biome parity and positive cache witness (3 CPU, 6 GiB; shadow enabled ON)
+        shell: bash
+        env:
+          PNX_SEED: ${{ matrix.seed }}
+          PAIR_ORDER: ${{ matrix.order }}
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage688-detached-base-cache
+          A=stage688-built/PNX-Terra-Stage688-RLE-TEST.jar
+          digest="$(sha256sum "$A" | cut -d' ' -f1)"
+          python3 -c 'import json,sys; assert json.load(open("stage688-built/stage688-overlay-proof.json"))["candidateAdapter"]==sys.argv[1]' "$digest"
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          mkdir cloud-stage688
+          for mode in $PAIR_ORDER; do
+            test "$mode" = off || test "$mode" = on
+            cg="/sys/fs/cgroup/pnx-stage688-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            test -f "$cg/memory.max" && test -f "$cg/cpu.max" && test -f "$cg/memory.swap.max" && test -f "$cg/memory.peak"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo "300000 100000" | sudo tee "$cg/cpu.max" >/dev/null
+            test "$(cat "$cg/memory.max")" = 6442450944 && test "$(cat "$cg/memory.swap.max")" = 0 && test "$(cat "$cg/cpu.max")" = "300000 100000"
+            result=0
+            python3 -u "$P/run.py" --template stage688-template --adapter "$A" --adapter-hash "$digest" --plugin stage688-built/Stage688TerrainBench.jar --seed "$PNX_SEED" --arm "$mode" --cgroup "$cg" --evidence "pair-evidence/$mode" || result=$?
+            test -d "pair-evidence/$mode" || mkdir "pair-evidence/$mode"
+            echo "$result" > "pair-evidence/$mode/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            rm -rf -- "cloud-stage688/paired-$mode"
+          done
+      - name: Compare exact native raw, ACK, biomes, cold identity and cache witness
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pair-evidence
+          python3 recovery-r16/candidates/stage688-detached-base-cache/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage688-detached-base-cloud-pair-${{ matrix.seed }}
+          path: |
+            pair-evidence/
+            stage688-built/PNX-Terra-Stage688-RLE-TEST.jar
+            stage688-built/stage688-overlay-proof.json
+            stage688-built/bytecode-proof.log
+            stage688-built/contracts.log
+            stage688-built/stage688-artifacts.sha256
+          if-no-files-found: warn
+          compression-level: 6
