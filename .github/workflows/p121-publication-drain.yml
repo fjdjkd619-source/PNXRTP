@@ -377,7 +377,13 @@ jobs:
           jar uf network-exp/fixture-core.jar -C network-exp/publication-core .
           python3 "$T/trace_adapter.py" "$S" network-exp/publication-adapter-src
           A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
-          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/adapter:network-exp/fixture-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d network-exp/publication-adapter network-exp/publication-adapter-src/*.java
+          # Recompile the untouched transformed pair under exactly the same flags/classpath.
+          mkdir -p network-exp/publication-adapter-baseline
+          CP="build-candidate/adapter:network-exp/fixture-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$CP" -d network-exp/publication-adapter-baseline "$S/crosschunk/finalize/ChunkFinalizationCoordinator.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$CP" -d network-exp/publication-adapter network-exp/publication-adapter-src/*.java
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/transform "$T/VerifyPublicationTraceClasses.java"
+          java -cp build-candidate/transform:ready/powernukkitx.jar VerifyPublicationTraceClasses build-candidate/production-candidate-adapter.jar network-exp/publication-adapter-baseline network-exp/publication-adapter | tee network-exp/publication-class-proof.txt
           python3 - <<'PYTRACE'
           from hashlib import sha256
           from pathlib import Path
@@ -397,13 +403,16 @@ jobs:
           assert expected<=set(compiled)
           with zipfile.ZipFile(production) as old:
               assert expected<=set(old.namelist())
-              # All recompiled nested/nonouter classes must be bit-exact; do not overlay them.
-              assert all(n in old.namelist() and old.read(n)==raw for n,raw in compiled.items() if n not in expected)
+              # The verifier proved all nested class code and metadata equal, ignoring only LineNumberTable.
+              # Keep the actual original jar bytes for every nested class; only the outer pair is overlaid.
+              assert all(n in old.namelist() for n in compiled if n not in expected)
+              classproof=(base/'publication-class-proof.txt').read_text()
+              assert 'P121_PUBLICATION_CLASS_PROOF_PASS ' in classproof
               with zipfile.ZipFile(base/'fixture-adapter.jar','w') as new:
                   for e in old.infolist():new.writestr(e,compiled[e.filename] if e.filename in expected else old.read(e))
           ad0=hashes(production);ad1=hashes(base/'fixture-adapter.jar')
           assert set(ad0)==set(ad1) and {n for n in ad0 if ad0[n]!=ad1[n]}==expected
-          proof={'scope':'fixture only; original production jars not modified','coreChanged':{manager:[before[manager],after[manager]]},'coreAdded':{helper:after[helper]},'adapterChanged':{n:[ad0[n],ad1[n]] for n in sorted(expected)},'unchangedAdapterEntries':len(ad0)-len(expected)}
+          proof={'scope':'fixture only; original production jars not modified','coreChanged':{manager:[before[manager],after[manager]]},'coreAdded':{helper:after[helper]},'adapterChanged':{n:[ad0[n],ad1[n]] for n in sorted(expected)},'unchangedAdapterEntries':len(ad0)-len(expected),'classProof':classproof.splitlines()}
           (base/'publication-trace-proof.json').write_text(json.dumps(proof,indent=2));print('P121_PUBLICATION_TRACE_EXACT_JARS',json.dumps(proof))
           PYTRACE
           rm network-exp/pre-publication-core.jar
@@ -574,6 +583,7 @@ jobs:
             build-candidate/production-candidate.sha256
             build-candidate/plugin-candidate.sha256
             network-exp/publication-trace-proof.json
+            network-exp/publication-class-proof.txt
           if-no-files-found: warn
 
 # Retained thin cache independently admitted, never a borrowed recovery child.
