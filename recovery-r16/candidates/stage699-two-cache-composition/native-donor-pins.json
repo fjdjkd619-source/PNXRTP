@@ -1,0 +1,105 @@
+{
+  "scope": "independent native fixed12 full-shadow prior tests; four ZIPs verified read-only. Same uncompressed entry identity across both seeds for respective donor only; not combined runtime acceptance",
+  "stage688": {
+    "run": 53191060189,
+    "seed999": {
+      "artifact": 18421942420,
+      "archiveSha256": "de8f89f54bc33f6816cb1507623a1b0b14e5954bb3652124bb103626e1837ff0",
+      "adapterPath": "stage688-built/PNX-Terra-Stage688-RLE-TEST.jar",
+      "adapterSHA256": "d6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f",
+      "fullEntryDigest": "999908612963a23f2e2e7c6dcb159d53034f7631db47f57948a24d9695829309",
+      "pins": {
+        "org/powernukkitx/terra/TerraGenerator$1.class": "e58060baaaeca8ac9d844c7782d45ef3b0f5ca9063c4af7424f01e60175fe1df",
+        "org/powernukkitx/terra/TerraGenerator$2.class": "641c8f674ca2d58c8e11c2c726bef0b8b316a4a25cafa29cbd2f32eed589ef24",
+        "org/powernukkitx/terra/TerraGenerator$BaseTerrain.class": "5fa56a300fcc08ffe0ad87fc57d3cbbdc7cc1e38f886bfdd34feb75255916a03",
+        "org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class": "747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480",
+        "org/powernukkitx/terra/TerraGenerator$PopulateStage.class": "a3613994b3a44ad4200949cbfa56dd35148f23d0656bf540c084448ddcc45de1",
+        "org/powernukkitx/terra/TerraGenerator$StructureStage.class": "d8a68c802dc1c774697b62ddda4e97d70a0a646d50115e612658830e3e11fac6",
+        "org/powernukkitx/terra/TerraGenerator$TerraBiomeResult.class": "0406315aac2dd4d7f81171fe507b4fa3ca8555730b003fb9b9d32f237cef98ea",
+        "org/powernukkitx/terra/TerraGenerator$TerrainStage.class": "2b656b052e295231740d9de7ea782bbc2cc8f0336d01c943292dcc97e1165858",
+        "org/powernukkitx/terra/TerraGenerator.class": "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1",
+        "org/powernukkitx/terra/TerraGenerator$3.class": "fe5140bad06c4395b8f87a38d747d15b61c37aa74bad62bd0bfe85c885748e18",
+        "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+        "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+        "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+        "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+      }
+    },
+    "seed20261228": {
+      "artifact": 18422810538,
+      "archiveSha256": "c9ee488ace2247af00c535bcf2ef82e1e2d10324536c279d4b30c701defade27",
+      "adapterPath": "stage688-built/PNX-Terra-Stage688-RLE-TEST.jar",
+      "adapterSHA256": "791dfeea8e0ce4624668b908e07debed8b1663ea0c5922b0876425d73ca6e52b",
+      "fullEntryDigest": "999908612963a23f2e2e7c6dcb159d53034f7631db47f57948a24d9695829309",
+      "pins": {
+        "org/powernukkitx/terra/TerraGenerator$1.class": "e58060baaaeca8ac9d844c7782d45ef3b0f5ca9063c4af7424f01e60175fe1df",
+        "org/powernukkitx/terra/TerraGenerator$2.class": "641c8f674ca2d58c8e11c2c726bef0b8b316a4a25cafa29cbd2f32eed589ef24",
+        "org/powernukkitx/terra/TerraGenerator$BaseTerrain.class": "5fa56a300fcc08ffe0ad87fc57d3cbbdc7cc1e38f886bfdd34feb75255916a03",
+        "org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class": "747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480",
+        "org/powernukkitx/terra/TerraGenerator$PopulateStage.class": "a3613994b3a44ad4200949cbfa56dd35148f23d0656bf540c084448ddcc45de1",
+        "org/powernukkitx/terra/TerraGenerator$StructureStage.class": "d8a68c802dc1c774697b62ddda4e97d70a0a646d50115e612658830e3e11fac6",
+        "org/powernukkitx/terra/TerraGenerator$TerraBiomeResult.class": "0406315aac2dd4d7f81171fe507b4fa3ca8555730b003fb9b9d32f237cef98ea",
+        "org/powernukkitx/terra/TerraGenerator$TerrainStage.class": "2b656b052e295231740d9de7ea782bbc2cc8f0336d01c943292dcc97e1165858",
+        "org/powernukkitx/terra/TerraGenerator.class": "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1",
+        "org/powernukkitx/terra/TerraGenerator$3.class": "fe5140bad06c4395b8f87a38d747d15b61c37aa74bad62bd0bfe85c885748e18",
+        "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+        "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+        "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+        "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+      }
+    }
+  },
+  "stage692": {
+    "run": 53193300580,
+    "seed999": {
+      "artifact": 18424020141,
+      "archiveSha256": "50263b497299cfe82b5aec585c9b776e1efec4dcfe14f8969b9db42b71967669",
+      "adapterPath": "stage692-built/PNX-Terra-Stage692-COLUMN-TEST.jar",
+      "adapterSHA256": "4a8deba92093abfe995026ad77cb0d777e28d70aa81c6d2430b6fc19f14b01f8",
+      "fullEntryDigest": "3be4f52905283eeaeb5f8122ea2ad691c568421f27fd86a7a75c9b55d4ddc7b7",
+      "pins": {
+        "org/powernukkitx/terra/TerraGenerator$1.class": "e58060baaaeca8ac9d844c7782d45ef3b0f5ca9063c4af7424f01e60175fe1df",
+        "org/powernukkitx/terra/TerraGenerator$2.class": "641c8f674ca2d58c8e11c2c726bef0b8b316a4a25cafa29cbd2f32eed589ef24",
+        "org/powernukkitx/terra/TerraGenerator$BaseTerrain.class": "5fa56a300fcc08ffe0ad87fc57d3cbbdc7cc1e38f886bfdd34feb75255916a03",
+        "org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class": "747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480",
+        "org/powernukkitx/terra/TerraGenerator$PopulateStage.class": "a3613994b3a44ad4200949cbfa56dd35148f23d0656bf540c084448ddcc45de1",
+        "org/powernukkitx/terra/TerraGenerator$StructureStage.class": "d8a68c802dc1c774697b62ddda4e97d70a0a646d50115e612658830e3e11fac6",
+        "org/powernukkitx/terra/TerraGenerator$TerraBiomeResult.class": "0406315aac2dd4d7f81171fe507b4fa3ca8555730b003fb9b9d32f237cef98ea",
+        "org/powernukkitx/terra/TerraGenerator$TerrainStage.class": "3647ca2188922f022152971242647508a14f5c8d1c41ba6d1d84a6a75c63ca59",
+        "org/powernukkitx/terra/TerraGenerator.class": "b0cd115276df40caa14913a55a2c0f94578540e8dcd5a9a393865f3665798592",
+        "org/powernukkitx/terra/TerraGenerator$3.class": "fe5140bad06c4395b8f87a38d747d15b61c37aa74bad62bd0bfe85c885748e18",
+        "org/powernukkitx/terra/OriginalColumnMemo$Counts.class": "f7a783adb088dea87604659f85e0bea51aa0985b5c532cf8ce9405fe7e86abae",
+        "org/powernukkitx/terra/OriginalColumnMemo$Group.class": "c4fa9a8f0fb460cdda2bec4e46ccf8afa3d157e17e4f3a3f8d1ff20872f1476d",
+        "org/powernukkitx/terra/OriginalColumnMemo$Key.class": "92f3af4f167ad784e63cdca31c5deb6d4423c3a2a8fe2aca3df8e69d0ca33d0a",
+        "org/powernukkitx/terra/OriginalColumnMemo$MemoColumn.class": "5f325b536616118fa7206e08cf47eebfe3648200397053d82418557947683cbd",
+        "org/powernukkitx/terra/OriginalColumnMemo$Store.class": "79771f0ee1498b56bc902e123d466e96e3d7f66e32539ca17ce6973ccd77dd6f",
+        "org/powernukkitx/terra/OriginalColumnMemo.class": "c3a6bce7832c012a660b2e20f4ea53ac75e0e6c1eb8791b125d5b7610ea5b6d1"
+      }
+    },
+    "seed20261228": {
+      "artifact": 18423401081,
+      "archiveSha256": "64ed16c28619e0df8d04982befba5286199412e093f80992ab22f776e41bf47e",
+      "adapterPath": "stage692-built/PNX-Terra-Stage692-COLUMN-TEST.jar",
+      "adapterSHA256": "8f9d2ee7f1622c795fccb897a6bc79d72f781cac484ec8000da93cb6f863738e",
+      "fullEntryDigest": "3be4f52905283eeaeb5f8122ea2ad691c568421f27fd86a7a75c9b55d4ddc7b7",
+      "pins": {
+        "org/powernukkitx/terra/TerraGenerator$1.class": "e58060baaaeca8ac9d844c7782d45ef3b0f5ca9063c4af7424f01e60175fe1df",
+        "org/powernukkitx/terra/TerraGenerator$2.class": "641c8f674ca2d58c8e11c2c726bef0b8b316a4a25cafa29cbd2f32eed589ef24",
+        "org/powernukkitx/terra/TerraGenerator$BaseTerrain.class": "5fa56a300fcc08ffe0ad87fc57d3cbbdc7cc1e38f886bfdd34feb75255916a03",
+        "org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class": "747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480",
+        "org/powernukkitx/terra/TerraGenerator$PopulateStage.class": "a3613994b3a44ad4200949cbfa56dd35148f23d0656bf540c084448ddcc45de1",
+        "org/powernukkitx/terra/TerraGenerator$StructureStage.class": "d8a68c802dc1c774697b62ddda4e97d70a0a646d50115e612658830e3e11fac6",
+        "org/powernukkitx/terra/TerraGenerator$TerraBiomeResult.class": "0406315aac2dd4d7f81171fe507b4fa3ca8555730b003fb9b9d32f237cef98ea",
+        "org/powernukkitx/terra/TerraGenerator$TerrainStage.class": "3647ca2188922f022152971242647508a14f5c8d1c41ba6d1d84a6a75c63ca59",
+        "org/powernukkitx/terra/TerraGenerator.class": "b0cd115276df40caa14913a55a2c0f94578540e8dcd5a9a393865f3665798592",
+        "org/powernukkitx/terra/TerraGenerator$3.class": "fe5140bad06c4395b8f87a38d747d15b61c37aa74bad62bd0bfe85c885748e18",
+        "org/powernukkitx/terra/OriginalColumnMemo$Counts.class": "f7a783adb088dea87604659f85e0bea51aa0985b5c532cf8ce9405fe7e86abae",
+        "org/powernukkitx/terra/OriginalColumnMemo$Group.class": "c4fa9a8f0fb460cdda2bec4e46ccf8afa3d157e17e4f3a3f8d1ff20872f1476d",
+        "org/powernukkitx/terra/OriginalColumnMemo$Key.class": "92f3af4f167ad784e63cdca31c5deb6d4423c3a2a8fe2aca3df8e69d0ca33d0a",
+        "org/powernukkitx/terra/OriginalColumnMemo$MemoColumn.class": "5f325b536616118fa7206e08cf47eebfe3648200397053d82418557947683cbd",
+        "org/powernukkitx/terra/OriginalColumnMemo$Store.class": "79771f0ee1498b56bc902e123d466e96e3d7f66e32539ca17ce6973ccd77dd6f",
+        "org/powernukkitx/terra/OriginalColumnMemo.class": "c3a6bce7832c012a660b2e20f4ea53ac75e0e6c1eb8791b125d5b7610ea5b6d1"
+      }
+    }
+  }
+}

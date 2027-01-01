@@ -1,0 +1,61 @@
+name: P121 Stage699 exact two-cache composition build-only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage699-two-cache-composition.yml','recovery-r16/candidates/stage699-two-cache-composition/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage699-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-stage688-detached-base-cloud-pair-999
+          run-id: 53191060189
+          github-token: ${{ github.token }}
+          path: stage699-native688
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-stage692-original-column-cloud-pair-999
+          run-id: 53193300580
+          github-token: ${{ github.token }}
+          path: stage699-native692
+      - name: Pinned independently validated donor composition; build only
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage699-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage699-template
+          unzip -tq stage699-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip
+          unzip -q stage699-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage699-template
+          (cd stage699-template && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          bash recovery-r16/candidates/stage699-two-cache-composition/build.sh stage699-template stage699-native688/stage688-built/PNX-Terra-Stage688-RLE-TEST.jar stage699-native692/stage692-built/PNX-Terra-Stage692-COLUMN-TEST.jar stage699-built
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage699-two-cache-build-only-NOT-RELEASE
+          path: |
+            stage699-built/PNX-Terra-Stage699-TWO-CACHE-BUILD-ONLY.jar
+            stage699-built/stage699-overlay-proof.json
+            stage699-built/stage699-artifact.sha256
+            stage699-built/source-proof.log
+            stage699-built/bytecode-proof.log
+            stage699-built/contracts.log
+            stage699-built/rebuild688.log
+            stage699-built/rebuild692.log
+          if-no-files-found: warn
