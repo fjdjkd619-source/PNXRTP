@@ -1,0 +1,220 @@
+{
+  "scope": "Cloud-only exact Stage700c typed native settings corrected headless queue close, no Nexuz, no movement speed or release acceptance",
+  "run": 53198772809,
+  "jobs": [
+    {
+      "id": 164740856011,
+      "artifact": 18425416983,
+      "artifactSHA256": "e937b69cfbea41e1f3c28e62c04bb7b638e6e313f902e95615dcd84b0fd02f17",
+      "conclusion": "failure",
+      "drivers": [
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "off",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "off",
+          "nativeError": true,
+          "nativeExit": true,
+          "nativeFailureLines": [
+            "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+          ],
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "550"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "walError": "NameError: name 'struct' is not defined",
+          "walFrames": 0,
+          "wallSeconds": 112.527
+        },
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "on",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "on",
+          "nativeError": false,
+          "nativeExit": true,
+          "nativeFailureLines": [],
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "503"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "walError": "NameError: name 'struct' is not defined",
+          "walFrames": 0,
+          "wallSeconds": 85.023
+        }
+      ],
+      "proof": [
+        {
+          "arms": {},
+          "commonDifferences": [],
+          "commonNativeRawAck": 0,
+          "issues": [
+            "off: actual native ownership/durability evidence failed ['P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain']",
+            "on: actual native ownership/durability evidence failed ",
+            "pair common native raw/ACK absent or different"
+          ],
+          "nativeRaceReproducedAndFixed": false,
+          "productionAcceptance": false,
+          "scope": "native loopback headless conditional close, true prephysics raw and stopped CRC WAL ACK; no performance/mobile/Nexuz acceptance"
+        }
+      ]
+    },
+    {
+      "id": 164740856419,
+      "artifact": 18424498410,
+      "artifactSHA256": "759c95caa5d1d1542e0bb7a6f5f88f9af5140d5b7682fa7bcb4b190f5f9d787c",
+      "conclusion": "failure",
+      "drivers": [
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "on",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "on",
+          "nativeError": true,
+          "nativeExit": true,
+          "nativeFailureLines": [
+            "P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain"
+          ],
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "1004"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "walError": "NameError: name 'struct' is not defined",
+          "walFrames": 0,
+          "wallSeconds": 142.039
+        },
+        {
+          "adapter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "adapterAfter": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+          "arm": "off",
+          "cgroup": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "core": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "coreAfter": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "error": null,
+          "exit": 0,
+          "externalStunMarkers": 0,
+          "mode": "off",
+          "nativeError": false,
+          "nativeExit": true,
+          "nativeFailureLines": [],
+          "nativeRleMarkers": 0,
+          "networkProofRows": [
+            "ip=127.0.0.1 mode=builtin stun=0 ice=0 advertise=127.0.0.1 query=false signaling=27052 udp=27052 levelThread=false"
+          ],
+          "policyAfter": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "policyBefore": "c5c8af75da2dc901e13189d1eee653596a1e7637161cfb3a150817a8a8336675",
+          "rawError": null,
+          "runtimeOpenRows": [
+            "951"
+          ],
+          "scope": "native loopback headless condition-driven queued callback close; no injected queue/state; not Nexuz",
+          "seed": 20261228,
+          "walError": "NameError: name 'struct' is not defined",
+          "walFrames": 0,
+          "wallSeconds": 126.037
+        }
+      ],
+      "proof": [
+        {
+          "arms": {},
+          "commonDifferences": [],
+          "commonNativeRawAck": 0,
+          "issues": [
+            "off: actual native ownership/durability evidence failed ",
+            "on: actual native ownership/durability evidence failed ['P121_STAGE700 ERROR java.lang.IllegalStateException: Level close aborted because an owned lifecycle resource did not drain']",
+            "pair common native raw/ACK absent or different"
+          ],
+          "nativeRaceReproducedAndFixed": false,
+          "productionAcceptance": false,
+          "scope": "native loopback headless conditional close, true prephysics raw and stopped CRC WAL ACK; no performance/mobile/Nexuz acceptance"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "Exact core and adapter hashes, real typed bind address, loopback and no external STUN/ICE verified in four native driver records.",
+    "One OFF and one ON close attempt reported IllegalStateException: Level close aborted because an owned lifecycle resource did not drain; opposite pair arms did not report native error. Root cause/trigger attribution not established from the driver output.",
+    "All four stopped WAL parser invocations failed NameError: name 'struct' is not defined. No valid CRC/ACK proof, no permitted inference from exit code or rawError null. Earlier specific natural Stage696 positive (2 real targets) not waived or generalized."
+  ],
+  "next": "Preserve both exact artifacts; inspect actual close logs and cause, repair diagnostic-only extraction, rerun strict native test with no injected lifecycle state or gate relaxation.",
+  "controlledProof": false,
+  "productionAcceptance": false
+}
