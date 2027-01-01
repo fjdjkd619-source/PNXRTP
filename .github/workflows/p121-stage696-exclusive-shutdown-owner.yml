@@ -1,0 +1,229 @@
+name: P121 Stage696 exclusive queued shutdown ownership native test (cloud)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage696-exclusive-shutdown-owner/**','.github/workflows/p121-stage696-exclusive-shutdown-owner.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '20261228', motion: solo-a, dual: 'false', order: 'on off'}
+          - {seed: '20261228', motion: solo-b, dual: 'false', order: 'off on'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53180361225
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          path: frozen694
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53191060189
+          name: p121-stage688-detached-base-cloud-pair-999
+          path: rle694
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53191060189
+          name: p121-stage688-detached-base-cloud-pair-20261228
+          path: rle694-second
+      - name: Exact archived Stage680 core and Stage688b adapter, both prior fixed12 proofs checked
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  frozen694/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          mkdir stage680; unzip -q frozen694/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip -d stage680
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage680/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage680/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          (cd stage680 && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo 'd6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f  rle694/stage688-built/PNX-Terra-Stage688-RLE-TEST.jar' | sha256sum -c
+          echo '791dfeea8e0ce4624668b908e07debed8b1663ea0c5922b0876425d73ca6e52b  rle694-second/stage688-built/PNX-Terra-Stage688-RLE-TEST.jar' | sha256sum -c
+          mkdir build694
+          cp stage680/powernukkitx.jar build694/production-core.jar
+          python3 - <<'PY' | tee build694/exact-input.log
+          import json,hashlib,zipfile
+          from pathlib import Path
+          a=Path('stage680/plugins/PNX-Terra-1.0.0.jar')
+          root0=Path('rle694')
+          root1=Path('rle694-second')
+          b=root0/'stage688-built/PNX-Terra-Stage688-RLE-TEST.jar'
+          c=root1/'stage688-built/PNX-Terra-Stage688-RLE-TEST.jar'
+          delta={'org/powernukkitx/terra/TerraGenerator.class'}
+          added={'org/powernukkitx/terra/RleDetachedCache.class','org/powernukkitx/terra/RleDetachedCache$Reader.class','org/powernukkitx/terra/RleDetachedCache$Snapshot.class','org/powernukkitx/terra/RleDetachedCache$Store.class'}
+          with zipfile.ZipFile(a) as old,zipfile.ZipFile(b) as first,zipfile.ZipFile(c) as second:
+              names=set(old.namelist());more=set(first.namelist())
+              assert len(names)==len(old.namelist()) and len(more)==len(first.namelist()) and len(more)==len(second.namelist())
+              assert more==set(second.namelist()) and more-names==added and not names-more
+              assert {n for n in names if old.read(n)!=first.read(n)}==delta
+              assert all(first.read(n)==second.read(n) for n in more)
+          for root in (root0,root1):
+              proof=json.loads((root/'pair-evidence/stage688-paired-proof.json').read_text())
+              assert proof['functionalPaired'] and not proof['issues'] and not proof['productionAcceptance']
+              assert all(v['common']==12 and not v['mismatches'] for v in proof['fixedEquivalence'].values())
+              w=proof['cacheWitness']['on']['fresh'];assert w['hitsLowerBound']>0 and w['shadowCellsLowerBound']>0 and w['closeCleared']
+          print('P121_STAGE694_EXACT_INPUT same exact bytes in all local arms; only Stage688b native adapter delta; both fixed12 positive, no release')
+          PY
+      - name: Exact runtime preimage and callback ownership methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage696-exclusive-shutdown-owner
+          C=build694/production-core.jar
+          A=rle694/stage688-built/PNX-Terra-Stage688-RLE-TEST.jar
+          H=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$H")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          python3 "$P/transform.py"
+          mkdir -p stage696-classes/{baseline,candidate,tools,tests} stage696-output
+          for arm in baseline candidate;do
+            javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d "stage696-classes/$arm" "stage696-src/$arm/PnxGenerationJournalRuntime.java"
+          done
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage696-classes/tools "$H" "$P/Proof696.java"
+          java -cp "stage696-classes/tools:$C" Proof696 "$A" stage696-classes/baseline stage696-classes/candidate | tee stage696-output/compiled-proof.log
+          python3 "$P/overlay.py"
+          B=stage696-output/PNX-Terra-Stage696-CLOSE-TEST.jar
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A" -d stage696-classes/tests "$P/Ownership696.java"
+          java -Xverify:all -cp "stage696-classes/tests:$C:$A" Ownership696 false | tee stage696-output/ownership-frozen.log
+          java -Xverify:all -Dpnxterra.stage696.closeScheduled=false -cp "stage696-classes/tests:$C:$B" Ownership696 false | tee stage696-output/ownership-off.log
+          java -Xverify:all -Dpnxterra.stage696.closeScheduled=true -cp "stage696-classes/tests:$C:$B" Ownership696 true | tee stage696-output/ownership-on.log
+          grep -q 'P121_STAGE696_NATIVE_OWNERSHIP_CONTRACT mode=true expectedOldRace=false exactOwnership=true rejectedEnqueueFallback=true' stage696-output/ownership-on.log
+      - name: Prepare disposable local transport only; pinned Stage696 test adapter, exact Stage680 native production core
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage696-exclusive-shutdown-owner
+          I683=recovery-r16/candidates/stage683-live-normal-view-rank
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          P=recovery-r16/candidates/stage659-native-survival-edge-motion
+          git fetch --depth 1 origin 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p build694/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} build694/{auth-classes,probe-classes,metrics-classes}
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java)" = 1c28fc5e4c2829615f226ddd23a5e94b38ab5de8
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java build694/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > build694/auth.patch
+          test "$(git hash-object build694/auth.patch)" = 7beed69d57406e732c47273143c6b3591aaddf4c
+          (cd build694/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 5 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o build694/lombok.jar
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  build694/lombok.jar' | sha256sum -c
+          javac --release 25 -cp "build694/production-core.jar:build694/lombok.jar" -processorpath build694/lombok.jar -implicit:none -sourcepath '' -d build694/auth-classes $(find build694/auth-src -name '*.java')
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          root=pathlib.Path('build694/auth-classes'); p='org/powernukkitx/network/process/'
+          changes={x.relative_to(root).as_posix():x.read_bytes() for x in root.rglob('*.class')}
+          assert changes and all(n.startswith((p+'handler/LoginHandler',p+'auth/OfflineSelfSignedChain')) for n in changes),changes.keys()
+          assert p+'handler/LoginHandler.class' in changes
+          before='build694/production-core.jar';after='build694/fixture-core.jar'
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after,'w') as b:
+              assert len(set(a.namelist()))==len(a.namelist())
+              for e in a.infolist():b.writestr(e,changes[e.filename] if e.filename in changes else a.read(e))
+              for n in sorted(set(changes)-set(a.namelist())):b.writestr(n,changes[n],compress_type=zipfile.ZIP_DEFLATED)
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after) as b:
+              h=lambda z,n:hashlib.sha256(z.read(n)).digest()
+              diff={n for n in a.namelist() if h(a,n)!=h(b,n)}
+              assert diff<=set(changes) and set(b.namelist())-set(a.namelist())==set(changes)-set(a.namelist())
+          print('P121_STAGE694_LOCAL_AUTH_ONLY',sorted(changes))
+          PY
+          # Stage378 is strictly inside the disposable *local* fixture core.
+          # The production-core.jar above stays exact and is never updated.
+          I=recovery-r16/candidates/stage378-offline-identity
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$I/InjectOfflinePlayerUuid.java")" = ed0effd958f01be01971019172027a5a3bb5b171
+          test "$(git hash-object "$I/OfflinePlayerUuid.java")" = 4b1f096c91f83216588165defa51204daf7f7fa5
+          test "$(git hash-object "$I/OfflinePlayerUuidContracts.java")" = 4a8cf46150af5a0162169a5cc6b8c43a1b5a18e7
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          test "$(git hash-object "$I683/ProveFixtureIdentity683.java")" = 59e6c67a8862ded3e22c64a03d2292aca9c77e1b
+          test "$(git hash-object "$I683/fixture-identity-overlay.py")" = e26b3566dbf0a352b647150c06b299f9f617b990
+          mkdir -p build694/{identity-transform,identity-classes,identity-contracts}
+          javac --release 25 -proc:none -cp build694/production-core.jar -d build694/identity-transform "$I/InjectOfflinePlayerUuid.java" "$X" "$I683/ProveFixtureIdentity683.java"
+          mv build694/fixture-core.jar build694/fixture-before-identity.jar
+          java -cp build694/identity-transform:build694/production-core.jar InjectOfflinePlayerUuid build694/fixture-before-identity.jar build694/identity-classes | tee build694/exact-fixture-identity.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build694/fixture-before-identity.jar -d build694/identity-classes "$I/OfflinePlayerUuid.java"
+          java -cp build694/identity-transform:build694/production-core.jar ProveFixtureIdentity683 build694/fixture-before-identity.jar build694/identity-classes | tee -a build694/exact-fixture-identity.log
+          python3 "$I683/fixture-identity-overlay.py" build694/fixture-before-identity.jar build694/identity-classes build694/fixture-core.jar build694/production-core.jar | tee -a build694/exact-fixture-identity.log
+          javac --release 25 -proc:none -cp build694/fixture-core.jar -d build694/identity-contracts "$I/OfflinePlayerUuidContracts.java"
+          java -Xverify:all -cp build694/identity-contracts:build694/fixture-core.jar org.powernukkitx.OfflinePlayerUuidContracts | tee -a build694/exact-fixture-identity.log
+          java -Xverify:all -cp build694/identity-transform:build694/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build694/exact-fixture-identity.log
+          test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
+          test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
+          javac --release 25 -proc:none -cp build694/fixture-core.jar -d build694/probe-classes "$P/NativeTerraOfflineSpawnProbe.java"
+          java -cp build694/probe-classes:build694/fixture-core.jar NativeTerraOfflineSpawnProbe route-contract
+          python3 "$Q/probe.py"
+          javac --release 25 -proc:none -cp build694/fixture-core.jar -d build694/metrics-classes build694/R16NetworkReadinessProbe.java
+          printf 'name: R16NetworkReadinessProbe\nmain: org.powernukkitx.terra.probe.R16NetworkReadinessProbe\nversion: 0.1.0\napi: ["3.0.0"]\nload: POSTWORLD\n' > build694/metrics-classes/plugin.yml
+          jar cf build694/NetworkReadinessProbe.jar -C build694/metrics-classes .
+          cp -a stage680 build694/fixture-template
+          root=build694/fixture-template
+          mkdir "$root/engine" "$root/plugins/R16NetworkReadinessProbe"
+          cp build694/fixture-core.jar "$root/engine/powernukkitx.jar"
+          cp build694/NetworkReadinessProbe.jar "$root/plugins/"
+          find "$root/resource_packs" -name '*.mcpack' -type f -delete
+          # Same Stage696 adapter in both, RLE cache is disabled in both.
+          cp "$PWD/stage696-output/PNX-Terra-Stage696-CLOSE-TEST.jar" "$root/plugins/PNX-Terra-1.0.0.jar"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('build694/fixture-template/ENGINE_SHA256SUMS')
+          old='0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  plugins/PNX-Terra-1.0.0.jar'
+          new=Path('stage696-output/stage696-adapter.sha').read_text().strip()+'  plugins/PNX-Terra-1.0.0.jar'
+          s=p.read_text();assert s.count(old)==1;p.write_text(s.replace(old,new))
+          PY
+          cmp stage696-output/PNX-Terra-Stage696-CLOSE-TEST.jar "$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp stage680/powernukkitx.jar build694/production-core.jar
+          cmp stage680/powernukkitx.jar "$root/powernukkitx.jar"
+          diff -qr stage680/plugins/PNX-Terra/packs "$root/plugins/PNX-Terra/packs"
+          diff -qr stage680/plugins/PNX-Terra/addons "$root/plugins/PNX-Terra/addons"
+          test ! -e "$root/worlds/world/db" && test ! -e "$root/plugins/PNX-Terra/journal"
+      - name: Actual native grounded solo close on 3 cores and 6 GiB; only ownership flag differs
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage696-exclusive-shutdown-owner
+          mkdir pair-evidence
+          for mode in ${{ matrix.order }}; do
+            cg="/sys/fs/cgroup/pnx-r16-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            root="$PWD/build694/paired-$mode"
+            cp -a build694/fixture-template "$root"
+            mkdir "pair-evidence/$mode"
+            status=0
+            PNX_STAGE696_ADAPTER_SHA="$(cat stage696-output/stage696-adapter.sha)" PNX_CGROUP="$cg" PNX_STAGE694_DUAL='${{ matrix.dual }}' PNX_STAGE694_SEED='${{ matrix.seed }}' python3 -u "$Q/run.py" "$root" "$mode" "pair-evidence/$mode" build694/probe-classes || status=$?
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            cat "$cg/cpu.stat" > "pair-evidence/$mode/cgroup-cpu-stat.txt"
+            grep -qx 'populated 0' "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            echo "$status" > "pair-evidence/$mode/driver-exit.txt"
+            rm -rf -- "$root"
+          done
+      - name: Native queued close owner target and raw/ACK; red motion still reported
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pair-evidence
+          python3 recovery-r16/candidates/stage696-exclusive-shutdown-owner/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage696-exclusive-close-owner-${{ matrix.seed }}-${{ matrix.motion }}
+          path: |
+            build694/exact-input.log
+            build694/exact-fixture-identity.log
+            stage696-output/
+            pair-evidence/
+          if-no-files-found: warn
