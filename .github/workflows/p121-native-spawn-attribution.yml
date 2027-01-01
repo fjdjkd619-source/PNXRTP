@@ -383,7 +383,23 @@ jobs:
           Q=recovery-r16/candidates/stage670-native-spawn-attribution
           mkdir -p network-exp/spawn-transform network-exp/spawn-overlay
           javac --release 25 -proc:none -cp ready/powernukkitx.jar -d network-exp/spawn-transform "$Q/InjectStage670SpawnTrace.java"
-          java -cp network-exp/spawn-transform:ready/powernukkitx.jar InjectStage670SpawnTrace ready/powernukkitx.jar network-exp/fixture-core.jar network-exp/spawn-overlay
+          I=recovery-r16/candidates/stage378-offline-identity/InjectOfflinePlayerUuid.java
+          test "$(git hash-object "$I")" = ed0effd958f01be01971019172027a5a3bb5b171
+          mkdir -p network-exp/spawn-replay-classes network-exp/spawn-replay
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d network-exp/spawn-replay-classes "$I"
+          java -cp network-exp/spawn-replay-classes:ready/powernukkitx.jar InjectOfflinePlayerUuid ready/powernukkitx.jar network-exp/spawn-replay
+          cp -a network-exp/spawn-replay network-exp/spawn-replay-bad
+          python3 - <<'PYBAD'
+          from pathlib import Path
+          p=Path('network-exp/spawn-replay-bad/org/powernukkitx/Player.class')
+          b=bytearray(p.read_bytes());b[-1]^=1;p.write_bytes(b)
+          PYBAD
+          if java -cp network-exp/spawn-transform:ready/powernukkitx.jar InjectStage670SpawnTrace ready/powernukkitx.jar network-exp/fixture-core.jar network-exp/spawn-bad-overlay network-exp/spawn-replay-bad; then
+            echo "Stage670 corrupted identity replay was incorrectly accepted" >&2; exit 1
+          fi
+          test ! -e network-exp/spawn-bad-overlay
+          echo "P121_STAGE670_NEGATIVE_REPLAY_REJECTED"
+          java -cp network-exp/spawn-transform:ready/powernukkitx.jar InjectStage670SpawnTrace ready/powernukkitx.jar network-exp/fixture-core.jar network-exp/spawn-overlay network-exp/spawn-replay
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp network-exp/fixture-core.jar -d network-exp/spawn-overlay "$Q/Stage670SpawnTrace.java"
           python3 - <<'PYSPAWN'
           from pathlib import Path

@@ -1,0 +1,136 @@
+name: PNXRTP Stage671 Nexuz separate hardware benchmark kit
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage671-nexuz-hardware-kit.yml','recovery-r16/candidates/stage671-nexuz-hardware-kit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build exact standalone operator overlays without fixture auth
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          S=PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra
+          C=src/main/java/org/powernukkitx/level/generator
+          git clone --depth 1 --single-branch --branch work/r16-p121-ready-server-20261230 https://github.com/fjdjkd619-source/PNXRTP.git ready
+          test "$(git -C ready rev-parse HEAD)" = e52f4b9e89b86e69b62479a8feeeaef1f7767076
+          echo '0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f  ready/powernukkitx.jar' | sha256sum -c
+          echo '55c7629d8ab392e1af57e746386136b693375a4df2b5113c65c44913e5200361  ready/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          git apply "$P/stage285-adaptive-reach/adaptive64-128.patch"
+          mkdir -p "$C/object/structures/utils"
+          cp "$V/evidence/routed-art-runtime/stage248-five-native-reservation-geometry/NativeStructureReservations.java" "$C/object/structures/utils/"
+          git apply "$P/stage286-shipwreck-height/shipwreck-target-local.patch"
+          git apply "$P/stage289-recovery-batching/recovery-batch.patch"
+          git apply "$P/stage290-ocean-ruin-reservation/ocean-ruin-target-local.patch"
+          Q="$P/stage671-nexuz-hardware-kit"
+          test "$(git hash-object "$P/stage561-target-local-native-portal/PopulatorRuinedPortal.java")" = 23da95db6bcec71dcaf8346b4bf5f1fd819d4087
+          test "$(git hash-object "$P/stage561-target-local-native-portal/PortalTargetGeometry.java")" = 0eba5edb2cd75e08069647951596fe1395dcdd89
+          cp "$P/stage561-target-local-native-portal/PopulatorRuinedPortal.java" "$C/populator/generic/"
+          cp "$P/stage561-target-local-native-portal/PortalTargetGeometry.java" "$C/populator/generic/"
+          python3 "$P/stage561-target-local-native-portal/transform.py"
+          git apply "$P/stage291-sparse-runtime/sparse-closure.patch"
+          git apply "$P/stage292-operator-kit/operator-seed.patch"
+          mkdir -p build-candidate/core build-candidate/adapter
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-candidate/core "$C/NativeTerrainAccess.java" "$C/populator/normal/ShipwreckPopulator.java" "$C/populator/normal/OceanRuinPopulator.java" "$C/object/structures/utils/NativeStructureReservations.java" "$C/populator/generic/PopulatorRuinedPortal.java" "$C/populator/generic/PortalTargetGeometry.java"
+          cp ready/powernukkitx.jar build-candidate/production-candidate-core.jar
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          mkdir -p build-candidate/registry-injector build-candidate/registry-test
+          javac --release 25 -proc:none -cp ready/powernukkitx.jar -d build-candidate/registry-injector "$Q/InjectItemRegistryDependency.java"
+          java -cp build-candidate/registry-injector:ready/powernukkitx.jar InjectItemRegistryDependency ready/powernukkitx.jar build-candidate/production-candidate-core.jar build-candidate/core
+          javac --release 25 -proc:none -d build-candidate/core "$Q/ItemRegistryDependency.java"
+          javac --release 25 -proc:none -cp build-candidate/core -d build-candidate/registry-test "$Q/ItemRegistryDependencyContracts.java"
+          java -cp build-candidate/registry-test:build-candidate/core org.powernukkitx.ItemRegistryDependencyContracts
+          jar uf build-candidate/production-candidate-core.jar -C build-candidate/core .
+          python3 "$Q/verify-core.py"
+          mkdir -p build-bench/classes
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp ready/powernukkitx.jar -d build-bench/classes "$P/stage672-nexuz-readonly-bench/NexuzBench.java"
+          cp "$P/stage672-nexuz-readonly-bench/plugin.yml" build-bench/classes/
+          jar --create --file build-bench/NexuzBench.jar -C build-bench/classes .
+          A=$(find ready/plugins/PNX-Terra/addons -name '*.jar' | paste -sd:)
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "build-candidate/production-candidate-core.jar:ready/plugins/PNX-Terra-1.0.0.jar:$A" -d build-candidate/adapter "$S/PNXPlatform.java" "$S/TerraGenerator.java" "$S/delegate/PNXServerWorld.java" "$S/crosschunk/bounds/P121ReachCertificate.java" "$S/crosschunk/bounds/P121AdaptiveReach.java" "$S/crosschunk/bounds/P121SparseReach.java" "$S/crosschunk/scheduler/CrossChunkDependencyScheduler.java" "$S/crosschunk/runtime/PnxGenerationJournalRuntime.java" "$S/crosschunk/journal/PlacementJournal.java" "$S/crosschunk/journal/JournalShardedIndex.java" "$S/crosschunk/journal/RecoveryPlacementBatch.java" "$S/crosschunk/journal/RecoveryTargetBatch.java" "$S/crosschunk/identity/PrepareNewImmutableWorld.java"
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root=Path('build-candidate/adapter')
+          changes={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*.class')}
+          with zipfile.ZipFile('ready/plugins/PNX-Terra-1.0.0.jar') as old,zipfile.ZipFile('build-candidate/production-candidate-adapter.jar','w') as new:
+              for e in old.infolist():new.writestr(e,changes.pop(e.filename,old.read(e)))
+              for n,b in changes.items():new.writestr(n,b,compress_type=zipfile.ZIP_DEFLATED)
+          PYCODE
+          sha256sum build-candidate/production-candidate-*.jar | tee build-candidate/production-candidate.sha256
+      - name: Assemble isolated fresh hardware benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage292-operator-kit
+          mkdir package
+          git -C ready archive HEAD | tar -xf - -C package
+          cp build-candidate/production-candidate-core.jar package/powernukkitx.jar
+          cp build-candidate/production-candidate-adapter.jar package/plugins/PNX-Terra-1.0.0.jar
+          rm package/resource_packs/*.mcpack
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/fjdjkd619-source/PNXRTP/b13eed70e654f4437e3cdb2aebd56069e28949e7/resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack' -o package/resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack
+          echo '3fa58ff1a2a625aceb69d1511dab8ef0e628e04db4b764cd7971ea0b018b8304  package/resource_packs/PNXRTP-Luminara-Storybook-2.1-BEDROCK-1.26.60.mcpack' | sha256sum -c
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/fjdjkd619-source/PNXRTP/c22604b86bbbb1a5924f780e0f82717cd3c24f8d/PNXRTP/dist/PNXRTP-1.2.0-P121.jar' -o package/plugins/PNXRTP-1.2.0-P121.jar
+          echo '51eb621df7ec3ea634f00ac01467a135f390d5e9030db16ec09aa8dc4fc9b8e7  package/plugins/PNXRTP-1.2.0-P121.jar' | sha256sum -c
+          mkdir -p package/plugins/PNXRTP package/plugins/R16StructureRegistry
+          Q=recovery-r16/candidates/stage671-nexuz-hardware-kit
+          cp "$Q/start-immutable-new-world.sh" "$Q/start.sh" "$Q/README-START-HERE-RU.md" package/
+          cp build-bench/NexuzBench.jar package/plugins/NexuzBench.jar
+          mkdir -p package/plugins/NexuzBench
+          python3 "$Q/package.py" package
+      - name: Verify standalone archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -tq PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST.zip
+          sha256sum -c PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST.zip.sha256
+          mkdir verify
+          unzip -q PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST.zip -d verify
+          (cd verify && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          test ! -e verify/engine && test ! -e verify/worlds/world/db && test ! -e verify/plugins/PNX-Terra/journal
+          test -s verify/plugins/PNXRTP-1.2.0-P121.jar && test "$(find verify/resource_packs -name '*.mcpack' | wc -l)" = 1
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('verify/pnx.yml').read_text()
+          assert p.endswith('network-settings:\n  enableQuery: false\n  nethernet:\n    signalingPort: 27052\n    udpPort: 27052\n')
+          for name in ('network-settings','enableQuery','nethernet','signalingPort','udpPort'):
+              assert sum(l.strip().split(':',1)[0]==name for l in p.splitlines())==1, name
+          assert '  xboxAuth: false\n' in p and '  allowList: false\n' in p
+          props=Path('verify/server.properties').read_text().splitlines()
+          assert 'xbox-auth=false' in props and 'white-list=false' in props
+          assert not any(l in ('xbox-auth=true','white-list=true') for l in props)
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['accessDefaults']=={'allowList':False,'xboxAuth':False}
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['networkDefaults']=={'enableQuery':False,'signalingPort':27052,'udpPort':27052}
+          assert not any(l.endswith('  pnx.yml') for l in Path('verify/ENGINE_SHA256SUMS').read_text().splitlines())
+          print('NEXUZ_NETWORK_DEFAULTS_PASS Query=false TCP=27052 UDP=27052; editable config; owner open access defaults confirmed')
+          assert all(g['seed']==999 for g in json.loads(Path('verify/worlds/world/config.json').read_text())['generators'].values())
+          assert not (Path('verify')/'NEXUZ-root-start.sh').exists()
+          assert Path('verify/.pnxterra-nexuz-bench').read_text()=='PNXRTP-NEXUZ-BENCH-v1\n'
+          import hashlib
+          plugin=Path('verify/plugins/NexuzBench.jar')
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['nexuzBenchPlugin']==hashlib.sha256(plugin.read_bytes()).hexdigest()
+          assert any(l.endswith('  plugins/NexuzBench.jar') for l in Path('verify/ENGINE_SHA256SUMS').read_text().splitlines())
+          assert json.loads(Path('verify/MANIFEST.json').read_text())['productionAcceptance'] is False
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST
+          path: |
+            PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST.zip
+            PNXRTP-NEXUZ-STAGE671-HARDWARE-TEST.zip.sha256
+            build-candidate/standalone-core-proof.json
+          if-no-files-found: error
+          compression-level: 0

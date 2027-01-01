@@ -12,6 +12,8 @@ public final class InjectStage670SpawnTrace implements Opcodes {
  static final String PD="L"+P+";",LD="L"+L+";",QD="L"+Q+";",VD="L"+V+";";
  static final String FOUR="("+VD+"IZZ)"+QD, COLUMN="("+VD+"Z)"+QD, ZERO="()"+QD,
   NEW="(Ljava/util/UUID;)Lorg/powernukkitx/Server$PlayerDataRecord;";
+ static final Map<String,String> PLAYER_METHODS=Map.of("initEntity","()V","processLogin","()V","resolveInitialRespawnPosition",ZERO,
+   "isInitialRespawnAreaReady","()Z","sendInitialRespawnReady","()V","isInitialSpawnReady","()Z","doFirstSpawn","()V","checkNetwork","()V");
  static String sha(byte[] b)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}
  static byte[] read(ZipFile z,String n)throws Exception{
   var e=z.getEntry(n+".class");if(e==null)throw new IllegalStateException("missing "+n);
@@ -25,6 +27,33 @@ public final class InjectStage670SpawnTrace implements Opcodes {
     if(!name.equals(n)||!desc.equals(d))return null;k[0]++;return w.visitMethod(a,name,desc,sig,ex);
    }
   },0);need(k[0]==1,"method image "+n+" count="+k[0]);w.visitEnd();return w.toByteArray();
+ }
+ static SortedMap<String,byte[]> constructors(byte[] cls){
+  var out=new TreeMap<String,byte[]>();
+  new ClassReader(cls).accept(new ClassVisitor(ASM9){
+   @Override public MethodVisitor visitMethod(int a,String n,String d,String sig,String[] ex){
+    if(n.equals("<init>")&&d.endsWith("L"+P+"$PlayerInfo;)V")){
+     need(!out.containsKey(d),"duplicate Player identity constructor");
+     out.put(d,methodImage(cls,n,d));
+    }
+    return null;
+   }
+  },ClassReader.SKIP_CODE|ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
+  need(!out.isEmpty(),"missing Player identity constructor");return out;
+ }
+ static void provePlayerReplay(byte[] frozen,byte[] fixture){
+  for(var m:PLAYER_METHODS.entrySet())
+   need(Arrays.equals(methodImage(frozen,m.getKey(),m.getValue()),methodImage(fixture,m.getKey(),m.getValue())),
+        "prior identity overlay altered lifecycle "+m.getKey());
+  var base=constructors(frozen);var replay=constructors(fixture);
+  need(base.keySet().equals(replay.keySet()),"identity constructor descriptor changed");
+  long changed=base.keySet().stream().filter(k->!Arrays.equals(base.get(k),replay.get(k))).count();
+  need(changed==1,"expected one prior native identity constructor rewrite: "+changed);
+ }
+ static void provePlayerAfter(byte[] fixture,byte[] candidate){
+  var a=constructors(fixture);var b=constructors(candidate);
+  need(a.keySet().equals(b.keySet()),"candidate identity constructor set changed");
+  for(String d:a.keySet())need(Arrays.equals(a.get(d),b.get(d)),"spawn trace altered prior Player identity constructor "+d);
  }
  static void proveOther(byte[] server,byte[] serverFrozen,byte[] vec){
   need(Arrays.equals(methodImage(server,"newPlayerData",NEW),methodImage(serverFrozen,"newPlayerData",NEW)),
@@ -85,8 +114,7 @@ public final class InjectStage670SpawnTrace implements Opcodes {
  static byte[] player(byte[] old){
   var r=new ClassReader(old);var w=new ClassWriter(r,ClassWriter.COMPUTE_MAXS);
   var seen=new LinkedHashMap<String,Integer>();var calls=new LinkedHashMap<String,Integer>();
-  var targets=Map.of("initEntity","()V","processLogin","()V","resolveInitialRespawnPosition",ZERO,
-   "isInitialRespawnAreaReady","()Z","sendInitialRespawnReady","()V","isInitialSpawnReady","()Z","doFirstSpawn","()V","checkNetwork","()V");
+  var targets=PLAYER_METHODS;
   r.accept(new ClassVisitor(ASM9,w){
    @Override public MethodVisitor visitMethod(int a,String n,String d,String sig,String[] ex){
     var v=super.visitMethod(a,n,d,sig,ex);
@@ -172,18 +200,31 @@ public final class InjectStage670SpawnTrace implements Opcodes {
   return w.toByteArray();
  }
  public static void main(String[] args)throws Exception{
-  need(args.length==3,"frozen core jar, fixture core jar, output directory");
+  need(args.length==4,"frozen core jar, fixture core jar, output directory, independent Stage378 replay directory");
   Path original=Path.of(args[0]);need(sha(Files.readAllBytes(original)).equals("0d0049bd76811b4491a86db4740227f48ca1309b8ed37294bfa732698fd6651f"),"frozen jar hash");
   try(var frozen=new ZipFile(original.toFile());var fixture=new ZipFile(args[1])){
-   for(String n:List.of(P,L,V))need(Arrays.equals(read(frozen,n),read(fixture,n)),"unexpected original class overlay "+n);
+   // Stage378 is installed before auth fixture construction. Replay its independently pinned
+   // source against the whole-jar-pinned frozen input. Never trust a fixture-derived expected hash.
+   byte[] frozenPlayer=read(frozen,P),frozenServer=read(frozen,S),p=read(fixture,P),server=read(fixture,S);
+   need(sha(frozenPlayer).equals("a7538f964dfca2a51b5817aadca0e9c1b7504460dcb6fb252873882868944564"),"frozen Player pin");
+   need(sha(frozenServer).equals("2890746a6c07c92aa06e1872a13f475e3d270787711befdaf904a113d320be1b"),"frozen Server pin");
+   Path replay=Path.of(args[3]);
+   for(String n:List.of(P,S)){
+    byte[] expected=Files.readAllBytes(replay.resolve(n+".class")),actual=read(fixture,n);
+    need(Arrays.equals(expected,actual),"fixture does not match independent Stage378 replay "+n+" expected="+sha(expected)+" actual="+sha(actual));
+   }
+   for(String n:List.of(L,V))need(Arrays.equals(read(frozen,n),read(fixture,n)),"unexpected original class overlay "+n);
    need(fixture.getEntry(H+".class")==null,"helper already present");
-   proveOther(read(fixture,S),read(frozen,S),read(fixture,V));
-   byte[] p=read(fixture,P),l=read(fixture,L),pp=player(p),ll=level(l);
+   provePlayerReplay(frozenPlayer,p);
+   proveOther(server,frozenServer,read(fixture,V));
+   byte[] l=read(fixture,L),pp=player(p),ll=level(l);
+   provePlayerAfter(p,pp);
    for(var e:Map.of(P,pp,L,ll).entrySet()){
     Path target=Path.of(args[2],e.getKey()+".class");Files.createDirectories(target.getParent());Files.write(target,e.getValue());
    }
-   System.out.println("P121_STAGE670_BYTECODE actualFrozenPlayer="+sha(p)+" nativePlayerAfter="+sha(pp)
-    +" actualFrozenLevel="+sha(l)+" nativeLevelAfter="+sha(ll)+" vector="+sha(read(fixture,V))+" serverNewDataMethodExact=true unchangedInputClasses=true");
+   System.out.println("P121_STAGE670_BYTECODE actualFrozenPlayer="+sha(frozenPlayer)+" stage378PlayerReplay="+sha(p)+" nativePlayerAfter="+sha(pp)
+    +" stage378ServerReplay="+sha(server)+" actualFrozenLevel="+sha(l)+" nativeLevelAfter="+sha(ll)+" vector="+sha(read(fixture,V))
+    +" serverNewDataMethodExact=true playerLifecycleMethodsExact=8 identityConstructorPreserved=true unchangedLevelVector=true");
   }
  }
 }

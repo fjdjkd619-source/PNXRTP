@@ -1,0 +1,14 @@
+name: NexuzBench
+main: org.powernukkitx.terra.bench.NexuzBench
+version: 1.0.0
+api: ["3.0.0"]
+load: POSTWORLD
+description: Bounded isolated Nexuz read-only native telemetry
+commands:
+  nexuzbench:
+    description: Console-only bounded test phase observation
+    usage: /nexuzbench start <join|idle|walk|sprint|flight|rejoin> or phase <...> or stop
+    permission: nexuzbench.console
+permissions:
+  nexuzbench.console:
+    default: op
