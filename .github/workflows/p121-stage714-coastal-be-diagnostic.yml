@@ -1,0 +1,124 @@
+name: P121 Stage714 exact coastal block entity diagnostic OFF-OFF and OFF-ON controls
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage714-coastal-be-diagnostic.yml','recovery-r16/candidates/stage714-coastal-be-diagnostic/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  coastal-diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {replica: 'control-forward', modeB: 'off', order: 'a b'}
+          - {replica: 'control-reverse', modeB: 'off', order: 'b a'}
+          - {replica: 'contrast-forward', modeB: 'on', order: 'a b'}
+          - {replica: 'contrast-reverse', modeB: 'on', order: 'b a'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Pin exact Stage703b kit and existing Stage706b native candidate; no engine rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir stage714-download stage714-template stage714-output pair-evidence
+          for id in 18424709368 18426147891; do
+            curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" -o "stage714-download/$id.zip"
+          done
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  stage714-download/18424709368.zip' | sha256sum -c
+          echo 'fc15d77e69ca4f9e2b19aa49f603b4d312854357f83628f62457e2fb2a6f8916  stage714-download/18426147891.zip' | sha256sum -c
+          unzip -p stage714-download/18424709368.zip stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip > stage714-download/kit.zip
+          unzip -p stage714-download/18426147891.zip stage706-output/PNX-Terra-Stage706-PROTO-TEST.jar > stage714-output/adapter.jar
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  stage714-download/kit.zip' | sha256sum -c
+          echo '1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37  stage714-output/adapter.jar' | sha256sum -c
+          unzip -tq stage714-download/kit.zip
+          unzip -q stage714-download/kit.zip -d stage714-template
+          (cd stage714-template && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          C=stage714-template/powernukkitx.jar
+          A=stage714-template/plugins/PNX-Terra-1.0.0.jar
+          echo "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  $C" | sha256sum -c
+          echo "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  $A" | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,hashlib,pathlib
+          p=pathlib.Path('stage714-template')
+          assert {q.relative_to(p).as_posix() for q in (p/'worlds').rglob('*') if q.is_file()}=={'worlds/world/config.json'}
+          assert (p/'.pnxterra-nexuz-bench').read_bytes()==b'PNXRTP-NEXUZ-BENCH-v1\n'
+          assert not any((p/n).exists() for n in ('start.sh','NEXUZ-root-start.sh','.pnxterra-stage695-cloud-test','engine','plugins/PNX-Terra/journal'))
+          with zipfile.ZipFile(p/'plugins/PNX-Terra-1.0.0.jar') as a,zipfile.ZipFile('stage714-output/adapter.jar') as b:
+              assert set(a.namelist())==set(b.namelist()) and len(a.namelist())==len(b.namelist())==6337
+              assert {n for n in a.namelist() if a.read(n)!=b.read(n)}=={'org/powernukkitx/terra/delegate/PNXProtoChunk.class'}
+          print('P121_STAGE714_INPUT exact Stage706 candidate, only previously known ProtoChunk difference, no engine rebuild')
+          PY
+          P706=recovery-r16/candidates/stage706-native-proto-dry-pair
+          P=recovery-r16/candidates/stage714-coastal-be-diagnostic
+          test "$(git hash-object "$P706/run.py")" = a97209a7716c073d907522a73ca43414b799df2d
+          test "$(git hash-object "$P706/plugin.yml")" = ed69028e2150493b0e650c7b95e79115985bd6c6
+          python3 "$P/nbt-contract.py" | tee stage714-output/decoder-contract.log
+          python3 "$P/make-probe.py" | tee stage714-output/probe-source.log
+          mkdir stage714-classes
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage714-classes stage714-src/Stage706ProtoBench.java
+          cp "$P706/plugin.yml" stage714-classes/
+          jar --create --file Stage706ProtoBench.jar -C stage714-classes .
+      - name: Same coastal fixed12 native fresh/cold; independent disposable worlds in reverse order
+        shell: bash
+        env:
+          PAIR_ORDER: ${{ matrix.order }}
+          MODE_B: ${{ matrix.modeB }}
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage706-native-proto-dry-pair
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          mkdir cloud-stage706
+          for label in $PAIR_ORDER; do
+            test "$label" = a || test "$label" = b
+            mode=off
+            if test "$label" = b; then mode="$MODE_B"; fi
+            test "$mode" = off || test "$mode" = on
+            cg="/sys/fs/cgroup/pnx-stage706-${GITHUB_RUN_ID}-$RANDOM-$label"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            result=0
+            python3 -u "$P/run.py" --template stage714-template --adapter stage714-output/adapter.jar --adapter-hash '1ec1f6ebd9d01c8e641e695fed9ab00c985d842944c8dd98330d1ff211af8d37' --plugin Stage706ProtoBench.jar --seed 7664610908521684819 --arm "$mode" --cgroup "$cg" --evidence "pair-evidence/$label" || result=$?
+            test -d "pair-evidence/$label" || mkdir "pair-evidence/$label"
+            echo "$result" > "pair-evidence/$label/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$label/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$label/cgroup-memory-peak.txt"
+            cat "$cg/cpu.stat" > "pair-evidence/$label/cgroup-cpu-stat.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            BE="cloud-stage706/paired-$mode/.stage714-be"
+            if test -d "$BE" && test ! -L "$BE"; then
+              test -z "$(find "$BE" -type l -print -quit)"
+              cp -a "$BE" "pair-evidence/$label/be-raw"
+            fi
+            rm -rf -- "cloud-stage706/paired-$mode"
+          done
+      - name: Exact raw key byte and typed semantic diagnosis; original water coverage remains red
+        if: always()
+        shell: bash
+        env:
+          MODE_B: ${{ matrix.modeB }}
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage714-coastal-be-diagnostic/analyze.py pair-evidence "$MODE_B"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage714-coastal-be-${{ matrix.replica }}
+          path: |
+            stage714-output/decoder-contract.log
+            stage714-output/probe-source.log
+            pair-evidence/
+          if-no-files-found: warn
