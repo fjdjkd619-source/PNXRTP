@@ -1,0 +1,739 @@
+{
+  "scope": "Stage655 actual, exact artifact read, local protocol fixture only. Native inventory losses precede cold restart; no new marker, no changed authority, no gate relaxation; no explicit death event in retained server logs. Fall correlation not proof of death.",
+  "run": 53151834630,
+  "artifactSHA256": {
+    "18407037678": "3e7e559a9e88aa7d8d7ac6d846d64e12e73a1a0cd387f007964a5dfef09d229d",
+    "18406534496": "59603db29ba886eb87abdf0e6bbd8569702522586c8c6ea6088601f9ace87272",
+    "18406348306": "938c3fba8328ddd5a3290324ae9714b4f02bdcd4716e06ade23d83731f1b5343",
+    "18405874018": "6d1b473e464a4f608df217e6b51a1ffaa76a91e3007d994333eaba3d432036f2"
+  },
+  "authority": [
+    {
+      "id": 18407037678,
+      "mode": "on",
+      "seed": 20261228,
+      "dual": true,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-cab9b5624e9144bd91590f395818410c.wal": {
+          "kind": "ACTIVE",
+          "first": 152145,
+          "last": 152144,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-cab9b5624e9144bd91590f395818410c.wal": {
+          "kind": "ACTIVE",
+          "first": 152145,
+          "last": 152144,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        8,
+        152144,
+        6519411,
+        826.453
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          8,
+          152144,
+          152144,
+          26.403
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": true,
+      "firstInventoryGate": true,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ],
+        "R16FixtureB": [
+          "minecraft:bread",
+          5
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureB": [
+          "minecraft:bread",
+          5
+        ],
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventoryGate": true,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18407037678,
+      "mode": "off",
+      "seed": 20261228,
+      "dual": true,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-b996f7fbcf9d4387b6244d49b9154f19.wal": {
+          "kind": "ACTIVE",
+          "first": 151208,
+          "last": 151207,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-b996f7fbcf9d4387b6244d49b9154f19.wal": {
+          "kind": "ACTIVE",
+          "first": 151208,
+          "last": 151207,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        8,
+        151207,
+        6246467,
+        861.808
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          8,
+          151207,
+          151207,
+          29.691
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ],
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ],
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18406534496,
+      "mode": "on",
+      "seed": 999,
+      "dual": true,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-b7244f33b58b4f45af3287d705f56539.wal": {
+          "kind": "ACTIVE",
+          "first": 155449,
+          "last": 155448,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-b7244f33b58b4f45af3287d705f56539.wal": {
+          "kind": "ACTIVE",
+          "first": 155449,
+          "last": 155448,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        8,
+        155448,
+        4919876,
+        640.356
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          8,
+          155448,
+          155448,
+          32.104
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ],
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ],
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18406534496,
+      "mode": "off",
+      "seed": 999,
+      "dual": true,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-42341fb0c90a4f3ea42520b757c00760.wal": {
+          "kind": "ACTIVE",
+          "first": 131030,
+          "last": 131029,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-42341fb0c90a4f3ea42520b757c00760.wal": {
+          "kind": "ACTIVE",
+          "first": 131030,
+          "last": 131029,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        7,
+        131029,
+        5062173,
+        605.21
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          7,
+          131029,
+          131029,
+          42.046
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ],
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ],
+        "R16FixtureB": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18406348306,
+      "mode": "on",
+      "seed": 999,
+      "dual": false,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-38ad0e518ec04d32be4e4a562dcf6122.wal": {
+          "kind": "ACTIVE",
+          "first": 93262,
+          "last": 93261,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-38ad0e518ec04d32be4e4a562dcf6122.wal": {
+          "kind": "ACTIVE",
+          "first": 93262,
+          "last": 93261,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        5,
+        93261,
+        3972174,
+        611.056
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          5,
+          93261,
+          93261,
+          26.411
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18406348306,
+      "mode": "off",
+      "seed": 999,
+      "dual": false,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-e6426a8be01b4addbb6b0d9e2053f111.wal": {
+          "kind": "ACTIVE",
+          "first": 110726,
+          "last": 110725,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal.epochs/tail-e6426a8be01b4addbb6b0d9e2053f111.wal": {
+          "kind": "ACTIVE",
+          "first": 110726,
+          "last": 110725,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        6,
+        110725,
+        3945035,
+        640.012
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          6,
+          110725,
+          110725,
+          30.158
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18405874018,
+      "mode": "on",
+      "seed": 20261228,
+      "dual": false,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-4c1ff563763f436997f84b8de679bc78.wal": {
+          "kind": "ACTIVE",
+          "first": 137906,
+          "last": 137905,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-4c1ff563763f436997f84b8de679bc78.wal": {
+          "kind": "ACTIVE",
+          "first": 137906,
+          "last": 137905,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        8,
+        137905,
+        248699,
+        142.777
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          8,
+          137905,
+          137905,
+          34.972
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": true,
+      "firstInventoryGate": true,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:apple",
+          3
+        ]
+      },
+      "coldInventoryGate": true,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    },
+    {
+      "id": 18405874018,
+      "mode": "off",
+      "seed": 20261228,
+      "dual": false,
+      "freshActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-521a749f1f604c50acfdce2caf697fd4.wal": {
+          "kind": "ACTIVE",
+          "first": 124770,
+          "last": 124769,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "coldActive": {
+        "plugins/PNX-Terra/journal/f44347252e98971ce9a24fce74bba1a90bf42db8aff7de52c65815d6e478b08d.pnxterra.wal.epochs/tail-521a749f1f604c50acfdce2caf697fd4.wal": {
+          "kind": "ACTIVE",
+          "first": 124770,
+          "last": 124769,
+          "bytes": 0,
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "walIdentical": true,
+      "wdiff": {},
+      "ownedByteMapIdentical": true,
+      "priorRawAndReceiptUnchanged": true,
+      "lastFreshRoll": [
+        7,
+        124769,
+        3620595,
+        751.744
+      ],
+      "coldRolls": [],
+      "coldOpens": [
+        [
+          7,
+          124769,
+          124769,
+          23.748
+        ]
+      ],
+      "freshDeferrals": [],
+      "coldDeferrals": [],
+      "inventoryAcceptance": false,
+      "firstInventoryGate": false,
+      "firstInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventory": {
+        "R16FixtureA": [
+          "minecraft:air",
+          0
+        ]
+      },
+      "coldInventoryGate": false,
+      "coldPass": true,
+      "identity": true,
+      "combined": true,
+      "functional": true,
+      "asyncFailure": false
+    }
+  ],
+  "inventoryTransitions": [
+    [
+      18407037678,
+      "on",
+      [
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=4.348 y=69.000 z=-0.522 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814027467"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=3.846 y=69.000 z=2.210 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814027467"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=4.348 y=69.000 z=-0.522 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814028467"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureB"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:bread count=5",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=3.846 y=69.000 z=2.210 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814028468"
+        ]
+      ]
+    ],
+    [
+      18407037678,
+      "off",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureB"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:bread count=5",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=-2.597 y=69.000 z=-0.386 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813868031"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=4.152 y=69.000 z=-4.449 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813868032"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=121.500 y=-20.398 z=-92.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798813935112"
+        ]
+      ]
+    ],
+    [
+      18406534496,
+      "on",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=1.323 y=70.000 z=1.638 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813880697"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureB"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:bread count=5",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=2.270 y=67.000 z=-3.416 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813880697"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=75.500 y=40.023 z=63.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798813932698"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=125.500 y=67.252 z=-80.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798813933698"
+        ]
+      ]
+    ],
+    [
+      18406534496,
+      "off",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureB"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:bread count=5",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=-4.788 y=67.000 z=4.035 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814042825"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=-4.872 y=69.000 z=-3.112 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814042825"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureB id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureB x=74.500 y=29.497 z=60.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798814093825"
+        ]
+      ]
+    ],
+    [
+      18406348306,
+      "on",
+      [
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=2.147 y=68.000 z=-2.026 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813895580"
+        ],
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=2.147 y=68.000 z=-2.026 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813896582"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=37.500 y=49.989 z=-32.500 survival=true flying=false grounded=false sprint=false nearReady=9 nearUsed=9 atMs=1798813929589"
+        ]
+      ]
+    ],
+    [
+      18406348306,
+      "off",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=0.500 y=70.000 z=0.500 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814078220"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=73.500 y=-4.524 z=52.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798814126221"
+        ]
+      ]
+    ],
+    [
+      18405874018,
+      "on",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=-3.737 y=69.000 z=-3.599 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798814089887"
+        ]
+      ]
+    ],
+    [
+      18405874018,
+      "off",
+      [
+        [
+          "P121_LOCAL_INVENTORY_SEEDED name=R16FixtureA"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:apple count=3",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=3.571 y=69.000 z=0.957 survival=true flying=false grounded=true sprint=false nearReady=9 nearUsed=9 atMs=1798813907812"
+        ],
+        [
+          "P121_LOCAL_INVENTORY name=R16FixtureA id=minecraft:air count=0",
+          "P121_SURVIVAL_STATE name=R16FixtureA x=129.500 y=37.023 z=-52.500 survival=true flying=false grounded=true sprint=true nearReady=9 nearUsed=9 atMs=1798813980908"
+        ]
+      ]
+    ]
+  ],
+  "diagnosis": "All 8 fresh and cold selected WAL maps exactly match; active empty; no actual new cold roll or deferral. Native initial seed succeeds all. In six red arms slot becomes air during motion, prior to shutdown and same value persists cold; coordinates often physically implausible. Original strict inventory gate correctly fails. Existing overall combinedRecoveryAcceptance doesn't include actual inventory. Need survival route fixture physically correct and explicit death/damage witnesses; no marker synthesis or re-grant."
+}
