@@ -1,0 +1,4246 @@
+{
+  "scope": "Cloud isolated native protocol 3CPU 6GiB. No Nexuz, all strict red, no promotion. Stage621 original telemetry under lock superseded; successful actual evidence still preserved, not compared as corrected performance.",
+  "jobs": {
+    "164412791798": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 81 on= 79",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 81 on= 79",
+        "Artifact p121-stationary-reconnect-20261228-together.zip successfully finalized. Artifact ID 18384380997"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 43.151,
+            "R16FixtureB": 43.151
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.292,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 147.723,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 208
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.292,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 3,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.042,
+                "actualForwardBlocks": 147.723,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 208
+              }
+            ]
+          },
+          "tps": 17.36,
+          "p95": 1167.13,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 15.032,
+            "R16FixtureB": 15.032
+          },
+          "memoryPeak": 2847580160,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 281,
+            "finalAckCoords": 285,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 10.018,
+              "R16FixtureB": 10.018
+            },
+            "warm": {
+              "R16FixtureA": 5.013,
+              "R16FixtureB": 5.013
+            },
+            "nativeTrace": {
+              "errors": [],
+              "oldPacketCoords": 55,
+              "matchedPacketCoords": 55,
+              "stages": {
+                "0": {
+                  "requestAgeAtEntry": {
+                    "n": 54,
+                    "p50Ms": 1723.907,
+                    "p95Ms": 2949.909,
+                    "maxMs": 3155.035
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 54,
+                    "p50Ms": 1.843,
+                    "p95Ms": 19.392,
+                    "maxMs": 22.033
+                  },
+                  "callbackResults": {
+                    "6": 54
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "6": {
+                  "requestAgeAtEntry": {
+                    "n": 55,
+                    "p50Ms": 52.519,
+                    "p95Ms": 1567.163,
+                    "maxMs": 1617.69
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 55,
+                    "p50Ms": 0.011,
+                    "p95Ms": 0.035,
+                    "maxMs": 0.055
+                  },
+                  "callbackResults": {
+                    "8": 55
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "8": {
+                  "requestAgeAtEntry": {
+                    "n": 55,
+                    "p50Ms": 76.095,
+                    "p95Ms": 809.349,
+                    "maxMs": 1780.239
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 55,
+                    "p50Ms": 3.985,
+                    "p95Ms": 18.893,
+                    "maxMs": 27.118
+                  },
+                  "callbackResults": {
+                    "10": 55
+                  },
+                  "suspendedCallbacks": 0
+                }
+              },
+              "calls": {
+                "storage": {
+                  "successCoords": 54,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 54,
+                    "p50Ms": 1.653,
+                    "p95Ms": 19.308,
+                    "maxMs": 21.986
+                  },
+                  "successfulCallTime": {
+                    "n": 54,
+                    "p50Ms": 1.653,
+                    "p95Ms": 19.308,
+                    "maxMs": 21.986
+                  }
+                },
+                "lighting": {
+                  "successCoords": 55,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 55,
+                    "p50Ms": 2.432,
+                    "p95Ms": 17.71,
+                    "maxMs": 24.082
+                  },
+                  "successfulCallTime": {
+                    "n": 55,
+                    "p50Ms": 2.432,
+                    "p95Ms": 17.71,
+                    "maxMs": 24.082
+                  }
+                }
+              },
+              "unmatchedEntry": 0,
+              "unmatchedFinish": 0
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 39.676,
+            "R16FixtureB": 39.676
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.25,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 216.784,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 58
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.25,
+                "actualForwardBlocks": 121.592,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 13,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.708,
+                "actualForwardBlocks": 216.784,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 58
+              }
+            ]
+          },
+          "tps": 17.52,
+          "p95": 1023.55,
+          "strict": false,
+          "cold": {
+            "R16FixtureB": 26.04,
+            "R16FixtureA": 26.54
+          },
+          "memoryPeak": 2820558848,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 308,
+            "finalAckCoords": 311,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 7.514,
+              "R16FixtureB": 7.514
+            },
+            "warm": {
+              "R16FixtureB": 5.015,
+              "R16FixtureA": 5.515
+            },
+            "nativeTrace": {
+              "errors": [],
+              "oldPacketCoords": 53,
+              "matchedPacketCoords": 53,
+              "stages": {
+                "0": {
+                  "requestAgeAtEntry": {
+                    "n": 52,
+                    "p50Ms": 1627.868,
+                    "p95Ms": 2222.377,
+                    "maxMs": 2349.535
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 52,
+                    "p50Ms": 1.143,
+                    "p95Ms": 15.119,
+                    "maxMs": 15.572
+                  },
+                  "callbackResults": {
+                    "6": 52
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "6": {
+                  "requestAgeAtEntry": {
+                    "n": 53,
+                    "p50Ms": 8.105,
+                    "p95Ms": 1510.861,
+                    "maxMs": 1518.096
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 53,
+                    "p50Ms": 0.01,
+                    "p95Ms": 0.039,
+                    "maxMs": 0.049
+                  },
+                  "callbackResults": {
+                    "8": 53
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "8": {
+                  "requestAgeAtEntry": {
+                    "n": 53,
+                    "p50Ms": 21.398,
+                    "p95Ms": 186.782,
+                    "maxMs": 310.42
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 53,
+                    "p50Ms": 5.069,
+                    "p95Ms": 18.954,
+                    "maxMs": 27.061
+                  },
+                  "callbackResults": {
+                    "10": 53
+                  },
+                  "suspendedCallbacks": 0
+                }
+              },
+              "calls": {
+                "storage": {
+                  "successCoords": 52,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 52,
+                    "p50Ms": 1.102,
+                    "p95Ms": 13.638,
+                    "maxMs": 15.241
+                  },
+                  "successfulCallTime": {
+                    "n": 52,
+                    "p50Ms": 1.102,
+                    "p95Ms": 13.638,
+                    "maxMs": 15.241
+                  }
+                },
+                "lighting": {
+                  "successCoords": 53,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 53,
+                    "p50Ms": 2.797,
+                    "p95Ms": 13.823,
+                    "maxMs": 25.123
+                  },
+                  "successfulCallTime": {
+                    "n": 53,
+                    "p50Ms": 2.797,
+                    "p95Ms": 13.823,
+                    "maxMs": 25.123
+                  }
+                }
+              },
+              "unmatchedEntry": 0,
+              "unmatchedFinish": 0
+            }
+          }
+        }
+      }
+    },
+    "164412792004": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 80 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 80 on= 80",
+        "Artifact p121-stationary-reconnect-999-together.zip successfully finalized. Artifact ID 18383697030"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 71.097,
+            "R16FixtureB": 71.097
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.25,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.583,
+                "actualForwardBlocks": 133.057,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 227
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.25,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.583,
+                "actualForwardBlocks": 133.057,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 227
+              }
+            ]
+          },
+          "tps": 16.48,
+          "p95": 1195.88,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 26.545,
+            "R16FixtureB": 26.545
+          },
+          "memoryPeak": 2808524800,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 264,
+            "finalAckCoords": 267,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 9.02,
+              "R16FixtureB": 9.02
+            },
+            "warm": {
+              "R16FixtureB": 6.519,
+              "R16FixtureA": 7.02
+            },
+            "nativeTrace": {
+              "errors": [],
+              "oldPacketCoords": 55,
+              "matchedPacketCoords": 55,
+              "stages": {
+                "0": {
+                  "requestAgeAtEntry": {
+                    "n": 54,
+                    "p50Ms": 2854.087,
+                    "p95Ms": 3158.825,
+                    "maxMs": 3259.497
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 54,
+                    "p50Ms": 2.406,
+                    "p95Ms": 24.667,
+                    "maxMs": 42.161
+                  },
+                  "callbackResults": {
+                    "6": 54
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "6": {
+                  "requestAgeAtEntry": {
+                    "n": 55,
+                    "p50Ms": 75.703,
+                    "p95Ms": 2154.615,
+                    "maxMs": 2160.404
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 55,
+                    "p50Ms": 0.013,
+                    "p95Ms": 0.046,
+                    "maxMs": 0.557
+                  },
+                  "callbackResults": {
+                    "8": 55
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "8": {
+                  "requestAgeAtEntry": {
+                    "n": 55,
+                    "p50Ms": 69.14,
+                    "p95Ms": 452.005,
+                    "maxMs": 476.562
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 55,
+                    "p50Ms": 5.451,
+                    "p95Ms": 17.246,
+                    "maxMs": 33.956
+                  },
+                  "callbackResults": {
+                    "10": 55
+                  },
+                  "suspendedCallbacks": 0
+                }
+              },
+              "calls": {
+                "storage": {
+                  "successCoords": 54,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 54,
+                    "p50Ms": 2.106,
+                    "p95Ms": 24.576,
+                    "maxMs": 35.053
+                  },
+                  "successfulCallTime": {
+                    "n": 54,
+                    "p50Ms": 2.106,
+                    "p95Ms": 24.576,
+                    "maxMs": 35.053
+                  }
+                },
+                "lighting": {
+                  "successCoords": 55,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 55,
+                    "p50Ms": 2.898,
+                    "p95Ms": 13.645,
+                    "maxMs": 30.328
+                  },
+                  "successfulCallTime": {
+                    "n": 55,
+                    "p50Ms": 2.898,
+                    "p95Ms": 13.645,
+                    "maxMs": 30.328
+                  }
+                }
+              },
+              "unmatchedEntry": 0,
+              "unmatchedFinish": 0
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 59.102,
+            "R16FixtureB": 59.102
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.25,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.833,
+                "actualForwardBlocks": 144.523,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 177
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.25,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.833,
+                "actualForwardBlocks": 144.523,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 177
+              }
+            ]
+          },
+          "tps": 16.84,
+          "p95": 1234.07,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 34.056,
+            "R16FixtureB": 34.056
+          },
+          "memoryPeak": 2590310400,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 256,
+            "finalAckCoords": 256,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 8.518,
+              "R16FixtureB": 8.518
+            },
+            "warm": {
+              "R16FixtureB": 5.018,
+              "R16FixtureA": 6.519
+            },
+            "nativeTrace": {
+              "errors": [],
+              "oldPacketCoords": 59,
+              "matchedPacketCoords": 59,
+              "stages": {
+                "0": {
+                  "requestAgeAtEntry": {
+                    "n": 58,
+                    "p50Ms": 2130.452,
+                    "p95Ms": 3126.76,
+                    "maxMs": 3209.037
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 58,
+                    "p50Ms": 2.459,
+                    "p95Ms": 22.348,
+                    "maxMs": 24.684
+                  },
+                  "callbackResults": {
+                    "6": 58
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "6": {
+                  "requestAgeAtEntry": {
+                    "n": 59,
+                    "p50Ms": 15.499,
+                    "p95Ms": 2010.67,
+                    "maxMs": 2034.951
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 59,
+                    "p50Ms": 0.01,
+                    "p95Ms": 0.047,
+                    "maxMs": 0.423
+                  },
+                  "callbackResults": {
+                    "8": 59
+                  },
+                  "suspendedCallbacks": 0
+                },
+                "8": {
+                  "requestAgeAtEntry": {
+                    "n": 59,
+                    "p50Ms": 32.377,
+                    "p95Ms": 215.941,
+                    "maxMs": 269.118
+                  },
+                  "workerToCallbackEntry": {
+                    "n": 59,
+                    "p50Ms": 6.748,
+                    "p95Ms": 15.937,
+                    "maxMs": 42.265
+                  },
+                  "callbackResults": {
+                    "10": 59
+                  },
+                  "suspendedCallbacks": 0
+                }
+              },
+              "calls": {
+                "storage": {
+                  "successCoords": 58,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 58,
+                    "p50Ms": 2.415,
+                    "p95Ms": 20.755,
+                    "maxMs": 24.611
+                  },
+                  "successfulCallTime": {
+                    "n": 58,
+                    "p50Ms": 2.415,
+                    "p95Ms": 20.755,
+                    "maxMs": 24.611
+                  }
+                },
+                "lighting": {
+                  "successCoords": 59,
+                  "falseCoords": 0,
+                  "actualCallTime": {
+                    "n": 59,
+                    "p50Ms": 4.589,
+                    "p95Ms": 11.575,
+                    "maxMs": 38.993
+                  },
+                  "successfulCallTime": {
+                    "n": 59,
+                    "p50Ms": 4.589,
+                    "p95Ms": 11.575,
+                    "maxMs": 38.993
+                  }
+                }
+              },
+              "unmatchedEntry": 0,
+              "unmatchedFinish": 0
+            }
+          }
+        }
+      }
+    },
+    "164413149189": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 79 off= 79 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 79 on= 80",
+        "P121_STAGE620_SEPARATE_GATES {\"unassistedStrictControl\": false, \"unassistedStrictCandidate\": false, \"candidateNativeMotionPreferred\": true}",
+        "Artifact p121-closing-barrier-cohort-20261228-together.zip successfully finalized. Artifact ID 18382968896"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 57.586,
+            "R16FixtureB": 57.586
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.417,
+                "actualForwardBlocks": 132.258,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 7,
+                "window6sZero": 0,
+                "corrections": 214
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.5,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.417,
+                "actualForwardBlocks": 132.258,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 2,
+                "window6sCount": 20,
+                "window6sBelowSix": 7,
+                "window6sZero": 0,
+                "corrections": 215
+              }
+            ]
+          },
+          "tps": 17.91,
+          "p95": 1072.78,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 26.543,
+            "R16FixtureB": 26.543
+          },
+          "memoryPeak": 2727890944,
+          "closingCohort": {
+            "fresh": {
+              "actualSubmits": 105,
+              "preferred": 99,
+              "oldest": 6,
+              "state2Submits": 33,
+              "motionSubmits": 34,
+              "motionPreferred": 34,
+              "motionGroupTargets": 8,
+              "sampleAgeUsMax": 88605,
+              "proofCapped": false,
+              "examples": [
+                [
+                  "1",
+                  "false",
+                  "0",
+                  "3",
+                  "-5",
+                  "2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "8",
+                  "oldest",
+                  "3",
+                  "27",
+                  "1185"
+                ],
+                [
+                  "2",
+                  "false",
+                  "2",
+                  "0",
+                  "-3",
+                  "0",
+                  "-3",
+                  "0",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "7",
+                  "7",
+                  "1309"
+                ],
+                [
+                  "3",
+                  "false",
+                  "2",
+                  "0",
+                  "-4",
+                  "0",
+                  "-4",
+                  "0",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "8",
+                  "8",
+                  "1321"
+                ],
+                [
+                  "4",
+                  "false",
+                  "2",
+                  "1",
+                  "-3",
+                  "1",
+                  "-3",
+                  "0",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "9",
+                  "9",
+                  "1331"
+                ],
+                [
+                  "5",
+                  "false",
+                  "0",
+                  "-3",
+                  "-4",
+                  "-2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "10",
+                  "25",
+                  "1342"
+                ],
+                [
+                  "6",
+                  "false",
+                  "0",
+                  "4",
+                  "0",
+                  "4",
+                  "0",
+                  "0",
+                  "-1",
+                  "6",
+                  "oldest",
+                  "0",
+                  "30",
+                  "373"
+                ],
+                [
+                  "7",
+                  "false",
+                  "2",
+                  "-2",
+                  "-3",
+                  "-2",
+                  "-3",
+                  "0",
+                  "-1",
+                  "6",
+                  "preferred",
+                  "4",
+                  "7",
+                  "496"
+                ],
+                [
+                  "8",
+                  "false",
+                  "0",
+                  "-3",
+                  "-5",
+                  "-2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "6",
+                  "preferred",
+                  "5",
+                  "25",
+                  "518"
+                ],
+                [
+                  "9",
+                  "false",
+                  "0",
+                  "-1",
+                  "-6",
+                  "-2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "6",
+                  "preferred",
+                  "6",
+                  "25",
+                  "538"
+                ],
+                [
+                  "10",
+                  "false",
+                  "0",
+                  "-3",
+                  "-6",
+                  "-2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "6",
+                  "preferred",
+                  "7",
+                  "25",
+                  "562"
+                ],
+                [
+                  "11",
+                  "false",
+                  "0",
+                  "2",
+                  "-5",
+                  "2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "6",
+                  "oldest",
+                  "8",
+                  "27",
+                  "578"
+                ],
+                [
+                  "12",
+                  "false",
+                  "0",
+                  "-2",
+                  "-6",
+                  "-2",
+                  "-5",
+                  "0",
+                  "-1",
+                  "6",
+                  "preferred",
+                  "9",
+                  "25",
+                  "596"
+                ]
+              ],
+              "motionExamples": [
+                [
+                  "72",
+                  "false",
+                  "2",
+                  "16",
+                  "0",
+                  "16",
+                  "0",
+                  "12",
+                  "0",
+                  "2",
+                  "preferred",
+                  "2",
+                  "12",
+                  "208"
+                ],
+                [
+                  "73",
+                  "false",
+                  "0",
+                  "17",
+                  "4",
+                  "16",
+                  "3",
+                  "12",
+                  "0",
+                  "2",
+                  "preferred",
+                  "10",
+                  "29",
+                  "300"
+                ],
+                [
+                  "74",
+                  "false",
+                  "2",
+                  "16",
+                  "3",
+                  "16",
+                  "3",
+                  "12",
+                  "0",
+                  "2",
+                  "preferred",
+                  "2",
+                  "6",
+                  "261"
+                ],
+                [
+                  "75",
+                  "false",
+                  "0",
+                  "18",
+                  "-1",
+                  "17",
+                  "0",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "3",
+                  "23",
+                  "295"
+                ],
+                [
+                  "76",
+                  "false",
+                  "0",
+                  "18",
+                  "0",
+                  "17",
+                  "0",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "4",
+                  "23",
+                  "353"
+                ],
+                [
+                  "77",
+                  "false",
+                  "0",
+                  "18",
+                  "1",
+                  "17",
+                  "0",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "5",
+                  "23",
+                  "362"
+                ],
+                [
+                  "78",
+                  "false",
+                  "0",
+                  "18",
+                  "-3",
+                  "17",
+                  "-2",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "6",
+                  "23",
+                  "371"
+                ],
+                [
+                  "79",
+                  "false",
+                  "0",
+                  "18",
+                  "-2",
+                  "17",
+                  "-2",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "7",
+                  "23",
+                  "390"
+                ],
+                [
+                  "80",
+                  "false",
+                  "2",
+                  "17",
+                  "0",
+                  "17",
+                  "0",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "0",
+                  "6",
+                  "525"
+                ],
+                [
+                  "81",
+                  "false",
+                  "2",
+                  "17",
+                  "-2",
+                  "17",
+                  "-2",
+                  "13",
+                  "0",
+                  "2",
+                  "preferred",
+                  "1",
+                  "6",
+                  "613"
+                ],
+                [
+                  "82",
+                  "false",
+                  "0",
+                  "18",
+                  "3",
+                  "18",
+                  "2",
+                  "14",
+                  "0",
+                  "2",
+                  "preferred",
+                  "2",
+                  "32",
+                  "243"
+                ],
+                [
+                  "83",
+                  "false",
+                  "0",
+                  "19",
+                  "3",
+                  "18",
+                  "2",
+                  "14",
+                  "0",
+                  "2",
+                  "preferred",
+                  "3",
+                  "32",
+                  "295"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "state2Submits": 0,
+              "motionSubmits": 0,
+              "motionPreferred": 0,
+              "motionGroupTargets": 0,
+              "sampleAgeUsMax": 0,
+              "proofCapped": false,
+              "examples": [],
+              "motionExamples": []
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 55.584,
+            "R16FixtureB": 55.584
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.333,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 147.99,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 209
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.333,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 147.99,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 209
+              }
+            ]
+          },
+          "tps": 16.77,
+          "p95": 1152.71,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 30.55,
+            "R16FixtureB": 30.55
+          },
+          "memoryPeak": 2670768128,
+          "closingCohort": {
+            "fresh": {
+              "actualSubmits": 89,
+              "preferred": 87,
+              "oldest": 2,
+              "state2Submits": 30,
+              "motionSubmits": 12,
+              "motionPreferred": 12,
+              "motionGroupTargets": 4,
+              "sampleAgeUsMax": 4181,
+              "proofCapped": false,
+              "examples": [
+                [
+                  "1",
+                  "true",
+                  "2",
+                  "0",
+                  "-2",
+                  "0",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "1",
+                  "3",
+                  "1411"
+                ],
+                [
+                  "2",
+                  "true",
+                  "2",
+                  "-1",
+                  "-2",
+                  "-1",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "2",
+                  "3",
+                  "1548"
+                ],
+                [
+                  "3",
+                  "true",
+                  "2",
+                  "-2",
+                  "-2",
+                  "-2",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "3",
+                  "3",
+                  "1568"
+                ],
+                [
+                  "4",
+                  "true",
+                  "2",
+                  "1",
+                  "-2",
+                  "1",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "4",
+                  "3",
+                  "1579"
+                ],
+                [
+                  "5",
+                  "true",
+                  "0",
+                  "1",
+                  "-4",
+                  "0",
+                  "-4",
+                  "0",
+                  "0",
+                  "8",
+                  "oldest",
+                  "5",
+                  "4",
+                  "1592"
+                ],
+                [
+                  "6",
+                  "true",
+                  "0",
+                  "3",
+                  "-3",
+                  "2",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "6",
+                  "4",
+                  "1602"
+                ],
+                [
+                  "7",
+                  "true",
+                  "0",
+                  "4",
+                  "0",
+                  "4",
+                  "0",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "7",
+                  "4",
+                  "1613"
+                ],
+                [
+                  "8",
+                  "true",
+                  "0",
+                  "5",
+                  "1",
+                  "4",
+                  "0",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "8",
+                  "4",
+                  "1628"
+                ],
+                [
+                  "9",
+                  "true",
+                  "0",
+                  "-4",
+                  "-3",
+                  "-3",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "9",
+                  "4",
+                  "1652"
+                ],
+                [
+                  "10",
+                  "true",
+                  "0",
+                  "-1",
+                  "-5",
+                  "0",
+                  "-4",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "10",
+                  "4",
+                  "1664"
+                ],
+                [
+                  "11",
+                  "true",
+                  "2",
+                  "2",
+                  "-2",
+                  "2",
+                  "-2",
+                  "0",
+                  "0",
+                  "4",
+                  "preferred",
+                  "4",
+                  "3",
+                  "530"
+                ],
+                [
+                  "12",
+                  "true",
+                  "2",
+                  "-3",
+                  "-2",
+                  "-3",
+                  "-2",
+                  "0",
+                  "0",
+                  "4",
+                  "preferred",
+                  "5",
+                  "3",
+                  "679"
+                ]
+              ],
+              "motionExamples": [
+                [
+                  "78",
+                  "true",
+                  "2",
+                  "15",
+                  "5",
+                  "15",
+                  "5",
+                  "12",
+                  "1",
+                  "2",
+                  "preferred",
+                  "0",
+                  "3",
+                  "2055"
+                ],
+                [
+                  "79",
+                  "true",
+                  "0",
+                  "21",
+                  "-5",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "0",
+                  "4",
+                  "141"
+                ],
+                [
+                  "80",
+                  "true",
+                  "0",
+                  "21",
+                  "-6",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "1",
+                  "4",
+                  "208"
+                ],
+                [
+                  "81",
+                  "true",
+                  "0",
+                  "19",
+                  "-7",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "2",
+                  "4",
+                  "214"
+                ],
+                [
+                  "82",
+                  "true",
+                  "0",
+                  "20",
+                  "-7",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "3",
+                  "4",
+                  "219"
+                ],
+                [
+                  "83",
+                  "true",
+                  "0",
+                  "21",
+                  "-7",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "4",
+                  "4",
+                  "225"
+                ],
+                [
+                  "84",
+                  "true",
+                  "2",
+                  "20",
+                  "-4",
+                  "20",
+                  "-4",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "0",
+                  "3",
+                  "234"
+                ],
+                [
+                  "85",
+                  "true",
+                  "2",
+                  "20",
+                  "-6",
+                  "20",
+                  "-6",
+                  "16",
+                  "-2",
+                  "2",
+                  "preferred",
+                  "1",
+                  "3",
+                  "348"
+                ],
+                [
+                  "86",
+                  "true",
+                  "2",
+                  "22",
+                  "2",
+                  "22",
+                  "2",
+                  "18",
+                  "0",
+                  "3",
+                  "preferred",
+                  "1",
+                  "3",
+                  "287"
+                ],
+                [
+                  "87",
+                  "true",
+                  "2",
+                  "22",
+                  "0",
+                  "22",
+                  "0",
+                  "18",
+                  "0",
+                  "3",
+                  "preferred",
+                  "2",
+                  "3",
+                  "394"
+                ],
+                [
+                  "88",
+                  "true",
+                  "2",
+                  "22",
+                  "-4",
+                  "22",
+                  "-4",
+                  "18",
+                  "0",
+                  "3",
+                  "preferred",
+                  "3",
+                  "3",
+                  "406"
+                ],
+                [
+                  "89",
+                  "true",
+                  "0",
+                  "22",
+                  "5",
+                  "21",
+                  "5",
+                  "18",
+                  "1",
+                  "2",
+                  "preferred",
+                  "0",
+                  "4",
+                  "199"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "state2Submits": 0,
+              "motionSubmits": 0,
+              "motionPreferred": 0,
+              "motionGroupTargets": 0,
+              "sampleAgeUsMax": 0,
+              "proofCapped": false,
+              "examples": [],
+              "motionExamples": []
+            }
+          }
+        }
+      }
+    },
+    "164413149496": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 80",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 80 on= 80",
+        "P121_STAGE620_SEPARATE_GATES {\"unassistedStrictControl\": false, \"unassistedStrictCandidate\": false, \"candidateNativeMotionPreferred\": true}",
+        "Artifact p121-closing-barrier-cohort-999-together.zip successfully finalized. Artifact ID 18383638764"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 50.571,
+            "R16FixtureB": 50.571
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 197.053,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 104
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.458,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 11,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.417,
+                "actualForwardBlocks": 197.053,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 103
+              }
+            ]
+          },
+          "tps": 16.98,
+          "p95": 1087.19,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 23.036,
+            "R16FixtureB": 23.037
+          },
+          "memoryPeak": 2709241856,
+          "closingCohort": {
+            "fresh": {
+              "actualSubmits": 83,
+              "preferred": 79,
+              "oldest": 4,
+              "state2Submits": 34,
+              "motionSubmits": 36,
+              "motionPreferred": 36,
+              "motionGroupTargets": 10,
+              "sampleAgeUsMax": 94697,
+              "proofCapped": false,
+              "examples": [
+                [
+                  "1",
+                  "false",
+                  "0",
+                  "2",
+                  "-4",
+                  "1",
+                  "-3",
+                  "0",
+                  "0",
+                  "8",
+                  "oldest",
+                  "0",
+                  "27",
+                  "1136"
+                ],
+                [
+                  "2",
+                  "false",
+                  "2",
+                  "2",
+                  "-2",
+                  "2",
+                  "-2",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "5",
+                  "7",
+                  "1235"
+                ],
+                [
+                  "3",
+                  "false",
+                  "2",
+                  "-2",
+                  "-4",
+                  "-2",
+                  "-4",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "6",
+                  "8",
+                  "1248"
+                ],
+                [
+                  "4",
+                  "false",
+                  "2",
+                  "0",
+                  "-4",
+                  "0",
+                  "-4",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "7",
+                  "8",
+                  "1259"
+                ],
+                [
+                  "5",
+                  "false",
+                  "2",
+                  "3",
+                  "0",
+                  "3",
+                  "0",
+                  "0",
+                  "0",
+                  "8",
+                  "preferred",
+                  "9",
+                  "13",
+                  "1271"
+                ],
+                [
+                  "6",
+                  "false",
+                  "2",
+                  "1",
+                  "-3",
+                  "1",
+                  "-3",
+                  "0",
+                  "0",
+                  "4",
+                  "preferred",
+                  "6",
+                  "10",
+                  "273"
+                ],
+                [
+                  "7",
+                  "false",
+                  "0",
+                  "3",
+                  "-4",
+                  "2",
+                  "-4",
+                  "0",
+                  "0",
+                  "4",
+                  "preferred",
+                  "9",
+                  "27",
+                  "353"
+                ],
+                [
+                  "8",
+                  "false",
+                  "0",
+                  "2",
+                  "-5",
+                  "2",
+                  "-4",
+                  "0",
+                  "0",
+                  "3",
+                  "preferred",
+                  "7",
+                  "27",
+                  "278"
+                ],
+                [
+                  "9",
+                  "false",
+                  "0",
+                  "3",
+                  "-5",
+                  "2",
+                  "-4",
+                  "0",
+                  "0",
+                  "3",
+                  "preferred",
+                  "8",
+                  "27",
+                  "789"
+                ],
+                [
+                  "10",
+                  "false",
+                  "0",
+                  "4",
+                  "2",
+                  "4",
+                  "2",
+                  "0",
+                  "0",
+                  "3",
+                  "oldest",
+                  "10",
+                  "30",
+                  "811"
+                ],
+                [
+                  "11",
+                  "false",
+                  "2",
+                  "2",
+                  "-4",
+                  "2",
+                  "-4",
+                  "0",
+                  "0",
+                  "2",
+                  "preferred",
+                  "2",
+                  "10",
+                  "730"
+                ],
+                [
+                  "12",
+                  "false",
+                  "0",
+                  "5",
+                  "2",
+                  "4",
+                  "2",
+                  "0",
+                  "0",
+                  "2",
+                  "preferred",
+                  "10",
+                  "30",
+                  "857"
+                ]
+              ],
+              "motionExamples": [
+                [
+                  "48",
+                  "false",
+                  "0",
+                  "20",
+                  "-5",
+                  "19",
+                  "-4",
+                  "15",
+                  "0",
+                  "2",
+                  "preferred",
+                  "3",
+                  "27",
+                  "357"
+                ],
+                [
+                  "49",
+                  "false",
+                  "2",
+                  "19",
+                  "-4",
+                  "19",
+                  "-4",
+                  "16",
+                  "0",
+                  "4",
+                  "preferred",
+                  "0",
+                  "6",
+                  "163"
+                ],
+                [
+                  "50",
+                  "false",
+                  "2",
+                  "20",
+                  "2",
+                  "20",
+                  "2",
+                  "16",
+                  "0",
+                  "3",
+                  "preferred",
+                  "3",
+                  "15",
+                  "211"
+                ],
+                [
+                  "51",
+                  "false",
+                  "2",
+                  "20",
+                  "-2",
+                  "20",
+                  "-2",
+                  "16",
+                  "0",
+                  "3",
+                  "preferred",
+                  "4",
+                  "15",
+                  "245"
+                ],
+                [
+                  "52",
+                  "false",
+                  "0",
+                  "21",
+                  "4",
+                  "20",
+                  "4",
+                  "16",
+                  "0",
+                  "3",
+                  "preferred",
+                  "5",
+                  "32",
+                  "253"
+                ],
+                [
+                  "53",
+                  "false",
+                  "0",
+                  "20",
+                  "5",
+                  "20",
+                  "4",
+                  "16",
+                  "0",
+                  "3",
+                  "preferred",
+                  "6",
+                  "32",
+                  "259"
+                ],
+                [
+                  "54",
+                  "false",
+                  "0",
+                  "21",
+                  "5",
+                  "20",
+                  "4",
+                  "16",
+                  "0",
+                  "3",
+                  "preferred",
+                  "7",
+                  "32",
+                  "265"
+                ],
+                [
+                  "55",
+                  "false",
+                  "0",
+                  "23",
+                  "1",
+                  "22",
+                  "2",
+                  "18",
+                  "2",
+                  "2",
+                  "preferred",
+                  "7",
+                  "23",
+                  "223"
+                ],
+                [
+                  "56",
+                  "false",
+                  "0",
+                  "22",
+                  "3",
+                  "22",
+                  "2",
+                  "18",
+                  "2",
+                  "2",
+                  "preferred",
+                  "8",
+                  "23",
+                  "277"
+                ],
+                [
+                  "57",
+                  "false",
+                  "0",
+                  "23",
+                  "2",
+                  "22",
+                  "2",
+                  "18",
+                  "2",
+                  "2",
+                  "preferred",
+                  "9",
+                  "23",
+                  "290"
+                ],
+                [
+                  "58",
+                  "false",
+                  "0",
+                  "23",
+                  "3",
+                  "22",
+                  "2",
+                  "18",
+                  "2",
+                  "2",
+                  "preferred",
+                  "10",
+                  "23",
+                  "296"
+                ],
+                [
+                  "59",
+                  "false",
+                  "2",
+                  "22",
+                  "2",
+                  "22",
+                  "2",
+                  "18",
+                  "1",
+                  "2",
+                  "preferred",
+                  "0",
+                  "6",
+                  "233"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "state2Submits": 0,
+              "motionSubmits": 0,
+              "motionPreferred": 0,
+              "motionGroupTargets": 0,
+              "sampleAgeUsMax": 0,
+              "proofCapped": false,
+              "examples": [],
+              "motionExamples": []
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 50.221,
+            "R16FixtureB": 50.221
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.417,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.083,
+                "actualForwardBlocks": 179.72,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 149
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.417,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 12,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.083,
+                "actualForwardBlocks": 179.72,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 4,
+                "window6sZero": 0,
+                "corrections": 148
+              }
+            ]
+          },
+          "tps": 17.57,
+          "p95": 1103.97,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 23.539,
+            "R16FixtureB": 23.54
+          },
+          "memoryPeak": 2601701376,
+          "closingCohort": {
+            "fresh": {
+              "actualSubmits": 140,
+              "preferred": 137,
+              "oldest": 3,
+              "state2Submits": 45,
+              "motionSubmits": 20,
+              "motionPreferred": 20,
+              "motionGroupTargets": 5,
+              "sampleAgeUsMax": 3076,
+              "proofCapped": false,
+              "examples": [
+                [
+                  "1",
+                  "true",
+                  "2",
+                  "-4",
+                  "0",
+                  "-4",
+                  "0",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "1",
+                  "3",
+                  "2193"
+                ],
+                [
+                  "2",
+                  "true",
+                  "0",
+                  "-4",
+                  "-4",
+                  "-5",
+                  "-4",
+                  "-1",
+                  "-1",
+                  "8",
+                  "oldest",
+                  "2",
+                  "4",
+                  "2312"
+                ],
+                [
+                  "3",
+                  "true",
+                  "2",
+                  "-3",
+                  "-2",
+                  "-3",
+                  "-2",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "3",
+                  "3",
+                  "2333"
+                ],
+                [
+                  "4",
+                  "true",
+                  "2",
+                  "2",
+                  "-4",
+                  "2",
+                  "-4",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "4",
+                  "3",
+                  "2351"
+                ],
+                [
+                  "5",
+                  "true",
+                  "0",
+                  "-3",
+                  "4",
+                  "-4",
+                  "3",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "5",
+                  "4",
+                  "2368"
+                ],
+                [
+                  "6",
+                  "true",
+                  "0",
+                  "-4",
+                  "4",
+                  "-4",
+                  "3",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "6",
+                  "4",
+                  "2384"
+                ],
+                [
+                  "7",
+                  "true",
+                  "0",
+                  "-4",
+                  "3",
+                  "-4",
+                  "3",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "7",
+                  "4",
+                  "2400"
+                ],
+                [
+                  "8",
+                  "true",
+                  "0",
+                  "-5",
+                  "4",
+                  "-4",
+                  "3",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "8",
+                  "4",
+                  "2416"
+                ],
+                [
+                  "9",
+                  "true",
+                  "0",
+                  "-5",
+                  "-2",
+                  "-5",
+                  "-2",
+                  "-1",
+                  "-1",
+                  "8",
+                  "preferred",
+                  "9",
+                  "4",
+                  "2433"
+                ],
+                [
+                  "10",
+                  "true",
+                  "0",
+                  "-5",
+                  "-5",
+                  "-5",
+                  "-4",
+                  "-1",
+                  "-1",
+                  "8",
+                  "oldest",
+                  "10",
+                  "4",
+                  "2450"
+                ],
+                [
+                  "11",
+                  "true",
+                  "2",
+                  "-4",
+                  "3",
+                  "-4",
+                  "3",
+                  "-1",
+                  "-1",
+                  "5",
+                  "preferred",
+                  "1",
+                  "3",
+                  "221"
+                ],
+                [
+                  "12",
+                  "true",
+                  "2",
+                  "-3",
+                  "-3",
+                  "-3",
+                  "-3",
+                  "-1",
+                  "-1",
+                  "5",
+                  "preferred",
+                  "2",
+                  "3",
+                  "278"
+                ]
+              ],
+              "motionExamples": [
+                [
+                  "121",
+                  "true",
+                  "2",
+                  "18",
+                  "1",
+                  "18",
+                  "1",
+                  "15",
+                  "1",
+                  "2",
+                  "preferred",
+                  "4",
+                  "3",
+                  "294"
+                ],
+                [
+                  "122",
+                  "true",
+                  "0",
+                  "20",
+                  "1",
+                  "19",
+                  "2",
+                  "15",
+                  "1",
+                  "2",
+                  "preferred",
+                  "5",
+                  "4",
+                  "388"
+                ],
+                [
+                  "123",
+                  "true",
+                  "0",
+                  "20",
+                  "2",
+                  "19",
+                  "2",
+                  "15",
+                  "1",
+                  "2",
+                  "preferred",
+                  "6",
+                  "4",
+                  "397"
+                ],
+                [
+                  "124",
+                  "true",
+                  "0",
+                  "20",
+                  "3",
+                  "19",
+                  "2",
+                  "15",
+                  "1",
+                  "2",
+                  "preferred",
+                  "7",
+                  "4",
+                  "403"
+                ],
+                [
+                  "125",
+                  "true",
+                  "2",
+                  "19",
+                  "2",
+                  "19",
+                  "2",
+                  "15",
+                  "0",
+                  "2",
+                  "preferred",
+                  "1",
+                  "3",
+                  "128"
+                ],
+                [
+                  "126",
+                  "true",
+                  "2",
+                  "19",
+                  "-4",
+                  "19",
+                  "-4",
+                  "15",
+                  "0",
+                  "2",
+                  "preferred",
+                  "2",
+                  "3",
+                  "161"
+                ],
+                [
+                  "127",
+                  "true",
+                  "0",
+                  "21",
+                  "1",
+                  "20",
+                  "2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "5",
+                  "4",
+                  "152"
+                ],
+                [
+                  "128",
+                  "true",
+                  "0",
+                  "21",
+                  "-1",
+                  "20",
+                  "-2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "6",
+                  "4",
+                  "189"
+                ],
+                [
+                  "129",
+                  "true",
+                  "0",
+                  "21",
+                  "2",
+                  "20",
+                  "2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "7",
+                  "4",
+                  "196"
+                ],
+                [
+                  "130",
+                  "true",
+                  "0",
+                  "21",
+                  "3",
+                  "20",
+                  "2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "8",
+                  "4",
+                  "202"
+                ],
+                [
+                  "131",
+                  "true",
+                  "0",
+                  "21",
+                  "-3",
+                  "20",
+                  "-2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "9",
+                  "4",
+                  "207"
+                ],
+                [
+                  "132",
+                  "true",
+                  "2",
+                  "20",
+                  "2",
+                  "20",
+                  "2",
+                  "16",
+                  "-1",
+                  "2",
+                  "preferred",
+                  "0",
+                  "3",
+                  "117"
+                ]
+              ]
+            },
+            "cold": {
+              "actualSubmits": 0,
+              "preferred": 0,
+              "oldest": 0,
+              "state2Submits": 0,
+              "motionSubmits": 0,
+              "motionPreferred": 0,
+              "motionGroupTargets": 0,
+              "sampleAgeUsMax": 0,
+              "proofCapped": false,
+              "examples": [],
+              "motionExamples": []
+            }
+          }
+        }
+      }
+    },
+    "164414847652": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 80 on= 81",
+        "Artifact p121-stage618-pack-startup-phases-20261228-together.zip successfully finalized. Artifact ID 18384626046"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 46.556,
+            "R16FixtureB": 46.556
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.75,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.792,
+                "actualForwardBlocks": 178.654,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 139
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 1.75,
+                "actualForwardBlocks": 122.658,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 6,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 5,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.792,
+                "actualForwardBlocks": 177.054,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 2,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 139
+              }
+            ]
+          },
+          "tps": 18.1,
+          "p95": 1057.98,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 28.536,
+            "R16FixtureB": 28.536
+          },
+          "memoryPeak": 2682253312,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 276,
+            "finalAckCoords": 278,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 8.014,
+              "R16FixtureB": 8.014
+            },
+            "warm": {
+              "R16FixtureB": 4.513,
+              "R16FixtureA": 5.013
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 46.142,
+            "R16FixtureB": 46.142
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.583,
+                "actualForwardBlocks": 122.925,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.792,
+                "actualForwardBlocks": 179.187,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 146
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 2.583,
+                "actualForwardBlocks": 122.925,
+                "flyingSamples": 47,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 4,
+                "window6sCount": 20,
+                "window6sBelowSix": 3,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.792,
+                "actualForwardBlocks": 179.187,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 146
+              }
+            ]
+          },
+          "tps": 17.17,
+          "p95": 1137.1,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 21.548,
+            "R16FixtureB": 21.548
+          },
+          "memoryPeak": 2664550400,
+          "stationaryReconnect": {
+            "pass": true,
+            "priorAckCoords": 282,
+            "finalAckCoords": 283,
+            "finalAckPrefixUnchanged": true,
+            "stationary": {
+              "R16FixtureA": 7.015,
+              "R16FixtureB": 7.015
+            },
+            "warm": {
+              "R16FixtureB": 4.511,
+              "R16FixtureA": 5.012
+            }
+          }
+        }
+      }
+    },
+    "164415378974": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 81 off= 81 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 81 off= 81 on= 81",
+        "Artifact p121-anchor-receipt-cache-20261228-together.zip successfully finalized. Artifact ID 18384241408"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 43.073,
+            "R16FixtureB": 43.073
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.5,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.958,
+                "actualForwardBlocks": 177.32,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 105
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.5,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.958,
+                "actualForwardBlocks": 177.32,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 6,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 105
+              }
+            ]
+          },
+          "tps": 18.03,
+          "p95": 1224.05,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 26.543,
+            "R16FixtureB": 26.543
+          },
+          "memoryPeak": 2751356928,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 13824,
+                "bypass": 0,
+                "locked": 13824,
+                "positive": 8581,
+                "shadow": 0,
+                "waitNs": 5282660016,
+                "queryNs": 6319503182
+              }
+            },
+            "cold": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 2560,
+                "bypass": 0,
+                "locked": 2560,
+                "positive": 2259,
+                "shadow": 0,
+                "waitNs": 2925598089,
+                "queryNs": 3508590763
+              }
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 41.091,
+            "R16FixtureB": 41.091
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.375,
+                "actualForwardBlocks": 120.792,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 210.118,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 79
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.375,
+                "actualForwardBlocks": 120.525,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 1.875,
+                "actualForwardBlocks": 210.385,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 5,
+                "window6sCount": 20,
+                "window6sBelowSix": 1,
+                "window6sZero": 0,
+                "corrections": 78
+              }
+            ]
+          },
+          "tps": 17.44,
+          "p95": 1046.7,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 18.53,
+            "R16FixtureB": 18.53
+          },
+          "memoryPeak": 2622976000,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 14592,
+                "bypass": 3147,
+                "locked": 11445,
+                "positive": 9274,
+                "shadow": 25,
+                "waitNs": 7517878762,
+                "queryNs": 8596241265
+              }
+            },
+            "cold": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 1552,
+                "bypass": 9,
+                "locked": 1543,
+                "positive": 1449,
+                "shadow": 2,
+                "waitNs": 1313440550,
+                "queryNs": 1746109275
+              }
+            }
+          }
+        }
+      }
+    },
+    "164415219982": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 79 off= 79 on= 81",
+        "Artifact p121-anchor-receipt-cache-999-together.zip successfully finalized. Artifact ID 18383627531"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 35.546,
+            "R16FixtureB": 35.546
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.958,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.667,
+                "actualForwardBlocks": 237.316,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 17
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.958,
+                "actualForwardBlocks": 122.392,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 15,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.667,
+                "actualForwardBlocks": 237.316,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 17
+              }
+            ]
+          },
+          "tps": 16.72,
+          "p95": 1104.87,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 16.019,
+            "R16FixtureB": 16.019
+          },
+          "memoryPeak": 2841677824,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 16384,
+                "bypass": 0,
+                "locked": 16384,
+                "positive": 11031,
+                "shadow": 0,
+                "waitNs": 5963522366,
+                "queryNs": 6914652766
+              }
+            },
+            "cold": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 1792,
+                "bypass": 0,
+                "locked": 1792,
+                "positive": 1602,
+                "shadow": 0,
+                "waitNs": 1287331866,
+                "queryNs": 1668286238
+              }
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 35.039,
+            "R16FixtureB": 35.039
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.75,
+                "actualForwardBlocks": 120.259,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 235.716,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 16
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 4.75,
+                "actualForwardBlocks": 119.992,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 18,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 4.167,
+                "actualForwardBlocks": 235.983,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 6,
+                "window6sMin": 20,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 16
+              }
+            ]
+          },
+          "tps": 17.05,
+          "p95": 1189.42,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 9.514,
+            "R16FixtureB": 9.514
+          },
+          "memoryPeak": 2913030144,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 17408,
+                "bypass": 3510,
+                "locked": 13898,
+                "positive": 12195,
+                "shadow": 29,
+                "waitNs": 7664254173,
+                "queryNs": 8700547010
+              }
+            },
+            "cold": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 768,
+                "bypass": 0,
+                "locked": 768,
+                "positive": 750,
+                "shadow": 0,
+                "waitNs": 747857656,
+                "queryNs": 945097364
+              }
+            }
+          }
+        }
+      }
+    },
+    "164415220162": {
+      "proof": [
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedRawProof common= 80 off= 80 on= 81",
+        "P121_COMBINED_GRID_MEMO_FIXED_EQUIVALENCE fixedAckProof common= 80 off= 80 on= 81",
+        "Artifact p121-anchor-receipt-cache-20261228-together.zip successfully finalized. Artifact ID 18383199347"
+      ],
+      "arms": {
+        "off": {
+          "spawn": {
+            "R16FixtureA": 41.118,
+            "R16FixtureB": 41.118
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.625,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.375,
+                "actualForwardBlocks": 198.919,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 89
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.625,
+                "actualForwardBlocks": 121.325,
+                "flyingSamples": 46,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 2.375,
+                "actualForwardBlocks": 198.919,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 3,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 89
+              }
+            ]
+          },
+          "tps": 17.43,
+          "p95": 1013.74,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 23.035,
+            "R16FixtureB": 23.035
+          },
+          "memoryPeak": 3103760384,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 13824,
+                "bypass": 0,
+                "locked": 13824,
+                "positive": 8578,
+                "shadow": 0,
+                "waitNs": 6661707285,
+                "queryNs": 7630528135
+              }
+            },
+            "cold": {
+              "effective": [
+                false
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 1792,
+                "bypass": 0,
+                "locked": 1792,
+                "positive": 1551,
+                "shadow": 0,
+                "waitNs": 1671203146,
+                "queryNs": 2127615159
+              }
+            }
+          }
+        },
+        "on": {
+          "spawn": {
+            "R16FixtureA": 47.054,
+            "R16FixtureB": 47.054
+          },
+          "phases": {
+            "R16FixtureA": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.792,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 7,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.333,
+                "actualForwardBlocks": 227.45,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 10,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 33
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "slow-flight",
+                "packetRate": 3.833,
+                "actualForwardBlocks": 122.659,
+                "flyingSamples": 45,
+                "sampleCount": 47,
+                "minNear3x3": 9,
+                "window6sMin": 8,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 0
+              },
+              {
+                "mode": "fast-flight",
+                "packetRate": 3.333,
+                "actualForwardBlocks": 227.45,
+                "flyingSamples": 48,
+                "sampleCount": 48,
+                "minNear3x3": 1,
+                "window6sMin": 9,
+                "window6sCount": 20,
+                "window6sBelowSix": 0,
+                "window6sZero": 0,
+                "corrections": 33
+              }
+            ]
+          },
+          "tps": 16.68,
+          "p95": 1066.74,
+          "strict": false,
+          "cold": {
+            "R16FixtureA": 15.026,
+            "R16FixtureB": 15.026
+          },
+          "memoryPeak": 2675146752,
+          "anchorReceipt": {
+            "fresh": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 15616,
+                "bypass": 3218,
+                "locked": 12398,
+                "positive": 10125,
+                "shadow": 27,
+                "waitNs": 7622627075,
+                "queryNs": 8676149422
+              }
+            },
+            "cold": {
+              "effective": [
+                true
+              ],
+              "malformed": 0,
+              "totals": {
+                "n": 1304,
+                "bypass": 1,
+                "locked": 1303,
+                "positive": 1250,
+                "shadow": 1,
+                "waitNs": 1124144867,
+                "queryNs": 1493804501
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "stage618": {
+    "off": {
+      "Fresh": {
+        "native": {
+          "packLoadMs": 9494.424592,
+          "serverDoneSeconds": 17.588
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 8.236775,
+              "cpuMs": 8.233366
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 10.557443,
+              "cpuMs": 10.534799
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 121.862683,
+              "cpuMs": 106.511046
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.021102,
+              "cpuMs": 0.018247
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 10.116832,
+              "cpuMs": 10.102475
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 38.004089,
+              "cpuMs": 6.68338
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 207.223586,
+              "cpuMs": 185.022279
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 215.887361,
+              "cpuMs": 193.59147
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 82.537312,
+              "cpuMs": 82.512551
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1230.256506,
+              "cpuMs": 1230.239322
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9578.484492,
+              "cpuMs": 4972.317597
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.01377,
+              "cpuMs": 0.011117
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1231.613509,
+              "cpuMs": 1231.600289
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.010966,
+              "cpuMs": 0.008843
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.011637,
+              "cpuMs": 0.008282
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1683.77597,
+              "cpuMs": 1430.19673
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEvent": []
+      },
+      "Frontier": {
+        "native": {
+          "packLoadMs": 9864.367952,
+          "serverDoneSeconds": 17.554
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 6.735918,
+              "cpuMs": 6.727296
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 8.443132,
+              "cpuMs": 8.442426
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 131.970216,
+              "cpuMs": 98.239526
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.013911,
+              "cpuMs": 0.012108
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 10.174191,
+              "cpuMs": 10.124268
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 5.940122,
+              "cpuMs": 5.944171
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 141.541003,
+              "cpuMs": 128.462888
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 203.851108,
+              "cpuMs": 169.654672
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 72.924416,
+              "cpuMs": 72.628641
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1228.496265,
+              "cpuMs": 1228.27359
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9948.215532,
+              "cpuMs": 5826.371817
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.01379,
+              "cpuMs": 0.011767
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1235.072431,
+              "cpuMs": 1235.096667
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.011366,
+              "cpuMs": 0.009835
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.010575,
+              "cpuMs": 0.007982
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1843.161378,
+              "cpuMs": 1502.797937
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEvent": []
+      },
+      "Stationary": {
+        "native": {
+          "packLoadMs": 9671.880015,
+          "serverDoneSeconds": 17.097
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 13.235876,
+              "cpuMs": 8.382396
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 12.908852,
+              "cpuMs": 10.112301
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 106.248847,
+              "cpuMs": 95.331487
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.014872,
+              "cpuMs": 0.012619
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 9.978393,
+              "cpuMs": 9.892283
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 7.110635,
+              "cpuMs": 6.027698
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 127.562867,
+              "cpuMs": 112.673
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 202.630015,
+              "cpuMs": 178.545723
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 71.378488,
+              "cpuMs": 71.177867
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1208.114483,
+              "cpuMs": 1207.865086
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9794.542132,
+              "cpuMs": 6782.888705
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.018577,
+              "cpuMs": 0.017015
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1226.663601,
+              "cpuMs": 1226.609526
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.011777,
+              "cpuMs": 0.022654
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.011938,
+              "cpuMs": 0.009073
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1630.06255,
+              "cpuMs": 1543.744017
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEvent": []
+      }
+    },
+    "on": {
+      "Fresh": {
+        "native": {
+          "packLoadMs": 9679.460767,
+          "serverDoneSeconds": 17.214
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 12.744172,
+              "cpuMs": 7.233549
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 23.880369,
+              "cpuMs": 10.136635
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 115.236649,
+              "cpuMs": 103.669233
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.021842,
+              "cpuMs": 0.018328
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 14.838778,
+              "cpuMs": 9.824882
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 5.897625,
+              "cpuMs": 5.908849
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 180.710522,
+              "cpuMs": 180.777482
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 275.913557,
+              "cpuMs": 185.60011
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 96.631655,
+              "cpuMs": 75.672077
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1215.082661,
+              "cpuMs": 1214.701563
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9764.669564,
+              "cpuMs": 5381.326197
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.018287,
+              "cpuMs": 0.015603
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1251.245712,
+              "cpuMs": 1251.070625
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.010806,
+              "cpuMs": 0.008263
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.014582,
+              "cpuMs": 0.010145
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1565.226383,
+              "cpuMs": 1439.514251
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 10,
+          "config-type-loading": 125,
+          "script-parsing": 189,
+          "expression-parsing": 35,
+          "native-terra": 340,
+          "identity-and-disk": 112,
+          "jar-and-class-loading": 17
+        },
+        "topEvent": [
+          {
+            "phase": "native-initialization-event",
+            "count": 15,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 14,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 11,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.config.pack.ConfigPackImpl#lambda$new$10>com.dfsek.terra.registry.OpenRegistryImpl#lambda$forEach$2>java.util.LinkedHashMap#forEach>com.dfsek.terra.registry.OpenRegistryImpl#forEach>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance>org.powernukkitx.terra.TerraPlugin#onEnable>org.powernukkitx.plugin.PluginBase#setEnabled>org.powernukkitx.plugin.JavaPluginLoader#enablePlugin>org.powernukkitx.plugin.PluginManager#enablePlugin>org.powernukkitx.Server#enablePlugin>org.powernukkitx.Server#enablePlugins>org.powernukkitx.Server#<init>>org.powernukkitx.PowerNukkitX#main"
+          }
+        ]
+      },
+      "Frontier": {
+        "native": {
+          "packLoadMs": 9748.505606,
+          "serverDoneSeconds": 17.325
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 8.370744,
+              "cpuMs": 8.380074
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 10.81046,
+              "cpuMs": 10.830939
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 132.745046,
+              "cpuMs": 98.029022
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.014511,
+              "cpuMs": 0.012068
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 7.682426,
+              "cpuMs": 7.666602
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 8.374709,
+              "cpuMs": 8.161599
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 126.980455,
+              "cpuMs": 122.67896
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 227.189086,
+              "cpuMs": 178.893232
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 58.654895,
+              "cpuMs": 58.616701
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1230.709433,
+              "cpuMs": 1229.687788
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9839.132919,
+              "cpuMs": 4513.487994
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.014051,
+              "cpuMs": 0.012058
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1240.832224,
+              "cpuMs": 1237.410239
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.012449,
+              "cpuMs": 0.009064
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.020911,
+              "cpuMs": 0.011197
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1721.194155,
+              "cpuMs": 1572.625452
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 14,
+          "config-type-loading": 126,
+          "script-parsing": 201,
+          "expression-parsing": 43,
+          "native-terra": 351,
+          "identity-and-disk": 112,
+          "jar-and-class-loading": 11
+        },
+        "topEvent": [
+          {
+            "phase": "native-initialization-event",
+            "count": 77,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 18,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 7,
+            "stack": "java.lang.String#split>java.lang.String#split>com.dfsek.tectonic.yaml.YamlConfiguration#contains>com.dfsek.tectonic.impl.abstraction.AbstractConfiguration$Layer#get>com.dfsek.tectonic.impl.abstraction.AbstractConfiguration#get>com.dfsek.tectonic.api.loader.ConfigLoader#loadValue>com.dfsek.tectonic.api.config.template.dynamic.DynamicTemplateLoader#lambda$load$0>java.util.HashMap#forEach>com.dfsek.tectonic.api.config.template.dynamic.DynamicTemplateLoader#load>com.dfsek.tectonic.api.loader.ConfigLoader#load>com.dfsek.tectonic.api.loader.ConfigLoader#load>com.dfsek.terra.config.pack.ConfigPackImpl#lambda$new$7>com.dfsek.terra.api.event.events.config.ConfigurationLoadEvent#load>com.dfsek.terra.addons.generation.feature.FeatureGenerationAddon#lambda$initialize$4>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#lambda$new$8>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$KeySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinPool#helpComplete>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate"
+          }
+        ]
+      },
+      "Stationary": {
+        "native": {
+          "packLoadMs": 9696.83555,
+          "serverDoneSeconds": 17.195
+        },
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallMs": 18.401777,
+              "cpuMs": 10.526466
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 12.891513,
+              "cpuMs": 10.625214
+            },
+            {
+              "phase": "native-load-addons",
+              "wallMs": 78.79186,
+              "cpuMs": 78.040432
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.014081,
+              "cpuMs": 0.011467
+            },
+            {
+              "phase": "identity-verify",
+              "wallMs": 7.767169,
+              "cpuMs": 7.77279
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallMs": 9.102603,
+              "cpuMs": 7.393359
+            },
+            {
+              "phase": "identity-before",
+              "wallMs": 138.157409,
+              "cpuMs": 125.905288
+            },
+            {
+              "phase": "platform-load",
+              "wallMs": 201.462232,
+              "cpuMs": 162.333049
+            },
+            {
+              "phase": "reach-before",
+              "wallMs": 60.535488,
+              "cpuMs": 60.387826
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallMs": 1224.88339,
+              "cpuMs": 1224.690501
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallMs": 9814.724438,
+              "cpuMs": 6036.793949
+            },
+            {
+              "phase": "reach-verify",
+              "wallMs": 0.018848,
+              "cpuMs": 0.015012
+            },
+            {
+              "phase": "identity-finish",
+              "wallMs": 1251.128514,
+              "cpuMs": 1251.042076
+            },
+            {
+              "phase": "publish-instance",
+              "wallMs": 0.011698,
+              "cpuMs": 0.026199
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallMs": 0.012369,
+              "cpuMs": 0.01325
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallMs": 1526.422236,
+              "cpuMs": 1423.990658
+            }
+          ]
+        },
+        "categories": {
+          "yaml": 11,
+          "config-type-loading": 130,
+          "script-parsing": 184,
+          "expression-parsing": 52,
+          "native-terra": 334,
+          "identity-and-disk": 107,
+          "jar-and-class-loading": 14
+        },
+        "topEvent": [
+          {
+            "phase": "native-initialization-event",
+            "count": 26,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 19,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 6,
+            "stack": "java.lang.String#split>java.lang.String#split>java.lang.String#split>com.dfsek.tectonic.yaml.YamlConfiguration#contains>com.dfsek.tectonic.impl.abstraction.AbstractConfiguration$Layer#get>com.dfsek.tectonic.impl.abstraction.AbstractConfiguration#get>com.dfsek.tectonic.api.loader.ConfigLoader#loadValue>com.dfsek.tectonic.impl.loading.template.ReflectiveTemplateLoader#load>com.dfsek.tectonic.api.loader.ConfigLoader#load>com.dfsek.tectonic.api.loader.ConfigLoader#load>com.dfsek.terra.config.pack.ConfigPackImpl#lambda$new$7>com.dfsek.terra.api.event.events.config.ConfigurationLoadEvent#load>com.dfsek.terra.addons.chunkgenerator.NoiseChunkGenerator3DAddon#lambda$initialize$3>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#lambda$new$8>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$KeySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList"
+          }
+        ]
+      }
+    }
+  },
+  "failures": [
+    {
+      "job": 164414847498,
+      "reason": "seed999 stationary real reconnect failed on candidate; no formal acceptance; startup trace may be available partial in artifact18384362204"
+    },
+    {
+      "job": 164415378660,
+      "reason": "corrected receipt native verifier line11 red; under investigation"
+    },
+    {
+      "jobs": [
+        164412878298,
+        164412878608
+      ],
+      "reason": "low-pressure plugin diagnostic verifier line11 red; under investigation"
+    }
+  ]
+}
