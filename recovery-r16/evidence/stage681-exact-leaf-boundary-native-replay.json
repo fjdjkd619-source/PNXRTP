@@ -1,0 +1,194 @@
+{
+  "scope": "Exact isolated native seed999 target-only leaf boundary diagnostic. No production release, motion, mobile client, ordinary survival, or actual Nexuz run claim.",
+  "productionAcceptance": false,
+  "originalCI": {
+    "runId": 53181574763,
+    "jobId": 164686277582,
+    "commit": "95cea4335d462509c59f1e8f53f52a8a1a9fa343",
+    "conclusion": "failure",
+    "nativeRuntimeStep": "success",
+    "originalAnalyzer": "false: cardinality==1 rejected two agreeing OFF raw observations; original workflow exit/oom checks after analyzer were not reached"
+  },
+  "artifact": {
+    "id": 18418886011,
+    "bytes": 49614,
+    "sha256": "3c7f5963f015c8537a5ba8808b904f4a704e9cf9bcfc02b09e987be27f824dbc",
+    "independentlyVerified": true
+  },
+  "nativeObserved": {
+    "off": {
+      "result": "EXPECTED_DURABLE_FAILURE",
+      "driverExit": 0,
+      "serverExit": 0,
+      "oom_kill": 0,
+      "peakBytes": 2330542080,
+      "firstRawLine": 1679,
+      "permanentHaltLine": 1706,
+      "secondRawLine": 1753,
+      "secondRawPhase": "after Stopping the server and Unloading level world; close attempted exact prepared target again",
+      "closeStack": "PnxGenerationJournalRuntime.persistPreparedTargetDuringClose(PnxGenerationJournalRuntime.java:1038) -> ChunkFinalizationCoordinator.persist -> PnxChunkHandle.saveDurably -> PnxDurableProjectionReadback.verify",
+      "closeAborted": true,
+      "details": "Level close aborted because owned lifecycle resource did not drain; target finalization failure explicitly withheld ACK; exact projected-cell hash mismatch repeated.",
+      "stopLine": 1741,
+      "unloadLine": 1747,
+      "closeRetryStackLine": 1767
+    },
+    "on": {
+      "result": "READY_AND_REPLAYED",
+      "driverExit": 0,
+      "serverExit": 0,
+      "oom_kill": 0,
+      "peakBytes": 2607460352,
+      "firstRawLine": 1681,
+      "ackLine": 1691,
+      "targetReadyLine": 1695,
+      "durableAckSha": "30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92",
+      "deferLine": 1679,
+      "rawProofLine": 1682,
+      "replayLine": 1696,
+      "stopLine": 1697
+    }
+  },
+  "analyzerReplay": {
+    "method": "executed original and patched analyzer source unchanged through Python compile/exec with pathlib I/O substituted only by in-memory artifact member reads and JSON capture; no fabricated native events; original failed, revised passed",
+    "actualNativeResult": {
+      "off": {
+        "exactRaw": [
+          {
+            "diff": "1",
+            "leafBit": "true",
+            "cells": "844",
+            "expected": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e",
+            "actual": "eaccfd6af92c5295381ee25dbff092ff164f8fc78a13f06b7c6ebe231884290d"
+          },
+          {
+            "diff": "1",
+            "leafBit": "true",
+            "cells": "844",
+            "expected": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e",
+            "actual": "eaccfd6af92c5295381ee25dbff092ff164f8fc78a13f06b7c6ebe231884290d"
+          }
+        ],
+        "exactRawCount": 2,
+        "rawMarkerCount": 2,
+        "rawLineNumbers": [
+          1679,
+          1753
+        ],
+        "rawCloseRepeatConfirmed": true,
+        "sourceRequest": true,
+        "targetRequest": true,
+        "targetReady": false,
+        "before": {
+          "phase": "before",
+          "target": "5,12",
+          "leaf": "80,66,192",
+          "src": "79,65,191",
+          "pending": "true",
+          "available": "false",
+          "diff": "0",
+          "cells": "844",
+          "sha": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e"
+        },
+        "after": {
+          "phase": "after",
+          "target": "5,12",
+          "leaf": "80,66,192",
+          "update": "true",
+          "exact": "false",
+          "diff": "1"
+        },
+        "defer": [],
+        "replay": [],
+        "raw": 0,
+        "ack": 0,
+        "proofReplayOrder": false,
+        "mismatch": true,
+        "halt": true
+      },
+      "on": {
+        "exactRaw": [
+          {
+            "diff": "0",
+            "leafBit": "false",
+            "cells": "844",
+            "expected": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e",
+            "actual": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e"
+          }
+        ],
+        "exactRawCount": 1,
+        "rawMarkerCount": 1,
+        "rawLineNumbers": [
+          1681
+        ],
+        "rawCloseRepeatConfirmed": false,
+        "sourceRequest": true,
+        "targetRequest": true,
+        "targetReady": true,
+        "before": {
+          "phase": "before",
+          "target": "5,12",
+          "leaf": "80,66,192",
+          "src": "79,65,191",
+          "pending": "true",
+          "available": "false",
+          "diff": "0",
+          "cells": "844",
+          "sha": "69adc25e835299fb8a49b9b095ef47c7cf535f1ca746254f4c1faaf5849c835e"
+        },
+        "after": {
+          "phase": "after",
+          "target": "5,12",
+          "leaf": "80,66,192",
+          "update": "false",
+          "exact": "true",
+          "diff": "0"
+        },
+        "defer": [
+          {
+            "phase": "defer",
+            "seq": "3",
+            "target": "5,12",
+            "leaf": "80,66,192",
+            "stateHash": "1404704691",
+            "pending": "true",
+            "available": "false"
+          }
+        ],
+        "replay": [
+          {
+            "phase": "replay",
+            "seq": "3",
+            "target": "5,12",
+            "leaf": "80,66,192",
+            "stateHash": "1404704691",
+            "pending": "false",
+            "available": "true"
+          }
+        ],
+        "raw": 1,
+        "ack": 1,
+        "proofReplayOrder": true,
+        "mismatch": false,
+        "halt": false
+      },
+      "actualTargetGuardPass": true,
+      "exactOfflineProjectionMatch": true,
+      "exactOfflineRawFailureMatch": true
+    },
+    "negativeContracts": [
+      "discordant repeat",
+      "malformed repeat",
+      "different digest repeat",
+      "repeat before halt/close",
+      "missing native close retry stack",
+      "repeat ON disallowed",
+      "missing ON ACK disallowed",
+      "lost ON replay disallowed"
+    ],
+    "allNegativeRejected": true,
+    "singleOffObservationRetainsPass": true,
+    "newCIExecuted": false
+  },
+  "conclusion": "Exact archived real failure geometry and both projection/differing-raw hashes reproduced by controlled native callback OFF: one leaf property drift; target never ready, ACK withheld even on close retry. ON: same 844 projected cells exact, native ACK after raw proof, same deferred target-owned leaf mark replay after publication, real target COMPLETE available. Demonstrates the specific leaf boundary guard correct for this controlled scenario, not exact real caller identity, generic durability, clean fail-off shutdown, or Stage680 motion/use on Nexuz."
+}

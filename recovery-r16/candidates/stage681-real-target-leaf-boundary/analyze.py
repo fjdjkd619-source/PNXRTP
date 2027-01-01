@@ -21,22 +21,38 @@ def read(mode):
     raw=[l for l in s.splitlines() if f'P121_REFINED_RAW_PROOF x={x} z={z} ' in l]
     corresponding=[(r,l) for r,l in replay if any(r['seq']==d['seq'] for d,_ in de)]
     order=bool(raw and ack and corresponding and s.index(other)<s.index(raw[0])<s.index(ack[0])<s.index(corresponding[0][1]))
-    exactRaw=[]
-    for l in s.splitlines():
+    exactRaw=[];rawLineIndices=[];rawMarkerCount=0
+    lines=s.splitlines()
+    for i,l in enumerate(lines):
+        if 'P121_STAGE681_RAW_COMPARE target=5,12 ' in l:rawMarkerCount+=1
         p=re.search(r'P121_STAGE681_RAW_COMPARE target=5,12 diff=(\d+) leafBit=(true|false) cells=(\d+) expected=([a-f0-9]{64}) actual=([a-f0-9]{64})',l)
-        if p:exactRaw.append(dict(zip(('diff','leafBit','cells','expected','actual'),p.groups())))
+        if p:
+            exactRaw.append(dict(zip(('diff','leafBit','cells','expected','actual'),p.groups())))
+            rawLineIndices.append(i)
+    # OFF intentionally halts; level close may retry the already-failed prepared target.
+    # Admit repeats only with the same full observation and native close-retry evidence.
+    stop=next((i for i,l in enumerate(lines) if 'Stopping the server' in l),None)
+    halted=next((i for i,l in enumerate(lines) if 'Permanent chunk generation failure' in l and 'generation halted' in l.lower()),None)
+    closeRetryConfirmed=(len(exactRaw)>1 and stop is not None and halted is not None
+        and rawLineIndices[0]<halted<stop<rawLineIndices[1]
+        and all(r==exactRaw[0] for r in exactRaw)
+        and all(any('PnxGenerationJournalRuntime.persistPreparedTargetDuringClose(' in l for l in lines[i+1:j])
+                and any(f'projected-cell hash mismatch ChunkPos[x={x}, z={z}]' in l for l in lines[i+1:j])
+                for i,j in zip(rawLineIndices[1:],rawLineIndices[2:]+[len(lines)])))
     source=s.count('P121_STAGE681_REQUEST phase=source x=4 z=11 state=COMPLETE')==1
     targetRequest=s.count('P121_STAGE681_REQUEST phase=target x=5 z=12 state=COMPLETE sourcePublished=true')==1
     ready=s.count('P121_STAGE681_TARGET_READY target=5,12 complete=true pending=false available=true')==1
-    return dict(exactRaw=exactRaw,sourceRequest=source,targetRequest=targetRequest,targetReady=ready,before=before,after=after,defer=[r for r,l in de],replay=[r for r,l in corresponding],raw=len(raw),ack=len(ack),proofReplayOrder=order,
+    return dict(exactRaw=exactRaw,exactRawCount=len(exactRaw),rawMarkerCount=rawMarkerCount,rawLineNumbers=[i+1 for i in rawLineIndices],rawCloseRepeatConfirmed=closeRetryConfirmed,sourceRequest=source,targetRequest=targetRequest,targetReady=ready,before=before,after=after,defer=[r for r,l in de],replay=[r for r,l in corresponding],raw=len(raw),ack=len(ack),proofReplayOrder=order,
                 mismatch=bool(re.search(r'projected-cell hash mismatch.*ChunkPos\[x='+re.escape(x)+r', z='+re.escape(z)+r'\]',s)),halt=('HALTED' in s or 'Permanent chunk generation failure' in s and 'generation halted' in s.lower()))
 d={mode:read(mode) for mode in ('off','on')}
 a,b=d['off'],d['on']
-def sameTarget(r):
-    return r.get('sourceRequest') and r.get('targetRequest') and r.get('before',{}).get('target')=='5,12' and r.get('before',{}).get('leaf')=='80,66,192' and r.get('before',{}).get('diff')=='0' and r.get('before',{}).get('pending')=='true' and r.get('before',{}).get('available')=='false' and len(r.get('exactRaw',[]))==1
+def sameTarget(r,allowCloseRepeats=False):
+    rawCount=r.get('exactRawCount',0)
+    rawValid=rawCount==r.get('rawMarkerCount') and (rawCount==1 or (allowCloseRepeats and rawCount>1 and r.get('rawCloseRepeatConfirmed')))
+    return r.get('sourceRequest') and r.get('targetRequest') and r.get('before',{}).get('target')=='5,12' and r.get('before',{}).get('leaf')=='80,66,192' and r.get('before',{}).get('diff')=='0' and r.get('before',{}).get('pending')=='true' and r.get('before',{}).get('available')=='false' and rawValid
 rawa=a.get('exactRaw',[{}])[0] if a.get('exactRaw') else {}
 rawb=b.get('exactRaw',[{}])[0] if b.get('exactRaw') else {}
-d['actualTargetGuardPass']=bool(sameTarget(a) and sameTarget(b) and a['before'].get('src')==b['before'].get('src')
+d['actualTargetGuardPass']=bool(sameTarget(a,allowCloseRepeats=True) and sameTarget(b) and a['before'].get('src')==b['before'].get('src')
     and a['before'].get('sha')==b['before'].get('sha')==rawa.get('expected')==rawb.get('expected')
     and a['before'].get('cells')==b['before'].get('cells')==rawa.get('cells')==rawb.get('cells')
     and a['after'].get('update')=='true' and a['after'].get('exact')=='false' and a['after'].get('diff')=='1'
