@@ -1,0 +1,102 @@
+name: P121 Stage703 exact combined + close ownership cloud kit (build-only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage703-combined-close-cloud-kit.yml','recovery-r16/candidates/stage703-combined-close-cloud-kit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compose-cloud-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact validated artifact IDs, verify outer ZIP hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = fjdjkd619-source/PNXRTP
+          P=recovery-r16/candidates/stage703-combined-close-cloud-kit
+          mkdir downloads
+          python3 "$P/assemble.py" --pins > downloads/pins.txt
+          test "$(wc -l < downloads/pins.txt)" = 3
+          while read -r id digest; do
+            [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+            curl -fsSL --retry 5 --retry-max-time 180 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "downloads/$id.zip"
+            echo "$digest  downloads/$id.zip" | sha256sum -c
+          done < downloads/pins.txt
+      - name: Preserve Stage695 exact unrelated entries; copy only Stage696 runtime class
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage703-combined-close-cloud-kit/assemble.py | tee stage703-build.log
+      - name: Link assembled native classes without initialization and inspect exact cloud archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage703-combined-close-cloud-kit
+          (cd stage703-built && sha256sum -c PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip.sha256)
+          mkdir stage703-verify stage703-link
+          unzip -q stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip -d stage703-verify
+          (cd stage703-verify && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          test ! -e stage703-verify/start.sh && test ! -e stage703-verify/NEXUZ-root-start.sh
+          test ! -e stage703-verify/.pnxterra-stage695-cloud-test && test ! -e stage703-verify/.pnxterra-nexuz-bench
+          test ! -e stage703-verify/worlds/world/db && test ! -e stage703-verify/engine && test ! -e stage703-verify/plugins/PNX-Terra/journal
+          bash -n stage703-verify/start-immutable-new-world.sh
+          # Syntax, class load/link only. Never invoke the launcher or world startup.
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -d stage703-link "$P/LinkProbe.java"
+          mapfile -d '' addons < <(find stage703-verify/plugins/PNX-Terra/addons -name '*.jar' -print0)
+          test "${#addons[@]}" -gt 0
+          java -Xverify:all -cp stage703-link LinkProbe stage703-verify/powernukkitx.jar stage703-verify/plugins/PNX-Terra-1.0.0.jar "${addons[@]}" | tee stage703-link-proof.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('stage703-verify');m=json.loads((p/'MANIFEST.json').read_text())
+          assert m['status']=='cloud-test-only' and m['productionAcceptance'] is False and m['combinedRuntimeAcceptance'] is False and m['liveDeploymentAuthorized'] is False
+          assert m['networkBinding']=='127.0.0.1:27052' and m['stage695']['actorViewerCleanupAlwaysOn'] is True
+          assert m['stage695']['excludedStage684PlayerHook'] is True and m['stage695']['cloudMarkerShipped'] is False
+          assert m['stage695']['newOptionalFlagsDefault']=={'pnxterra.detachedRleCache':False,'pnxterra.detachedRleCache.shadow':False,'pnxterra.readback.stage689.headerReuse':False,'pnxterra.nexuz.actorLifecycleTrace':False}
+          launch=(p/'start-immutable-new-world.sh').read_text()
+          for f in ('PNX_STAGE695_DETACHED_RLE','PNX_STAGE695_DETACHED_SHADOW','PNX_STAGE695_HEADER_REUSE','PNX_STAGE695_ACTOR_VIEW_TRACE'):
+              assert launch.count('${'+f+':-false}')==1,f
+          for f,v in [('PNX_NEXUZ_FULL_INLINE','false'),('PNX_NEXUZ_ENTITY_TRACE','true'),('PNX_NEXUZ_NEAR_FOCUS','true')]:
+              assert launch.count('${'+f+':-'+v+'}')==1,f
+          assert launch.count('-Dpnxterra.stable.hotPair=true')==1 and launch.count('-Dpnxterra.stable.hotPairTrace=true')==1
+          assert '.pnxterra-local-protocol-fixture' not in launch and '-Dpnxterra.fixture.' not in launch and 'stage674.unsafe' not in launch
+          assert '  ip: 127.0.0.1\n' in (p/'pnx.yml').read_text() and 'server-ip=127.0.0.1\n' in (p/'server.properties').read_text()
+          assert '    signalingMode: builtin\n' in (p/'pnx.yml').read_text() and '    advertise-addresses: ["127.0.0.1"]\n' in (p/'pnx.yml').read_text()
+          assert m['stage703']['closeFlagDefault']=={'pnxterra.stage696.closeScheduled':False} and not m['stage703']['combinedRuntimeTested']
+          assert launch.count('${PNX_STAGE703_CLOSE_SCHEDULED:-false}')==1 and launch.count('-Dpnxterra.stage696.closeScheduled=$close_scheduled')==1
+          old=json.loads((p/'STAGE695-COMPOSITION-PROOF.json').read_text())
+          assert old['combinedRuntimeAcceptance'] is False and old['cacheDonorEntryEquality']['identical'] is True
+          proof=json.loads((p/'STAGE703-COMPOSITION-PROOF.json').read_text())
+          assert proof['combinedRuntimeTested'] is False and proof['donorByteEquality'] is True and not proof['productionAcceptance']
+          assert hashlib.sha256((p/'powernukkitx.jar').read_bytes()).hexdigest()==m['core']==old['core']['newSHA256']==proof['retainedCoreSHA256']
+          assert hashlib.sha256((p/'plugins/PNX-Terra-1.0.0.jar').read_bytes()).hexdigest()==m['adapter']==proof['adapter']['newSHA256']
+          assert set(proof['adapter']['changed'])=={'org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class'} and not proof['adapter']['added']
+          print('P121_STAGE703_CLOUD_ARCHIVE_VERIFIED no-live-start no-runtime-claim')
+          PY
+      - name: Test-only standalone archive and proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNXRTP-STAGE703-CLOUD-TEST-ONLY
+          path: |
+            stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip
+            stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip.sha256
+            stage703-built/stage703-composition-proof.json
+            stage703-built/stage703-package-delta.json
+            stage703-build.log
+            stage703-link-proof.log
+          if-no-files-found: error
+          compression-level: 0

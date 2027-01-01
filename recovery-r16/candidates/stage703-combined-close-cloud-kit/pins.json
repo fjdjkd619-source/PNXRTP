@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "base": {
+      "id": 18422874019,
+      "run": 53194880014,
+      "sha256": "08554febc751aa22941b8a837f9cc3b8af138e1a66efa1a2d58d733ee89a963a",
+      "member": "stage695-built/PNXRTP-STAGE695-CLOUD-TEST-ONLY.zip",
+      "memberSha256": "4d55ba86e69a6e2b183a89652211bc63203c6124109737fabfadefec8b3f8dac"
+    },
+    "positive": {
+      "id": 18423009610,
+      "run": 53195887320,
+      "sha256": "bf170c0bbe5d7600c4e4603f3930ede70b65d95822be8a56da2d9927261c197e"
+    },
+    "inconclusive": {
+      "id": 18424607293,
+      "run": 53195887320,
+      "sha256": "d6b20a186d0b0f2c9ba4a09a427e71bdc1ccf9bdc63e03dbd9f2c35fc6f48250"
+    }
+  },
+  "base": {
+    "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "adapter": "2adae93746053b0fefe0d013d272c8c7cefb37cea30b423619d49e9e0d7bf603",
+    "coreEntries": 44353,
+    "adapterEntries": 6337,
+    "stage695Proof": "a174b552415b0ec71cbf5b6317101a821b29f3d21210ccad0127fa211559f4b4"
+  },
+  "donor": {
+    "member": "stage696-output/PNX-Terra-Stage696-CLOSE-TEST.jar",
+    "jarSHA256": "fa301fa91c35c1e61a78d92c7d90ff01eeb44ada091b4786a3279fa308abb2ae",
+    "coreSHA256": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+    "runtime": "org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class",
+    "runtimeBefore": "42e834bf5a05f0132a3e860ea0d87328c8510bb2cb3bb04522589711466bb489",
+    "runtimeAfter": "b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94",
+    "excludedHeader": "org/powernukkitx/terra/crosschunk/finalize/PnxDurableProjectionReadback.class",
+    "headerBefore": "4544e3a1a506e33179fe2dda1c7b1e1f6e0fc2507a22c600110b2da0e390e5f0",
+    "headerDonor": "6a2eac12a9ed15fa8f1ce6fbdd3d9846434566a903c08fe9a5ff6b57188802ee"
+  },
+  "newFlag": {
+    "pnxterra.stage696.closeScheduled": false
+  },
+  "positiveTargets": {
+    "8,1": {
+      "raw": [
+        1555,
+        "100bc1fdae58eee09ba1b323f2d68b3288df49ffb9f835cda942bc4ee0d531cd"
+      ],
+      "ack": "10b95b609f070c9692e36b30f4c92fd52eaccac27d5f60e49fbcf80969f47484"
+    },
+    "9,0": {
+      "raw": [
+        489,
+        "e4ba94893c7998147787bdb0ed6324a6ef61aad4a2e6b85b79f1b98eb098ff6a"
+      ],
+      "ack": "44326a6128891629f6801fb8ffc91a6098c93779bcec0dc29f4b3b593a96b493"
+    }
+  },
+  "notIncluded": [
+    "Stage699 Column",
+    "Stage700 controlled contrast pending",
+    "any unverified speed option",
+    "fixture auth",
+    "actual worlds",
+    "live launcher"
+  ]
+}
