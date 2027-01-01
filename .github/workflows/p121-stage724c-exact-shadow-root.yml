@@ -1,0 +1,155 @@
+name: P121 Stage724c exact shadow-root fixture local center native triplet
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage724c-exact-shadow-root.yml','recovery-r16/candidates/stage724c-exact-shadow-root/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  owner-native-pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '999', order: 'off on shadow'}
+          - {seed: '20261228', order: 'shadow on off'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-STAGE703-CLOUD-TEST-ONLY
+          run-id: 53198730789
+          github-token: ${{ github.token }}
+          path: archived724b
+      - name: Pin exact frozen source and prove single native constructor overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir stage685-template build724b pair-evidence
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived724b/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip' | sha256sum -c
+          unzip -tq archived724b/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip
+          unzip -q archived724b/stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip -d stage685-template
+          (cd stage685-template && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          C=stage685-template/powernukkitx.jar
+          A=stage685-template/plugins/PNX-Terra-1.0.0.jar
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage685-template/powernukkitx.jar' | sha256sum -c
+          echo '6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  stage685-template/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          P=recovery-r16/candidates/stage724b-exact-reach-center-read
+          O=recovery-r16/candidates/stage724-local-center-read
+          F=recovery-r16/candidates/stage724c-exact-shadow-root
+          H=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$H")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          test "$(git hash-object "$O/CenterRead724.java")" = 66f492df4c1758d5b704468ee9aa226a14f11246
+          test "$(git hash-object "$O/Prove724.java")" = 89840a472850d2f4292c1489b9cdc3f5be838b14
+          test "$(git hash-object "$O/plugin.yml")" = 33d208a493a5fb3b471bb08d32d7be62d5737434
+          test "$(git hash-object "$P/frozen-addon-files.json")" = 4dd8e1b005925fc7b6969a770f0794a20f941adf
+          test "$(git hash-object "$P/run.py")" = 38a2704fb3ac6fab2679d2bbdb7f55ace15db95c
+          test "$(git hash-object "$P/analyze.py")" = 1892270f6bfbb0921f00aaaefa99add4b9391e8e
+          test "$(git hash-object "$P/identity.py")" = 9e0820c179eca1286d541835e10d4bbb82e7e3a3
+          test "$(git hash-object "$P/overlay.py")" = ee5e03f2bf1ec2f31eed10d1d714ebb2c3e8b591
+          test "$(git hash-object "$P/Stage724bAddonIdentity.java")" = 22f75aa4f4875b27fc870825502c3980638ce5a9
+          test "$(git hash-object "$P/Stage685OwnerBench.java")" = ecfc471a65ca566bd7e367d5c8b75d32bebf135d
+          python3 - "$P/Stage685OwnerBench.java" "$F/Stage685OwnerBench.java" <<'PY'
+          import sys,pathlib
+          a,b=(pathlib.Path(x).read_text() for x in sys.argv[1:])
+          old="            req(root.getParent().getFileName().toString().equals(\"cloud-stage685\")&&root.getFileName().toString().matches(\"paired-(off|on)\"),\"isolated cloud root\");"
+          new="            boolean centerReuseFlag=Boolean.getBoolean(\"pnxterra.stage724.centerReuse\"),centerShadowFlag=Boolean.getBoolean(\"pnxterra.stage724.centerShadow\");\n            req(!centerShadowFlag||centerReuseFlag,\"invalid isolated cloud shadow flags\");\n            String expectedArm=centerShadowFlag?\"shadow\":centerReuseFlag?\"on\":\"off\";\n            req(root.getParent().getFileName().toString().equals(\"cloud-stage685\")&&root.getFileName().toString().equals(\"paired-\"+expectedArm),\"isolated cloud root\");"
+          assert a.count(old)==1 and b==a.replace(old,new) and b.count(new)==1 and b.replace(new,old)==a
+          print("P121_STAGE724C_EXACT_FIXTURE_ROOT_DELTA")
+          PY
+          python3 -m py_compile "$P/"*.py
+          N=stage685-template/plugins/PNX-Terra/addons/Terra-chunk-generator-noise-3d-1.2.1-BETA+016961c19-all.jar
+          E=stage685-template/plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar
+          Q=stage685-template/plugins/PNX-Terra/addons/Terra-biome-query-api-1.0.0-BETA+016961c19-all.jar
+          echo "da2e27d591c0bbfd7edd27aee42a15e1ef244f6034c36c600041bc61974faadd  $N" | sha256sum -c
+          echo "8b99c0ed889fee1156603e5911553a94acca14ed7c01813e5722b33969a34dc6  $E" | sha256sum -c
+          echo "c52f66d1490f210520436cee498423da6dfd6ac7ce483a8b942e8c387a4326bf  $Q" | sha256sum -c
+          (cd stage685-template/plugins/PNX-Terra/packs/OVERWORLD && sha256sum -c <<'CHECK'
+          1e01f364508de65c43fae85479ef7050bc9acac6eafcb6c5277828cd106181c0  pack.yml
+          1e828708dd6fd83b818b63a43113b06e25be7982210f100bc57d6311b057137f  meta.yml
+          866c90c03901db4d95dbb382de011e5514a7466c99c7398c70f8e930b52b1a1a  biome-distribution/presets/default.yml
+          b9e4bff60eb0152cd9cfb657b01883bf1eef5c45f8bcebbaae52fa02bec54646  biome-distribution/extrusions/add_cave_biomes.yml
+          2611b09e12656fd93414c32e48223ab07c21ccfadbe6abf345c3fe6a5b3f01cc  biome-distribution/extrusions/add_deep_dark.yml
+          CHECK
+          )
+          mkdir -p build724b/{baseline,candidate,proof,overlay,probe}
+          echo '62421ddc1a073ccfe0258424576449952a9f380034180207ebac166c5bdba144  recovery-r16/candidates/stage724-local-center-read/frozen/ChunkInterpolator.java' | sha256sum -c
+          echo '5f14e6fc8acea9d1b91dd9738835cbb011d063d8364738636cce5cf8835fdb8e  recovery-r16/candidates/stage724-local-center-read/candidate/ChunkInterpolator.java' | sha256sum -c
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A:$N:$E" -d build724b/baseline "$O/frozen/ChunkInterpolator.java"
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -cp "$C:$A:$N:$E" -d build724b/candidate "$O/candidate/ChunkInterpolator.java" "$O/CenterRead724.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d build724b/proof "$H" "$O/Prove724.java"
+          java -cp "build724b/proof:$C" Prove724 "$N" build724b/baseline build724b/candidate build724b/overlay | tee pair-evidence/exact-method.log
+          J=com/dfsek/terra/addons/chunkgenerator/generation/math/interpolation
+          cp build724b/candidate/$J/CenterRead724*.class build724b/overlay/$J/
+          python3 "$P/overlay.py" "$N" build724b/overlay build724b/Terra-Stage724B-CENTER-CLOUD-ONLY.jar | tee pair-evidence/exact-overlay.log
+          B=build724b/Terra-Stage724B-CENTER-CLOUD-ONLY.jar
+          java -Xverify:all -cp "build724b/proof:$C:$A:$E:$B" ExactClassComposition verify com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.ChunkInterpolator com.dfsek.terra.addons.chunkgenerator.generation.math.interpolation.CenterRead724 | tee pair-evidence/link-proof.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d build724b/probe "$F/Stage685OwnerBench.java"
+          cp "$O/plugin.yml" build724b/probe/
+          jar --create --file Stage685OwnerBench.jar -C build724b/probe .
+          sha256sum "$B" | tee pair-evidence/candidate-sha256.txt
+          cp build724b/overlay-proof.json pair-evidence/
+          mkdir -p build724b/certificate
+          javac --release 21 -proc:none -implicit:none -sourcepath '' -d build724b/certificate "$P/Stage724bAddonIdentity.java"
+          python3 "$P/identity.py" | tee pair-evidence/stage724b-certificate-byte-exact.log
+          B2=build724b/PNX-Terra-Stage724B-CLOUD-TEST-ONLY.jar
+          java -Xverify:all -cp "$B2" org.powernukkitx.terra.crosschunk.bounds.Stage724bAddonIdentity "$(python3 -c 'import json;print(json.load(open("build724b/stage724b-identity-proof.json"))["repackedTree"])')" | tee pair-evidence/stage724b-contract.log
+          grep -qx 'P121_STAGE724B_CERTIFICATE_CONTRACT old=true new=true repacked=false unknown=false' pair-evidence/stage724b-contract.log
+          cp build724b/stage724b-identity-proof.json pair-evidence/
+          sha256sum "$B2" | tee pair-evidence/adapter-sha256.txt
+      - name: Actual cloud native fixed targets, owner workload and graceful cold resume (3 CPU, 6 GiB)
+        shell: bash
+        env:
+          PNX_SEED: ${{ matrix.seed }}
+          PAIR_ORDER: ${{ matrix.order }}
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage724b-exact-reach-center-read
+          export PNX_STAGE724B_ADAPTER_SHA=$(cat build724b/adapter.sha)
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          mkdir cloud-stage685
+          for mode in $PAIR_ORDER; do
+            test "$mode" = off || test "$mode" = on || test "$mode" = shadow
+            cg="/sys/fs/cgroup/pnx-stage685-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            test -f "$cg/memory.max" && test -f "$cg/cpu.max" && test -f "$cg/memory.swap.max" && test -f "$cg/memory.peak"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo "300000 100000" | sudo tee "$cg/cpu.max" >/dev/null
+            test "$(cat "$cg/memory.max")" = 6442450944 && test "$(cat "$cg/memory.swap.max")" = 0 && test "$(cat "$cg/cpu.max")" = "300000 100000"
+            echo "P121_STAGE685_ARM_BEGIN $mode seed=$PNX_SEED"
+            result=0
+            python3 -u "$P/run.py" --template stage685-template --addon build724b/Terra-Stage724B-CENTER-CLOUD-ONLY.jar --adapter build724b/PNX-Terra-Stage724B-CLOUD-TEST-ONLY.jar --plugin Stage685OwnerBench.jar --seed "$PNX_SEED" --arm "$mode" --cgroup "$cg" --evidence "pair-evidence/$mode" || result=$?
+            test -d "pair-evidence/$mode" || mkdir "pair-evidence/$mode"
+            echo "$result" > "pair-evidence/$mode/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            rm -rf -- "cloud-stage685/paired-$mode"
+          done
+      - name: Compare exact native raw, ACK, every-hit shadow and actual skipped operations
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pair-evidence
+          python3 recovery-r16/candidates/stage724b-exact-reach-center-read/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage724c-native-center-read-${{ matrix.seed }}
+          path: |
+            pair-evidence/
+            build724b/Terra-Stage724B-CENTER-CLOUD-ONLY.jar
+            build724b/PNX-Terra-Stage724B-CLOUD-TEST-ONLY.jar
+          if-no-files-found: warn
+          compression-level: 6
