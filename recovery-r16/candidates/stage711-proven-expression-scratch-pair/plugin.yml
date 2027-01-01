@@ -1,0 +1,5 @@
+name: Stage711NoiseBench
+main: org.powernukkitx.terra.cloudbench.Stage711NoiseBench
+version: 0.1.0
+api: ["3.0.0"]
+load: POSTWORLD
