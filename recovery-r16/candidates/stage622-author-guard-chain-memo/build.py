@@ -50,6 +50,7 @@ def inspect(data):
         elif t==15:pool[i]=(t,read(1),read(2))
         else:raise AssertionError(t)
         i+=1
+    pool_end=pos
     def resolve(i):
         v=pool[i]
         if v[0]==1:return v[1]
@@ -59,39 +60,93 @@ def inspect(data):
     refs={resolve(i):i for i,v in enumerate(pool) if v and v[0]==10}
     read(2);read(2);read(2)
     for _ in range(read(2)):read(2)
+    spans={}
+    code_offsets={}
     def member():
+        start=pos
         access=read(2);name=resolve(read(2));desc=resolve(read(2))
         attrs={}
         for _ in range(read(2)):
-            n=resolve(read(2));attrs[n]=take(read(4))
+            n=resolve(read(2));length=read(4)
+            assert n not in attrs
+            if n=="Code":code_offsets[name,desc]=pos
+            attrs[n]=take(length)
+        spans[name,desc]=(start,pos)
         return (name,desc),(access,attrs)
     for _ in range(read(2)):member()
+    spans.clear();code_offsets.clear()
+    method_count_offset=pos
     methods=dict(member() for _ in range(read(2)))
-    return refs,methods
+    layout=(pool_end,method_count_offset,pos,spans,code_offsets)
+    return refs,methods,layout
 
 with zipfile.ZipFile(native) as old:
     original=old.read(clazz)
-transformed=(classes/clazz).read_bytes()
+asm_candidate=(classes/clazz).read_bytes()
 assert sha(original)=="16645d1add47e8f3b470b7b3a24a9aac5d0dd2fa20ea55623b275130e3aad88b"
-o_refs,o_methods=inspect(original);n_refs,n_methods=inspect(transformed)
+o_refs,o_methods,ol=inspect(original);a_refs,a_methods,al=inspect(asm_candidate)
 bridge=("pnxStage622GuardNative",D)
-assert set(n_methods)==set(o_methods)|{bridge}
+assert set(a_methods)==set(o_methods)|{bridge}
 c=("compact",CD)
 assert c in o_methods and ("parseGroup",D) in o_methods
-for method in o_methods:
-    if method!=c:assert o_methods[method][0]==n_methods[method][0] and o_methods[method][1]["Code"]==n_methods[method][1]["Code"],method
+assert o_methods["parseGroup",D][0]==10
+
+# ASM 9 re-emits the visited compact method and may alter Code metadata
+# representation. Do not waive the original raw equality gate. Use ASM only
+# as independently validated donor of appended constant pool and new bridge.
+# Start with the pinned exact native class and graft a same-width call operand.
+op,om,oe,os,oc=ol
+ap,am,ae,asp,ac=al
+assert original[:8]==asm_candidate[:8] and ap>=op
+assert original[10:op]==asm_candidate[10:op],"ASM changed old constant pool bytes"
+assert all(a_refs.get(key)==index for key,index in o_refs.items()),"old method reference changed"
+assert asm_candidate[op:ap] and int.from_bytes(asm_candidate[8:10],"big")>int.from_bytes(original[8:10],"big")
 o_call=b"\xb8"+o_refs[(C,("parseGroup",D))].to_bytes(2,"big")
-n_call=b"\xb8"+n_refs[(H,("parseGroup",D))].to_bytes(2,"big")
-old_code=o_methods[c][1]["Code"];new_code=n_methods[c][1]["Code"]
+n_call=b"\xb8"+a_refs[(H,("parseGroup",D))].to_bytes(2,"big")
+assert o_call!=n_call
 def instructions(code):
     n=int.from_bytes(code[4:8],"big")
     return code[:8],code[8:8+n],code[8+n:]
+a,body,z=instructions(o_methods[c][1]["Code"])
+assert body.count(o_call)==1,"old native call not uniquely located"
+assert n_call not in body
+offset=oc[c]+8+body.index(o_call)
+assert os[c][0]<=offset and offset+3<=os[c][1] and original[offset:offset+3]==o_call
+# Validate donor bridge including zero exception table / nested attributes.
+bridge_call=b"\xb8"+a_refs[(C,("parseGroup",D))].to_bytes(2,"big")
+access,attrs=a_methods[bridge]
+prefix,bridge_body,tail=instructions(attrs["Code"])
+assert access==8 and prefix==b"\x00\x01\x00\x01\x00\x00\x00\x05" and bridge_body==b"\x2a"+bridge_call+b"\xb0" and tail==b"\x00"*4,"native donor bridge not exact"
+bridge_start,bridge_end=asp[bridge]
+donor_bridge=asm_candidate[bridge_start:bridge_end]
+count=int.from_bytes(original[om:om+2],"big")
+# Neither the donor compact nor any donor original method bytes are reused.
+original_methods=original[om+2:offset]+n_call+original[offset+3:oe]
+transformed=(original[:8]+asm_candidate[8:ap]+original[op:om]+
+             (count+1).to_bytes(2,"big")+original_methods+donor_bridge+original[oe:])
+(classes/clazz).write_bytes(transformed)
+n_refs,n_methods,nl=inspect(transformed)
+np,nm,ne,ns,nc=nl
+assert set(n_methods)==set(o_methods)|{bridge}
+assert transformed[10:10+op-10]==original[10:op]
+assert original[op:om]==transformed[np:nm]
+assert original[oe:]==transformed[ne:]
+for method in o_methods:
+    old_start,old_end=os[method];new_start,new_end=ns[method]
+    old_bytes=original[old_start:old_end];new_bytes=transformed[new_start:new_end]
+    if method!=c:
+        assert old_bytes==new_bytes,method
+    else:
+        at=offset-old_start
+        assert old_bytes[:at]+n_call+old_bytes[at+3:]==new_bytes,"compact raw method diff beyond exact call"
+old_code=o_methods[c][1]["Code"];new_code=n_methods[c][1]["Code"]
 a,body,z=instructions(old_code);na,nb,nz=instructions(new_code)
 assert a==na and z==nz and body.count(o_call)==1 and body.replace(o_call,n_call)==nb,"compact code diff beyond exact call"
 bridge_call=b"\xb8"+n_refs[(C,("parseGroup",D))].to_bytes(2,"big")
 access,attrs=n_methods[bridge]
-prefix,body,_=instructions(attrs["Code"])
-assert access==8 and prefix==b"\x00\x01\x00\x01\x00\x00\x00\x05" and body==b"\x2a"+bridge_call+b"\xb0","native bridge not exact"
+prefix,body,tail=instructions(attrs["Code"])
+assert access==8 and prefix==b"\x00\x01\x00\x01\x00\x00\x00\x05" and body==b"\x2a"+bridge_call+b"\xb0" and tail==b"\x00"*4,"native bridge not exact"
+print("P121_GUARD_CHAIN_EXACT_GRAFT donor="+sha(asm_candidate)+" final="+sha(transformed)+" old_class_bytes_preserved=true")
 print("P121_GUARD_CHAIN_BYTECODE_EQUIVALENCE untouched_method_code=true compact_single_call=true bridge_exact=true")
 
 cp=f"{classes}:{native}:{adapter}:{core}"

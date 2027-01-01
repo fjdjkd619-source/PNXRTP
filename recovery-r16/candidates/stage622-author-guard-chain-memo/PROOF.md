@@ -34,10 +34,22 @@ ASM pins both entire native addon and actual class SHA. Only the single
 actual compact → parseGroup INVOKESTATIC call is retargeted to a new helper;
 the original private parseGroup bytecode/access remains intact. A new
 package-private straight-line bridge forwards to that original method.
-Independent classfile parser verifies all unchanged method Code attributes,
+Independent classfile parser verifies all unchanged raw method bytes,
 compact instructions differ exactly at that single INVOKESTATIC target,
 same stack/locals/metadata, and the bridge exactly loads String, invokes
-original parseGroup, and returns it. The entire addon archive comparison
+original parseGroup, and returns it. The original Stage622 builds (jobs
+164433050314 and 164433050558) failed closed at the raw compact-Code equality
+assertion; the ASM donor was not deployed or executed (both donor SHA-256
+ a056c9899b693d972036efe90ddfa32d9284f1d3462023890a9f3436027a9a25).
+It is not known which part of the composite assertion failed. This correction
+retains that exact raw-Code assertion and additionally proves entire original
+method raw bytes unchanged except the unique same-width invokestatic operand.
+ASM supplies only appended constant-pool bytes (original pool independently
+byte-identical) and the validated new bridge. The final compact and every
+other original method are copied from the exact frozen original class;
+class header, fields, interfaces and trailing class attributes are copied and
+independently compared. The original ASM donor compact body is never used.
+The correction remains untested until its new CI run; no speed claim. The entire addon archive comparison
 requires every other original entry byte-for-byte unchanged and only the
 two helper classes added.
 
