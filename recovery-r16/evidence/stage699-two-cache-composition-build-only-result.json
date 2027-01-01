@@ -1,0 +1,44 @@
+{
+  "run": 53196059713,
+  "job": 164732199676,
+  "artifact": 18424182916,
+  "conclusion": "success",
+  "composition": {
+    "added": {
+      "org/powernukkitx/terra/OriginalColumnMemo$Counts.class": "f7a783adb088dea87604659f85e0bea51aa0985b5c532cf8ce9405fe7e86abae",
+      "org/powernukkitx/terra/OriginalColumnMemo$Group.class": "c4fa9a8f0fb460cdda2bec4e46ccf8afa3d157e17e4f3a3f8d1ff20872f1476d",
+      "org/powernukkitx/terra/OriginalColumnMemo$Key.class": "92f3af4f167ad784e63cdca31c5deb6d4423c3a2a8fe2aca3df8e69d0ca33d0a",
+      "org/powernukkitx/terra/OriginalColumnMemo$MemoColumn.class": "5f325b536616118fa7206e08cf47eebfe3648200397053d82418557947683cbd",
+      "org/powernukkitx/terra/OriginalColumnMemo$Store.class": "79771f0ee1498b56bc902e123d466e96e3d7f66e32539ca17ce6973ccd77dd6f",
+      "org/powernukkitx/terra/OriginalColumnMemo.class": "c3a6bce7832c012a660b2e20f4ea53ac75e0e6c1eb8791b125d5b7610ea5b6d1",
+      "org/powernukkitx/terra/RleDetachedCache$Reader.class": "8ef1c5245ca17a6fd5496d7be9a31b273e307926905498a304c358ff11d9b421",
+      "org/powernukkitx/terra/RleDetachedCache$Snapshot.class": "35824b697fbf806318b115a503071a55642427a2f0996dac80f7aaa0f5896a40",
+      "org/powernukkitx/terra/RleDetachedCache$Store.class": "f0d4d540ebb285b6cb440ab5e92c7ff01e03bbacdaadd644f7a387d6fe5555d0",
+      "org/powernukkitx/terra/RleDetachedCache.class": "5181dd5c78646a5e93010b8d7139bfaab7ef40830ccf0ce7e20d09c8359c6f2f"
+    },
+    "candidateAdapter": "1d1fd65d75c6ea757b0713a24ecd67c6227d8ed1a36c4f36d7486496a57900e6",
+    "changed": {
+      "org/powernukkitx/terra/TerraGenerator$TerrainStage.class": {
+        "after": "3647ca2188922f022152971242647508a14f5c8d1c41ba6d1d84a6a75c63ca59",
+        "before": "2b656b052e295231740d9de7ea782bbc2cc8f0336d01c943292dcc97e1165858"
+      },
+      "org/powernukkitx/terra/TerraGenerator.class": {
+        "after": "19f1e6b80a55765fd4331318d8d16be84ba64669410c400bed0e6a77df30b989",
+        "before": "30ec5a24698b905798b2bc3c1b2ebd22e05f117397fd09da092c65529c8283cb"
+      }
+    },
+    "columnActualDonor": "4a8deba92093abfe995026ad77cb0d777e28d70aa81c6d2430b6fc19f14b01f8",
+    "columnFullEntryDigest": "3be4f52905283eeaeb5f8122ea2ad691c568421f27fd86a7a75c9b55d4ddc7b7",
+    "combinedEntryDigest": "2a0e4b40850ec2106019cefd9d329bdffee9b38e6e0e0c08222b53cc68e095f5",
+    "defaultOn": false,
+    "exactDonorHelpersAndTerrainBytes": true,
+    "originalUntouchedEntryBytesRetained": true,
+    "productionAcceptance": false,
+    "rleActualDonor": "d6509f7df9f9259403c4b41d85e9a4de34837ec12b3f3fa70b0458049009471f",
+    "rleFullEntryDigest": "999908612963a23f2e2e7c6dcb159d53034f7631db47f57948a24d9695829309",
+    "runtimeAcceptance": false,
+    "sourceAdapter": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74"
+  },
+  "scope": "canonical source overlap and exact class entries plus helper-only tests, no runtime or motion, no deploy",
+  "productionAcceptance": false
+}
