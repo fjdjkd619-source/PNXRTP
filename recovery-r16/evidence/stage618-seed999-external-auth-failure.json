@@ -1,0 +1,1253 @@
+{
+  "artifact": 18384362204,
+  "archiveSHA256": "0171784c0757aa2369d9eb912545d19bb7132c662771af20711a8d5245280621",
+  "run": 53094992224,
+  "job": 164414847498,
+  "seed": 999,
+  "scope": "Stage618 seed999 external auth-failed pair; direct boot telemetry partial both arms, only control stationary/rejoin verified; no pass of failed pair, no promotion, no auth bypass or threshold change.",
+  "boots": {
+    "off": {
+      "Fresh": {
+        "logSHA256": "5596b5375f2d7355f76231ef423de1fead2d446ce75f48355dc9c6703332f4a3",
+        "serverDoneSeconds": 22.97,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 10815410,
+              "cpuNs": 10786150
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 15359552,
+              "cpuNs": 15391127
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 124653164,
+              "cpuNs": 123404459
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 35537,
+              "cpuNs": 32531
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 14209044,
+              "cpuNs": 14220244
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 39339626,
+              "cpuNs": 9734450
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 394328634,
+              "cpuNs": 368353950
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 236512195,
+              "cpuNs": 234732368
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 101023333,
+              "cpuNs": 100893917
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1443694287,
+              "cpuNs": 1443271285
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 13352997610,
+              "cpuNs": 8393515667
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 27822,
+              "cpuNs": 24877
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1466429207,
+              "cpuNs": 1466406400
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 17052,
+              "cpuNs": 12644
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 20067,
+              "cpuNs": 19346
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 1990900788,
+              "cpuNs": 1733962471
+            }
+          ]
+        },
+        "stackObservations": 0,
+        "categoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "eventStackObservations": 0,
+        "eventCategoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEventStacks": [],
+        "sampler": {
+          "scope": "platform",
+          "enabled": false,
+          "captured": 0,
+          "discarded": 0
+        }
+      },
+      "Frontier": {
+        "logSHA256": "90edbf273b340a6aa27592b4fbd053ef7c9ae41790db08d7b413f09f5f1c395d",
+        "serverDoneSeconds": 22.901,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 10606008,
+              "cpuNs": 10627976
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 16667214,
+              "cpuNs": 16646137
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 130070219,
+              "cpuNs": 128601387
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 19547,
+              "cpuNs": 15539
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 14570089,
+              "cpuNs": 14603277
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 9430254,
+              "cpuNs": 8297451
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 147698333,
+              "cpuNs": 140182087
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 253771525,
+              "cpuNs": 251790602
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 100094970,
+              "cpuNs": 100006340
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1427873311,
+              "cpuNs": 1427574900
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 13214694015,
+              "cpuNs": 7996645335
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 26129,
+              "cpuNs": 23855
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1395629641,
+              "cpuNs": 1395627932
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 16962,
+              "cpuNs": 48641
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 14457,
+              "cpuNs": 11131
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 2134833596,
+              "cpuNs": 1689158694
+            }
+          ]
+        },
+        "stackObservations": 0,
+        "categoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "eventStackObservations": 0,
+        "eventCategoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEventStacks": [],
+        "sampler": {
+          "scope": "platform",
+          "enabled": false,
+          "captured": 0,
+          "discarded": 0
+        }
+      },
+      "Stationary": {
+        "logSHA256": "92ad3dfce8910cf283d5ef8b1dc863ef94c29f23b5d7330b354aa23d56b00d5f",
+        "serverDoneSeconds": 22.948,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 9833889,
+              "cpuNs": 9854354
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 15099060,
+              "cpuNs": 15077091
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 138673586,
+              "cpuNs": 133303584
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 22091,
+              "cpuNs": 18124
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 14206122,
+              "cpuNs": 14215056
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 10948360,
+              "cpuNs": 8648019
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 189975937,
+              "cpuNs": 163804629
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 264929769,
+              "cpuNs": 251136826
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 104857634,
+              "cpuNs": 102499731
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1446138080,
+              "cpuNs": 1445798494
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 13477493167,
+              "cpuNs": 8895481044
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 18555,
+              "cpuNs": 15169
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1403645863,
+              "cpuNs": 1403611501
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 16471,
+              "cpuNs": 24917
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 20598,
+              "cpuNs": 13154
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 1946066166,
+              "cpuNs": 1674629721
+            }
+          ]
+        },
+        "stackObservations": 0,
+        "categoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "eventStackObservations": 0,
+        "eventCategoriesOverlap": {
+          "yaml": 0,
+          "config-type-loading": 0,
+          "script-parsing": 0,
+          "expression-parsing": 0,
+          "native-terra": 0,
+          "identity-and-disk": 0,
+          "jar-and-class-loading": 0
+        },
+        "topEventStacks": [],
+        "sampler": {
+          "scope": "platform",
+          "enabled": false,
+          "captured": 0,
+          "discarded": 0
+        }
+      }
+    },
+    "on": {
+      "Fresh": {
+        "logSHA256": "35251ce981f4471d4b9aeea07d347f3c573c1ece772d61c5fa59627575ab444e",
+        "serverDoneSeconds": 23.183,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 12552189,
+              "cpuNs": 11100706
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 14901865,
+              "cpuNs": 14882598
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 144798403,
+              "cpuNs": 136368243
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 35386,
+              "cpuNs": 28343
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 13625292,
+              "cpuNs": 13657134
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 8282048,
+              "cpuNs": 8295336
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 223376228,
+              "cpuNs": 223389707
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 294390261,
+              "cpuNs": 253758450
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 134709487,
+              "cpuNs": 117310772
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1420895325,
+              "cpuNs": 1420522631
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 13054602362,
+              "cpuNs": 8149099740
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 43121,
+              "cpuNs": 48330
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1436121203,
+              "cpuNs": 1435912467
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 14427,
+              "cpuNs": 10720
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 28904,
+              "cpuNs": 38612
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 2106883439,
+              "cpuNs": 1713230136
+            }
+          ]
+        },
+        "stackObservations": 604,
+        "categoriesOverlap": {
+          "yaml": 17,
+          "config-type-loading": 178,
+          "script-parsing": 254,
+          "expression-parsing": 65,
+          "native-terra": 449,
+          "identity-and-disk": 133,
+          "jar-and-class-loading": 17
+        },
+        "eventStackObservations": 466,
+        "eventCategoriesOverlap": {
+          "yaml": 14,
+          "config-type-loading": 173,
+          "script-parsing": 254,
+          "expression-parsing": 65,
+          "native-terra": 439,
+          "identity-and-disk": 3,
+          "jar-and-class-loading": 13
+        },
+        "topEventStacks": [
+          {
+            "phase": "native-initialization-event",
+            "count": 26,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 16,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 8,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinPool$WorkQueue#helpComplete>java.util.concurrent.ForkJoinPool#helpComplete>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0"
+          }
+        ],
+        "sampler": {
+          "scope": "platform",
+          "enabled": true,
+          "captured": 604,
+          "discarded": 0
+        }
+      },
+      "Frontier": {
+        "logSHA256": "47f1b0a38c5f6dcd7c4c103ce948997bae65e3b9318bd0ab03746202d6ee23b3",
+        "serverDoneSeconds": 23.191,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 8438341,
+              "cpuNs": 8456788
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 11731458,
+              "cpuNs": 11641345
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 102796480,
+              "cpuNs": 100382144
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 20188,
+              "cpuNs": 16521
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 9926208,
+              "cpuNs": 9963878
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 12096669,
+              "cpuNs": 9747657
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 188615017,
+              "cpuNs": 159699547
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 226695171,
+              "cpuNs": 202784802
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 74063358,
+              "cpuNs": 73969275
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1434504524,
+              "cpuNs": 1434170249
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 13572616099,
+              "cpuNs": 7683031804
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 18014,
+              "cpuNs": 15038
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1416285915,
+              "cpuNs": 1416114509
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 17352,
+              "cpuNs": 11781
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 19997,
+              "cpuNs": 15088
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 2104594389,
+              "cpuNs": 1768801688
+            }
+          ]
+        },
+        "stackObservations": 618,
+        "categoriesOverlap": {
+          "yaml": 17,
+          "config-type-loading": 174,
+          "script-parsing": 265,
+          "expression-parsing": 57,
+          "native-terra": 462,
+          "identity-and-disk": 126,
+          "jar-and-class-loading": 13
+        },
+        "eventStackObservations": 486,
+        "eventCategoriesOverlap": {
+          "yaml": 14,
+          "config-type-loading": 170,
+          "script-parsing": 265,
+          "expression-parsing": 57,
+          "native-terra": 453,
+          "identity-and-disk": 2,
+          "jar-and-class-loading": 8
+        },
+        "topEventStacks": [
+          {
+            "phase": "native-initialization-event",
+            "count": 31,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 30,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 9,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinPool$WorkQueue#helpComplete>java.util.concurrent.ForkJoinPool#helpComplete>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0"
+          }
+        ],
+        "sampler": {
+          "scope": "platform",
+          "enabled": true,
+          "captured": 618,
+          "discarded": 0
+        }
+      },
+      "Stationary": {
+        "logSHA256": "7044a400817e246c026768db3725f0f86c5837e857fa8c060ed4bc2348bb207c",
+        "serverDoneSeconds": 22.783,
+        "phases": {
+          "addons": [
+            {
+              "phase": "reach-before",
+              "wallNs": 10599727,
+              "cpuNs": 10624710
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 15046388,
+              "cpuNs": 15077111
+            },
+            {
+              "phase": "native-load-addons",
+              "wallNs": 124732324,
+              "cpuNs": 122780563
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 22973,
+              "cpuNs": 16040
+            },
+            {
+              "phase": "identity-verify",
+              "wallNs": 14175061,
+              "cpuNs": 14140665
+            }
+          ],
+          "platform": [
+            {
+              "phase": "construct",
+              "wallNs": 10219337,
+              "cpuNs": 10052297
+            },
+            {
+              "phase": "identity-before",
+              "wallNs": 283254864,
+              "cpuNs": 275425740
+            },
+            {
+              "phase": "platform-load",
+              "wallNs": 243230188,
+              "cpuNs": 234663999
+            },
+            {
+              "phase": "reach-before",
+              "wallNs": 99461409,
+              "cpuNs": 98862560
+            },
+            {
+              "phase": "pack-identity-before",
+              "wallNs": 1398672486,
+              "cpuNs": 1398219451
+            },
+            {
+              "phase": "native-initialization-event",
+              "wallNs": 12942737820,
+              "cpuNs": 8137611265
+            },
+            {
+              "phase": "reach-verify",
+              "wallNs": 18444,
+              "cpuNs": 14898
+            },
+            {
+              "phase": "identity-finish",
+              "wallNs": 1391573316,
+              "cpuNs": 1390582095
+            },
+            {
+              "phase": "publish-instance",
+              "wallNs": 16140,
+              "cpuNs": 27511
+            }
+          ],
+          "revalidate": [
+            {
+              "phase": "loaded-object-check",
+              "wallNs": 17473,
+              "cpuNs": 15850
+            },
+            {
+              "phase": "identity-revalidate",
+              "wallNs": 2086642683,
+              "cpuNs": 1815494982
+            }
+          ]
+        },
+        "stackObservations": 601,
+        "categoriesOverlap": {
+          "yaml": 16,
+          "config-type-loading": 168,
+          "script-parsing": 259,
+          "expression-parsing": 56,
+          "native-terra": 448,
+          "identity-and-disk": 131,
+          "jar-and-class-loading": 14
+        },
+        "eventStackObservations": 465,
+        "eventCategoriesOverlap": {
+          "yaml": 13,
+          "config-type-loading": 164,
+          "script-parsing": 259,
+          "expression-parsing": 56,
+          "native-terra": 439,
+          "identity-and-disk": 2,
+          "jar-and-class-loading": 11
+        },
+        "topEventStacks": [
+          {
+            "phase": "native-initialization-event",
+            "count": 37,
+            "stack": "jdk.internal.misc.Unsafe#park>java.util.concurrent.locks.LockSupport#park>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.config.pack.ConfigPackImpl#<init>>com.dfsek.terra.registry.master.ConfigRegistry#load>com.dfsek.terra.registry.master.ConfigRegistry#loadAll>com.dfsek.terra.AbstractPlatform#lambda$load$0>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach>com.dfsek.terra.event.EventManagerImpl#callEvent>org.powernukkitx.terra.PNXPlatform#getInstance"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 20,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.FunctionalEventHandlerImpl#handle>com.dfsek.terra.event.EventManagerImpl#lambda$callEvent$0>java.util.HashMap$Values#forEach"
+          },
+          {
+            "phase": "native-initialization-event",
+            "count": 7,
+            "stack": "java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern#lambda$union$0>java.util.regex.Pattern$BmpCharPropertyGreedy#match>java.util.regex.Pattern$Slice#match>java.util.regex.Pattern$GroupHead#match>java.util.regex.Pattern$Slice#match>java.util.regex.Matcher#match>java.util.regex.Matcher#lookingAt>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#parseGroup>com.dfsek.terra.addons.terrascript.script.AuthorGuardCompactor#compact>com.dfsek.terra.addons.terrascript.script.StructureScript#<init>>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$0>java.util.stream.ReferencePipeline$3$1#accept>java.util.HashMap$EntrySpliterator#forEachRemaining>java.util.stream.AbstractPipeline#copyInto>java.util.stream.AbstractPipeline#wrapAndCopyInto>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.Nodes$CollectorTask#doLeaf>java.util.stream.AbstractTask#compute>java.util.concurrent.CountedCompleter#exec>java.util.concurrent.ForkJoinTask#doExec>java.util.concurrent.ForkJoinPool$WorkQueue#helpComplete>java.util.concurrent.ForkJoinPool#helpComplete>java.util.concurrent.ForkJoinTask#awaitDone>java.util.concurrent.ForkJoinTask#join>java.util.concurrent.ForkJoinTask#invoke>java.util.stream.Nodes#collect>java.util.stream.ReferencePipeline#evaluateToNode>java.util.stream.AbstractPipeline#evaluate>java.util.stream.AbstractPipeline#evaluateToArrayNode>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toArray>java.util.stream.ReferencePipeline#toList>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$1>com.dfsek.terra.config.fileloaders.LoaderImpl#thenEntries>com.dfsek.terra.addons.terrascript.TerraScriptAddon#lambda$initialize$2>com.dfsek.terra.event.EventContextImpl#lambda$handle$0>java.util.ArrayList#forEach>com.dfsek.terra.event.EventContextImpl#handle>com.dfsek.terra.event.FunctionalEventHandlerImpl#lambda$handle$0"
+          }
+        ],
+        "sampler": {
+          "scope": "platform",
+          "enabled": true,
+          "captured": 601,
+          "discarded": 0
+        }
+      }
+    }
+  },
+  "control": {
+    "functionalPass": true,
+    "offlineIdentityAcceptance": true,
+    "inventoryAcceptance": true,
+    "combinedRecoveryAcceptance": true,
+    "strictMotionGate": false,
+    "nativeBoot": {
+      "nativeBootFresh": {
+        "packLoadMs": 13204.857723,
+        "serverDoneSeconds": 22.97
+      },
+      "nativeBootFrontier": {
+        "packLoadMs": 13102.702208,
+        "serverDoneSeconds": 22.901
+      },
+      "nativeBootStationary": {
+        "packLoadMs": 13375.435518,
+        "serverDoneSeconds": 22.948
+      }
+    },
+    "stationary": {
+      "launchToSpawnSeconds": {
+        "R16FixtureA": 9.52,
+        "R16FixtureB": 9.52
+      },
+      "actualNewPersistedTargets": [],
+      "priorAckReadiness": [
+        "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=false visiblePrior=114 ready=26 light=26 sent=26 states={CFRD=4, COMPLETE=26, GENERATING=3, LIGHTING=2, NEEDS_GENERATION=39, NEEDS_LIGHTING=40}",
+        "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=114 ready=57 light=57 sent=56 states={CFRD=1, COMPLETE=57, NEEDS_GENERATION=12, NEEDS_LIGHTING=44}",
+        "P121_PRIOR_ACK_READINESS name=R16FixtureA spawned=true visiblePrior=114 ready=58 light=58 sent=58 states={COMPLETE=58, NEEDS_CFRD=1, NEEDS_GENERATION=11, NEEDS_LIGHTING=44}"
+      ],
+      "players": {
+        "R16FixtureA": {
+          "position": [
+            272.24768,
+            131.62009,
+            0
+          ],
+          "spawnPacketCount": 53,
+          "preMarkerPackets": 56,
+          "oldAckPackets": 56,
+          "newAckPackets": 0,
+          "unknownPackets": 0,
+          "repeatAckCoords": [],
+          "allOld": true,
+          "packetCoords": [
+            "13,2",
+            "14,-1",
+            "14,-2",
+            "14,0",
+            "14,1",
+            "14,2",
+            "14,3",
+            "15,-1",
+            "15,-2",
+            "15,-3",
+            "15,0",
+            "15,1",
+            "15,2",
+            "15,3",
+            "16,-1",
+            "16,-2",
+            "16,-3",
+            "16,-4",
+            "16,0",
+            "16,1",
+            "16,2",
+            "16,3",
+            "17,-1",
+            "17,-2",
+            "17,-3",
+            "17,-4",
+            "17,0",
+            "17,1",
+            "17,2",
+            "17,3",
+            "17,4",
+            "18,-1",
+            "18,-2",
+            "18,-3",
+            "18,0",
+            "18,1",
+            "18,2",
+            "18,3",
+            "18,4",
+            "19,-1",
+            "19,-2",
+            "19,-3",
+            "19,0",
+            "19,1",
+            "19,2",
+            "19,3",
+            "20,-1",
+            "20,-2",
+            "20,-3",
+            "20,0",
+            "20,1",
+            "20,2",
+            "20,3",
+            "21,-1",
+            "21,-2",
+            "21,0"
+          ],
+          "startGameToSpawnPacketMs": 4590.312,
+          "firstPacketToSpawnPacketMs": 2451.402,
+          "firstToLastPreMarkerMs": 2449.45,
+          "packetAfterMarkerTimestamp": 2,
+          "serverLoginToJoinSecondsCoarse": 5,
+          "loginLog": "05:44:06 [main] [INFO] R16FixtureA[/127.0.0.1:47313] logged in with entity uniqueId -9223372036854775807 at (world, 272.2477, 130.0001, 0.0)",
+          "joinLog": "05:44:11 [main] [INFO] R16FixtureA joined the game"
+        },
+        "R16FixtureB": {
+          "position": [
+            272.24768,
+            131.62009,
+            3
+          ],
+          "spawnPacketCount": 53,
+          "preMarkerPackets": 54,
+          "oldAckPackets": 54,
+          "newAckPackets": 0,
+          "unknownPackets": 0,
+          "repeatAckCoords": [],
+          "allOld": true,
+          "packetCoords": [
+            "14,-1",
+            "14,-2",
+            "14,0",
+            "14,1",
+            "14,2",
+            "14,3",
+            "15,-1",
+            "15,-2",
+            "15,-3",
+            "15,0",
+            "15,1",
+            "15,2",
+            "15,3",
+            "16,-1",
+            "16,-2",
+            "16,-3",
+            "16,0",
+            "16,1",
+            "16,2",
+            "16,3",
+            "17,-1",
+            "17,-2",
+            "17,-3",
+            "17,-4",
+            "17,0",
+            "17,1",
+            "17,2",
+            "17,3",
+            "17,4",
+            "18,-1",
+            "18,-2",
+            "18,-3",
+            "18,0",
+            "18,1",
+            "18,2",
+            "18,3",
+            "18,4",
+            "19,-1",
+            "19,-2",
+            "19,-3",
+            "19,0",
+            "19,1",
+            "19,2",
+            "19,3",
+            "20,-1",
+            "20,-2",
+            "20,-3",
+            "20,0",
+            "20,1",
+            "20,2",
+            "20,3",
+            "21,-1",
+            "21,-2",
+            "21,0"
+          ],
+          "startGameToSpawnPacketMs": 4355.126,
+          "firstPacketToSpawnPacketMs": 2427.511,
+          "firstToLastPreMarkerMs": 2427.323,
+          "packetAfterMarkerTimestamp": 4,
+          "serverLoginToJoinSecondsCoarse": 5,
+          "loginLog": "05:44:06 [main] [INFO] R16FixtureB[/127.0.0.1:54616] logged in with entity uniqueId -9223372036854775806 at (world, 272.2477, 130.0001, 3.0)",
+          "joinLog": "05:44:11 [main] [INFO] R16FixtureB joined the game"
+        }
+      },
+      "allPriorDurable": true,
+      "classification": "saved-region"
+    },
+    "warm": {
+      "launchToSpawnSeconds": {
+        "R16FixtureB": 6.023,
+        "R16FixtureA": 6.523
+      },
+      "actualNewPersistedTargets": [],
+      "priorAckReadiness": [
+        "P121_PRIOR_ACK_READINESS name=R16FixtureB spawned=true visiblePrior=114 ready=79 light=79 sent=79 states={COMPLETE=79, NEEDS_CFRD=1, NEEDS_GENERATION=4, NEEDS_LIGHTING=30}"
+      ],
+      "players": {
+        "R16FixtureA": {
+          "position": [
+            272.24768,
+            131.62009,
+            0
+          ],
+          "spawnPacketCount": 1,
+          "preMarkerPackets": 2,
+          "oldAckPackets": 2,
+          "newAckPackets": 0,
+          "unknownPackets": 0,
+          "repeatAckCoords": [],
+          "allOld": true,
+          "packetCoords": [
+            "16,0",
+            "17,0"
+          ],
+          "startGameToSpawnPacketMs": 591.026,
+          "firstPacketToSpawnPacketMs": 1.063,
+          "firstToLastPreMarkerMs": 1.031,
+          "packetAfterMarkerTimestamp": 82,
+          "serverLoginToJoinSecondsCoarse": 1,
+          "loginLog": "05:44:21 [main] [INFO] R16FixtureA[/127.0.0.1:50597] logged in with entity uniqueId -9223372036854775807 at (world, 272.2477, 130.0001, 0.0)",
+          "joinLog": "05:44:22 [main] [INFO] R16FixtureA joined the game"
+        },
+        "R16FixtureB": {
+          "position": [
+            272.24768,
+            131.62009,
+            3
+          ],
+          "spawnPacketCount": 66,
+          "preMarkerPackets": 66,
+          "oldAckPackets": 66,
+          "newAckPackets": 0,
+          "unknownPackets": 0,
+          "repeatAckCoords": [],
+          "allOld": true,
+          "packetCoords": [
+            "13,-1",
+            "13,-2",
+            "13,-3",
+            "13,0",
+            "13,1",
+            "13,2",
+            "14,-1",
+            "14,-2",
+            "14,-3",
+            "14,0",
+            "14,1",
+            "14,2",
+            "14,3",
+            "15,-1",
+            "15,-2",
+            "15,-3",
+            "15,-4",
+            "15,0",
+            "15,1",
+            "15,2",
+            "15,3",
+            "16,-1",
+            "16,-2",
+            "16,-3",
+            "16,-4",
+            "16,0",
+            "16,1",
+            "16,2",
+            "16,3",
+            "17,-1",
+            "17,-2",
+            "17,-3",
+            "17,-4",
+            "17,0",
+            "17,1",
+            "17,2",
+            "17,3",
+            "17,4",
+            "18,-1",
+            "18,-2",
+            "18,-3",
+            "18,-4",
+            "18,0",
+            "18,1",
+            "18,2",
+            "18,3",
+            "18,4",
+            "19,-1",
+            "19,-2",
+            "19,-3",
+            "19,-4",
+            "19,0",
+            "19,1",
+            "19,2",
+            "19,3",
+            "20,-1",
+            "20,-2",
+            "20,-3",
+            "20,-4",
+            "20,0",
+            "20,1",
+            "20,2",
+            "20,3",
+            "21,-1",
+            "21,-2",
+            "21,0"
+          ],
+          "startGameToSpawnPacketMs": 543.947,
+          "firstPacketToSpawnPacketMs": 74.112,
+          "firstToLastPreMarkerMs": 31.965,
+          "packetAfterMarkerTimestamp": 18,
+          "serverLoginToJoinSecondsCoarse": 1,
+          "loginLog": "05:44:20 [main] [INFO] R16FixtureB[/127.0.0.1:34334] logged in with entity uniqueId -9223372036854775806 at (world, 272.2477, 130.0001, 3.0)",
+          "joinLog": "05:44:21 [main] [INFO] R16FixtureB joined the game"
+        }
+      },
+      "allPriorDurable": true,
+      "classification": "saved-region"
+    },
+    "finalAckPrefixUnchanged": true
+  },
+  "candidateRawLogs": {
+    "pair-evidence/on/R16FixtureA.log": {
+      "sha256": "3bd5e0e83344aaafda2433d5b318d6867a2b372f42989e0f8b9adeed5522b08a",
+      "lines": [
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "LOCAL_START_GAME pos=(3.5859978, 32769.62, 2.0664406) atNanos=640595729875",
+        "LOCAL_TERRA_SPAWN_PACKET_PASS distinctChunks=55 atNanos=697037193782",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 164"
+      ],
+      "receivedCoordCount": 164
+    },
+    "pair-evidence/on/R16FixtureB.log": {
+      "sha256": "ab3de7e7a3f365e4e0af48bdf2da9f021630a736495def88404d3538942b3e01",
+      "lines": [
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "LOCAL_START_GAME pos=(4.347777, 32769.62, 2.6500852) atNanos=640340786593",
+        "LOCAL_TERRA_SPAWN_PACKET_PASS distinctChunks=56 atNanos=697029917361",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 164"
+      ],
+      "receivedCoordCount": 164
+    },
+    "pair-evidence/on/cold-R16FixtureA.log": {
+      "sha256": "7461d1f5fe3087605b630c4f22c871a8e0a06c77fa20dea6703cf3634f2eb4c2",
+      "lines": [
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_START_GAME pos=(240.25, 131.62006, 0.0) atNanos=792888340075",
+        "LOCAL_TERRA_SPAWN_PACKET_PASS distinctChunks=55 atNanos=815380049957",
+        "LOCAL_RECONNECT_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 100"
+      ],
+      "receivedCoordCount": 100
+    },
+    "pair-evidence/on/cold-R16FixtureB.log": {
+      "sha256": "ac48420fa44762861272ab6e0530078590cbfa77687c0a8c264b0bf6a19b182b",
+      "lines": [
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "LOCAL_START_GAME pos=(240.25, 131.62006, 3.0) atNanos=793113996027",
+        "LOCAL_TERRA_SPAWN_PACKET_PASS distinctChunks=57 atNanos=815346051243",
+        "LOCAL_RECONNECT_PASS",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 100"
+      ],
+      "receivedCoordCount": 100
+    },
+    "pair-evidence/on/cold-server.log": {
+      "sha256": "47f1b0a38c5f6dcd7c4c103ce948997bae65e3b9318bd0ab03746202d6ee23b3",
+      "logins": [
+        "05:38:03 [main] [INFO] R16FixtureA[/127.0.0.1:33706] logged in with entity uniqueId -9223372036854775806 at (world, 240.25, 130.0001, 0.0)",
+        "05:38:03 [main] [INFO] R16FixtureB[/127.0.0.1:59129] logged in with entity uniqueId -9223372036854775807 at (world, 240.25, 130.0001, 3.0)"
+      ],
+      "joins": [
+        "05:38:25 [main] [INFO] R16FixtureB joined the game",
+        "05:38:25 [main] [INFO] R16FixtureA joined the game"
+      ]
+    },
+    "pair-evidence/on/server.log": {
+      "sha256": "35251ce981f4471d4b9aeea07d347f3c573c1ece772d61c5fa59627575ab444e",
+      "logins": [
+        "05:35:30 [main] [INFO] R16FixtureB[/127.0.0.1:60547] logged in with entity uniqueId -9223372036854775807 at (world, 4.3478, 68.0, 2.6501)",
+        "05:35:30 [main] [INFO] R16FixtureA[/127.0.0.1:53892] logged in with entity uniqueId -9223372036854775806 at (world, 3.586, 69.0, 2.0664)"
+      ],
+      "joins": [
+        "05:36:27 [main] [INFO] R16FixtureB joined the game",
+        "05:36:27 [main] [INFO] R16FixtureA joined the game"
+      ]
+    },
+    "pair-evidence/on/stationary-R16FixtureA.log": {
+      "sha256": "f6de8d5fa375db3413645bbe4c59c22b5a526529e04b5ce6893da58fce2d3038",
+      "lines": [
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 0",
+        "Exception in thread \"main\" java.util.concurrent.ExecutionException: java.lang.IllegalStateException: disconnect.closed",
+        "Caused by: java.lang.IllegalStateException: disconnect.closed"
+      ],
+      "receivedCoordCount": 0
+    },
+    "pair-evidence/on/stationary-R16FixtureB.log": {
+      "sha256": "8a3d25c067ddcc6dae1bedf7050efea969bbf3e37e00d4c1da169bbca2ac65a4",
+      "lines": [
+        "NETHERNET_NETWORK_SETTINGS_PASS algorithm=ZLIB threshold=1",
+        "LOCAL_OFFLINE_LOGIN_SENT",
+        "LOCAL_EXACT_NONEMPTY_CHUNK_COUNT 0",
+        "Exception in thread \"main\" java.util.concurrent.ExecutionException: java.lang.IllegalStateException: disconnect.closed",
+        "Caused by: java.lang.IllegalStateException: disconnect.closed"
+      ],
+      "receivedCoordCount": 0
+    },
+    "pair-evidence/on/stationary-server.log": {
+      "sha256": "7044a400817e246c026768db3725f0f86c5837e857fa8c060ed4bc2348bb207c",
+      "logins": [],
+      "joins": [],
+      "errorContext": [
+        "05:39:22 [Login Warmup] [WARN] Unable to initialise login authentication, logins will fail until the Minecraft auth service is reachable and the server is restarted",
+        "java.lang.AssertionError: Unable to fetch discovery data from https://client.discovery.minecraft-services.net/api/v1.0/discovery/MinecraftPE/builds/1.0.0.0",
+        "\tat org.cloudburstmc.protocol.bedrock.util.EncryptionUtils.getDiscoveryData(EncryptionUtils.java:114)",
+        "\tat org.cloudburstmc.protocol.bedrock.util.EncryptionUtils.<clinit>(EncryptionUtils.java:60)",
+        "\tat org.powernukkitx.network.process.LoginService.lambda$warmUp$0(LoginService.java:92)",
+        "\tat java.base/java.lang.Thread.run(Thread.java:1474)",
+        "Caused by: java.io.IOException: Failed to fetch discovery data: Bad Gateway",
+        "\tat org.cloudburstmc.protocol.bedrock.util.EncryptionUtils.getDiscoveryData(EncryptionUtils.java:106)",
+        "\t... 3 more"
+      ],
+      "stoppedContext": [
+        "COMPOSITE_RUNTIME_OPEN epoch=8 sealed=145941 total=145941 mountMs=45.536",
+        "INFO: [PNX-Terra] Placement journal recovered world=world|999|dimension=0 walBytes=57,973,744 events=145,941 placements=144,573 startedAnchors=569 completedAnchors=569 appliedChunks=230 lastSequence=145,941 recoveryMillis=0 recoveredTailBytes=0",
+        "05:39:37 [main] [INFO] Stopping the server"
+      ],
+      "tickSamples": [
+        "P121_TICK_SAMPLE intervalMs=999.79 tps=20.00 compute=2 active=1 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.00 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1507.50 tps=19.08 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=492.49 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.01 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.98 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.01 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.99 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.99 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.03 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.99 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.94 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.08 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=999.95 tps=20.00 compute=2 active=0 queued=0",
+        "P121_TICK_SAMPLE intervalMs=1000.01 tps=20.00 compute=2 active=0 queued=0"
+      ],
+      "dualSamples": [
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0",
+        "P121_LOCAL_DUAL connected=0 distinct=0 online=0"
+      ]
+    }
+  },
+  "failure": {
+    "classification": "EXTERNAL_DISCOVERY_BAD_GATEWAY_LOGIN_WARMUP",
+    "formalGate": "RED",
+    "stationarySeen": {},
+    "reason": "Native protocol static authentication initialization (EncryptionUtils.<clinit>) failed fetching external Minecraft discovery endpoint; both clients completed network settings and sent offline login but disconnected before StartGame. Server reached Done, journal reopened and no online players, normal stop. Candidate result.json absent, so no complete paired verdict; control exact pass and candidate fresh+frontier protocol evidence only. No generator root cause, no auth bypass or threshold change. No rerun required just to recover external auth failure.",
+    "stackCountsNote": "Category counts overlap; observations are attributed owner-thread wall snapshots, not direct CPU shares. Stage618 phase and sampler checks independently repeated directly from original archived server logs without requiring missing candidate result.json."
+  }
+}
