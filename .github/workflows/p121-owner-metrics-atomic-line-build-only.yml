@@ -1,0 +1,80 @@
+name: P121 exact atomic metrics capture BUILD ONLY
+on:
+  push:
+    branches:
+      - work/r16-p121-login-perf-20261230
+    paths:
+      - 'recovery-r16/candidates/owner-metrics-atomic-line-build-only/**'
+      - '.github/workflows/p121-owner-metrics-atomic-line-build-only.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    if: github.ref == 'refs/heads/work/r16-p121-login-perf-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reproduce actual Stage763 metrics source without building server
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage659-native-survival-edge-motion
+          Q=recovery-r16/candidates/stage705-combined-close-grounded-pair
+          B=recovery-r16/candidates/stage712b-cold-loopback
+          M=recovery-r16/candidates/stage732-native-cooperative-route
+          W=recovery-r16/candidates/stage763-owner-cadence-phase-audit
+          test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
+          test "$(git hash-object "$Q/probe.py")" = 4db6a70883ae65369efecc7ced1c0acf55b4048e
+          test "$(git hash-object "$B/probe.py")" = 85395042a7de17e5e269f73ea9f87ce8dd88b60b
+          test "$(git hash-object "$M/probe.py")" = 5f78219c11c66993b710789ab7e835e5aa630a42
+          test "$(git hash-object "$W/derive.py")" = d103b2ee89951a2c8af9dff8c5143dea1f1e807e
+          mkdir -p build705
+          python3 "$Q/probe.py"
+          python3 "$B/probe.py"
+          python3 "$M/probe.py"
+          python3 "$W/derive.py"
+          echo '636026a3416cbc444080cef08ab3fa3ff5ae902c8751fac8a91044ef20b875c7  build705/R16NetworkReadinessProbe.java' | sha256sum -c
+      - name: Download exact prior build-only publisher and heartbeat artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p buildAtomic
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18461655405/zip" -o buildAtomic/publisher.zip
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18461787962/zip" -o buildAtomic/heartbeat.zip
+          echo '8a897d7f18642a591347832bf9d646e811123288679398fe5fd62b8ff5710a7a  buildAtomic/publisher.zip' | sha256sum -c
+          echo '553e9287e55a13be97d7f715256d2c37c21a7deb43fbe41b5308a85b1afbe559  buildAtomic/heartbeat.zip' | sha256sum -c
+      - name: Exact same-width class patch and raw archive inverse; no native activation
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/owner-metrics-atomic-line-build-only
+          mkdir -p buildAtomic/helper buildAtomic/contracts
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -d buildAtomic/helper "$D/AtomicMetricLine.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp buildAtomic/helper -d buildAtomic/contracts "$D/MetricLineContract.java"
+          python3 "$D/patch.py" build705/R16NetworkReadinessProbe.java buildAtomic/helper/org/powernukkitx/terra/probe/AtomicMetricLine.class buildAtomic/publisher.zip buildAtomic/heartbeat.zip buildAtomic/out
+      - name: Actual Java25 direct regular descriptor concurrent JUL and linkage tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/owner-metrics-atomic-line-build-only
+          python3 "$D/capture_contract.py" "$(command -v java)" buildAtomic/contracts buildAtomic/helper buildAtomic/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-atomic-metric-capture-build-only
+          path: |
+            buildAtomic/out/*-metrics-capture-only.jar
+            buildAtomic/out/*proof.json
+            buildAtomic/out/*.log
+            buildAtomic/helper/org/powernukkitx/terra/probe/AtomicMetricLine.class
+          if-no-files-found: warn
+          retention-days: 14

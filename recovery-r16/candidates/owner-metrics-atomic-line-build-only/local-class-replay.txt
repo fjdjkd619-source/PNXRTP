@@ -1,0 +1,10 @@
+P121_STAGE705_READ_ONLY_PROBE no inventory or pool mutation; exact native local route
+P121_STAGE712B_TYPED_PROBE only native settings read, existing route unchanged
+P121_STAGE732_PEER_PROBE actual native positions, modes and health only
+P121_STAGE763_METRICS_INVERSE_EXACT base=258a7123aee83562831cd1226bfbd9fc6f72f32e41d09f84d4db0d4f447efb5f derived=636026a3416cbc444080cef08ab3fa3ff5ae902c8751fac8a91044ef20b875c7 nativeCoreAndAdapterUntouched=true
+source 636026a3416cbc444080cef08ab3fa3ff5ae902c8751fac8a91044ef20b875c7
+publisher {"oldSHA": "8802db3212329dee5fca8267a88f17536123e5ec1e50d454d85d212c4fc63191", "newSHA": "43c17e885d960fe3246c75c9a80e574c4e88bdc2b9b3a962bd1145e901d8619e", "constantPoolPrefixExact": true, "exactWholeClassInverse": true, "unaffectedMethods": ["<init>()V", "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;", "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;", "onEnable()V", "onDisable()V", "sampleGround(Lorg/powernukkitx/Player;)V"]} 11
+heartbeat {"oldSHA": "761289d76898985128b2c4caf19d1de3a0d1747f05f6b751098bcc0129c33b21", "newSHA": "e0db2de8835ee42cc7505446ac8003875ab312c2a3e839f9e39830af99b15ae8", "constantPoolPrefixExact": true, "exactWholeClassInverse": true, "unaffectedMethods": ["<init>()V", "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;", "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;", "onEnable()V", "onDisable()V", "sampleGround(Lorg/powernukkitx/Player;)V"]} 11
+
+Python AST / YAML parse / bash syntax PASS
+No Java25 or native run.
