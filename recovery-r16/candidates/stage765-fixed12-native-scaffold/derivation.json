@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "sources": {
+    "run.py": {
+      "target": "run.py",
+      "gitBlob": "a97209a7716c073d907522a73ca43414b799df2d",
+      "generatedSHA256": "403e828246aa83f68c2b58496f0029387bff856afd7791a80de94ab1b27bfe60",
+      "generatedBytes": 17436,
+      "replacements": [
+        {
+          "old": "\"\"\"Cloud-only exact Stage680 plus Stage688 adapter headless parity. No Nexuz/API actions.\"\"\"",
+          "new": "\"\"\"Stage765 source-derived actual native fixed12 fixture, final Stage764 artifact pins required. No Nexuz/API actions.\"\"\"",
+          "count": 1
+        },
+        {
+          "old": "import argparse,hashlib,json,os,re,shutil,signal,struct,subprocess,sys,time",
+          "new": "import argparse,gzip,hashlib,json,os,re,shutil,signal,struct,subprocess,sys,time",
+          "count": 1
+        },
+        {
+          "old": "CORE=\"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\"",
+          "new": "BASE_CORE=\"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\"\nCORE=None\nTRACE=None\nPINS=Path(\"recovery-r16/candidates/stage765-fixed12-native-scaffold/final-artifact-pins.json\")",
+          "count": 1
+        },
+        {
+          "old": "def prepare(template,root,adapter,plugin,seed,java,cg,cpus,evidence):",
+          "new": "def prepare(template,root,core,adapter,plugin,seed,java,cg,cpus,evidence):",
+          "count": 1
+        },
+        {
+          "old": "assert sha(template/'powernukkitx.jar')==CORE and sha(template/'plugins/PNX-Terra-1.0.0.jar')==OLD and sha(adapter)==ADAPTER",
+          "new": "assert sha(template/'powernukkitx.jar')==BASE_CORE and sha(template/'plugins/PNX-Terra-1.0.0.jar')==OLD and sha(core)==CORE and sha(adapter)==ADAPTER\n    for manifest in ('SHA256SUMS','ENGINE_SHA256SUMS'):\n        subprocess.run(['sha256sum','-c',manifest,'--quiet'],cwd=template,check=True)",
+          "count": 1
+        },
+        {
+          "old": "    shutil.copyfile(adapter,root/'plugins/PNX-Terra-1.0.0.jar')",
+          "new": "    shutil.copyfile(core,root/'powernukkitx.jar')\n    shutil.copyfile(adapter,root/'plugins/PNX-Terra-1.0.0.jar')",
+          "count": 1
+        },
+        {
+          "old": "    # proven adapter replacement, and retain every other manifest line/hash.",
+          "new": "    # proven Stage764 core/adapter replacements, retain every other manifest line/hash.\n    exact_replace(root/'ENGINE_SHA256SUMS',BASE_CORE+'  powernukkitx.jar',CORE+'  powernukkitx.jar')",
+          "count": 1
+        },
+        {
+          "old": "    (root/'.stage706-cloud-only').write_text('stage706-cloud-terrain-v1\\n'+str(root)+'\\n')",
+          "new": "    (root/'.stage765-cloud-only').write_text('stage765-cloud-terrain-v1\\n'+str(root)+'\\n')\n    (root/'.pnxterra-stage764-native').write_text('PNXRTP-STAGE764-NATIVE-v1\\n'+str(root)+'\\n')\n    assert not (root/'.pnxterra-stage764-build-link').exists() and not (root/'start.sh').exists()",
+          "count": 1
+        },
+        {
+          "old": "    assert sha(root/'engine/powernukkitx.jar')==CORE\n    cmd=",
+          "new": "    assert sha(root/'engine/powernukkitx.jar')==CORE and not os.path.samefile(root/'engine/powernukkitx.jar',root/'powernukkitx.jar')\n    cmd=",
+          "count": 1
+        },
+        {
+          "old": "def stopped_wal(root,seed):",
+          "new": "def stopped_wal(root,seed,evidence,phase):",
+          "count": 1
+        },
+        {
+          "old": "    wals=list((root/'plugins/PNX-Terra/journal').rglob('*.wal'));assert len(wals)==1,wals",
+          "new": "    wals=list((root/'plugins/PNX-Terra/journal').rglob('*.wal'));assert len(wals)==1,wals\n    assert wals[0].is_file() and not wals[0].is_symlink() and 0<wals[0].stat().st_size<=134217728\n    raw_sha=sha(wals[0]);raw_size=wals[0].stat().st_size",
+          "count": 1
+        },
+        {
+          "old": "magic,size=struct.unpack('>II',h);assert magic==0x50584a31 and size>=14",
+          "new": "magic,size=struct.unpack('>II',h);assert magic==0x50584a31 and 14<=size<=134217720",
+          "count": 1
+        },
+        {
+          "old": "ver,k,seq=struct.unpack_from('>BBq',data);frames+=1;assert ver==4 and seq==frames",
+          "new": "ver,k,seq=struct.unpack_from('>BBq',data);frames+=1;assert ver==4 and seq==frames and k in (1,2,3,4)",
+          "count": 1
+        },
+        {
+          "old": "    return {'frames':frames,'totalAcks':len(acks),'fixedAcks':{k:acks[k] for k in sorted(fixed)}}",
+          "new": "    # Read-only physical archive after actual graceful stop, before root cleanup.\n    out=evidence/(phase+'-stopped-wal.gz')\n    with wals[0].open('rb') as f, out.open('xb') as z:\n        with gzip.GzipFile(filename='',mode='wb',fileobj=z,mtime=0) as g: shutil.copyfileobj(f,g,1024*1024)\n        assert f.tell()==raw_size and os.fstat(f.fileno()).st_size==raw_size\n    assert sha(wals[0])==raw_sha\n    return {'frames':frames,'totalAcks':len(acks),'fixedAcks':{k:acks[k] for k in sorted(fixed)},'allAcks':acks,'rawSha256':raw_sha,'rawSize':raw_size,'gzipSha256':sha(out),'gzipSize':out.stat().st_size}",
+          "count": 1
+        },
+        {
+          "old": "    assert sha(root/'engine/powernukkitx.jar')==CORE and sha(root/'plugins/PNX-Terra-1.0.0.jar')==ADAPTER",
+          "new": "    assert sha(root/'engine/powernukkitx.jar')==CORE and sha(root/'powernukkitx.jar')==CORE and sha(root/'plugins/PNX-Terra-1.0.0.jar')==ADAPTER",
+          "count": 1
+        },
+        {
+          "old": "         '-Dpnxterra.stage706.protoDry='+flag,'-Dpnxterra.stage706.protoDry.trace=true','-jar',str(root/'engine/powernukkitx.jar')]",
+          "new": "         '-Dpnxterra.fixture.stage764.primitiveCoordinates='+flag,'-Dpnxterra.fixture.stage764.coordinateTrace='+TRACE,'-jar',str(root/'engine/powernukkitx.jar')]",
+          "count": 1
+        },
+        {
+          "old": "            (root/'.stage706-start').write_text('stage706-start '+phase_name+'\\n')",
+          "new": "            # Native Java PID after exec, independently prove cgroup and CPU affinity.\n            membership=Path(f'/proc/{proc.pid}/cgroup').read_text().splitlines()\n            assert f'0::/{cg.name}' in membership and str(proc.pid) in (cg/'cgroup.procs').read_text().splitlines()\n            assert Path(f'/proc/{proc.pid}/comm').read_text().strip()=='java' and sorted(os.sched_getaffinity(proc.pid))==cpus\n            status['actualJavaMembership']={'pid':proc.pid,'cgroup':cg.name,'cpus':cpus}\n            (root/'.stage765-start').write_text('stage765-start '+phase_name+'\\n')",
+          "count": 1
+        },
+        {
+          "old": "    try:status['stoppedWal']=stopped_wal(root,seed)\n    except Exception as e:status['stoppedWalError']=type(e).__name__+': '+str(e);status['success']=False",
+          "new": "    try:\n        assert status['exit']==0 and status['graceful'],'physical archive requires graceful stop'\n        status['stoppedWal']=stopped_wal(root,seed,evidence,phase_name)\n        source=root/'.stage765-raw'/phase_name\n        assert source.is_dir() and not source.is_symlink() and not any(p.is_symlink() for p in source.rglob('*'))\n        shutil.copytree(source,evidence/(phase_name+'-raw'))\n    except Exception as e:status['stoppedWalError']=type(e).__name__+': '+str(e);status['success']=False",
+          "count": 1
+        },
+        {
+          "old": "    p.add_argument('--adapter-hash',required=True)",
+          "new": "    p.add_argument('--core',type=Path,required=True)\n    p.add_argument('--trace',choices=('true','false'),required=True)",
+          "count": 1
+        },
+        {
+          "old": "    global ADAPTER\n    assert re.fullmatch(r'[0-9a-f]{64}',a.adapter_hash)\n    ADAPTER=a.adapter_hash\n    assert sha(a.adapter)==ADAPTER",
+          "new": "    global CORE,ADAPTER,TRACE\n    # No final pins are shipped with this scaffold. Their exact reviewed artifact origin and\n    # full reconstructed JAR hashes must be filled by the root after final build/readback.\n    assert PINS.is_file() and not PINS.is_symlink(),'final independently reviewed artifact pins missing'\n    pins=json.loads(PINS.read_text()); assert set(pins)=={'buildRun','buildHead','artifactId','artifactSHA256','coreSHA256','adapterSHA256'}\n    assert type(pins['buildRun']) is int and pins['buildRun']>0 and type(pins['artifactId']) is int and pins['artifactId']>0\n    assert re.fullmatch(r'[0-9a-f]{40}',pins['buildHead']) and all(re.fullmatch(r'[0-9a-f]{64}',pins[k]) for k in ('artifactSHA256','coreSHA256','adapterSHA256'))\n    CORE=pins['coreSHA256']; ADAPTER=pins['adapterSHA256']; TRACE=a.trace\n    assert CORE!=BASE_CORE and ADAPTER!=OLD and sha(a.core)==CORE and sha(a.adapter)==ADAPTER",
+          "count": 1
+        },
+        {
+          "old": "'scope':'cloud-only native fixed COMPLETE raw both layers/ACK/biome/water parity and actual dry write witness; no movement/Nexuz or speed claim'",
+          "new": "'scope':'cloud-only Stage765 fixed COMPLETE physical raw/ACK/biome/water parity; no movement/Nexuz or speed claim','trace':TRACE,'artifactPins':pins",
+          "count": 1
+        },
+        {
+          "old": "prepare(a.template.resolve(),root,a.adapter.resolve(),a.plugin.resolve(),a.seed,java,a.cgroup,cpus,evidence)",
+          "new": "prepare(a.template.resolve(),root,a.core.resolve(),a.adapter.resolve(),a.plugin.resolve(),a.seed,java,a.cgroup,cpus,evidence)",
+          "count": 1
+        },
+        {
+          "old": "    root=Path('cloud-stage706').resolve()/('paired-'+a.arm)",
+          "new": "    (evidence/'artifact-pins.json').write_text(json.dumps(pins,sort_keys=True)+'\\n')\n    root=Path('cloud-stage706').resolve()/('paired-'+a.arm)",
+          "count": 1
+        },
+        {
+          "old": "Stage706ProtoBench",
+          "new": "Stage765FixedBench",
+          "count": 2
+        },
+        {
+          "old": "P121_STAGE706_PROBE",
+          "new": "P121_STAGE765_PROBE",
+          "count": 10
+        },
+        {
+          "old": "stage706",
+          "new": "stage765",
+          "count": 7
+        },
+        {
+          "old": "        assert status['exit']==0 and status['graceful'],'physical archive requires graceful stop'",
+          "new": "        assert status['exit']==0 and status['graceful'],'physical archive requires graceful stop'\n        assert sha(root/'engine/powernukkitx.jar')==CORE and sha(root/'powernukkitx.jar')==CORE and sha(root/'plugins/PNX-Terra-1.0.0.jar')==ADAPTER",
+          "count": 1
+        },
+        {
+          "old": "    assert CORE!=BASE_CORE and ADAPTER!=OLD and sha(a.core)==CORE and sha(a.adapter)==ADAPTER",
+          "new": "    assert all(p.is_file() and not p.is_symlink() for p in (a.core,a.adapter,a.plugin))\n    assert CORE!=BASE_CORE and ADAPTER!=OLD and sha(a.core)==CORE and sha(a.adapter)==ADAPTER",
+          "count": 1
+        }
+      ]
+    },
+    "Stage706ProtoBench.java": {
+      "target": "Stage765FixedBench.java",
+      "gitBlob": "c3558c9133e45faa8b7fe7efbdf4092ea6ec189b",
+      "generatedSHA256": "7eed66713073df889be17c475ab5d1e4bebf98cbe7ae2b2cfaa11819e8d2e163",
+      "generatedBytes": 21577,
+      "replacements": [
+        {
+          "old": "    static BlockState native706(String id){\n        var p=Registries.BLOCK.getBlockProperties(id);req(p!=null,\"missing native block properties \"+id);\n        BlockState b=p.getDefaultState();req(id.equals(b.getIdentifier())&&Registries.BLOCKSTATE.get(b.blockStateHash())==b,\"exact native canonical registry state \"+id);return b;\n    }\n    static BlockState dynamic706(BlockState base,String variant){\n        return (BlockState)Proxy.newProxyInstance(BlockState.class.getClassLoader(),new Class<?>[]{BlockState.class},(o,m,args)->{\n            if(m.getName().equals(\"getBlockPropertyValues\")){\n                if(variant.equals(\"nullProperty\"))return Arrays.asList((Object)null);\n                if(variant.equals(\"true\")||variant.equals(\"false\"))return List.of(BooleanPropertyType.of(\"waterlogged\",false).createValue(Boolean.parseBoolean(variant)));\n            }\n            \n            return m.invoke(base,args);\n        });\n    }\n    record Case706(String id,BlockState oldBase,BlockState oldLayer,Object outer,BlockState expectBase,BlockState expectLayer,String operations,String error){}\n    private void contracts706()throws Exception{\n        ClassLoader cl=level.getGenerator().getClass().getClassLoader();\n        Class<?> pc=Class.forName(\"org.powernukkitx.terra.delegate.PNXProtoChunk\",false,cl);\n        Class<?> delegate=Class.forName(\"org.powernukkitx.terra.delegate.PNXBlockStateDelegate\",false,cl);\n        Class<?> terra=Class.forName(\"com.dfsek.terra.api.block.state.BlockState\",false,cl);\n        Class<?> wrapped=Class.forName(delegate.getName()+\"$Waterlogged\",false,cl);\n        Class<?> entity=Class.forName(\"org.powernukkitx.terra.delegate.PNXBlockEntityState\",false,cl);\n        var mode=pc.getDeclaredField(\"DRY706\");mode.setAccessible(true);\n        var trace=pc.getDeclaredField(\"TRACE706\");trace.setAccessible(true);\n        req(mode.getBoolean(null)==Boolean.getBoolean(\"pnxterra.stage706.protoDry\")&&trace.getBoolean(null),\"actual proto mode/trace\");\n        var dc=delegate.getConstructor(BlockState.class);var wc=wrapped.getConstructor(delegate,boolean.class,BlockState.class);\n        var ctor=pc.getConstructor(IChunk.class);var method=pc.getMethod(\"setBlock\",int.class,int.class,int.class,terra);\n        BlockState air=native706(\"minecraft:air\"),stone=native706(\"minecraft:stone\"),slab=native706(\"minecraft:oak_slab\"),\n                kelp=native706(\"minecraft:kelp\"),water=native706(\"minecraft:water\"),flow=native706(\"minecraft:flowing_water\"),lava=native706(\"minecraft:lava\"),log=native706(\"minecraft:oak_log\");\n        req(air==BlockAir.STATE&&slab.toBlock().getWaterloggingLevel()>0&&stone.toBlock().getWaterloggingLevel()<=0,\"actual water support\");\n        BlockState depth=flow.setPropertyValue(BlockFlowingWater.PROPERTIES,CommonBlockProperties.LIQUID_DEPTH,7);\n        req(Registries.BLOCKSTATE.get(depth.blockStateHash())==depth,\"native variant water canonical\");\n        BlockState dynTrue=dynamic706(stone,\"true\"),dynFalse=dynamic706(stone,\"false\"),dynBad=dynamic706(stone,\"nullProperty\");\n        var invalidId=new java.util.concurrent.atomic.AtomicBoolean(false);\n        BlockState dynId=(BlockState)Proxy.newProxyInstance(BlockState.class.getClassLoader(),new Class<?>[]{BlockState.class},(o,m,args)->m.getName().equals(\"getIdentifier\")&&invalidId.get()?null:m.invoke(stone,args));\n        Object dInvalidId=dc.newInstance(dynId);invalidId.set(true);\n        BlockState aliasAir=dynamic706(air,\"alias\");req(aliasAir!=air&&aliasAir.getIdentifier().equals(air.getIdentifier()),\"noncanonical second layer AIR control\");\n        Object dStone=dc.newInstance(stone),dSlab=dc.newInstance(slab),dKelp=dc.newInstance(kelp),dLog=dc.newInstance(log);\n        BlockState defaultFluid=(BlockState)pc.getField(\"water\").get(null);\n        req(Registries.BLOCKSTATE.get(defaultFluid.blockStateHash())==defaultFluid,\"native proto fluid canonical\");\n        List<Case706> cases=List.of(\n          new Case706(\"dry-air\",air,air,dStone,stone,air,\"R0,R1,W0\",\"none\"),\n          new Case706(\"dry-solid-to-log\",stone,air,dLog,log,air,\"R0,R1,W0\",\"none\"),\n          new Case706(\"dry-explicit-false\",air,air,wc.newInstance(dSlab,false,null),slab,air,\"R0,R1,W0\",\"none\"),\n          new Case706(\"secondary-nonwater\",air,lava,dStone,stone,lava,\"R0,R1,W0\",\"none\"),\n          new Case706(\"secondary-noncanonical-air\",air,aliasAir,dStone,stone,aliasAir,\"R0,R1,W0\",\"none\"),\n          new Case706(\"secondary-water-clear\",stone,depth,dStone,stone,air,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"old-base-fluid-retain\",depth,air,dSlab,slab,depth,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"old-layer-fluid-retain\",stone,depth,dSlab,slab,depth,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"explicit-wrap-fluid\",air,air,wc.newInstance(dSlab,true,depth),slab,depth,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"explicit-wrap-clear\",stone,depth,wc.newInstance(dSlab,false,null),slab,air,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"explicit-wrap-default\",air,air,wc.newInstance(dSlab,true,null),slab,defaultFluid,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"intrinsic-kelp\",air,air,dKelp,kelp,defaultFluid,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"intrinsic-kelp-retain\",stone,depth,dKelp,kelp,depth,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"new-water-clears-secondary\",stone,depth,dc.newInstance(water),water,air,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"dynamic-property-true\",air,air,dc.newInstance(dynTrue),dynTrue,defaultFluid,\"R0,R1,W0,W1\",\"none\"),\n          new Case706(\"dynamic-property-false\",air,air,dc.newInstance(dynFalse),dynFalse,air,\"R0,R1,W0\",\"none\"),\n          new Case706(\"dynamic-wrapper-overrides-true\",air,air,wc.newInstance(dc.newInstance(dynTrue),false,null),dynTrue,air,\"R0,R1,W0\",\"none\"),\n          new Case706(\"dynamic-malformed-null-property\",air,air,dc.newInstance(dynBad),air,air,\"R0,R1\",\"java.lang.NullPointerException\"),\n          new Case706(\"dynamic-invalid-null-identifier\",air,air,dInvalidId,air,air,\"R0,R1\",\"java.lang.NullPointerException\"),\n          new Case706(\"block-entity-refused\",air,air,entity.getConstructor(terra,String.class).newInstance(dStone,\"{}\"),air,air,\"\",\"java.lang.IllegalStateException\"));\n        var counterField=pc.getDeclaredField(\"COUNTERS706\");counterField.setAccessible(true);\n        @SuppressWarnings(\"unchecked\") ThreadLocal<long[]> counters=(ThreadLocal<long[]>)counterField.get(null);\n        Set<String> eligibleCases=Set.of(\"dry-air\",\"dry-solid-to-log\",\"dry-explicit-false\",\"dynamic-property-false\",\"dynamic-wrapper-overrides-true\");\n        for(Case706 c:cases){\n            long[] before=counters.get().clone();\n            BlockState[] actual={c.oldBase,c.oldLayer};List<String> calls=new ArrayList<>();\n            IChunk chunk=(IChunk)Proxy.newProxyInstance(IChunk.class.getClassLoader(),new Class<?>[]{IChunk.class},(o,m,args)->{\n                String n=m.getName();req(args!=null&&args.length>=3&&args[0].equals(6)&&args[1].equals(70)&&args[2].equals(7),\"exact contract writer coordinate\");\n                if(n.equals(\"getBlockState\")){int layer=args.length==3?0:(int)args[3];req(layer==0||layer==1,\"read layer\");calls.add(\"R\"+layer);return actual[layer];}\n                if(n.equals(\"setBlockState\")){int layer=args.length==4?0:(int)args[4];req(layer==0||layer==1,\"write layer\");calls.add(\"W\"+layer);actual[layer]=(BlockState)args[3];return null;}\n                throw new IllegalStateException(\"unexpected native contract chunk operation \"+m);\n            });\n            String error=\"none\";try{method.invoke(ctor.newInstance(chunk),6,70,7,c.outer);}catch(InvocationTargetException ex){error=ex.getCause().getClass().getName();}\n            String ops=String.join(\",\",calls);req(ops.equals(c.operations)&&error.equals(c.error),\"exact native contract calls/error \"+c.id+\" \"+ops+\" \"+error);\n            req(actual[0]==c.expectBase&&actual[1].blockStateHash()==c.expectLayer.blockStateHash()&&actual[1].getBlockStateTag().equals(c.expectLayer.getBlockStateTag())&&(!ops.contains(\"W1\")?actual[1]==c.expectLayer:true),\"exact native contract result \"+c.id);\n            long[] after=counters.get();boolean eligible=eligibleCases.contains(c.id);\n            req(after[0]-before[0]==(error.equals(\"none\")?1:0)&&after[1]-before[1]==(eligible?1:0)&&after[2]-before[2]==(eligible&&mode.getBoolean(null)?1:0),\"exact per-case path witness \"+c.id);\n            out(\"CONTRACT\",\"phase=\"+phase+\" case=\"+c.id+\" ops=\"+(ops.isEmpty()?\"none\":ops)+\" error=\"+error+\" eligible=\"+eligible+\" base=\"+Integer.toUnsignedString(actual[0].blockStateHash())+\" layer=\"+Integer.toUnsignedString(actual[1].blockStateHash()));\n        }\n        out(\"CONTRACT_DONE\",\"phase=\"+phase+\" cases=\"+cases.size()+\" flag=\"+mode.getBoolean(null)+\" trace=\"+trace.getBoolean(null));\n    }\n",
+          "new": "",
+          "count": 1
+        },
+        {
+          "old": "            contracts706();\n",
+          "new": "",
+          "count": 1
+        },
+        {
+          "old": "    private long ownerTid=-1,phaseStart,ownerCpuStart,ownerAllocStart,processStart,quietStart;",
+          "new": "    private long ownerTid=-1,phaseStart,ownerCpuStart,ownerAllocStart,processStart,quietStart;\n    private long rawCapturedBytes;\n    private Map<String,Worker765> workerStart=Map.of();\n    private record Worker765(long id,long cpu,long allocation){}",
+          "count": 1
+        },
+        {
+          "old": "    private void initialize()throws Exception{",
+          "new": "    /** Boundary-only measurements; never alter generation if a worker cannot be attributed. */\n    private Map<String,Worker765> computeWorkers765(){\n        Map<String,Worker765> result=new TreeMap<>();\n        try{\n            for(var info:threads.getThreadInfo(threads.getAllThreadIds())){\n                if(info==null)continue;\n                String name=info.getThreadName();\n                if(!name.matches(\"ComputeThreadPool-thread-[01]\"))continue;\n                long id=info.getThreadId(),cpu=threads.getThreadCpuTime(id),alloc=threads.getThreadAllocatedBytes(id);\n                if(cpu<0||alloc<0||result.put(name,new Worker765(id,cpu,alloc))!=null)return Map.of();\n            }\n            return Map.copyOf(result);\n        }catch(RuntimeException e){return Map.of();}\n    }\n    private void finishWorkers765(){\n        Map<String,Worker765> end=computeWorkers765();\n        boolean valid=workerStart.size()==2&&workerStart.keySet().equals(end.keySet());\n        if(valid)for(String name:workerStart.keySet()){\n            Worker765 a=workerStart.get(name),b=end.get(name);\n            if(a.id()!=b.id()||b.cpu()<a.cpu()||b.allocation()<a.allocation())valid=false;\n        }\n        if(valid)for(String name:new TreeSet<>(workerStart.keySet())){\n            Worker765 a=workerStart.get(name),b=end.get(name);\n            out(\"WORKER\",\"phase=\"+phase+\" name=\"+name+\" id=\"+a.id()+\" cpuNs=\"+(b.cpu()-a.cpu())+\" allocationBytes=\"+(b.allocation()-a.allocation()));\n        }\n        out(\"WORKER_DONE\",\"phase=\"+phase+\" valid=\"+valid+\" beginCount=\"+workerStart.size()+\" endCount=\"+end.size());\n    }\n    private void initialize()throws Exception{",
+          "count": 1
+        },
+        {
+          "old": "        ownerCpuStart=cpu();ownerAllocStart=alloc();processStart=process();phaseStart=System.nanoTime();",
+          "new": "        req(getServer().getComputeThreadPool().getParallelism()==2,\"exact two compute workers\");\n        workerStart=computeWorkers765();\n        ownerCpuStart=cpu();ownerAllocStart=alloc();processStart=process();phaseStart=System.nanoTime();\n        out(\"PHASE_WINDOW\",\"phase=\"+phase+\" boundary=start wallMs=\"+System.currentTimeMillis());",
+          "count": 1
+        },
+        {
+          "old": "        out(\"GEN_DONE\",\"phase=\"+phase+\" targets=\"+readyCount+\" wallNs=\"+(System.nanoTime()-phaseStart)+\" ownerCpuNs=\"+(cpu()-ownerCpuStart)+\" ownerAllocBytes=\"+(alloc()-ownerAllocStart)+\" processCpuNs=\"+(process()-processStart)+\" peakPending=\"+peakPending+\" peakSuspended=\"+peakSuspended+\" peakFlight=\"+peakFlight+\" minLevelTps=\"+minLevelTps);",
+          "new": "        long wall=System.nanoTime()-phaseStart,ownerCpu=cpu()-ownerCpuStart,ownerAlloc=alloc()-ownerAllocStart,processCpu=process()-processStart;\n        out(\"PHASE_WINDOW\",\"phase=\"+phase+\" boundary=end wallMs=\"+System.currentTimeMillis());\n        finishWorkers765();\n        out(\"GEN_DONE\",\"phase=\"+phase+\" targets=\"+readyCount+\" wallNs=\"+wall+\" ownerCpuNs=\"+ownerCpu+\" ownerAllocBytes=\"+ownerAlloc+\" processCpuNs=\"+processCpu+\" peakPending=\"+peakPending+\" peakSuspended=\"+peakSuspended+\" peakFlight=\"+peakFlight+\" minLevelTps=\"+minLevelTps);",
+          "count": 1
+        },
+        {
+          "old": "            m.update(header(y,data==null?-1:data.length));if(data!=null){m.update(data);count++;}",
+          "new": "            m.update(header(y,data==null?-1:data.length));if(data!=null){m.update(data);count++;}\n            captureRaw765(t,\"section_\"+y,data);",
+          "count": 1
+        },
+        {
+          "old": "        byte[] extra=db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(t.x,t.z,dim),opts);",
+          "new": "        byte[] extra=db.get(LevelDBKeyUtil.PNX_EXTRA_DATA.getKey(t.x,t.z,dim),opts);\n        captureRaw765(t,\"biome\",biome);captureRaw765(t,\"blockEntities\",tiles);captureRaw765(t,\"extra\",extra);",
+          "count": 1
+        },
+        {
+          "old": "    static boolean water706(String id)",
+          "new": "    /** Exact value already read by checksum-enabled raw(); capture occurs after all timing. */\n    private void captureRaw765(Target t,String key,byte[] value)throws Exception{\n        req(phase.equals(\"fresh\")||phase.equals(\"cold\"),\"raw capture phase\");\n        Path root=Path.of(\".\").toRealPath();\n        req(root.getParent().getFileName().toString().equals(\"cloud-stage765\"),\"raw capture fixture\");\n        req(Files.readString(root.resolve(\".stage765-cloud-only\")).equals(\"stage765-cloud-terrain-v1\\n\"+root+\"\\n\"),\"exact raw capture marker\");\n        req(key.matches(\"section_-?[0-9]+|biome|blockEntities|extra\"),\"exact bounded key\");\n        req(value==null||value.length<=16777216,\"raw individual value cap\");\n        rawCapturedBytes+=value==null?0:value.length;\n        req(rawCapturedBytes<=134217728,\"raw capture phase cap\");\n        Path base=root.resolve(\".stage765-raw\"),p=base.resolve(phase),coord=p.resolve(t.x+\"_\"+t.z);\n        for(Path dir:List.of(base,p,coord)){\n            if(!Files.exists(dir,LinkOption.NOFOLLOW_LINKS))Files.createDirectory(dir);\n            req(Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS),\"raw capture directory\");\n        }\n        Path f=coord.resolve(key+(value==null?\".absent\":\".bin\"));\n        Files.write(f,value==null?new byte[0]:value,StandardOpenOption.CREATE_NEW);\n    }\n    static boolean water706(String id)",
+          "count": 1
+        },
+        {
+          "old": "            req(Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)&&Files.readString(marker).equals(BASE_MARK+root+\"\\n\"),\"exact cloud marker\");",
+          "new": "            req(Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)&&Files.readString(marker).equals(BASE_MARK+root+\"\\n\"),\"exact cloud marker\");\n            Path nm=root.resolve(\".pnxterra-stage764-native\");req(Files.isRegularFile(nm,LinkOption.NOFOLLOW_LINKS)&&Files.readString(nm).equals(\"PNXRTP-STAGE764-NATIVE-v1\\n\"+root+\"\\n\"),\"exact native guard marker\");\n            req(Boolean.getBoolean(\"pnxterra.fixture.stage764.primitiveCoordinates\")==root.getFileName().toString().equals(\"paired-on\"),\"exact candidate arm\");",
+          "count": 1
+        },
+        {
+          "old": "Stage706ProtoBench",
+          "new": "Stage765FixedBench",
+          "count": 1
+        },
+        {
+          "old": "P121_STAGE706_PROBE",
+          "new": "P121_STAGE765_PROBE",
+          "count": 1
+        },
+        {
+          "old": "stage706",
+          "new": "stage765",
+          "count": 9
+        },
+        {
+          "old": "water706",
+          "new": "water765",
+          "count": 3
+        }
+      ]
+    },
+    "plugin.yml": {
+      "target": "plugin.yml",
+      "gitBlob": "ed69028e2150493b0e650c7b95e79115985bd6c6",
+      "generatedSHA256": "eff48f58a81888243ea480e4c757738768553df7a90e6b2d3409a0bedaf126e5",
+      "generatedBytes": 130,
+      "replacements": [
+        {
+          "old": "Stage706ProtoBench",
+          "new": "Stage765FixedBench",
+          "count": 2
+        }
+      ]
+    },
+    "analyze.py": {
+      "target": "analyze.py",
+      "gitBlob": "7f771aee00813027eed1022cd459a4e855df9f75",
+      "generatedSHA256": "56e795a9d824a2d55ebaf82507dd5eeb1ed4194aad14629fdc63bc1a78069bcb",
+      "generatedBytes": 17581,
+      "replacements": [
+        {
+          "old": "\"\"\"Stage688 headless native parity and exact cache witness. No performance/release claim.\"\"\"",
+          "new": "\"\"\"Stage765 exact derived parity plus independent physical archives and scoped native coordinate witness. No speed/release claim.\"\"\"",
+          "count": 1
+        },
+        {
+          "old": "import json,re,sys",
+          "new": "import json,re,sys\nfrom stage765_verify import verify_wal,verify_raw",
+          "count": 1
+        },
+        {
+          "old": "PROBE (ARMED|GEN_BEGIN|REQUEST|READY|GEN_DONE|JOURNAL|PROOF|CONTRACT|CONTRACT_DONE|DONE|ERROR)",
+          "new": "PROBE (ARMED|GEN_BEGIN|REQUEST|READY|GEN_DONE|JOURNAL|PROOF|PHASE_WINDOW|WORKER|WORKER_DONE|DONE|ERROR)",
+          "count": 1
+        },
+        {
+          "old": "TRACE=re.compile(r'P121_STAGE706_PROTO thread=(\\S+) total=(\\d+) eligible=(\\d+) taken=(\\d+) wet=(\\d+) oldLayerWater=(\\d+) intrinsic=(\\d+) explicitTrue=(\\d+)')\nCONTRACTS={'dry-air','dry-solid-to-log','dry-explicit-false','secondary-nonwater','secondary-noncanonical-air','secondary-water-clear','old-base-fluid-retain','old-layer-fluid-retain','explicit-wrap-fluid','explicit-wrap-clear','explicit-wrap-default','intrinsic-kelp','intrinsic-kelp-retain','new-water-clears-secondary','dynamic-property-true','dynamic-property-false','dynamic-wrapper-overrides-true','dynamic-malformed-null-property','dynamic-invalid-null-identifier','block-entity-refused'}\n",
+          "new": "TRACE=re.compile(r'^P121_STAGE764_COORDINATE_LOOKUP hit=(true|false) worker=([01]) wallMs=(\\d+)$')\n",
+          "count": 1
+        },
+        {
+          "old": "def read_phase(arm,phase,seed):",
+          "new": "def read_phase(arm,phase,seed,trace_enabled):",
+          "count": 1
+        },
+        {
+          "old": "        if 'P121_STAGE706_PROTO ' in line:\n            m=TRACE.search(line)\n            if not m:errors.append('malformed native dry marker')\n            else:\n                thread=m[1];row=dict(zip(('total','eligible','taken','wet','oldLayerWater','intrinsic','explicitTrue'),map(int,m.groups()[1:])))\n                must(row['total']%65536==0 and 0<=row['taken']<=row['eligible'] and row['eligible']+row['wet']<=row['total'],'native scope counts')\n                must(all(row[k]>=0 and row[k]<=row['total'] for k in row),'native count bounds')\n                must(row['taken']==(row['eligible'] if arm=='on' else 0),'actual enabled/disabled dry writer witness')\n                if thread in trace:must(all(row[k]>=trace[thread][k] for k in row) and row['total']-trace[thread]['total']==65536,'native trace monotonic')\n                trace[thread]=row\n",
+          "new": "        if 'P121_STAGE764_COORDINATE_LOOKUP ' in line:\n            m=TRACE.fullmatch(line[line.find('P121_STAGE764_COORDINATE_LOOKUP '):])\n            if not m:errors.append('malformed native coordinate witness')\n            else:\n                hit,worker,wall=m.groups();key=f'{worker}/{hit}'\n                must(key not in trace and int(wall)>0,'duplicate/invalid native worker-outcome')\n                trace[key]={'worker':int(worker),'hit':hit=='true','wallMs':int(wall)}\n",
+          "count": 1
+        },
+        {
+          "old": "int(begin['workers']) in (1,2,3)",
+          "new": "int(begin['workers'])==2",
+          "count": 1
+        },
+        {
+          "old": "if seed==7664610908521684819:must(water>=1000 and waterColumns>=64,'actual water-rich fixed target coverage absent')",
+          "new": "if seed in (20261228,7664610908521684819):must(water>=1000 and waterColumns>=64,'actual water-rich fixed target coverage absent')",
+          "count": 1
+        },
+        {
+          "old": "    workers={k:v for k,v in trace.items() if k.startswith('ComputeThreadPool-thread-')}\n    if phase=='fresh':must(workers and sum(v['eligible'] for v in workers.values())>0 and sum(v['wet'] for v in workers.values())>0,'actual native worker dry and preserved wet paths absent')\n    con=single('CONTRACT_DONE');must(con.get('cases')=='20' and con.get('flag')==str(arm=='on').lower() and con.get('trace')=='true','actual native contract mode/count')\n    contracts={}\n    for c in events.get('CONTRACT',[]):\n        k=c.get('case');must(k not in contracts,'duplicate native contract '+str(k));contracts[k]={a:v for a,v in c.items() if a not in ('phase','case')}\n    must(set(contracts)==CONTRACTS,'exact 20 native registry/explicit invalid contract cases')\n",
+          "new": "    must(len(trace)<=4,'native trace cap')\n    if arm=='off' or trace_enabled!='true':must(not trace,'unexpected native primitive witness outside traced ON')\n    elif phase=='fresh':must({v['hit'] for v in trace.values()}=={True,False},'actual fresh native hit+miss witness absent')\n    windows={v.get('boundary'):v.get('wallMs') for v in events.get('PHASE_WINDOW',[])}\n    try:\n        must(len(events.get('PHASE_WINDOW',[]))==2 and set(windows)=={'start','end'} and 0<int(windows['start'])<=int(windows['end']),'native phase wall window')\n        inside=[v for v in trace.values() if int(windows['start'])<=v['wallMs']<=int(windows['end'])]\n    except (ValueError,TypeError,KeyError):errors.append('malformed native phase window');inside=[]\n    workerRows=events.get('WORKER',[]);summary=single('WORKER_DONE')\n    workerMetrics={}\n    try:\n        valid=summary['valid']=='true'\n        must(summary['valid'] in ('true','false') and 0<=int(summary['beginCount'])<=2 and 0<=int(summary['endCount'])<=2,'native worker snapshot mode')\n        for row in workerRows:\n            name=row['name'];must(name not in workerMetrics and name in ('ComputeThreadPool-thread-0','ComputeThreadPool-thread-1'),'native worker identity')\n            workerMetrics[name]={'id':int(row['id']),'cpuNs':int(row['cpuNs']),'allocationBytes':int(row['allocationBytes'])}\n            must(workerMetrics[name]['id']>0 and min(workerMetrics[name]['cpuNs'],workerMetrics[name]['allocationBytes'])>=0,'native worker counters')\n        must((valid and set(workerMetrics)=={'ComputeThreadPool-thread-0','ComputeThreadPool-thread-1'}) or (not valid and not workerMetrics),'native worker counter validity')\n    except (KeyError,ValueError) as e:errors.append('malformed native worker snapshot '+str(e))\n",
+          "count": 1
+        },
+        {
+          "old": "'nativePrephysics':native_raw,'workerTraceLowerBounds':workers,'allTraceLowerBounds':trace,'nativeContracts':contracts,",
+          "new": "'nativePrephysics':native_raw,'nativeWorkerTrace':trace,'nativeWorkerTraceInsideFixedWindow':inside,'nativeWorkerMetrics':workerMetrics,",
+          "count": 1
+        },
+        {
+          "old": "phases={p:read_phase(arm,p,driver.get('seed')) for p in ('fresh','cold')}",
+          "new": "phases={p:read_phase(arm,p,driver.get('seed'),driver.get('trace')) for p in ('fresh','cold')}",
+          "count": 1
+        },
+        {
+          "old": "        phases[name]['stoppedWal']=stopped",
+          "new": "        phases[name]['stoppedWal']=stopped\n        try:\n            member=d['actualJavaMembership'];assert member['pid']>0 and member['cgroup'].startswith('pnx-stage765-') and member['cpus']==driver['cpuAffinity']\n            phases[name]['independentWAL']=verify_wal(root/arm/(name+'-stopped-wal.gz'),stopped,driver['seed'])\n            phases[name]['independentRaw']=verify_raw(root/arm/(name+'-raw'),phases[name]['proof'],coordinates(driver['seed']))\n        except Exception as e:errors.append(name+' independent physical evidence failed: '+str(e))\n    try:\n        acks=phases['fresh']['independentWAL']['allAcks'];after=phases['cold']['independentWAL']['allAcks']\n        assert all(after.get(k)==v for k,v in acks.items()),'same-world prior ACK lost/changed'\n    except Exception as e:errors.append('same-world physical old ACK retention failed: '+str(e))",
+          "count": 1
+        },
+        {
+          "old": "for key in ('seed','core','adapter','cpuAffinity'):",
+          "new": "for key in ('seed','core','adapter','cpuAffinity','trace','artifactPins'):",
+          "count": 1
+        },
+        {
+          "old": "contractArms=[arms[a].get(p,{}).get('nativeContracts') for a in ('off','on') for p in ('fresh','cold')]\nif not contractArms[0] or any(v!=contractArms[0] for v in contractArms):issues.append('native contract outputs differ across arms/cold')\nwitness={a:{p:{'workerTraceLowerBounds':arms[a].get(p,{}).get('workerTraceLowerBounds',{}),'waterCoverage':arms[a].get(p,{}).get('waterCoverage',{})} for p in ('fresh','cold')} for a in ('off','on')}\nreport={'scope':'cloud-only exact Stage703b core + same Stage706 native PNXProtoChunk dry candidate adapter, old reads/property/explicit decisions preserved; trace ON in both. No movement, general performance, Nexuz or release claim','productionAcceptance':False,'functionalPaired':not issues,'issues':issues,'fixedEquivalence':equivalence,'actualWitness':witness,'nativeRegistryContractsExact':bool(contractArms[0]) and all(v==contractArms[0] for v in contractArms),'arms':arms}\n",
+          "new": "# Independently re-read all captured exact per-key raw bytes. SHA maps must match all12 coordinates.\nfor p in ('fresh','cold'):\n    x=arms['off'][p].get('independentRaw');y=arms['on'][p].get('independentRaw')\n    if not x or x!=y:issues.append('physical raw captures cross-arm '+p)\n    a=arms['off'][p].get('independentWAL',{}).get('allAcks',{})\n    b=arms['on'][p].get('independentWAL',{}).get('allAcks',{})\n    if not a or not b or any(a[k]!=b[k] for k in a.keys()&b.keys()):issues.append('physical common ACK drift '+p)\nfor arm in ('off','on'):\n    x=arms[arm]['fresh'].get('independentRaw');y=arms[arm]['cold'].get('independentRaw')\n    if not x or x!=y:issues.append('physical raw captures own cold '+arm)\nwitness={a:{p:{'trace':arms[a][p].get('nativeWorkerTrace',{}),'insideFixedWorkWindow':arms[a][p].get('nativeWorkerTraceInsideFixedWindow',[]),'workerMetrics':arms[a][p].get('nativeWorkerMetrics',{}),'waterCoverage':arms[a][p].get('waterCoverage',{})} for p in ('fresh','cold')} for a in ('off','on')}\ntraceEnabled=arms['on']['driver'].get('trace')=='true'\nspecificPositive=traceEnabled and {v['hit'] for v in witness['on']['fresh']['trace'].values()}=={True,False}\nfixedWindowPositive=traceEnabled and {v['hit'] for v in witness['on']['fresh']['insideFixedWorkWindow']}=={True,False}\nreport={'scope':'native fixed12 same artifact Stage764 candidate coordinate toggle; exact physical raw DB and WAL archives, traced native worker hit+miss is process-level, separate phase-window witness; no causal timing/release claim','productionAcceptance':False,'selected':False,'functionalPaired':not issues,'specificFreshProcessPositive':specificPositive,'specificFixedWindowPositive':fixedWindowPositive,'issues':issues,'fixedEquivalence':equivalence,'actualWitness':witness,'arms':arms}\n",
+          "count": 1
+        },
+        {
+          "old": "P121_STAGE706_RESULT",
+          "new": "P121_STAGE765_RESULT",
+          "count": 1
+        },
+        {
+          "old": "P121_STAGE706_PROBE",
+          "new": "P121_STAGE765_PROBE",
+          "count": 1
+        },
+        {
+          "old": "stage706",
+          "new": "stage765",
+          "count": 1
+        },
+        {
+          "old": "    if not path.exists():return {'driver':{},'errors':['driver missing']}",
+          "new": "    if not path.exists():return {'driver':{},'errors':['driver missing'],'fresh':{'errors':['driver missing']},'cold':{'errors':['driver missing']}}",
+          "count": 1
+        },
+        {
+          "old": "    driver=json.loads(path.read_text());errors=[]",
+          "new": "    driver=json.loads(path.read_text());errors=[]\n    try:\n        final=Path('recovery-r16/candidates/stage765-fixed12-native-scaffold/final-artifact-pins.json');assert final.is_file() and not final.is_symlink()\n        pins=json.loads(final.read_text());assert pins==driver['artifactPins']==json.loads((root/arm/'artifact-pins.json').read_text())\n        assert driver['core']==pins['coreSHA256'] and driver['adapter']==pins['adapterSHA256'] and driver['trace'] in ('true','false')\n    except Exception:errors.append('exact final artifact pin mismatch')",
+          "count": 1
+        },
+        {
+          "old": "traceEnabled=arms['on']['driver'].get('trace')=='true'",
+          "new": "traceEnabled=arms['on']['driver'].get('trace')=='true'",
+          "count": 1
+        },
+        {
+          "old": "errors=[];events={};raw={};persist={};prepare={};rle=[];trace={}",
+          "new": "errors=[];events={};raw={};persist={};prepare={};rle=[];trace={};anchors=set();anchorRows=0",
+          "count": 1
+        },
+        {
+          "old": "    for i,line in enumerate(path.read_text(errors='replace').splitlines()):",
+          "new": "    for i,line in enumerate(path.read_text(errors='replace').splitlines()):\n        anchor=re.search(r'Anchor population durably completed chunk=\\((-?\\d+), (-?\\d+)\\)$',line)\n        if anchor:anchors.add((int(anchor[1]),int(anchor[2])));anchorRows+=1",
+          "count": 1
+        },
+        {
+          "old": "'nativeWorkerMetrics':workerMetrics,",
+          "new": "'nativeWorkerMetrics':workerMetrics,'nativeWork':{'uniqueDurableAnchors':len(anchors),'durableAnchorRows':anchorRows,'preReadyFixed':sum(v['preReady']=='true' for v in proofs.values())},",
+          "count": 1
+        },
+        {
+          "old": "'waterCoverage':arms[a][p].get('waterCoverage',{})",
+          "new": "'waterCoverage':arms[a][p].get('waterCoverage',{}),'nativeWork':arms[a][p].get('nativeWork',{})",
+          "count": 1
+        }
+      ]
+    }
+  }
+}
