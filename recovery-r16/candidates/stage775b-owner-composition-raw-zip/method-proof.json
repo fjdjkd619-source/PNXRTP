@@ -1,0 +1,28 @@
+{
+  "actualWrongOwnerRuntimeTested": false,
+  "guardChangedMethods": [
+    "create()Lorg/powernukkitx/terra/probe/Stage763OwnerPhaseProbe;",
+    "validLayout(Ljava/nio/file/Path;Ljava/nio/file/Path;)Z",
+    "validTraceImage(Ljava/nio/file/Path;)Z"
+  ],
+  "nativeRun": false,
+  "sameMethods": [
+    "<clinit>()V",
+    "<init>(Ljava/nio/file/Path;Ljava/lang/reflect/Field;)V",
+    "arm(Lorg/powernukkitx/level/Level;IJJ)V",
+    "availableForContract()Z",
+    "close()V",
+    "csv([J)Ljava/lang/String;",
+    "digest(Ljava/io/InputStream;)Ljava/lang/String;",
+    "eligible(Lorg/powernukkitx/Player;Ljava/util/UUID;)Z",
+    "lambda$zeros$0(J)Z",
+    "marker(Ljava/nio/file/Path;Ljava/lang/String;)Z",
+    "observe(Lorg/powernukkitx/Server;Ljava/util/Map;)V",
+    "refuse(Ljava/lang/String;)V",
+    "regular(Ljava/nio/file/Path;)Z",
+    "sameOwner(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+    "validWindow(IIJJ[J[J)Z",
+    "zeros([J)Z"
+  ],
+  "unchangedOwnerObservationAndWindowSemantics": true
+}
