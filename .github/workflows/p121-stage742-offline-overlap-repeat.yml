@@ -1,0 +1,65 @@
+name: P121 Stage742 order-balanced offline probe overlap native two seeds
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage742-offline-overlap-repeat.yml','recovery-r16/candidates/stage742-offline-overlap-repeat/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-native-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [999, 20261228]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage742-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-stage738-native-offline-overlap-unaccepted
+          run-id: 53222951339
+          github-token: ${{ github.token }}
+          path: stage742-plugin
+      - name: Gate exact successful Stage738 artifact and exact frozen Stage680 kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage742-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          Q=stage742-plugin/stage738-output
+          echo '058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14  '"$Q"'/PNXRTP-Stage738-OFFLINE-TEST.jar' | sha256sum -c
+          grep -qx 'P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true' "$Q/candidate-contracts.log"
+          grep -qx 'P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true' "$Q/candidate-contracts.log"
+          grep -qx 'P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true' "$Q/candidate-contracts.log"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('stage742-plugin/stage738-output/paired-stage738.json').read_text())
+          assert p['exactFreshRawAckCommon']==113 and p['onPipelineReadCount']==89 and p['productionAcceptance'] is False
+          assert p['arms']['off']['fresh']['candidatePluginSha256']==p['arms']['on']['fresh']['candidatePluginSha256']=='058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14'
+          assert all(a['resume']['requests']==0 and a['newColdAckCount']==0 for a in p['arms'].values())
+          PY
+          python3 -m py_compile recovery-r16/candidates/stage742-offline-overlap-repeat/offline-native.py
+      - name: Same exact candidate and seed, reverse seed999 order and second seed20261228
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage742-offline-overlap-repeat/offline-native.py stage742-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip stage742-plugin/stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar stage742-runtime stage742-output ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage742-native-offline-overlap-${{ matrix.seed }}-unaccepted
+          path: stage742-output/
+          if-no-files-found: warn
