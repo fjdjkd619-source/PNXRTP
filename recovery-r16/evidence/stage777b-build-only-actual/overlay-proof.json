@@ -1,0 +1,13 @@
+{
+  "parentWholeSHA": "f89710f233d33d0c476226ad63a851af5dfc4eeb980e73561960b19e4b7a3dd0",
+  "candidateWholeSHA": "2b631836f9109c00973ad8a7576e5cbc437bafc5cbd485873a134127031afa61",
+  "changes": {
+    "org/powernukkitx/level/PlayerChunkManager.class": "102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872",
+    "org/powernukkitx/level/Stage777PublisherProbe$Row.class": "687fc42bfe4faf39e6fbdb19d4414c277130cf03756321a421079a56d0eaebec",
+    "org/powernukkitx/level/Stage777PublisherProbe$State.class": "42d343f10d15fbff0036fce56ae831e802891f6c19e5e69812f8b35fce2cec22",
+    "org/powernukkitx/level/Stage777PublisherProbe.class": "73745d1d8c984b1958fcb7f39398dbc281c67c7ae4495ad711188c8d6bd7e303"
+  },
+  "canonicalEntrySHA": "b0d5ea76aaaef5d57b89909d7ac40047cf7edc0e3165dce5f60563cccab4d540",
+  "otherEntriesExact": true,
+  "nativeRun": false
+}

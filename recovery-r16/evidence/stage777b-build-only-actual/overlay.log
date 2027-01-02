@@ -1,0 +1,4 @@
+P121_STAGE777B_HELPER_METHOD_SCOPE .class [('canonicalEntries', '(Ljava/nio/file/Path;)Ljava/lang/String;'), ('classAt', '(Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/nio/file/Path;)Z'), ('expectedAdapter', '()Ljava/lang/String;'), ('flags', '()Z'), ('marker', '(Ljava/nio/file/Path;Ljava/lang/String;)Z'), ('prepare', '(Lorg/powernukkitx/Server;)Z'), ('prepare', '(Lorg/powernukkitx/Server;Lorg/powernukkitx/plugin/Plugin;)Z'), ('stageMarker', '(Ljava/nio/file/Path;)Ljava/lang/String;'), ('validLayout', '(Ljava/nio/file/Path;Ljava/nio/file/Path;)Z')]
+P121_STAGE777B_HELPER_METHOD_SCOPE $Row.class []
+P121_STAGE777B_HELPER_METHOD_SCOPE $State.class []
+P121_STAGE777B_EXACT_ENGINE_OVERLAY_PASS

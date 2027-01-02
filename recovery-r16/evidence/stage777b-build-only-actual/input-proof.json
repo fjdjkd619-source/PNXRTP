@@ -1,0 +1,54 @@
+{
+  "historical": {
+    "core": "daf22217123d5a168256add0e9f149bce9b67b3776fb097f1221a4584812facb",
+    "adapter": "a12fbc4fc6bbd8e43e7dd9bb80780ca4879970242a602db95b42573cf5e0fdf2",
+    "metrics": "d3f1652ae33afd14b91f96b93480fdfe3c07552186480684e4b6fe4729424521"
+  },
+  "core": {
+    "actualRebuiltWholeSHA": "f89710f233d33d0c476226ad63a851af5dfc4eeb980e73561960b19e4b7a3dd0",
+    "historicalWholeSHA": "daf22217123d5a168256add0e9f149bce9b67b3776fb097f1221a4584812facb",
+    "canonicalEntrySHA": "3a77e8861bb15b0cbab0a0fde14bafa56ec42ba1557e976a682f5d42750b42b0",
+    "deltaPins": {
+      "org/powernukkitx/OfflinePlayerUuid.class": "d64b495bd3afa5f394b2e27ae90dbc073a255370d48267a88146b826acb3d905",
+      "org/powernukkitx/Player.class": "3a008aee2a97e1d9bf4762e925fff0ff64a1e74cb2b880b432c395488451dadc",
+      "org/powernukkitx/Server.class": "e75f7f2b60289ef28a2fbcbd5b3b013c1241aa2909f2f50a3a887c297a701518",
+      "org/powernukkitx/network/process/auth/OfflineSelfSignedChain$Verified.class": "fc4633730349f345a2839e23673c0dc46f7956ffa8cc482bb11654b372ef3ecc",
+      "org/powernukkitx/network/process/auth/OfflineSelfSignedChain.class": "f0331681d7d65a91879aef6565b7099cdea9767771f961e698292087ab180124",
+      "org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class": "2efd99f6411b38188bba7ec7685a1503fee24932573f4eb59336f07771416a3f",
+      "org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class": "1d001ef3c624ba3aadd01eef98048d62f974c7316b467949a1e6a75e7a464aaa",
+      "org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class": "45982029508ee05c406e4343999ca2fe4404e2e3574d3484007a0179d32aab6e",
+      "org/powernukkitx/network/process/handler/LoginHandler$Credentials.class": "d884201991323dbe6272d754d752ddca7e2b6fb7f843899effe610545469acd5",
+      "org/powernukkitx/network/process/handler/LoginHandler.class": "04d9c82899ae8f154f4d38490c0d08fe46bbf67463f9b299125dc11bb220bb57",
+      "org/powernukkitx/network/process/handler/Stage771PrearmTrace$TraceCounter.class": "521f50133baedd5105027beacc82cb752e93762d17974b111433cbf51e7a85b9",
+      "org/powernukkitx/network/process/handler/Stage771PrearmTrace.class": "1b41d36c0c75032d2a363ce00d8d4998d4188ca511ac5231af4450db9924392f"
+    },
+    "historicalClassPins": {
+      "org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class": "2efd99f6411b38188bba7ec7685a1503fee24932573f4eb59336f07771416a3f",
+      "org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class": "1d001ef3c624ba3aadd01eef98048d62f974c7316b467949a1e6a75e7a464aaa",
+      "org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class": "45982029508ee05c406e4343999ca2fe4404e2e3574d3484007a0179d32aab6e",
+      "org/powernukkitx/network/process/handler/LoginHandler$Credentials.class": "d884201991323dbe6272d754d752ddca7e2b6fb7f843899effe610545469acd5",
+      "org/powernukkitx/network/process/handler/LoginHandler.class": "04d9c82899ae8f154f4d38490c0d08fe46bbf67463f9b299125dc11bb220bb57",
+      "org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class": "ba6d5ad3de237d7e9cf5525f1c1001aa94ee82cb10684d6a8e82f0bf299fb056",
+      "org/powernukkitx/network/process/handler/Stage771PrearmTrace.class": "1b41d36c0c75032d2a363ce00d8d4998d4188ca511ac5231af4450db9924392f",
+      "org/powernukkitx/network/process/handler/Stage771PrearmTrace$TraceCounter.class": "521f50133baedd5105027beacc82cb752e93762d17974b111433cbf51e7a85b9",
+      "org/powernukkitx/Player.class": "3a008aee2a97e1d9bf4762e925fff0ff64a1e74cb2b880b432c395488451dadc",
+      "org/powernukkitx/Server.class": "e75f7f2b60289ef28a2fbcbd5b3b013c1241aa2909f2f50a3a887c297a701518"
+    },
+    "otherEntriesExact": true,
+    "historicalFullJarByteIdenticalClaim": false
+  },
+  "adapter": {
+    "actualRebuiltWholeSHA": "d3cf2d8dff405648f904d16675e2e135be3b4232c20a6395f8591b6fcc7185ed",
+    "historicalWholeSHA": "a12fbc4fc6bbd8e43e7dd9bb80780ca4879970242a602db95b42573cf5e0fdf2",
+    "canonicalEntrySHA": "e8830d332ace1e1f4c72599a5416381b500771998bf8829423c4c47cb375e3bd",
+    "otherEntriesExact": true,
+    "historicalFullJarByteIdenticalClaim": false
+  },
+  "nativeRun": false,
+  "actual777": {
+    "org/powernukkitx/level/PlayerChunkManager.class": "102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872",
+    "org/powernukkitx/level/Stage777PublisherProbe.class": "24f1e486f3c1f92a0368d5ec923e6330fe73d9495493c3db328807b758ae8c57",
+    "org/powernukkitx/level/Stage777PublisherProbe$Row.class": "687fc42bfe4faf39e6fbdb19d4414c277130cf03756321a421079a56d0eaebec",
+    "org/powernukkitx/level/Stage777PublisherProbe$State.class": "42d343f10d15fbff0036fce56ae831e802891f6c19e5e69812f8b35fce2cec22"
+  }
+}

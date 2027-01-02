@@ -1,0 +1,2 @@
+P121_STAGE777_DEFAULT_OFF_PASS
+P121_STAGE777B_BUILD_CONTRACT_PASS rawClone=true actualCandidateLoader=true actualSplitMetricsLoader=true actualAdapterPayload=true flagsPositive=2 flagsNegative=4 layoutPositive=2 layoutNegative=6 rowPositive=5 rowNegative=4 noNative=true

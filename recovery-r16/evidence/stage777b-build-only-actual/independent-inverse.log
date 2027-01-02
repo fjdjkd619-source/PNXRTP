@@ -1,0 +1,11 @@
+P121_STAGE777B_METRICS_INVERSE_PASS originalInstructions=266 inserted=5 unchangedMethods=10 originalHandlers=0 frameExact=true
+STAGE777B_ACTUAL_METRICS_INVERSE_REBUILD_PASS bff18d3d605c0e0b22ff05f64f5cb9cd1e2b258f09fa22b5411fd539074a8a04
+STAGE777B_ACTUAL_PCM_EXACT_PASS
+actual helper delta .class [('canonicalEntries', '(Ljava/nio/file/Path;)Ljava/lang/String;'), ('classAt', '(Ljava/lang/String;Ljava/lang/String;Ljava/lang/ClassLoader;Ljava/nio/file/Path;)Z'), ('expectedAdapter', '()Ljava/lang/String;'), ('flags', '()Z'), ('marker', '(Ljava/nio/file/Path;Ljava/lang/String;)Z'), ('prepare', '(Lorg/powernukkitx/Server;)Z'), ('prepare', '(Lorg/powernukkitx/Server;Lorg/powernukkitx/plugin/Plugin;)Z'), ('stageMarker', '(Ljava/nio/file/Path;)Ljava/lang/String;'), ('validLayout', '(Ljava/nio/file/Path;Ljava/nio/file/Path;)Z')]
+PREPARE_LINK_DESCRIPTOR_PASS ('prepare', '(Lorg/powernukkitx/Server;Lorg/powernukkitx/plugin/Plugin;)Z')
+actual helper delta $Row.class []
+actual helper delta $State.class []
+STAGE777B_ACTUAL_HELPER_INVERSE_PASS
+STAGE777B_EXPECTED_BASE_CANONICAL_PASS 44358 3a77e8861bb15b0cbab0a0fde14bafa56ec42ba1557e976a682f5d42750b42b0
+STAGE777B_EXPECTED_CANDIDATE_CANONICAL_PASS 44361 b0d5ea76aaaef5d57b89909d7ac40047cf7edc0e3165dce5f60563cccab4d540
+STAGE777B_EXPECTED_ADAPTER_CANONICAL_PASS 6339 e8830d332ace1e1f4c72599a5416381b500771998bf8829423c4c47cb375e3bd
