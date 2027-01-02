@@ -1,0 +1,298 @@
+{
+  "999": {
+    "archiveBytes": 6455101,
+    "archiveSHA": "03c1d08bf39d1a60435609491ca83f24d8263ef860372c994b19c85059f415b4",
+    "crossArmPrephysicsCells": 10207,
+    "crossArmRawAndAcksExact": true,
+    "fixedPrephysicsExact": true,
+    "phases": {
+      "off/cold": {
+        "ackCount": 13,
+        "frames": 40217,
+        "prephysicsRows": 0,
+        "rawAbsent": 184,
+        "rawCapturedBytes": 356254,
+        "rawPresent": 140,
+        "rawWalBytes": 16303030,
+        "rawWalSHA": "f02797999edd5ef269cd4f659ced5b8ed82759030ab3338007afe8392b3d5d4f",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 112,
+          "(9, 2)": 4
+        },
+        "trace": [],
+        "types": {
+          "1": 39850,
+          "2": 177,
+          "3": 177,
+          "4": 13
+        },
+        "water0": 401,
+        "water1": 58,
+        "waterColumns": 81,
+        "window": {
+          "end": 1798876104648,
+          "start": 1798876076154
+        }
+      },
+      "off/fresh": {
+        "ackCount": 13,
+        "frames": 40217,
+        "prephysicsRows": 13,
+        "rawAbsent": 184,
+        "rawCapturedBytes": 356254,
+        "rawPresent": 140,
+        "rawWalBytes": 16303030,
+        "rawWalSHA": "f02797999edd5ef269cd4f659ced5b8ed82759030ab3338007afe8392b3d5d4f",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 112,
+          "(9, 2)": 4
+        },
+        "trace": [],
+        "types": {
+          "1": 39850,
+          "2": 177,
+          "3": 177,
+          "4": 13
+        },
+        "water0": 401,
+        "water1": 58,
+        "waterColumns": 81,
+        "window": {
+          "end": 1798876043470,
+          "start": 1798875959639
+        }
+      },
+      "on/cold": {
+        "ackCount": 13,
+        "frames": 40217,
+        "prephysicsRows": 0,
+        "rawAbsent": 184,
+        "rawCapturedBytes": 356254,
+        "rawPresent": 140,
+        "rawWalBytes": 16303030,
+        "rawWalSHA": "f33a0195651c5d536aa06a702a173b2d1e4c900da1d809aee9ed125ea25865ee",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 112,
+          "(9, 2)": 4
+        },
+        "trace": [],
+        "types": {
+          "1": 39850,
+          "2": 177,
+          "3": 177,
+          "4": 13
+        },
+        "water0": 401,
+        "water1": 58,
+        "waterColumns": 81,
+        "window": {
+          "end": 1798876284622,
+          "start": 1798876258428
+        }
+      },
+      "on/fresh": {
+        "ackCount": 13,
+        "frames": 40217,
+        "prephysicsRows": 13,
+        "rawAbsent": 184,
+        "rawCapturedBytes": 356254,
+        "rawPresent": 140,
+        "rawWalBytes": 16303030,
+        "rawWalSHA": "f33a0195651c5d536aa06a702a173b2d1e4c900da1d809aee9ed125ea25865ee",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 112,
+          "(9, 2)": 4
+        },
+        "trace": [
+          [
+            0,
+            "false",
+            1798876147158
+          ],
+          [
+            1,
+            "false",
+            1798876147754
+          ],
+          [
+            1,
+            "true",
+            1798876147954
+          ],
+          [
+            0,
+            "true",
+            1798876148529
+          ]
+        ],
+        "types": {
+          "1": 39850,
+          "2": 177,
+          "3": 177,
+          "4": 13
+        },
+        "water0": 401,
+        "water1": 58,
+        "waterColumns": 81,
+        "window": {
+          "end": 1798876225928,
+          "start": 1798876142384
+        }
+      }
+    },
+    "sameWorldWalAndMatricesExact": true,
+    "zipMembers": 1347
+  },
+  "20261228": {
+    "archiveBytes": 7244882,
+    "archiveSHA": "c98559c8a1184bfd0b91599f524147b3ade4b4397a2db8946fef6059d537915c",
+    "crossArmPrephysicsCells": 14714,
+    "crossArmRawAndAcksExact": true,
+    "fixedPrephysicsExact": true,
+    "phases": {
+      "off/cold": {
+        "ackCount": 13,
+        "frames": 42187,
+        "prephysicsRows": 0,
+        "rawAbsent": 192,
+        "rawCapturedBytes": 286886,
+        "rawPresent": 132,
+        "rawWalBytes": 18047037,
+        "rawWalSHA": "cf397d7b5accd931b900f2086b2d8bb370722597b18e3a61b896d8639eea12c0",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 99,
+          "(9, 2)": 9
+        },
+        "trace": [],
+        "types": {
+          "1": 41816,
+          "2": 179,
+          "3": 179,
+          "4": 13
+        },
+        "water0": 2826,
+        "water1": 1192,
+        "waterColumns": 1504,
+        "window": {
+          "end": 1798876288201,
+          "start": 1798876262156
+        }
+      },
+      "off/fresh": {
+        "ackCount": 13,
+        "frames": 42187,
+        "prephysicsRows": 13,
+        "rawAbsent": 192,
+        "rawCapturedBytes": 286886,
+        "rawPresent": 132,
+        "rawWalBytes": 18047037,
+        "rawWalSHA": "cf397d7b5accd931b900f2086b2d8bb370722597b18e3a61b896d8639eea12c0",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 99,
+          "(9, 2)": 9
+        },
+        "trace": [],
+        "types": {
+          "1": 41816,
+          "2": 179,
+          "3": 179,
+          "4": 13
+        },
+        "water0": 2826,
+        "water1": 1192,
+        "waterColumns": 1504,
+        "window": {
+          "end": 1798876229612,
+          "start": 1798876142917
+        }
+      },
+      "on/cold": {
+        "ackCount": 13,
+        "frames": 42187,
+        "prephysicsRows": 0,
+        "rawAbsent": 192,
+        "rawCapturedBytes": 286886,
+        "rawPresent": 132,
+        "rawWalBytes": 18047037,
+        "rawWalSHA": "653ce3dc4a3eeb4719a1de427da4d1815208f749ce582972d372f40a1167c315",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 99,
+          "(9, 2)": 9
+        },
+        "trace": [],
+        "types": {
+          "1": 41816,
+          "2": 179,
+          "3": 179,
+          "4": 13
+        },
+        "water0": 2826,
+        "water1": 1192,
+        "waterColumns": 1504,
+        "window": {
+          "end": 1798876104005,
+          "start": 1798876078160
+        }
+      },
+      "on/fresh": {
+        "ackCount": 13,
+        "frames": 42187,
+        "prephysicsRows": 13,
+        "rawAbsent": 192,
+        "rawCapturedBytes": 286886,
+        "rawPresent": 132,
+        "rawWalBytes": 18047037,
+        "rawWalSHA": "653ce3dc4a3eeb4719a1de427da4d1815208f749ce582972d372f40a1167c315",
+        "readyRows": 12,
+        "sectionHeaderCounts": {
+          "(9, 1)": 99,
+          "(9, 2)": 9
+        },
+        "trace": [
+          [
+            1,
+            "false",
+            1798875959517
+          ],
+          [
+            0,
+            "false",
+            1798875959538
+          ],
+          [
+            0,
+            "true",
+            1798875960562
+          ],
+          [
+            1,
+            "true",
+            1798875961161
+          ]
+        ],
+        "types": {
+          "1": 41816,
+          "2": 179,
+          "3": 179,
+          "4": 13
+        },
+        "water0": 2826,
+        "water1": 1192,
+        "waterColumns": 1504,
+        "window": {
+          "end": 1798876045231,
+          "start": 1798875955455
+        }
+      }
+    },
+    "sameWorldWalAndMatricesExact": true,
+    "zipMembers": 1347
+  }
+}
