@@ -1,0 +1,677 @@
+{
+  "sha256": "a7e4630ce08da816528015c9ddae2b6fd2ab09368c844a52f9b13172f761deaa",
+  "entries": 65,
+  "crcAll": true,
+  "exactIndependentArmReplay": true,
+  "exactStrictReplay": true,
+  "strictExit": 1,
+  "strictIssues": [
+    "on: exact cold reconnect / prior ACK preservation red"
+  ],
+  "strictMotionIssues": [
+    "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on: actual co-travel overlap/separation/direction gate red",
+    "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on-cold: actual co-travel gate red"
+  ],
+  "freshCommon": {
+    "rawCommon": 104,
+    "ackCommon": 104,
+    "rawAckCommon": 104,
+    "rawDiff": 0,
+    "ackDiff": 0,
+    "priorAckRetained": 104,
+    "priorAcks": 142
+  },
+  "coldCommon": {
+    "rawCommon": 21,
+    "ackCommon": 137,
+    "rawAckCommon": 21,
+    "rawDiff": 0,
+    "ackDiff": 0,
+    "priorAckRetained": 137,
+    "priorAcks": 206
+  },
+  "offRetention": {
+    "rawCommon": 0,
+    "ackCommon": 142,
+    "rawAckCommon": 0,
+    "rawDiff": 0,
+    "ackDiff": 0,
+    "priorAckRetained": 142,
+    "priorAcks": 142
+  },
+  "onRetention": {
+    "rawCommon": 0,
+    "ackCommon": 144,
+    "rawAckCommon": 0,
+    "rawDiff": 0,
+    "ackDiff": 0,
+    "priorAckRetained": 144,
+    "priorAcks": 144
+  },
+  "arms": {
+    "off": {
+      "physicalWAL": {
+        "rawSha256": "f34a220308cebd57b5baa99f925f6f08d503aa4237abde54a9386365f811c28a",
+        "gzipSha256": "399a100f094a311eb0d068102095a4f6b915b8d9f299989c2eb6674f40b5298c",
+        "rawBytes": 46576520,
+        "frames": 101954,
+        "types": {
+          "1": 100784,
+          "2": 514,
+          "3": 514,
+          "4": 142
+        },
+        "ackCount": 142,
+        "ackMapSha256": "6261e0f74353c1a177c0560ba04702ccfb39be06f2f1bee2947b44270428d753",
+        "ackWorlds": [
+          "world|20261228|dimension=0"
+        ]
+      },
+      "rows": [
+        {
+          "enabled": false,
+          "target": [
+            7,
+            -2
+          ],
+          "root": [
+            6,
+            -3
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "oldIndex": 18,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 1364,
+          "requestAgeMillis": 153980,
+          "priorDeferrals": 124,
+          "requestIdentity": 1726603393,
+          "chosenWallMs": 1798865975638,
+          "wallMs": 1798865975641,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 0,
+          "matchedTargets": 3,
+          "eligibleOutside": 146,
+          "action": "defer",
+          "success": true,
+          "line": 6380,
+          "priorBarrier": [
+            4896,
+            "waiting",
+            "04:59:03"
+          ],
+          "nextBarrierReady": [
+            7067,
+            "ready",
+            "04:59:55"
+          ],
+          "anchorPopulationAfter": [
+            7063,
+            "04:59:55"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            7,
+            -2
+          ],
+          "root": [
+            6,
+            -3
+          ],
+          "anchor": [
+            11,
+            2
+          ],
+          "oldIndex": 17,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 1375,
+          "requestAgeMillis": 155511,
+          "priorDeferrals": 125,
+          "requestIdentity": 1726603393,
+          "chosenWallMs": 1798865977169,
+          "wallMs": 1798865977170,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 1,
+          "matchedTargets": 3,
+          "eligibleOutside": 164,
+          "action": "defer",
+          "success": true,
+          "line": 6416,
+          "priorBarrier": [
+            4896,
+            "waiting",
+            "04:59:03"
+          ],
+          "nextBarrierReady": [
+            7067,
+            "ready",
+            "04:59:55"
+          ],
+          "anchorPopulationAfter": [
+            7063,
+            "04:59:55"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        }
+      ],
+      "controlled": {
+        "positive": false,
+        "arm": [],
+        "attempt": [],
+        "terminal": [],
+        "launchRows": [],
+        "reason": "not enabled"
+      },
+      "state": "CLIENT_MOTION_COMPLETE",
+      "error": null,
+      "serverExit": 0,
+      "raw": 142,
+      "acks": 142,
+      "sharedWindows": {
+        "survival-walk": [
+          1798865937172,
+          1798865969114
+        ],
+        "survival-sprint": [
+          1798865969176,
+          1798866001118
+        ]
+      },
+      "rawMarkerCount": 2,
+      "configured": {
+        "controlledOneShot": false,
+        "controlledTrace": true,
+        "verifyMirror": true
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 118.781,
+        "R16FixtureB": 118.781
+      }
+    },
+    "off-cold": {
+      "physicalWAL": {
+        "rawSha256": "e0faf10416d929a57b7f64dae1ae6161d37a8f1b0a2e65be0687e301e2fbf7b6",
+        "gzipSha256": "fd4c2d53a8b11d2c680eb462fc06e80de86d218632853d9de51022f24d2b420e",
+        "rawBytes": 61560618,
+        "frames": 141094,
+        "types": {
+          "1": 139578,
+          "2": 655,
+          "3": 655,
+          "4": 206
+        },
+        "ackCount": 206,
+        "ackMapSha256": "c05d00a58ab6ae61229ce3dab02072a3989ae91606fcdda5b77e61b3bec017a9",
+        "ackWorlds": [
+          "world|20261228|dimension=0"
+        ]
+      },
+      "rows": [
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -3
+          ],
+          "root": [
+            11,
+            -4
+          ],
+          "anchor": [
+            16,
+            0
+          ],
+          "oldIndex": 23,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 945,
+          "requestAgeMillis": 77380,
+          "priorDeferrals": 87,
+          "requestIdentity": 1034452698,
+          "chosenWallMs": 1798866134382,
+          "wallMs": 1798866134384,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 3,
+          "matchedTargets": 3,
+          "eligibleOutside": 187,
+          "action": "defer",
+          "success": true,
+          "line": 2085,
+          "priorBarrier": [
+            996,
+            "waiting",
+            "05:01:47"
+          ],
+          "nextBarrierReady": [
+            2538,
+            "ready",
+            "05:02:28"
+          ],
+          "anchorPopulationAfter": [
+            2535,
+            "05:02:27"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -2
+          ],
+          "root": [
+            11,
+            -3
+          ],
+          "anchor": [
+            16,
+            0
+          ],
+          "oldIndex": 13,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 956,
+          "requestAgeMillis": 81467,
+          "priorDeferrals": 88,
+          "requestIdentity": 1034452698,
+          "chosenWallMs": 1798866138467,
+          "wallMs": 1798866138468,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 4,
+          "matchedTargets": 3,
+          "eligibleOutside": 202,
+          "action": "defer",
+          "success": true,
+          "line": 2208,
+          "priorBarrier": [
+            1156,
+            "waiting",
+            "05:01:50"
+          ],
+          "nextBarrierReady": [
+            2539,
+            "ready",
+            "05:02:28"
+          ],
+          "anchorPopulationAfter": [
+            2535,
+            "05:02:27"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -4
+          ],
+          "root": [
+            11,
+            -5
+          ],
+          "anchor": [
+            16,
+            0
+          ],
+          "oldIndex": 11,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 967,
+          "requestAgeMillis": 81938,
+          "priorDeferrals": 89,
+          "requestIdentity": 1034452698,
+          "chosenWallMs": 1798866138939,
+          "wallMs": 1798866138939,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 0,
+          "matchedTargets": 3,
+          "eligibleOutside": 198,
+          "action": "defer",
+          "success": true,
+          "line": 2229,
+          "priorBarrier": [
+            1005,
+            "waiting",
+            "05:01:47"
+          ],
+          "nextBarrierReady": [
+            2537,
+            "ready",
+            "05:02:27"
+          ],
+          "anchorPopulationAfter": [
+            2535,
+            "05:02:27"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -3
+          ],
+          "root": [
+            11,
+            -4
+          ],
+          "anchor": [
+            16,
+            0
+          ],
+          "oldIndex": 11,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 978,
+          "requestAgeMillis": 84991,
+          "priorDeferrals": 90,
+          "requestIdentity": 1034452698,
+          "chosenWallMs": 1798866141992,
+          "wallMs": 1798866141992,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 5,
+          "checkedTargets": 5,
+          "rotationStart": 2,
+          "matchedTargets": 4,
+          "eligibleOutside": 183,
+          "action": "defer",
+          "success": true,
+          "line": 2322,
+          "priorBarrier": [
+            996,
+            "waiting",
+            "05:01:47"
+          ],
+          "nextBarrierReady": [
+            2538,
+            "ready",
+            "05:02:28"
+          ],
+          "anchorPopulationAfter": [
+            2535,
+            "05:02:27"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -1
+          ],
+          "root": [
+            11,
+            -2
+          ],
+          "anchor": [
+            16,
+            3
+          ],
+          "oldIndex": 33,
+          "slot": 9,
+          "limit": 11,
+          "opportunity": 989,
+          "requestAgeMillis": 88275,
+          "priorDeferrals": 91,
+          "requestIdentity": 1064726591,
+          "chosenWallMs": 1798866145277,
+          "wallMs": 1798866145278,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 4,
+          "checkedTargets": 4,
+          "rotationStart": 3,
+          "matchedTargets": 1,
+          "eligibleOutside": 173,
+          "action": "defer",
+          "success": true,
+          "line": 2444,
+          "priorBarrier": [
+            1605,
+            "waiting",
+            "05:02:05"
+          ],
+          "nextBarrierReady": [
+            3480,
+            "ready",
+            "05:02:56"
+          ],
+          "anchorPopulationAfter": [
+            3471,
+            "05:02:56"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        },
+        {
+          "enabled": false,
+          "target": [
+            12,
+            -1
+          ],
+          "root": [
+            11,
+            -2
+          ],
+          "anchor": [
+            16,
+            3
+          ],
+          "oldIndex": 20,
+          "slot": 10,
+          "limit": 11,
+          "opportunity": 1011,
+          "requestAgeMillis": 90700,
+          "priorDeferrals": 93,
+          "requestIdentity": 1064726591,
+          "chosenWallMs": 1798866147703,
+          "wallMs": 1798866147703,
+          "nearRoots": 3,
+          "neighborReads": 15,
+          "state5Targets": 4,
+          "checkedTargets": 4,
+          "rotationStart": 2,
+          "matchedTargets": 1,
+          "eligibleOutside": 162,
+          "action": "defer",
+          "success": true,
+          "line": 2517,
+          "priorBarrier": [
+            1605,
+            "waiting",
+            "05:02:05"
+          ],
+          "nextBarrierReady": [
+            3480,
+            "ready",
+            "05:02:56"
+          ],
+          "anchorPopulationAfter": [
+            3471,
+            "05:02:56"
+          ],
+          "phase": "survival-sprint",
+          "actualActionExpected": true,
+          "positive": true
+        }
+      ],
+      "controlled": {
+        "positive": false,
+        "arm": [],
+        "attempt": [],
+        "terminal": [],
+        "launchRows": [],
+        "reason": "not enabled"
+      },
+      "state": "CLIENT_MOTION_COMPLETE",
+      "error": null,
+      "serverExit": 0,
+      "raw": 64,
+      "acks": 206,
+      "sharedWindows": {
+        "survival-walk": [
+          1798866100739,
+          1798866132715
+        ],
+        "survival-sprint": [
+          1798866132745,
+          1798866164719
+        ]
+      },
+      "rawMarkerCount": 6,
+      "configured": {
+        "controlledOneShot": false,
+        "controlledTrace": true,
+        "verifyMirror": true
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 46.094,
+        "R16FixtureB": 46.094
+      }
+    },
+    "on": {
+      "physicalWAL": {
+        "rawSha256": "088eb28c77649e1b3e9e2e5afeb105da660ca176f1e0e3bbd3b6bf8b054332ff",
+        "gzipSha256": "cc930b56c926f92c6eb5dd3ac435f30d3b056989c37437eda31ed9199fb28e02",
+        "rawBytes": 49248674,
+        "frames": 108878,
+        "types": {
+          "1": 107672,
+          "2": 531,
+          "3": 531,
+          "4": 144
+        },
+        "ackCount": 144,
+        "ackMapSha256": "b69f1758b23ed780aa0df2fa705b6fea920cf6c7fea79803e318750769109491",
+        "ackWorlds": [
+          "world|20261228|dimension=0"
+        ]
+      },
+      "rows": [],
+      "controlled": {
+        "positive": false,
+        "arm": [],
+        "attempt": [],
+        "terminal": [],
+        "launchRows": [],
+        "reason": "no complete same-identity arm/attempt/launch"
+      },
+      "state": "CLIENT_MOTION_COMPLETE",
+      "error": null,
+      "serverExit": 0,
+      "raw": 144,
+      "acks": 144,
+      "sharedWindows": {
+        "survival-walk": [
+          1798866361016,
+          1798866392972
+        ],
+        "survival-sprint": [
+          1798866393020,
+          1798866424976
+        ]
+      },
+      "rawMarkerCount": 0,
+      "configured": {
+        "controlledOneShot": true,
+        "controlledTrace": true,
+        "verifyMirror": true
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 124.817,
+        "R16FixtureB": 137.867
+      }
+    },
+    "on-cold": {
+      "physicalWAL": {
+        "rawSha256": "9e060b987b7ea014d03d0d454faf5e2e4fdf43c4b8d544df9d78ab9d3c2f202a",
+        "gzipSha256": "9605dc2752942db0f5eed18a840eeac93540976386de03df4f3cb2729755d18b",
+        "rawBytes": 54703727,
+        "frames": 123268,
+        "types": {
+          "1": 121941,
+          "2": 581,
+          "3": 581,
+          "4": 165
+        },
+        "ackCount": 165,
+        "ackMapSha256": "0f8be2977364ea26f40219e0a013f23a12fbad9d79d74420ea20ad1f63e4822f",
+        "ackWorlds": [
+          "world|20261228|dimension=0"
+        ]
+      },
+      "rows": [],
+      "controlled": {
+        "positive": false,
+        "arm": [],
+        "attempt": [],
+        "terminal": [],
+        "launchRows": [],
+        "reason": "not enabled"
+      },
+      "state": "CLIENT_FAILED",
+      "error": null,
+      "serverExit": 0,
+      "raw": 21,
+      "acks": 165,
+      "sharedWindows": {},
+      "rawMarkerCount": 0,
+      "configured": {
+        "controlledOneShot": false,
+        "controlledTrace": true,
+        "verifyMirror": true
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 49.578,
+        "R16FixtureB": 49.578
+      }
+    }
+  },
+  "productionAcceptance": false,
+  "selected": false,
+  "run": 53250822891,
+  "job": 164907460562,
+  "artifactId": 18447820293,
+  "onColdClientFailure": "pair-evidence/on-cold/R16FixtureA.log\nLOCAL_RECEIVED_COORD 7 3 bytes=25544 atNanos=882110994959\nLOCAL_RECEIVED_COORD 11 -3 bytes=26361 atNanos=882376738968\nLOCAL_RECEIVED_COORD 9 -4 bytes=27963 atNanos=882951081417\nLOCAL_RECEIVED_COORD 8 -4 bytes=28610 atNanos=883077896449\nLOCAL_RECEIVED_COORD 10 -4 bytes=26305 atNanos=883265944717\nLOCAL_RECEIVED_COORD 10 -5 bytes=26956 atNanos=883409583859\nLOCAL_RECEIVED_COORD 9 -5 bytes=29480 atNanos=883643761915\nLOCAL_RECEIVED_COORD 11 -4 bytes=25730 atNanos=883858063474\nLOCAL_RECEIVED_COORD 11 -5 bytes=27117 atNanos=884029963007\nLOCAL_EXACT_NONEMPTY_CHUNK_COUNT 71\nException in thread \"main\" java.lang.IllegalStateException: cold settle bounded native grounded witness absent\n\tat NativeTerraOfflineSpawnProbe.main(NativeTerraOfflineSpawnProbe.java:286)\npair-evidence/on-cold/R16FixtureB.log\nLOCAL_ROUTE_STALL mode=survival-walk tick=120 current=Cell[x=97, y=65, z=1, jumpClear=true] target=null mapColumns=166 grounded=true fresh=true feetY=65.00000274658203\nLOCAL_RECEIVED_COORD 7 3 bytes=25544 atNanos=882111285447\nLOCAL_ROUTE_STALL mode=survival-walk tick=160 current=Cell[x=97, y=65, z=1, jumpClear=true] target=null mapColumns=166 grounded=true fresh=true feetY=65.00000274658203\nLOCAL_RECEIVED_COORD 11 -3 bytes=26361 atNanos=882376539736\nLOCAL_RECEIVED_COORD 9 -4 bytes=27963 atNanos=882951618780\nLOCAL_RECEIVED_COORD 8 -4 bytes=28610 atNanos=883077255634\nLOCAL_RECEIVED_COORD 10 -4 bytes=26305 atNanos=883266534011\nLOCAL_RECEIVED_COORD 10 -5 bytes=26956 atNanos=883407887584\nLOCAL_RECEIVED_COORD 9 -5 bytes=29480 atNanos=883643091017\nLOCAL_RECEIVED_COORD 11 -4 bytes=25730 atNanos=883858671299\nLOCAL_RECEIVED_COORD 11 -5 bytes=27117 atNanos=884029381181\nLOCAL_ROUTE_STALL mode=survival-walk tick=200 current=Cell[x=97, y=65, z=1, jumpClear=true] target=null mapColumns=166 grounded=true fresh=true feetY=65.00000274658203\n",
+  "mechanismConclusion": "No raw ON fresh or ON cold P121_STAGE755 marker at all, including actual defer/action or binding failure. The known-coordinate gate cannot be blamed or broadened: no concrete naturally selected candidate of any coordinate observed in ON. OFF 2+6 baseline deferrals were genuine and both frames durably closed; no same request/barrier arm/attempt/launch proof. No rerun or selection on missing opportunity. Cold red is client bounded native grounded witness absent, not ACK loss: all 144 prior ACKs retained; no common per-arm newly observed raw blocks (0)."
+}
