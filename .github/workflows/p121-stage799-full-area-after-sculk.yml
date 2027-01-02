@@ -1,0 +1,542 @@
+name: P121 Stage799 exact saved-area r512 generated vibration default repeat (cloud only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage799-full-area-after-sculk/**','.github/workflows/p121-stage799-full-area-after-sculk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  saved-area:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download exact Stage703 cloud-only kit and verify entire immutable package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir archived705 stage703 build705
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o archived705/outer.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  archived705/outer.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('archived705/outer.zip') as z:
+              members=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip']
+              assert len(members)==1 and z.testzip() is None
+              with z.open(members[0]) as src,open('archived705/kit.zip','xb') as dst:
+                  import shutil
+                  shutil.copyfileobj(src,dst)
+          PY
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived705/kit.zip' | sha256sum -c
+          unzip -tq archived705/kit.zip
+          unzip -q archived705/kit.zip -d stage703
+          (cd stage703 && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage703/powernukkitx.jar' | sha256sum -c
+          echo '6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  stage703/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          cp stage703/powernukkitx.jar build705/production-core.jar
+          python3 - <<'PY' | tee build705/exact-input.log
+          import json,hashlib,zipfile
+          from pathlib import Path
+          p=Path('stage703')
+          m=json.loads((p/'MANIFEST.json').read_text())
+          v=json.loads((p/'STAGE695-COMPOSITION-PROOF.json').read_text())
+          q=json.loads((p/'STAGE703-COMPOSITION-PROOF.json').read_text())
+          assert not q['productionAcceptance'] and not q['combinedRuntimeTested'] and not q['liveDeploy']
+          assert q['newFlagDefault']=={'pnxterra.stage696.closeScheduled':False} and q['nativeCloseEvidence']['positive']['specificPositive'] is True and not q['nativeCloseEvidence']['inconclusive']['specificPositive']
+          assert set(q['adapter']['changed'])=={'org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class'} and not q['adapter']['added']
+          assert q['adapter']['newSHA256']==m['adapter'] and q['retainedCoreSHA256']==m['core']
+          assert (p/'.pnxterra-nexuz-bench').read_bytes()==b'PNXRTP-NEXUZ-BENCH-v1\n' and not (p/'.pnxterra-nexuz-bench').is_symlink()
+          assert m['status']=='cloud-test-only' and not m['productionAcceptance'] and not m['liveDeploymentAuthorized']
+          assert m['stage695']['actorViewerCleanupAlwaysOn'] and m['stage695']['excludedStage684PlayerHook'] and m['stage695']['explicitPathBoundCloudMarkerRequired']
+          assert not v['productionAcceptance'] and not v['combinedRuntimeAcceptance'] and not v['liveDeploy']
+          assert v['actorComponent']['passSpecificViewerLifetime'] and v['cacheDonorEntryEquality']['identical']
+          assert not (p/'start.sh').exists() and not (p/'.pnxterra-stage695-cloud-test').exists()
+          assert not (p/'engine').exists() and not (p/'plugins/PNX-Terra/journal').exists()
+          assert {q.relative_to(p).as_posix() for q in (p/'worlds').rglob('*') if q.is_file()}=={'worlds/world/config.json'}
+          with zipfile.ZipFile(p/'powernukkitx.jar') as z:
+              assert 'org/powernukkitx/network/process/auth/OfflineSelfSignedChain.class' not in z.namelist()
+              assert hashlib.sha256(z.read('org/powernukkitx/Player.class')).hexdigest()==v['retainedStage680PlayerSHA']
+          with zipfile.ZipFile(p/'plugins/PNX-Terra-1.0.0.jar') as z:
+              assert hashlib.sha256(z.read('org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class')).hexdigest()=='b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94'
+          print('P121_STAGE705_EXACT_INPUT Stage703 pinned core and adapter; identical native engine, actor and close ownership candidates shared both arms, no release')
+          PY
+      - name: Exact selected sparse verify-only adapter overlay and immutable mirror contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage712-sparse-verify-mirror
+          test "$(git hash-object "$S/InjectStage712.java")" = eb18d21aa9fa11d0ddccaf18627728fd9f64587c
+          test "$(git hash-object "$S/SparseVerifyMirror712.java")" = 36184b3f44185e93311c25ed11abc360722329a9
+          test "$(git hash-object "$S/SparseVerifyContracts712.java")" = cc219cb50a5829e3259947f77a342f0665038f0e
+          test "$(git hash-object "$S/overlay.py")" = 3b0d013dcec4a11bf706c2dff1ced8a2acea91d0
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          A=stage703/plugins/PNX-Terra-1.0.0.jar
+          mkdir -p build705/{712-tools,712-classes,712-contracts}
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/production-core.jar -d build705/712-tools "$X" "$S/InjectStage712.java"
+          java -cp build705/712-tools:build705/production-core.jar InjectStage712 "$A" build705/712-classes | tee build705/exact-sparse-mirror.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$A:build705/production-core.jar" -d build705/712-classes "$S/SparseVerifyMirror712.java"
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "build705/712-classes:$A:build705/production-core.jar" -d build705/712-contracts "$S/SparseVerifyContracts712.java"
+          for flag in false true; do
+            java -Xverify:all "-Dpnxterra.stage712.verifyMirror=$flag" -cp "build705/712-contracts:build705/712-classes:$A:build705/production-core.jar" org.powernukkitx.terra.crosschunk.bounds.SparseVerifyContracts712 | tee -a build705/exact-sparse-mirror.log
+          done
+          # Exact original Stage712 class images identical on both original red jobs; no candidate edits.
+          echo '181e10b7c5f3990fe1783d37e9fbacf2e3497b3a0779dab948b230c43f9881ce  build705/712-classes/org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class' | sha256sum -c
+          echo 'bb3a80abd886a7e90a5ad50bfc94e9cf7aa5654151c1388d9bdf146b89091fc1  build705/712-classes/org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class' | sha256sum -c
+          echo '59fc8cedc7b3d7f8b322fce9259a9ce9d3778af7c55d1c807cb1117056215ee3  build705/712-classes/org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class' | sha256sum -c
+          python3 "$S/overlay.py" "$A" build705/712-classes build705/712-adapter.jar | tee -a build705/exact-sparse-mirror.log
+          java -Xverify:all -cp "build705/712-tools:build705/712-adapter.jar:build705/production-core.jar" ExactClassComposition verify org.powernukkitx.terra.crosschunk.bounds.P121SparseReach org.powernukkitx.terra.crosschunk.bounds.SparseVerifyMirror712 | tee -a build705/exact-sparse-mirror.log
+          sha256sum build705/712-adapter.jar | cut -d' ' -f1 > build705/712-adapter-sha.txt
+      - name: Download exact successful Stage763 build-only metrics artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18453550529/zip" -o build705/stage763-metrics.zip
+          echo 'a7a8d588c59cbf321a1ac9566c1f3be4c38a5bf940079058781180d74b25a879  build705/stage763-metrics.zip' | sha256sum -c
+          unzip -tq build705/stage763-metrics.zip
+      - name: Prepare exact local transport, Stage712 verify-only mirror, unchanged native core and Stage763 metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          Q=recovery-r16/candidates/stage705-combined-close-grounded-pair
+          I683=recovery-r16/candidates/stage683-live-normal-view-rank
+          V=PNX-Terra-stages1-36-unified-candidate/validation
+          P=recovery-r16/candidates/stage659-native-survival-edge-motion
+          git fetch --depth 1 origin 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          test "$(git rev-parse FETCH_HEAD)" = 64ffa95e35739cae1a70ef655d2d9dfa53399dda
+          mkdir -p build705/auth-src/src/main/java/org/powernukkitx/network/process/{handler,auth} build705/{auth-classes,probe-classes,metrics-classes}
+          test "$(git hash-object src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java)" = 1c28fc5e4c2829615f226ddd23a5e94b38ab5de8
+          cp src/main/java/org/powernukkitx/network/process/handler/LoginHandler.java build705/auth-src/src/main/java/org/powernukkitx/network/process/handler/
+          git show "FETCH_HEAD:$V/fixture-offline-selfsigned-local-auth.patch" > build705/auth.patch
+          test "$(git hash-object build705/auth.patch)" = 7beed69d57406e732c47273143c6b3591aaddf4c
+          (cd build705/auth-src && patch -p1 < ../auth.patch)
+          curl -fsSL --retry 5 --retry-max-time 90 https://repo.maven.apache.org/maven2/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar -o build705/lombok.jar
+          echo '3488a4e9994c26596baaceebee58cad36a50e3bdaec5be72b5834d3c3b560306  build705/lombok.jar' | sha256sum -c
+          javac --release 25 -cp "build705/production-core.jar:build705/lombok.jar" -processorpath build705/lombok.jar -implicit:none -sourcepath '' -d build705/auth-classes $(find build705/auth-src -name '*.java')
+          python3 - <<'PY'
+          import hashlib,pathlib,zipfile
+          root=pathlib.Path('build705/auth-classes'); p='org/powernukkitx/network/process/'
+          changes={x.relative_to(root).as_posix():x.read_bytes() for x in root.rglob('*.class')}
+          assert changes and all(n.startswith((p+'handler/LoginHandler',p+'auth/OfflineSelfSignedChain')) for n in changes),changes.keys()
+          assert p+'handler/LoginHandler.class' in changes
+          before='build705/production-core.jar';after='build705/fixture-core.jar'
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after,'w') as b:
+              assert len(set(a.namelist()))==len(a.namelist())
+              for e in a.infolist():b.writestr(e,changes[e.filename] if e.filename in changes else a.read(e))
+              for n in sorted(set(changes)-set(a.namelist())):b.writestr(n,changes[n],compress_type=zipfile.ZIP_DEFLATED)
+          with zipfile.ZipFile(before) as a,zipfile.ZipFile(after) as b:
+              h=lambda z,n:hashlib.sha256(z.read(n)).digest()
+              diff={n for n in a.namelist() if h(a,n)!=h(b,n)}
+              assert diff<=set(changes) and set(b.namelist())-set(a.namelist())==set(changes)-set(a.namelist())
+          print('P121_STAGE705_LOCAL_AUTH_ONLY',sorted(changes))
+          PY
+          # Stage378 is strictly inside the disposable *local* fixture core.
+          # The production-core.jar above stays exact and is never updated.
+          I=recovery-r16/candidates/stage378-offline-identity
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$I/InjectOfflinePlayerUuid.java")" = ed0effd958f01be01971019172027a5a3bb5b171
+          test "$(git hash-object "$I/OfflinePlayerUuid.java")" = 4b1f096c91f83216588165defa51204daf7f7fa5
+          test "$(git hash-object "$I/OfflinePlayerUuidContracts.java")" = 4a8cf46150af5a0162169a5cc6b8c43a1b5a18e7
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          test "$(git hash-object "$I683/ProveFixtureIdentity683.java")" = 59e6c67a8862ded3e22c64a03d2292aca9c77e1b
+          test "$(git hash-object "$I683/fixture-identity-overlay.py")" = e26b3566dbf0a352b647150c06b299f9f617b990
+          mkdir -p build705/{identity-transform,identity-classes,identity-contracts}
+          javac --release 25 -proc:none -cp build705/production-core.jar -d build705/identity-transform "$I/InjectOfflinePlayerUuid.java" "$X" "$I683/ProveFixtureIdentity683.java"
+          mv build705/fixture-core.jar build705/fixture-before-identity.jar
+          java -cp build705/identity-transform:build705/production-core.jar InjectOfflinePlayerUuid build705/fixture-before-identity.jar build705/identity-classes | tee build705/exact-fixture-identity.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/fixture-before-identity.jar -d build705/identity-classes "$I/OfflinePlayerUuid.java"
+          java -cp build705/identity-transform:build705/production-core.jar ProveFixtureIdentity683 build705/fixture-before-identity.jar build705/identity-classes | tee -a build705/exact-fixture-identity.log
+          python3 "$I683/fixture-identity-overlay.py" build705/fixture-before-identity.jar build705/identity-classes build705/fixture-core.jar build705/production-core.jar | tee -a build705/exact-fixture-identity.log
+          python3 - <<'PY' | tee -a build705/exact-fixture-identity.log
+          import zipfile,hashlib
+          p='org/powernukkitx/'
+          with zipfile.ZipFile('build705/production-core.jar') as l,zipfile.ZipFile('build705/fixture-core.jar') as r:
+              left=set(l.namelist());right=set(r.namelist())
+              def sha(z,n):return hashlib.sha256(z.read(n)).hexdigest()
+              assert left<=right and len(left)==len(l.namelist()) and len(right)==len(r.namelist())
+              allowed=lambda n:n in (p+'Player.class',p+'Server.class',p+'OfflinePlayerUuid.class') or n.startswith((p+'network/process/handler/LoginHandler',p+'network/process/auth/OfflineSelfSignedChain'))
+              assert all(allowed(n) for n in right-left)
+              assert all(allowed(n) for n in left if sha(l,n)!=sha(r,n))
+              pins={p+'level/PlayerChunkManager.class':'3f5539749918d335f8b98bf68f59584cae50c230241ca431745dcd5d3525668c',p+'level/ActorViewCleanup.class':'728e7da6aa96ff964d0da45d7dc9d63b3ecbdc989a6043a2244350b91e38e030',p+'NexuzActorLifecycleTrace.class':'d45e8362c2fd2d70063d04d883e34e56fa4b9094fb517d7b8bcca0a80c8cb3be'}
+              assert all(sha(l,n)==sha(r,n)==h for n,h in pins.items())
+          print('P121_STAGE705_LOCAL_FIXTURE_DELTA exact actor lifetime cleanup retained; only local auth and UUID identity differ')
+          PY
+          javac --release 25 -proc:none -cp build705/fixture-core.jar -d build705/identity-contracts "$I/OfflinePlayerUuidContracts.java"
+          java -Xverify:all -cp build705/identity-contracts:build705/fixture-core.jar org.powernukkitx.OfflinePlayerUuidContracts | tee -a build705/exact-fixture-identity.log
+          java -Xverify:all -cp build705/identity-transform:build705/fixture-core.jar ExactClassComposition verify org.powernukkitx.Player org.powernukkitx.Server org.powernukkitx.OfflinePlayerUuid | tee -a build705/exact-fixture-identity.log
+          D=recovery-r16/candidates/stage767-native-owner-phase-windows
+          python3 "$D/verify_artifact.py" build705/stage763-metrics.zip build705/production-core.jar build705/fixture-core.jar build705/712-adapter.jar build705/NetworkReadinessProbe.jar build705/767-metrics-proof.json | tee build705/767-metrics-proof.log
+          java -Xverify:all -cp build705/identity-transform:build705/fixture-core.jar:build705/712-adapter.jar ExactClassComposition verify org.powernukkitx.level.Level org.powernukkitx.level.generator.ChunkGenerationManager org.powernukkitx.level.PlayerChunkManager org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler org.powernukkitx.terra.crosschunk.bounds.P121SparseReach | tee -a build705/767-metrics-proof.log
+          sha256sum build705/fixture-core.jar | cut -d' ' -f1 > build705/767-fixture-core-sha.txt
+          sha256sum build705/NetworkReadinessProbe.jar | cut -d' ' -f1 > build705/767-metrics-sha.txt
+          test "$(git hash-object "$P/NativeTerraOfflineSpawnProbe.java")" = ae6d53b5966fd9e98814c6ce88d1dec966811ba2
+          test "$(git hash-object "$P/R16NetworkReadinessProbe.java")" = 256f7fe421283261babb5551fbc60755a44a8a51
+          echo 'e6498a6cf5c7e1bb9ad59df926e6a4edda9df0cd2c7f5b126f225259184d61d4  recovery-r16/candidates/stage735b-primary-frontier-trail/NativeTerraOfflineSpawnProbe.java' | sha256sum -c
+          javac --release 25 -proc:none -cp build705/fixture-core.jar -d build705/probe-classes recovery-r16/candidates/stage735b-primary-frontier-trail/NativeTerraOfflineSpawnProbe.java
+          java -cp build705/probe-classes:build705/fixture-core.jar NativeTerraOfflineSpawnProbe route-contract
+          test "$(git hash-object recovery-r16/candidates/stage735b-primary-frontier-trail/analyze.py)" = 800e50493b99ebf04c3120cb714f8e14fde3e126
+          test "$(git hash-object recovery-r16/candidates/stage743-native-barrier-blockers/analyze.py)" = 869471f9415268c017af978ccaea8cc0047de261
+          test "$(git hash-object recovery-r16/candidates/stage763-owner-cadence-phase-audit/replay.py)" = 28d258b59c09aeab3fe46ee1645e26b867045562
+          python3 "$D/derive.py"
+          python3 "$D/analyze.py" --self-test | tee build705/767-parser-contract.log
+          test "$(git hash-object recovery-r16/candidates/stage737-retained-moving-receipt-audit/crc_hw.c)" = 48eede2be37e6620f20113dab7ab2329f5798ace
+          gcc -O3 -shared -fPIC -msse4.2 recovery-r16/candidates/stage737-retained-moving-receipt-audit/crc_hw.c -o build705/743-crc.so
+          cp -a stage703 build705/fixture-template
+          root=build705/fixture-template
+          mkdir "$root/engine" "$root/plugins/R16NetworkReadinessProbe"
+          cp build705/fixture-core.jar "$root/engine/powernukkitx.jar"
+          cp build705/NetworkReadinessProbe.jar "$root/plugins/"
+          find "$root/resource_packs" -name '*.mcpack' -type f -delete
+          cp build705/712-adapter.jar "$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp build705/712-adapter.jar "$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp stage703/powernukkitx.jar build705/production-core.jar
+          cmp stage703/powernukkitx.jar "$root/powernukkitx.jar"
+          diff -qr stage703/plugins/PNX-Terra/packs "$root/plugins/PNX-Terra/packs"
+          diff -qr stage703/plugins/PNX-Terra/addons "$root/plugins/PNX-Terra/addons"
+          test ! -e "$root/worlds/world/db" && test ! -e "$root/plugins/PNX-Terra/journal"
+      - name: Verify exact completed Stage771 class archive and actual raw method semantics before native start
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage773-native-prearm-local-session
+          P=recovery-r16/candidates/stage771-prearm-local-session-trace
+          mkdir -p build771/proof
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18454404899/zip" -o build771/771-archive.zip
+          python3 "$S/extract.py" build771/771-archive.zip build771 | tee build771/proof/archive.log
+          test "$(git hash-object "$P/overlay.py")" = 26a8b041320b213c6b0538c0abe58719f61dcddd
+          python3 "$P/overlay.py" build705/fixture-core.jar build771/trace-classes build771/fixture-trace.jar build771/proof/overlay.json | tee build771/proof/overlay.log
+          C=recovery-r16/candidates/stage773c-exact-raw-method-preparation
+          B=recovery-r16/candidates/stage773b-preparation-bytecode-capture
+          E=recovery-r16/evidence/stage773b-independent-raw-bytecode-proof
+          test "$(git hash-object "$B/capture.py")" = 7172ae131fb80754703ec4dd917f007787a609b4
+          test "$(git hash-object "$E/rawcomp.py")" = 7c4ead185f8ece3862f809be138983919088e015
+          test "$(git hash-object "$E/proof.json")" = 023fcd5465488873f91a3580275f94913ed9ce13
+          python3 "$E/rawcomp.py" --self-test | tee build771/proof/rawcomp-contract.log
+          python3 "$B/capture.py" build705/fixture-core.jar build771/fixture-trace.jar build705/probe-classes build771/probe-classes build771/proof/raw-capture | tee build771/proof/capture.log
+          python3 "$C/gate.py" build771/proof/raw-capture "$C/class-pins.json" "$E/rawcomp.py" "$E/proof.json" build771/proof | tee build771/proof/raw-gate.log
+          cp build771/fixture-trace.jar build705/fixture-template/engine/powernukkitx.jar
+          sha256sum build771/fixture-trace.jar | cut -d' ' -f1 > build705/767-fixture-core-sha.txt
+          cmp stage703/powernukkitx.jar build705/fixture-template/powernukkitx.jar
+          python3 "$S/derive.py" | tee build771/proof/derive.log
+          python3 "$S/analyze.py" --self-test | tee build771/proof/parser-contract.log
+      - name: Extract exact successful Stage775b metrics helper and bind both actual trace/core class pins
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage776-native-owner-trace-composition
+          mkdir -p build776/proof
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18457217207/zip" -o build776/775b-archive.zip
+          python3 "$S/extract.py" build776/775b-archive.zip build705/NetworkReadinessProbe.jar build771/fixture-trace.jar build776/NetworkReadinessProbe.jar build776/proof/exact-metrics.json | tee build776/proof/exact-metrics.log
+          cp build776/NetworkReadinessProbe.jar build705/fixture-template/plugins/NetworkReadinessProbe.jar
+          echo '2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a' > build705/767-metrics-sha.txt
+          cmp build776/NetworkReadinessProbe.jar build705/fixture-template/plugins/NetworkReadinessProbe.jar
+          cmp build771/fixture-trace.jar build705/fixture-template/engine/powernukkitx.jar
+          cmp stage703/powernukkitx.jar build705/fixture-template/powernukkitx.jar
+          test "$(git hash-object recovery-r16/candidates/stage767-native-owner-phase-windows/analyze.py)" = ccacc6d12de2dd6fd164a195f2f61fc3416ac479
+          python3 "$S/derive.py" | tee build776/proof/derive.log
+          python3 "$S/trace.py" --self-test | tee build776/proof/trace-contract.log
+          python3 build705/stage776-driver/analyze.py --self-test | tee build776/proof/owner-parser-contract.log
+      - name: Exact archived Stage738 donor, radius command and physical proof contracts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p saved-build saved-evidence
+          S=recovery-r16/candidates/saved-area-native-playback
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/18435775970/zip" -o saved-build/738.zip
+          echo 'e134f57160f9cbc5faed7e517059994253745bb0a1b2d264e298b4525f36c6fe  saved-build/738.zip' | sha256sum -c
+          unzip -tq saved-build/738.zip
+          unzip -q saved-build/738.zip -d saved-build/738
+          donor=saved-build/738/stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar
+          echo '058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14  '"$donor" | sha256sum -c
+          grep -qx 'P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true' saved-build/738/stage738-output/candidate-contracts.log
+          grep -qx 'P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true' saved-build/738/stage738-output/candidate-contracts.log
+          javap -p -c -classpath "$donor" ru.leshaxarisha.pnxrtp.PNXRTP > saved-build/stage738-javap.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('saved-build/stage738-javap.txt').read_text()
+          m=re.search(r'  private void setRadius\(.*?\);\n([\s\S]*?)(?=\n  (?:private|public|protected))',s)
+          assert m
+          body=m[1]
+          assert re.search(r'bipush\s+32',body) and re.search(r'sipush\s+10000',body)
+          assert 'Integer.parseInt' in body and 'Field generationRadius:I' in body and 'Method resetPlan:' in body
+          Path('saved-build/radius-proof.txt').write_text(body)
+          print('P121_RADIUS_512_ALLOWED actual donor bounds 32..10000, assignment and reset')
+          PY
+          root=build705/fixture-template
+          target="$root/plugins/PNXRTP-1.2.0-P121.jar"
+          echo '51eb621df7ec3ea634f00ac01467a135f390d5e9030db16ec09aa8dc4fc9b8e7  '"$target" | sha256sum -c
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/template-before.sha256
+          cp "$donor" "$target"
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/template-after.sha256
+          python3 - <<'PY'
+          from pathlib import Path
+          def rows(p):return {l[66:]:l[:64] for l in Path(p).read_text().splitlines()}
+          a=rows('saved-build/template-before.sha256');b=rows('saved-build/template-after.sha256')
+          assert a.keys()==b.keys()
+          assert [k for k in a if a[k]!=b[k]]==['./plugins/PNXRTP-1.2.0-P121.jar']
+          PY
+          python3 "$S/derive.py" | tee saved-build/derive-proof.log
+          cp recovery-r16/candidates/stage776-native-owner-trace-composition/trace.py build705/saved-area-driver/trace_original.py
+          python3 -m py_compile build705/saved-area-driver/*.py
+          python3 build705/saved-area-driver/proof.py
+          python3 build705/saved-area-driver/contracts.py "$PWD/build705/743-crc.so" | tee saved-build/synthetic-contracts.log
+      - name: Exact actual Stage794 journal overlay on byte-proven Stage712 and prior actual evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage796-saved-area-compaction-repeat
+          P=recovery-r16/evidence/stage795-actual-record-only/proof.json
+          test "$(git hash-object "$P")" = beaa812aff5e3fa68987ff0b0f191aa0e015cc45
+          test "$(git hash-object recovery-r16/evidence/stage794-actual-build-only/proof.json)" = 6fbd254dc1df375b8ed7278b11bc7f1521198432
+          test "$(git hash-object recovery-r16/evidence/saved-area-r512-actual-negative-53301204717/proof.json)" = 68adb2d2f08200f8b0c37b59becd41694d445f3b
+          test "$(git hash-object PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalCheckpoint.java)" = b8b188594a6566042ea183ec84fa7d64bed9f68d
+          python3 - "$P" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[1]))
+          assert p['candidateJarSHA']=='af2809137300b6816103136608f7ac96821d09d92da522465c4c6cbffc50348e'
+          assert p['artifactSHA']=='d31dc44f8e82682d8f164e8c7dcb32dbdf49f892459b049ccacff69cde05a0d7'
+          assert p['originalFramesCRC32C']==450021 and p['ackCount']==1405 and p['sameColdAuthorityPhysicalBytes'] and p['recordOnly'] and not p['nativeWorld']
+          PY
+          for pair in '18474394326 stage794.zip' '18473607060 prior-red.zip'; do
+            read -r artifact output <<< "$pair"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "saved-build/$output"
+          done
+          echo '5b12072c488a7188de2f5e4c8468d2e596308d30df5c1fcbd6f4a72b3c8ab18d  saved-build/stage794.zip' | sha256sum -c
+          echo '28769c1a30a08f4e00b2464571ff82961b16f487c25c484f55e5bfcd5953a3e7  saved-build/prior-red.zip' | sha256sum -c
+          mkdir -p saved-build/799
+          test "$(git hash-object recovery-r16/candidates/stage797-generated-vibration-default/pin_stage712.py)" = 895ccc68346105bd6842ff44ed4d5fb7f568a2e0
+          python3 recovery-r16/candidates/stage797-generated-vibration-default/pin_stage712.py build705/712-adapter.jar saved-build/799/712-historical.jar saved-build/799/712-historical-proof.json
+          python3 "$D/compose.py" stage703/plugins/PNX-Terra-1.0.0.jar saved-build/799/712-historical.jar saved-build/stage794.zip build705/796-adapter.jar saved-build/796-composition.json
+          echo '079b54e6a621eba19896df845ecde2bb245c002d08564990abaf3e6b0f89a6f4  build705/796-adapter.jar' | sha256sum -c
+          java -Xverify:all -cp "build705/712-tools:build705/796-adapter.jar:build705/production-core.jar" ExactClassComposition verify org.powernukkitx.terra.crosschunk.journal.PlacementJournal org.powernukkitx.terra.crosschunk.journal.JournalEventSpool org.powernukkitx.terra.crosschunk.journal.JournalMaintenanceGate org.powernukkitx.terra.crosschunk.journal.CanonicalCompactionAdmission794 org.powernukkitx.terra.crosschunk.bounds.P121SparseReach org.powernukkitx.terra.crosschunk.bounds.SparseVerifyMirror712 | tee saved-build/796-link.log
+          root=build705/fixture-template
+          target="$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp build705/712-adapter.jar "$target"
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/796-template-before.sha256
+          cp build705/796-adapter.jar "$target"
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/796-template-after.sha256
+          python3 - <<'PY'
+          from pathlib import Path
+          def rows(p):return {l[66:]:l[:64] for l in Path(p).read_text().splitlines()}
+          a=rows('saved-build/796-template-before.sha256');b=rows('saved-build/796-template-after.sha256')
+          assert a.keys()==b.keys()
+          assert [k for k in a if a[k]!=b[k]]==['./plugins/PNX-Terra-1.0.0.jar']
+          PY
+          sha256sum build705/796-adapter.jar | cut -d' ' -f1 > saved-build/796-adapter-sha.txt
+          python3 "$D/derive796.py" | tee saved-build/796-derive-proof.log
+          python3 -m py_compile build705/saved-area-driver/*.py
+          python3 build705/saved-area-driver/authority_contracts.py "$PWD/build705/743-crc.so" | tee saved-build/796-authority-contracts.log
+          grep -qx 'P121_STAGE796_AUTHORITY_CONTRACTS_PASS checkpointSHA=true strictZlib=true tailCRC=true exactSequence=true uniqueIdentities=true emptyTail=true pairedCompaction=true noNative=true' saved-build/796-authority-contracts.log
+          python3 build705/saved-area-driver/prior.py saved-build/prior-red.zip saved-build/796-prior-maps.json
+          # Original motion/saved-only gates and synthetic contracts remain byte-exact.
+          python3 build705/saved-area-driver/contracts.py "$PWD/build705/743-crc.so" | tee saved-build/796-original-contracts.log
+      - name: Pinned Stage798 actual positive gate, Stage797 adapter, prior3143 physical replay (no probe)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage799-full-area-after-sculk
+          mkdir -p saved-build/799
+          # Missing receipt is an intentional pre-native hard stop, not an optional gate.
+          test -f "$D/stage798-approval.json"
+          python3 - "$D/stage798-approval.json" <<'PY' > saved-build/799/stage798-pins.txt
+          import json,re,sys
+          p=json.load(open(sys.argv[1]))
+          assert set(p)=={'runId','jobId','artifactId','artifactSHA256','artifactBytes','gateSHA256'}
+          assert all(type(p[k]) is int and p[k]>0 for k in ('runId','jobId','artifactId','artifactBytes'))
+          assert all(re.fullmatch('[a-f0-9]{64}',p[k]) for k in ('artifactSHA256','gateSHA256'))
+          print(p['runId'],p['jobId'],p['artifactId'],p['artifactSHA256'],p['artifactBytes'],p['gateSHA256'])
+          PY
+          read -r run job artifact digest bytes gateDigest < saved-build/799/stage798-pins.txt
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$run" -o saved-build/799/stage798-run.json
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$job" -o saved-build/799/stage798-job.json
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" -o saved-build/799/stage798-artifact.json
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o saved-build/799/stage798.zip
+          test "$(stat -c %s saved-build/799/stage798.zip)" = "$bytes"
+          echo "$digest  saved-build/799/stage798.zip" | sha256sum -c
+          python3 - "$D/stage798-approval.json" <<'PY'
+          import hashlib,json,pathlib,sys,zipfile
+          p=json.load(open(sys.argv[1]));root=pathlib.Path('saved-build/799')
+          r,j,m=(json.loads((root/n).read_text()) for n in ('stage798-run.json','stage798-job.json','stage798-artifact.json'))
+          assert r['id']==p['runId'] and r['path']=='.github/workflows/p121-stage798-native-sculk-direct-target.yml'
+          assert r['status']=='completed' and r['conclusion']=='success'
+          assert j['id']==p['jobId'] and j['run_id']==p['runId'] and j['status']=='completed' and j['conclusion']=='success'
+          assert m['id']==p['artifactId'] and m['workflow_run']['id']==p['runId'] and m['size_in_bytes']==p['artifactBytes']
+          assert m['name']=='p121-stage798-native-direct-sculk-target-unaccepted' and m['digest']=='sha256:'+p['artifactSHA256'] and not m['expired']
+          with zipfile.ZipFile(root/'stage798.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              g=z.read('stage798-evidence/stage798-gate.json');assert hashlib.sha256(g).hexdigest()==p['gateSHA256']
+              a=json.loads(g)
+              assert a['targetGate'] and a['oldNegativeExact'] and a['targetFreshNativeAndColdNative']
+              assert a['exactFreshColdWholeAuthority'] and a['sameWitnessPlacementIdentityExceptSequenceAndDefaultPayload'] and not a['productionAcceptance']
+              phases=a['phases'];assert set(phases)=={'old','fresh','cold'}
+              assert phases['old']['actualResult']=='OLD_WITNESS_REPRODUCED' and phases['old']['targetAck'] is None
+              assert phases['fresh']['actualResult']==phases['cold']['actualResult']=='TARGET_WITNESS_PASS'
+              assert phases['fresh']['targetAck']==phases['cold']['targetAck'] and phases['fresh']['targetAck']
+              w=phases['fresh']['targetWitness'];assert w==phases['cold']['targetWitness'] and w['decodedExact']['PNXTerraIntentHash']=='4f10ee06f99cd36d1601f64d71268064b5910e7f9388d04707ed7881e1041620'
+              assert w['pos']==[-13,-26,-478] and w['decodedExact']['VibrationListener']=={'selector':{}}
+              (root/'stage798-exact-gate.json').write_bytes(g)
+          print('P121_STAGE799_STAGE798_ACTUAL_GREEN_BOUND',p['runId'],p['artifactId'])
+          PY
+          for pair in '18483036750 candidate797.zip' '18481537270 prior796.zip'; do
+            read -r artifact output <<< "$pair"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "saved-build/799/$output"
+          done
+          echo '375d238eda8c19c2de9e8afb1ef1ff84224f22131f4e4d6c88b55965ae34247c  saved-build/799/candidate797.zip' | sha256sum -c
+          echo '5183c9b3cae3629dec5eb23498507937deb3916ab07f3076ba234e444b005c5d  saved-build/799/prior796.zip' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          root=pathlib.Path('saved-build/799')
+          def h(b):return hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(root/'candidate797.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist()))==11 and z.testzip() is None
+              p=z.read('stage797-output/797-proof.json')
+              assert h(p)=='c0575c56285a34ce18178c8d53c642f50046da0f6731c9681cd60fc350c8a50d'
+              p=json.loads(p)
+              assert p['stage796AdapterSHA']=='079b54e6a621eba19896df845ecde2bb245c002d08564990abaf3e6b0f89a6f4'
+              assert p['unchangedArchiveMembers']==6340 and p['unchangedFullMethodInfo']==45 and p['rawInverse'] and not p['nativeRun']
+              log=z.read('stage797-output/797-contracts.log');assert h(log)=='2b69553568d9b82dfad9791b762e14e02466230406e29bff7a3f4888524ed44f'
+              assert b'P121_STAGE797_WITNESS_HASH 4f10ee06f99cd36d1601f64d71268064b5910e7f9388d04707ed7881e1041620\n' in log
+              assert b'P121_STAGE797_GENERATED_VIBRATION_CONTRACTS_PASS actualWitness=133 types=3 otherTypes=7 authoredUnchanged=true historicalUnchanged=true noNative=true\n' in log
+              b=z.read('stage797-output/PNX-Terra-Stage797-UNACCEPTED.jar')
+              assert len(b)==12593774 and h(b)=='ed32a1002503622bc33ae261e8ad918de6a690547df64b6fa1156affbed680ac'
+              target=root/'797-adapter.jar';assert not target.exists();target.write_bytes(b)
+              (root/'797-proof.json').write_text(json.dumps(p,indent=2));(root/'797-contracts.log').write_bytes(log)
+          with zipfile.ZipFile('build705/796-adapter.jar') as old,zipfile.ZipFile(root/'797-adapter.jar') as new:
+              a=set(old.namelist());b=set(new.namelist())
+              assert len(a)==len(old.namelist()) and len(b)==len(new.namelist()) and old.testzip() is None and new.testzip() is None
+              assert a<=b and b-a==set(p['added']) and {n for n in a if old.read(n)!=new.read(n)}==set(p['changed'])
+              assert p['changed']==['org/powernukkitx/terra/delegate/PNXServerWorld.class'] and p['added']==['org/powernukkitx/terra/crosschunk/journal/pnx/GeneratedVibrationDefaults797.class']
+              assert len(a)-len(p['changed'])==6340
+              assert h(new.read(p['changed'][0]))==p['afterClassSHA'] and h(new.read(p['added'][0]))==p['helperSHA']
+              assert not any('Stage797TargetProbe' in n for n in b)
+          print('P121_STAGE799_EXACT_STAGE797_ADAPTER_PASS oneTargetAndHelperOnly=true noProbe=true')
+          PY
+          root=build705/fixture-template
+          target="$root/plugins/PNX-Terra-1.0.0.jar"
+          cmp build705/796-adapter.jar "$target"
+          test ! -e "$root/plugins/Stage797TargetProbe-TEST-ONLY.jar" && test ! -e "$root/.pnxterra-stage797-target-probe"
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/799/template-before.sha256
+          cp saved-build/799/797-adapter.jar "$target"
+          (cd "$root"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > saved-build/799/template-after.sha256
+          python3 - <<'PY'
+          from pathlib import Path
+          def rows(p):return {l[66:]:l[:64] for l in Path(p).read_text().splitlines()}
+          a=rows('saved-build/799/template-before.sha256');b=rows('saved-build/799/template-after.sha256')
+          assert a.keys()==b.keys()
+          assert [k for k in a if a[k]!=b[k]]==['./plugins/PNX-Terra-1.0.0.jar']
+          PY
+          sha256sum saved-build/799/797-adapter.jar | cut -d' ' -f1 > saved-build/799/adapter-sha.txt
+          python3 "$D/derive799.py" | tee saved-build/799/derive-proof.log
+          python3 -m py_compile build705/saved-area-driver/{authority_target,target_support,gate798,prior799,gate799}.py
+          python3 build705/saved-area-driver/gate799.py --contracts | tee saved-build/799/witness-contracts.log
+          grep -qx 'P121_STAGE798_NBT_CONTRACTS_PASS oldBytes=133 newBytes=166 exactJava25Hash=true noNative=true' saved-build/799/witness-contracts.log
+          python3 build705/saved-area-driver/prior799.py saved-build/799/prior796.zip saved-build/796-prior-maps.json saved-build/799/prior3143.json "$PWD/build705/743-crc.so" | tee saved-build/799/prior3143.log
+          grep -qx 'P121_STAGE799_PRIOR_3143_EXACT 3143 24e322decf9de95bcaa962d87c0018f5b03fb0209d36c18d18a1e5665dfa4a7d 23ed9ef5b8808dcbad2f7c9fd34bfee4e79199d6b197d3fef0eac79e4f4ff5a0 oldTargetAbsent=true earlier1405=true' saved-build/799/prior3143.log
+      - name: Actual capped offline r512 then same-world idle-pregen native clients
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PNX_STAGE712_ADAPTER_SHA="$(cat saved-build/799/adapter-sha.txt)"
+          export PNX_STAGE796_PRIOR="$PWD/saved-build/796-prior-maps.json"
+          export PNX_STAGE767_METRICS_SHA="$(cat build705/767-metrics-sha.txt)"
+          export PNX_STAGE767_FIXTURE_CORE_SHA="$(cat build705/767-fixture-core-sha.txt)"
+          export PNX_SAVED_CRC="$PWD/build705/743-crc.so"
+          Q=build705/saved-area-driver
+          root="$PWD/build771/paired-off"
+          cp -a build705/fixture-template "$root"
+          (cd "$root" && printf 'PNXRTP-STAGE695-CLOUD-TEST-v1\n%s\n' "$(pwd -P)" > .pnxterra-stage695-cloud-test)
+          (cd "$root" && printf 'PNXRTP-STAGE763-OWNER-PHASE-v1\n%s\n89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\n' "$(pwd -P)" > .pnxterra-stage763-owner-phase)
+          (cd "$root" && printf 'PNXRTP-STAGE771-PREARM-v1\n%s\n89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\n' "$(pwd -P)" > .pnxterra-stage771-prearm)
+          for phase in pregen play; do
+            label=off; cold=0
+            if [ "$phase" = play ]; then label=off-cold; cold=1; fi
+            cg="/sys/fs/cgroup/pnx-r16-$GITHUB_RUN_ID-$RANDOM-$label"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            mkdir "saved-evidence/$label"
+            status=0
+            PNX_SAVED_PHASE="$phase" PNX_STAGE712_COLD="$cold" PNX_CGROUP="$cg" PNX_STAGE705_DUAL=true PNX_STAGE705_SEED=999 python3 -u "$Q/run.py" "$root" off "saved-evidence/$label" build771/probe-classes || status=$?
+            cat "$cg/memory.events" > "saved-evidence/$label/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "saved-evidence/$label/cgroup-memory-peak.txt"
+            cat "$cg/cpu.stat" > "saved-evidence/$label/cgroup-cpu-stat.txt"
+            grep -qx 'populated 0' "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            echo "$status" > "saved-evidence/$label/driver-exit.txt"
+            if [ "$phase" = play ] && [ -d "$root/logs" ]; then mv "$root/logs" "saved-evidence/$label/native-root-logs"; fi
+            if [ "$status" -ne 0 ]; then
+              if [ -d "$root/logs" ]; then cp -a "$root/logs" "saved-evidence/$label/native-root-logs"; fi
+              exit "$status"
+            fi
+          done
+      - name: Independent saved-only evidence and original strict motion gates
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          python3 build705/saved-area-driver/replay_gate.py saved-evidence saved-build/796-prior-maps.json "$PWD/build705/743-crc.so" || status=1
+          python3 build705/saved-area-driver/gate.py saved-evidence || status=1
+          python3 build705/saved-area-driver/gate799.py saved-evidence saved-build/799/prior3143.json saved-build/796-prior-maps.json "$PWD/build705/743-crc.so" || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage799-saved-area-r512-vibration-default-repeat-unaccepted
+          path: |
+            saved-evidence/
+            saved-build/radius-proof.txt
+            saved-build/derive-proof.log
+            saved-build/synthetic-contracts.log
+            saved-build/template-before.sha256
+            saved-build/template-after.sha256
+            saved-build/796-composition.json
+            saved-build/796-link.log
+            saved-build/796-template-before.sha256
+            saved-build/796-template-after.sha256
+            saved-build/796-adapter-sha.txt
+            saved-build/796-derive-proof.log
+            saved-build/796-authority-contracts.log
+            saved-build/796-original-contracts.log
+            saved-build/796-prior-maps.json
+            saved-build/799/stage798-pins.txt
+            saved-build/799/stage798-exact-gate.json
+            saved-build/799/712-historical-proof.json
+            saved-build/799/797-proof.json
+            saved-build/799/797-contracts.log
+            saved-build/799/template-before.sha256
+            saved-build/799/template-after.sha256
+            saved-build/799/adapter-sha.txt
+            saved-build/799/derive-proof.log
+            saved-build/799/witness-contracts.log
+            saved-build/799/prior3143.json
+            saved-build/799/prior3143.log
+            build705/exact-input.log
+            build705/exact-fixture-identity.log
+            build705/exact-sparse-mirror.log
+            build705/712-adapter-sha.txt
+            build771/proof/
+            build776/proof/
+          if-no-files-found: warn
