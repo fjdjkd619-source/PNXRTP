@@ -1,0 +1,125 @@
+name: P121 Stage753 exact bounded all-near anchor rank build only (cloud)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage753-bounded-near-anchor-rank/**','.github/workflows/p121-stage753-near-anchor-rank-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download exact Stage703 cloud-only kit and verify entire immutable package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir archived705 stage703 build705
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o archived705/outer.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  archived705/outer.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('archived705/outer.zip') as z:
+              members=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip']
+              assert len(members)==1 and z.testzip() is None
+              with z.open(members[0]) as src,open('archived705/kit.zip','xb') as dst:
+                  import shutil
+                  shutil.copyfileobj(src,dst)
+          PY
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived705/kit.zip' | sha256sum -c
+          unzip -tq archived705/kit.zip
+          unzip -q archived705/kit.zip -d stage703
+          (cd stage703 && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage703/powernukkitx.jar' | sha256sum -c
+          echo '6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  stage703/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          cp stage703/powernukkitx.jar build705/production-core.jar
+          python3 - <<'PY' | tee build705/exact-input.log
+          import json,hashlib,zipfile
+          from pathlib import Path
+          p=Path('stage703')
+          m=json.loads((p/'MANIFEST.json').read_text())
+          v=json.loads((p/'STAGE695-COMPOSITION-PROOF.json').read_text())
+          q=json.loads((p/'STAGE703-COMPOSITION-PROOF.json').read_text())
+          assert not q['productionAcceptance'] and not q['combinedRuntimeTested'] and not q['liveDeploy']
+          assert q['newFlagDefault']=={'pnxterra.stage696.closeScheduled':False} and q['nativeCloseEvidence']['positive']['specificPositive'] is True and not q['nativeCloseEvidence']['inconclusive']['specificPositive']
+          assert set(q['adapter']['changed'])=={'org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class'} and not q['adapter']['added']
+          assert q['adapter']['newSHA256']==m['adapter'] and q['retainedCoreSHA256']==m['core']
+          assert (p/'.pnxterra-nexuz-bench').read_bytes()==b'PNXRTP-NEXUZ-BENCH-v1\n' and not (p/'.pnxterra-nexuz-bench').is_symlink()
+          assert m['status']=='cloud-test-only' and not m['productionAcceptance'] and not m['liveDeploymentAuthorized']
+          assert m['stage695']['actorViewerCleanupAlwaysOn'] and m['stage695']['excludedStage684PlayerHook'] and m['stage695']['explicitPathBoundCloudMarkerRequired']
+          assert not v['productionAcceptance'] and not v['combinedRuntimeAcceptance'] and not v['liveDeploy']
+          assert v['actorComponent']['passSpecificViewerLifetime'] and v['cacheDonorEntryEquality']['identical']
+          assert not (p/'start.sh').exists() and not (p/'.pnxterra-stage695-cloud-test').exists()
+          assert not (p/'engine').exists() and not (p/'plugins/PNX-Terra/journal').exists()
+          assert {q.relative_to(p).as_posix() for q in (p/'worlds').rglob('*') if q.is_file()}=={'worlds/world/config.json'}
+          with zipfile.ZipFile(p/'powernukkitx.jar') as z:
+              assert 'org/powernukkitx/network/process/auth/OfflineSelfSignedChain.class' not in z.namelist()
+              assert hashlib.sha256(z.read('org/powernukkitx/Player.class')).hexdigest()==v['retainedStage680PlayerSHA']
+          with zipfile.ZipFile(p/'plugins/PNX-Terra-1.0.0.jar') as z:
+              assert hashlib.sha256(z.read('org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class')).hexdigest()=='b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94'
+          print('P121_STAGE705_EXACT_INPUT Stage703 pinned core and adapter; identical native engine, actor and close ownership candidates shared both arms, no release')
+          PY
+      - name: Exact Stage749 artifact bytes and Stage753 bounded near-root helper build; no native launch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage753-bounded-near-anchor-rank
+          S751=recovery-r16/candidates/stage751-exact-anchor-rank-native
+          X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
+          test "$(git hash-object "$X")" = b808101bf07e753938a69921fcf2b199bf9d9496
+          test "$(git hash-object "$S751/overlay.py")" = e37658383ce15298b351e9494ceb73ebbaaa6e14
+          mkdir -p build705/{753-tools,753-classes,753-contracts}
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18442725010/zip" -o build705/stage749-classes.zip
+          echo 'b9964fc7916574334b5f548b367289a8b1ad6fa442b13fffeaa5c4b226b0367f  build705/stage749-classes.zip' | sha256sum -c
+          python3 "$S751/overlay.py" build705/stage749-classes.zip build705/production-core.jar build705/753-base749.jar build705/753-base749-proof.json | tee build705/753-base749.log
+          python3 - <<'PY' | tee build705/749-adapter-bindings.log
+          import zipfile,hashlib
+          pins={
+          'org/powernukkitx/terra/TerraGenerator.class':'1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1',
+          'org/powernukkitx/terra/TerraGenerator$CrossChunkApplyStage.class':'747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480',
+          'org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class':'b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94',
+          'org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.class':'fc916edd914b025b1e8e4bd1298519cf79c4fdfc9c911936794e245fbe7b79b6',
+          'org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$TargetBarrier.class':'54884e73879dff8107680394b21e14e770ddbe3e158e50716c08b2b41b576944',
+          'org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$AnchorEnvelope.class':'f8ec0e5ff095d762faa098f5d7d5d57cb89888a1d31dd5479c0bd93b5fffe006',
+          'org/powernukkitx/terra/crosschunk/journal/ChunkPos.class':'7afb5acedf359a0f31a475ef991b34807feb9d0f650636ff5e4da55c575926a3'}
+          with zipfile.ZipFile('stage703/plugins/PNX-Terra-1.0.0.jar') as z:
+              for k,v in pins.items(): assert hashlib.sha256(z.read(k)).hexdigest()==v,k
+          print('P121_STAGE749_ADAPTER_PINS',len(pins))
+          PY
+          python3 "$S/derive.py" | tee build705/753-source.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/753-base749.jar -d build705/753-classes build705/753-src/ExactBarrierRank749.java
+          python3 "$S/overlay.py" build705/753-base749.jar build705/753-classes build705/753-test-core.jar build705/753-overlay-proof.json | tee build705/753-overlay.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/production-core.jar -d build705/753-tools "$X"
+          java -Xverify:all -cp build705/753-tools:build705/753-test-core.jar ExactClassComposition verify org.powernukkitx.level.generator.ChunkGenerationManager org.powernukkitx.level.generator.ExactBarrierRank749 | tee -a build705/753-overlay.log
+          C749=recovery-r16/candidates/stage749-exact-anchor-rank/ExactBarrierRank749Contracts.java
+          test "$(git hash-object "$C749")" = a10be3ad8823bc4499d086e4c7625d74e4f58d89
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/753-test-core.jar -d build705/753-contracts "$C749" "$S/NearRoots753Contracts.java"
+          java -Xverify:all -cp build705/753-contracts:build705/753-test-core.jar org.powernukkitx.level.generator.ExactBarrierRank749Contracts | tee build705/753-contract.log
+          java -Xverify:all -cp build705/753-contracts:build705/753-test-core.jar org.powernukkitx.level.generator.NearRoots753Contracts | tee -a build705/753-contract.log
+          cmp stage703/powernukkitx.jar build705/production-core.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage753-bounded-near-anchor-rank-build-only
+          path: |
+            build705/exact-input.log
+            build705/749-adapter-bindings.log
+            build705/753-base749.log
+            build705/753-base749-proof.json
+            build705/753-source.log
+            build705/753-overlay.log
+            build705/753-overlay-proof.json
+            build705/753-contract.log
+            build705/753-classes/
+          if-no-files-found: warn
