@@ -1,0 +1,39 @@
+{
+  "run": 53299221889,
+  "job": 165061021085,
+  "head": "a12a160dd5272b206f967d5851274d1d4ae3f59a",
+  "artifact": 18466432298,
+  "artifactSHA": "41e90e398e35fa3f15d84e328203311271a374e1e7784b7cdf40a43ccd99a558",
+  "size": 24905,
+  "members": {
+    "composed-metrics.jar": {
+      "sha": "d5b904b0f076645508124c901b61314285cd252519c82cff8684a73670d44576",
+      "bytes": 23014
+    },
+    "guard.log": {
+      "sha": "0c29679ffac6086f8af3e4eeebcb1241022939003c363faf811103c5f1341ede",
+      "bytes": 632
+    },
+    "proof.json": {
+      "sha": "4bb5f757806df1b52b53143ac5af9b42a8b486cf560af36e8adfef2e07e29d78",
+      "bytes": 8273
+    },
+    "link.log": {
+      "sha": "3c09234d6222edb2465cd984f1bda867f5d0f4ff6af8e89e3a76925a8f69cdfc",
+      "bytes": 43
+    }
+  },
+  "localProofExact": true,
+  "native": false,
+  "guardLines": [
+    "P121_STAGE763_PROFILE_READY nativeLevelSHA=8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482 noCoreOverlay=false",
+    "P121_STAGE778B_BUILD_GUARD mode=off setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true",
+    "P121_STAGE763_PROFILE_READY nativeLevelSHA=8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482 noCoreOverlay=false",
+    "P121_STAGE778B_BUILD_GUARD mode=positive setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true",
+    "P121_STAGE763_PROFILE_REFUSE guard=IllegalStateException",
+    "P121_STAGE778B_BUILD_GUARD mode=missing-marker setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true",
+    " P121_METRIC_LINE_LINK noServerStarted=true",
+    ""
+  ],
+  "nativeActivationAuthorized": false
+}
