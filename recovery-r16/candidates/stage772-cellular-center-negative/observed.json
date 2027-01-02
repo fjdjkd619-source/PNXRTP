@@ -1,0 +1,306 @@
+{
+  "stage": 772,
+  "scope": "isolated exact archived Java21 build-only diagnostic, no workflow or native server launch",
+  "status": "NEGATIVE_STRICT_TIERED_RAW_PARITY",
+  "selected": false,
+  "productionAcceptance": false,
+  "jfr": {
+    "run": 53201374906,
+    "file": "recovery-r16/evidence/stage704b-native-jfr-attribution-results.json",
+    "blob": "c6dc2c847d4293d7e85adf65675b1832d1e84ae4",
+    "walking": {
+      "999": {
+        "computeExecutionSamples": 2661,
+        "nearestCellular": 322
+      },
+      "20261228": {
+        "computeExecutionSamples": 2273,
+        "nearestCellular": 251
+      }
+    }
+  },
+  "frozenSourceProof": {
+    "classOrigins": {
+      "com/dfsek/terra/addons/noise/samplers/noise/CellularSampler.class": [
+        "plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar"
+      ],
+      "com/dfsek/terra/addons/noise/samplers/noise/NoiseFunction.class": [
+        "plugins/PNX-Terra/addons/Terra-config-noise-function-1.2.0-BETA+016961c19-all.jar"
+      ],
+      "com/dfsek/terra/api/noise/NoiseSampler.class": [
+        "plugins/PNX-Terra-1.0.0.jar"
+      ]
+    },
+    "declarationsNotResolvedRuntimeCounts": true,
+    "frozenArchive": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+    "frozenKit": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+    "lexicalDirectCellularDeclarations": {
+      "(default/inherited)": 47,
+      "Angle": 1,
+      "CellValue": 142,
+      "Distance2Div": 37,
+      "NoiseLookup": 2
+    },
+    "original": {
+      "(JDD)D": {
+        "centerConsumers": {
+          "7": [
+            0,
+            1
+          ],
+          "8": [
+            0,
+            1
+          ],
+          "14": [
+            1,
+            0
+          ]
+        },
+        "centerSlots": [
+          21,
+          23
+        ],
+        "codeSHA": "242b02c73d55197bcda26fc5bbb3b9be592a3a3a3dd2ac9d2bbc55af9a4083c4",
+        "defaults": [
+          37,
+          39
+        ],
+        "frequencyFieldReadPCs": [
+          293,
+          315,
+          646,
+          656,
+          725,
+          734
+        ],
+        "instructions": 346,
+        "ordinalInstruction": 213,
+        "rawBytes": 745,
+        "winningDivisions": {
+          "149": 0,
+          "163": 1
+        }
+      },
+      "(JDDD)D": {
+        "centerConsumers": {
+          "7": [
+            0,
+            1,
+            2
+          ],
+          "8": [
+            0,
+            1,
+            2
+          ],
+          "14": [
+            1,
+            0
+          ]
+        },
+        "centerSlots": [
+          25,
+          27,
+          29
+        ],
+        "codeSHA": "c2a8cea6001173ebadd13e7733df44783283e261b49875285c4ea7172bd4ed10",
+        "defaults": [
+          47,
+          49,
+          51
+        ],
+        "frequencyFieldReadPCs": [
+          389,
+          411,
+          433,
+          776,
+          786,
+          796,
+          865,
+          874
+        ],
+        "instructions": 428,
+        "ordinalInstruction": 288,
+        "rawBytes": 885,
+        "winningDivisions": {
+          "204": 0,
+          "218": 1,
+          "232": 2
+        }
+      }
+    },
+    "originalClassSHA": "26ac315095d14eacbc73fd8b091847c39bba1f7c618eaa4703bc905e7d884b2a"
+  },
+  "localJava21Build": {
+    "runtime": "21.0.13.1",
+    "compiler": "jdk.compiler module, default target21; --release21 unsupported by local stripped runtime; Java25 untested",
+    "wholeOriginalInverse": true,
+    "expandedActiveCloneInverse": true,
+    "rawActiveAndWrapperInverse": true,
+    "changedClassSHA": "495358a1fc905963cc0f043f329206e81bd59d73ac153e415473d8686645f42a",
+    "addedHelperSHA": "4de6d88d1026783882e307a025c2eb7b5bdfaa518fdf936f848be97e7d3300a7",
+    "repeatedLocalAddonSHA": "77c38c9a37d083a681763a1ec9c72e4f997a4cef5feafa3f0523d478e6d810ee",
+    "zlib": "1.4",
+    "originalMembers": 314,
+    "candidateMembers": 315,
+    "activeMethods": {
+      "(JDD)D": {
+        "instructions": 375,
+        "codeSHA": "d178ee8f5a84c3577b9745d3f92a2ce64c30e6dc4d7c9e825cffe4ff39202da3"
+      },
+      "(JDDD)D": {
+        "instructions": 465,
+        "codeSHA": "23e98b98eae9d3119bf3f2ca61bce4e2b7047a8310196371668adf9135ad0335"
+      }
+    }
+  },
+  "interpreter": {
+    "runs": [
+      "exact frozen original",
+      "candidate invalid ON guard => OFF",
+      "candidate exact marker => ON"
+    ],
+    "casesEach": 73764,
+    "callbacksEach": 9838,
+    "mutationChecksEach": 9836,
+    "exceptionsEach": 6,
+    "noWinnerChecksEach": 2,
+    "allRawDigest": "a09d4e7bbad6294a15e482a847b17f1fb870b9ba530d860b68b9ef87c7f1ab18",
+    "guardOffRows": 0,
+    "guardOnDummyRows": 4,
+    "nativeWitness": false
+  },
+  "tieredUninstrumented": {
+    "runs": {
+      "A": "0605a26189266b088d0c8eab771a822092be3a8d7e49dea7049938efc26d95b7",
+      "OFF": "2911e29eed1ef548a53ceafa7ecb5edc0aca0f50ffeb97f0db1247fb0899518a",
+      "ON": "c6bf3629f4ce0eef374d4832c722f1350c0a3a72aeaa5955552b76e11eaeebd5"
+    },
+    "strictRawDigestParity": false
+  },
+  "tieredFirstInstrumented": {
+    "runs": {
+      "A1": "fbbe1fa1f0341b6948c0b2b1c88c17a1c71fda9329af620a3a7f5d514357dbf1",
+      "OFF": "e3af7f1889a6063bfee5ac0a72010e6a6b65bb9a699fc5a07d4abe4598ef80",
+      "ON": "f0d8d82c4e013ed5f23f825632c80ef7f95cace15ecd180328847a00615af609",
+      "A2": "b10a189736cad2971064e0b12f3f25272c58872a6dac53c0ec97cff558d085db"
+    },
+    "visibleComparisonCounts": {
+      "A1_A2": 36,
+      "A1_ON": 37,
+      "OFF_ON": 17
+    },
+    "zeroFiniteInputDiffInTheseComparisons": true,
+    "A1_A2Case12981": {
+      "A1": "fff8000000000000",
+      "A2": "7ff8000012345678"
+    },
+    "A1_OFFCountNotRetainedFromTruncatedFirstLog": true
+  },
+  "tieredSecondInstrumented": {
+    "comparisons": {
+      "A1/A2": {
+        "bothResultNaNRows": 24,
+        "differentCallbackRows": 0,
+        "differentFiniteInputRows": 0,
+        "differentRows": 24,
+        "examples": [
+          [
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 7ff8000012345678 null",
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 fff8000000000000 null"
+          ],
+          [
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 7ff8000012345678 null",
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 fff8000000000000 null"
+          ]
+        ],
+        "returnTypeCounts": {
+          "Angle": 23,
+          "Distance2Sub": 1
+        }
+      },
+      "A1/OFF": {
+        "bothResultNaNRows": 1,
+        "differentCallbackRows": 0,
+        "differentFiniteInputRows": 0,
+        "differentRows": 1,
+        "examples": [
+          [
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 7ff8000012345678 null",
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 fff8000000000000 null"
+          ]
+        ],
+        "returnTypeCounts": {
+          "Distance2Sub": 1
+        }
+      },
+      "A1/ON": {
+        "bothResultNaNRows": 23,
+        "differentCallbackRows": 0,
+        "differentFiniteInputRows": 0,
+        "differentRows": 23,
+        "examples": [
+          [
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 7ff8000012345678 null",
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 fff8000000000000 null"
+          ],
+          [
+            "ROW 12951 Euclidean Angle nonfinite false false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 7ff8000012345678 null",
+            "ROW 12951 Euclidean Angle nonfinite false false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 fff8000000000000 null"
+          ]
+        ],
+        "returnTypeCounts": {
+          "Angle": 23
+        }
+      },
+      "OFF/ON": {
+        "bothResultNaNRows": 24,
+        "differentCallbackRows": 0,
+        "differentFiniteInputRows": 0,
+        "differentRows": 24,
+        "examples": [
+          [
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 fff8000000000000 null",
+            "ROW 4091 Euclidean Distance2Sub nonfinite false false 0 7ff8000012345678 7ff0000000000000 fff0000000000000 3fe0000000000000 7ff8000012345678 null"
+          ],
+          [
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 7ff8000012345678 null",
+            "ROW 12949 Euclidean Angle nonfinite true false 0 0 7ff8000012345678 3fd0000000000000 8000000000000000 fff8000000000000 null"
+          ]
+        ],
+        "returnTypeCounts": {
+          "Angle": 23,
+          "Distance2Sub": 1
+        }
+      }
+    },
+    "runs": {
+      "A1": {
+        "digest": "efd4bcb5d986a8276263f7f377bc3ddd71a9f2176ded73654dec103c759bb13b",
+        "finiteRows": 39800,
+        "rows": 73762,
+        "rowsSHA": "282f4e63b54dd02756029537d086986ca29f6f455bbffa81a6c2d76e3b7b7adf"
+      },
+      "A2": {
+        "digest": "653e8dd129dc0ed0a21bbd8750a33e1a0a93e4bcf38cf14501f9d594b8e41f66",
+        "finiteRows": 39800,
+        "rows": 73762,
+        "rowsSHA": "079da3c5710812391d55016ececdecedfdf2af021b133744eb57573e6b8147d0"
+      },
+      "OFF": {
+        "digest": "c2214ac1c04ab39120d2008b124ffb0d129ddb46ccb80b8db98ce2fd4f7c39c0",
+        "finiteRows": 39800,
+        "rows": 73762,
+        "rowsSHA": "4adc5a425ea07d9f26d1898ceb6c6eee2145affa6a4bae48d27f70b6a00409c4"
+      },
+      "ON": {
+        "digest": "e5c025b431e4caba42274528c2ca996115124a8fc2cd6404f4f1b19d037bdf9c",
+        "finiteRows": 39800,
+        "rows": 73762,
+        "rowsSHA": "3322d843796eb784a6121bbd65cd1cce2760d5015e6cf5e6176ceccbe1e9a880"
+      }
+    },
+    "scope": "Java21 build-only raw bit diagnostic; no native launch"
+  }
+}
