@@ -1,0 +1,1412 @@
+{
+  "actualFailureReproduced": false,
+  "allActualPrearmSuccess": true,
+  "arms": {
+    "off": {
+      "WALBytes": 48464158,
+      "WALFrames": 107789,
+      "ackCount": 154,
+      "cgroupMemoryPeakBytes": 2085789696,
+      "cgroupOOM": 0,
+      "cgroupOOMKill": 0,
+      "clientMarkers": {
+        "R16FixtureA": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ],
+        "R16FixtureB": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ]
+      },
+      "motion": {
+        "R16FixtureA": {
+          "survival-sprint": {
+            "groundedSamples": 31,
+            "maxGapSeconds": 5.399142749,
+            "rawMinGlobalTPS": 16.28,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.184,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 5,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 50,
+            "receivedPerSecond": 1.5624511734008313,
+            "rollingBelow1": 10,
+            "walkedRadialBlocks": 89.1403387922662
+          },
+          "survival-walk": {
+            "groundedSamples": 30,
+            "maxGapSeconds": 15.857625686,
+            "rawMinGlobalTPS": 16.63,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.744,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 8,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 25,
+            "receivedPerSecond": 0.78125,
+            "rollingBelow1": 15,
+            "walkedRadialBlocks": 92.65527507918802
+          }
+        },
+        "R16FixtureB": {
+          "survival-sprint": {
+            "groundedSamples": 31,
+            "maxGapSeconds": 7.699809339,
+            "rawMinGlobalTPS": 16.28,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.184,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 8,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 43,
+            "receivedPerSecond": 1.34375,
+            "rollingBelow1": 15,
+            "walkedRadialBlocks": 83.84227823717578
+          },
+          "survival-walk": {
+            "groundedSamples": 31,
+            "maxGapSeconds": 15.827694621,
+            "rawMinGlobalTPS": 16.63,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.744,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 6,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 27,
+            "receivedPerSecond": 0.84375,
+            "rollingBelow1": 14,
+            "walkedRadialBlocks": 90.00821438068861
+          }
+        }
+      },
+      "nativeState": "CLIENT_MOTION_COMPLETE",
+      "projectionRows": 154,
+      "serverExit": 0,
+      "serverMarkers": {
+        "1": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ],
+        "2": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ]
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 131.324,
+        "R16FixtureB": 126.305
+      },
+      "startupSeconds": 24.031
+    },
+    "off-cold": {
+      "WALBytes": 57440759,
+      "WALFrames": 129962,
+      "ackCount": 204,
+      "cgroupMemoryPeakBytes": 2151460864,
+      "cgroupOOM": 0,
+      "cgroupOOMKill": 0,
+      "clientMarkers": {
+        "R16FixtureA": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ],
+        "R16FixtureB": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ]
+      },
+      "motion": {
+        "R16FixtureA": {
+          "survival-sprint": {
+            "groundedSamples": 30,
+            "maxGapSeconds": 6.124466266,
+            "rawMinGlobalTPS": 16.76,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 1.606,
+            "rawNativeSamples": 33,
+            "rawNearMissingSamples": 0,
+            "rawNearReadyMin": 9,
+            "rawNearUsedMin": 9,
+            "received": 29,
+            "receivedPerSecond": 0.90625,
+            "rollingBelow1": 15,
+            "walkedRadialBlocks": 70.06425622241343
+          },
+          "survival-walk": {
+            "groundedSamples": 29,
+            "maxGapSeconds": 2.169856386,
+            "rawMinGlobalTPS": 17.01,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 1.333,
+            "rawNativeSamples": 31,
+            "rawNearMissingSamples": 0,
+            "rawNearReadyMin": 9,
+            "rawNearUsedMin": 9,
+            "received": 81,
+            "receivedPerSecond": 2.53125,
+            "rollingBelow1": 0,
+            "walkedRadialBlocks": 104
+          }
+        },
+        "R16FixtureB": {
+          "survival-sprint": {
+            "groundedSamples": 33,
+            "maxGapSeconds": 6.122980551,
+            "rawMinGlobalTPS": 16.76,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 1.606,
+            "rawNativeSamples": 33,
+            "rawNearMissingSamples": 0,
+            "rawNearReadyMin": 9,
+            "rawNearUsedMin": 9,
+            "received": 29,
+            "receivedPerSecond": 0.90625,
+            "rollingBelow1": 15,
+            "walkedRadialBlocks": 61.02452071094045
+          },
+          "survival-walk": {
+            "groundedSamples": 30,
+            "maxGapSeconds": 2.169324526,
+            "rawMinGlobalTPS": 17.01,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 1.333,
+            "rawNativeSamples": 31,
+            "rawNearMissingSamples": 0,
+            "rawNearReadyMin": 9,
+            "rawNearUsedMin": 9,
+            "received": 84,
+            "receivedPerSecond": 2.625,
+            "rollingBelow1": 0,
+            "walkedRadialBlocks": 94.84727177942442
+          }
+        }
+      },
+      "nativeState": "CLIENT_MOTION_COMPLETE",
+      "projectionRows": 50,
+      "serverExit": 0,
+      "serverMarkers": {
+        "1": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ],
+        "2": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ]
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 39.564,
+        "R16FixtureB": 39.564
+      },
+      "startupSeconds": 23.028
+    },
+    "on": {
+      "WALBytes": 48169418,
+      "WALFrames": 107250,
+      "ackCount": 128,
+      "cgroupMemoryPeakBytes": 2343735296,
+      "cgroupOOM": 0,
+      "cgroupOOMKill": 0,
+      "clientMarkers": {
+        "R16FixtureA": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ],
+        "R16FixtureB": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ]
+      },
+      "motion": {
+        "R16FixtureA": {
+          "survival-sprint": {
+            "groundedSamples": 30,
+            "maxGapSeconds": 5.497242621,
+            "rawMinGlobalTPS": 16.27,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 2.5,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 23,
+            "rawNearReadyMin": 4,
+            "rawNearUsedMin": 4,
+            "received": 46,
+            "receivedPerSecond": 1.4375,
+            "rollingBelow1": 9,
+            "walkedRadialBlocks": 69.05651760695727
+          },
+          "survival-walk": {
+            "groundedSamples": 30,
+            "maxGapSeconds": 15.734498151,
+            "rawMinGlobalTPS": 16.55,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.625,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 19,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 16,
+            "receivedPerSecond": 0.5,
+            "rollingBelow1": 23,
+            "walkedRadialBlocks": 71.05965538897581
+          }
+        },
+        "R16FixtureB": {
+          "survival-sprint": {
+            "groundedSamples": 32,
+            "maxGapSeconds": 5.497131583,
+            "rawMinGlobalTPS": 16.27,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 2.5,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 22,
+            "rawNearReadyMin": 5,
+            "rawNearUsedMin": 5,
+            "received": 46,
+            "receivedPerSecond": 1.4375,
+            "rollingBelow1": 9,
+            "walkedRadialBlocks": 71.1221174108308
+          },
+          "survival-walk": {
+            "groundedSamples": 29,
+            "maxGapSeconds": 15.735211182,
+            "rawMinGlobalTPS": 16.55,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 4.625,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 18,
+            "rawNearReadyMin": 6,
+            "rawNearUsedMin": 6,
+            "received": 16,
+            "receivedPerSecond": 0.5,
+            "rollingBelow1": 22,
+            "walkedRadialBlocks": 74.44167263032179
+          }
+        }
+      },
+      "nativeState": "CLIENT_MOTION_COMPLETE",
+      "projectionRows": 128,
+      "serverExit": 0,
+      "serverMarkers": {
+        "1": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ],
+        "2": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ]
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 122.308,
+        "R16FixtureB": 122.81
+      },
+      "startupSeconds": 24.031
+    },
+    "on-cold": {
+      "WALBytes": 68356732,
+      "WALFrames": 157144,
+      "ackCount": 200,
+      "cgroupMemoryPeakBytes": 2082934784,
+      "cgroupOOM": 0,
+      "cgroupOOMKill": 0,
+      "clientMarkers": {
+        "R16FixtureA": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ],
+        "R16FixtureB": [
+          [
+            "CONNECT",
+            "FUTURE_SUCCESS"
+          ],
+          [
+            "SETTINGS_REQUEST",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "NETWORK_SETTINGS",
+            "RECEIVED"
+          ],
+          [
+            "LOGIN",
+            "QUEUED_ORIGINAL_CALL_RETURNED"
+          ],
+          [
+            "PLAY_STATUS",
+            "LOGIN_SUCCESS"
+          ],
+          [
+            "PLAY_STATUS",
+            "PLAYER_SPAWN"
+          ],
+          [
+            "CLIENT_FINALLY",
+            "OWN_CLOSE"
+          ],
+          [
+            "DISCONNECT_CALLBACK",
+            "OTHER"
+          ]
+        ]
+      },
+      "motion": {
+        "R16FixtureA": {
+          "survival-sprint": {
+            "groundedSamples": 31,
+            "maxGapSeconds": 6.180364702,
+            "rawMinGlobalTPS": 16.3,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 2.95,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 32,
+            "rawNearReadyMin": 4,
+            "rawNearUsedMin": 4,
+            "received": 35,
+            "receivedPerSecond": 1.09375,
+            "rollingBelow1": 10,
+            "walkedRadialBlocks": 64.85342439686589
+          },
+          "survival-walk": {
+            "groundedSamples": 32,
+            "maxGapSeconds": 15.770849169,
+            "rawMinGlobalTPS": 17.52,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 10.435,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 18,
+            "rawNearReadyMin": 4,
+            "rawNearUsedMin": 4,
+            "received": 14,
+            "receivedPerSecond": 0.4375,
+            "rollingBelow1": 24,
+            "walkedRadialBlocks": 73.73888157546195
+          }
+        },
+        "R16FixtureB": {
+          "survival-sprint": {
+            "groundedSamples": 32,
+            "maxGapSeconds": 6.178724846,
+            "rawMinGlobalTPS": 16.3,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 2.95,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 31,
+            "rawNearReadyMin": 5,
+            "rawNearUsedMin": 5,
+            "received": 35,
+            "receivedPerSecond": 1.09375,
+            "rollingBelow1": 10,
+            "walkedRadialBlocks": 64.34269628326123
+          },
+          "survival-walk": {
+            "groundedSamples": 31,
+            "maxGapSeconds": 15.792044467,
+            "rawMinGlobalTPS": 17.52,
+            "rawMinHealth": 20,
+            "rawMinLevelTPS": 10.435,
+            "rawNativeSamples": 32,
+            "rawNearMissingSamples": 16,
+            "rawNearReadyMin": 4,
+            "rawNearUsedMin": 4,
+            "received": 14,
+            "receivedPerSecond": 0.4375,
+            "rollingBelow1": 24,
+            "walkedRadialBlocks": 74.84650960465692
+          }
+        }
+      },
+      "nativeState": "CLIENT_MOTION_COMPLETE",
+      "projectionRows": 72,
+      "serverExit": 0,
+      "serverMarkers": {
+        "1": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ],
+        "2": [
+          [
+            "HANDLE",
+            "ENTRY"
+          ],
+          [
+            "ADMISSION",
+            "ADMITTED"
+          ],
+          [
+            "CHAIN",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CHAIN",
+            "WORK_START"
+          ],
+          [
+            "CHAIN",
+            "WORK_DONE"
+          ],
+          [
+            "CHAIN",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "CLIENT",
+            "EXECUTOR_ACCEPT"
+          ],
+          [
+            "CLIENT",
+            "WORK_START"
+          ],
+          [
+            "CLIENT",
+            "WORK_DONE"
+          ],
+          [
+            "CLIENT",
+            "CALLBACK_CONNECTED"
+          ],
+          [
+            "LOGIN",
+            "SUCCESS_SEND"
+          ]
+        ]
+      },
+      "spawnSeconds": {
+        "R16FixtureA": 60.091,
+        "R16FixtureB": 60.091
+      },
+      "startupSeconds": 23.529
+    }
+  },
+  "artifactSHA": "c516e36e0dcb356373188aa964d389a5adc9499adf56c6ce460c37506680bc06",
+  "frames": 502145,
+  "mapping": "unknown",
+  "members": 173,
+  "ownerWindows": {
+    "on": {
+      "aggregates": {
+        "slow": {
+          "actualNearMissing": 9,
+          "anyPhaseMaxAtLeast50ms": 24,
+          "bothGrounded": 23,
+          "lastOwnerAtLeast50ms": 15,
+          "levelLt18": 18,
+          "maxSampleSpanMs": 9,
+          "ownerSamples": 229,
+          "phaseAverageSharePct": {
+            "blockEntities": 0.09980652772424843,
+            "blockLight": 0.0022236013321014145,
+            "blockUpdates": 0.11804302442592453,
+            "cleanup": 0.013426228925538448,
+            "entities": 2.900069928098562,
+            "heartbeat": 95.28277859946886,
+            "mobSpawn": 0.8930853740428796,
+            "netSync": 0.0164339643620584,
+            "tickChunks": 0.6221398958315754,
+            "timeWeather": 0.0519928557882615
+          },
+          "phaseMaxNs": {
+            "blockEntities": 2573312,
+            "blockLight": 11461,
+            "blockUpdates": 7887706,
+            "cleanup": 49532,
+            "entities": 10294440,
+            "heartbeat": 502770406,
+            "mobSpawn": 14874059,
+            "netSync": 219600,
+            "tickChunks": 3368696,
+            "timeWeather": 703673
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 11717879,
+            "blockLight": 261064,
+            "blockUpdates": 13858952,
+            "cleanup": 1576319,
+            "entities": 340485430,
+            "heartbeat": 11186763991,
+            "mobSpawn": 104853526,
+            "netSync": 1929445,
+            "tickChunks": 73042918,
+            "timeWeather": 6104270
+          },
+          "rateGt1": 17,
+          "windows": 24
+        },
+        "survival-sprint": {
+          "actualNearMissing": 21,
+          "anyPhaseMaxAtLeast50ms": 17,
+          "bothGrounded": 28,
+          "lastOwnerAtLeast50ms": 11,
+          "levelLt18": 19,
+          "maxSampleSpanMs": 9,
+          "ownerSamples": 353,
+          "phaseAverageSharePct": {
+            "blockEntities": 0.3182946635677883,
+            "blockLight": 0.023866633355469558,
+            "blockUpdates": 0.051625705562727275,
+            "cleanup": 0.02252364491531628,
+            "entities": 5.235636499472158,
+            "heartbeat": 91.53872428758537,
+            "mobSpawn": 1.7750404209952224,
+            "netSync": 0.016612643409468938,
+            "tickChunks": 0.9326068813642239,
+            "timeWeather": 0.08506861977226284
+          },
+          "phaseMaxNs": {
+            "blockEntities": 2573312,
+            "blockLight": 1943828,
+            "blockUpdates": 1278225,
+            "cleanup": 29705,
+            "entities": 10294440,
+            "heartbeat": 502770406,
+            "mobSpawn": 23620567,
+            "netSync": 220732,
+            "tickChunks": 3368696,
+            "timeWeather": 123550
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 30620305,
+            "blockLight": 2295997,
+            "blockUpdates": 4966451,
+            "cleanup": 2166800,
+            "entities": 503674126,
+            "heartbeat": 8806128339,
+            "mobSpawn": 170760887,
+            "netSync": 1598155,
+            "tickChunks": 89717832,
+            "timeWeather": 8183697
+          },
+          "rateGt1": 14,
+          "windows": 30
+        },
+        "survival-walk": {
+          "actualNearMissing": 19,
+          "anyPhaseMaxAtLeast50ms": 7,
+          "bothGrounded": 27,
+          "lastOwnerAtLeast50ms": 4,
+          "levelLt18": 5,
+          "maxSampleSpanMs": 10,
+          "ownerSamples": 570,
+          "phaseAverageSharePct": {
+            "blockEntities": 0.11174481409131053,
+            "blockLight": 0.016268112944658086,
+            "blockUpdates": 0.5252325534682244,
+            "cleanup": 0.12501694646515116,
+            "entities": 16.633155018522388,
+            "heartbeat": 69.34452434551861,
+            "mobSpawn": 7.4736019571293015,
+            "netSync": 0.18142720379858188,
+            "tickChunks": 5.174883368309088,
+            "timeWeather": 0.41414567975269617
+          },
+          "phaseMaxNs": {
+            "blockEntities": 33212,
+            "blockLight": 31178,
+            "blockUpdates": 7887706,
+            "cleanup": 49532,
+            "entities": 8733935,
+            "heartbeat": 240566932,
+            "mobSpawn": 8205169,
+            "netSync": 1144495,
+            "tickChunks": 3314163,
+            "timeWeather": 703673
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 3848582,
+            "blockLight": 560287,
+            "blockUpdates": 18089435,
+            "cleanup": 4305685,
+            "entities": 572859345,
+            "heartbeat": 2388281643,
+            "mobSpawn": 257396911,
+            "netSync": 6248500,
+            "tickChunks": 178227179,
+            "timeWeather": 14263513
+          },
+          "rateGt1": 4,
+          "windows": 31
+        }
+      },
+      "allWindows": 73,
+      "arm": [
+        1798882691322,
+        2501
+      ],
+      "declines": 0,
+      "readyCount": 1,
+      "refused": [
+        [
+          "owner-or-player-ended",
+          1798882765321
+        ]
+      ],
+      "sharedWindows": {
+        "survival-sprint": [
+          1798882723326,
+          1798882755088
+        ],
+        "survival-walk": [
+          1798882691320,
+          1798882723084
+        ]
+      }
+    },
+    "on-cold": {
+      "aggregates": {
+        "slow": {
+          "actualNearMissing": 18,
+          "anyPhaseMaxAtLeast50ms": 21,
+          "bothGrounded": 20,
+          "lastOwnerAtLeast50ms": 11,
+          "levelLt18": 12,
+          "maxSampleSpanMs": 29,
+          "ownerSamples": 287,
+          "phaseAverageSharePct": {
+            "blockEntities": 0.2555258813939432,
+            "blockLight": 0.0015255142141495255,
+            "blockUpdates": 0.1124624527721948,
+            "cleanup": 0.03205151806557678,
+            "entities": 6.8190764983028656,
+            "heartbeat": 91.06048043089595,
+            "mobSpawn": 0.9657123187661417,
+            "netSync": 0.012530803399392023,
+            "tickChunks": 0.6330435702546168,
+            "timeWeather": 0.10759101193517553
+          },
+          "phaseMaxNs": {
+            "blockEntities": 1486534,
+            "blockLight": 2264,
+            "blockUpdates": 8559014,
+            "cleanup": 51316,
+            "entities": 13431874,
+            "heartbeat": 585935947,
+            "mobSpawn": 4300996,
+            "netSync": 273711,
+            "tickChunks": 2017124,
+            "timeWeather": 669250
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 22481043,
+            "blockLight": 134214,
+            "blockUpdates": 9894392,
+            "cleanup": 2819877,
+            "entities": 599939040,
+            "heartbeat": 8011456863,
+            "mobSpawn": 84962901,
+            "netSync": 1102454,
+            "tickChunks": 55694866,
+            "timeWeather": 9465805
+          },
+          "rateGt1": 13,
+          "windows": 21
+        },
+        "survival-sprint": {
+          "actualNearMissing": 30,
+          "anyPhaseMaxAtLeast50ms": 14,
+          "bothGrounded": 29,
+          "lastOwnerAtLeast50ms": 7,
+          "levelLt18": 12,
+          "maxSampleSpanMs": 6,
+          "ownerSamples": 489,
+          "phaseAverageSharePct": {
+            "blockEntities": 0.572763904959121,
+            "blockLight": 0.002184985037843446,
+            "blockUpdates": 0.023327493960970832,
+            "cleanup": 0.05876701404945588,
+            "entities": 11.333519832711545,
+            "heartbeat": 84.66110088951105,
+            "mobSpawn": 1.8457960320346936,
+            "netSync": 0.022110286856042292,
+            "tickChunks": 1.2910481705831316,
+            "timeWeather": 0.18938139029614556
+          },
+          "phaseMaxNs": {
+            "blockEntities": 1952505,
+            "blockLight": 5721,
+            "blockUpdates": 36518,
+            "cleanup": 51316,
+            "entities": 18249522,
+            "heartbeat": 585935947,
+            "mobSpawn": 6677888,
+            "netSync": 226924,
+            "tickChunks": 4251886,
+            "timeWeather": 416187
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 41055526,
+            "blockLight": 156619,
+            "blockUpdates": 1672107,
+            "cleanup": 4212400,
+            "entities": 812382928,
+            "heartbeat": 6068479523,
+            "mobSpawn": 132306045,
+            "netSync": 1584858,
+            "tickChunks": 92541903,
+            "timeWeather": 13574795
+          },
+          "rateGt1": 9,
+          "windows": 30
+        },
+        "survival-walk": {
+          "actualNearMissing": 17,
+          "anyPhaseMaxAtLeast50ms": 7,
+          "bothGrounded": 29,
+          "lastOwnerAtLeast50ms": 4,
+          "levelLt18": 5,
+          "maxSampleSpanMs": 29,
+          "ownerSamples": 568,
+          "phaseAverageSharePct": {
+            "blockEntities": 1.1871137923166515,
+            "blockLight": 0.01348718689007066,
+            "blockUpdates": 0.2863997736403704,
+            "cleanup": 0.7803373023074904,
+            "entities": 42.00077037281564,
+            "heartbeat": 48.48993387160701,
+            "mobSpawn": 4.146138225446641,
+            "netSync": 0.04269797043092474,
+            "tickChunks": 2.5734679133160228,
+            "timeWeather": 0.47965359122918433
+          },
+          "phaseMaxNs": {
+            "blockEntities": 4886678,
+            "blockLight": 29776,
+            "blockUpdates": 8559014,
+            "cleanup": 20003406,
+            "entities": 33212476,
+            "heartbeat": 270581301,
+            "mobSpawn": 9509726,
+            "netSync": 273711,
+            "tickChunks": 4515787,
+            "timeWeather": 669250
+          },
+          "phaseTotalLowerBoundNs": {
+            "blockEntities": 47672252,
+            "blockLight": 541620,
+            "blockUpdates": 11501275,
+            "cleanup": 31336875,
+            "entities": 1686671760,
+            "heartbeat": 1947264333,
+            "mobSpawn": 166501095,
+            "netSync": 1714670,
+            "tickChunks": 103345620,
+            "timeWeather": 19261984
+          },
+          "rateGt1": 4,
+          "windows": 30
+        }
+      },
+      "allWindows": 74,
+      "arm": [
+        1798882870132,
+        1261
+      ],
+      "declines": 0,
+      "readyCount": 1,
+      "refused": [],
+      "sharedWindows": {
+        "survival-sprint": [
+          1798882902307,
+          1798882934093
+        ],
+        "survival-walk": [
+          1798882870301,
+          1798882902088
+        ]
+      }
+    }
+  },
+  "pair": {
+    "coldAckCommon": 128,
+    "coldRawCommon": 9,
+    "freshAckCommon": 109,
+    "freshRawCommon": 109,
+    "offOwnPriorAckRetained": 154,
+    "offOwnPriorRawCommon": 0,
+    "onOwnPriorAckRetained": 128,
+    "onOwnPriorRawCommon": 0
+  },
+  "rawWALBytes": 222431067,
+  "release": false,
+  "strictRed": true,
+  "strict": {
+    "allNativeDurableClean": true,
+    "hardware": {
+      "off": {
+        "cgroupPeakBytes": 2085789696,
+        "cpuUsec": 460620813,
+        "resourceSamples": {
+          "averageCpuCores": 1.9671031721628616,
+          "cgroupSampleCount": 467,
+          "cgroupSampledSeconds": 234.162,
+          "computeModes": [
+            2
+          ],
+          "cpuUsec": 460620813,
+          "heapMaxBytes": 2684354560,
+          "maxIntervalMs": 1564.62,
+          "minGlobalTPS": 16.18,
+          "minLevelTPS": 3,
+          "peakHeapUsedBytes": 1455722112,
+          "peakResidentSampleBytes": 2084483072,
+          "throttledUsec": 12710,
+          "tickSamples": 207
+        },
+        "spawnSeconds": {
+          "R16FixtureA": 131.324,
+          "R16FixtureB": 126.305
+        },
+        "startupSeconds": 24.031,
+        "throttledUsec": 12710
+      },
+      "on": {
+        "cgroupPeakBytes": 2343735296,
+        "cpuUsec": 458327700,
+        "resourceSamples": {
+          "averageCpuCores": 2.0387517348137076,
+          "cgroupSampleCount": 450,
+          "cgroupSampledSeconds": 224.808,
+          "computeModes": [
+            2
+          ],
+          "cpuUsec": 458327700,
+          "heapMaxBytes": 2684354560,
+          "maxIntervalMs": 1630.11,
+          "minGlobalTPS": 16.11,
+          "minLevelTPS": 2,
+          "peakHeapUsedBytes": 1486695984,
+          "peakResidentSampleBytes": 2324074496,
+          "throttledUsec": 17038,
+          "tickSamples": 199
+        },
+        "spawnSeconds": {
+          "R16FixtureA": 122.308,
+          "R16FixtureB": 122.81
+        },
+        "startupSeconds": 24.031,
+        "throttledUsec": 17038
+      }
+    },
+    "issues": [],
+    "motionIssues": [
+      "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+    ],
+    "specificSparseVerifyProofPass": true
+  },
+  "run": 53278299175,
+  "job": 164994883398,
+  "artifact": 18458049635,
+  "rawProjectionScope": "stopped native server prephysics projections from raw log; not complete LevelDB byte identity",
+  "artifactBytes": 23703889
+}
