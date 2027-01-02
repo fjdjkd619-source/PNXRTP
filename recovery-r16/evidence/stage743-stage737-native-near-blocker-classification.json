@@ -1,0 +1,1976 @@
+{
+  "scope": "Stage737 exact archived native cloud-fixture near-hole classification, not actual mobile or causality/performance acceptance. No native rerun, no world write, original strict red preserved.",
+  "artifactIds": {
+    "999": 18436670281,
+    "20261228": 18435783968
+  },
+  "seeds": {
+    "999": {
+      "arms": {
+        "off": {
+          "associationCounts": {},
+          "blockerDetails": [],
+          "counts": {},
+          "distinctBlockers": 0,
+          "longestRepeatedTargetBlockerSampleSpans": [],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 0,
+          "targets": 0
+        },
+        "off-cold": {
+          "associationCounts": {},
+          "blockerDetails": [],
+          "counts": {},
+          "distinctBlockers": 0,
+          "longestRepeatedTargetBlockerSampleSpans": [],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 0,
+          "targets": 0
+        },
+        "on": {
+          "associationCounts": {
+            "noAnchorIdentitiesInPriorBarrier": 3,
+            "priorBarrierAcceptedOnly": 3,
+            "priorBarrierEver": 3,
+            "priorBarrierNoRetryableAllKnown": 3,
+            "priorBarrierRetryable0": 3,
+            "waitingBeforeReadyAfter": 3
+          },
+          "blockerDetails": [
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 11,
+                  "activeSessions": 0,
+                  "completed": 30,
+                  "expected": 41,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 5257,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                9,
+                -3
+              ],
+              "durationsSecondsCoarse": [
+                27
+              ],
+              "observations": 3,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 5229,
+                  "time": "00:41:31"
+                },
+                {
+                  "event": "ready",
+                  "line": 7095,
+                  "time": "00:41:58"
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "('NEEDS_COMPLETION', 'null', False, 'none')": 6,
+            "('NEEDS_LIGHTING', 'null', False, '5/8')": 3
+          },
+          "distinctBlockers": 1,
+          "longestRepeatedTargetBlockerSampleSpans": [
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                8,
+                -2,
+                9,
+                -3
+              ],
+              "samples": 2,
+              "spanMs": 1000
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-sprint",
+                8,
+                -2,
+                9,
+                -3
+              ],
+              "samples": 1,
+              "spanMs": 0
+            }
+          ],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 9,
+          "targets": 3
+        },
+        "on-cold": {
+          "associationCounts": {},
+          "blockerDetails": [],
+          "counts": {},
+          "distinctBlockers": 0,
+          "longestRepeatedTargetBlockerSampleSpans": [],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 0,
+          "targets": 0
+        }
+      },
+      "observations": 9,
+      "sha256": "c821a2ae8602d14c512bcafc26fbdb7aa4b813e6758d2f3712fb865bcd9e1aa8"
+    },
+    "20261228": {
+      "arms": {
+        "off": {
+          "associationCounts": {
+            "noAnchorIdentitiesInPriorBarrier": 124,
+            "priorBarrierAcceptedOnly": 114,
+            "priorBarrierEver": 124,
+            "priorBarrierNoRetryableAllKnown": 124,
+            "priorBarrierRetryable0": 124,
+            "waitingBeforeReadyAfter": 124
+          },
+          "blockerDetails": [
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 16,
+                  "activeSessions": 0,
+                  "completed": 23,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 2882,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                3,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                79
+              ],
+              "observations": 14,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 2846,
+                  "time": "00:41:49"
+                },
+                {
+                  "event": "ready",
+                  "line": 6465,
+                  "time": "00:43:08"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 12,
+                  "activeSessions": 0,
+                  "completed": 26,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4193,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                4,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                54
+              ],
+              "observations": 10,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 4183,
+                  "time": "00:42:14"
+                },
+                {
+                  "event": "ready",
+                  "line": 6502,
+                  "time": "00:43:08"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 5,
+                  "activeSessions": 0,
+                  "completed": 34,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3162,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                -3
+              ],
+              "durationsSecondsCoarse": [
+                60
+              ],
+              "observations": 12,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3073,
+                  "time": "00:41:51"
+                },
+                {
+                  "event": "ready",
+                  "line": 5687,
+                  "time": "00:42:51"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 4,
+                  "activeSessions": 0,
+                  "completed": 33,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3160,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                -2
+              ],
+              "durationsSecondsCoarse": [
+                60
+              ],
+              "observations": 19,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3072,
+                  "time": "00:41:51"
+                },
+                {
+                  "event": "ready",
+                  "line": 5668,
+                  "time": "00:42:51"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 5,
+                  "activeSessions": 0,
+                  "completed": 33,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3158,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                -1
+              ],
+              "durationsSecondsCoarse": [
+                60
+              ],
+              "observations": 23,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3071,
+                  "time": "00:41:51"
+                },
+                {
+                  "event": "ready",
+                  "line": 5692,
+                  "time": "00:42:51"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 7,
+                  "activeSessions": 0,
+                  "completed": 32,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3041,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                0
+              ],
+              "durationsSecondsCoarse": [
+                61
+              ],
+              "observations": 9,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3013,
+                  "time": "00:41:50"
+                },
+                {
+                  "event": "ready",
+                  "line": 5691,
+                  "time": "00:42:51"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 18,
+                  "activeSessions": 0,
+                  "completed": 20,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3201,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                1
+              ],
+              "durationsSecondsCoarse": [
+                85
+              ],
+              "observations": 6,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3123,
+                  "time": "00:41:51"
+                },
+                {
+                  "event": "ready",
+                  "line": 6804,
+                  "time": "00:43:16"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 16,
+                  "activeSessions": 0,
+                  "completed": 16,
+                  "expected": 32,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3203,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                2
+              ],
+              "durationsSecondsCoarse": [
+                86
+              ],
+              "observations": 14,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3124,
+                  "time": "00:41:51"
+                },
+                {
+                  "event": "ready",
+                  "line": 6864,
+                  "time": "00:43:17"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 21,
+                  "activeSessions": 2,
+                  "completed": 15,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4207,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                3
+              ],
+              "durationsSecondsCoarse": [
+                63
+              ],
+              "observations": 10,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 4194,
+                  "time": "00:42:14"
+                },
+                {
+                  "event": "ready",
+                  "line": 6863,
+                  "time": "00:43:17"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 19,
+                  "activeSessions": 0,
+                  "completed": 16,
+                  "expected": 35,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4339,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                64
+              ],
+              "observations": 7,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 4321,
+                  "time": "00:42:17"
+                },
+                {
+                  "event": "ready",
+                  "line": 7023,
+                  "time": "00:43:21"
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "('LIGHTING', 'null', False, 'executing')": 9,
+            "('NEEDS_COMPLETION', 'null', False, 'none')": 17,
+            "('NEEDS_LIGHTING', 'null', False, '5/8')": 124,
+            "('NEEDS_LIGHTING', 'null', False, 'ready')": 21
+          },
+          "distinctBlockers": 10,
+          "longestRepeatedTargetBlockerSampleSpans": [
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                4,
+                0,
+                5,
+                -1
+              ],
+              "samples": 11,
+              "spanMs": 9928
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-walk",
+                4,
+                0,
+                5,
+                -1
+              ],
+              "samples": 10,
+              "spanMs": 9000
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                4,
+                -1,
+                5,
+                -2
+              ],
+              "samples": 10,
+              "spanMs": 8928
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-walk",
+                4,
+                -1,
+                5,
+                -2
+              ],
+              "samples": 9,
+              "spanMs": 8000
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                6,
+                3,
+                7,
+                2
+              ],
+              "samples": 6,
+              "spanMs": 6006
+            }
+          ],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 171,
+          "targets": 15
+        },
+        "off-cold": {
+          "associationCounts": {
+            "noAnchorIdentitiesInPriorBarrier": 187,
+            "priorBarrierAcceptedOnly": 187,
+            "priorBarrierEver": 187,
+            "priorBarrierNoRetryableAllKnown": 187,
+            "priorBarrierRetryable0": 187,
+            "waitingBeforeReadyAfter": 187
+          },
+          "blockerDetails": [
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 33,
+                  "expected": 35,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 667,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                9
+              ],
+              "durationsSecondsCoarse": [
+                22
+              ],
+              "observations": 27,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 655,
+                  "time": "00:44:53"
+                },
+                {
+                  "event": "ready",
+                  "line": 1436,
+                  "time": "00:45:15"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 522,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                9,
+                4
+              ],
+              "durationsSecondsCoarse": [
+                16
+              ],
+              "observations": 6,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 508,
+                  "time": "00:44:50"
+                },
+                {
+                  "event": "ready",
+                  "line": 1107,
+                  "time": "00:45:06"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 1,
+                  "activeSessions": 0,
+                  "completed": 35,
+                  "expected": 36,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 530,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                9,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                15
+              ],
+              "observations": 2,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 515,
+                  "time": "00:44:50"
+                },
+                {
+                  "event": "ready",
+                  "line": 1061,
+                  "time": "00:45:05"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 1,
+                  "activeSessions": 0,
+                  "completed": 37,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 532,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                9,
+                6
+              ],
+              "durationsSecondsCoarse": [
+                15
+              ],
+              "observations": 2,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 516,
+                  "time": "00:44:50"
+                },
+                {
+                  "event": "ready",
+                  "line": 1060,
+                  "time": "00:45:05"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 35,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 954,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                9,
+                7
+              ],
+              "durationsSecondsCoarse": [
+                14
+              ],
+              "observations": 32,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 928,
+                  "time": "00:45:01"
+                },
+                {
+                  "event": "ready",
+                  "line": 1406,
+                  "time": "00:45:15"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 35,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1543,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                11,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                10
+              ],
+              "observations": 5,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1516,
+                  "time": "00:45:18"
+                },
+                {
+                  "event": "ready",
+                  "line": 2137,
+                  "time": "00:45:28"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 35,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1653,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                11,
+                6
+              ],
+              "durationsSecondsCoarse": [
+                9
+              ],
+              "observations": 5,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1598,
+                  "time": "00:45:19"
+                },
+                {
+                  "event": "ready",
+                  "line": 2138,
+                  "time": "00:45:28"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1655,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                11,
+                7
+              ],
+              "durationsSecondsCoarse": [
+                9
+              ],
+              "observations": 11,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1601,
+                  "time": "00:45:19"
+                },
+                {
+                  "event": "ready",
+                  "line": 2155,
+                  "time": "00:45:28"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 10,
+                  "activeSessions": 0,
+                  "completed": 31,
+                  "expected": 41,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1829,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                11,
+                12
+              ],
+              "durationsSecondsCoarse": [
+                33
+              ],
+              "observations": 10,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1756,
+                  "time": "00:45:21"
+                },
+                {
+                  "event": "ready",
+                  "line": 3078,
+                  "time": "00:45:54"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 4,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 40,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1629,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                5
+              ],
+              "durationsSecondsCoarse": [
+                24
+              ],
+              "observations": 11,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1597,
+                  "time": "00:45:19"
+                },
+                {
+                  "event": "ready",
+                  "line": 2688,
+                  "time": "00:45:43"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 4,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 40,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1709,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                6
+              ],
+              "durationsSecondsCoarse": [
+                23
+              ],
+              "observations": 16,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1671,
+                  "time": "00:45:20"
+                },
+                {
+                  "event": "ready",
+                  "line": 2689,
+                  "time": "00:45:43"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 7,
+                  "activeSessions": 0,
+                  "completed": 32,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1722,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                9
+              ],
+              "durationsSecondsCoarse": [
+                29
+              ],
+              "observations": 60,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 1690,
+                  "time": "00:45:20"
+                },
+                {
+                  "event": "ready",
+                  "line": 2838,
+                  "time": "00:45:49"
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "('LIGHTING', 'null', False, 'executing')": 8,
+            "('NEEDS_COMPLETION', 'null', False, 'none')": 31,
+            "('NEEDS_LIGHTING', 'NEEDS_LIGHTING', True, 'ready')": 12,
+            "('NEEDS_LIGHTING', 'null', False, '5/8')": 187,
+            "('NEEDS_LIGHTING', 'null', False, 'ready')": 4
+          },
+          "distinctBlockers": 12,
+          "longestRepeatedTargetBlockerSampleSpans": [
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                11,
+                8,
+                12,
+                9
+              ],
+              "samples": 15,
+              "spanMs": 16003
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-sprint",
+                11,
+                8,
+                12,
+                9
+              ],
+              "samples": 14,
+              "spanMs": 15004
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-sprint",
+                11,
+                7,
+                12,
+                6
+              ],
+              "samples": 8,
+              "spanMs": 9000
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                11,
+                7,
+                12,
+                6
+              ],
+              "samples": 8,
+              "spanMs": 8999
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                8,
+                6,
+                9,
+                7
+              ],
+              "samples": 8,
+              "spanMs": 8991
+            }
+          ],
+          "maxRegisteredRequestAgeMillis": 7808,
+          "observations": 242,
+          "targets": 17
+        },
+        "on": {
+          "associationCounts": {
+            "noAnchorIdentitiesInPriorBarrier": 129,
+            "priorBarrierAcceptedOnly": 116,
+            "priorBarrierEver": 129,
+            "priorBarrierNoRetryableAllKnown": 129,
+            "priorBarrierRetryable0": 129,
+            "waitingBeforeReadyAfter": 129
+          },
+          "blockerDetails": [
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 7,
+                  "activeSessions": 0,
+                  "completed": 30,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3162,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                -2
+              ],
+              "durationsSecondsCoarse": [
+                58
+              ],
+              "observations": 9,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3093,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 5769,
+                  "time": "00:49:11"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 7,
+                  "activeSessions": 0,
+                  "completed": 31,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3159,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                -1
+              ],
+              "durationsSecondsCoarse": [
+                58
+              ],
+              "observations": 7,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3092,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 5752,
+                  "time": "00:49:11"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 9,
+                  "activeSessions": 0,
+                  "completed": 30,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3057,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                5,
+                0
+              ],
+              "durationsSecondsCoarse": [
+                58
+              ],
+              "observations": 7,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3009,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 5745,
+                  "time": "00:49:11"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 14,
+                  "activeSessions": 2,
+                  "completed": 24,
+                  "expected": 40,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4547,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                -5
+              ],
+              "durationsSecondsCoarse": [
+                66
+              ],
+              "observations": 4,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 4523,
+                  "time": "00:48:46"
+                },
+                {
+                  "event": "ready",
+                  "line": 7464,
+                  "time": "00:49:52"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 15,
+                  "activeSessions": 1,
+                  "completed": 23,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4473,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                -4
+              ],
+              "durationsSecondsCoarse": [
+                61
+              ],
+              "observations": 9,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 4457,
+                  "time": "00:48:45"
+                },
+                {
+                  "event": "ready",
+                  "line": 7156,
+                  "time": "00:49:46"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 17,
+                  "activeSessions": 0,
+                  "completed": 21,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 4004,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                -3
+              ],
+              "durationsSecondsCoarse": [
+                72
+              ],
+              "observations": 18,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3986,
+                  "time": "00:48:33"
+                },
+                {
+                  "event": "ready",
+                  "line": 7153,
+                  "time": "00:49:45"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 14,
+                  "activeSessions": 0,
+                  "completed": 23,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3997,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                -2
+              ],
+              "durationsSecondsCoarse": [
+                70
+              ],
+              "observations": 30,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3985,
+                  "time": "00:48:33"
+                },
+                {
+                  "event": "ready",
+                  "line": 7039,
+                  "time": "00:49:43"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 19,
+                  "activeSessions": 0,
+                  "completed": 18,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3302,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                -1
+              ],
+              "durationsSecondsCoarse": [
+                90
+              ],
+              "observations": 27,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3227,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 7038,
+                  "time": "00:49:43"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 21,
+                  "activeSessions": 0,
+                  "completed": 18,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3257,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                0
+              ],
+              "durationsSecondsCoarse": [
+                76
+              ],
+              "observations": 4,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3163,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 6566,
+                  "time": "00:49:29"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 19,
+                  "activeSessions": 0,
+                  "completed": 19,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3223,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                7,
+                1
+              ],
+              "durationsSecondsCoarse": [
+                85
+              ],
+              "observations": 14,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3121,
+                  "time": "00:48:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 6854,
+                  "time": "00:49:38"
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "('LIGHTING', 'null', False, 'executing')": 2,
+            "('NEEDS_COMPLETION', 'null', False, 'none')": 2,
+            "('NEEDS_LIGHTING', 'NEEDS_LIGHTING', True, 'ready')": 2,
+            "('NEEDS_LIGHTING', 'null', False, '5/8')": 129,
+            "('NEEDS_LIGHTING', 'null', False, 'ready')": 13
+          },
+          "distinctBlockers": 10,
+          "longestRepeatedTargetBlockerSampleSpans": [
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                6,
+                -1,
+                7,
+                -2
+              ],
+              "samples": 16,
+              "spanMs": 16002
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-sprint",
+                6,
+                -1,
+                7,
+                -2
+              ],
+              "samples": 14,
+              "spanMs": 14000
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                6,
+                0,
+                7,
+                -1
+              ],
+              "samples": 14,
+              "spanMs": 13045
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-sprint",
+                6,
+                0,
+                7,
+                -1
+              ],
+              "samples": 13,
+              "spanMs": 12000
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-sprint",
+                6,
+                -2,
+                7,
+                -3
+              ],
+              "samples": 10,
+              "spanMs": 9791
+            }
+          ],
+          "maxRegisteredRequestAgeMillis": 594,
+          "observations": 148,
+          "targets": 10
+        },
+        "on-cold": {
+          "associationCounts": {
+            "noAnchorIdentitiesInPriorBarrier": 111,
+            "noPriorBarrier": 6,
+            "priorBarrierAcceptedOnly": 101,
+            "priorBarrierEver": 111,
+            "priorBarrierNoRetryableAllKnown": 111,
+            "priorBarrierRetryable0": 111,
+            "waitingBeforeReadyAfter": 117
+          },
+          "blockerDetails": [
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 3,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 617,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                -5
+              ],
+              "durationsSecondsCoarse": [
+                29
+              ],
+              "observations": 16,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 601,
+                  "time": "00:51:12"
+                },
+                {
+                  "event": "ready",
+                  "line": 1849,
+                  "time": "00:51:41"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 35,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 621,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                -4
+              ],
+              "durationsSecondsCoarse": [
+                30
+              ],
+              "observations": 24,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 602,
+                  "time": "00:51:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 1899,
+                  "time": "00:51:43"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 0,
+                  "completed": 38,
+                  "expected": 40,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 625,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                -3
+              ],
+              "durationsSecondsCoarse": [
+                29
+              ],
+              "observations": 20,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 604,
+                  "time": "00:51:13"
+                },
+                {
+                  "event": "ready",
+                  "line": 1897,
+                  "time": "00:51:42"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 3,
+                  "activeSessions": 0,
+                  "completed": 36,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 595,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                12,
+                -1
+              ],
+              "durationsSecondsCoarse": [
+                38
+              ],
+              "observations": 13,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 574,
+                  "time": "00:51:12"
+                },
+                {
+                  "event": "ready",
+                  "line": 2141,
+                  "time": "00:51:50"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 10,
+                  "activeSessions": 0,
+                  "completed": 29,
+                  "expected": 39,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1006,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                14,
+                -5
+              ],
+              "durationsSecondsCoarse": [
+                35
+              ],
+              "observations": 4,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 981,
+                  "time": "00:51:20"
+                },
+                {
+                  "event": "ready",
+                  "line": 2321,
+                  "time": "00:51:55"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 8,
+                  "activeSessions": 0,
+                  "completed": 29,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1014,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                14,
+                -4
+              ],
+              "durationsSecondsCoarse": [
+                31
+              ],
+              "observations": 1,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 990,
+                  "time": "00:51:21"
+                },
+                {
+                  "event": "ready",
+                  "line": 2197,
+                  "time": "00:51:52"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 8,
+                  "activeSessions": 0,
+                  "completed": 32,
+                  "expected": 40,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1016,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                14,
+                -3
+              ],
+              "durationsSecondsCoarse": [
+                31
+              ],
+              "observations": 1,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 991,
+                  "time": "00:51:21"
+                },
+                {
+                  "event": "ready",
+                  "line": 2196,
+                  "time": "00:51:52"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 6,
+                  "activeSessions": 0,
+                  "completed": 32,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 1018,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                14,
+                -2
+              ],
+              "durationsSecondsCoarse": [
+                37
+              ],
+              "observations": 22,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 992,
+                  "time": "00:51:21"
+                },
+                {
+                  "event": "ready",
+                  "line": 2452,
+                  "time": "00:51:58"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 1,
+                  "completed": 35,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3079,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                16,
+                -6
+              ],
+              "durationsSecondsCoarse": [
+                7
+              ],
+              "observations": 6,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3054,
+                  "time": "00:52:14"
+                },
+                {
+                  "event": "ready",
+                  "line": 3278,
+                  "time": "00:52:21"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 2,
+                  "activeSessions": 1,
+                  "completed": 35,
+                  "expected": 38,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3073,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                16,
+                -5
+              ],
+              "durationsSecondsCoarse": [
+                7
+              ],
+              "observations": 6,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3051,
+                  "time": "00:52:14"
+                },
+                {
+                  "event": "ready",
+                  "line": 3277,
+                  "time": "00:52:21"
+                }
+              ]
+            },
+            {
+              "barrierRows": [
+                {
+                  "acceptedInFlight": 1,
+                  "activeSessions": 1,
+                  "completed": 35,
+                  "expected": 37,
+                  "firstMissing": "[]",
+                  "inFlightSamples": "[]",
+                  "line": 3077,
+                  "retryableMissing": 0
+                }
+              ],
+              "coord": [
+                16,
+                -4
+              ],
+              "durationsSecondsCoarse": [
+                2
+              ],
+              "observations": 4,
+              "waitEvents": [
+                {
+                  "event": "waiting",
+                  "line": 3053,
+                  "time": "00:52:14"
+                },
+                {
+                  "event": "ready",
+                  "line": 3119,
+                  "time": "00:52:16"
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "('LIGHTING', 'null', False, 'executing')": 10,
+            "('NEEDS_COMPLETION', 'null', False, 'none')": 14,
+            "('NEEDS_LIGHTING', 'null', False, '5/8')": 117,
+            "('NEEDS_LIGHTING', 'null', False, 'ready')": 10
+          },
+          "distinctBlockers": 11,
+          "longestRepeatedTargetBlockerSampleSpans": [
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                11,
+                -3,
+                12,
+                -4
+              ],
+              "samples": 11,
+              "spanMs": 10146
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                11,
+                -2,
+                12,
+                -3
+              ],
+              "samples": 11,
+              "spanMs": 10146
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-walk",
+                11,
+                -3,
+                12,
+                -4
+              ],
+              "samples": 9,
+              "spanMs": 8146
+            },
+            {
+              "key": [
+                "R16FixtureB",
+                "survival-walk",
+                11,
+                -2,
+                12,
+                -3
+              ],
+              "samples": 9,
+              "spanMs": 8146
+            },
+            {
+              "key": [
+                "R16FixtureA",
+                "survival-walk",
+                11,
+                -4,
+                12,
+                -5
+              ],
+              "samples": 9,
+              "spanMs": 7999
+            }
+          ],
+          "maxRegisteredRequestAgeMillis": 0,
+          "observations": 151,
+          "targets": 10
+        }
+      },
+      "observations": 712,
+      "sha256": "9c48a29edff96933ab885e28ae6c0f314278b4e47f9df2820eb56745093b3306"
+    }
+  },
+  "classification": {
+    "observations": 721,
+    "needsLighting": 622,
+    "needsLightingFirstBlockerState5Required8": 560,
+    "needsLightingDependencyReady": 62,
+    "lightingExecuting": 29,
+    "needsCompletion": 70,
+    "registeredQueuedLighting": 14,
+    "noRegisteredRequest": 707,
+    "allViewCeiling11": true,
+    "allExplicitDemandFalse": true,
+    "allDrivenCeilingMinus1": true,
+    "allState5SamplesWaitBeforeReadyAfter": 560,
+    "distinctArmLocalBlockers": 44,
+    "priorBarrierRows": 554,
+    "priorAllKnownNoRetryable": 554,
+    "priorAcceptedOnlyWithoutActiveSession": 521,
+    "noPriorBarrierRows6": true,
+    "maxRequestAgeMillis": 7808,
+    "coarseLogBarrierIntervalsSeconds": {
+      "count": 44,
+      "min": 2,
+      "median": 36,
+      "p95": 85,
+      "max": 90,
+      "notAContinuousSample": true
+    }
+  },
+  "source": {
+    "rootCommit": "cd891242315bbc7145e2dc1bda64a909893f7c6d",
+    "managerSourceBlob": "70a43c222de99969ea09483b9f347b6463a44bd7",
+    "stateSourceBlob": "876508bf6a193fe8f35b6c43f16198a4098f9a99",
+    "coreArtifact": 18424709368,
+    "coreSha256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "adapterSha256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+    "managerClassSha256": "af42f0a83ed0e783b3ed4c0eb3e46f1c029ed5ae09b955729b25c54f0ac24e35",
+    "terraGeneratorSha256": "1cfca3ddaa55a671cc2526c7923251470e7889ef62a8fda34252f0a6c80fcac1",
+    "applyStageSha256": "747b1501f6017ee4a3d48fd53ddf6a8436ae8aca31babe33ea381cd2c6e8b480",
+    "crossSchedulerSha256": "fc916edd914b025b1e8e4bd1298519cf79c4fdfc9c911936794e245fbe7b79b6",
+    "requesterSha256": "1f7ca3a45afd45d92e4c9f09512ab5651032c7b24b5201a09947f9f5c6625ef8",
+    "nearHolePrioritySha256": "01c16d52b6fc946a12ceff823e33925222116f5c7db1eb3e7c84c46b997709d7",
+    "readinessSnapshotSha256": "c64a81fe235ece0ec74b3da8f360c6b1ed92697a32341539702c175e7919222c"
+  },
+  "conclusion": "State5 is native Terra cross-chunk finalization, not anchor population. The actual neighbor blocker is active/suspended finalization with durable barrier pending; its native request is removed before launch, so no additional request or wake justified. acceptedInFlight includes registered demand, queued or active; all old barrier inFlightSamples empty, no exact needed-anchor states, no causal claim. Existing near rank uses broad conservative radius for state0/2, but exact sparse required anchors and queue/drive status not observed. Read-only target-driven blocker diagnostic first; no rank change."
+}
