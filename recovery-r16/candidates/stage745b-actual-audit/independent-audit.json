@@ -1,0 +1,562 @@
+{
+  "999": {
+    "artifactSHA": "e4a9cf616b4b98c590bca05fcaec387c5c20375b16a2c738ef81b7f190b781af",
+    "phases": {
+      "('off', 'fresh')": {
+        "frames": 40217,
+        "rawBytes": 16303030,
+        "rawSHA": "3a169cb9061f367600b7053df075db1c58c158b51797aa06f74cb42b2651b499",
+        "policySHA": "51d6c2fe0c9672daf5693e88370e3644b95b7edf15bea779ad431fed928a7ed3",
+        "fullAckMapSHA": "6863e9542209157a5b28847a9401d3d1a2e11402ad299d3eb0a8ec93a03dff47",
+        "recordSum": 1914,
+        "metrics": {
+          "wallNs": [
+            804150808,
+            20492999
+          ],
+          "cpuNs": [
+            796989243,
+            20043241
+          ],
+          "allocBytes": [
+            253333320,
+            6475324
+          ]
+        },
+        "gen": {
+          "phase": "fresh",
+          "targets": "12",
+          "wallNs": "60047925509",
+          "ownerCpuNs": "920497934",
+          "ownerAllocBytes": "209973816",
+          "processCpuNs": "110020000000",
+          "peakPending": "120",
+          "peakSuspended": "18",
+          "peakFlight": "12",
+          "minLevelTps": "14.406779289245605"
+        },
+        "peak": 2506551296,
+        "driverWall": 81.76
+      },
+      "('off', 'cold')": {
+        "frames": 40217,
+        "rawBytes": 16303030,
+        "rawSHA": "3a169cb9061f367600b7053df075db1c58c158b51797aa06f74cb42b2651b499",
+        "policySHA": "51d6c2fe0c9672daf5693e88370e3644b95b7edf15bea779ad431fed928a7ed3",
+        "fullAckMapSHA": "6863e9542209157a5b28847a9401d3d1a2e11402ad299d3eb0a8ec93a03dff47",
+        "recordSum": 1914,
+        "metrics": {
+          "wallNs": [
+            808196174,
+            20256173
+          ],
+          "cpuNs": [
+            796401267,
+            20264490.5
+          ],
+          "allocBytes": [
+            251889392,
+            6437904
+          ]
+        },
+        "gen": {
+          "phase": "cold",
+          "targets": "12",
+          "wallNs": "19248778285",
+          "ownerCpuNs": "85083969",
+          "ownerAllocBytes": "1806200",
+          "processCpuNs": "34740000000",
+          "peakPending": "17",
+          "peakSuspended": "3",
+          "peakFlight": "12",
+          "minLevelTps": "15.138023376464844"
+        },
+        "peak": 2506551296,
+        "driverWall": 39.635
+      },
+      "('on', 'fresh')": {
+        "frames": 40217,
+        "rawBytes": 16303030,
+        "rawSHA": "4eb5963df7e56a8eedd53c88dae83707a97578fca5e3eee51eac925bd40099ef",
+        "policySHA": "51d6c2fe0c9672daf5693e88370e3644b95b7edf15bea779ad431fed928a7ed3",
+        "fullAckMapSHA": "6863e9542209157a5b28847a9401d3d1a2e11402ad299d3eb0a8ec93a03dff47",
+        "recordSum": 1914,
+        "metrics": {
+          "wallNs": [
+            773093132,
+            19602728
+          ],
+          "cpuNs": [
+            765921222,
+            19386165
+          ],
+          "allocBytes": [
+            227741400,
+            5839124
+          ]
+        },
+        "gen": {
+          "phase": "fresh",
+          "targets": "12",
+          "wallNs": "63147915189",
+          "ownerCpuNs": "953162625",
+          "ownerAllocBytes": "191577448",
+          "processCpuNs": "118740000000",
+          "peakPending": "82",
+          "peakSuspended": "17",
+          "peakFlight": "12",
+          "minLevelTps": "12.0"
+        },
+        "peak": 2531467264,
+        "driverWall": 85.658
+      },
+      "('on', 'cold')": {
+        "frames": 40217,
+        "rawBytes": 16303030,
+        "rawSHA": "4eb5963df7e56a8eedd53c88dae83707a97578fca5e3eee51eac925bd40099ef",
+        "policySHA": "51d6c2fe0c9672daf5693e88370e3644b95b7edf15bea779ad431fed928a7ed3",
+        "fullAckMapSHA": "6863e9542209157a5b28847a9401d3d1a2e11402ad299d3eb0a8ec93a03dff47",
+        "recordSum": 1914,
+        "metrics": {
+          "wallNs": [
+            888468794,
+            22621973
+          ],
+          "cpuNs": [
+            879244624,
+            22626661
+          ],
+          "allocBytes": [
+            233139072,
+            5972088
+          ]
+        },
+        "gen": {
+          "phase": "cold",
+          "targets": "12",
+          "wallNs": "18655347734",
+          "ownerCpuNs": "84068090",
+          "ownerAllocBytes": "1790936",
+          "processCpuNs": "34000000000",
+          "peakPending": "21",
+          "peakSuspended": "3",
+          "peakFlight": "12",
+          "minLevelTps": "15.0442476272583"
+        },
+        "peak": 2531467264,
+        "driverWall": 39.134
+      }
+    },
+    "fixedRawAckEqual": true,
+    "freshPrephysicsEqual": true,
+    "fullACKMapAll4Equal": true,
+    "statistics": {
+      "fresh": {
+        "quietComparable": true,
+        "samplesOff": 36,
+        "samplesOn": 36,
+        "wallNs": {
+          "offTotal": 804150808,
+          "onTotal": 773093132,
+          "totalReductionPct": 3.862,
+          "offMedian": 20492999,
+          "onMedian": 19602728,
+          "medianReductionPct": 4.344
+        },
+        "cpuNs": {
+          "offTotal": 796989243,
+          "onTotal": 765921222,
+          "totalReductionPct": 3.898,
+          "offMedian": 20043241,
+          "onMedian": 19386165,
+          "medianReductionPct": 3.278
+        },
+        "allocBytes": {
+          "offTotal": 253333320,
+          "onTotal": 227741400,
+          "totalReductionPct": 10.102,
+          "offMedian": 6475324,
+          "onMedian": 5839124,
+          "medianReductionPct": 9.825
+        },
+        "generationInclusive": {
+          "off": {
+            "phase": "fresh",
+            "targets": "12",
+            "wallNs": "60047925509",
+            "ownerCpuNs": "920497934",
+            "ownerAllocBytes": "209973816",
+            "processCpuNs": "110020000000",
+            "peakPending": "120",
+            "peakSuspended": "18",
+            "peakFlight": "12",
+            "minLevelTps": "14.406779289245605"
+          },
+          "on": {
+            "phase": "fresh",
+            "targets": "12",
+            "wallNs": "63147915189",
+            "ownerCpuNs": "953162625",
+            "ownerAllocBytes": "191577448",
+            "processCpuNs": "118740000000",
+            "peakPending": "82",
+            "peakSuspended": "17",
+            "peakFlight": "12",
+            "minLevelTps": "12.0"
+          }
+        },
+        "boundedActualDecoderPaths": {
+          "off": [
+            "legacy"
+          ],
+          "on": [
+            "ascii"
+          ]
+        }
+      },
+      "cold": {
+        "quietComparable": true,
+        "samplesOff": 36,
+        "samplesOn": 36,
+        "wallNs": {
+          "offTotal": 808196174,
+          "onTotal": 888468794,
+          "totalReductionPct": -9.932,
+          "offMedian": 20256173,
+          "onMedian": 22621973,
+          "medianReductionPct": -11.679
+        },
+        "cpuNs": {
+          "offTotal": 796401267,
+          "onTotal": 879244624,
+          "totalReductionPct": -10.402,
+          "offMedian": 20264490.5,
+          "onMedian": 22626661,
+          "medianReductionPct": -11.657
+        },
+        "allocBytes": {
+          "offTotal": 251889392,
+          "onTotal": 233139072,
+          "totalReductionPct": 7.444,
+          "offMedian": 6437904,
+          "onMedian": 5972088,
+          "medianReductionPct": 7.236
+        },
+        "generationInclusive": {
+          "off": {
+            "phase": "cold",
+            "targets": "12",
+            "wallNs": "19248778285",
+            "ownerCpuNs": "85083969",
+            "ownerAllocBytes": "1806200",
+            "processCpuNs": "34740000000",
+            "peakPending": "17",
+            "peakSuspended": "3",
+            "peakFlight": "12",
+            "minLevelTps": "15.138023376464844"
+          },
+          "on": {
+            "phase": "cold",
+            "targets": "12",
+            "wallNs": "18655347734",
+            "ownerCpuNs": "84068090",
+            "ownerAllocBytes": "1790936",
+            "processCpuNs": "34000000000",
+            "peakPending": "21",
+            "peakSuspended": "3",
+            "peakFlight": "12",
+            "minLevelTps": "15.0442476272583"
+          }
+        },
+        "boundedActualDecoderPaths": {
+          "off": [
+            "legacy"
+          ],
+          "on": [
+            "ascii"
+          ]
+        }
+      }
+    }
+  },
+  "20261228": {
+    "artifactSHA": "613f6a4ca78377a4c2be7d6b09c91124476e3ad2b11f267353ebdbbf3c9dd272",
+    "phases": {
+      "('off', 'fresh')": {
+        "frames": 42187,
+        "rawBytes": 18047037,
+        "rawSHA": "5369022115f42b8dd40355131f288d6da4fdd0476db650d5ecb1900f3ca4190b",
+        "policySHA": "cdc809f689bc6ff27494737bdab30e53c7bae0c40622071b71a536b0f6e62674",
+        "fullAckMapSHA": "c23afbf77639a1c96090dff3f876ca23e5bdbcbf71ba327f39d4561d5cbb7c28",
+        "recordSum": 3638,
+        "metrics": {
+          "wallNs": [
+            687269061,
+            15915943.5
+          ],
+          "cpuNs": [
+            682487471,
+            15924150
+          ],
+          "allocBytes": [
+            448824960,
+            10369160
+          ]
+        },
+        "gen": {
+          "phase": "fresh",
+          "targets": "12",
+          "wallNs": "43345303297",
+          "ownerCpuNs": "713005232",
+          "ownerAllocBytes": "330842384",
+          "processCpuNs": "95880000000",
+          "peakPending": "90",
+          "peakSuspended": "17",
+          "peakFlight": "12",
+          "minLevelTps": "14.298480987548828"
+        },
+        "peak": 2546782208,
+        "driverWall": 65.046
+      },
+      "('off', 'cold')": {
+        "frames": 42187,
+        "rawBytes": 18047037,
+        "rawSHA": "5369022115f42b8dd40355131f288d6da4fdd0476db650d5ecb1900f3ca4190b",
+        "policySHA": "cdc809f689bc6ff27494737bdab30e53c7bae0c40622071b71a536b0f6e62674",
+        "fullAckMapSHA": "c23afbf77639a1c96090dff3f876ca23e5bdbcbf71ba327f39d4561d5cbb7c28",
+        "recordSum": 3638,
+        "metrics": {
+          "wallNs": [
+            698484546,
+            15984052
+          ],
+          "cpuNs": [
+            688853401,
+            15947877
+          ],
+          "allocBytes": [
+            447402216,
+            10334752
+          ]
+        },
+        "gen": {
+          "phase": "cold",
+          "targets": "12",
+          "wallNs": "11798722526",
+          "ownerCpuNs": "48385179",
+          "ownerAllocBytes": "1508168",
+          "processCpuNs": "27390000000",
+          "peakPending": "20",
+          "peakSuspended": "3",
+          "peakFlight": "12",
+          "minLevelTps": "14.468085289001465"
+        },
+        "peak": 2546782208,
+        "driverWall": 33.031
+      },
+      "('on', 'fresh')": {
+        "frames": 42187,
+        "rawBytes": 18047037,
+        "rawSHA": "c5c3ec0bc522f290f490d24e33ecd3bd90f7d62c6be7999f39fbe5b8394c7095",
+        "policySHA": "cdc809f689bc6ff27494737bdab30e53c7bae0c40622071b71a536b0f6e62674",
+        "fullAckMapSHA": "c23afbf77639a1c96090dff3f876ca23e5bdbcbf71ba327f39d4561d5cbb7c28",
+        "recordSum": 3638,
+        "metrics": {
+          "wallNs": [
+            680667355,
+            15852492
+          ],
+          "cpuNs": [
+            681047029,
+            15864910
+          ],
+          "allocBytes": [
+            415218648,
+            9593992
+          ]
+        },
+        "gen": {
+          "phase": "fresh",
+          "targets": "12",
+          "wallNs": "46697123366",
+          "ownerCpuNs": "805901964",
+          "ownerAllocBytes": "310140384",
+          "processCpuNs": "115420000000",
+          "peakPending": "71",
+          "peakSuspended": "15",
+          "peakFlight": "12",
+          "minLevelTps": "14.52784538269043"
+        },
+        "peak": 2570924032,
+        "driverWall": 68.051
+      },
+      "('on', 'cold')": {
+        "frames": 42187,
+        "rawBytes": 18047037,
+        "rawSHA": "c5c3ec0bc522f290f490d24e33ecd3bd90f7d62c6be7999f39fbe5b8394c7095",
+        "policySHA": "cdc809f689bc6ff27494737bdab30e53c7bae0c40622071b71a536b0f6e62674",
+        "fullAckMapSHA": "c23afbf77639a1c96090dff3f876ca23e5bdbcbf71ba327f39d4561d5cbb7c28",
+        "recordSum": 3638,
+        "metrics": {
+          "wallNs": [
+            742737491,
+            15747592
+          ],
+          "cpuNs": [
+            703124235,
+            15755424.5
+          ],
+          "allocBytes": [
+            414521736,
+            9576416
+          ]
+        },
+        "gen": {
+          "phase": "cold",
+          "targets": "12",
+          "wallNs": "11948591653",
+          "ownerCpuNs": "55732538",
+          "ownerAllocBytes": "1502192",
+          "processCpuNs": "27980000000",
+          "peakPending": "17",
+          "peakSuspended": "2",
+          "peakFlight": "12",
+          "minLevelTps": "14.558690071105957"
+        },
+        "peak": 2570924032,
+        "driverWall": 33.481
+      }
+    },
+    "fixedRawAckEqual": true,
+    "freshPrephysicsEqual": true,
+    "fullACKMapAll4Equal": true,
+    "statistics": {
+      "fresh": {
+        "quietComparable": true,
+        "samplesOff": 36,
+        "samplesOn": 36,
+        "wallNs": {
+          "offTotal": 687269061,
+          "onTotal": 680667355,
+          "totalReductionPct": 0.961,
+          "offMedian": 15915943.5,
+          "onMedian": 15852492,
+          "medianReductionPct": 0.399
+        },
+        "cpuNs": {
+          "offTotal": 682487471,
+          "onTotal": 681047029,
+          "totalReductionPct": 0.211,
+          "offMedian": 15924150,
+          "onMedian": 15864910,
+          "medianReductionPct": 0.372
+        },
+        "allocBytes": {
+          "offTotal": 448824960,
+          "onTotal": 415218648,
+          "totalReductionPct": 7.488,
+          "offMedian": 10369160,
+          "onMedian": 9593992,
+          "medianReductionPct": 7.476
+        },
+        "generationInclusive": {
+          "off": {
+            "phase": "fresh",
+            "targets": "12",
+            "wallNs": "43345303297",
+            "ownerCpuNs": "713005232",
+            "ownerAllocBytes": "330842384",
+            "processCpuNs": "95880000000",
+            "peakPending": "90",
+            "peakSuspended": "17",
+            "peakFlight": "12",
+            "minLevelTps": "14.298480987548828"
+          },
+          "on": {
+            "phase": "fresh",
+            "targets": "12",
+            "wallNs": "46697123366",
+            "ownerCpuNs": "805901964",
+            "ownerAllocBytes": "310140384",
+            "processCpuNs": "115420000000",
+            "peakPending": "71",
+            "peakSuspended": "15",
+            "peakFlight": "12",
+            "minLevelTps": "14.52784538269043"
+          }
+        },
+        "boundedActualDecoderPaths": {
+          "off": [
+            "legacy"
+          ],
+          "on": [
+            "ascii"
+          ]
+        }
+      },
+      "cold": {
+        "quietComparable": true,
+        "samplesOff": 36,
+        "samplesOn": 36,
+        "wallNs": {
+          "offTotal": 698484546,
+          "onTotal": 742737491,
+          "totalReductionPct": -6.336,
+          "offMedian": 15984052,
+          "onMedian": 15747592,
+          "medianReductionPct": 1.479
+        },
+        "cpuNs": {
+          "offTotal": 688853401,
+          "onTotal": 703124235,
+          "totalReductionPct": -2.072,
+          "offMedian": 15947877,
+          "onMedian": 15755424.5,
+          "medianReductionPct": 1.207
+        },
+        "allocBytes": {
+          "offTotal": 447402216,
+          "onTotal": 414521736,
+          "totalReductionPct": 7.349,
+          "offMedian": 10334752,
+          "onMedian": 9576416,
+          "medianReductionPct": 7.338
+        },
+        "generationInclusive": {
+          "off": {
+            "phase": "cold",
+            "targets": "12",
+            "wallNs": "11798722526",
+            "ownerCpuNs": "48385179",
+            "ownerAllocBytes": "1508168",
+            "processCpuNs": "27390000000",
+            "peakPending": "20",
+            "peakSuspended": "3",
+            "peakFlight": "12",
+            "minLevelTps": "14.468085289001465"
+          },
+          "on": {
+            "phase": "cold",
+            "targets": "12",
+            "wallNs": "11948591653",
+            "ownerCpuNs": "55732538",
+            "ownerAllocBytes": "1502192",
+            "processCpuNs": "27980000000",
+            "peakPending": "17",
+            "peakSuspended": "2",
+            "peakFlight": "12",
+            "minLevelTps": "14.558690071105957"
+          }
+        },
+        "boundedActualDecoderPaths": {
+          "off": [
+            "legacy"
+          ],
+          "on": [
+            "ascii"
+          ]
+        }
+      }
+    }
+  }
+}
