@@ -1,0 +1,22 @@
+{
+  "artifactSHA": "02a22c138bcdcfaf94cd1a3285e40bbaca8be758028f8b07b2c42417494d9270",
+  "proofSHA": "c5998307673afca73677e325e50b2f5d571789408bee3d1a4fc600220b5362ea",
+  "originalCoreSHA": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+  "payloads": {
+    "org/powernukkitx/level/Level.class": "8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482",
+    "org/powernukkitx/scheduler/ServerScheduler.class": "30a515c3088665e653705344f80096de55d06e47a08767833081079448a16376",
+    "stage778/HeartbeatProbe$Session.class": "97f595695c92753a6033a7d95fb7a28202164583860548c154cd2773ac64bc1a",
+    "stage778/HeartbeatProbe.class": "8ac49fc62dc1bbacca4a659ecdf4e823a976c40ee98909213f843911289a0ab4"
+  },
+  "originalEntries": 44353,
+  "unchangedEntries": 44351,
+  "overlayEntries": 44355,
+  "inverseEntries": 44353,
+  "independentRawPayloadInverse": true,
+  "exactArchiveMetadataProven": false,
+  "independentOverlaySHA": "e42d34cefc847f04e5973a4f8066074f46082cb6235e1fd89f802f88e29dfcec",
+  "ciOverlaySHA": "702600f4470a6dc2ef765790e2b42d2f72872de11057fd886cdc182f5ae98ee8",
+  "independentInverseSHA": "cec25fdf369aae6508ff777917f72c55df070a3a779d872d82e9e7fc36ea8e1e",
+  "ciInverseSHA": "cec25fdf369aae6508ff777917f72c55df070a3a779d872d82e9e7fc36ea8e1e",
+  "nativeActivationAuthorized": false
+}
