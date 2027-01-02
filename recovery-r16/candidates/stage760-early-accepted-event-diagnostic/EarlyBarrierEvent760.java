@@ -21,7 +21,7 @@ public final class EarlyBarrierEvent760 {
     private static final String S="org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler";
     private static final String T="org.powernukkitx.terra.TerraGenerator";
     private static final String R="org.powernukkitx.terra.crosschunk.runtime.PnxGenerationJournalRuntime";
-    private static final int COMPLETE=11, CAP=16, MAX_CANDIDATES=16384;
+    private static final int COMPLETE=11, POOL_CAP=8, MAX_CANDIDATES=16384;
     private static final long OWNER_TTL=750_000_000L, EVENT_TTL=2_500_000_000L, ATTEMPT_SPACING=200_000_000L;
     // No marker I/O, reflection binding, class lookup or output in class initialization.
     private static final AtomicBoolean INIT=new AtomicBoolean();
@@ -29,7 +29,9 @@ public final class EarlyBarrierEvent760 {
     private static final AtomicReferenceArray<Adapter> ADAPTERS=new AtomicReferenceArray<>(3);
     private static final AtomicReference<Pending> PENDING=new AtomicReference<>();
     private static final AtomicReference<Event> EVENT=new AtomicReference<>();
-    private static final AtomicInteger PUBLISHED=new AtomicInteger();
+    private static final AtomicInteger PRE_MOTION_USED=new AtomicInteger(), MOTION_USED=new AtomicInteger();
+    private static final AtomicLong NEXT_MOTION_CHECK=new AtomicLong();
+    private static volatile boolean nativeLayout,motionMarkerArmed;
     private static final ThreadLocal<Observation> OBS=new ThreadLocal<>();
     private static volatile boolean active;
     private static volatile Native n;
@@ -82,6 +84,25 @@ public final class EarlyBarrierEvent760 {
         active=false; disabledReason=e.getClass().getName();
     }
     static boolean activeForContract(){return active;}
+    static boolean motionPool(boolean armed,boolean spawned){return armed&&spawned;}
+    static boolean quotaAvailable(boolean moving,int pre,int motion){return (moving?motion:pre)<POOL_CAP;}
+    private static boolean allUsed(){return PRE_MOTION_USED.get()>=POOL_CAP&&MOTION_USED.get()>=POOL_CAP;}
+    private static boolean available(boolean moving){return quotaAvailable(moving,PRE_MOTION_USED.get(),MOTION_USED.get());}
+    private static boolean reserve(boolean moving){
+        AtomicInteger q=moving?MOTION_USED:PRE_MOTION_USED;
+        for(int i=0;i<2;i++){int v=q.get();if(v>=POOL_CAP)return false;if(q.compareAndSet(v,v+1))return true;}
+        return false;
+    }
+    static boolean motionMarker(Path root){
+        try{Path p=root.resolve(".begin-native-motion");return Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)
+                &&Files.size(p)=="ordinary native survival steps; no teleport\n".length()&&Files.readString(p).equals("ordinary native survival steps; no teleport\n");}
+        catch(Exception e){return false;}
+    }
+    private static void pollMotionMarker(){
+        if(!nativeLayout||motionMarkerArmed||fixtureRoot==null)return;
+        long now=System.nanoTime(),next=NEXT_MOTION_CHECK.get();
+        if((next==0||now-next>=0)&&NEXT_MOTION_CHECK.compareAndSet(next,now+250_000_000L)&&motionMarker(fixtureRoot))motionMarkerArmed=true;
+    }
     public static void initialize(){
         // Injected only in the native manager constructor before publication; do not
         // run fixture marker I/O or native reflective binding under PCM/scheduler locks.
@@ -93,6 +114,7 @@ public final class EarlyBarrierEvent760 {
             if(executable==null)return;
             require(source(EarlyBarrierEvent760.class).equals(executable.toRealPath()));
             fixtureRoot=root;
+            nativeLayout=executable.getParent().equals(root.resolve("engine"));
             // Resolve helper value classes before any active hook under a native monitor.
             for(String suffix:List.of("Native","Window","OwnerRoot","Adapter","Pending","Event","Observation"))
                 Class.forName(EarlyBarrierEvent760.class.getName()+"$"+suffix,true,EarlyBarrierEvent760.class.getClassLoader());
@@ -152,7 +174,7 @@ public final class EarlyBarrierEvent760 {
      * mode0 resolves linkage only, mode1 invalidates diagnostic window before native mutation,
      * mode2 copies only PCM-owned sets and raw owner identity under the existing PCM monitor. */
     public static void owner(int mode,Object manager,int cx,int cz){
-        if(mode==0||!active||(PUBLISHED.get()>=CAP&&EVENT.get()==null&&PENDING.get()==null))return;
+        if(mode==0||!active||(allUsed()&&EVENT.get()==null&&PENDING.get()==null))return;
         try{
             Native a=n;
             if(a==null||manager==null||manager.getClass()!=a.pcm||!Thread.holdsLock(manager))return;
@@ -277,15 +299,15 @@ public final class EarlyBarrierEvent760 {
         }
     }
     private record Pending(Adapter a,WeakReference<Object> barrier,WeakReference<Object> anchor,WeakReference<Object> token,
-                           OwnerRoot root,long target,long anchorKey,long started){}
+                           OwnerRoot root,long target,long anchorKey,long started,boolean markerArmed,boolean movingPool){}
     private static final class Event {
-        final Adapter a;final WeakReference<Object> barrier,anchor;final Window owner;final long root,target,anchorKey,nano,wall;
+        final Adapter a;final WeakReference<Object> barrier,anchor;final Window owner;final long root,target,anchorKey,nano,wall;final boolean markerArmed,movingPool;
         int attempts;long nextAttempt; // Only the owning native manager, serial refill, updates these.
         Event(Pending p,long n,long w){a=p.a;barrier=p.barrier;anchor=p.anchor;owner=p.root.w;root=p.root.root;
-            target=p.target;anchorKey=p.anchorKey;nano=n;wall=w;nextAttempt=n;}
+            target=p.target;anchorKey=p.anchorKey;nano=n;wall=w;markerArmed=p.markerArmed;movingPool=p.movingPool;nextAttempt=n;}
         String label(){return "phase="+(owner.spawned?"SPAWNED_VIEW":"PRESPAWN_VIEW")+" root="+coord(root)+" target="+coord(target)
                 +" anchor="+coord(anchorKey)+" acceptedWallMs="+wall+" ownerSnapshotAgeMs="+((nano-owner.captured)/1_000_000L)
-                +" ownerSent="+owner.sentCount+" ownerThreshold="+owner.spawnThreshold;}
+                +" ownerSent="+owner.sentCount+" ownerThreshold="+owner.spawnThreshold+" motionMarkerArmed="+markerArmed+" eventPool="+(movingPool?"MOTION":"PRE_MOTION");}
     }
     private static String coord(long k){return x(k)+","+z(k);}
 
@@ -304,13 +326,13 @@ public final class EarlyBarrierEvent760 {
                 if(req==null||!req.getClass().getName().equals(R+"$1"))return;
                 addBinding(s);return;
             }
-            if(!accepted||!created||PUBLISHED.get()>=CAP)return;
+            if(!accepted||!created||allUsed())return;
             Adapter a=binding(s);if(a==null)return;
             ReentrantLock lock=(ReentrantLock)a.lock.get(s);
             if(!lock.isHeldByCurrentThread())return;
             long now=System.nanoTime();
             if(mode==1){
-                if(EVENT.get()!=null||(OWNERS.get(0)==null&&OWNERS.get(1)==null))return;
+                if(EVENT.get()!=null||(OWNERS.get(0)==null&&OWNERS.get(1)==null)||(!motionMarkerArmed&&!available(false)))return;
                 Pending previous=PENDING.get();
                 if(previous!=null){
                     if(now-previous.started<=EVENT_TTL)return;
@@ -320,16 +342,20 @@ public final class EarlyBarrierEvent760 {
                 Level l=a.level.get();if(l==null)return;
                 long target=a.coordinate(a.barrierTarget.get(b));
                 OwnerRoot r=root(l,target,now);
-                if(r==null||!a.exact(s,b,anchor,token,true))return;
+                if(r==null)return;
+                boolean armed=motionMarkerArmed,moving=motionPool(armed,r.w.spawned);
+                if(!available(moving)||!a.exact(s,b,anchor,token,true))return;
                 long ak=a.coordinate(anchor);
                 PENDING.compareAndSet(null,new Pending(a,new WeakReference<>(b),new WeakReference<>(anchor),
-                        new WeakReference<>(token),r,target,ak,now));
+                        new WeakReference<>(token),r,target,ak,now,armed,moving));
             }else if(mode==2){
                 Pending p=PENDING.get();
                 if(p==null||p.a!=a||p.barrier.get()!=b||p.anchor.get()!=anchor||p.token.get()!=token)return;
                 if(!PENDING.compareAndSet(p,null))return;
                 if(now-p.started>EVENT_TTL||!a.exact(s,b,anchor,token,false)||currentOwner(p.root.w,p.root.root,now)==null)return;
-                if(EVENT.compareAndSet(null,new Event(p,now,System.currentTimeMillis())))PUBLISHED.incrementAndGet();
+                // Reserve at most eight attempts in each phase pool before publishing. A race
+                // losing the single slot consumes its diagnostic quota, never overruns it.
+                if(EVENT.get()==null&&reserve(p.movingPool))EVENT.compareAndSet(null,new Event(p,now,System.currentTimeMillis()));
             }
         }catch(Throwable e){disable(e);}
     }
@@ -349,6 +375,9 @@ public final class EarlyBarrierEvent760 {
     public static void begin(){
         if(!active)return;
         try{
+            // This injected refill entry is outside the actual queue/PCM/scheduler locks.
+            // Coarse, existing-refill-only file check; never from an adapter/owner hook.
+            pollMotionMarker();
             Observation o=OBS.get();if(o!=null){OBS.remove();emit(o,"NO_ACTION_PREVIOUS_REFILL",false,-1);}
         }catch(Throwable e){disable(e);}
     }

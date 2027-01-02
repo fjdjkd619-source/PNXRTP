@@ -27,7 +27,11 @@ public final class EarlyBarrierEvent760Contracts {
         tokens.put(anchor,fresh);
         req(!EarlyBarrierEvent760.matchedToken(tokens,anchor,old)&&EarlyBarrierEvent760.matchedToken(tokens,anchor,fresh),"exact token identity");
         tokens.remove(anchor);req(!EarlyBarrierEvent760.matchedToken(tokens,anchor,null)&&!EarlyBarrierEvent760.matchedToken(tokens,anchor,fresh),"absent token");
-        System.out.println("P121_STAGE760_ROOT_TOKEN_CONTRACT_PASS");
+        req(!EarlyBarrierEvent760.motionPool(false,true)&&!EarlyBarrierEvent760.motionPool(true,false)&&EarlyBarrierEvent760.motionPool(true,true),"marker and spawned required for reserved pool");
+        req(!EarlyBarrierEvent760.quotaAvailable(false,8,0)&&EarlyBarrierEvent760.quotaAvailable(true,8,0)
+                &&!EarlyBarrierEvent760.quotaAvailable(true,0,8)&&EarlyBarrierEvent760.quotaAvailable(false,0,8)
+                &&!EarlyBarrierEvent760.quotaAvailable(false,8,8)&&!EarlyBarrierEvent760.quotaAvailable(true,8,8),"separate eight-event quotas");
+        System.out.println("P121_STAGE760_ROOT_TOKEN_QUOTA_CONTRACT_PASS");
     }
     static void marker(Path root,String name,String value)throws Exception{
         Files.writeString(root.resolve(name),value+"\n"+root.toRealPath()+"\n");
@@ -79,6 +83,14 @@ public final class EarlyBarrierEvent760Contracts {
             Files.delete(nativeRoot.resolve(".pnxterra-stage760-build-link"));
             Files.writeString(nativeMarker,"wrong native marker\n");
             req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"wrong native marker");
+            Path motion=nativeRoot.resolve(".begin-native-motion");
+            req(!EarlyBarrierEvent760.motionMarker(nativeRoot),"missing motion marker");
+            Files.writeString(motion,"ordinary native survival steps; no teleport\n");
+            req(EarlyBarrierEvent760.motionMarker(nativeRoot),"exact driver motion marker");
+            Files.writeString(motion,"ordinary native survival steps; no teleport\nextra");
+            req(!EarlyBarrierEvent760.motionMarker(nativeRoot),"malformed motion marker");
+            Files.delete(motion);Files.createSymbolicLink(motion,nativeMarker.getFileName());
+            req(!EarlyBarrierEvent760.motionMarker(nativeRoot),"symlink motion marker");
             System.out.println("P121_STAGE760_FIXTURE_GUARD_PASS");
         }finally{try(var files=Files.walk(parent)){for(Path p:files.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
     }
