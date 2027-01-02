@@ -1,0 +1,280 @@
+{
+  "actualJoinTested": false,
+  "archiveBytes": 11785264,
+  "archiveSHA": "c8007410f5e28e02dd91e9cf4edac337af9b3588c86b750fab3c10bbe3d53d19",
+  "arms": {
+    "off": {
+      "fresh": {
+        "ackSHA": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "complete": 112,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "memoryPeakBytes": 2392899584,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "pipelineMarkers": 104,
+        "policySHA": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawProjectedCells": 95643,
+        "rawSHA": "79449bd1be7792a4e8df52e0c13d3a8e8b1c549f4d979ef951058a66ca935371",
+        "requests": 112,
+        "runtimeReadySkips": 0,
+        "runtimeTotalBytes": 713280973,
+        "startupSeconds": 18.261,
+        "verifiedCursorSeconds": 211.657,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSHA": "b64fcef73f6eb1101270f746ca337bc88e2028a2495b3dd118c2800cb79dd809",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "worldDbBytes": 3202316,
+        "worldTreeBytes": 3208889,
+        "wrappers": 112
+      },
+      "resume": {
+        "ackSHA": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "memoryPeakBytes": 2160726016,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "pipelineMarkers": 0,
+        "policySHA": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawProjectedCells": 0,
+        "rawSHA": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "runtimeTotalBytes": 710223591,
+        "startupSeconds": 17.012,
+        "verifiedCursorSeconds": 18.765,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSHA": "b64fcef73f6eb1101270f746ca337bc88e2028a2495b3dd118c2800cb79dd809",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "worldDbBytes": 388437,
+        "worldTreeBytes": 395010,
+        "wrappers": 0
+      }
+    },
+    "on": {
+      "fresh": {
+        "ackSHA": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "complete": 112,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "memoryPeakBytes": 2586517504,
+        "nativeExit": 0,
+        "nightlySafety": {
+          "actualDrainObserved": false,
+          "actualJoinTested": false,
+          "directStatusSamples": 127,
+          "heldNoNewEntries": true,
+          "holdCycles": [
+            {
+              "drained": false,
+              "entryCountHeld": 0,
+              "firstComplete": 0,
+              "firstPending": 0,
+              "firstUsedBytes": 2674094789,
+              "label": "initial-refusal",
+              "lastComplete": 0,
+              "stableHoldSeconds": 5.252
+            },
+            {
+              "drained": false,
+              "entryCountHeld": 16,
+              "firstComplete": 16,
+              "firstPending": 0,
+              "firstUsedBytes": 2704819055,
+              "label": "in-flight-1",
+              "lastComplete": 16,
+              "stableHoldSeconds": 5.252
+            },
+            {
+              "drained": false,
+              "entryCountHeld": 30,
+              "firstComplete": 30,
+              "firstPending": 0,
+              "firstUsedBytes": 2712961459,
+              "label": "in-flight-2",
+              "lastComplete": 30,
+              "stableHoldSeconds": 5.252
+            }
+          ]
+        },
+        "pending": 0,
+        "persistedObservations": 113,
+        "pipelineMarkers": 104,
+        "policySHA": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawProjectedCells": 95643,
+        "rawSHA": "79449bd1be7792a4e8df52e0c13d3a8e8b1c549f4d979ef951058a66ca935371",
+        "requests": 112,
+        "runtimeReadySkips": 0,
+        "runtimeTotalBytes": 713398948,
+        "startupSeconds": 21.263,
+        "verifiedCursorSeconds": 295.774,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSHA": "a095094933bdaa19fa67e7a95686d106fbc41536d6161b692e908d0efb0a1d3e",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "worldDbBytes": 3202316,
+        "worldTreeBytes": 3208889,
+        "wrappers": 112
+      },
+      "resume": {
+        "ackSHA": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "memoryPeakBytes": 2201108480,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "pipelineMarkers": 0,
+        "policySHA": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawProjectedCells": 0,
+        "rawSHA": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "runtimeTotalBytes": 710229244,
+        "startupSeconds": 16.26,
+        "verifiedCursorSeconds": 18.765,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSHA": "a095094933bdaa19fa67e7a95686d106fbc41536d6161b692e908d0efb0a1d3e",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "worldDbBytes": 388437,
+        "worldTreeBytes": 395010,
+        "wrappers": 0
+      }
+    }
+  },
+  "commonPriorRawAck": 113,
+  "members": {
+    "exact-driver.log": {
+      "bytes": 161,
+      "sha256": "a4193b10048ea61906a1093ec91cbfa84deee2d0faccd178626dc755d7ff1bde"
+    },
+    "off/fresh-stopped-native.generation-policy": {
+      "bytes": 373,
+      "sha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526"
+    },
+    "off/fresh-stopped-native.wal": {
+      "bytes": 30580873,
+      "sha256": "b64fcef73f6eb1101270f746ca337bc88e2028a2495b3dd118c2800cb79dd809"
+    },
+    "off/offline-fresh-partial.json": {
+      "bytes": 40099,
+      "sha256": "3b29ae122fe02f58ae679c8c68e91eac1c04227690f17243b1655761d5661a8c"
+    },
+    "off/offline-fresh.log": {
+      "bytes": 408711,
+      "sha256": "ffb2b5d937457caa49605bf115109308a2b254b5e09e02dc3d02cadf2e9267a1"
+    },
+    "off/offline-native-result.json": {
+      "bytes": 58993,
+      "sha256": "19c2fa96c4461023d2ea2d4f4e06ef10a604e4812d8180fe3817a5039a6a8944"
+    },
+    "off/offline-resume-partial.json": {
+      "bytes": 14607,
+      "sha256": "191636181f075212c58a1d019f1f55269c7f0215dd5e26e9e2e70faaadf8c266"
+    },
+    "off/offline-resume.log": {
+      "bytes": 12252,
+      "sha256": "7f26faeed6f2735c5ab01d37123d92ebf4157731d2323c7c0dcefc022204bd1c"
+    },
+    "off/resume-stopped-native.generation-policy": {
+      "bytes": 373,
+      "sha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526"
+    },
+    "off/resume-stopped-native.wal": {
+      "bytes": 30580873,
+      "sha256": "b64fcef73f6eb1101270f746ca337bc88e2028a2495b3dd118c2800cb79dd809"
+    },
+    "on/fresh-stopped-native.generation-policy": {
+      "bytes": 373,
+      "sha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526"
+    },
+    "on/fresh-stopped-native.wal": {
+      "bytes": 30580873,
+      "sha256": "a095094933bdaa19fa67e7a95686d106fbc41536d6161b692e908d0efb0a1d3e"
+    },
+    "on/offline-fresh-partial.json": {
+      "bytes": 163656,
+      "sha256": "15d7c21ebfe51f208e028f6c0f79836112ac7767d529a1de7ecca8f64759087a"
+    },
+    "on/offline-fresh.log": {
+      "bytes": 515571,
+      "sha256": "374860b6fc4145945cf853213cb4e85843f5df314423716283a0f77f788269c9"
+    },
+    "on/offline-native-result.json": {
+      "bytes": 190136,
+      "sha256": "9adab940fae1fbc329f0a7fe790ebff0cc036f8361b29560dbc89f5aa5f117bd"
+    },
+    "on/offline-resume-partial.json": {
+      "bytes": 14604,
+      "sha256": "a8e8e09fe2a998f2d06ee4604c33288ea26899a302c3f6febaae434b1df5af1e"
+    },
+    "on/offline-resume.log": {
+      "bytes": 12548,
+      "sha256": "6d8ddf8c44ab5eadc7997d807cc88ecb6daa81b0037ff8f7084bf779a7e56410"
+    },
+    "on/resume-stopped-native.generation-policy": {
+      "bytes": 373,
+      "sha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526"
+    },
+    "on/resume-stopped-native.wal": {
+      "bytes": 30580873,
+      "sha256": "a095094933bdaa19fa67e7a95686d106fbc41536d6161b692e908d0efb0a1d3e"
+    },
+    "paired-stage788.json": {
+      "bytes": 350468,
+      "sha256": "16936e807be174d756251755c0efbdf6b74e03fcf3cd3b0a6eeffe29a155928f"
+    }
+  },
+  "nativeOfflineSafetyGate": false,
+  "productionAcceptance": false,
+  "totalPhysicalWalBytes": 122323492,
+  "totalPhysicalWalFrames": 302672
+}
