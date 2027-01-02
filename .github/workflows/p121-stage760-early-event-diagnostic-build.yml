@@ -1,4 +1,4 @@
-name: P121 Stage760 exact early accepted event diagnostic build only (cloud)
+name: P121 Stage760c exact native-layout guard diagnostic build only (cloud)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -107,6 +107,7 @@ jobs:
             R=$(pwd -P)
             printf 'PNXRTP-STAGE695-CLOUD-TEST-v1\n%s\n' "$R" > .pnxterra-stage695-cloud-test
             printf 'pnxterra-local-protocol-fixture-v1\n%s\n' "$R" > .pnxterra-local-protocol-fixture
+            printf 'PNXRTP-STAGE760-BUILD-LINK-v1\n%s\n' "$R" > .pnxterra-stage760-build-link
             java -Xverify:all -Dpnxterra.stage760.earlyEvent=true -Dpnxterra.nearHoleFocus=true -cp "$B/contracts:$R/powernukkitx.jar" org.powernukkitx.level.generator.EarlyBarrierEvent760Contracts "$R/plugins/PNX-Terra-1.0.0.jar" active
           ) | tee build760/active-contract.log
           cmp stage703/powernukkitx.jar build760/production-core.jar

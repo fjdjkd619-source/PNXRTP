@@ -39,7 +39,14 @@ public final class EarlyBarrierEvent760Contracts {
             req(!EarlyBarrierEvent760.fixture(root,true),"missing markers");
             marker(root,".pnxterra-stage695-cloud-test","PNXRTP-STAGE695-CLOUD-TEST-v1");
             marker(root,".pnxterra-local-protocol-fixture","pnxterra-local-protocol-fixture-v1");
-            req(!EarlyBarrierEvent760.fixture(root,false)&&EarlyBarrierEvent760.fixture(root,true),"pathbound guard flag");
+            Files.writeString(root.resolve("powernukkitx.jar"),"test build-link placeholder");
+            req(!EarlyBarrierEvent760.fixture(root,true),"missing distinct build-link marker");
+            marker(root,".pnxterra-stage760-build-link","PNXRTP-STAGE760-BUILD-LINK-v1");
+            req(!EarlyBarrierEvent760.fixture(root,false)&&EarlyBarrierEvent760.fixture(root,true)
+                &&EarlyBarrierEvent760.fixtureExecutable(root,true).equals(root.toRealPath().resolve("powernukkitx.jar")),"pathbound build-link guard");
+            Files.createDirectories(root.resolve("engine"));
+            req(!EarlyBarrierEvent760.fixture(root,true),"build-link cannot use native layout");
+            Files.delete(root.resolve("engine"));
             Files.writeString(root.resolve("start.sh"),"not a launch script");
             req(!EarlyBarrierEvent760.fixture(root,true),"forbidden launcher");
             Files.delete(root.resolve("start.sh"));
@@ -51,6 +58,27 @@ public final class EarlyBarrierEvent760Contracts {
             marker(wrong,".pnxterra-stage695-cloud-test","PNXRTP-STAGE695-CLOUD-TEST-v1");
             marker(wrong,".pnxterra-local-protocol-fixture","pnxterra-local-protocol-fixture-v1");
             req(!EarlyBarrierEvent760.fixture(wrong,true),"wrong fixture root");
+
+            Path nativeRoot=Files.createDirectories(parent.resolve("build705/paired-on"));
+            marker(nativeRoot,".pnxterra-stage695-cloud-test","PNXRTP-STAGE695-CLOUD-TEST-v1");
+            marker(nativeRoot,".pnxterra-local-protocol-fixture","pnxterra-local-protocol-fixture-v1");
+            Files.writeString(nativeRoot.resolve(".pnxterra-nexuz-bench"),"PNXRTP-NEXUZ-BENCH-v1\n");
+            Files.writeString(nativeRoot.resolve("powernukkitx.jar"),"test original placeholder (bytes pinned by native driver)");
+            Path nativeMarker=nativeRoot.resolve(".pnxterra-stage760-native");
+            Files.writeString(nativeMarker,"PNXRTP-STAGE760-NATIVE-v1\n"+nativeRoot.toRealPath()+"\n89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\n");
+            req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"native executable missing");
+            Path engine=Files.createDirectories(nativeRoot.resolve("engine")),executable=engine.resolve("powernukkitx.jar");
+            Files.createSymbolicLink(executable,Path.of("../powernukkitx.jar"));
+            req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"native symlink executable");
+            Files.delete(executable);Files.createLink(executable,nativeRoot.resolve("powernukkitx.jar"));
+            req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"native hardlink original/executable");
+            Files.delete(executable);Files.writeString(executable,"test native overlay placeholder");
+            req(EarlyBarrierEvent760.fixture(nativeRoot,true)&&EarlyBarrierEvent760.fixtureExecutable(nativeRoot,true).equals(executable.toRealPath()),"exact native fixture layout");
+            marker(nativeRoot,".pnxterra-stage760-build-link","PNXRTP-STAGE760-BUILD-LINK-v1");
+            req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"mixed native/build-link marker");
+            Files.delete(nativeRoot.resolve(".pnxterra-stage760-build-link"));
+            Files.writeString(nativeMarker,"wrong native marker\n");
+            req(!EarlyBarrierEvent760.fixture(nativeRoot,true),"wrong native marker");
             System.out.println("P121_STAGE760_FIXTURE_GUARD_PASS");
         }finally{try(var files=Files.walk(parent)){for(Path p:files.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
     }

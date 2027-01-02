@@ -37,18 +37,42 @@ public final class EarlyBarrierEvent760 {
     private static volatile Path fixtureRoot;
     private EarlyBarrierEvent760(){}
 
-    static boolean fixture(Path root,boolean flag) {
-        if(!flag)return false;
+    private static final String FROZEN_CORE="89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02";
+    /** Exact separate build-link and native strict layout guards. Native keeps the original
+     * root core identity and executes only the local overlay in engine/. No symlink alias,
+     * no generic parent or launch path. The native driver pins file bytes before and after. */
+    static Path fixtureExecutable(Path root,boolean flag) {
+        if(!flag)return null;
         try{
+            if(Files.isSymbolicLink(root))return null;
             root=root.toRealPath();
-            return root.getParent()!=null&&root.getParent().getFileName().toString().equals("build760")
-                &&Set.of("paired-off","paired-on").contains(root.getFileName().toString())
-                &&marker(root,".pnxterra-stage695-cloud-test","PNXRTP-STAGE695-CLOUD-TEST-v1")
-                &&marker(root,".pnxterra-local-protocol-fixture","pnxterra-local-protocol-fixture-v1")
-                &&!Files.exists(root.resolve("start.sh"),LinkOption.NOFOLLOW_LINKS)
-                &&!Files.exists(root.resolve("NEXUZ-root-start.sh"),LinkOption.NOFOLLOW_LINKS);
-        }catch(Exception e){return false;}
+            if(root.getParent()==null||!Set.of("paired-off","paired-on").contains(root.getFileName().toString())
+                ||!marker(root,".pnxterra-stage695-cloud-test","PNXRTP-STAGE695-CLOUD-TEST-v1")
+                ||!marker(root,".pnxterra-local-protocol-fixture","pnxterra-local-protocol-fixture-v1")
+                ||Files.exists(root.resolve("start.sh"),LinkOption.NOFOLLOW_LINKS)
+                ||Files.exists(root.resolve("NEXUZ-root-start.sh"),LinkOption.NOFOLLOW_LINKS))return null;
+            String parent=root.getParent().getFileName().toString();
+            Path original=root.resolve("powernukkitx.jar"),engine=root.resolve("engine"),executable=engine.resolve("powernukkitx.jar");
+            Path buildLink=root.resolve(".pnxterra-stage760-build-link"),nativeMarker=root.resolve(".pnxterra-stage760-native");
+            if(!Files.isRegularFile(original,LinkOption.NOFOLLOW_LINKS))return null;
+            if(parent.equals("build760")
+                &&marker(root,".pnxterra-stage760-build-link","PNXRTP-STAGE760-BUILD-LINK-v1")
+                &&!Files.exists(nativeMarker,LinkOption.NOFOLLOW_LINKS)
+                &&!Files.exists(engine,LinkOption.NOFOLLOW_LINKS))return original;
+            Path bench=root.resolve(".pnxterra-nexuz-bench");
+            if(parent.equals("build705")
+                &&Files.isRegularFile(nativeMarker,LinkOption.NOFOLLOW_LINKS)
+                &&Files.readString(nativeMarker).equals("PNXRTP-STAGE760-NATIVE-v1\n"+root+"\n"+FROZEN_CORE+"\n")
+                &&!Files.exists(buildLink,LinkOption.NOFOLLOW_LINKS)
+                &&Files.isRegularFile(bench,LinkOption.NOFOLLOW_LINKS)
+                &&Files.readString(bench).equals("PNXRTP-NEXUZ-BENCH-v1\n")
+                &&Files.isDirectory(engine,LinkOption.NOFOLLOW_LINKS)
+                &&Files.isRegularFile(executable,LinkOption.NOFOLLOW_LINKS)
+                &&!Files.isSameFile(original,executable))return executable;
+            return null;
+        }catch(Exception e){return null;}
     }
+    static boolean fixture(Path root,boolean flag){return fixtureExecutable(root,flag)!=null;}
     private static boolean marker(Path root,String file,String label)throws Exception{
         Path p=root.resolve(file);
         return Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)
@@ -65,8 +89,9 @@ public final class EarlyBarrierEvent760 {
             if(!INIT.compareAndSet(false,true))return;
             if(!Boolean.getBoolean("pnxterra.stage760.earlyEvent")||!Boolean.getBoolean("pnxterra.nearHoleFocus"))return;
             Path root=Path.of(".").toRealPath();
-            if(!fixture(root,true))return;
-            require(source(EarlyBarrierEvent760.class).equals(root.resolve("powernukkitx.jar").toRealPath()));
+            Path executable=fixtureExecutable(root,true);
+            if(executable==null)return;
+            require(source(EarlyBarrierEvent760.class).equals(executable.toRealPath()));
             fixtureRoot=root;
             // Resolve helper value classes before any active hook under a native monitor.
             for(String suffix:List.of("Native","Window","OwnerRoot","Adapter","Pending","Event","Observation"))
@@ -187,7 +212,10 @@ public final class EarlyBarrierEvent760 {
         Adapter(Object s)throws Exception{
             sc=s.getClass();require(sc.getName().equals(S));
             ClassLoader cl=sc.getClassLoader();require(cl!=EarlyBarrierEvent760.class.getClassLoader());
-            require(fixtureRoot!=null&&source(sc).equals(fixtureRoot.resolve("plugins/PNX-Terra-1.0.0.jar").toRealPath()));
+            require(fixtureRoot!=null);
+            Path plugins=fixtureRoot.resolve("plugins"),adapter=plugins.resolve("PNX-Terra-1.0.0.jar");
+            require(Files.isDirectory(plugins,LinkOption.NOFOLLOW_LINKS)&&Files.isRegularFile(adapter,LinkOption.NOFOLLOW_LINKS)
+                    &&source(sc).equals(adapter.toRealPath()));
             Object requester=f(sc,"requester").get(s);
             Class<?> rc=requester.getClass();require(rc.getName().equals(R+"$1")&&rc.getClassLoader()==cl);
             Object rt=f(rc,"this$0").get(requester);Level l=(Level)f(rc,"val$level").get(requester);
