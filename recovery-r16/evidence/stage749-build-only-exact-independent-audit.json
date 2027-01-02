@@ -1,0 +1,61 @@
+{
+  "scope": "Stage749 build-only actual artifact independent audit; no native run, no host, no selection",
+  "run": 53240178698,
+  "job": 164873382792,
+  "head": "4b4f91b6a706d9afc179d43d282f9f65d6eb508d",
+  "artifact": 18442725010,
+  "artifactSha256": "b9964fc7916574334b5f548b367289a8b1ad6fa442b13fffeaa5c4b226b0367f",
+  "zipEntries": 16,
+  "zipCRC": true,
+  "zipUnique": true,
+  "allTenClassSHAExact": true,
+  "proof": {
+    "sourceCoreSha256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "changed": [
+      "org/powernukkitx/level/generator/ChunkGenerationManager.class"
+    ],
+    "added": [
+      "org/powernukkitx/level/generator/ExactBarrierRank749$1.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$2.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749.class"
+    ],
+    "classes": {
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class": "407e73f1f1054852545ec9eff680b526e7a74565d742330e72410b1517854352",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class": "d220f187f43a84ad23d3a5d694aa974ecdd6fa746feaeae60defb5e9b24e54b2",
+      "org/powernukkitx/level/generator/ExactBarrierRank749.class": "986c5e66eda3ba11a1f145e97aedc244e320c05fbfb4f551ee745bb46d64a3c0",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$2.class": "fc3e0c0dd0e7bb5716cfc0210c86f30414ffb28beb52faf55a160527f56c0a37",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class": "f099fdc7d8a09469ebd1bba5c07a9ba2133021a9e3847ebc6f0c70c6be0df1c1",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class": "9320ee56237a45e1db5918b7eda8345820558313c86e4a1c07482b506c4dd21a",
+      "org/powernukkitx/level/generator/ChunkGenerationManager.class": "e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$1.class": "4cd9ba261f725a0f87a06b09d5c0e970afc8f06e45ce90c1b70de228b8c20c3b",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class": "84b0d4d97e9dba2a0dd9abde437366386d544f7cd25cd3c12b3a74dc250336ca",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class": "25a60ac8cdade16c116c71f7048d2e5db5231c5e1079fdfe7c25fa1a703e7aa1"
+    },
+    "productionAcceptance": false,
+    "nativeRun": false,
+    "selected": false
+  },
+  "rawBuildLogs": [
+    "exact-input.log c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73 P121_STAGE705_EXACT_INPUT Stage703 pinned core and adapter; identical native engine, actor and close ownership candidates shared both arms, no release",
+    "749-adapter-bindings.log b315042ce5c6c12bbfd6531e04828767c6aaa5daabfabfd76f40524dc122d1d3 P121_STAGE749_ADAPTER_PINS 7",
+    "749-transform.log 90b08a64dfffa91c2ad8856def76ed45e267e5c4586e0c5eb0d10735e691ace8 P121_STAGE749_EXACT_HOOK old=af42f0a83ed0e783b3ed4c0eb3e46f1c029ed5ae09b955729b25c54f0ac24e35 new=e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720 changes=[refill()V] counts=[1, 1, 1, 1, 1] callers=[runScheduler()V]",
+    "749-contract.log 6f7932347c2f90f9dc1c81c08902fcc6a2d6da52feb16cceb22d72ba01131e1c P121_STAGE749_RANK_CONTRACT 100000 exact permutation/fairness/budget tests; not native runtime evidence",
+    "749-overlay.log c400509c361a011cbb6af874427b6159ab22939547247887e5bb2167c7b17849 P121_STAGE749_OVERLAY {'sourceCoreSha256': '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02', 'changed': ['org/powernukkitx/level/generator/ChunkGenerationManager.class'], 'added': ['org/powernukkitx/level/generator/ExactBarrierRank749$1.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$2.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class', 'org/powernukkitx/level/generator/ExactBarrierRank749$Root.class', 'org/powernukkitx/level/generator/ExactBarrierRank749.class'], 'classes': {'org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class': '407e73f1f1054852545ec9eff680b526e7a74565d742330e72410b1517854352', 'org/powernukkitx/level/generator/ExactBarrierRank749$Root.class': 'd220f187f43a84ad23d3a5d694aa974ecdd6fa746feaeae60defb5e9b24e54b2', 'org/powernukkitx/level/generator/ExactBarrierRank749.class': '986c5e66eda3ba11a1f145e97aedc244e320c05fbfb4f551ee745bb46d64a3c0', 'org/powernukkitx/level/generator/ExactBarrierRank749$2.class': 'fc3e0c0dd0e7bb5716cfc0210c86f30414ffb28beb52faf55a160527f56c0a37', 'org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class': 'f099fdc7d8a09469ebd1bba5c07a9ba2133021a9e3847ebc6f0c70c6be0df1c1', 'org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class': '9320ee56237a45e1db5918b7eda8345820558313c86e4a1c07482b506c4dd21a', 'org/powernukkitx/level/generator/ChunkGenerationManager.class': 'e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720', 'org/powernukkitx/level/generator/ExactBarrierRank749$1.class': '4cd9ba261f725a0f87a06b09d5c0e970afc8f06e45ce90c1b70de228b8c20c3b', 'org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class': '84b0d4d97e9dba2a0dd9abde437366386d544f7cd25cd3c12b3a74dc250336ca', 'org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class': '25a60ac8cdade16c116c71f7048d2e5db5231c5e1079fdfe7c25fa1a703e7aa1'}, 'productionAcceptance': False, 'nativeRun': False, 'selected': False}",
+    "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.generator.ChunkGenerationManager",
+    "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.generator.ExactBarrierRank749"
+  ],
+  "independentDisassembly": {
+    "manager": "refill bytecode begins helper.begin at0; native interleave result remains on stack, passed exact snapshot and actual queue lock, opportunity/budget; helper.choose at667; native launch at759, duplicate actual Z and same candidate helper.launched at766; deferral count increment at871, same native request helper.deferred at876 before native enqueue882. Existing removeRequest and capacity decrement unchanged.",
+    "helper": "native queue isHeldByCurrentThread guard at7; adapter reentrant guard at276, tryLock at284; current physical/runtime identity validation at516, second tryLock526 and same barrier membership under lock, second current check662, swap820 only on ENABLED. No new queue/wake/capacity semantics.",
+    "syntheticContracts": 100000,
+    "actualJava25Verify": true,
+    "selection": false
+  },
+  "limitations": "This is exact compiled/linkage/permutation evidence only. Both Stage743 original native strict gates remain red; Stage749 actual native launch/deferral witness and gameplay unknown."
+}
