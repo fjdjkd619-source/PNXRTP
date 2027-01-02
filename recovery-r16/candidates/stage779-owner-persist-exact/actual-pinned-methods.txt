@@ -1,0 +1,118 @@
+finalize/ChunkFinalizationCoordinator persist (Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;Ljava/util/function/Supplier;)V Code 278 67db1234f8ca8adcc6a02f2fec8103b94082cc2e998d6c6991d3053bb1023123 maxs (4, 8) ex 2
+3 0xb8 java/util/Objects.requireNonNull(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+10 0xb8 java/util/Objects.requireNonNull(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+22 0xb6 java/lang/String.equals(Ljava/lang/Object;)Z
+34 0xb7 java/lang/IllegalArgumentException.<init>(Ljava/lang/String;)V
+37 0xbf
+39 0xb9 java/util/function/Supplier.get()Ljava/lang/Object;
+53 0xb8 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.validate(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle;)V
+72 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+75 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+80 0xb7 java/io/IOException.<init>(Ljava/lang/String;)V
+83 0xbf
+90 0xba run(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;)Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalOperation;
+95 0xb8 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.journalOperation(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalOperation;)Ljava/lang/Object;
+109 0xb6 java/lang/String.equals(Ljava/lang/Object;)Z
+123 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+126 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+131 0xb7 java/io/IOException.<init>(Ljava/lang/String;)V
+134 0xbf
+141 0xba get(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;)Ljava/util/function/Supplier;
+146 0xb8 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.journalRead(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;Ljava/util/function/Supplier;)Ljava/lang/Object;
+152 0xb6 java/lang/Boolean.booleanValue()Z
+158 0xb1
+163 0xb9 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle.saveDurably()V
+172 0xb9 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle.confirmEntitySpawnIntents()V
+178 0xb9 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle.confirmBlockEntityIntents()V
+187 0xb9 java/util/List.isEmpty()Z
+200 0xb9 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle.applyPhysicsIntents(Ljava/util/List;)V
+211 0xba run(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;)Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalOperation;
+216 0xb8 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.journalOperation(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler$JournalOperation;)Ljava/lang/Object;
+231 0xb9 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle.rollbackEntitySpawnIntents()V
+252 0xb6 java/lang/Exception.addSuppressed(Ljava/lang/Throwable;)V
+263 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+266 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+273 0xb7 java/io/IOException.<init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+276 0xbf
+277 0xb1
+finalize/PnxCrossChunkFinalizer persistTarget (Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;)V Code 163 ad8d718a849bb7b925cddf57279972bbd9a844cd7c46e48e8d3ed59b92465c8f maxs (6, 8) ex 4
+5 0xb9 org/powernukkitx/level/format/IChunk.getX()I
+11 0xb9 org/powernukkitx/level/format/IChunk.getZ()I
+16 0xb7 org/powernukkitx/terra/crosschunk/journal/ChunkPos.<init>(II)V
+22 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.getPendingFinalization(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;
+37 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+40 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+45 0xb7 java/io/IOException.<init>(Ljava/lang/String;)V
+48 0xbf
+54 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.worldKey()Ljava/lang/String;
+58 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.journal()Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;
+61 0xba execute()Ljava/util/concurrent/Executor;
+66 0xb7 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.<init>(Ljava/lang/String;Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;Ljava/util/concurrent/Executor;)V
+75 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.beginTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;)V
+87 0xba get(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/level/format/IChunk;)Ljava/util/function/Supplier;
+92 0xb6 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.persist(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;Ljava/util/function/Supplier;)V
+99 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.clearPendingFinalization(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;)Z
+110 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+113 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+118 0xb7 java/io/IOException.<init>(Ljava/lang/String;)V
+121 0xbf
+128 0xb9 org/slf4j/Logger.info(Ljava/lang/String;Ljava/lang/Object;)V
+135 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.endTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+146 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.reportJournalFailure(Ljava/lang/Throwable;)V
+151 0xbf
+156 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.endTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+161 0xbf
+162 0xb1
+finalize/PnxCrossChunkFinalizer publishAfterStorageComplete (Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;)Ljava/util/concurrent/CompletableFuture; Code 216 10518ae5d90178a9d452daeb730a20753c4f6713a7686be929574523ec3d4e2a maxs (6, 7) ex 4
+1 0xb9 org/powernukkitx/level/format/IChunk.getExtraData()Lorg/powernukkitx/nbt/tag/CompoundTag;
+8 0xb6 org/powernukkitx/nbt/tag/CompoundTag.contains(Ljava/lang/String;)Z
+15 0xb8 java/util/concurrent/CompletableFuture.completedFuture(Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+24 0xb9 org/powernukkitx/level/format/IChunk.getX()I
+30 0xb9 org/powernukkitx/level/format/IChunk.getZ()I
+35 0xb7 org/powernukkitx/terra/crosschunk/journal/ChunkPos.<init>(II)V
+40 0xb9 org/powernukkitx/level/format/IChunk.getExtraData()Lorg/powernukkitx/nbt/tag/CompoundTag;
+47 0xb6 org/powernukkitx/nbt/tag/CompoundTag.getString(Ljava/lang/String;)Ljava/lang/String;
+53 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.scheduler()Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler;
+56 0xb6 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.ensureHealthy()V
+60 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.journal()Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;
+67 0xba get(Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/lang/String;)Ljava/util/function/Supplier;
+72 0xb8 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.journalRead(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;Ljava/util/function/Supplier;)Ljava/lang/Object;
+78 0xb6 java/lang/Boolean.booleanValue()Z
+85 0xb8 java/util/concurrent/CompletableFuture.completedFuture(Ljava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+90 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.fixtureGroupPublication()Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime$FixtureGroupPublication;
+103 0xb9 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime$FixtureGroupPublication.offer(Lorg/powernukkitx/level/format/IChunk;)Ljava/util/concurrent/CompletableFuture;
+120 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.scheduleTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Z
+131 0xb8 java/lang/String.valueOf(Ljava/lang/Object;)Ljava/lang/String;
+134 0xba makeConcatWithConstants(Ljava/lang/String;)Ljava/lang/String;
+139 0xb7 java/io/IOException.<init>(Ljava/lang/String;)V
+142 0xb8 java/util/concurrent/CompletableFuture.failedFuture(Ljava/lang/Throwable;)Ljava/util/concurrent/CompletableFuture;
+152 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.scheduler()Lorg/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler;
+157 0xb6 org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.observeFailure(Ljava/lang/Throwable;)V
+162 0xb8 java/util/concurrent/CompletableFuture.failedFuture(Ljava/lang/Throwable;)Ljava/util/concurrent/CompletableFuture;
+170 0xb7 java/util/concurrent/CompletableFuture.<init>()V
+176 0xb8 org/powernukkitx/terra/crosschunk/runtime/PnxLevelExecutor.forLevel(Lorg/powernukkitx/level/Level;)Ljava/util/concurrent/Executor;
+185 0xba run(Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/util/concurrent/CompletableFuture;)Ljava/lang/Runnable;
+190 0xb9 java/util/concurrent/Executor.execute(Ljava/lang/Runnable;)V
+202 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.clearScheduledTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+209 0xb6 java/util/concurrent/CompletableFuture.completeExceptionally(Ljava/lang/Throwable;)Z
+finalize/PnxCrossChunkFinalizer lambda$publishAfterStorageComplete$1 (Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/util/concurrent/CompletableFuture;)V Code 79 738b2493855d4d054a369197c964cd135c4c1f4893650cf9d4dd6a31e483d1f4 maxs (4, 8) ex 4
+6 0xb8 org/powernukkitx/terra/crosschunk/finalize/PnxCrossChunkFinalizer.persistTarget(Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;)V
+11 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.clearScheduledTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+32 0xb9 org/slf4j/Logger.error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+39 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.clearScheduledTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+49 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.clearScheduledTargetPersistence(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)V
+54 0xbf
+63 0xb6 java/util/concurrent/CompletableFuture.complete(Ljava/lang/Object;)Z
+74 0xb6 java/util/concurrent/CompletableFuture.completeExceptionally(Ljava/lang/Throwable;)Z
+78 0xb1
+finalize/PnxCrossChunkFinalizer lambda$publishAfterStorageComplete$0 (Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/lang/String;)Ljava/lang/Boolean; Code 17 1ca980f2b34d62f2ee47cbc1be7cf2cad9a5fc90cf5001c1705dbf675083cba6 maxs (4, 3) ex 0
+1 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.journal()Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal;
+5 0xb6 org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.worldKey()Ljava/lang/String;
+10 0xb6 org/powernukkitx/terra/crosschunk/journal/PlacementJournal.isChunkApplied(Ljava/lang/String;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/lang/String;)Z
+13 0xb8 java/lang/Boolean.valueOf(Z)Ljava/lang/Boolean;
+finalize/PnxCrossChunkFinalizer lambda$persistTarget$0 (Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/level/format/IChunk;)Lorg/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle; Code 46 856af142471d35d9a6c492cc2d414041b868d8c488ddc6f34cde2531871e3c5d maxs (3, 6) ex 0
+1 0xb6 org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared.chunk()Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$ChunkHandle;
+11 0xb6 org/powernukkitx/terra/crosschunk/journal/ChunkPos.x()I
+15 0xb6 org/powernukkitx/terra/crosschunk/journal/ChunkPos.z()I
+18 0xb6 org/powernukkitx/level/Level.getChunkIfLoaded(II)Lorg/powernukkitx/level/format/IChunk;
+27 0xb6 org/powernukkitx/terra/crosschunk/finalize/PnxChunkHandle.chunk()Lorg/powernukkitx/level/format/IChunk;
