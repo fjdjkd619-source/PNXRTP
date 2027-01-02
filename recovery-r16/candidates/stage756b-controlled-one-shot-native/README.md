@@ -1,0 +1,1 @@
+Stage756b preserves original Stage756 red run53250022669. Same exact native experiment, same pinned class artifacts, same overlay/analyzer/strict thresholds, one seed only. Sole derived content pin corrected (run.py SHA3cd083bedbd379375b6a53b76286447605547d14804e4f53063b4769ced0c3dd); exact strict SHA unchanged. Original source transforms unchanged. No release or Nexuz.

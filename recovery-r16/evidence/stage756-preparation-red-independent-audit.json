@@ -1,0 +1,130 @@
+{
+  "run": 53250022669,
+  "job": 164904906817,
+  "artifact": 18445319700,
+  "actualArtifact": {
+    "sha256": "7505acf681c694955f52f7310250828601ba8291dec387ba5b393d2249aa96e2",
+    "entries": {
+      "build705/exact-input.log": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73",
+      "build705/exact-fixture-identity.log": "8130a799e3e402f56bd5da8c1bfb64571fc8b2a3ea56a070b6d4ea94a85c06e9",
+      "build705/exact-sparse-mirror.log": "8323ffe2972de615dce17a49b0b7e9a2ca12d7aff5446a1ccb9dbaf1338c562d",
+      "build705/712-adapter-sha.txt": "90caedd1ea2ee169b85527e5d40622931b1d77b17edae73aa283cf482a7940b8",
+      "build705/756-overlay.log": "ac649c552c52f64b15bc303e26bd3aa5835284c4bfb294c7f0cbe1eb316f5c00",
+      "build705/756-overlay-proof.json": "c377f181514e600f90743ef8d2e458c8f2102b75eb313fc341b1c71f20f641e7",
+      "build705/756-fixture-core-sha.txt": "68aa1907c5eca915d07e0c9611f96e42443e966bf439e9792b22cb6d06f2063d",
+      "build705/754-overlay.log": "4846d87358db1dc6ac129d5ebc3e7092e7dd1422d1dcef7d3e5134ae0f1a5b46",
+      "build705/754-overlay-proof.json": "e7f0d1d83ef4ad882593ce8abcd8826c988f53603419b8427944885fc6063519",
+      "build705/754-fixture-core-sha.txt": "df3eee17e7beac71df25df1146a237d83a3d0e887645ba2d130801f088f3cdb5",
+      "build705/751-overlay.log": "a143e0adbee7344f83efc6b25485cf2806f7a38ee84cc0d3d6fe43bacefef77a",
+      "build705/751-overlay-proof.json": "3a16173cab824494347012e52518fbdb03b698f4c951287af48909a0ddad8e13",
+      "build705/751-fixture-core-sha.txt": "6894fa419bf162baba1735fa28f8b71b98f3a453666fbf4151b9538b4cd7194b",
+      "pair-evidence/strict-stage756-exit.txt": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    "overlay": {
+      "added": [
+        "org/powernukkitx/level/generator/ExactBarrierRank749$ControlArm.class"
+      ],
+      "artifactId": 18445991815,
+      "artifactSha256": "7520654789b39ffbb4459a179d4a736d88145a8fc1259b35b39860a57f126211",
+      "baseStage753FixtureCoreSha256": "a78e8c372914617f1910ecd9f23311994c6b5f74ee7ce6d3c472da2b75418382",
+      "changed": [
+        "org/powernukkitx/level/generator/ExactBarrierRank749$1.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$2.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Discovery.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Match.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Target.class",
+        "org/powernukkitx/level/generator/ExactBarrierRank749.class"
+      ],
+      "classes": {
+        "org/powernukkitx/level/generator/ExactBarrierRank749$1.class": "a64d8045d11ef8470d1c0a9a4f3116c51254ddf9f342f475907c9b7d9e8c5735",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$2.class": "7d783a979afb095cbdf78f9b45f38800cb2230fcb918013118b88fddd2f8d999",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class": "ebc85479c1dd037b011426bbeb687f9f66ea9b6c36e8bbc365e9695d2cea3eb0",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class": "b672ab87065a7ed2cf3a9b26f4dea5677e592e9b7dcc68380de0d96cc46f2111",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$ControlArm.class": "acb8d1f593028ba0e0a562d61cfdb6adbcd92633210b98e74392b337b0c334e5",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class": "a5bc6a88aa331fc52e1a419b297bb3128a50517d0e95207b53d5e3ad35625059",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Discovery.class": "e4eb84bd4536ab9812cd522b033b7b73eef92b0b5bb6953663624a22b91484b0",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class": "83789823f00145bb1d593f54038bbc9b4f12f9668dda2d9a083e846ba295b723",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class": "0534289abb5a3798fe0e26456c89543c4f8f9caf01e348eb5d3fdf1c6943423b",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Match.class": "59c99685f339a87a513f488f79a6a76818432f3b715915540b6ac5875cc40b25",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class": "2fefe4bcf1ed8350f4c87d1653d8c5cbc6a6ee2fc5656b7de02e4d3fa90662ee",
+        "org/powernukkitx/level/generator/ExactBarrierRank749$Target.class": "f78355614b75fc55a64040ac90c7a8b8332ee055027fe913cf0578fb073bd4fd",
+        "org/powernukkitx/level/generator/ExactBarrierRank749.class": "56e4a3fc50b9593a3e6ca3a8e740001379f544615ec5e12e1746cdd3164af5d5"
+      },
+      "localFixtureCoreSha256": "655a82e189e12b2505709b52d4250ea1400522757ef4cc1e7790f4104162787b",
+      "productionAcceptance": false,
+      "selected": false,
+      "stage749ManagerSHA256": "e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720"
+    },
+    "nativeOutputs": []
+  },
+  "actualPreparationLog": [
+    "2027-01-02T04:48:07.9286544Z P121_STAGE754_DRIVER original Stage735b/751 strict native gates unchanged, exact Stage753 rank switch only, same discovery/mirror both arms",
+    "2027-01-02T04:48:08.0183703Z Traceback (most recent call last):",
+    "2027-01-02T04:48:08.0189330Z   File \"/home/runner/work/PNXRTP/PNXRTP/recovery-r16/candidates/stage756-controlled-one-shot-native/derive.py\", line 15, in <module>",
+    "2027-01-02T04:48:08.0208529Z   File \"/home/runner/work/PNXRTP/PNXRTP/recovery-r16/candidates/stage756-controlled-one-shot-native/derive.py\", line 13, in derive",
+    "2027-01-02T04:48:08.0210333Z AssertionError",
+    "2027-01-02T04:48:08.0353346Z ##[error]Process completed with exit code 1.",
+    "2027-01-02T04:48:08.0626788Z python3: can't open file '/home/runner/work/PNXRTP/PNXRTP/build705/stage756-driver/strict.py': [Errno 2] No such file or directory",
+    "2027-01-02T04:48:08.1598260Z Traceback (most recent call last):",
+    "2027-01-02T04:48:08.1608332Z OSError: /home/runner/work/PNXRTP/PNXRTP/build705/743-crc.so: cannot open shared object file: No such file or directory",
+    "2027-01-02T04:48:08.1771418Z ##[error]Process completed with exit code 1."
+  ],
+  "nativeRun": false,
+  "productionAcceptance": false,
+  "selected": false,
+  "reason": "final generated run.py SHA incorrect; all exact source preimages and four substitutions matched; strict output SHA already correct. No runtime outputs in artifact.",
+  "independentExactSourceReplay": {
+    "run.py": {
+      "stage751Sha": "e52e64db58992071845188c6de2fee50fe5283c5d6017efd211179a700ceb0ee",
+      "stage754Sha": "439f5944ebe0917e4c1de56cb4bced706fe6ad62e49d6ebe05650dc20dbb9c46",
+      "stage756ExpectedWrong": "c80c92bc03e93a1c66c730d7771f3250c66430b69bef7ae84833afd6cf111b43",
+      "stage756Actual": "3cd083bedbd379375b6a53b76286447605547d14804e4f53063b4769ced0c3dd",
+      "bytes": 25854,
+      "exactReplacementCount": 4,
+      "diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -88 +88 @@\n",
+        "-assert fixture_core_sha==os.environ['PNX_STAGE751_FIXTURE_CORE_SHA'], 'exact pinned Stage753 fixture overlay'",
+        "+assert fixture_core_sha==os.environ['PNX_STAGE751_FIXTURE_CORE_SHA'], 'exact pinned Stage755 fixture overlay'",
+        "@@ -127 +127 @@\n",
+        "-            '-Dpnxterra.stage753.allNearAnchorRank='+str(ARM=='on').lower(),'-Dpnxterra.stage753.allNearAnchorTrace=true',",
+        "+            '-Dpnxterra.stage755.controlledOneShot='+str(ARM=='on' and not COLD).lower(),'-Dpnxterra.stage755.controlledTrace=true',",
+        "@@ -325 +325 @@\n",
+        "-result={'scope':'Stage754 exact Stage753 current near-root sparse anchor existing-slot rank only; sparse verify mirror ON both, native hosted loopback; controlled cold resume retains same world and seed, no Nexuz or release','cold':COLD,'expectedPort':port,'expectedUdp':media,'restoreProof':restoreProof,'checkpointProof':checkpointProof,'cloudPathMarkerBound':marker.read_text()=='PNXRTP-STAGE695-CLOUD-TEST-v1\\n'+str(ROOT)+'\\n','localLoopbackOnly':True,'arm':ARM,'seed':seed,'adapterSha':ADAPTER_SHA,'frozenCoreSha':CORE_SHA,'localFixtureCoreSha':fixture_core_sha,'policyBefore':receipt_sha,'policyAfter':receipt_after,'names':names,'fixtureIdentityRows':identityRows,'expectedFixtureIdentity':expectedIdentity,'fixtureIndexWitness':indexWitness,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\\d+) distinct=(\\d+) online=(\\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'rleRows':rleRows,'rleError':rleError,'cacheModes':cacheModes,'cacheModeError':'P121_STAGE705_CACHE_MODE_ERROR' in log,'hiddenCandidateMarkers':any(m in log for m in ('P121_STAGE682_SELECTIVE ','P121_STAGE687_RAW ','P121_STAGE693_POOL ','P121_STAGE683_RANK ')),'cgroupSamples':cgroupSamples,'allResources':resource_window(cgroupSamples[0]['atMs'],cgroupSamples[-1]['atMs']),'phases':phases,'coTravel':coTravel,'cooperativeWitness':coopWitness,'finalDrainHealth':finalHealth,'attemptedTrailWitness':trailWitness,'durableError':any(s in rawLog for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}",
+        "+result={'scope':'Stage756 exact Stage755 one-shot only in ON fresh; sparse verify mirror ON both, native hosted loopback; controlled cold resume retains same world and seed, no Nexuz or release','cold':COLD,'expectedPort':port,'expectedUdp':media,'restoreProof':restoreProof,'checkpointProof':checkpointProof,'cloudPathMarkerBound':marker.read_text()=='PNXRTP-STAGE695-CLOUD-TEST-v1\\n'+str(ROOT)+'\\n','localLoopbackOnly':True,'arm':ARM,'seed':seed,'adapterSha':ADAPTER_SHA,'frozenCoreSha':CORE_SHA,'localFixtureCoreSha':fixture_core_sha,'policyBefore':receipt_sha,'policyAfter':receipt_after,'names':names,'fixtureIdentityRows':identityRows,'expectedFixtureIdentity':expectedIdentity,'fixtureIndexWitness':indexWitness,'dualIdentityWitness':any(int(a)>=len(names) and int(b)>=len(names) and int(c)>=len(names) for a,b,c in re.findall(r'P121_LOCAL_DUAL connected=(\\d+) distinct=(\\d+) online=(\\d+)',log)),'cpus':sorted(server_affinity),'startupSeconds':startup,'spawnSeconds':spawn,'armed':armed,'state':state,'error':error,'serverExit':None if server is None else server.returncode,'clientExit':{n:c.returncode for n,c in clients.items()},'nativeCgroupAttached':'P121_HARD_TARGET_CGROUP_ATTACHED' in log,'raw':raw,'acks':acks,'walFrames':frames,'walError':wal_error,'rawError':raw_error,'rleRows':rleRows,'rleError':rleError,'cacheModes':cacheModes,'cacheModeError':'P121_STAGE705_CACHE_MODE_ERROR' in log,'hiddenCandidateMarkers':any(m in log for m in ('P121_STAGE682_SELECTIVE ','P121_STAGE687_RAW ','P121_STAGE693_POOL ','P121_STAGE683_RANK ')),'cgroupSamples':cgroupSamples,'allResources':resource_window(cgroupSamples[0]['atMs'],cgroupSamples[-1]['atMs']),'phases':phases,'coTravel':coTravel,'cooperativeWitness':coopWitness,'finalDrainHealth':finalHealth,'attemptedTrailWitness':trailWitness,'durableError':any(s in rawLog for s in ('Permanent chunk generation failure','Durable prephysics projected-cell hash mismatch','generation halted','GENERATION_IDENTITY_REFUSED','Durable target persistence failed','Exception while unloading/saving level'))}",
+        "@@ -328 +328 @@\n",
+        "-result['stage754ConfiguredFlags']={'allNearAnchorRank':ARM=='on','allNearAnchorTrace':True,'verifyMirror':True}",
+        "+result['stage756ConfiguredFlags']={'controlledOneShot':ARM=='on' and not COLD,'controlledTrace':True,'verifyMirror':True}"
+      ]
+    },
+    "strict.py": {
+      "stage751Sha": "df7615d4fb511ca22b3be8f709b4415bd26998958c3e9330fe8dd89f605db980",
+      "stage754Sha": "5fc86f675bfc31507641583fb441d6cb8eaed8acd29a3d17dbaa3a79ffebd732",
+      "stage756ExpectedWrong": "8af8cec6650c142fd827bda6340d51f67cc1ed4cc098c2018af5e00ad49397a9",
+      "stage756Actual": "8af8cec6650c142fd827bda6340d51f67cc1ed4cc098c2018af5e00ad49397a9",
+      "bytes": 21906,
+      "exactReplacementCount": 4,
+      "diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -215 +215 @@\n",
+        "-report={'scope':'actual native hosted loopback synthetic clients, exact Stage753 current near-root existing-slot rank switch only; Stage712 verify mirror ON both, local auth+identity only; no phone/Nexuz or release',",
+        "+report={'scope':'actual native hosted loopback synthetic clients, exact Stage755 one-shot control only in ON fresh; Stage712 verify mirror ON both, local auth+identity only; no phone/Nexuz or release',",
+        "@@ -219,3 +219,3 @@\n",
+        "-        'comparisons':comparisons,'productionAcceptance':False,'actorLifetimeVerifiedSeparatelyStage684b':True,'combinedFlags':'Only Stage753 all-near rank switch differs; discovery, sparse verify mirror, RLE/header/close/full-inline ON both; both use exact same core/adapter overlay'}",
+        "-(base/'paired-stage754-strict.json').write_text(json.dumps(report,indent=2))",
+        "-print('P121_STAGE754_STRICT_PAIR',json.dumps(report,indent=2))",
+        "+        'comparisons':comparisons,'productionAcceptance':False,'actorLifetimeVerifiedSeparatelyStage684b':True,'combinedFlags':'Only Stage755 one-shot control differs, fresh ON only; discovery, sparse verify mirror, RLE/header/close/full-inline ON both; both use exact same core/adapter overlay'}",
+        "+(base/'paired-stage756-strict.json').write_text(json.dumps(report,indent=2))",
+        "+print('P121_STAGE756_STRICT_PAIR',json.dumps(report,indent=2))"
+      ]
+    }
+  }
+}
