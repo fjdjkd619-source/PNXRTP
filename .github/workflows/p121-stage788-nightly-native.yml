@@ -1,0 +1,72 @@
+name: P121 Stage788 actual capped nightly reserve refusal and finite offline pair
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage788-nightly-native.yml','recovery-r16/candidates/stage788-nightly-native/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-native-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact archived Stage680 kit, Stage786 build-only and Stage747 seed999 prior
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage788-input stage788-output
+          for pair in '18418112975 base.zip' '18465898504 plugin.zip' '18441236806 prior.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage788-input/$file"
+          done
+          echo 'b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0  stage788-input/base.zip' | sha256sum -c
+          echo 'ab91c2b8e59624e57178476bc5b0d493151d28465125934a8b369fc27bc280f8  stage788-input/plugin.zip' | sha256sum -c
+          echo '9794d5354ed86f6800ea7f73b09fbd560586d39069b9cd3b8df51ac85fe25df5  stage788-input/prior.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          root=Path('stage788-input')
+          for archive,member,dst in (
+              ('base.zip','PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip','kit.zip'),
+              ('plugin.zip','stage786-output/PNXRTP-Stage786-NIGHTLY-UNACCEPTED.jar','plugin.jar'),
+              ('plugin.zip','stage786-output/contract-run.log','contract.log'),
+              ('prior.zip','paired-stage747.json','prior.json')):
+              with zipfile.ZipFile(root/archive) as z:
+                  assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+                  (root/dst).write_bytes(z.read(member))
+          PY
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage788-input/kit.zip' | sha256sum -c
+          echo 'fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0  stage788-input/plugin.jar' | sha256sum -c
+          echo '228377b40e8d042ba70a88c5bc180500e47cf3818332bd4902bd6e5d0d0cea1d  stage788-input/prior.json' | sha256sum -c
+          grep -qx 'P121_STAGE786_CONTRACTS_PASS secureNoFollow=true boundary=true stale=true epochReset=true ownerRecheckModel=true noNative=true' stage788-input/contract.log
+      - name: Exact actual Stage748 driver derivation and original geometry contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage788-nightly-native/derive.py recovery-r16/candidates/stage748-offline-capped-soak/offline-native.py stage788-input/offline-native.py | tee stage788-output/exact-driver.log
+          test "$(git hash-object stage788-input/offline-native.py)" = 6345906707bf21a8aa3bb7450754595f89ac9275
+          python3 -m py_compile stage788-input/offline-native.py
+          python3 recovery-r16/candidates/stage747-offline-capped-repeat/contract.py
+          python3 recovery-r16/candidates/stage748-offline-capped-soak/contract.py
+          test -f /sys/fs/cgroup/cgroup.controllers
+          sudo -n true
+      - name: Actual Stage680 local no-client guarded reserve hold and finite fresh/cold pair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 stage788-input/offline-native.py stage788-input/kit.zip stage788-input/plugin.jar stage788-runtime stage788-output 999 stage788-input/prior.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage788-nightly-native-finite-unaccepted
+          path: stage788-output/
+          if-no-files-found: warn
