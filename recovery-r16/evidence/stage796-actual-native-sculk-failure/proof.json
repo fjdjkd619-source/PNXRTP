@@ -1,0 +1,399 @@
+{
+  "ackMapSHA": "23ed9ef5b8808dcbad2f7c9fd34bfee4e79199d6b197d3fef0eac79e4f4ff5a0",
+  "actualLevelDBReread": false,
+  "actualSavedAreaGate": false,
+  "allResources": {
+    "averageCpuCores": 0.6285522780118388,
+    "cgroupSampleCount": 490,
+    "cgroupSampledSeconds": 6608.438,
+    "computeModes": [
+      2
+    ],
+    "cpuUsec": 4153748759,
+    "heapMaxBytes": 2684354560,
+    "maxIntervalMs": 1555.99,
+    "minGlobalTPS": 18.2,
+    "minLevelTPS": null,
+    "peakHeapUsedBytes": 1625138600,
+    "peakResidentSampleBytes": 2887032832,
+    "throttledUsec": 10834,
+    "tickSamples": 6583
+  },
+  "archiveBytes": 41996817,
+  "archiveSHA": "5183c9b3cae3629dec5eb23498507937deb3916ab07f3076ba234e444b005c5d",
+  "cgroupPeakBytes": 2887090176,
+  "checkpoint": {
+    "bytes": 17502022,
+    "events": 450021,
+    "logicalBytes": 180257417,
+    "logicalSHA256": "9a1b5e93b25674627939c84be230a5ead9139839ee8721007dffe5d0fa73c09a",
+    "maximumLogicalEventBytes": 243901,
+    "sha256": "bbf74d555da826f79de950fe4c916dd498cefb04947e4f9e216d242ca1b9f76f",
+    "version": 2,
+    "watermark": 450021
+  },
+  "circuitLines": [
+    "18:14:33 [main] [WARN] [PNXRTP]: PNXRTP failure circuit opened: three consecutive native request failures; diagnose before /rtpgen resume"
+  ],
+  "compactionAdmissionContext": [
+    "Jan 02, 2027 5:12:20 PM org.powernukkitx.terra.crosschunk.journal.CanonicalCompactionAdmission794 reserveCanonical",
+    "INFO: P121_STAGE794_CANONICAL_ADMITTED events=450,021 maximum=243,901 heapBytes=82,718,528"
+  ],
+  "compactionPublishContext": [
+    "Jan 02, 2027 5:12:23 PM org.powernukkitx.terra.crosschunk.journal.PlacementJournal compact",
+    "INFO: Canonical ordered history checkpoint published without external sort at watermark 450,021"
+  ],
+  "driverError": "AssertionError: native durable failure",
+  "driverState": "STARTUP_TIMEOUT",
+  "errorLines": [
+    "18:12:55 [main] [ERROR] Could not create a block entity of type SculkSensor with 0 args",
+    "18:13:28 [main] [ERROR] Could not create a block entity of type SculkSensor with 0 args",
+    "18:14:00 [main] [ERROR] Could not create a block entity of type SculkSensor with 0 args",
+    "18:14:32 [main] [ERROR] Could not create a block entity of type SculkSensor with 0 args"
+  ],
+  "firstPersisted": "16:25:34 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=1, z=-1]",
+  "inventoryEntries": 18344,
+  "inventorySHA": "0821b6ec8c41c3283f7d1a01490075eb691bc73a535548158374545e553d2ab5",
+  "lastPersisted": "18:13:20 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=10, z=-30]",
+  "logicalBytes": 363845932,
+  "logicalEvents": 879108,
+  "logicalSHA": "f8c07d7b905707145c1c8674ab33ae083a3ee38646b2ddf713a97be4918d9403",
+  "memoryEvents": {
+    "high": 0,
+    "low": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_group_kill": 0,
+    "oom_kill": 0,
+    "sock_throttled": 0
+  },
+  "missingDiskTargets": [
+    [
+      -32,
+      0
+    ],
+    [
+      -31,
+      -7
+    ],
+    [
+      -31,
+      -6
+    ],
+    [
+      -31,
+      -5
+    ],
+    [
+      -31,
+      -4
+    ],
+    [
+      -31,
+      -3
+    ],
+    [
+      -31,
+      -2
+    ],
+    [
+      -31,
+      -1
+    ],
+    [
+      -31,
+      0
+    ],
+    [
+      -31,
+      1
+    ],
+    [
+      -31,
+      2
+    ],
+    [
+      -31,
+      3
+    ],
+    [
+      -31,
+      4
+    ],
+    [
+      -31,
+      5
+    ],
+    [
+      -31,
+      6
+    ],
+    [
+      -31,
+      7
+    ],
+    [
+      -7,
+      -31
+    ],
+    [
+      -7,
+      31
+    ],
+    [
+      -6,
+      -31
+    ],
+    [
+      -6,
+      31
+    ],
+    [
+      -5,
+      -31
+    ],
+    [
+      -5,
+      31
+    ],
+    [
+      -4,
+      -31
+    ],
+    [
+      -4,
+      31
+    ],
+    [
+      -3,
+      -31
+    ],
+    [
+      -3,
+      31
+    ],
+    [
+      -2,
+      -31
+    ],
+    [
+      -2,
+      31
+    ],
+    [
+      -1,
+      -31
+    ],
+    [
+      -1,
+      -30
+    ],
+    [
+      -1,
+      31
+    ],
+    [
+      0,
+      -32
+    ],
+    [
+      0,
+      -31
+    ],
+    [
+      0,
+      31
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      1,
+      -31
+    ],
+    [
+      1,
+      31
+    ],
+    [
+      2,
+      -31
+    ],
+    [
+      2,
+      31
+    ],
+    [
+      3,
+      -31
+    ],
+    [
+      3,
+      31
+    ],
+    [
+      4,
+      -31
+    ],
+    [
+      4,
+      31
+    ],
+    [
+      5,
+      -31
+    ],
+    [
+      5,
+      31
+    ],
+    [
+      6,
+      -31
+    ],
+    [
+      6,
+      31
+    ],
+    [
+      7,
+      -31
+    ],
+    [
+      7,
+      31
+    ],
+    [
+      11,
+      -30
+    ],
+    [
+      31,
+      -7
+    ],
+    [
+      31,
+      -6
+    ],
+    [
+      31,
+      -5
+    ],
+    [
+      31,
+      -4
+    ],
+    [
+      31,
+      -3
+    ],
+    [
+      31,
+      -2
+    ],
+    [
+      31,
+      -1
+    ],
+    [
+      31,
+      0
+    ],
+    [
+      31,
+      1
+    ],
+    [
+      31,
+      2
+    ],
+    [
+      31,
+      3
+    ],
+    [
+      31,
+      4
+    ],
+    [
+      31,
+      5
+    ],
+    [
+      31,
+      6
+    ],
+    [
+      31,
+      7
+    ],
+    [
+      32,
+      0
+    ]
+  ],
+  "persistingIntervalSeconds": 6466,
+  "phaseBLaunched": false,
+  "policySHA": "59ee95512445d156b60b6ac899702988a82d8ec104342ff5e04cad773fa94c7b",
+  "priorArchiveSHA": "28769c1a30a08f4e00b2464571ff82961b16f487c25c484f55e5bfcd5953a3e7",
+  "priorCommonExact": 1405,
+  "priorWAL": {
+    "bytes": 186107690,
+    "firstSequence": 1,
+    "frames": 450021,
+    "lastSequence": 450021,
+    "sha256": "b04bc1c0bb92d9f1f8c250b13c543560cafcde27c7fda1b6b34baf76666a1968"
+  },
+  "productionAcceptance": false,
+  "rawCells": 3415773,
+  "rawMapSHA": "24e322decf9de95bcaa962d87c0018f5b03fb0209d36c18d18a1e5665dfa4a7d",
+  "requiredDiskTargets": 3209,
+  "rollbackLines": [
+    "18:12:55 [main] [ERROR] Chunk generation task 'Initial Lighting' failed for chunk (-1, -30) in level 'world'; rolled back LIGHTING -> NEEDS_LIGHTING",
+    "18:13:28 [main] [ERROR] Chunk generation task 'Initial Lighting' failed for chunk (-1, -30) in level 'world'; rolled back LIGHTING -> NEEDS_LIGHTING",
+    "18:14:00 [main] [ERROR] Chunk generation task 'Initial Lighting' failed for chunk (-1, -30) in level 'world'; rolled back LIGHTING -> NEEDS_LIGHTING",
+    "18:14:32 [main] [ERROR] Chunk generation task 'Initial Lighting' failed for chunk (-1, -30) in level 'world'; rolled back LIGHTING -> NEEDS_LIGHTING"
+  ],
+  "sculkIntents": [
+    {
+      "anchor": [
+        -1,
+        -30
+      ],
+      "feature": "SCULK_FLORA",
+      "hasAsciiVibrationListener": false,
+      "name": "SculkSensor",
+      "nbtBytes": 133,
+      "nbtHex": "0a000008020069640b005363756c6b53656e736f7203010078f3ffffff03010079e6ffffff0301007a22feffff081200504e585465727261496e74656e744861736840006563663463383435313365623439623734376631316135363136666439636530353731396132653864363561383535343937393532323165373633313438653000",
+      "nbtSHA": "6e62002b87b895ef224c6ce096668bfc79184b4ff4e74428c38ec682a7c17581",
+      "pos": [
+        -13,
+        -26,
+        -478
+      ],
+      "seq": 775664,
+      "structure": "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+      "target": [
+        -1,
+        -30
+      ]
+    }
+  ],
+  "tail": {
+    "bytes": 189166646,
+    "firstSequence": 450022,
+    "frames": 429087,
+    "lastSequence": 879108,
+    "sha256": "8e1984b96d7a0e2d5f962940801c30d4b049dd735ddac405bfbd11ff73c46d4e"
+  },
+  "targetsPerSecondDuringPersistingInterval": 0.48608103928240026,
+  "uniqueDiskTargets": 3143,
+  "uniqueIdentities": {
+    "1": 867857,
+    "2": 4054,
+    "3": 4054,
+    "4": 3143
+  },
+  "zipMembers": 143
+}
