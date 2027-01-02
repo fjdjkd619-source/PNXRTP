@@ -1,0 +1,523 @@
+{
+  "plugins/PNX-Terra-1.0.0.jar": {
+    "calls": [
+      {
+        "bytecodeOffset": 114,
+        "class": "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$RecoveryScope",
+        "classSHA256": "5c08ed81b4beb5edb3198e33b5e2f64ec7497faa42169035a0e2c327345d9a56",
+        "codeSHA256": "1293be626f78ae8d5fb56a0c06b6d00ee53ebeb76d5f1affbf897b22ffdf8e3e",
+        "descriptor": "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;",
+        "method": "reserve",
+        "nearInvocations": [
+          [
+            77,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$RecoveryScope",
+              "availableUnsafe",
+              "()J"
+            ]
+          ],
+          [
+            91,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$RecoveryScope",
+              "admit",
+              "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;"
+            ]
+          ],
+          [
+            114,
+            [
+              "java/lang/System",
+              "gc",
+              "()V"
+            ]
+          ],
+          [
+            125,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$RecoveryScope",
+              "availableUnsafe",
+              "()J"
+            ]
+          ],
+          [
+            140,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "admissionDenied",
+              "(JJ)Ljava/io/IOException;"
+            ]
+          ],
+          [
+            146,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$RecoveryScope",
+              "admit",
+              "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;"
+            ]
+          ]
+        ],
+        "opcode": 184,
+        "sourceFile": "JournalHeapBudget.java",
+        "target": [
+          "java/lang/System",
+          "gc",
+          "()V"
+        ]
+      },
+      {
+        "bytecodeOffset": 177,
+        "class": "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+        "classSHA256": "d6f1f56c17a42551f2c23c565c342d11325301232f2f04ecf566e1a0374af925",
+        "codeSHA256": "18134280c4b41a51c458a846b8f6141ac2c6176d2114c87064feaf8a5a0c6e41",
+        "descriptor": "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;",
+        "method": "reserve",
+        "nearInvocations": [
+          [
+            113,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "tryReserveUnsafe",
+              "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;"
+            ]
+          ],
+          [
+            132,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "availableBeforeReservations",
+              "()J"
+            ]
+          ],
+          [
+            156,
+            [
+              "java/lang/Math",
+              "max",
+              "(JJ)J"
+            ]
+          ],
+          [
+            159,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "admissionDenied",
+              "(JJ)Ljava/io/IOException;"
+            ]
+          ],
+          [
+            177,
+            [
+              "java/lang/System",
+              "gc",
+              "()V"
+            ]
+          ],
+          [
+            188,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "tryReserveUnsafe",
+              "(J)Lorg/powernukkitx/terra/crosschunk/journal/JournalHeapBudget$Lease;"
+            ]
+          ],
+          [
+            207,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "availableBeforeReservations",
+              "()J"
+            ]
+          ],
+          [
+            220,
+            [
+              "java/lang/Math",
+              "max",
+              "(JJ)J"
+            ]
+          ],
+          [
+            224,
+            [
+              "org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget",
+              "admissionDenied",
+              "(JJLjava/io/IOException;)Ljava/io/IOException;"
+            ]
+          ]
+        ],
+        "opcode": 184,
+        "sourceFile": "JournalHeapBudget.java",
+        "target": [
+          "java/lang/System",
+          "gc",
+          "()V"
+        ]
+      }
+    ],
+    "classCount": 5804,
+    "sha256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0"
+  },
+  "powernukkitx.jar": {
+    "calls": [
+      {
+        "bytecodeOffset": 0,
+        "class": "org/powernukkitx/Server$2",
+        "classSHA256": "eaef2727104ae4ea2c0fd0822b30ea46a404dea651d6284bc258e81b19d8d4af",
+        "codeSHA256": "3bfcf0f100ae14f047ac38b0746929c30790a515a8b796d35f79746467c9591e",
+        "descriptor": "(I)V",
+        "method": "onRun",
+        "nearInvocations": [
+          [
+            0,
+            [
+              "java/lang/System",
+              "gc",
+              "()V"
+            ]
+          ]
+        ],
+        "opcode": 184,
+        "sourceFile": "Server.java",
+        "target": [
+          "java/lang/System",
+          "gc",
+          "()V"
+        ]
+      },
+      {
+        "bytecodeOffset": 171,
+        "class": "org/powernukkitx/command/defaults/GarbageCollectorCommand",
+        "classSHA256": "641b832a7668a3d4d56a1b66c71af44f31220fa4c5dba93748e51fe4d121fdd7",
+        "codeSHA256": "4003b0f79d575f4fcde9c2d1b257492327681e4212d49c7c4efab9a5f769da57",
+        "descriptor": "(Lorg/powernukkitx/command/CommandSender;Ljava/lang/String;[Ljava/lang/String;)Z",
+        "method": "execute",
+        "nearInvocations": [
+          [
+            115,
+            [
+              "org/powernukkitx/level/Level",
+              "doLevelGarbageCollection",
+              "(Z)V"
+            ]
+          ],
+          [
+            124,
+            [
+              "org/powernukkitx/level/Level",
+              "getChunks",
+              "()Ljava/util/Map;"
+            ]
+          ],
+          [
+            127,
+            [
+              "java/util/Map",
+              "size",
+              "()I"
+            ]
+          ],
+          [
+            142,
+            [
+              "org/powernukkitx/level/Level",
+              "getEntities",
+              "()[Lorg/powernukkitx/entity/Entity;"
+            ]
+          ],
+          [
+            156,
+            [
+              "org/powernukkitx/level/Level",
+              "getBlockEntities",
+              "()Ljava/util/Map;"
+            ]
+          ],
+          [
+            159,
+            [
+              "java/util/Map",
+              "size",
+              "()I"
+            ]
+          ],
+          [
+            171,
+            [
+              "java/lang/System",
+              "gc",
+              "()V"
+            ]
+          ],
+          [
+            178,
+            [
+              "java/lang/Runtime",
+              "totalMemory",
+              "()J"
+            ]
+          ],
+          [
+            183,
+            [
+              "java/lang/Runtime",
+              "freeMemory",
+              "()J"
+            ]
+          ],
+          [
+            194,
+            [
+              "java/lang/String",
+              "valueOf",
+              "(Ljava/lang/Object;)Ljava/lang/String;"
+            ]
+          ],
+          [
+            200,
+            [
+              "java/lang/String",
+              "valueOf",
+              "(Ljava/lang/Object;)Ljava/lang/String;"
+            ]
+          ],
+          [
+            206,
+            [
+              "java/lang/String",
+              "valueOf",
+              "(Ljava/lang/Object;)Ljava/lang/String;"
+            ]
+          ],
+          [
+            214,
+            [
+              "org/powernukkitx/command/CommandSender",
+              "sendMessage",
+              "(Ljava/lang/String;)V"
+            ]
+          ],
+          [
+            223,
+            [
+              "java/lang/String",
+              "valueOf",
+              "(Ljava/lang/Object;)Ljava/lang/String;"
+            ]
+          ],
+          [
+            229,
+            [
+              "java/lang/String",
+              "valueOf",
+              "(Ljava/lang/Object;)Ljava/lang/String;"
+            ]
+          ]
+        ],
+        "opcode": 184,
+        "sourceFile": "GarbageCollectorCommand.java",
+        "target": [
+          "java/lang/System",
+          "gc",
+          "()V"
+        ]
+      }
+    ],
+    "classCount": 42246,
+    "sha256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02"
+  },
+  "serverTickProcessorSchedule": [
+    {
+      "byteWindowHex": "2ab60819b2081dbb0823592ab70825103cb60826572ab8009fb5082a2ab8082db508302ab4000cb6083399004f2ab6",
+      "bytecodeOffset": 12,
+      "class": "org/powernukkitx/Server",
+      "classSHA256": "8fe96ae9141c2b6139c0a417d5b3af79aa4c6ab387c80b8462f000fec01efc3b",
+      "codeSHA256": "dd55ac9b4bbe959302e2883ebb9ee2a681c7066bb4e9e3cd5d0d47624770142d",
+      "descriptor": "()V",
+      "method": "tickProcessor",
+      "nearInvocations": [
+        [
+          1,
+          [
+            "org/powernukkitx/Server",
+            "getScheduler",
+            "()Lorg/powernukkitx/scheduler/ServerScheduler;"
+          ]
+        ],
+        [
+          12,
+          [
+            "org/powernukkitx/Server$2",
+            "<init>",
+            "(Lorg/powernukkitx/Server;)V"
+          ]
+        ],
+        [
+          17,
+          [
+            "org/powernukkitx/scheduler/ServerScheduler",
+            "scheduleDelayedTask",
+            "(Lorg/powernukkitx/plugin/Plugin;Ljava/lang/Runnable;I)Lorg/powernukkitx/scheduler/TaskHandler;"
+          ]
+        ],
+        [
+          22,
+          [
+            "java/lang/System",
+            "currentTimeMillis",
+            "()J"
+          ]
+        ],
+        [
+          29,
+          [
+            "java/lang/System",
+            "nanoTime",
+            "()J"
+          ]
+        ],
+        [
+          39,
+          [
+            "java/util/concurrent/atomic/AtomicBoolean",
+            "get",
+            "()Z"
+          ]
+        ],
+        [
+          46,
+          [
+            "org/powernukkitx/Server",
+            "tick",
+            "()V"
+          ]
+        ],
+        [
+          50,
+          [
+            "org/powernukkitx/Server",
+            "getNanosPerTick",
+            "()J"
+          ]
+        ]
+      ],
+      "opcode": 183,
+      "sourceFile": "Server.java",
+      "target": [
+        "org/powernukkitx/Server$2",
+        "<init>",
+        "(Lorg/powernukkitx/Server;)V"
+      ]
+    },
+    {
+      "byteWindowHex": "081dbb0823592ab70825103cb60826572ab8009fb5082a2ab8082db508302ab4000cb6083399004f2ab608352ab608",
+      "bytecodeOffset": 17,
+      "class": "org/powernukkitx/Server",
+      "classSHA256": "8fe96ae9141c2b6139c0a417d5b3af79aa4c6ab387c80b8462f000fec01efc3b",
+      "codeSHA256": "dd55ac9b4bbe959302e2883ebb9ee2a681c7066bb4e9e3cd5d0d47624770142d",
+      "descriptor": "()V",
+      "method": "tickProcessor",
+      "nearInvocations": [
+        [
+          1,
+          [
+            "org/powernukkitx/Server",
+            "getScheduler",
+            "()Lorg/powernukkitx/scheduler/ServerScheduler;"
+          ]
+        ],
+        [
+          12,
+          [
+            "org/powernukkitx/Server$2",
+            "<init>",
+            "(Lorg/powernukkitx/Server;)V"
+          ]
+        ],
+        [
+          17,
+          [
+            "org/powernukkitx/scheduler/ServerScheduler",
+            "scheduleDelayedTask",
+            "(Lorg/powernukkitx/plugin/Plugin;Ljava/lang/Runnable;I)Lorg/powernukkitx/scheduler/TaskHandler;"
+          ]
+        ],
+        [
+          22,
+          [
+            "java/lang/System",
+            "currentTimeMillis",
+            "()J"
+          ]
+        ],
+        [
+          29,
+          [
+            "java/lang/System",
+            "nanoTime",
+            "()J"
+          ]
+        ],
+        [
+          39,
+          [
+            "java/util/concurrent/atomic/AtomicBoolean",
+            "get",
+            "()Z"
+          ]
+        ],
+        [
+          46,
+          [
+            "org/powernukkitx/Server",
+            "tick",
+            "()V"
+          ]
+        ],
+        [
+          50,
+          [
+            "org/powernukkitx/Server",
+            "getNanosPerTick",
+            "()J"
+          ]
+        ]
+      ],
+      "opcode": 182,
+      "sourceFile": "Server.java",
+      "target": [
+        "org/powernukkitx/scheduler/ServerScheduler",
+        "scheduleDelayedTask",
+        "(Lorg/powernukkitx/plugin/Plugin;Ljava/lang/Runnable;I)Lorg/powernukkitx/scheduler/TaskHandler;"
+      ]
+    }
+  ],
+  "actualFourOverlayClasses": {
+    "build765-proof/stage764-build/adapter-classes/org/powernukkitx/terra/delegate/PNXServerWorld.class": {
+      "calls": [],
+      "sha256": "524b3e4a5e3031b6d163568a12e227f44fffe4092556b11984cef78acf35907c"
+    },
+    "build765-proof/stage764-build/adapter-classes/org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class": {
+      "calls": [],
+      "sha256": "95d2631daf1da5b4808d54ba9dd1d3f614cd2ebdb8eb2ba050549bf3f83ea45e"
+    },
+    "build765-proof/stage764-build/core-classes/org/powernukkitx/level/generator/object/BlockManager.class": {
+      "calls": [],
+      "sha256": "15f0c113a3f2b478d385cfc1299770a9d1f90aeb4dcbd2be3d7652470320d688"
+    },
+    "build765-proof/stage764-build/core-classes/org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class": {
+      "calls": [],
+      "sha256": "a5decbff88907c9e467db435ccc83be33c0b232c097279c40bec0351c095f7ab"
+    }
+  },
+  "currentServerSource": {
+    "path": "src/main/java/org/powernukkitx/Server.java",
+    "blob": "323def17e5b06aa633ad45f84e8138d850f595d9",
+    "lines": [
+      1299,
+      1305
+    ],
+    "scheduleDelayTicks": 60
+  }
+}

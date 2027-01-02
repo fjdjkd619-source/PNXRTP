@@ -1,0 +1,747 @@
+{
+  "allEightFullAckMapsExact": true,
+  "allEightRawBytesExact": true,
+  "archiveBytes": 14578583,
+  "archiveMembers": 2673,
+  "archiveSHA256": "dcc27a6901ff3a3eb7f3b6263783f8609f5fd558c726090d0273b6cb3d58be7b",
+  "arms": [
+    {
+      "arm": "on",
+      "cold": {
+        "ackCount": 13,
+        "computeAllocationBytes": 7398175672,
+        "computeAllocationPerFeatureStage": null,
+        "computeCpuNs": 21058426617,
+        "fullGcLines": [
+          "[20.571s][info][gc] GC(41) Pause Full (System.gc()) 800M->430M(1440M) 325.662ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 16,
+          "pauseMaxMs": 325.662,
+          "pauseMs": 443.097
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 211,
+            "nr_throttled": 4,
+            "throttled_usec": 3154,
+            "usage_usec": 36988395
+          },
+          "irqStealFraction": 0.0003194888178913738,
+          "observerElapsedUs": 21009000,
+          "observerLagMs": [
+            141,
+            3
+          ],
+          "throttleFraction": 0.00005004204547257524
+        },
+        "minLevelTps": 14.443500518798828,
+        "nativeMarkerMs": {
+          "end": 1798878709180,
+          "start": 1798878688033
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 0,
+          "anchorAppliedUnique": 0,
+          "anchorApplyingRows": 0,
+          "anchorApplyingUnique": 0,
+          "anchorDurableRows": 0,
+          "anchorDurableUnique": 0,
+          "anchorStagedBlocks": 0,
+          "applyReadyRows": 26,
+          "applyReadyUnique": 26,
+          "featureStagesRows": 0,
+          "featureStagesTotal": 0,
+          "featureStagesUnique": 0,
+          "persistedRows": 0,
+          "persistedUnique": 0,
+          "preparedRows": 0,
+          "preparedUnique": 0,
+          "projectionCells": 0,
+          "projectionRows": 0,
+          "projectionUnique": 0
+        },
+        "ownerAllocationBytes": 1895824,
+        "ownerCpuNs": 98307933,
+        "processCpuNs": 37270000000,
+        "readyP95Ns": 19746958915,
+        "walFrames": 42187,
+        "walRawSha256": "3c536d87aff1523293e5e4a0d785dc7aa5f11becc3718f7b822f0ba04dd7707a",
+        "walRawSize": 18047037,
+        "wallNs": 21146979207
+      },
+      "fresh": {
+        "ackCount": 13,
+        "computeAllocationBytes": 47611640296,
+        "computeAllocationPerFeatureStage": 20460524.407391492,
+        "computeCpuNs": 91042643554,
+        "fullGcLines": [
+          "[24.363s][info][gc] GC(59) Pause Full (System.gc()) 1270M->444M(1494M) 269.754ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 96,
+          "pauseMaxMs": 269.754,
+          "pauseMs": 957.996
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 769,
+            "nr_throttled": 11,
+            "throttled_usec": 9113,
+            "usage_usec": 135774729
+          },
+          "irqStealFraction": 0.0002643987132595955,
+          "observerElapsedUs": 76859000,
+          "observerLagMs": [
+            281,
+            463
+          ],
+          "throttleFraction": 0.000039522588983289744
+        },
+        "minLevelTps": 10.858835220336914,
+        "nativeMarkerMs": {
+          "end": 1798878661555,
+          "start": 1798878584878
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 179,
+          "anchorAppliedUnique": 179,
+          "anchorApplyingRows": 179,
+          "anchorApplyingUnique": 179,
+          "anchorDurableRows": 179,
+          "anchorDurableUnique": 179,
+          "anchorStagedBlocks": 189012,
+          "applyReadyRows": 39,
+          "applyReadyUnique": 39,
+          "featureStagesRows": 179,
+          "featureStagesTotal": 2327,
+          "featureStagesUnique": 179,
+          "persistedRows": 13,
+          "persistedUnique": 13,
+          "preparedRows": 13,
+          "preparedUnique": 13,
+          "projectionCells": 15686,
+          "projectionRows": 13,
+          "projectionUnique": 13
+        },
+        "ownerAllocationBytes": 336168712,
+        "ownerCpuNs": 1448325228,
+        "processCpuNs": 136540000000,
+        "readyP95Ns": 66662269614,
+        "walFrames": 42187,
+        "walRawSha256": "3c536d87aff1523293e5e4a0d785dc7aa5f11becc3718f7b822f0ba04dd7707a",
+        "walRawSize": 18047037,
+        "wallNs": 76676265791
+      },
+      "peakMemoryBytes": 2533998592,
+      "position": 1
+    },
+    {
+      "arm": "off",
+      "cold": {
+        "ackCount": 13,
+        "computeAllocationBytes": 6881557160,
+        "computeAllocationPerFeatureStage": null,
+        "computeCpuNs": 20699608459,
+        "fullGcLines": [
+          "[20.910s][info][gc] GC(42) Pause Full (System.gc()) 862M->430M(1448M) 290.801ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 15,
+          "pauseMaxMs": 290.801,
+          "pauseMs": 399.805
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 210,
+            "nr_throttled": 6,
+            "throttled_usec": 101022,
+            "usage_usec": 37504549
+          },
+          "irqStealFraction": 0,
+          "observerElapsedUs": 21009000,
+          "observerLagMs": [
+            271,
+            335
+          ],
+          "throttleFraction": 0.001602836879432624
+        },
+        "minLevelTps": 14.860139846801758,
+        "nativeMarkerMs": {
+          "end": 1798878877924,
+          "start": 1798878856979
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 0,
+          "anchorAppliedUnique": 0,
+          "anchorApplyingRows": 0,
+          "anchorApplyingUnique": 0,
+          "anchorDurableRows": 0,
+          "anchorDurableUnique": 0,
+          "anchorStagedBlocks": 0,
+          "applyReadyRows": 26,
+          "applyReadyUnique": 26,
+          "featureStagesRows": 0,
+          "featureStagesTotal": 0,
+          "featureStagesUnique": 0,
+          "persistedRows": 0,
+          "persistedUnique": 0,
+          "preparedRows": 0,
+          "preparedUnique": 0,
+          "projectionCells": 0,
+          "projectionRows": 0,
+          "projectionUnique": 0
+        },
+        "ownerAllocationBytes": 1885072,
+        "ownerCpuNs": 103989194,
+        "processCpuNs": 37550000000,
+        "readyP95Ns": 19545049487,
+        "walFrames": 42187,
+        "walRawSha256": "381809c39f2ad7e81ca13893749d1272774c5d0ad24d574f9ac9ed25b874b2b6",
+        "walRawSize": 18047037,
+        "wallNs": 20945394567
+      },
+      "fresh": {
+        "ackCount": 13,
+        "computeAllocationBytes": 50588429360,
+        "computeAllocationPerFeatureStage": 21739763.369144823,
+        "computeCpuNs": 92923868452,
+        "fullGcLines": [
+          "[22.346s][info][gc] GC(55) Pause Full (System.gc()) 650M->442M(1488M) 274.022ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 105,
+          "pauseMaxMs": 274.022,
+          "pauseMs": 1001.333
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 886,
+            "nr_throttled": 3,
+            "throttled_usec": 3009,
+            "usage_usec": 142592031
+          },
+          "irqStealFraction": 0.00019057783198658332,
+          "observerElapsedUs": 88665000,
+          "observerLagMs": [
+            323,
+            92
+          ],
+          "throttleFraction": 0.00001131224271132916
+        },
+        "minLevelTps": 10,
+        "nativeMarkerMs": {
+          "end": 1798878830518,
+          "start": 1798878741622
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 179,
+          "anchorAppliedUnique": 179,
+          "anchorApplyingRows": 179,
+          "anchorApplyingUnique": 179,
+          "anchorDurableRows": 179,
+          "anchorDurableUnique": 179,
+          "anchorStagedBlocks": 189012,
+          "applyReadyRows": 39,
+          "applyReadyUnique": 39,
+          "featureStagesRows": 179,
+          "featureStagesTotal": 2327,
+          "featureStagesUnique": 179,
+          "persistedRows": 13,
+          "persistedUnique": 13,
+          "preparedRows": 13,
+          "preparedUnique": 13,
+          "projectionCells": 15686,
+          "projectionRows": 13,
+          "projectionUnique": 13
+        },
+        "ownerAllocationBytes": 332767296,
+        "ownerCpuNs": 1497637825,
+        "processCpuNs": 143460000000,
+        "readyP95Ns": 78233519403,
+        "walFrames": 42187,
+        "walRawSha256": "381809c39f2ad7e81ca13893749d1272774c5d0ad24d574f9ac9ed25b874b2b6",
+        "walRawSize": 18047037,
+        "wallNs": 88896091940
+      },
+      "peakMemoryBytes": 2423967744,
+      "position": 2
+    },
+    {
+      "arm": "off",
+      "cold": {
+        "ackCount": 13,
+        "computeAllocationBytes": 7071348328,
+        "computeAllocationPerFeatureStage": null,
+        "computeCpuNs": 20743749567,
+        "fullGcLines": [
+          "[20.499s][info][gc] GC(40) Pause Full (System.gc()) 1023M->431M(1454M) 286.272ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 16,
+          "pauseMaxMs": 286.272,
+          "pauseMs": 411.695
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 210,
+            "nr_throttled": 5,
+            "throttled_usec": 2958,
+            "usage_usec": 38482490
+          },
+          "irqStealFraction": 0.00031938677738741617,
+          "observerElapsedUs": 21009000,
+          "observerLagMs": [
+            174,
+            438
+          ],
+          "throttleFraction": 0.00004693226712361369
+        },
+        "minLevelTps": 14.951626777648926,
+        "nativeMarkerMs": {
+          "end": 1798879039620,
+          "start": 1798879018875
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 0,
+          "anchorAppliedUnique": 0,
+          "anchorApplyingRows": 0,
+          "anchorApplyingUnique": 0,
+          "anchorDurableRows": 0,
+          "anchorDurableUnique": 0,
+          "anchorStagedBlocks": 0,
+          "applyReadyRows": 26,
+          "applyReadyUnique": 26,
+          "featureStagesRows": 0,
+          "featureStagesTotal": 0,
+          "featureStagesUnique": 0,
+          "persistedRows": 0,
+          "persistedUnique": 0,
+          "preparedRows": 0,
+          "preparedUnique": 0,
+          "projectionCells": 0,
+          "projectionRows": 0,
+          "projectionUnique": 0
+        },
+        "ownerAllocationBytes": 1889064,
+        "ownerCpuNs": 105399024,
+        "processCpuNs": 38330000000,
+        "readyP95Ns": 19341935924,
+        "walFrames": 42187,
+        "walRawSha256": "affcb91b83a8cc57e16adb3aee04d8ac11d755362e57a1619eb2fc074fcfee73",
+        "walRawSize": 18047037,
+        "wallNs": 20744697528
+      },
+      "fresh": {
+        "ackCount": 13,
+        "computeAllocationBytes": 51143015272,
+        "computeAllocationPerFeatureStage": 21978089.932101417,
+        "computeCpuNs": 96446483135,
+        "fullGcLines": [
+          "[21.887s][info][gc] GC(61) Pause Full (System.gc()) 563M->442M(1488M) 310.002ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 110,
+          "pauseMaxMs": 310.002,
+          "pauseMs": 1075.517
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 829,
+            "nr_throttled": 12,
+            "throttled_usec": 8569,
+            "usage_usec": 146591915
+          },
+          "irqStealFraction": 0.0003674519250398073,
+          "observerElapsedUs": 82844000,
+          "observerLagMs": [
+            300,
+            500
+          ],
+          "throttleFraction": 0.00003447845750245441
+        },
+        "minLevelTps": 10.566762924194336,
+        "nativeMarkerMs": {
+          "end": 1798878992336,
+          "start": 1798878909692
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 179,
+          "anchorAppliedUnique": 179,
+          "anchorApplyingRows": 179,
+          "anchorApplyingUnique": 179,
+          "anchorDurableRows": 179,
+          "anchorDurableUnique": 179,
+          "anchorStagedBlocks": 189012,
+          "applyReadyRows": 39,
+          "applyReadyUnique": 39,
+          "featureStagesRows": 179,
+          "featureStagesTotal": 2327,
+          "featureStagesUnique": 179,
+          "persistedRows": 13,
+          "persistedUnique": 13,
+          "preparedRows": 13,
+          "preparedUnique": 13,
+          "projectionCells": 15686,
+          "projectionRows": 13,
+          "projectionUnique": 13
+        },
+        "ownerAllocationBytes": 333979832,
+        "ownerCpuNs": 1499241306,
+        "processCpuNs": 147180000000,
+        "readyP95Ns": 72887780774,
+        "walFrames": 42187,
+        "walRawSha256": "affcb91b83a8cc57e16adb3aee04d8ac11d755362e57a1619eb2fc074fcfee73",
+        "walRawSize": 18047037,
+        "wallNs": 82644232878
+      },
+      "peakMemoryBytes": 2169626624,
+      "position": 3
+    },
+    {
+      "arm": "on",
+      "cold": {
+        "ackCount": 13,
+        "computeAllocationBytes": 7309258480,
+        "computeAllocationPerFeatureStage": null,
+        "computeCpuNs": 20637022025,
+        "fullGcLines": [
+          "[21.280s][info][gc] GC(46) Pause Full (System.gc()) 1388M->431M(1448M) 289.562ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 16,
+          "pauseMaxMs": 289.562,
+          "pauseMs": 401.232
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 210,
+            "nr_throttled": 6,
+            "throttled_usec": 3134,
+            "usage_usec": 37269872
+          },
+          "irqStealFraction": 0.000319030148349019,
+          "observerElapsedUs": 21010000,
+          "observerLagMs": [
+            399,
+            314
+          ],
+          "throttleFraction": 0.00004972235443439632
+        },
+        "minLevelTps": 14.899210929870605,
+        "nativeMarkerMs": {
+          "end": 1798879202177,
+          "start": 1798879181082
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 0,
+          "anchorAppliedUnique": 0,
+          "anchorApplyingRows": 0,
+          "anchorApplyingUnique": 0,
+          "anchorDurableRows": 0,
+          "anchorDurableUnique": 0,
+          "anchorStagedBlocks": 0,
+          "applyReadyRows": 26,
+          "applyReadyUnique": 26,
+          "featureStagesRows": 0,
+          "featureStagesTotal": 0,
+          "featureStagesUnique": 0,
+          "persistedRows": 0,
+          "persistedUnique": 0,
+          "preparedRows": 0,
+          "preparedUnique": 0,
+          "projectionCells": 0,
+          "projectionRows": 0,
+          "projectionUnique": 0
+        },
+        "ownerAllocationBytes": 1863560,
+        "ownerCpuNs": 102553428,
+        "processCpuNs": 37690000000,
+        "readyP95Ns": 19795872396,
+        "walFrames": 42187,
+        "walRawSha256": "2231ad216cde81e6dfdded126388dfe9a59464d300f742ae4af4cbea43fe5cbb",
+        "walRawSize": 18047037,
+        "wallNs": 21095209109
+      },
+      "fresh": {
+        "ackCount": 13,
+        "computeAllocationBytes": 50610410272,
+        "computeAllocationPerFeatureStage": 21749209.39922647,
+        "computeCpuNs": 95477762479,
+        "fullGcLines": [
+          "[22.349s][info][gc] GC(58) Pause Full (System.gc()) 731M->442M(1468M) 257.608ms"
+        ],
+        "gc": {
+          "fullGC": 1,
+          "pauseCount": 108,
+          "pauseMaxMs": 257.608,
+          "pauseMs": 1014.149
+        },
+        "host": {
+          "cpuDelta": {
+            "nr_periods": 821,
+            "nr_throttled": 15,
+            "throttled_usec": 9644,
+            "usage_usec": 145807428
+          },
+          "irqStealFraction": 0.00020593080724876442,
+          "observerElapsedUs": 82047000,
+          "observerLagMs": [
+            269,
+            398
+          ],
+          "throttleFraction": 0.000039180794747725896
+        },
+        "minLevelTps": 7.2727274894714355,
+        "nativeMarkerMs": {
+          "end": 1798879153829,
+          "start": 1798879071911
+        },
+        "nativeWorkWindow": {
+          "anchorAppliedRows": 179,
+          "anchorAppliedUnique": 179,
+          "anchorApplyingRows": 179,
+          "anchorApplyingUnique": 179,
+          "anchorDurableRows": 179,
+          "anchorDurableUnique": 179,
+          "anchorStagedBlocks": 189012,
+          "applyReadyRows": 39,
+          "applyReadyUnique": 39,
+          "featureStagesRows": 179,
+          "featureStagesTotal": 2327,
+          "featureStagesUnique": 179,
+          "persistedRows": 13,
+          "persistedUnique": 13,
+          "preparedRows": 13,
+          "preparedUnique": 13,
+          "projectionCells": 15686,
+          "projectionRows": 13,
+          "projectionUnique": 13
+        },
+        "ownerAllocationBytes": 342262208,
+        "ownerCpuNs": 1508967844,
+        "processCpuNs": 146500000000,
+        "readyP95Ns": 70257918290,
+        "walFrames": 42187,
+        "walRawSha256": "2231ad216cde81e6dfdded126388dfe9a59464d300f742ae4af4cbea43fe5cbb",
+        "walRawSize": 18047037,
+        "wallNs": 81918029805
+      },
+      "peakMemoryBytes": 2449612800,
+      "position": 4
+    }
+  ],
+  "eachOwnColdWALExact": true,
+  "fixedAckCount": 12,
+  "fixedFreshProjectionsExact": true,
+  "fullAckCount": 13,
+  "gains": {
+    "freshComputeAllocationPerFeatureStage": {
+      "adjacentGain": [
+        0.05884327901972253,
+        0.010414032046553778
+      ],
+      "medianOff": 21858926.65062312,
+      "medianOn": 21104866.90330898,
+      "off": [
+        21739763.369144823,
+        21978089.932101417
+      ],
+      "offSpread": 0.010902939872841381,
+      "on": [
+        20460524.407391492,
+        21749209.39922647
+      ],
+      "onSpread": 0.061061033824047935,
+      "pass": false,
+      "relativeGain": 0.034496650241179316,
+      "requiredGain": 0.1
+    },
+    "freshProcessCpuNs": {
+      "adjacentGain": [
+        0.04823644221385748,
+        0.004620192961000136
+      ],
+      "medianOff": 145320000000,
+      "medianOn": 141520000000,
+      "off": [
+        143460000000,
+        147180000000
+      ],
+      "offSpread": 0.02559867877786953,
+      "on": [
+        136540000000,
+        146500000000
+      ],
+      "onSpread": 0.07037874505370266,
+      "pass": false,
+      "relativeGain": 0.02614918799889898,
+      "requiredGain": 0.1
+    },
+    "freshWallNs": {
+      "adjacentGain": [
+        0.1374619050435616,
+        0.008787099204756732
+      ],
+      "medianOff": 85770162409,
+      "medianOn": 79297147798,
+      "off": [
+        88896091940,
+        82644232878
+      ],
+      "offSpread": 0.07289083856676926,
+      "on": [
+        76676265791,
+        81918029805
+      ],
+      "onSpread": 0.06610280646351577,
+      "pass": false,
+      "relativeGain": 0.07546930574916078,
+      "requiredGain": 0.12289083856676926
+    }
+  },
+  "issues": [
+    "abnormal host throttle/IRQ/steal/GC cold",
+    "abnormal host throttle/IRQ/steal/GC fresh",
+    "material balanced gain not established freshComputeAllocationPerFeatureStage",
+    "material balanced gain not established freshProcessCpuNs",
+    "material balanced gain not established freshWallNs"
+  ],
+  "nativeOrder": [
+    "on",
+    "off",
+    "off",
+    "on"
+  ],
+  "physicalWALBytes": 144376296,
+  "physicalWALFrames": 337496,
+  "rawCapturedKeyValues": 2592,
+  "regressions": {
+    "coldminLevelTps": {
+      "limit": 0.1,
+      "medianOff": 14.905883312225342,
+      "medianOn": 14.671355724334717,
+      "off": [
+        14.860139846801758,
+        14.951626777648926
+      ],
+      "on": [
+        14.443500518798828,
+        14.899210929870605
+      ],
+      "pass": true,
+      "worsening": 0.015733893991929482
+    },
+    "coldprocessCpuNs": {
+      "limit": 0.1,
+      "medianOff": 37940000000,
+      "medianOn": 37480000000,
+      "off": [
+        37550000000,
+        38330000000
+      ],
+      "on": [
+        37270000000,
+        37690000000
+      ],
+      "pass": true,
+      "worsening": -0.01212440695835526
+    },
+    "coldreadyP95Ns": {
+      "limit": 0.1,
+      "medianOff": 19443492705.5,
+      "medianOn": 19771415655.5,
+      "off": [
+        19545049487,
+        19341935924
+      ],
+      "on": [
+        19746958915,
+        19795872396
+      ],
+      "pass": true,
+      "worsening": 0.01686543436237864
+    },
+    "coldwallNs": {
+      "limit": 0.1,
+      "medianOff": 20845046047.5,
+      "medianOn": 21121094158,
+      "off": [
+        20945394567,
+        20744697528
+      ],
+      "on": [
+        21146979207,
+        21095209109
+      ],
+      "pass": true,
+      "worsening": 0.013242864029705759
+    },
+    "freshminLevelTps": {
+      "limit": 0.39556521280160345,
+      "medianOff": 10.283381462097168,
+      "medianOn": 9.065781354904175,
+      "off": [
+        10,
+        10.566762924194336
+      ],
+      "on": [
+        10.858835220336914,
+        7.2727274894714355
+      ],
+      "pass": true,
+      "worsening": 0.11840464264414041
+    },
+    "freshreadyP95Ns": {
+      "limit": 0.1,
+      "medianOff": 75560650088.5,
+      "medianOn": 68460093952,
+      "off": [
+        78233519403,
+        72887780774
+      ],
+      "on": [
+        66662269614,
+        70257918290
+      ],
+      "pass": true,
+      "worsening": -0.09397161258119813
+    },
+    "peakMemoryBytes": {
+      "limit": 0.11073730052082822,
+      "medianOff": 2296797184,
+      "medianOn": 2491805696,
+      "off": [
+        2423967744,
+        2169626624
+      ],
+      "on": [
+        2533998592,
+        2449612800
+      ],
+      "pass": true,
+      "worsening": 0.08490454157575278
+    }
+  },
+  "seed": 20261228,
+  "selected": false,
+  "waterLayerCounts": {
+    "cold": [
+      2826,
+      1192,
+      1504
+    ],
+    "fresh": [
+      2826,
+      1192,
+      1504
+    ]
+  }
+}
