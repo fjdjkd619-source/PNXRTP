@@ -1,0 +1,50 @@
+name: P121 Stage792 isolated nightly finite deadline benchmark kit build-only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage792-nightly-deadline-bench-kit-build.yml','recovery-r16/candidates/stage792-nightly-deadline-bench-kit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact archived Stage789 kit and actual Stage790 plugin, no server access
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage792-input
+          for pair in '18468080346 base.zip' '18471385165 candidate.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage792-input/$file"
+          done
+          echo 'e73654230a2e3aab510bb7d66b89b1b93b6898d050a8cb324320bd19eac68bc9  stage792-input/base.zip' | sha256sum -c
+          echo 'cde4c9a1c96a21320f8e8a1223f43ce1feaeb9831b33d91511c6f9dcd98370b0  stage792-input/candidate.zip' | sha256sum -c
+      - name: Exact deterministic overlay; original launchers, pack, worlds config and mode bits unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage792-nightly-deadline-bench-kit
+          python3 "$D/build.py" stage792-input/base.zip stage792-input/candidate.zip stage792-output
+          echo '56319955e2439646373e7681bc3f0d757cef06f1cb2969f1768ed7b3449b4491  stage792-output/PNXRTP-STAGE792-NIGHTLY-DEADLINE-BENCHMARK-ONLY.zip' | sha256sum -c
+          python3 "$D/verify.py" stage792-input/base.zip stage792-input/candidate.zip stage792-output
+      - name: Wrapper contract using only a temporary stub, no Java or server
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage792-nightly-deadline-bench-kit
+          bash -n "$D/start-nightly-deadline-bench.sh"
+          bash "$D/test-launcher.sh" "$D/start-nightly-deadline-bench.sh" | tee stage792-output/wrapper-contract.log
+          grep -qx 'STAGE792_WRAPPER_CONTRACT_PASS positives=3 negatives=28 isolatedCanonicalRoot=true explicitBoundedDeadline=true defaultOff=true noJava=true' stage792-output/wrapper-contract.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage792-nightly-deadline-benchmark-kit-build-only-unaccepted
+          path: stage792-output/
+          if-no-files-found: error
+          compression-level: 0
