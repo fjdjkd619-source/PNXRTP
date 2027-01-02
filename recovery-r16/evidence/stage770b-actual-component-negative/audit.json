@@ -1,0 +1,171 @@
+{
+  "actualBothRootENOENT": true,
+  "actualConcurrentTriples": 40000,
+  "actualEnotdirFallbackWitness": true,
+  "actualFunctionalPass": true,
+  "actualJava25ProviderAndJna": true,
+  "actualLoadedLibnioMapCaptured": false,
+  "actualRootRows": [
+    {
+      "allocationBytes": 62720000,
+      "arm": "off",
+      "bytesPerPair": 1568.0,
+      "cpuNs": 203826443,
+      "index": 0,
+      "pairs": 40000,
+      "positivePairs": 40000,
+      "wallNs": 205516230
+    },
+    {
+      "allocationBytes": 3840000,
+      "arm": "on",
+      "bytesPerPair": 96.0,
+      "cpuNs": 182048902,
+      "index": 1,
+      "pairs": 40000,
+      "positivePairs": 40000,
+      "wallNs": 182025406
+    },
+    {
+      "allocationBytes": 3840000,
+      "arm": "on",
+      "bytesPerPair": 96.0,
+      "cpuNs": 186147428,
+      "index": 2,
+      "pairs": 40000,
+      "positivePairs": 40000,
+      "wallNs": 186113895
+    },
+    {
+      "allocationBytes": 62720000,
+      "arm": "off",
+      "bytesPerPair": 1568.0,
+      "cpuNs": 203695006,
+      "index": 3,
+      "pairs": 40000,
+      "positivePairs": 40000,
+      "wallNs": 205364067
+    }
+  ],
+  "artifact": 18455382423,
+  "byteEqualOriginalArtifacts": [
+    "Files.javap",
+    "LinuxFileSystemProvider.javap",
+    "UnixConstants.javap",
+    "UnixException.javap",
+    "UnixFileSystemProvider.javap",
+    "UnixNativeDispatcher.javap",
+    "UnixPath.javap",
+    "exact-input.log",
+    "java-version.txt",
+    "jdk-surface.log",
+    "libnio-access0.objdump",
+    "libnio.sha256",
+    "memory.events"
+  ],
+  "bytes": 43755,
+  "cpuStat": {
+    "burst_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nice_usec": 0,
+    "nr_bursts": 0,
+    "nr_periods": 22,
+    "nr_throttled": 0,
+    "system_usec": 972538,
+    "throttled_usec": 0,
+    "usage_usec": 1965171,
+    "user_usec": 992632
+  },
+  "directionalComparisons": [
+    {
+      "comparison": {
+        "allocationBytes": {
+          "off": 62720000,
+          "on": 3840000,
+          "passesStrict10Percent": true,
+          "reductionPercent": 93.87755102040816
+        },
+        "cpuNs": {
+          "off": 203826443,
+          "on": 182048902,
+          "passesStrict10Percent": true,
+          "reductionPercent": 10.684355120694521
+        },
+        "wallNs": {
+          "off": 205516230,
+          "on": 182025406,
+          "passesStrict10Percent": true,
+          "reductionPercent": 11.430155175579078
+        }
+      },
+      "direction": "AB",
+      "passesDirection": true
+    },
+    {
+      "comparison": {
+        "allocationBytes": {
+          "off": 62720000,
+          "on": 3840000,
+          "passesStrict10Percent": true,
+          "reductionPercent": 93.87755102040816
+        },
+        "cpuNs": {
+          "off": 203695006,
+          "on": 186147428,
+          "passesStrict10Percent": false,
+          "reductionPercent": 8.61463338968654
+        },
+        "wallNs": {
+          "off": 205364067,
+          "on": 186113895,
+          "passesStrict10Percent": false,
+          "reductionPercent": 9.373680742308244
+        }
+      },
+      "direction": "BA",
+      "passesDirection": false
+    }
+  ],
+  "head": "0caf0ee31bccf5d27118eccaccc54c5f518f32fa",
+  "intactArchivedProviderAndElfProof": true,
+  "job": 164979587856,
+  "memberSHA256": {
+    "Files.javap": "ca606c5e76c159082399d85595134e901009354fd96ce65fcd5579c5e81becb7",
+    "LinuxFileSystemProvider.javap": "6773f9e54d7e49898fcc4c3310e06f0678cb01fb9cd303decf045fa03e119213",
+    "UnixConstants.javap": "6ebcd6742746dd49a1476bd3c81729ad8a40c8f9b926f9ced3e4d099a3fa4234",
+    "UnixException.javap": "feac5dafe228a2aac7111ed856b62790377e12721f01b7d02044d088bd9d2dbc",
+    "UnixFileSystemProvider.javap": "ef8c9fea96768e67e436a42a617ead980290d1541f881af3ee8495bf1b037313",
+    "UnixNativeDispatcher.javap": "ec9ef3d3574bd4b87ff1d60138b8d17bd3380092a9ef9845ec96c3555cca6210",
+    "UnixPath.javap": "1ab7a2bd21f1e77cb21efa1edfe35c01dfe947e8e54a55f72b0f2c6ae262406d",
+    "cpu.stat": "e4d148bd53d206ddf1f81a128a5d9aaae96a90ddb67e0a0f507b058014ccc4fe",
+    "exact-input.log": "b1812ef4eab2612620bb1964e7de17ac7e54732f809be01b37d7c2f56bf342e2",
+    "java-version.txt": "692cd26e92a137d42ec26c016a09f0eafbfee5fef3644b86917fbc2155722842",
+    "jdk-surface.log": "246e87807d52b7f9202dc401b190726ff3f0dda95c4224f13b7bc69db0bbdea8",
+    "libnio-access0.objdump": "d918ed3ae896fa594e6c099ccdc426d0b32d348decd33750d8ccdc45341b8c45",
+    "libnio-ldd.txt": "aa43d718ccd2b860c618c18e67c992b0a729168f80492fb5d6256dadafd9d7dc",
+    "libnio.sha256": "7835fe6b68f08cee5e238e09b846a2f83f9076091ca8a27adadea03368d6b47c",
+    "memory.events": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+    "memory.peak": "d08ba425cd7c6b2110aed1ec1b55d9f0b5d517c16fb5f03ddd890a4cc56b6400",
+    "native-component.log": "7a6845f8dd061442c26295a69c118d57d45cde8f98a49cef4a04c0e909cf7d3e"
+  },
+  "memoryEvents": {
+    "high": 0,
+    "low": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_group_kill": 0,
+    "oom_kill": 0,
+    "sock_throttled": 0
+  },
+  "memoryPeak": 280858624,
+  "nativeServer": false,
+  "oldFunctionalRedRetained": true,
+  "originalArtifact": 18455626610,
+  "originalRun": 53273053841,
+  "positive": false,
+  "run": 53273550243,
+  "scope": "exact archived Java25 component contract/ABBA only; no native generator/server, no Nexuz, no selected optimization",
+  "selected": false,
+  "sha256": "a370d94688e2fbe8ef5e833dc5323f265eb20fcec4040965560996fd7f1d1241",
+  "zipCRCEntries": 17
+}
