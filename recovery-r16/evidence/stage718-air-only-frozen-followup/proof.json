@@ -1,0 +1,2586 @@
+{
+  "classOrigins": {
+    "me/sunlan/fastreflection/FastClass": [
+      "powernukkitx.jar"
+    ],
+    "me/sunlan/fastreflection/FastConstructor": [
+      "powernukkitx.jar"
+    ],
+    "me/sunlan/fastreflection/FastMemberLoader": [
+      "powernukkitx.jar"
+    ],
+    "me/sunlan/fastreflection/generator/EncodingUtils": [
+      "powernukkitx.jar"
+    ],
+    "me/sunlan/fastreflection/generator/FastConstructorGenerator": [
+      "powernukkitx.jar"
+    ],
+    "me/sunlan/fastreflection/generator/FastExecutableGenerator": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/Block": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/BlockAir": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/BlockProperties": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/BlockState": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/BlockStateImpl": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/BlockTransparent": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/block/definition/BlockDefinition": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/level/Position": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/math/Vector3": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/network/positiontracking/NamedPosition": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/registry/BlockRegistry": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/registry/BlockStateRegistry": [
+      "powernukkitx.jar"
+    ],
+    "org/powernukkitx/terra/delegate/PNXBlockStateDelegate": [
+      "plugins/PNX-Terra-1.0.0.jar"
+    ],
+    "org/powernukkitx/terra/delegate/PNXBlockType": [
+      "plugins/PNX-Terra-1.0.0.jar"
+    ]
+  },
+  "classProof": {
+    "me/sunlan/fastreflection/FastClass": {
+      "access": 33,
+      "interfaces": [],
+      "methods": {
+        "getRawClass()Ljava/lang/Class;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "5136ec714e63e3c9e21a7f5cdd62b8fed5a8e8258758f9ed53f72e624491087b",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "me/sunlan/fastreflection/FastClass.clazz:Ljava/lang/Class;"
+            ]
+          ]
+        }
+      },
+      "sha": "4566720063ec8ce87c8dd7bc4689575b48d7f8a3e7256cd4ede968e6f73b5493",
+      "super": "java/lang/Object"
+    },
+    "me/sunlan/fastreflection/FastConstructor": {
+      "access": 1057,
+      "interfaces": [],
+      "methods": {
+        "create(Ljava/lang/reflect/Constructor;)Lme/sunlan/fastreflection/FastConstructor;": {
+          "access": 9,
+          "branches": [],
+          "codeLen": 6,
+          "codeSHA": "fe86b387e6d88248effae70b6f0a295a94ef14c27365dabf432ba22820463ee5",
+          "handlers": [],
+          "refs": [
+            [
+              2,
+              184,
+              "me/sunlan/fastreflection/FastConstructor.create:(Ljava/lang/reflect/Constructor;Z)Lme/sunlan/fastreflection/FastConstructor;"
+            ]
+          ]
+        },
+        "create(Ljava/lang/reflect/Constructor;Lme/sunlan/fastreflection/MemberLoadable;Z)Lme/sunlan/fastreflection/FastConstructor;": {
+          "access": 9,
+          "branches": [],
+          "codeLen": 18,
+          "codeSHA": "74063f1cfb191da5d4fe5dfcadd85b1405c7f8cc622662c974b7c1653ed8d499",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              178,
+              "me/sunlan/fastreflection/generator/FastConstructorGenerator.INSTANCE:Lme/sunlan/fastreflection/generator/FastConstructorGenerator;"
+            ],
+            [
+              6,
+              182,
+              "me/sunlan/fastreflection/generator/FastConstructorGenerator.generate:(Ljava/lang/reflect/Member;Z)Lme/sunlan/fastreflection/generator/MemberData;"
+            ],
+            [
+              9,
+              185,
+              "me/sunlan/fastreflection/MemberLoadable.load:(Lme/sunlan/fastreflection/generator/MemberData;)Lme/sunlan/fastreflection/FastMember;"
+            ],
+            [
+              14,
+              192,
+              "me/sunlan/fastreflection/FastConstructor"
+            ]
+          ]
+        },
+        "getDeclaringClass()Lme/sunlan/fastreflection/FastClass;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "6cba6d2f6e2925f8e14d21afb10699d04d863cd842458a9c097cb81bd8339e3c",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "me/sunlan/fastreflection/FastConstructor.declaringClass:Lme/sunlan/fastreflection/FastClass;"
+            ]
+          ]
+        }
+      },
+      "sha": "42427510c30ec22fa9734b5879fa074ce6f531e83279001f6d6ff7d3bcbe8c4c",
+      "super": "me/sunlan/fastreflection/FastExecutable"
+    },
+    "me/sunlan/fastreflection/FastMemberLoader": {
+      "access": 33,
+      "interfaces": [
+        "me/sunlan/fastreflection/MemberLoadable"
+      ],
+      "methods": {
+        "load(Lme/sunlan/fastreflection/generator/MemberData;)Lme/sunlan/fastreflection/FastMember;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 29,
+          "codeSHA": "aa19eb0697a06cc520d5cff6e6dcdbaa966a89b515c916bb2e51730a556a4ae8",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              182,
+              "me/sunlan/fastreflection/generator/MemberData.getName:()Ljava/lang/String;"
+            ],
+            [
+              6,
+              180,
+              "me/sunlan/fastreflection/FastMemberLoader.loadedFastMemberCache:Ljava/util/Map;"
+            ],
+            [
+              13,
+              186,
+              "bootstrap#0:apply:(Lme/sunlan/fastreflection/FastMemberLoader;Ljava/lang/String;Lme/sunlan/fastreflection/generator/MemberData;)Ljava/util/function/Function;"
+            ],
+            [
+              18,
+              185,
+              "java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"
+            ],
+            [
+              23,
+              192,
+              "me/sunlan/fastreflection/FastMember"
+            ]
+          ]
+        }
+      },
+      "sha": "076df4470bef1c7fa4ce90b3f803a97a0fcbfde0885ff68e3b5b16aeab807042",
+      "super": "java/lang/ClassLoader"
+    },
+    "me/sunlan/fastreflection/generator/EncodingUtils": {
+      "access": 32,
+      "interfaces": [],
+      "methods": {
+        "md5(Ljava/lang/String;)Ljava/lang/String;": {
+          "access": 9,
+          "branches": [],
+          "codeLen": 44,
+          "codeSHA": "990a2c6d2d335a92553ac2c28c464d389756ceea31bdcfa364d4b439fa45eeec",
+          "handlers": [
+            [
+              0,
+              33,
+              34,
+              9
+            ]
+          ],
+          "refs": [
+            [
+              0,
+              18,
+              "MD5"
+            ],
+            [
+              2,
+              184,
+              "java/security/MessageDigest.getInstance:(Ljava/lang/String;)Ljava/security/MessageDigest;"
+            ],
+            [
+              8,
+              182,
+              "java/lang/String.getBytes:()[B"
+            ],
+            [
+              11,
+              182,
+              "java/security/MessageDigest.update:([B)V"
+            ],
+            [
+              15,
+              182,
+              "java/security/MessageDigest.digest:()[B"
+            ],
+            [
+              19,
+              187,
+              "java/math/BigInteger"
+            ],
+            [
+              25,
+              183,
+              "java/math/BigInteger.<init>:(I[B)V"
+            ],
+            [
+              30,
+              182,
+              "java/math/BigInteger.toString:(I)Ljava/lang/String;"
+            ],
+            [
+              35,
+              187,
+              "java/lang/RuntimeException"
+            ],
+            [
+              40,
+              183,
+              "java/lang/RuntimeException.<init>:(Ljava/lang/Throwable;)V"
+            ]
+          ]
+        }
+      },
+      "sha": "1ca830290f9cef3330c3ee39a29e3094f203ebecdb80b7a34fd9e139a55d1b68",
+      "super": "java/lang/Object"
+    },
+    "me/sunlan/fastreflection/generator/FastConstructorGenerator": {
+      "access": 33,
+      "interfaces": [],
+      "methods": {
+        "generateClassName(Ljava/lang/reflect/Member;)Ljava/lang/String;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 39,
+          "codeSHA": "f4e97ff09e501ae32fc5534185d53529f848a0179a23d7df497df604fe817f63",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              187,
+              "java/lang/StringBuilder"
+            ],
+            [
+              4,
+              183,
+              "java/lang/StringBuilder.<init>:()V"
+            ],
+            [
+              8,
+              182,
+              "me/sunlan/fastreflection/generator/FastConstructorGenerator.getFastMemberClass:()Ljava/lang/Class;"
+            ],
+            [
+              11,
+              182,
+              "java/lang/Class.getName:()Ljava/lang/String;"
+            ],
+            [
+              14,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              17,
+              18,
+              "_"
+            ],
+            [
+              19,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              23,
+              192,
+              "java/lang/reflect/Constructor"
+            ],
+            [
+              26,
+              182,
+              "java/lang/reflect/Constructor.toGenericString:()Ljava/lang/String;"
+            ],
+            [
+              29,
+              184,
+              "me/sunlan/fastreflection/generator/EncodingUtils.md5:(Ljava/lang/String;)Ljava/lang/String;"
+            ],
+            [
+              32,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              35,
+              182,
+              "java/lang/StringBuilder.toString:()Ljava/lang/String;"
+            ]
+          ]
+        },
+        "visitFindMethod(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/reflect/Member;)V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 16,
+          "codeSHA": "b569bfc62c04b892734090c5e4babe363458274d0f39fd5595e3f5343a4a8df7",
+          "handlers": [],
+          "refs": [
+            [
+              4,
+              178,
+              "me/sunlan/fastreflection/generator/FastConstructorGenerator.LOOKUP_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              7,
+              18,
+              "unreflectConstructor"
+            ],
+            [
+              9,
+              18,
+              "(Ljava/lang/reflect/Constructor;)Ljava/lang/invoke/MethodHandle;"
+            ],
+            [
+              12,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ]
+          ]
+        }
+      },
+      "sha": "4a5c6d0cc4d11047dcc381776d77239bb599e8428a199be848a240936f08f98e",
+      "super": "me/sunlan/fastreflection/generator/FastExecutableGenerator"
+    },
+    "me/sunlan/fastreflection/generator/FastExecutableGenerator": {
+      "access": 1056,
+      "interfaces": [
+        "me/sunlan/fastreflection/generator/FastMemberGenerator"
+      ],
+      "methods": {
+        "generateConstantMethodHandleField(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter;)V": {
+          "access": 2,
+          "branches": [],
+          "codeLen": 19,
+          "codeSHA": "feac2569176140a554c61ea414e366c7ca2d89fdbab703a60d38cf608760be5b",
+          "handlers": [],
+          "refs": [
+            [
+              3,
+              18,
+              "METHOD_HANDLE"
+            ],
+            [
+              5,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.METHODHANDLE_DESCRIPTOR:Ljava/lang/String;"
+            ],
+            [
+              10,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter.visitField:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Lme/sunlan/fastreflection/shaded/org/objectweb/asm/FieldVisitor;"
+            ],
+            [
+              15,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/FieldVisitor.visitEnd:()V"
+            ]
+          ]
+        },
+        "generateInvokeMethod(Ljava/lang/reflect/Member;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter;Ljava/lang/String;[Ljava/lang/Class;)V": {
+          "access": 2,
+          "branches": [
+            [
+              86,
+              162,
+              131
+            ],
+            [
+              128,
+              167,
+              82
+            ]
+          ],
+          "codeLen": 202,
+          "codeSHA": "7d9198ad9683fc83a52997ed8b2919b7dcd12b4013e6d61dd3b12d7b6b752f14",
+          "handlers": [],
+          "refs": [
+            [
+              4,
+              18,
+              "invoke"
+            ],
+            [
+              7,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.getInvokeMethodDescriptor:()Ljava/lang/String;"
+            ],
+            [
+              12,
+              189,
+              "java/lang/String"
+            ],
+            [
+              17,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.THROWABLE_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              21,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;"
+            ],
+            [
+              28,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitCode:()V"
+            ],
+            [
+              31,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              35,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              44,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              53,
+              18,
+              "METHOD_HANDLE"
+            ],
+            [
+              55,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.METHODHANDLE_DESCRIPTOR:Ljava/lang/String;"
+            ],
+            [
+              58,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitFieldInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ],
+            [
+              65,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.visitTargetObject:(Ljava/lang/reflect/Member;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;)V"
+            ],
+            [
+              69,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.getArgsIndex:()I"
+            ],
+            [
+              95,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              102,
+              184,
+              "java/lang/Integer.valueOf:(I)Ljava/lang/Integer;"
+            ],
+            [
+              105,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLdcInsn:(Ljava/lang/Object;)V"
+            ],
+            [
+              112,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitInsn:(I)V"
+            ],
+            [
+              122,
+              184,
+              "me/sunlan/fastreflection/generator/AsmUtils.cast:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/Class;)V"
+            ],
+            [
+              133,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.getInvokeMethodReturnType:(Ljava/lang/reflect/Member;)Ljava/lang/Class;"
+            ],
+            [
+              144,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.getInvokeExactMethodDescriptor:(Ljava/lang/reflect/Member;[Ljava/lang/Class;Ljava/lang/Class;)Ljava/lang/String;"
+            ],
+            [
+              154,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.METHODHANDLE_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              157,
+              19,
+              "invokeExact"
+            ],
+            [
+              163,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ],
+            [
+              170,
+              184,
+              "me/sunlan/fastreflection/generator/AsmUtils.doReturn:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/Class;)V"
+            ],
+            [
+              173,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              177,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              186,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              193,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMaxs:(II)V"
+            ],
+            [
+              198,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitEnd:()V"
+            ]
+          ]
+        },
+        "generateStaticBlock(Ljava/lang/reflect/Member;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter;Ljava/lang/String;[Ljava/lang/Class;Z)V": {
+          "access": 2,
+          "branches": [
+            [
+              110,
+              153,
+              144
+            ]
+          ],
+          "codeLen": 351,
+          "codeSHA": "737435bdb6884510b5b6057337687016d4f5ced424c8a88048087031393e5e67",
+          "handlers": [],
+          "refs": [
+            [
+              3,
+              18,
+              "<clinit>"
+            ],
+            [
+              5,
+              18,
+              "()V"
+            ],
+            [
+              9,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/ClassWriter.visitMethod:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;"
+            ],
+            [
+              16,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitCode:()V"
+            ],
+            [
+              19,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              23,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              28,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              32,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              37,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              41,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              54,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.THROWABLE_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              57,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitTryCatchBlock:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;Ljava/lang/String;)V"
+            ],
+            [
+              64,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              70,
+              185,
+              "java/lang/reflect/Member.getDeclaringClass:()Ljava/lang/Class;"
+            ],
+            [
+              75,
+              184,
+              "me/sunlan/fastreflection/generator/AsmUtils.visitLdcTypeInsn:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/Class;)V"
+            ],
+            [
+              82,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.visitMemberName:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/reflect/Member;)V"
+            ],
+            [
+              90,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.visitTypeArray:([Ljava/lang/Class;Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;)V"
+            ],
+            [
+              97,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.visitGetMember:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/reflect/Member;)V"
+            ],
+            [
+              105,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              118,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              126,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.ACCESSIBLEOBJECTHELPER_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              129,
+              18,
+              "trySetAccessible"
+            ],
+            [
+              131,
+              18,
+              "(Ljava/lang/reflect/AccessibleObject;)Z"
+            ],
+            [
+              134,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ],
+            [
+              141,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitInsn:(I)V"
+            ],
+            [
+              149,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.METHODHANDLES_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              152,
+              18,
+              "lookup"
+            ],
+            [
+              154,
+              187,
+              "java/lang/StringBuilder"
+            ],
+            [
+              158,
+              183,
+              "java/lang/StringBuilder.<init>:()V"
+            ],
+            [
+              161,
+              18,
+              "()"
+            ],
+            [
+              163,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              166,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.LOOKUP_DESCRIPTOR:Ljava/lang/String;"
+            ],
+            [
+              169,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              172,
+              182,
+              "java/lang/StringBuilder.toString:()Ljava/lang/String;"
+            ],
+            [
+              176,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ],
+            [
+              184,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              191,
+              182,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.visitFindMethod:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor;Ljava/lang/reflect/Member;)V"
+            ],
+            [
+              200,
+              18,
+              "METHOD_HANDLE"
+            ],
+            [
+              202,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.METHODHANDLE_DESCRIPTOR:Ljava/lang/String;"
+            ],
+            [
+              205,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitFieldInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ],
+            [
+              212,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              215,
+              187,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label"
+            ],
+            [
+              219,
+              183,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/Label.<init>:()V"
+            ],
+            [
+              231,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitJumpInsn:(ILme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              238,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              246,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              254,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.FASTINSTANTIATIONEXCEPTION_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              257,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitTypeInsn:(ILjava/lang/String;)V"
+            ],
+            [
+              264,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitInsn:(I)V"
+            ],
+            [
+              272,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitVarInsn:(II)V"
+            ],
+            [
+              280,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.FASTINSTANTIATIONEXCEPTION_INTERNAL_NAME:Ljava/lang/String;"
+            ],
+            [
+              283,
+              18,
+              "<init>"
+            ],
+            [
+              285,
+              187,
+              "java/lang/StringBuilder"
+            ],
+            [
+              289,
+              183,
+              "java/lang/StringBuilder.<init>:()V"
+            ],
+            [
+              292,
+              18,
+              "("
+            ],
+            [
+              294,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              297,
+              178,
+              "me/sunlan/fastreflection/generator/FastExecutableGenerator.THROWABLE_DESCRIPTOR:Ljava/lang/String;"
+            ],
+            [
+              300,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              303,
+              18,
+              ")V"
+            ],
+            [
+              305,
+              182,
+              "java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+            ],
+            [
+              308,
+              182,
+              "java/lang/StringBuilder.toString:()Ljava/lang/String;"
+            ],
+            [
+              312,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMethodInsn:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ],
+            [
+              320,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitInsn:(I)V"
+            ],
+            [
+              327,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitLabel:(Lme/sunlan/fastreflection/shaded/org/objectweb/asm/Label;)V"
+            ],
+            [
+              335,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitInsn:(I)V"
+            ],
+            [
+              342,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitMaxs:(II)V"
+            ],
+            [
+              347,
+              182,
+              "me/sunlan/fastreflection/shaded/org/objectweb/asm/MethodVisitor.visitEnd:()V"
+            ]
+          ]
+        }
+      },
+      "sha": "61355f2de371b7c102d1e76151c5e6d93a06d1319590e4a833bf55fafa31b40b",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/block/Block": {
+      "access": 1057,
+      "interfaces": [
+        "org/powernukkitx/metadata/Metadatable",
+        "org/powernukkitx/math/AxisAlignedBB",
+        "org/powernukkitx/block/BlockID"
+      ],
+      "methods": {
+        "<init>(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V": {
+          "access": 1,
+          "branches": [
+            [
+              9,
+              198,
+              31
+            ],
+            [
+              20,
+              153,
+              31
+            ],
+            [
+              28,
+              167,
+              42
+            ],
+            [
+              43,
+              198,
+              54
+            ],
+            [
+              51,
+              167,
+              61
+            ],
+            [
+              65,
+              153,
+              100
+            ],
+            [
+              75,
+              154,
+              100
+            ],
+            [
+              92,
+              198,
+              100
+            ]
+          ],
+          "codeLen": 101,
+          "codeSHA": "e5daa2250ff6e4f5c665d321dc0e1fd4ecbb439db5f19dc80b1a2249291c0e59",
+          "handlers": [],
+          "refs": [
+            [
+              5,
+              183,
+              "org/powernukkitx/level/Position.<init>:(DDDLorg/powernukkitx/level/Level;)V"
+            ],
+            [
+              13,
+              182,
+              "org/powernukkitx/block/Block.getProperties:()Lorg/powernukkitx/block/BlockProperties;"
+            ],
+            [
+              17,
+              182,
+              "org/powernukkitx/block/BlockProperties.containBlockState:(Lorg/powernukkitx/block/BlockState;)Z"
+            ],
+            [
+              25,
+              181,
+              "org/powernukkitx/block/Block.blockstate:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              33,
+              182,
+              "org/powernukkitx/block/Block.getProperties:()Lorg/powernukkitx/block/BlockProperties;"
+            ],
+            [
+              36,
+              182,
+              "org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              39,
+              181,
+              "org/powernukkitx/block/Block.blockstate:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              48,
+              181,
+              "org/powernukkitx/block/Block.definition:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              55,
+              178,
+              "org/powernukkitx/block/Block.DEFAULT_DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              58,
+              181,
+              "org/powernukkitx/block/Block.definition:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              62,
+              193,
+              "org/powernukkitx/block/customblock/CustomBlock"
+            ],
+            [
+              69,
+              180,
+              "org/powernukkitx/block/Block.definition:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              72,
+              193,
+              "org/powernukkitx/block/customblock/CustomBlockDefinition"
+            ],
+            [
+              79,
+              180,
+              "org/powernukkitx/block/Block.blockstate:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              82,
+              185,
+              "org/powernukkitx/block/BlockState.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              87,
+              184,
+              "org/powernukkitx/registry/BlockRegistry.getCustomBlockDefinitionByIdStatic:(Ljava/lang/String;)Lorg/powernukkitx/block/customblock/CustomBlockDefinition;"
+            ],
+            [
+              97,
+              181,
+              "org/powernukkitx/block/Block.definition:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ]
+          ]
+        },
+        "get(Lorg/powernukkitx/block/BlockState;)Lorg/powernukkitx/block/Block;": {
+          "access": 9,
+          "branches": [
+            [
+              9,
+              199,
+              20
+            ]
+          ],
+          "codeLen": 22,
+          "codeSHA": "f66c233fbc56eb7dd2a8e0a3370dfaca53f91cc417e105d997d13eb2167ca915",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              178,
+              "org/powernukkitx/registry/Registries.BLOCK:Lorg/powernukkitx/registry/BlockRegistry;"
+            ],
+            [
+              4,
+              182,
+              "org/powernukkitx/registry/BlockRegistry.get:(Lorg/powernukkitx/block/BlockState;)Lorg/powernukkitx/block/Block;"
+            ],
+            [
+              12,
+              187,
+              "org/powernukkitx/block/BlockAir"
+            ],
+            [
+              16,
+              183,
+              "org/powernukkitx/block/BlockAir.<init>:()V"
+            ]
+          ]
+        },
+        "getCustomDefinition()Lorg/powernukkitx/block/customblock/CustomBlockDefinition;": {
+          "access": 1,
+          "branches": [
+            [
+              6,
+              153,
+              26
+            ],
+            [
+              23,
+              167,
+              27
+            ]
+          ],
+          "codeLen": 28,
+          "codeSHA": "95bd03d5a0ec3e16071a14d8b1bba727835ef0b51699d2d2bf1b656275fc62da",
+          "handlers": [],
+          "refs": [
+            [
+              3,
+              193,
+              "org/powernukkitx/block/customblock/CustomBlock"
+            ],
+            [
+              10,
+              192,
+              "org/powernukkitx/block/customblock/CustomBlock"
+            ],
+            [
+              15,
+              185,
+              "org/powernukkitx/block/customblock/CustomBlock.getId:()Ljava/lang/String;"
+            ],
+            [
+              20,
+              184,
+              "org/powernukkitx/registry/BlockRegistry.getCustomBlockDefinitionByIdStatic:(Ljava/lang/String;)Lorg/powernukkitx/block/customblock/CustomBlockDefinition;"
+            ]
+          ]
+        },
+        "isSolid()Z": {
+          "access": 1,
+          "branches": [
+            [
+              6,
+              198,
+              47
+            ],
+            [
+              16,
+              198,
+              47
+            ],
+            [
+              38,
+              155,
+              45
+            ],
+            [
+              42,
+              167,
+              46
+            ]
+          ],
+          "codeLen": 55,
+          "codeSHA": "d8939574d5a2239246328ee01f6d4dab63b8571d9091b051902773412d559410",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              182,
+              "org/powernukkitx/block/Block.getCustomDefinition:()Lorg/powernukkitx/block/customblock/CustomBlockDefinition;"
+            ],
+            [
+              11,
+              182,
+              "org/powernukkitx/block/customblock/CustomBlockDefinition.getBoundingBox:(Lorg/powernukkitx/block/Block;)Lorg/powernukkitx/math/AxisAlignedBB;"
+            ],
+            [
+              20,
+              185,
+              "org/powernukkitx/math/AxisAlignedBB.getMaxY:()D"
+            ],
+            [
+              26,
+              185,
+              "org/powernukkitx/math/AxisAlignedBB.getMinY:()D"
+            ],
+            [
+              34,
+              20,
+              "4607173411600762667"
+            ],
+            [
+              48,
+              180,
+              "org/powernukkitx/block/Block.definition:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              51,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition.isSolid:()Z"
+            ]
+          ]
+        }
+      },
+      "sha": "d194d17feef4808366ef709034c7f0a62121bd86191b3f0c4a6e25c7dd5fedd6",
+      "super": "org/powernukkitx/level/Position"
+    },
+    "org/powernukkitx/block/BlockAir": {
+      "access": 33,
+      "interfaces": [],
+      "methods": {
+        "<clinit>()V": {
+          "access": 8,
+          "branches": [],
+          "codeLen": 70,
+          "codeSHA": "e41ff831fbba638f7490e3981eceb18caa70774878d88d654211c33eb508ed3c",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              187,
+              "org/powernukkitx/block/BlockProperties"
+            ],
+            [
+              4,
+              18,
+              "minecraft:air"
+            ],
+            [
+              7,
+              189,
+              "org/powernukkitx/block/property/type/BlockPropertyType"
+            ],
+            [
+              10,
+              183,
+              "org/powernukkitx/block/BlockProperties.<init>:(Ljava/lang/String;[Lorg/powernukkitx/block/property/type/BlockPropertyType;)V"
+            ],
+            [
+              13,
+              179,
+              "org/powernukkitx/block/BlockAir.PROPERTIES:Lorg/powernukkitx/block/BlockProperties;"
+            ],
+            [
+              16,
+              178,
+              "org/powernukkitx/block/BlockAir.PROPERTIES:Lorg/powernukkitx/block/BlockProperties;"
+            ],
+            [
+              19,
+              182,
+              "org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              22,
+              179,
+              "org/powernukkitx/block/BlockAir.STATE:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              25,
+              178,
+              "org/powernukkitx/block/BlockAir.TRANSPARENT:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              28,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition.toBuilder:()Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              32,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canPassThrough:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              36,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeFlowedInto:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              40,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBePlaced:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              44,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canBeReplaced:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              48,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.isSolid:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              52,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.hardness:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              56,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.resistance:(F)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              60,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.canHarvestWithHand:(Z)Lorg/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder;"
+            ],
+            [
+              63,
+              182,
+              "org/powernukkitx/block/definition/BlockDefinition$BlockDefinitionBuilder.build:()Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              66,
+              179,
+              "org/powernukkitx/block/BlockAir.DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ]
+          ]
+        },
+        "<init>()V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 11,
+          "codeSHA": "84bb4e58ff759038b04e39f48981c5d9dad22b8b2ccac9a62103430cc8438cc1",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              178,
+              "org/powernukkitx/block/BlockAir.STATE:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              4,
+              178,
+              "org/powernukkitx/block/BlockAir.DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              7,
+              183,
+              "org/powernukkitx/block/BlockTransparent.<init>:(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V"
+            ]
+          ]
+        },
+        "<init>(Lorg/powernukkitx/block/BlockState;)V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 9,
+          "codeSHA": "50e26159aa55a035c0e346a1b1833283432e91e870420112524ba5255ab19196",
+          "handlers": [],
+          "refs": [
+            [
+              2,
+              178,
+              "org/powernukkitx/block/BlockAir.DEFINITION:Lorg/powernukkitx/block/definition/BlockDefinition;"
+            ],
+            [
+              5,
+              183,
+              "org/powernukkitx/block/BlockTransparent.<init>:(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V"
+            ]
+          ]
+        },
+        "getProperties()Lorg/powernukkitx/block/BlockProperties;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 4,
+          "codeSHA": "ff368472f62e74f69dbfff78e39f8b0455e3d0906ad70662754e822f17fc0fce",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              178,
+              "org/powernukkitx/block/BlockAir.PROPERTIES:Lorg/powernukkitx/block/BlockProperties;"
+            ]
+          ]
+        },
+        "isSolid(Lorg/powernukkitx/math/BlockFace;)Z": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 2,
+          "codeSHA": "42ca1f85243342bd41983ab86f2235408fa46ded7466d4525196f66b9dbb5f3e",
+          "handlers": [],
+          "refs": []
+        }
+      },
+      "sha": "cbda59bc72b9466905acd482abc840ffd0cdadb4584e6376fc996dcf2a67c37a",
+      "super": "org/powernukkitx/block/BlockTransparent"
+    },
+    "org/powernukkitx/block/BlockProperties": {
+      "access": 49,
+      "interfaces": [],
+      "methods": {
+        "containBlockState(Lorg/powernukkitx/block/BlockState;)Z": {
+          "access": 1,
+          "branches": [
+            [
+              1,
+              199,
+              6
+            ],
+            [
+              24,
+              199,
+              29
+            ],
+            [
+              31,
+              166,
+              36
+            ],
+            [
+              48,
+              160,
+              55
+            ],
+            [
+              52,
+              167,
+              56
+            ]
+          ],
+          "codeLen": 57,
+          "codeSHA": "6f7037c6affcaaf29790d933eb0e73de99a7a4a328450e32ff0fb624a127f40b",
+          "handlers": [],
+          "refs": [
+            [
+              7,
+              180,
+              "org/powernukkitx/block/BlockProperties.specialValueMap:Lit/unimi/dsi/fastutil/shorts/Short2ObjectOpenHashMap;"
+            ],
+            [
+              11,
+              185,
+              "org/powernukkitx/block/BlockState.specialValue:()S"
+            ],
+            [
+              16,
+              182,
+              "it/unimi/dsi/fastutil/shorts/Short2ObjectOpenHashMap.get:(S)Ljava/lang/Object;"
+            ],
+            [
+              19,
+              192,
+              "org/powernukkitx/block/BlockState"
+            ],
+            [
+              37,
+              185,
+              "org/powernukkitx/block/BlockState.blockStateHash:()I"
+            ],
+            [
+              43,
+              185,
+              "org/powernukkitx/block/BlockState.blockStateHash:()I"
+            ]
+          ]
+        },
+        "getDefaultState()Lorg/powernukkitx/block/BlockState;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "c34a18978728206065300e7ce25793cbc7c2d49a57e3cb0c609a46666b350815",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/block/BlockProperties.defaultState:Lorg/powernukkitx/block/BlockState;"
+            ]
+          ]
+        }
+      },
+      "sha": "24504be29fdbf8b132bc03a9c8cb24e8cf94682b5d34ac60a6d8bf57d16f61d0",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/block/BlockState": {
+      "access": 1537,
+      "interfaces": [],
+      "methods": {
+        "toBlock()Lorg/powernukkitx/block/Block;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "29a01edb515078fe24570fc7b69dad5309db70c3ab54568a75031e4b54b4a16e",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              184,
+              "org/powernukkitx/block/Block.get:(Lorg/powernukkitx/block/BlockState;)Lorg/powernukkitx/block/Block;"
+            ]
+          ]
+        }
+      },
+      "sha": "8d0c712150243b8cbf869fa51418fab35902494ed87e0a090f2de049c86a02ad",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/block/BlockStateImpl": {
+      "access": 49,
+      "interfaces": [
+        "org/powernukkitx/block/BlockState"
+      ],
+      "methods": {
+        "blockStateHash()I": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "aceda4608e5634858ac4549a55517bda00affa5bf68ea34f6900b22cd5e1c892",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/block/BlockStateImpl.blockhash:I"
+            ]
+          ]
+        },
+        "getIdentifier()Ljava/lang/String;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "668501b084f2dc96265ceb4e39579391868136fffaeab12c3f93e3c91daee2e4",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/block/BlockStateImpl.identifier:Ljava/lang/String;"
+            ]
+          ]
+        },
+        "specialValue()S": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "86dcc05b641d58d58678ff6c5df64c6848ed07c0959278c629d5fe43f719ccc7",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/block/BlockStateImpl.specialValue:S"
+            ]
+          ]
+        }
+      },
+      "sha": "dbca32a7fadf379c64e138d959310cc8136a2fad380b66a91535517d195e5b50",
+      "super": "java/lang/Record"
+    },
+    "org/powernukkitx/block/BlockTransparent": {
+      "access": 1057,
+      "interfaces": [],
+      "methods": {
+        "<init>(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 7,
+          "codeSHA": "2a162062f986c07bde42d217a5df41d4f4b0b724f3d8c1affb6d98522017ac0b",
+          "handlers": [],
+          "refs": [
+            [
+              3,
+              183,
+              "org/powernukkitx/block/Block.<init>:(Lorg/powernukkitx/block/BlockState;Lorg/powernukkitx/block/definition/BlockDefinition;)V"
+            ]
+          ]
+        }
+      },
+      "sha": "c6e0df91643398b622749cc1fa4628f24c04e89778094a118f2b06446e410d06",
+      "super": "org/powernukkitx/block/Block"
+    },
+    "org/powernukkitx/block/definition/BlockDefinition": {
+      "access": 33,
+      "interfaces": [],
+      "methods": {
+        "isSolid()Z": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "7bf6b5cc666f60bedfb13ccd693d36ee92ac8e956b5163748e135ddb3486b434",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/block/definition/BlockDefinition.isSolid:Z"
+            ]
+          ]
+        }
+      },
+      "sha": "0b2f7f5f721dfdac88f46a4b5aa848d8bd0bf272a86268b696bf168d9fc78d53",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/level/Position": {
+      "access": 33,
+      "interfaces": [],
+      "methods": {
+        "<init>(DDDLorg/powernukkitx/level/Level;)V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 27,
+          "codeSHA": "e54c3bf49168b216965e75a9c3bc26bf37e6827f482534d7be25e9a8184a6cb1",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              183,
+              "org/powernukkitx/network/positiontracking/NamedPosition.<init>:()V"
+            ],
+            [
+              6,
+              181,
+              "org/powernukkitx/level/Position.x:D"
+            ],
+            [
+              11,
+              181,
+              "org/powernukkitx/level/Position.y:D"
+            ],
+            [
+              17,
+              181,
+              "org/powernukkitx/level/Position.z:D"
+            ],
+            [
+              23,
+              181,
+              "org/powernukkitx/level/Position.level:Lorg/powernukkitx/level/Level;"
+            ]
+          ]
+        }
+      },
+      "sha": "997e53ed3ae3c2e8950836e53b4319bdcc80e6fa1e67ffa089434a5aaf90fad5",
+      "super": "org/powernukkitx/network/positiontracking/NamedPosition"
+    },
+    "org/powernukkitx/math/Vector3": {
+      "access": 33,
+      "interfaces": [
+        "java/lang/Cloneable"
+      ],
+      "methods": {
+        "<init>()V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 8,
+          "codeSHA": "71ea085abf78d86c827489bd7d8354cf6cf1152e6d6e3c226dd4d0d8785a0837",
+          "handlers": [],
+          "refs": [
+            [
+              4,
+              183,
+              "org/powernukkitx/math/Vector3.<init>:(DDD)V"
+            ]
+          ]
+        },
+        "<init>(DDD)V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 21,
+          "codeSHA": "9164dc672b0574cab002b3250dcc6d05fec8cb9c8ddd6ff302b983bd95332ee7",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              183,
+              "java/lang/Object.<init>:()V"
+            ],
+            [
+              6,
+              181,
+              "org/powernukkitx/math/Vector3.x:D"
+            ],
+            [
+              11,
+              181,
+              "org/powernukkitx/math/Vector3.y:D"
+            ],
+            [
+              17,
+              181,
+              "org/powernukkitx/math/Vector3.z:D"
+            ]
+          ]
+        }
+      },
+      "sha": "9833dfa574d91ef7a9a6add1d5405032e4d347d604ea786c9b0ecd4d5b99206a",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/network/positiontracking/NamedPosition": {
+      "access": 1057,
+      "interfaces": [],
+      "methods": {
+        "<init>()V": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 5,
+          "codeSHA": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              183,
+              "org/powernukkitx/math/Vector3.<init>:()V"
+            ]
+          ]
+        }
+      },
+      "sha": "dec49f7bfd713de7b9e55b44cce4648cc120c06f498dc141f5f6f6342c025091",
+      "super": "org/powernukkitx/math/Vector3"
+    },
+    "org/powernukkitx/registry/BlockRegistry": {
+      "access": 49,
+      "interfaces": [
+        "org/powernukkitx/block/BlockID",
+        "org/powernukkitx/registry/IRegistry"
+      ],
+      "methods": {
+        "constructorFor(Lorg/powernukkitx/block/BlockState;)Lme/sunlan/fastreflection/FastConstructor;": {
+          "access": 10,
+          "branches": [
+            [
+              17,
+              199,
+              36
+            ]
+          ],
+          "codeLen": 38,
+          "codeSHA": "86f054d48c9b395e230cb273ff40c9132e89958d1e98d04c554f4bde7f4f4f04",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.CACHE_CONSTRUCTORS_BY_HASH:Lit/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap;"
+            ],
+            [
+              4,
+              185,
+              "org/powernukkitx/block/BlockState.blockStateHash:()I"
+            ],
+            [
+              9,
+              182,
+              "it/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap.get:(I)Ljava/lang/Object;"
+            ],
+            [
+              12,
+              192,
+              "me/sunlan/fastreflection/FastConstructor"
+            ],
+            [
+              20,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.CACHE_CONSTRUCTORS:Lit/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;"
+            ],
+            [
+              24,
+              185,
+              "org/powernukkitx/block/BlockState.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              29,
+              182,
+              "it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              32,
+              192,
+              "me/sunlan/fastreflection/FastConstructor"
+            ]
+          ]
+        },
+        "get(Lorg/powernukkitx/block/BlockState;)Lorg/powernukkitx/block/Block;": {
+          "access": 1,
+          "branches": [
+            [
+              1,
+              199,
+              6
+            ],
+            [
+              12,
+              199,
+              17
+            ]
+          ],
+          "codeLen": 43,
+          "codeSHA": "be396d672e94e4c5ff13c125165d16cdcb4c5f41cea910379349eefb3c128dba",
+          "handlers": [
+            [
+              17,
+              32,
+              33,
+              5341
+            ]
+          ],
+          "refs": [
+            [
+              7,
+              184,
+              "org/powernukkitx/registry/BlockRegistry.constructorFor:(Lorg/powernukkitx/block/BlockState;)Lme/sunlan/fastreflection/FastConstructor;"
+            ],
+            [
+              19,
+              189,
+              "java/lang/Object"
+            ],
+            [
+              26,
+              182,
+              "me/sunlan/fastreflection/FastConstructor.invoke:([Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              29,
+              192,
+              "org/powernukkitx/block/Block"
+            ],
+            [
+              34,
+              187,
+              "java/lang/RuntimeException"
+            ],
+            [
+              39,
+              183,
+              "java/lang/RuntimeException.<init>:(Ljava/lang/Throwable;)V"
+            ]
+          ]
+        },
+        "lambda$register$0(Lme/sunlan/fastreflection/FastConstructor;Lorg/powernukkitx/block/BlockState;)V": {
+          "access": 4106,
+          "branches": [],
+          "codeLen": 22,
+          "codeSHA": "787645806dd4529e8ac1c45b6d647cbf983db424924ef1198ab72ca314581eaa",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              178,
+              "org/powernukkitx/registry/Registries.BLOCKSTATE:Lorg/powernukkitx/registry/BlockStateRegistry;"
+            ],
+            [
+              4,
+              182,
+              "org/powernukkitx/registry/BlockStateRegistry.registerInternal:(Lorg/powernukkitx/block/BlockState;)V"
+            ],
+            [
+              7,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.CACHE_CONSTRUCTORS_BY_HASH:Lit/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap;"
+            ],
+            [
+              11,
+              185,
+              "org/powernukkitx/block/BlockState.blockStateHash:()I"
+            ],
+            [
+              17,
+              182,
+              "it/unimi/dsi/fastutil/ints/Int2ObjectOpenHashMap.putIfAbsent:(ILjava/lang/Object;)Ljava/lang/Object;"
+            ]
+          ]
+        },
+        "register(Ljava/lang/String;Ljava/lang/Class;)V": {
+          "access": 1,
+          "branches": [
+            [
+              4,
+              153,
+              8
+            ],
+            [
+              15,
+              153,
+              29
+            ],
+            [
+              63,
+              165,
+              74
+            ],
+            [
+              74,
+              167,
+              106
+            ],
+            [
+              111,
+              153,
+              270
+            ],
+            [
+              119,
+              153,
+              270
+            ],
+            [
+              129,
+              166,
+              270
+            ],
+            [
+              174,
+              198,
+              195
+            ],
+            [
+              240,
+              153,
+              267
+            ],
+            [
+              267,
+              167,
+              292
+            ],
+            [
+              292,
+              167,
+              315
+            ]
+          ],
+          "codeLen": 316,
+          "codeSHA": "9400dc5942faf3a73da1b0ba8717a3734bc6246e421f1386c38c849b8ae2bbac",
+          "handlers": [
+            [
+              48,
+              74,
+              77,
+              5509
+            ],
+            [
+              29,
+              292,
+              295,
+              5574
+            ],
+            [
+              29,
+              292,
+              295,
+              5576
+            ],
+            [
+              29,
+              292,
+              295,
+              5578
+            ],
+            [
+              29,
+              292,
+              305,
+              5341
+            ]
+          ],
+          "refs": [
+            [
+              1,
+              184,
+              "org/powernukkitx/registry/BlockRegistry.shouldSkip:(Ljava/lang/String;)Z"
+            ],
+            [
+              9,
+              182,
+              "java/lang/Class.getModifiers:()I"
+            ],
+            [
+              12,
+              184,
+              "java/lang/reflect/Modifier.isAbstract:(I)Z"
+            ],
+            [
+              18,
+              187,
+              "org/powernukkitx/registry/RegisterException"
+            ],
+            [
+              22,
+              19,
+              "You can't register0 a abstract block class!"
+            ],
+            [
+              25,
+              183,
+              "org/powernukkitx/registry/RegisterException.<init>:(Ljava/lang/String;)V"
+            ],
+            [
+              30,
+              19,
+              "PROPERTIES"
+            ],
+            [
+              33,
+              182,
+              "java/lang/Class.getDeclaredField:(Ljava/lang/String;)Ljava/lang/reflect/Field;"
+            ],
+            [
+              39,
+              182,
+              "java/lang/reflect/Field.setAccessible:(Z)V"
+            ],
+            [
+              43,
+              182,
+              "java/lang/reflect/Field.getModifiers:()I"
+            ],
+            [
+              49,
+              19,
+              "getProperties"
+            ],
+            [
+              53,
+              189,
+              "java/lang/Class"
+            ],
+            [
+              56,
+              182,
+              "java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;"
+            ],
+            [
+              59,
+              182,
+              "java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;"
+            ],
+            [
+              66,
+              187,
+              "java/lang/IllegalArgumentException"
+            ],
+            [
+              70,
+              183,
+              "java/lang/IllegalArgumentException.<init>:()V"
+            ],
+            [
+              79,
+              187,
+              "org/powernukkitx/registry/RegisterException"
+            ],
+            [
+              83,
+              19,
+              "There block: %s must override a method \n@Override\n"
+            ],
+            [
+              87,
+              189,
+              "java/lang/Object"
+            ],
+            [
+              94,
+              182,
+              "java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;"
+            ],
+            [
+              97,
+              186,
+              "bootstrap#0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;"
+            ],
+            [
+              102,
+              183,
+              "org/powernukkitx/registry/RegisterException.<init>:(Ljava/lang/String;)V"
+            ],
+            [
+              108,
+              184,
+              "java/lang/reflect/Modifier.isStatic:(I)Z"
+            ],
+            [
+              116,
+              184,
+              "java/lang/reflect/Modifier.isFinal:(I)Z"
+            ],
+            [
+              123,
+              182,
+              "java/lang/reflect/Field.getType:()Ljava/lang/Class;"
+            ],
+            [
+              126,
+              19,
+              "org/powernukkitx/block/BlockProperties"
+            ],
+            [
+              134,
+              182,
+              "java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              137,
+              192,
+              "org/powernukkitx/block/BlockProperties"
+            ],
+            [
+              144,
+              189,
+              "java/lang/Class"
+            ],
+            [
+              149,
+              19,
+              "org/powernukkitx/block/BlockState"
+            ],
+            [
+              153,
+              182,
+              "java/lang/Class.getConstructor:([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;"
+            ],
+            [
+              156,
+              184,
+              "me/sunlan/fastreflection/FastConstructor.create:(Ljava/lang/reflect/Constructor;)Lme/sunlan/fastreflection/FastConstructor;"
+            ],
+            [
+              161,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.CACHE_CONSTRUCTORS:Lit/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;"
+            ],
+            [
+              166,
+              182,
+              "org/powernukkitx/block/BlockProperties.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              171,
+              182,
+              "it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              177,
+              187,
+              "org/powernukkitx/registry/RegisterException"
+            ],
+            [
+              183,
+              182,
+              "org/powernukkitx/block/BlockProperties.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              186,
+              186,
+              "bootstrap#1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;"
+            ],
+            [
+              191,
+              183,
+              "org/powernukkitx/registry/RegisterException.<init>:(Ljava/lang/String;)V"
+            ],
+            [
+              195,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.KEYSET:Ljava/util/Set;"
+            ],
+            [
+              199,
+              185,
+              "java/util/Set.add:(Ljava/lang/Object;)Z"
+            ],
+            [
+              205,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.PROPERTIES:Lit/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;"
+            ],
+            [
+              211,
+              182,
+              "it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              217,
+              182,
+              "org/powernukkitx/block/BlockProperties.getSpecialValueMap:()Ljava/util/Map;"
+            ],
+            [
+              220,
+              185,
+              "java/util/Map.values:()Ljava/util/Collection;"
+            ],
+            [
+              227,
+              186,
+              "bootstrap#2:accept:(Lme/sunlan/fastreflection/FastConstructor;)Ljava/util/function/Consumer;"
+            ],
+            [
+              232,
+              185,
+              "java/util/Collection.forEach:(Ljava/util/function/Consumer;)V"
+            ],
+            [
+              237,
+              178,
+              "org/powernukkitx/registry/BlockRegistry.aliasesBuilt:Z"
+            ],
+            [
+              245,
+              182,
+              "org/powernukkitx/block/BlockProperties.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              251,
+              189,
+              "java/lang/Object"
+            ],
+            [
+              258,
+              182,
+              "me/sunlan/fastreflection/FastConstructor.invoke:([Ljava/lang/Object;)Ljava/lang/Object;"
+            ],
+            [
+              261,
+              192,
+              "org/powernukkitx/block/Block"
+            ],
+            [
+              264,
+              184,
+              "org/powernukkitx/registry/BlockRegistry.registerAliases:(Ljava/lang/String;Lorg/powernukkitx/block/Block;)V"
+            ],
+            [
+              270,
+              187,
+              "org/powernukkitx/registry/RegisterException"
+            ],
+            [
+              274,
+              19,
+              "There block: %s must define a field `public static final BlockProperties PROPERTIES` in this class!"
+            ],
+            [
+              278,
+              189,
+              "java/lang/Object"
+            ],
+            [
+              285,
+              182,
+              "java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;"
+            ],
+            [
+              288,
+              183,
+              "org/powernukkitx/registry/RegisterException.<init>:(Ljava/lang/String;)V"
+            ],
+            [
+              296,
+              187,
+              "org/powernukkitx/registry/RegisterException"
+            ],
+            [
+              301,
+              183,
+              "org/powernukkitx/registry/RegisterException.<init>:(Ljava/lang/Throwable;)V"
+            ],
+            [
+              306,
+              187,
+              "java/lang/IllegalStateException"
+            ],
+            [
+              311,
+              183,
+              "java/lang/IllegalStateException.<init>:(Ljava/lang/Throwable;)V"
+            ]
+          ]
+        }
+      },
+      "sha": "78ba89cabbf825662b079e6ea71c1b4da58f817674c1099696f97555a2f8db7f",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/registry/BlockStateRegistry": {
+      "access": 49,
+      "interfaces": [
+        "org/powernukkitx/registry/IRegistry"
+      ],
+      "methods": {},
+      "sha": "16c9d1a9887a87317985cac9fc965b22093acf4aa43c11b6a026179e13230e42",
+      "super": "java/lang/Object"
+    },
+    "org/powernukkitx/terra/delegate/PNXBlockStateDelegate": {
+      "access": 49,
+      "interfaces": [
+        "com/dfsek/terra/api/block/state/BlockState"
+      ],
+      "methods": {
+        "getBlockType()Lcom/dfsek/terra/api/block/BlockType;": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 28,
+          "codeSHA": "ec9748997aa20c3eb9f23f1eaace96b824f2f737293383afb6ae55f3124643ff",
+          "handlers": [],
+          "refs": [
+            [
+              0,
+              178,
+              "org/powernukkitx/registry/Registries.BLOCK:Lorg/powernukkitx/registry/BlockRegistry;"
+            ],
+            [
+              4,
+              180,
+              "org/powernukkitx/terra/delegate/PNXBlockStateDelegate.innerBlockState:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              7,
+              185,
+              "org/powernukkitx/block/BlockState.getIdentifier:()Ljava/lang/String;"
+            ],
+            [
+              12,
+              182,
+              "org/powernukkitx/registry/BlockRegistry.getBlockProperties:(Ljava/lang/String;)Lorg/powernukkitx/block/BlockProperties;"
+            ],
+            [
+              16,
+              187,
+              "org/powernukkitx/terra/delegate/PNXBlockType"
+            ],
+            [
+              21,
+              182,
+              "org/powernukkitx/block/BlockProperties.getDefaultState:()Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              24,
+              183,
+              "org/powernukkitx/terra/delegate/PNXBlockType.<init>:(Lorg/powernukkitx/block/BlockState;)V"
+            ]
+          ]
+        }
+      },
+      "sha": "3e80fd0a64fd7c93732e16a26409b9318cff191235c77dc05e728f18bfe8268f",
+      "super": "java/lang/Record"
+    },
+    "org/powernukkitx/terra/delegate/PNXBlockType": {
+      "access": 49,
+      "interfaces": [
+        "com/dfsek/terra/api/block/BlockType"
+      ],
+      "methods": {
+        "isSolid()Z": {
+          "access": 1,
+          "branches": [],
+          "codeLen": 13,
+          "codeSHA": "d91e253a2026c03f4f6bc0ea0dc6eca2672b4513e581341fcca3bab1e24136d7",
+          "handlers": [],
+          "refs": [
+            [
+              1,
+              180,
+              "org/powernukkitx/terra/delegate/PNXBlockType.innerBlockState:Lorg/powernukkitx/block/BlockState;"
+            ],
+            [
+              4,
+              185,
+              "org/powernukkitx/block/BlockState.toBlock:()Lorg/powernukkitx/block/Block;"
+            ],
+            [
+              9,
+              182,
+              "org/powernukkitx/block/Block.isSolid:()Z"
+            ]
+          ]
+        }
+      },
+      "sha": "d3fe0f679d0133391f21b5821f5b1d208eaf2d5a6a9bbc925eadfcd05e41ddb1",
+      "super": "java/lang/Record"
+    }
+  },
+  "constructorMd5": "60975bcbe1da14f40d2e41a751aed46a",
+  "constructorNameInput": "public org.powernukkitx.block.BlockAir(org.powernukkitx.block.BlockState)",
+  "frozenInner": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+  "frozenOuter": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+  "jfrAnalyzerRetained": {
+    "999": {
+      "artifactSHA": "b2dd832fcff4563ec14729e007e44011ca9a762169b23b75e8f43049a5924e11",
+      "phases": {
+        "survival-sprint": {
+          "airNameMatchedPrefixes": [],
+          "airNameMatchedWeight": 0,
+          "allSolidPrefixWeight": 0,
+          "allocationEvents": 2919,
+          "allocationWeight": 30146301336,
+          "executionSamples": 2330,
+          "nearestApplicationCategory": [
+            [
+              "Terra",
+              1909
+            ],
+            [
+              "nativePNX",
+              212
+            ],
+            [
+              "journal",
+              199
+            ],
+            [
+              "LevelDB",
+              4
+            ],
+            [
+              "nativeChunkScheduler",
+              2
+            ],
+            [
+              "publicationPreparePersist",
+              2
+            ],
+            [
+              "crosschunkDependency",
+              1
+            ],
+            [
+              "JDKNativeOther",
+              1
+            ]
+          ],
+          "topSolidPrefixes": []
+        },
+        "survival-walk": {
+          "airNameMatchedPrefixes": [
+            [
+              "java.lang.invoke.DirectMethodHandle.allocateInstance <- java.lang.invoke.LambdaForm$DMH.0x0000000069d60000.newInvokeSpecial <- java.lang.invoke.Invokers$Holder.invokeExact_MT <- me.sunlan.fastreflection.FastConstructor_60975bcbe1da14f40d2e41a751aed46a_0.invoke <- org.powernukkitx.registry.BlockRegistry.get <- org.powernukkitx.block.Block.get <- org.powernukkitx.block.BlockState.toBlock <- org.powernukkitx.terra.delegate.PNXBlockType.isSolid <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate.lambda$get$0 <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate$$Lambda.0x0000000069f53b68.test <- com.dfsek.terra.addons.feature.locator.patterns.MatchPattern.matches <- com.dfsek.terra.addons.feature.locator.locators.AdjacentPatternLocator.isValid",
+              615092232
+            ],
+            [
+              "java.lang.invoke.DirectMethodHandle.allocateInstance <- java.lang.invoke.LambdaForm$DMH.0x0000000069d60000.newInvokeSpecial <- java.lang.invoke.Invokers$Holder.invokeExact_MT <- me.sunlan.fastreflection.FastConstructor_60975bcbe1da14f40d2e41a751aed46a_0.invoke <- org.powernukkitx.registry.BlockRegistry.get <- org.powernukkitx.block.Block.get <- org.powernukkitx.block.BlockState.toBlock <- org.powernukkitx.terra.delegate.PNXBlockType.isSolid <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate.lambda$get$0 <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate$$Lambda.0x0000000069f53b68.test <- com.dfsek.terra.addons.feature.locator.patterns.MatchPattern.matches <- com.dfsek.terra.addons.feature.locator.patterns.Pattern.lambda$or$1",
+              314952232
+            ]
+          ],
+          "airNameMatchedWeight": 930044464,
+          "allSolidPrefixWeight": 1361765952,
+          "allocationEvents": 2769,
+          "allocationWeight": 31920523984,
+          "executionSamples": 2661,
+          "nearestApplicationCategory": [
+            [
+              "Terra",
+              2250
+            ],
+            [
+              "nativePNX",
+              248
+            ],
+            [
+              "journal",
+              153
+            ],
+            [
+              "publicationPreparePersist",
+              5
+            ],
+            [
+              "nativeChunkScheduler",
+              3
+            ],
+            [
+              "LevelDB",
+              1
+            ],
+            [
+              "crosschunkDependency",
+              1
+            ]
+          ],
+          "topSolidPrefixes": [
+            [
+              "java.lang.invoke.DirectMethodHandle.allocateInstance <- java.lang.invoke.LambdaForm$DMH.0x0000000069d60000.newInvokeSpecial <- java.lang.invoke.Invokers$Holder.invokeExact_MT <- me.sunlan.fastreflection.FastConstructor_60975bcbe1da14f40d2e41a751aed46a_0.invoke <- org.powernukkitx.registry.BlockRegistry.get <- org.powernukkitx.block.Block.get <- org.powernukkitx.block.BlockState.toBlock <- org.powernukkitx.terra.delegate.PNXBlockType.isSolid <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate.lambda$get$0 <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate$$Lambda.0x0000000069f53b68.test <- com.dfsek.terra.addons.feature.locator.patterns.MatchPattern.matches <- com.dfsek.terra.addons.feature.locator.locators.AdjacentPatternLocator.isValid",
+              615092232
+            ],
+            [
+              "org.powernukkitx.registry.BlockRegistry.get <- org.powernukkitx.block.Block.get <- org.powernukkitx.block.BlockState.toBlock <- org.powernukkitx.terra.delegate.PNXBlockType.isSolid <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate.lambda$get$0 <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate$$Lambda.0x0000000069f53b68.test <- com.dfsek.terra.addons.feature.locator.patterns.MatchPattern.matches <- com.dfsek.terra.addons.feature.locator.locators.AdjacentPatternLocator.isValid <- com.dfsek.terra.addons.feature.locator.locators.AdjacentPatternLocator.lambda$getSuitableCoordinates$0 <- com.dfsek.terra.addons.feature.locator.locators.AdjacentPatternLocator$$Lambda.0x000000006a395c70.apply <- com.dfsek.terra.api.structure.feature.BinaryColumn.get <- com.dfsek.terra.api.structure.feature.BinaryColumn.lambda$or$7",
+              431721488
+            ],
+            [
+              "java.lang.invoke.DirectMethodHandle.allocateInstance <- java.lang.invoke.LambdaForm$DMH.0x0000000069d60000.newInvokeSpecial <- java.lang.invoke.Invokers$Holder.invokeExact_MT <- me.sunlan.fastreflection.FastConstructor_60975bcbe1da14f40d2e41a751aed46a_0.invoke <- org.powernukkitx.registry.BlockRegistry.get <- org.powernukkitx.block.Block.get <- org.powernukkitx.block.BlockState.toBlock <- org.powernukkitx.terra.delegate.PNXBlockType.isSolid <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate.lambda$get$0 <- com.dfsek.terra.addons.feature.locator.config.pattern.SolidMatchPatternTemplate$$Lambda.0x0000000069f53b68.test <- com.dfsek.terra.addons.feature.locator.patterns.MatchPattern.matches <- com.dfsek.terra.addons.feature.locator.patterns.Pattern.lambda$or$1",
+              314952232
+            ]
+          ]
+        }
+      },
+      "recordingSHA": "cb841534196e5b932e2049a2002574ce2d1b364f36678a061e8a938483e55559"
+    },
+    "20261228": {
+      "artifactSHA": "dc60f89a2dfc1f7a4e4107b02445d8a2eca2c08c97a4bd4994280893371582b4",
+      "phases": {
+        "survival-sprint": {
+          "airNameMatchedPrefixes": [],
+          "airNameMatchedWeight": 0,
+          "allSolidPrefixWeight": 0,
+          "allocationEvents": 2369,
+          "allocationWeight": 17318736064,
+          "executionSamples": 2149,
+          "nearestApplicationCategory": [
+            [
+              "Terra",
+              1759
+            ],
+            [
+              "nativePNX",
+              203
+            ],
+            [
+              "journal",
+              179
+            ],
+            [
+              "publicationPreparePersist",
+              4
+            ],
+            [
+              "nativeChunkScheduler",
+              2
+            ],
+            [
+              "crosschunkDependency",
+              1
+            ],
+            [
+              "LevelDB",
+              1
+            ]
+          ],
+          "topSolidPrefixes": []
+        },
+        "survival-walk": {
+          "airNameMatchedPrefixes": [],
+          "airNameMatchedWeight": 0,
+          "allSolidPrefixWeight": 0,
+          "allocationEvents": 2338,
+          "allocationWeight": 17126501464,
+          "executionSamples": 2273,
+          "nearestApplicationCategory": [
+            [
+              "Terra",
+              1908
+            ],
+            [
+              "nativePNX",
+              212
+            ],
+            [
+              "journal",
+              145
+            ],
+            [
+              "nativeChunkScheduler",
+              4
+            ],
+            [
+              "publicationPreparePersist",
+              3
+            ],
+            [
+              "crosschunkDependency",
+              1
+            ]
+          ],
+          "topSolidPrefixes": []
+        }
+      },
+      "recordingSHA": "d86fa374a1e7e8a07f9f5d7b8d53d25170e5f9e3a41b25614d1351443900f089"
+    }
+  },
+  "nativeEligibleCountProven": false,
+  "nativeRuntimeConstructorIdentityProven": false,
+  "rawJfrEventReplay": false
+}
