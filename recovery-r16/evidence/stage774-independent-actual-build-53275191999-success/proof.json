@@ -1,0 +1,101 @@
+{
+  "actualFullHostedStubLog": "STAGE774_WRAPPER_CONTRACT_PASS freshColdOnRejected=true resumeExplicitOnly=true baseOverlapBoth=true inheritedOverridesRejected=true isolatedPath=true noJava=true",
+  "actualHostAccessed": false,
+  "archivedWrapperTailNegative": 14,
+  "archivedWrapperTailPositive": 3,
+  "artifact": 18455893523,
+  "candidateJarAddedMembers": [
+    "ru/leshaxarisha/pnxrtp/Stage762BatchPipeline.class"
+  ],
+  "candidateJarChangedMembers": [
+    "ru/leshaxarisha/pnxrtp/PNXRTP$1.class",
+    "ru/leshaxarisha/pnxrtp/PNXRTP$SavedPoint.class",
+    "ru/leshaxarisha/pnxrtp/PNXRTP$WorldIndex.class",
+    "ru/leshaxarisha/pnxrtp/PNXRTP.class"
+  ],
+  "candidateJarUnchangedMembers": 23,
+  "exactCandidateJarBytes": true,
+  "exactHostedVsLocalWholeZip": true,
+  "job": 164984895828,
+  "launcherConfigPinsExact": {
+    "STAGE757-OFFLINE-BENCHMARK-RU.md": "2d747354b95d27905cd574397087948f318c3dce57400cb5b8087eb0eebb87d8",
+    "plugins/PNX-Terra-1.0.0.jar": "0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74",
+    "pnx.yml": "41e06b202c294307deff4a667ba3d1c3e3772e39ddca773af2660e5108a5c3b3",
+    "powernukkitx.jar": "4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569",
+    "server.properties": "ad444f1f6e53aebb70d6c956d51db8164a6c54585a12547d54e69c8b1d40619e",
+    "start-immutable-new-world.sh": "3d153b86f22f052c82106d7b9d75dda91a5950214584fe48a91f48a09e5bbd24",
+    "worlds/world/config.json": "9765f1855a8408b4fe6b97d3149a8237e11a44882f38a740d9f28eb80d8c1fc5"
+  },
+  "outerAndInnerAndCandidateZipCRC": true,
+  "outerBytes": 122471273,
+  "outerMemberHashes": {
+    "PNXRTP-STAGE774-OFFLINE-COLD-BENCHMARK-ONLY.zip": {
+      "bytes": 122465438,
+      "sha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d"
+    },
+    "PNXRTP-STAGE774-OFFLINE-COLD-BENCHMARK-ONLY.zip.sha256": {
+      "bytes": 114,
+      "sha256": "21d2fbdbb71a86ecca784cc837eb8e480156b25895a417a28a2d1e4c96f42e76"
+    },
+    "independent-overlay-proof.json": {
+      "bytes": 1739,
+      "sha256": "dc5b9f444b73019171f7933f9704e47496667d8c957cb33d6fdcef36a63ea865"
+    },
+    "verification.json": {
+      "bytes": 3001,
+      "sha256": "7d6ff7f09e2f443f4a34eec3ba3e86ac4a1d341adb7c59a54784228fb78826fa"
+    },
+    "wrapper-contract.log": {
+      "bytes": 163,
+      "sha256": "20105454a9ad99919bacf12f3d2958480ae04d74a84b8077c99a23a271289106"
+    }
+  },
+  "outerSha256": "66924cbf47cf3d970ea8ac175430f26171a14e36bd93288bc12dfdec643fcde5",
+  "productionAcceptance": false,
+  "recomputedHostedOverlayProof": {
+    "addedSha256": {
+      "STAGE774-OFFLINE-COLD-BENCHMARK-RU.md": "fc4de6c13742925d5ed9e2e3c6f71b82345f40e7037f13d42a9db0092b4d338c"
+    },
+    "allBodyDeltasExactAgainstLocal": true,
+    "allExistingModesAndCreateSystemExact": true,
+    "archiveBytes": 122465438,
+    "archiveHashRows": 1987,
+    "archiveSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+    "baseSha256": "ab790a2ee602877c0da5045cca849f6945a3fc67899b595e0d8f92b53dba809c",
+    "changedOldNewSha256": {
+      "ENGINE_SHA256SUMS": [
+        "6becaf1ff2fa97c0d2aae2bbe92c43ccfac1b3c1cb94e4dfcf3dd6c73ba5a46e",
+        "d4e8e850005bfb6ba2f151276a3575dc89739006b25cbc73a73f83158104ac49"
+      ],
+      "MANIFEST.json": [
+        "60d616020ed001a7f8357c76c5e4a7ceabdcd67c4b2abf1b88a46fa791b94410",
+        "e7a56c39e9b688ea50bd76f85c289a6af0df197fcc5fc601232ea0a258ac96a5"
+      ],
+      "SHA256SUMS": [
+        "60823606f6d331f539291e266e862ccb3e027a3540b2551b73b267995689e64e",
+        "8649d17135e2f1d0fbdcdae83fd14250cb515f0a650cc5706de9f34960ac049b"
+      ],
+      "plugins/PNXRTP-1.2.0-P121.jar": [
+        "058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14",
+        "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941"
+      ],
+      "start-offline-prewarm-bench.sh": [
+        "abe52187bdad701d5826afa393e8d84f87bcc11d0bcce4406a23b1cf6e269bc9",
+        "a369b8db78bcce36930780ff9c86cb42d6856dd72835f0e253d9c4627f182367"
+      ]
+    },
+    "engineHashRows": 1935,
+    "localArchiveSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+    "newEntries": 1991,
+    "oldEntries": 1990,
+    "productionAcceptance": false,
+    "sameLocalFullZip": true,
+    "scope": "Separate optional Stage774 build-only audit, no runtime or deployment",
+    "unchangedFiles": 1982
+  },
+  "run": 53275191999,
+  "runtimeExecuted": false,
+  "scope": "Actual hosted Stage774 build-only independent archived ZIP replay; no runtime, delivery, Nexuz, or release",
+  "sourceHead": "a2e64edfb3eafa6aec57291b6a7ca6bf6158a521",
+  "wrapperGitBlob": "b4551c6d7f18ec74d2520f11b0cfc2f4ff1157fa"
+}
