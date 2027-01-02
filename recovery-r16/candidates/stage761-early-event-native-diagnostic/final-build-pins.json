@@ -1,0 +1,24 @@
+{
+  "buildRun": 53257225855,
+  "buildHead": "5734501142f6ba49b85ea0af0ef7b1bbc60cf246",
+  "artifactId": 18449002040,
+  "artifactSize": 112142,
+  "artifactSHA256": "339ffadfbbe551897c47cd42df0409bc54f478e546099202302ed73bd2dba3f0",
+  "coreOverlaySHA256": "84c0027e2a833814dbede897cbbe329c057ac3cb9717a93110d8e18a342ed465",
+  "adapterOverlaySHA256": "3377d4d65104925b60a9004d640becc52b7a5fd23445f07184591ad16826a65f",
+  "coreClassSHA256": {
+    "org/powernukkitx/level/PlayerChunkManager.class": "b5db141e684e3e684e60df79a9350396f396afc21d2cb85a36c121ac94adc0a0",
+    "org/powernukkitx/level/generator/ChunkGenerationManager.class": "ee76fd4dd9b222cf1a8c224cefde0e000f2aa3fa197e4d8e586be02f5a3b5813",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Adapter.class": "78a230b488d15e8e01ae7684364787a333b00fbdfebed433ddf09bc69716409f",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Event.class": "96604fc80beef7593144e191f3602168c6292fb8645ca426df06d5c7f40e0a67",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Native.class": "9f45d3c97f7d3c4cf9c4c0cb8c9dbb7ee870104f330fdf6850646fe27047c4b7",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Observation.class": "4e82f4b99a2ccbb141444637120a842705d98636aae3581e09fd768473f97d1d",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$OwnerRoot.class": "da01a3ff9eb37df93a71dfd11383371d0c4d2ee907175140ec8b5d3ce550bf41",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Pending.class": "fd147b1e758f51e372fd5849692e265b973403fa2ba2e15c1267d0a574cc6377",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760$Window.class": "bfa94e819cb95336453c5ca678c55439a9ad02481e49c4ae7a087148a48491bf",
+    "org/powernukkitx/level/generator/EarlyBarrierEvent760.class": "64ed09e3d0d5e4ee1d288a28770d86bf3e454858913655a974bcec5256f43d8f"
+  },
+  "adapterClassSHA256": {
+    "org/powernukkitx/terra/crosschunk/scheduler/CrossChunkDependencyScheduler.class": "8e3d9b9e410eae340a634d60234a18b030094664222f11c3b664359edf51577d"
+  }
+}
