@@ -1,0 +1,70 @@
+name: P121 Stage777 exact publisher branch probe build only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage777-publisher-branch-build/**','.github/workflows/p121-stage777-publisher-branch-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact archived original inputs (no live server)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build777
+          for pair in '18424709368 703' '18453550529 metrics'; do
+            read -r artifact output <<< "$pair"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "build777/$output.zip"
+          done
+          P=recovery-r16/candidates/stage777-publisher-branch-build
+          test "$(git hash-object recovery-r16/evidence/stage773b-independent-raw-bytecode-proof/rawcomp.py)" = 7c4ead185f8ece3862f809be138983919088e015
+          test "$(git hash-object src/main/java/org/powernukkitx/level/PlayerChunkManager.java)" = 4029ec6e9529b18ce543ceb2bab96743c3b2f091
+          test "$(git hash-object recovery-r16/candidates/stage763-owner-cadence-phase-audit/Stage763OwnerPhaseProbe.java)" = c2c307f165ac2f168b719ed75b0687eb2bfbdbae
+          python3 "$P/overlay.py" inputs | tee build777/inputs.log
+      - name: Exact raw frozen-class surgery, Java25 helper, independent inverse and overlay
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage777-publisher-branch-build
+          mkdir -p build777/classes build777/contracts
+          python3 "$P/transform.py" build777/powernukkitx.jar build777/classes | tee build777/raw-inverse.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build777/powernukkitx.jar -d build777/classes "$P/Stage777PublisherProbe.java"
+          python3 "$P/overlay.py" overlay | tee build777/overlay.log
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build777/candidate.jar -d build777/contracts "$P/Stage777Contract.java"
+      - name: Non-native classloader, marker, inverse and conservation contract
+        run: |
+          set -euo pipefail
+          root="$PWD/build777/paired-on"
+          mkdir -p "$root/engine" "$root/plugins"
+          cp build777/powernukkitx.jar "$root/powernukkitx.jar"
+          cp build777/candidate.jar "$root/engine/powernukkitx.jar"
+          cp build777/plugins/*.jar "$root/plugins/"
+          sha="$(sha256sum build777/candidate.jar | cut -d' ' -f1)"
+          printf 'PNXRTP-NEXUZ-BENCH-v1\n' > "$root/.pnxterra-nexuz-bench"
+          printf 'PNXRTP-STAGE695-CLOUD-TEST-v1\n%s\n' "$root" > "$root/.pnxterra-stage695-cloud-test"
+          printf 'PNXRTP-STAGE777-PUBLISHER-v1\n%s\n%s\n%s\n%s\n%s\n%s\n' "$root" 89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02 102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872 "$sha" 6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0 d3f1652ae33afd14b91f96b93480fdfe3c07552186480684e4b6fe4729424521 > "$root/.pnxterra-stage777-publisher"
+          c="$PWD/build777/contracts"
+          (cd "$root"; java -Xverify:all -cp "engine/powernukkitx.jar:$c" org.powernukkitx.level.Stage777Contract off; java -Xverify:all -Dpnxterra.stage777.publisherBranches=true -Dpnxterra.stage777.engineSHA="$sha" -cp "engine/powernukkitx.jar:$c" org.powernukkitx.level.Stage777Contract on) | tee build777/contract.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage777-build-only-proof
+          retention-days: 10
+          path: |
+            build777/inputs.log
+            build777/raw-inverse.log
+            build777/overlay.log
+            build777/overlay-proof.json
+            build777/contract.log
+            build777/classes/org/powernukkitx/level/PlayerChunkManager.class
+            build777/classes/org/powernukkitx/level/Stage777PublisherProbe*.class
