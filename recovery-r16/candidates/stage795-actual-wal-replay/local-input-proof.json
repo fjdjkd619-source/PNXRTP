@@ -1,0 +1,15 @@
+{
+  "actualOriginalParserPass": true,
+  "seq": 450021,
+  "types": {
+    "1": 444669,
+    "2": 1973,
+    "3": 1974,
+    "4": 1405
+  },
+  "max": 243902,
+  "ackMapSHA": "1cd406f20e3635ee39fc06bcedb1d108a55df89ff1a60f9b8eff1a023bb18567",
+  "logicalSHA": "785ccb1aab60e6fdfc1cafbf2b154626dcc9bdbbb1c6728852da0a7a83050b9b",
+  "logicalBytes": 180257417,
+  "diagAbsent": true
+}

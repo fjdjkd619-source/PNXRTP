@@ -1,0 +1,124 @@
+name: P121 Stage795 actual retained r512 WAL canonical compaction replay (record-only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage795-actual-wal-replay/**','.github/workflows/p121-stage795-actual-wal-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  record-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact archived r512 physical WAL, donor core and actual successful Stage794 JAR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage795-input stage795-build stage795-evidence
+          for pair in '18473607060 r512.zip' '18424709368 core.zip' '18474394326 candidate.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage795-input/$file"
+          done
+          echo '28769c1a30a08f4e00b2464571ff82961b16f487c25c484f55e5bfcd5953a3e7  stage795-input/r512.zip' | sha256sum -c
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  stage795-input/core.zip' | sha256sum -c
+          echo '5b12072c488a7188de2f5e4c8468d2e596308d30df5c1fcbd6f4a72b3c8ab18d  stage795-input/candidate.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,pathlib,io,hashlib
+          p=pathlib.Path('stage795-input')
+          with zipfile.ZipFile(p/'core.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              kit=z.read('stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip')
+              assert hashlib.sha256(kit).hexdigest()=='2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8'
+              with zipfile.ZipFile(io.BytesIO(kit)) as k:
+                  assert k.testzip() is None
+                  (p/'core.jar').write_bytes(k.read('powernukkitx.jar'))
+          with zipfile.ZipFile(p/'candidate.zip') as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))==8
+              (p/'candidate.jar').write_bytes(z.read('stage794-output/PNX-Terra-Stage794-UNACCEPTED.jar'))
+              assert 'P121_STAGE794_CONTRACTS_PASS enabled=true' in z.read('stage794-output/contracts-true.log').decode()
+          PY
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage795-input/core.jar' | sha256sum -c
+          echo 'af2809137300b6816103136608f7ac96821d09d92da522465c4c6cbffc50348e  stage795-input/candidate.jar' | sha256sum -c
+      - name: Independent physical CRC and exact policy, separate disposable record copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage795-actual-wal-replay
+          C=recovery-r16/candidates/stage737-retained-moving-receipt-audit/crc_hw.c
+          P=recovery-r16/evidence/saved-area-r512-actual-negative-53301204717/proof.json
+          test "$(git hash-object "$C")" = 48eede2be37e6620f20113dab7ab2329f5798ace
+          test "$(git hash-object "$P")" = 68adb2d2f08200f8b0c37b59becd41694d445f3b
+          gcc -O3 -shared -fPIC -msse4.2 "$C" -o stage795-build/crc.so
+          python3 "$D/verify.py" prepare stage795-input/r512.zip stage795-record "$PWD/stage795-build/crc.so" "$P" | tee stage795-evidence/input.log
+          cp stage795-record/input-proof.json stage795-evidence/
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage795-input/candidate.jar:stage795-input/core.jar -d stage795-build "$D/Stage795ActualWalReplay.java"
+      - name: Actual original threshold automatic compaction record-only OFF and ON, bounded 90min each
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD/stage795-record"
+          name=3dc527de56b0b5c2f3e7925c5edd5de85fdf79ff931a36ce64f256ed2be90c84.pnxterra.wal
+          for arm in off on cold; do
+            flag=false; dir="$arm"
+            if [ "$arm" != off ]; then flag=true; dir=on; fi
+            cg="/sys/fs/cgroup/pnx-r16-$GITHUB_RUN_ID-$RANDOM-stage795-$arm"
+            sudo mkdir "$cg"
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            status=0
+            timeout --kill-after=30s 5400s bash -c 'echo $$ | sudo tee "$1/cgroup.procs" >/dev/null; shift; exec "$@"' _ "$cg" \
+              java -Xms512m -Xmx2560m -XX:ActiveProcessorCount=3 -Xverify:all "-Dpnxterra.stage794.canonicalHeap=$flag" \
+              -cp "$PWD/stage795-build:$PWD/stage795-input/candidate.jar:$PWD/stage795-input/core.jar" \
+              org.powernukkitx.terra.crosschunk.journal.Stage795ActualWalReplay "$root/$dir/$name" "$root/acks.tsv" "$cg" "$arm" \
+              >"$root/$arm.log" 2>&1 || status=$?
+            echo "$status" >"$root/$arm.exit"
+            cat "$cg/memory.events" >"$root/$arm.memory-events"
+            cat "$cg/memory.peak" >"$root/$arm.memory-peak"
+            cat "$cg/cpu.stat" >"$root/$arm.cpu-stat"
+            cp "$root/$arm.log" "$root/$arm.exit" "$root/$arm.memory-events" "$root/$arm.memory-peak" "$root/$arm.cpu-stat" stage795-evidence/
+            mkdir "stage795-evidence/$arm-authority"
+            for f in "$root/$dir/$name" "$root/$dir/$name.generation-policy" "$root/$dir/$name.checkpoint" "$root/$dir/$name.compact" "$root/$dir/stage795-cold-logical-export.checkpoint"; do
+              if [ -f "$f" ]; then
+                sha256sum "$f" >> "stage795-evidence/$arm-authority/sha256sums.txt"
+                # Preserve actual failed or complete record authority; no derived scratch/LevelDB.
+                gzip -n -1 -c "$f" > "stage795-evidence/$arm-authority/$(basename "$f").gz"
+              fi
+            done
+            grep -qx 'populated 0' "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            if [ "$status" -ne 0 ]; then tail -n 60 "$root/$arm.log"; exit "$status"; fi
+            if [ "$arm" = on ]; then
+              python3 - "$root" "$name" <<'PY'
+          import hashlib,json,pathlib,sys
+          root=pathlib.Path(sys.argv[1]);name=sys.argv[2];on=root/'on'
+          def sha(p):
+              with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          result={'checkpoint':sha(on/(name+'.checkpoint')),'tail':sha(on/name),'policy':sha(on/(name+'.generation-policy'))}
+          (root/'on-authority-before-cold.json').write_text(json.dumps(result,sort_keys=True)+'\n')
+          PY
+              cp "$root/on-authority-before-cold.json" stage795-evidence/
+            fi
+          done
+      - name: Independent complete original logical stream, actual checkpoint and cold export byte parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage795-actual-wal-replay
+          python3 "$D/verify.py" verify stage795-record "$PWD/stage795-build/crc.so" | tee stage795-evidence/replay.log
+          cp stage795-record/result.json stage795-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage795-actual-r512-wal-record-only-unaccepted
+          path: stage795-evidence/
+          if-no-files-found: warn
