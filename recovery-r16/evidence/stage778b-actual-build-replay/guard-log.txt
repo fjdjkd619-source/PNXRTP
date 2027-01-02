@@ -1,0 +1,10 @@
+2027-01-02T10:50:34.4498547Z P121_STAGE773C_EXACT_RAW_GATE classes=17 unchangedMethods=142 allowedChanged=13 unallowed=0 oldAndNewClassPins=47 nativeRunBeforeGate=false
+2027-01-02T10:50:35.5499459Z P121_STAGE776_EXACT_METRICS_ARTIFACT {"actualCandidateEngineTracePins": true, "allMemberPinsExact": true, "exactGuardBuildEvidence": true, "helperSHA": "24985e0bafef4c4424402528848861b9bc69952db7bddc62f999dcf1c15da105", "metricsJarSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a", "noNativeRunHere": true, "sourceArtifact": 18457217207}
+2027-01-02T10:51:02.9781699Z P121_STAGE778B_SOURCE_DERIVATION exactInverse=true stage775b=7db20ddf4aa4e1ae1f3c9ca3f8fcd0162f9a6fe8fca0c8b6398f9551392198b0 output=194ad61adcad777603e51dfd9455cc323a59ae1e3a6baf80e08a1751774e80d1 nativeRun=false
+2027-01-02T10:51:05.1968207Z P121_STAGE763_PROFILE_READY nativeLevelSHA=8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482 noCoreOverlay=false
+2027-01-02T10:51:05.2475707Z P121_STAGE778B_BUILD_GUARD mode=off setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true
+2027-01-02T10:51:05.7131774Z P121_STAGE763_PROFILE_READY nativeLevelSHA=8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482 noCoreOverlay=false
+2027-01-02T10:51:05.7506644Z P121_STAGE778B_BUILD_GUARD mode=positive setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true
+2027-01-02T10:51:06.1106409Z P121_STAGE763_PROFILE_REFUSE guard=IllegalStateException
+2027-01-02T10:51:06.1441617Z P121_STAGE778B_BUILD_GUARD mode=missing-marker setupOnly=true ordinalPlanExact=true noServerOrLevelStarted=true
+2027-01-02T10:51:06.2721542Z P121_STAGE778B_BUILD_ONLY candidate payloads, activation setup contracts, no native

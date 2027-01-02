@@ -1,0 +1,214 @@
+{
+  "actualArtifactSHA": "34eff0186766a12ccbeef35cc1b084d15461fbf836050e35c26db6d37d97d2ed",
+  "actualProofSHA": "fb053645414bbd430006447558b93bce6d4ffde103c1be5d3225308d24d52fbd",
+  "payloadSHA": {
+    "org/powernukkitx/level/Level.class": "8915761fef1c31a258bbce183c76ea7ed55d2844d7bf5bc68d93034702802482",
+    "org/powernukkitx/scheduler/ServerScheduler.class": "30a515c3088665e653705344f80096de55d06e47a08767833081079448a16376",
+    "stage778/HeartbeatProbe$Session.class": "259c2bfc7f72a7ee02269209753b48adc46fc709e915a0f9c3067b4616b444c5",
+    "stage778/HeartbeatProbe.class": "a6c1de33c758b6b5829e95b255ba5f90aa569ce6173f6260dcc1cebace372c08",
+    "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class": "436df2fb609a40cae3607767c59c1c4c23293e433a79629b3e149d018f702162"
+  },
+  "Stage778AExactLevelAndScheduler": true,
+  "actualMetricsMethodsSame": [
+    "<clinit>()V",
+    "<init>(Ljava/nio/file/Path;Ljava/lang/reflect/Field;)V",
+    "arm(Lorg/powernukkitx/level/Level;IJJ)V",
+    "availableForContract()Z",
+    "csv([J)Ljava/lang/String;",
+    "digest(Ljava/io/InputStream;)Ljava/lang/String;",
+    "eligible(Lorg/powernukkitx/Player;Ljava/util/UUID;)Z",
+    "lambda$zeros$0(J)Z",
+    "marker(Ljava/nio/file/Path;Ljava/lang/String;)Z",
+    "refuse(Ljava/lang/String;)V",
+    "regular(Ljava/nio/file/Path;)Z",
+    "sameOwner(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+    "validLayout(Ljava/nio/file/Path;Ljava/nio/file/Path;)Z",
+    "validTraceImage(Ljava/nio/file/Path;)Z",
+    "validWindow(IIJJ[J[J)Z",
+    "zeros([J)Z"
+  ],
+  "actualMetricsMethodsChanged": [
+    "close()V",
+    "create()Lorg/powernukkitx/terra/probe/Stage763OwnerPhaseProbe;",
+    "observe(Lorg/powernukkitx/Server;Ljava/util/Map;)V",
+    "observeHeartbeat()Z",
+    "validHeartbeatImage(Ljava/nio/file/Path;)Z"
+  ],
+  "actualMetricsNineEntryPayloadInverse": true,
+  "metricsReencodedOverlaySHA": "66af1f0aee26678cd607d0d6bbd26ce2d75e64bce2558135604adbd70e6b0f2a",
+  "metricsCIOverlaySHA": "66af1f0aee26678cd607d0d6bbd26ce2d75e64bce2558135604adbd70e6b0f2a",
+  "helperSyncCollectSnapshotNormalizedExact": true,
+  "actualArmRefs": {
+    "prepare()Z": [
+      [
+        20,
+        178,
+        "stage778/HeartbeatProbe.CALLER:Ljava/lang/StackWalker;"
+      ],
+      [
+        23,
+        182,
+        "java/lang/StackWalker.getCallerClass:()Ljava/lang/Class;"
+      ],
+      [
+        322,
+        18,
+        "org/powernukkitx/level/Level"
+      ],
+      [
+        327,
+        18,
+        "org/powernukkitx/scheduler/ServerScheduler"
+      ],
+      [
+        332,
+        18,
+        "org/powernukkitx/Server"
+      ],
+      [
+        337,
+        19,
+        "org/powernukkitx/Player"
+      ]
+    ],
+    "armVerified(Lorg/powernukkitx/Server;)Z": [
+      [
+        22,
+        178,
+        "stage778/HeartbeatProbe.CALLER:Ljava/lang/StackWalker;"
+      ],
+      [
+        25,
+        182,
+        "java/lang/StackWalker.getCallerClass:()Ljava/lang/Class;"
+      ],
+      [
+        40,
+        184,
+        "org/powernukkitx/Server.getInstance:()Lorg/powernukkitx/Server;"
+      ],
+      [
+        47,
+        182,
+        "org/powernukkitx/Server.isPrimaryThread:()Z"
+      ],
+      [
+        54,
+        182,
+        "org/powernukkitx/Server.isLevelThreadMode:()Z"
+      ],
+      [
+        61,
+        182,
+        "org/powernukkitx/Server.getSettings:()Lorg/powernukkitx/config/ServerSettings;"
+      ],
+      [
+        64,
+        182,
+        "org/powernukkitx/config/ServerSettings.levelSettings:()Lorg/powernukkitx/config/category/LevelSettings;"
+      ],
+      [
+        67,
+        182,
+        "org/powernukkitx/config/category/LevelSettings.levelThread:()Z"
+      ],
+      [
+        94,
+        182,
+        "org/powernukkitx/Server.getOnlinePlayers:()Ljava/util/Map;"
+      ],
+      [
+        119,
+        192,
+        "org/powernukkitx/Player"
+      ],
+      [
+        132,
+        192,
+        "org/powernukkitx/Player"
+      ],
+      [
+        144,
+        184,
+        "stage778/HeartbeatProbe.eligible:(Lorg/powernukkitx/Player;Ljava/util/UUID;Ljava/lang/String;)Z"
+      ],
+      [
+        158,
+        184,
+        "stage778/HeartbeatProbe.eligible:(Lorg/powernukkitx/Player;Ljava/util/UUID;Ljava/lang/String;)Z"
+      ],
+      [
+        167,
+        182,
+        "org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;"
+      ],
+      [
+        179,
+        182,
+        "org/powernukkitx/Player.getLevel:()Lorg/powernukkitx/level/Level;"
+      ],
+      [
+        192,
+        182,
+        "org/powernukkitx/level/Level.getName:()Ljava/lang/String;"
+      ],
+      [
+        203,
+        182,
+        "org/powernukkitx/level/Level.isClosing:()Z"
+      ],
+      [
+        211,
+        182,
+        "org/powernukkitx/level/Level.isTickedByAnotherThread:()Z"
+      ],
+      [
+        222,
+        182,
+        "org/powernukkitx/level/Level.getGenerator:()Lorg/powernukkitx/level/generator/Generator;"
+      ],
+      [
+        239,
+        18,
+        "org/powernukkitx/level/Level"
+      ],
+      [
+        241,
+        19,
+        "tickingThread"
+      ],
+      [
+        285,
+        182,
+        "org/powernukkitx/level/Level.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+      ],
+      [
+        298,
+        182,
+        "org/powernukkitx/Server.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+      ],
+      [
+        321,
+        183,
+        "stage778/HeartbeatProbe$Session.<init>:(Lorg/powernukkitx/level/Level;Lorg/powernukkitx/scheduler/ServerScheduler;Ljava/lang/Thread;II)V"
+      ]
+    ]
+  },
+  "ciEnginePayloadInverse": {
+    "originalSHA": "b1099d2573e69d7b111dc0afdef505b164e0ceff6633fc654a415a604c0608ab",
+    "reencodedOverlaySHA": "2314267154f669d78bc0637a140dc01471ab5bba0a0a4aa6409e79eda2086c74",
+    "originalEntries": 44358,
+    "changedEntries": [
+      "org/powernukkitx/level/Level.class",
+      "org/powernukkitx/scheduler/ServerScheduler.class"
+    ],
+    "addedEntries": [
+      "stage778/HeartbeatProbe$Session.class",
+      "stage778/HeartbeatProbe.class"
+    ],
+    "payloadInverseExact": true,
+    "exactArchiveMetadataProven": false
+  },
+  "independentFullFixtureEngineReplay": false,
+  "nativeActivationAuthorized": false
+}
