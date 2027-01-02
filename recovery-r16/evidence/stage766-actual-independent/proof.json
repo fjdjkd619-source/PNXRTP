@@ -1,0 +1,1155 @@
+{
+  "allPhysicalWalBytes": 265635560,
+  "allPhysicalWalFrames": 643244,
+  "allZipCRC": true,
+  "archiveBytes": 25484074,
+  "archiveSha256": "a0aaf044625e923fad4ae8c040294f8ddda11fbca139a2813c7889c86e8d3097",
+  "coldRatios": {
+    "mixed-resume": 1.2033806442871176,
+    "resume": 1.1456457621856566
+  },
+  "exactFreshRawAckCommon": 113,
+  "exactMixedCombinedRawAckCommon": 149,
+  "markerIssues": {},
+  "mixedNewRawAckCommon": 36,
+  "positiveBothColdRadii": true,
+  "priorStage748AdditionalReplayedBytes": 163581628,
+  "priorStage748AdditionalReplayedFrames": 398518,
+  "productionAcceptance": false,
+  "results": {
+    "off": {
+      "fresh": {
+        "ackCanonicalSha256": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "ackCount": 113,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 2926,
+            "nr_throttled": 23,
+            "system_usec": 59551373,
+            "throttled_usec": 20900,
+            "usage_usec": 307693264,
+            "user_usec": 248141891
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 247775232,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2437070848,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 274,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 95643,
+        "complete": 112,
+        "deferredBeforeEntry": 4,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "79449bd1be7792a4e8df52e0c13d3a8e8b1c549f4d979ef951058a66ca935371",
+        "rawCount": 113,
+        "requests": 112,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 100,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [],
+          "results": []
+        },
+        "stage762Issues": [],
+        "startupSeconds": 23.515,
+        "verifiedCursorSeconds": 273.606,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSha256": "0d00753409d0edf21e6acf069c529f848328d75c5196846b976089b3f71ca771",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "wrappers": 116
+      },
+      "mixed": {
+        "ackCanonicalSha256": "e1f49d6482276beb5a8b0bfe6edd83c8e99b93b1ae220238de2fb8e39d9ad456",
+        "ackCount": 149,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 1458,
+            "nr_throttled": 19,
+            "system_usec": 27390470,
+            "throttled_usec": 19379,
+            "usage_usec": 162622280,
+            "user_usec": 135231809
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 61390848,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2014183424,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 127,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 33239,
+        "complete": 36,
+        "deferredBeforeEntry": 1,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 149,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "5eff3e9afc5d7278f6e28b381de90498b527f9ba41f4d2240e1cc1029931d370",
+        "rawCount": 36,
+        "requests": 36,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 28,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [],
+          "results": []
+        },
+        "stage762Issues": [],
+        "startupSeconds": 18.011,
+        "verifiedCursorSeconds": 126.659,
+        "walBytes": 35828017,
+        "walFrames": 85143,
+        "walSha256": "6a49c0a0532271456e476637789d3aed857734cd541e3b84d6b7bc8c4facb204",
+        "walTypes": {
+          "1": 84180,
+          "2": 407,
+          "3": 407,
+          "4": 149
+        },
+        "wrappers": 37
+      },
+      "mixed-resume": {
+        "ackCanonicalSha256": "e1f49d6482276beb5a8b0bfe6edd83c8e99b93b1ae220238de2fb8e39d9ad456",
+        "ackCount": 149,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 563,
+            "nr_throttled": 12,
+            "system_usec": 16593202,
+            "throttled_usec": 11441,
+            "usage_usec": 72322792,
+            "user_usec": 55729589
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 54763520,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2226737152,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 36,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 0,
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 149,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "rawCount": 0,
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 0,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [],
+          "results": []
+        },
+        "stage762Issues": [],
+        "startupSeconds": 17.761,
+        "verifiedCursorSeconds": 35.525,
+        "walBytes": 35828017,
+        "walFrames": 85143,
+        "walSha256": "6a49c0a0532271456e476637789d3aed857734cd541e3b84d6b7bc8c4facb204",
+        "walTypes": {
+          "1": 84180,
+          "2": 407,
+          "3": 407,
+          "4": 149
+        },
+        "wrappers": 0
+      },
+      "resume": {
+        "ackCanonicalSha256": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "ackCount": 113,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 518,
+            "nr_throttled": 23,
+            "system_usec": 15789656,
+            "throttled_usec": 8371,
+            "usage_usec": 75098175,
+            "user_usec": 59308518
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 53006336,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2106798080,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 1,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 29,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 0,
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "rawCount": 0,
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 0,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [],
+          "results": []
+        },
+        "stage762Issues": [],
+        "startupSeconds": 19.261,
+        "verifiedCursorSeconds": 29.521,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSha256": "0d00753409d0edf21e6acf069c529f848328d75c5196846b976089b3f71ca771",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "wrappers": 0
+      }
+    },
+    "on": {
+      "fresh": {
+        "ackCanonicalSha256": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "ackCount": 113,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 3026,
+            "nr_throttled": 14,
+            "system_usec": 59231777,
+            "throttled_usec": 10955,
+            "usage_usec": 288620429,
+            "user_usec": 229388651
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 189747200,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2559389696,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 286,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 95643,
+        "complete": 112,
+        "deferredBeforeEntry": 5,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "79449bd1be7792a4e8df52e0c13d3a8e8b1c549f4d979ef951058a66ca935371",
+        "rawCount": 113,
+        "requests": 112,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 106,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [],
+          "results": []
+        },
+        "stage762Issues": [],
+        "startupSeconds": 19.513,
+        "verifiedCursorSeconds": 286.658,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSha256": "47a6b776610a02546c6c483dd75114a50e57173e124d9fbdc58e6b75ebed909d",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "wrappers": 117
+      },
+      "mixed": {
+        "ackCanonicalSha256": "e1f49d6482276beb5a8b0bfe6edd83c8e99b93b1ae220238de2fb8e39d9ad456",
+        "ackCount": 149,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 1403,
+            "nr_throttled": 17,
+            "system_usec": 27797522,
+            "throttled_usec": 9858,
+            "usage_usec": 165468787,
+            "user_usec": 137671264
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 64942080,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2295590912,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 121,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 33239,
+        "complete": 36,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 149,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "5eff3e9afc5d7278f6e28b381de90498b527f9ba41f4d2240e1cc1029931d370",
+        "rawCount": 36,
+        "requests": 36,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 27,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [
+            {
+              "coords": 24,
+              "tick": 19
+            },
+            {
+              "coords": 24,
+              "tick": 20
+            },
+            {
+              "coords": 24,
+              "tick": 21
+            }
+          ],
+          "results": [
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 19,
+              "tick": 20
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 20,
+              "tick": 21
+            },
+            {
+              "accepted": false,
+              "coords": 24,
+              "readTick": 21,
+              "tick": 22
+            }
+          ]
+        },
+        "stage762Issues": [],
+        "startupSeconds": 17.762,
+        "verifiedCursorSeconds": 120.657,
+        "walBytes": 35828017,
+        "walFrames": 85143,
+        "walSha256": "c823be7bce39972b6aac274c25ed3eb5cbe847b8de03d4332067b8125969167c",
+        "walTypes": {
+          "1": 84180,
+          "2": 407,
+          "3": 407,
+          "4": 149
+        },
+        "wrappers": 36
+      },
+      "mixed-resume": {
+        "ackCanonicalSha256": "e1f49d6482276beb5a8b0bfe6edd83c8e99b93b1ae220238de2fb8e39d9ad456",
+        "ackCount": 149,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 504,
+            "nr_throttled": 13,
+            "system_usec": 16634496,
+            "throttled_usec": 17599,
+            "usage_usec": 69972205,
+            "user_usec": 53337708
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 54857728,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2360786944,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 29,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 0,
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 149,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "rawCount": 0,
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 0,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [
+            {
+              "coords": 24,
+              "tick": 21
+            },
+            {
+              "coords": 24,
+              "tick": 22
+            },
+            {
+              "coords": 24,
+              "tick": 23
+            },
+            {
+              "coords": 24,
+              "tick": 24
+            },
+            {
+              "coords": 24,
+              "tick": 25
+            },
+            {
+              "coords": 5,
+              "tick": 26
+            }
+          ],
+          "results": [
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 21,
+              "tick": 22
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 22,
+              "tick": 23
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 23,
+              "tick": 24
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 24,
+              "tick": 25
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 25,
+              "tick": 26
+            },
+            {
+              "accepted": true,
+              "coords": 5,
+              "readTick": 26,
+              "tick": 27
+            }
+          ]
+        },
+        "stage762Issues": [],
+        "startupSeconds": 17.763,
+        "verifiedCursorSeconds": 29.521,
+        "walBytes": 35828017,
+        "walFrames": 85143,
+        "walSha256": "c823be7bce39972b6aac274c25ed3eb5cbe847b8de03d4332067b8125969167c",
+        "walTypes": {
+          "1": 84180,
+          "2": 407,
+          "3": 407,
+          "4": 149
+        },
+        "wrappers": 0
+      },
+      "resume": {
+        "ackCanonicalSha256": "d651ab0d53431b6d050853e403dadbf682b09a064566709506d61b2e97d6e944",
+        "ackCount": 113,
+        "actualCgroupAfter": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 472,
+            "nr_throttled": 8,
+            "system_usec": 15488818,
+            "throttled_usec": 11188,
+            "usage_usec": 71575621,
+            "user_usec": 56086802
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 52985856,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 2212843520,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupBefore": {
+          "cpuStat": {
+            "burst_usec": 0,
+            "core_sched.force_idle_usec": 0,
+            "nice_usec": 0,
+            "nr_bursts": 0,
+            "nr_periods": 0,
+            "nr_throttled": 0,
+            "system_usec": 0,
+            "throttled_usec": 0,
+            "usage_usec": 0,
+            "user_usec": 0
+          },
+          "events": {
+            "frozen": 0,
+            "populated": 0
+          },
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          },
+          "memoryCurrentBytes": 0,
+          "memoryEvents": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0,
+            "sock_throttled": 0
+          },
+          "memoryPeakBytes": 0,
+          "swapCurrentBytes": 0
+        },
+        "actualCgroupLimits": {
+          "cpu.max": "300000 100000",
+          "memory.max": "6442450944",
+          "memory.swap.max": "0"
+        },
+        "actualDirectWallSecondsRough": 25,
+        "actualJavaCgroup": {
+          "actualJavaExecutable": true,
+          "cpuAffinity": [
+            0,
+            1,
+            2
+          ],
+          "limits": {
+            "cpu.max": "300000 100000",
+            "memory.max": "6442450944",
+            "memory.swap.max": "0"
+          }
+        },
+        "actualRawCells": 0,
+        "complete": 0,
+        "deferredBeforeEntry": 0,
+        "errors": 0,
+        "nativeExit": 0,
+        "pending": 0,
+        "persistedObservations": 113,
+        "policySha256": "b5f12e48649abbef22f58111c955bfdd83ff90dd889f7a9a988f9bbb26f25526",
+        "rawCanonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "rawCount": 0,
+        "requests": 0,
+        "runtimeReadySkips": 0,
+        "stage738Markers": 0,
+        "stage762Diagnostic": {
+          "abandoned": [],
+          "reads": [
+            {
+              "coords": 24,
+              "tick": 19
+            },
+            {
+              "coords": 24,
+              "tick": 20
+            },
+            {
+              "coords": 24,
+              "tick": 21
+            },
+            {
+              "coords": 17,
+              "tick": 22
+            }
+          ],
+          "results": [
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 19,
+              "tick": 20
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 20,
+              "tick": 21
+            },
+            {
+              "accepted": true,
+              "coords": 24,
+              "readTick": 21,
+              "tick": 22
+            },
+            {
+              "accepted": true,
+              "coords": 17,
+              "readTick": 22,
+              "tick": 23
+            }
+          ]
+        },
+        "stage762Issues": [],
+        "startupSeconds": 18.26,
+        "verifiedCursorSeconds": 25.768,
+        "walBytes": 30580873,
+        "walFrames": 75668,
+        "walSha256": "47a6b776610a02546c6c483dd75114a50e57173e124d9fbdc58e6b75ebed909d",
+        "walTypes": {
+          "1": 74867,
+          "2": 344,
+          "3": 344,
+          "4": 113
+        },
+        "wrappers": 0
+      }
+    }
+  },
+  "sameWorldColdWalPolicyByteExact": true,
+  "scope": "Independent exact Stage766 physical archive replay; no real Nexuz, copy of Stage748 DB, client or production acceptance"
+}
