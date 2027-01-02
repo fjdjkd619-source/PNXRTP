@@ -1,0 +1,1044 @@
+{
+  "scope": "independent retained cloud native fixture archive, exact B/T/C and near samples, independent hardware WAL replay; no performance/mobile/rendering/causality or release claim",
+  "seeds": {
+    "20261228": {
+      "arms": {
+        "off": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "9d0e93661109e2ae6b8695f50e74862457c1d13840d9e77d3ab578fd5bdaec23",
+          "decodeCount": 142,
+          "durableError": false,
+          "frameCount": 35,
+          "maxFrameToLocalSubmitNanos": 7011681,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 35,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.08279699999911827,
+                "gapCount": 3,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 8.41545459,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 54,
+                  "ready_used_prior_unique_client_decode": 117
+                },
+                "schedulerAgeSamples": 54
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.08158199999888893,
+                "gapCount": 3,
+                "matchedMovingDecodes": 8,
+                "maxGapSeconds": 14.928061588,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 38,
+                  "ready_used_prior_unique_client_decode": 196
+                },
+                "schedulerAgeSamples": 38
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.596190000000206,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 7.213682803,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 43,
+                  "ready_used_prior_unique_client_decode": 110
+                },
+                "schedulerAgeSamples": 43
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.06857099999979255,
+                "gapCount": 3,
+                "matchedMovingDecodes": 8,
+                "maxGapSeconds": 14.928673868,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 36,
+                  "ready_used_prior_unique_client_decode": 198
+                },
+                "schedulerAgeSamples": 36
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "dc6118714988749c2582908cbf01614bcc7208bb078b1ac22003eacf8bfadb14",
+          "rawProjectionCount": 144,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 144,
+            "canonicalAckMapSha256": "486706eff2bf89f8338803d6f0f3aad48c1aa747130fb3eb6159813454cdc42e",
+            "frameKinds": {
+              "1": 105127,
+              "2": 522,
+              "3": 522,
+              "4": 144
+            },
+            "frames": 106315,
+            "gzipSha256": "9bbdf5a4ad3650d52c123383b5beddb8f8a5e0073b7de81b933c88b422097153",
+            "rawBytes": 47527239,
+            "rawSha256": "322a82a894b7655009ffe7c5ee9e946106fbbe408a88e5f53a4790cf3fdb87c2"
+          },
+          "submittedCount": 35,
+          "totalFrameObserverNanos": 9797656,
+          "totalNearCategories": {
+            "native_not_ready": 171,
+            "ready_used_prior_unique_client_decode": 621
+          },
+          "uniqueMatchedCount": 35,
+          "unmatched": []
+        },
+        "off-cold": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "20af1d1b3bbb22bce9a3e0ac5d21ad3b89eade8aaf918870c66db7e490430b8a",
+          "decodeCount": 120,
+          "durableError": false,
+          "frameCount": 36,
+          "maxFrameToLocalSubmitNanos": 6097178,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 36,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.08113299999968149,
+                "gapCount": 3,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 8.936950239,
+                "maxObservedSchedulerRequestAgeMillis": 7805,
+                "nearCategories": {
+                  "native_not_ready": 64,
+                  "ready_used_prior_unique_client_decode": 98
+                },
+                "schedulerAgeSamples": 64
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07267299999875831,
+                "gapCount": 5,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 8.224234038,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 65,
+                  "ready_used_prior_unique_client_decode": 142
+                },
+                "schedulerAgeSamples": 65
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07795700000133365,
+                "gapCount": 3,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 8.934769652,
+                "maxObservedSchedulerRequestAgeMillis": 7808,
+                "nearCategories": {
+                  "native_not_ready": 59,
+                  "ready_used_prior_unique_client_decode": 103
+                },
+                "schedulerAgeSamples": 59
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07101699999839184,
+                "gapCount": 5,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 8.220234384,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 54,
+                  "ready_used_prior_unique_client_decode": 153
+                },
+                "schedulerAgeSamples": 54
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "90e36894cae4776055636620f9e77c8a9c78967f292d85f56bc664d18a288184",
+          "rawProjectionCount": 57,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 201,
+            "canonicalAckMapSha256": "f16da320578e6a652d0841e478f580510c2cfde8f5f8e81fed7bbbdf281d745c",
+            "frameKinds": {
+              "1": 150535,
+              "2": 684,
+              "3": 684,
+              "4": 201
+            },
+            "frames": 152104,
+            "gzipSha256": "248569f0154f019fc53602dd508170f75f0297e8d65fc42cf384ce3d9239fba1",
+            "rawBytes": 65694880,
+            "rawSha256": "ab0e54046064b5ab07bb5ea7634dd910c280c4be0ab9ca2aeba73c499bcc6e4b"
+          },
+          "submittedCount": 36,
+          "totalFrameObserverNanos": 12296893,
+          "totalNearCategories": {
+            "native_not_ready": 242,
+            "ready_used_prior_unique_client_decode": 496
+          },
+          "uniqueMatchedCount": 36,
+          "unmatched": []
+        },
+        "on": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "0eeb02ffac702bcf6976fba2551c9bb63b2845aed09a57182d88c76212c9bef4",
+          "decodeCount": 120,
+          "durableError": false,
+          "frameCount": 34,
+          "maxFrameToLocalSubmitNanos": 8522328,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 37,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07475999999951455,
+                "gapCount": 3,
+                "matchedMovingDecodes": 6,
+                "maxGapSeconds": 19.754675469,
+                "maxObservedSchedulerRequestAgeMillis": 594,
+                "nearCategories": {
+                  "native_not_ready": 61,
+                  "ready_used_prior_unique_client_decode": 182
+                },
+                "schedulerAgeSamples": 61
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.08009300000048825,
+                "gapCount": 4,
+                "matchedMovingDecodes": 9,
+                "maxGapSeconds": 7.116746956,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 18,
+                  "ready_used_prior_unique_client_decode": 153
+                },
+                "schedulerAgeSamples": 18
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.08845099999962258,
+                "gapCount": 3,
+                "matchedMovingDecodes": 6,
+                "maxGapSeconds": 19.749220471,
+                "maxObservedSchedulerRequestAgeMillis": 593,
+                "nearCategories": {
+                  "native_not_ready": 54,
+                  "ready_used_prior_unique_client_decode": 180
+                },
+                "schedulerAgeSamples": 54
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07741800000076182,
+                "gapCount": 4,
+                "matchedMovingDecodes": 12,
+                "maxGapSeconds": 7.095735928,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 15,
+                  "ready_used_prior_unique_client_decode": 174
+                },
+                "schedulerAgeSamples": 15
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "29529658e6f3069a43f21fc4476a9735de1a7f14fe867fc065ab9476a74903ca",
+          "rawProjectionCount": 117,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 117,
+            "canonicalAckMapSha256": "2b228a2a5042052e1893e952b31d4b47b9fc664b494b44720b7f520c0f6e33d9",
+            "frameKinds": {
+              "1": 107611,
+              "2": 529,
+              "3": 529,
+              "4": 117
+            },
+            "frames": 108786,
+            "gzipSha256": "0c3f1bd313d55dd9d4f55f1088514c5548e547e27bc5da4a769b77ff377cc2e1",
+            "rawBytes": 49016564,
+            "rawSha256": "491087724d52a683d0c15b513fb27ddbe7558e759e1938533ddbe4e20862e9c9"
+          },
+          "submittedCount": 34,
+          "totalFrameObserverNanos": 14503869,
+          "totalNearCategories": {
+            "native_not_ready": 148,
+            "ready_used_prior_unique_client_decode": 689
+          },
+          "uniqueMatchedCount": 37,
+          "unmatched": []
+        },
+        "on-cold": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "87edf42e0a91a50ac4cb2e512e1f68e2e063c16d3df482521c741b87207c06f4",
+          "decodeCount": 142,
+          "durableError": false,
+          "frameCount": 42,
+          "maxFrameToLocalSubmitNanos": 4606939,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 45,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07433099999980186,
+                "gapCount": 3,
+                "matchedMovingDecodes": 11,
+                "maxGapSeconds": 5.23520487,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 40,
+                  "ready_used_prior_unique_client_decode": 77
+                },
+                "schedulerAgeSamples": 40
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.0741569999991043,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 9.477778853,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 42,
+                  "ready_used_prior_unique_client_decode": 129
+                },
+                "schedulerAgeSamples": 42
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.08258500000010827,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 5.232507498,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 33,
+                  "ready_used_prior_unique_client_decode": 84
+                },
+                "schedulerAgeSamples": 33
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07083300000158488,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 9.480310466,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 36,
+                  "ready_used_prior_unique_client_decode": 135
+                },
+                "schedulerAgeSamples": 36
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "54816bfd11543f5b7e031c4f3732bbacf521b22a071b2b73fc74a28197e9e0b1",
+          "rawProjectionCount": 66,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 183,
+            "canonicalAckMapSha256": "a174504e5b3a94e1c7c265295a9687c514b2ec11f38b930b6b2472103dbb66da",
+            "frameKinds": {
+              "1": 154175,
+              "2": 680,
+              "3": 680,
+              "4": 183
+            },
+            "frames": 155718,
+            "gzipSha256": "ea9d9b116c0e562ae00862c9ec24188006beb8b2f72bc674dbe1f21b41077637",
+            "rawBytes": 66521191,
+            "rawSha256": "6428621e4a35eadf391486fb48ff3a427705fb7111eb383b02180779e98416af"
+          },
+          "submittedCount": 42,
+          "totalFrameObserverNanos": 7765603,
+          "totalNearCategories": {
+            "native_not_ready": 151,
+            "ready_used_prior_unique_client_decode": 425
+          },
+          "uniqueMatchedCount": 45,
+          "unmatched": []
+        }
+      },
+      "artifactId": 18435783968,
+      "coldPriorAcksExact": {
+        "off": 144,
+        "on": 117
+      },
+      "commonFreshRawAckExact": 96,
+      "originalDiagnosticIssues": [],
+      "originalDiagnosticSha256": "e5cc171870cab9eafb47bd20c8dfc7c41a9ca5720d34cfc8f26555c6340330ae",
+      "originalFunctionalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "originalMotionSha256": "c556e49e51de6dbfd0915dfbb887d5b8e3129b632d3010f3adf5cb0a328017c5",
+      "originalStrictMotionRed": true,
+      "zipBytes": 23343655,
+      "zipEntries": 57,
+      "zipSha256": "9c48a29edff96933ab885e28ae6c0f314278b4e47f9df2820eb56745093b3306"
+    },
+    "999": {
+      "arms": {
+        "off": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "deadce3551345a1102242a75cd202b5cb60cfc96ebd53992bb25ad9e951e0efa",
+          "decodeCount": 261,
+          "durableError": false,
+          "frameCount": 44,
+          "maxFrameToLocalSubmitNanos": 8360644,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 48,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.06617299999925308,
+                "gapCount": 2,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 11.325756034,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 126
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07611900000119931,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 5.382918335,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 108
+                },
+                "schedulerAgeSamples": 0
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": 0.08697699999902397,
+                "gapCount": 2,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 11.3253312,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 126
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": 0.926021999999648,
+                "gapCount": 3,
+                "matchedMovingDecodes": 11,
+                "maxGapSeconds": 5.378209191,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 108
+                },
+                "schedulerAgeSamples": 0
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "31cf4baced1cb70981caecd33c3ad2159a469ff120bd74264fb0c8f4ab02231e",
+          "rawProjectionCount": 201,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 201,
+            "canonicalAckMapSha256": "e48d78de52d24620f5e2e1574c998e92fcd082a60de9d26e3ce1a389ad36db4f",
+            "frameKinds": {
+              "1": 170470,
+              "2": 715,
+              "3": 715,
+              "4": 201
+            },
+            "frames": 172101,
+            "gzipSha256": "96bf6b067a84ca1eb2a0a2d29a7e01ebcf4bed6e10174183199f93d3421c1fa8",
+            "rawBytes": 70283457,
+            "rawSha256": "4c4976f906bb8ad89f8fa1de8e750439c55818768c514d115abe502336f17d92"
+          },
+          "submittedCount": 44,
+          "totalFrameObserverNanos": 16148614,
+          "totalNearCategories": {
+            "ready_used_prior_unique_client_decode": 468
+          },
+          "uniqueMatchedCount": 48,
+          "unmatched": []
+        },
+        "off-cold": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "0eb3f27b3d663ddd60c3e0f676548c4535fc28b739e7ecc58e47385fff5fa850",
+          "decodeCount": 306,
+          "durableError": false,
+          "frameCount": 32,
+          "maxFrameToLocalSubmitNanos": 8319702,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 58,
+          "nativeDiagnosticPositive": false,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [
+            "sampled member has no exact unique client decode/submission"
+          ],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.0682809999998426,
+                "gapCount": 4,
+                "matchedMovingDecodes": 18,
+                "maxGapSeconds": 7.598028314,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 234
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07687499999883585,
+                "gapCount": 3,
+                "matchedMovingDecodes": 11,
+                "maxGapSeconds": 6.085060265,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 135
+                },
+                "schedulerAgeSamples": 0
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07970099999874947,
+                "gapCount": 4,
+                "matchedMovingDecodes": 18,
+                "maxGapSeconds": 7.695662909,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 252
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": 0.06230199999845354,
+                "gapCount": 3,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 6.107393289,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 135
+                },
+                "schedulerAgeSamples": 0
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "3a5a68153cec6e63385982273b0d2fff883ac61db9aefca34b6b469ba4986bb0",
+          "rawProjectionCount": 154,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 355,
+            "canonicalAckMapSha256": "845da4ba3102158a8e1f9e7cc35c756eddcfd6f48e8feeae5e516cdacf281053",
+            "frameKinds": {
+              "1": 220570,
+              "2": 946,
+              "3": 946,
+              "4": 355
+            },
+            "frames": 222817,
+            "gzipSha256": "c0ad718e1b0adc0c25ffa265cd139c26df495a89fadf7f60328cb3201b4bfb20",
+            "rawBytes": 92920772,
+            "rawSha256": "a075fb5460f7e5809f43a09123330d1ebab48bbfdffe388e66a65ceb5d8d0429"
+          },
+          "submittedCount": 32,
+          "totalFrameObserverNanos": 9279316,
+          "totalNearCategories": {
+            "ready_used_prior_unique_client_decode": 756
+          },
+          "uniqueMatchedCount": 57,
+          "unmatched": [
+            {
+              "bWallMs": 1798850936717,
+              "clientArm": {
+                "at": 1111622075933,
+                "name": "R16FixtureB",
+                "wallMs": 1798850936761
+              },
+              "firstCoordinateDecode": {
+                "bytes": 22887,
+                "clientNanos": 1111586622387
+              },
+              "member": {
+                "bucket": 0,
+                "bytes": 22887,
+                "dim": 0,
+                "frame": 1,
+                "key": "41c135f6cc1dc228f4bed87f4f58f235c2f7289a4c0f516a072a47f52b790c3b",
+                "name": "R16FixtureB",
+                "sections": 8,
+                "sid": "88acab7444fd4c84b6a3fb3175927e39",
+                "x": 13,
+                "z": -5
+              },
+              "preClientArmCoordinateObserved": true,
+              "tWallMs": 1798850936725
+            }
+          ]
+        },
+        "on": {
+          "ambiguous": [],
+          "canonicalExactMatchesSha256": "7b0d904071548afa2166696ed09c5dbafcc47fbb9e9eeb73f960778106a19299",
+          "decodeCount": 278,
+          "durableError": false,
+          "frameCount": 47,
+          "maxFrameToLocalSubmitNanos": 8634020,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 52,
+          "nativeDiagnosticPositive": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07591300000058254,
+                "gapCount": 2,
+                "matchedMovingDecodes": 13,
+                "maxGapSeconds": 3.955937123,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 6,
+                  "ready_used_prior_unique_client_decode": 57
+                },
+                "schedulerAgeSamples": 6
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07547500000146101,
+                "gapCount": 1,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 8.754389951,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 72
+                },
+                "schedulerAgeSamples": 0
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.09833100000105333,
+                "gapCount": 2,
+                "matchedMovingDecodes": 15,
+                "maxGapSeconds": 3.956714413,
+                "maxObservedSchedulerRequestAgeMillis": 0,
+                "nearCategories": {
+                  "native_not_ready": 3,
+                  "ready_used_prior_unique_client_decode": 60
+                },
+                "schedulerAgeSamples": 3
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.0811070000017935,
+                "gapCount": 1,
+                "matchedMovingDecodes": 10,
+                "maxGapSeconds": 8.758107001,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 72
+                },
+                "schedulerAgeSamples": 0
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "70616625bb81db38e6a0749458c23f7776a7e337fb7a9d11050ba2d31f78193d",
+          "rawProjectionCount": 210,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 210,
+            "canonicalAckMapSha256": "b507b402d948bc7884636d0c202d1d3e15a485a2563a8b3227ca627e68b7aaca",
+            "frameKinds": {
+              "1": 172587,
+              "2": 726,
+              "3": 726,
+              "4": 210
+            },
+            "frames": 174249,
+            "gzipSha256": "0d8c44afda783804ed1833c7e12e793105c28f62185ff36aa40d8c193ba8e20e",
+            "rawBytes": 71204939,
+            "rawSha256": "fb2b17678fde98efd7d8ebb550feec7216d903d111739c10165a0eab0eca406d"
+          },
+          "submittedCount": 47,
+          "totalFrameObserverNanos": 19281412,
+          "totalNearCategories": {
+            "native_not_ready": 9,
+            "ready_used_prior_unique_client_decode": 261
+          },
+          "uniqueMatchedCount": 52,
+          "unmatched": []
+        },
+        "on-cold": {
+          "ambiguous": [
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 808541442725,
+                  "seq": 72,
+                  "wallMs": 1798850633681
+                },
+                {
+                  "clientNanos": 854343785563,
+                  "seq": 101,
+                  "wallMs": 1798850679483
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850633680,
+                  "frame": 6,
+                  "tWallMs": 1798850633680
+                }
+              ],
+              "packet": [
+                "R16FixtureA",
+                "6adebc0905900ed7c0a8822606635d90f5a26ab0e495683504f46ca313d7e2f3",
+                0,
+                18,
+                -6,
+                8,
+                25103
+              ]
+            },
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 808592766292,
+                  "seq": 75,
+                  "wallMs": 1798850633732
+                },
+                {
+                  "clientNanos": 855544460157,
+                  "seq": 104,
+                  "wallMs": 1798850680684
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850633727,
+                  "frame": 6,
+                  "tWallMs": 1798850633728
+                }
+              ],
+              "packet": [
+                "R16FixtureB",
+                "6adebc0905900ed7c0a8822606635d90f5a26ab0e495683504f46ca313d7e2f3",
+                0,
+                18,
+                -6,
+                8,
+                25103
+              ]
+            },
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 802679315535,
+                  "seq": 40,
+                  "wallMs": 1798850627818
+                },
+                {
+                  "clientNanos": 854343167760,
+                  "seq": 88,
+                  "wallMs": 1798850679482
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850679479,
+                  "frame": 8,
+                  "tWallMs": 1798850679479
+                }
+              ],
+              "packet": [
+                "R16FixtureA",
+                "6c74b72ccd0404285d54dd729a693ff7a3d3fd0df51e0f485f6c657cd0d4b46e",
+                0,
+                13,
+                -7,
+                8,
+                21187
+              ]
+            },
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 803007130466,
+                  "seq": 48,
+                  "wallMs": 1798850628146
+                },
+                {
+                  "clientNanos": 854343258918,
+                  "seq": 90,
+                  "wallMs": 1798850679482
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850679479,
+                  "frame": 8,
+                  "tWallMs": 1798850679479
+                }
+              ],
+              "packet": [
+                "R16FixtureA",
+                "34c23aae35467399cdea1ee2d4c89701989a6926c3dd00fb64f05c7958ab762f",
+                0,
+                12,
+                -7,
+                8,
+                22877
+              ]
+            },
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 802677361356,
+                  "seq": 42,
+                  "wallMs": 1798850627816
+                },
+                {
+                  "clientNanos": 855543820944,
+                  "seq": 91,
+                  "wallMs": 1798850680683
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850680680,
+                  "frame": 8,
+                  "tWallMs": 1798850680681
+                }
+              ],
+              "packet": [
+                "R16FixtureB",
+                "6c74b72ccd0404285d54dd729a693ff7a3d3fd0df51e0f485f6c657cd0d4b46e",
+                0,
+                13,
+                -7,
+                8,
+                21187
+              ]
+            },
+            {
+              "decodedInstances": [
+                {
+                  "clientNanos": 803009400954,
+                  "seq": 51,
+                  "wallMs": 1798850628149
+                },
+                {
+                  "clientNanos": 855543920810,
+                  "seq": 93,
+                  "wallMs": 1798850680683
+                }
+              ],
+              "memberFrames": [
+                {
+                  "bWallMs": 1798850680680,
+                  "frame": 8,
+                  "tWallMs": 1798850680681
+                }
+              ],
+              "packet": [
+                "R16FixtureB",
+                "34c23aae35467399cdea1ee2d4c89701989a6926c3dd00fb64f05c7958ab762f",
+                0,
+                12,
+                -7,
+                8,
+                22877
+              ]
+            }
+          ],
+          "canonicalExactMatchesSha256": "1d89b7137795a2ed984c529c86229fc8f5b7b38a42584f58bb9c835d1075bf47",
+          "decodeCount": 221,
+          "durableError": false,
+          "frameCount": 16,
+          "maxFrameToLocalSubmitNanos": 11758745,
+          "maxObservedQueuedBeforeBytes": 0,
+          "memberCount": 32,
+          "nativeDiagnosticPositive": false,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "originalDiagnosticIssues": [
+            "ambiguous repeated fingerprints retained, not counted as positive",
+            "sampled member has no exact unique client decode/submission"
+          ],
+          "phase": {
+            "R16FixtureA": {
+              "survival-sprint": {
+                "clockDriftMs": -0.07749400000102469,
+                "gapCount": 3,
+                "matchedMovingDecodes": 6,
+                "maxGapSeconds": 17.748508336,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 288
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.0832300000001851,
+                "gapCount": 2,
+                "matchedMovingDecodes": 5,
+                "maxGapSeconds": 17.21640994,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 189
+                },
+                "schedulerAgeSamples": 0
+              }
+            },
+            "R16FixtureB": {
+              "survival-sprint": {
+                "clockDriftMs": -0.08318399999916437,
+                "gapCount": 3,
+                "matchedMovingDecodes": 6,
+                "maxGapSeconds": 17.555185805,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 288
+                },
+                "schedulerAgeSamples": 0
+              },
+              "survival-walk": {
+                "clockDriftMs": -0.07592300000032992,
+                "gapCount": 2,
+                "matchedMovingDecodes": 7,
+                "maxGapSeconds": 16.221616116,
+                "maxObservedSchedulerRequestAgeMillis": null,
+                "nearCategories": {
+                  "ready_used_prior_unique_client_decode": 180
+                },
+                "schedulerAgeSamples": 0
+              }
+            }
+          },
+          "rawProjectionCanonicalSha256": "3c31d8d8872c6cd5d5bc5913e8902e579a799809db5bcbfff3b2178843bccb08",
+          "rawProjectionCount": 105,
+          "serverExit": 0,
+          "stoppedWal": {
+            "acks": 315,
+            "canonicalAckMapSha256": "cb3beb23e176d318f1608d11b0aa1eb4c259deb7b7c1cf34216ff355b75c49ce",
+            "frameKinds": {
+              "1": 192118,
+              "2": 811,
+              "3": 811,
+              "4": 315
+            },
+            "frames": 194055,
+            "gzipSha256": "57c2e2f89f69c4bfcb100bb80d23b232db924e42b55abc16f85356af4c2ef20b",
+            "rawBytes": 80056519,
+            "rawSha256": "c518a90097daefa97a38f40927a24f2cf7bde0f7b591c1fbc32ada97e5ed270c"
+          },
+          "submittedCount": 16,
+          "totalFrameObserverNanos": 16191570,
+          "totalNearCategories": {
+            "ready_used_prior_unique_client_decode": 945
+          },
+          "uniqueMatchedCount": 24,
+          "unmatched": [
+            {
+              "bWallMs": 1798850621031,
+              "clientArm": {
+                "at": 796225913932,
+                "name": "R16FixtureA",
+                "wallMs": 1798850621365
+              },
+              "firstCoordinateDecode": {
+                "bytes": 22877,
+                "clientNanos": 795899883762
+              },
+              "member": {
+                "bucket": 0,
+                "bytes": 22877,
+                "dim": 0,
+                "frame": 1,
+                "key": "d4f8dff4ee145749e5ba754d7a7ae8e4c969512fc716669d5baec3e72839f373",
+                "name": "R16FixtureA",
+                "sections": 8,
+                "sid": "10e4154c9a894124b37d66352369899a",
+                "x": 14,
+                "z": -6
+              },
+              "preClientArmCoordinateObserved": true,
+              "tWallMs": 1798850621039
+            },
+            {
+              "bWallMs": 1798850621172,
+              "clientArm": {
+                "at": 796225913932,
+                "name": "R16FixtureA",
+                "wallMs": 1798850621365
+              },
+              "firstCoordinateDecode": {
+                "bytes": 22862,
+                "clientNanos": 796039200107
+              },
+              "member": {
+                "bucket": 0,
+                "bytes": 22862,
+                "dim": 0,
+                "frame": 2,
+                "key": "20786aaa98746222afd10c7ddbd9d7ea6e0809725081c85aef07659ffa827cad",
+                "name": "R16FixtureA",
+                "sections": 8,
+                "sid": "10e4154c9a894124b37d66352369899a",
+                "x": 13,
+                "z": -6
+              },
+              "preClientArmCoordinateObserved": true,
+              "tWallMs": 1798850621173
+            }
+          ]
+        }
+      },
+      "artifactId": 18436670281,
+      "coldPriorAcksExact": {
+        "off": 201,
+        "on": 210
+      },
+      "commonFreshRawAckExact": 158,
+      "originalDiagnosticIssues": [
+        "off-cold: sampled member has no exact unique client decode/submission",
+        "on-cold: ambiguous repeated fingerprints retained, not counted as positive",
+        "on-cold: sampled member has no exact unique client decode/submission"
+      ],
+      "originalDiagnosticSha256": "d505ff814f03caea0290174649b65036706a4d5c504ca0555df1d6e32529a8fd",
+      "originalFunctionalIssues": [],
+      "originalMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: actual co-travel gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on-cold: actual co-travel gate red"
+      ],
+      "originalMotionSha256": "7c16b91d12bc368cbdcd47be29a4cbacbb98a695923c442ce6f37d7f51278ba8",
+      "originalStrictMotionRed": true,
+      "zipBytes": 31031123,
+      "zipEntries": 57,
+      "zipSha256": "c821a2ae8602d14c512bcafc26fbdb7aa4b813e6758d2f3712fb865bcd9e1aa8"
+    }
+  }
+}
