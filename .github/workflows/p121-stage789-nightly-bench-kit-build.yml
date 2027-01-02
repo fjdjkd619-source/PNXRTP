@@ -1,0 +1,50 @@
+name: P121 Stage789 isolated nightly finite benchmark kit build-only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage789-nightly-bench-kit-build.yml','recovery-r16/candidates/stage789-nightly-bench-kit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact archived Stage774 kit and actual Stage786 plugin, no server access
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage789-input
+          for pair in '18455893523 base.zip' '18465898504 candidate.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage789-input/$file"
+          done
+          echo '66924cbf47cf3d970ea8ac175430f26171a14e36bd93288bc12dfdec643fcde5  stage789-input/base.zip' | sha256sum -c
+          echo 'ab91c2b8e59624e57178476bc5b0d493151d28465125934a8b369fc27bc280f8  stage789-input/candidate.zip' | sha256sum -c
+      - name: Exact deterministic overlay; original launchers, pack, worlds config and mode bits unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage789-nightly-bench-kit
+          python3 "$D/build.py" stage789-input/base.zip stage789-input/candidate.zip stage789-output
+          echo '4d97c54f922acef2217a98a1a07b714b44c0d3d1872578a506dbbe2ca5aa978f  stage789-output/PNXRTP-STAGE789-NIGHTLY-BENCHMARK-ONLY.zip' | sha256sum -c
+          python3 "$D/verify.py" stage789-input/base.zip stage789-input/candidate.zip stage789-output
+      - name: Wrapper contract using only a temporary stub, no Java or server
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage789-nightly-bench-kit
+          bash -n "$D/start-nightly-prewarm.sh"
+          bash "$D/test-launcher.sh" "$D/start-nightly-prewarm.sh" | tee stage789-output/wrapper-contract.log
+          grep -qx 'STAGE789_WRAPPER_CONTRACT_PASS positives=2 negatives=13 isolatedCanonicalRoot=true explicitNightly=true defaultOff=true noJava=true' stage789-output/wrapper-contract.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage789-nightly-benchmark-kit-build-only-unaccepted
+          path: stage789-output/
+          if-no-files-found: error
+          compression-level: 0

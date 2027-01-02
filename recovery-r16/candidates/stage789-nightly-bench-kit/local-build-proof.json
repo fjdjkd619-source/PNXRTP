@@ -1,0 +1,73 @@
+{
+  "status": "BUILD_ONLY_STRUCTURAL_VALIDATION_NOT_ACCEPTED",
+  "baseArtifact": 18455893523,
+  "baseOuterSha256": "66924cbf47cf3d970ea8ac175430f26171a14e36bd93288bc12dfdec643fcde5",
+  "baseInnerSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+  "candidateArtifact": 18465898504,
+  "candidateOuterSha256": "ab91c2b8e59624e57178476bc5b0d493151d28465125934a8b369fc27bc280f8",
+  "candidateJarSha256": "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0",
+  "archiveSha256": "4d97c54f922acef2217a98a1a07b714b44c0d3d1872578a506dbbe2ca5aa978f",
+  "archiveBytes": 122479672,
+  "unchangedFiles": 1984,
+  "baseEntries": 1991,
+  "resultEntries": 1993,
+  "changedOldNewSha256": {
+    "ENGINE_SHA256SUMS": [
+      "d4e8e850005bfb6ba2f151276a3575dc89739006b25cbc73a73f83158104ac49",
+      "a35e6c86d73d37642813766e3559a94bed9976a49640f855bf60bc63b3a81e2a"
+    ],
+    "MANIFEST.json": [
+      "e7a56c39e9b688ea50bd76f85c289a6af0df197fcc5fc601232ea0a258ac96a5",
+      "2d805a409fc32081d97a28ac6e20293b4cc1041f06c8556a511bab58f059a898"
+    ],
+    "SHA256SUMS": [
+      "8649d17135e2f1d0fbdcdae83fd14250cb515f0a650cc5706de9f34960ac049b",
+      "a9e51626111b1264b6762cc56dc99427610c5e432121747ab4f5c79591c76c92"
+    ],
+    "plugins/PNXRTP-1.2.0-P121.jar": [
+      "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941",
+      "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0"
+    ]
+  },
+  "addedSha256": {
+    "STAGE789-NIGHTLY-BENCHMARK-RU.md": "3718a14985458922b0c785415701b2b43fd810e92be6909e8140acb61d0d4cd6",
+    "start-nightly-prewarm.sh": "320e9aee1b36aaec0147832962b6c7e54d952c6db2cef23b6e23251c99a5a53f"
+  },
+  "pluginJarClassDelta": {
+    "added": {
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Config.class": "cf76294424348b52ef3a772c990f5b01791f007571d69eb9bdff4e76eb56619c",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Pending.class": "c43d971b8c453cc35d0cb8c1ebccf0f16ba4c20a3e82cb81a360b720cb786ccb",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Sample.class": "ccd6c6d09c05685531e62d9d052e928e533ca0da2653e58865af453abd9625d9",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Scan.class": "4e807d9107d7a053ced48e0c5a59ca88d5502f5505f60e461655344d14f98789",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786.class": "bd7b20728e42ae18c6b5a4a71c9a03ad99a636054f3695bf63535e5cd3a5046e"
+    },
+    "changed": {
+      "ru/leshaxarisha/pnxrtp/PNXRTP$1.class": "3d702055ea67cf8f77a9863f598d68dc13111de4b38aa812aabc11a57f764af3",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$SavedPoint.class": "9b772feca3b6def818bc1836fb249bb821d2d2d6271e8d77ed67b41ea3c7a3f4",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$WorldIndex.class": "5b5c9a9b9c04d2fa85b07345d08f6bfd5aa033982f0f8601bacfae337f373150",
+      "ru/leshaxarisha/pnxrtp/PNXRTP.class": "78f5c756341cc81fe624a01b67e19f29ca08ec6006fcc721f60b024b61b0cd2c"
+    },
+    "nativeRun": false,
+    "productionAcceptance": false,
+    "unchanged": 24
+  },
+  "allExistingModeBitsPreserved": true,
+  "allExistingCreateSystemPreserved": true,
+  "completeHashTablesVerified": true,
+  "engineHashRows": 1935,
+  "archiveHashRows": 1989,
+  "duplicateOrUnsafeEntries": 0,
+  "zipCrcPass": true,
+  "twoIndependentSerializationsEqual": true,
+  "normalLauncherBytesUnchanged": true,
+  "priorStage774WrapperBytesUnchanged": true,
+  "seedConfigBytesUnchanged": true,
+  "networkAndAuthBytesUnchanged": true,
+  "oldArchivesUnchanged": true,
+  "includesExistingWorlds": false,
+  "productionAcceptance": false,
+  "actualAcceptedDrainBoundaryProven": false,
+  "actualJoinTested": false,
+  "runtimeExecuted": false,
+  "realHostAccessed": false
+}
