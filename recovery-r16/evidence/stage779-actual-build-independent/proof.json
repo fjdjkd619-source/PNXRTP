@@ -1,0 +1,61 @@
+{
+  "artifactSHA": "42d32eca824dc2827ca783660481524bcdd14270aef7b07f00b451d3d5db993e",
+  "members": {
+    "classes/org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.class": "343d8bb53572f4f8ec74726617eb6fe6028178747b5fa6709a0fd310d3374bac",
+    "classes/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample.class": "7ec536f76f9901dbdc2294c2af4d47ccdca4657c0b52134a840529c162baafeb",
+    "classes/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$State.class": "0bdbe152e9b317e4174e2c5e85a975a33c0845e5ede1ac5747ff3ae85d53cdea",
+    "classes/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779.class": "237ea9ec0e9a01141c88b77f3a74cf4d0b0cff6fe48d31ac0192efbf7248e7a5",
+    "classes/org/powernukkitx/terra/crosschunk/finalize/PnxCrossChunkFinalizer.class": "ecd0ed4964ec8fdacdbbda6cd07de7a706c5c11573080c8cae3ee9bc3d7d2ca5",
+    "proof/baseline.log": "9e8cb9406d0418c09a3a9d1d91d4329153fdf27ff7ce797709dae8e9f1146595",
+    "proof/contract.log": "4c9ae003aaa3e0ada851a58092e84d89a86188de28478639be7d5c530fc0a832",
+    "proof/inverse.log": "bbdd4ed2f797ba0c14827f4131214483fe67f63f258c21e13658714cdf88e4af",
+    "proof/link.log": "893de11080a0acb52292d0cfd8f2e9aaed1bedfddb293d9a6d4d8e4fde4a08ef",
+    "proof/off.log": "6afdedf73a0393d176b63f5339d3d51ff1a7bf9c9b4e584ca8fd25ac835de3a6",
+    "proof/on.log": "ccb1f30c2900f83273cd6182db3d7e17b53a921495e9c6e402bf78a37c246a99",
+    "proof/overlay.log": "ae9ed9d2a208eb595da07a4e7998aa3ab5a7c582864c33a4842271b5f2f0461f"
+  },
+  "baseline": {
+    "baselineEntryCount": 6339,
+    "entryInventorySHA": "16448256b60e0a000f1941f3e3dd7671740b0694c2eff1a9e600da888fe0220e",
+    "historicalZIP": "fb7d384c9d706bdf960d8792aab78a67156c56085aac3c9205295f4b14170db4",
+    "nativeRun": false,
+    "reencodedZIP": "6b24960e8ee5365028f18fbcbeb56f778460640838c11d0d35f8b9453ee847ad",
+    "stage712Pins": {
+      "org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class": "181e10b7c5f3990fe1783d37e9fbacf2e3497b3a0779dab948b230c43f9881ce",
+      "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class": "59fc8cedc7b3d7f8b322fce9259a9ce9d3778af7c55d1c807cb1117056215ee3",
+      "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class": "bb3a80abd886a7e90a5ad50bfc94e9cf7aa5654151c1388d9bdf146b89091fc1"
+    }
+  },
+  "overlay": {
+    "added": {
+      "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample.class": "7ec536f76f9901dbdc2294c2af4d47ccdca4657c0b52134a840529c162baafeb",
+      "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$State.class": "0bdbe152e9b317e4174e2c5e85a975a33c0845e5ede1ac5747ff3ae85d53cdea",
+      "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779.class": "237ea9ec0e9a01141c88b77f3a74cf4d0b0cff6fe48d31ac0192efbf7248e7a5"
+    },
+    "baselineEntries": 6339,
+    "baselineReencodedZipSHA": "6b24960e8ee5365028f18fbcbeb56f778460640838c11d0d35f8b9453ee847ad",
+    "changed": {
+      "org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.class": "343d8bb53572f4f8ec74726617eb6fe6028178747b5fa6709a0fd310d3374bac",
+      "org/powernukkitx/terra/crosschunk/finalize/PnxCrossChunkFinalizer.class": "ecd0ed4964ec8fdacdbbda6cd07de7a706c5c11573080c8cae3ee9bc3d7d2ca5"
+    },
+    "historicalStage776AdapterZipSHA": "fb7d384c9d706bdf960d8792aab78a67156c56085aac3c9205295f4b14170db4",
+    "nativeRun": false,
+    "newZipSHA": "e77317c4e3bdfb7994a8251a42839f772cffc3aa0aaeee03c65146d3d004c976",
+    "productionAcceptance": false
+  },
+  "syntheticRows": [
+    "P121_STAGE779_PERSIST id=1 startAtMs=1798886153312 endAtMs=1798886153312 elapsedNs=26249 phaseNs=9848,4188,2174,1934,1743,1493,1432,1744,1693 terminal=8 coordinatorReturn=2 originalReturned=true valid=true",
+    "P121_STAGE779_PERSIST id=2 startAtMs=1798886153330 endAtMs=1798886153330 elapsedNs=6702 phaseNs=2515,3767,0,0,0,0,0,0,420 terminal=8 coordinatorReturn=1 originalReturned=true valid=true",
+    "P121_STAGE779_PERSIST id=3 startAtMs=1798886153330 endAtMs=1798886153330 elapsedNs=3647 phaseNs=2024,1292,331,0,0,0,0,0,0 terminal=2 coordinatorReturn=0 originalReturned=false valid=true",
+    "P121_STAGE779_PERSIST id=4 startAtMs=1798886153330 endAtMs=1798886153330 elapsedNs=1573 phaseNs=1573,0,0,0,0,0,0,0,0 terminal=0 coordinatorReturn=0 originalReturned=false valid=false",
+    "P121_STAGE779_CONTRACT ON synthetic normal/early/failure/invalid/nonowner exact"
+  ],
+  "inverseReported": [
+    "P121_STAGE779_INVERSE exact target=persist(Lorg/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator$Prepared;Ljava/util/function/Supplier;)V old=0b0ad678cc4b43d02084a281c6d58326e8c967e62168a28d1705b92bf01401c6 new=343d8bb53572f4f8ec74726617eb6fe6028178747b5fa6709a0fd310d3374bac inverse=f6de600da2057943ce2346f3141104f145a12541b02c756332484a471664be9d markers={ack=1, ackReturned=1, blockEntity=1, coordinatorEntry=1, entity=1, physics=1, returnAck=1, returnEarly=1, save=1}",
+    "P121_STAGE779_INVERSE exact target=lambda$publishAfterStorageComplete$1(Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/util/concurrent/CompletableFuture;)V old=76eb95021a1988a1df12c49c6545205ac7b38d5982646f0593108d5fd94cbc18 new=ecd0ed4964ec8fdacdbbda6cd07de7a706c5c11573080c8cae3ee9bc3d7d2ca5 inverse=7dea9e7665fbebd9ba0c84efcb13379f2cca6f45cd7266687e6436abb31077a7 markers={scheduled=1}"
+  ],
+  "nativeRun": false,
+  "run": 53285435086,
+  "job": 165017611084,
+  "artifact": 18460299042
+}
