@@ -1,0 +1,7 @@
+# Stage745b fixture lifecycle correction only
+
+The original Stage745 run 53237007128 remains red. Both FROZEN first native mutation tests failed in JournalShardedIndex.publishShard -> put with "Journal write path is outside the registered process-wide root"; native owner pairs were skipped. Evidence artifacts 18440479448 (999) and 18440317748 (20261228). Both compiled the exact pinned helper, verified exact candidate class and inverse, 44 unrelated methods and 6336 unrelated jar entries. This establishes no native performance or correctness parity.
+
+The unchanged JournalCommittedDiskUsage source blob 3c54a224be2868b068c2e4d9b3d9c4bc8a6fb609 registers a real canonical dedicated directory via registerRoot; admission requires registeredRoot and descendant paths, lazily invokes reconcileRoot on first use. Production PlacementJournal normally registers the root. The helper mutation fixture opens a bare JournalShardedIndex directly and omitted this lifecycle step. This changes only the test fixture: before opening it, register the newly created local temporary directory's toRealPath as this standalone JVM's sole root. Existing cleanup, writes, reads, immutable key, corruption, frozen/OFF/ON/ON-quiet, exact overlay, fixed12 native/cold pair, ACK/raw/physical WAL/identity checks and all source/binary hash pins remain unchanged. No reset, admission bypass or production alteration.
+
+Java25 and native owner timing remain pending Stage745b execution. Cloud only, not a Nexuz deployment or production acceptance.
