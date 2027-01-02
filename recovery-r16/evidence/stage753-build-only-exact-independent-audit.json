@@ -1,0 +1,69 @@
+{
+  "scope": "Stage753 build-only actual artifact independent audit; no native run, no host, no selection",
+  "run": 53245902171,
+  "head": "72680679eeb10593e66881e6aa294c289a7ef6d2",
+  "artifact": 18443893005,
+  "artifactSha256": "99d1c99cd7af7b842b3fd027a5e9339f9ba07f479df99a0ca952b74950d5259b",
+  "zipEntries": 20,
+  "zipCRC": true,
+  "zipUnique": true,
+  "allTwelveHelperClassSHAExact": true,
+  "proof": {
+    "added": [
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Discovery.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Match.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Target.class"
+    ],
+    "baseStage749CoreSha256": "babf01e3378e2a70d93fcd5f41d5f2d9a4c80f072637340568e6df1b862b62d2",
+    "changed": [
+      "org/powernukkitx/level/generator/ExactBarrierRank749$1.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$2.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class",
+      "org/powernukkitx/level/generator/ExactBarrierRank749.class"
+    ],
+    "classes": {
+      "org/powernukkitx/level/generator/ExactBarrierRank749$1.class": "0f0e033e22f4a47894a56fcc29a36ee737ae851ea9169c2012b7a113c8c5fd9d",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$2.class": "a499ef84eff2d75314424bb98adc3c3fec8bbdf164463f92f506c47b24fb0948",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$AdapterFields.class": "fe6991a606afd8f29aed23d35a7d9e41ebcdeb40794bb4003722f35dba608d79",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Answer.class": "0e6a82532078b4ac14b6cffc421f1e50699f54d39b8ac8a39724deac633ea10f",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Decision.class": "06b76f233a62e4ccf65739823dd466e4867a47dac1b2f6f697610555859a2b69",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Discovery.class": "dfe8bcbd9b0ccdeeb0b48ee0b79e0ccf6a2812d0719fb1358902c41c48d93899",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Eligible.class": "95c9a79b4fd0a86d3472cc71b29dad08fe5bbae4581d7d65a6e8ebaac73621dd",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Fields.class": "79ec6db34d3c9d5d7ad02f10faa5ab4ca469d0aa85f6bb681b97d0c2bb4ba814",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Match.class": "19872c5d26a8a4d11929d21a352eb33ba6799372544ff9503f1c96a989805a81",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Root.class": "9c4b589953bfe7d232ebdef12fb473cea16abdd0bf5584635b252d4730d511aa",
+      "org/powernukkitx/level/generator/ExactBarrierRank749$Target.class": "8a090d515eef1fc8458c90a05936f5c196a5ad4590f7647fd2cb18e37f8a2f3d",
+      "org/powernukkitx/level/generator/ExactBarrierRank749.class": "86d4d1cc7b22e1e18bce407c065968bc69ed958d8079f8538a43d176122f6dbe"
+    },
+    "nativeRun": false,
+    "productionAcceptance": false,
+    "scope": "Stage753 build-only exact all-near helper",
+    "selected": false,
+    "stage749ManagerSHA256": "e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720",
+    "stage753TestCoreSha256": "46f72e921407dacbc0414e58aa27737ce2c5a60396d45cbe3a54385191e17d1c"
+  },
+  "rawBuildLogPins": {
+    "exact-input.log": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73",
+    "753-base749.log": "2304a6871bbb789ac4ff42f0ac349168cc924a01da286a9a6853000706f171d8",
+    "749-adapter-bindings.log": "b315042ce5c6c12bbfd6531e04828767c6aaa5daabfabfd76f40524dc122d1d3",
+    "753-base749-proof.json": "54606b8d893dfef994bfe4097d64113763c8f684dca45b9fb6c4554ca8c5929c",
+    "753-source.log": "4fda41092c5e1c281852a9152493ebf67885878daacd15b302b279ab2b23d189",
+    "753-overlay.log": "a88581d7892e1c7394bddbf34ba90c70cad09e93021e3c51963bac6bc000d968",
+    "753-overlay-proof.json": "492441879bb0ca8c629f50592bf3ed8f98f7d5f35414bdf0bd1eba181c374ac6",
+    "753-contract.log": "75f68b69560a66c64fc5a5be3bde1a1380e1ef6ead38f919578a1028b4e0b09d"
+  },
+  "independentDisassembly": {
+    "manager": "Exact Stage749 manager bytecode hash unchanged e36230ed81f75046c1ece48645125061ee47bb9365ccf0528ec2c35b960f8720, previous source position proof remains.",
+    "helper": "choose discovery call87 once; candidate call153 loop Map.putIfAbsent188 once per existing candidate; targetCheckCap341, rotation targetIndex366; tryLock381 immediate return on failure, adapter unlock409/431/441 before Map.get518 and native current671; revalidation tryLock689, unlock717/782/792 before current825; stillNear104 inside current. Exactly one swap call1030 under ENABLED. Static properties stage753.allNearAnchorRank and stage753.allNearAnchorTrace. No added request/wake/slots.",
+    "syntheticFairnessContracts": 100000,
+    "syntheticGeometryContracts": 100000,
+    "actualJava25Verify": true,
+    "selection": false
+  },
+  "limitations": "Exact compiled/linkage/permutation/geometry evidence only. Stage752 original strict red both and no current native Stage753 action proof or gameplay result."
+}
