@@ -1,0 +1,423 @@
+{
+  "scope": "Stage703 actual pinned base JARs, unchanged BE classes in Stage796; static analysis only, no runtime, no host, no acceptance",
+  "sourceRef": "f4e4c49a334491e336f271d7d0e15f19e73c9577",
+  "sourceRegistryBlob": "a6630e97affd3e4ee3f60a87b74c1c9494c3e09b",
+  "sourceRegistryClassBlobs": {
+    "BlockEntityFurnace": "0408a15bb5c02641953275e4a006ec3a95d24984",
+    "BlockEntityChest": "c6fdb1fcf8739afd19b67787de4df2afcd67da34",
+    "BlockEntitySign": "6efdde3b7630135ef0f245374ad02da71e4b944c",
+    "BlockEntityEnchantTable": "789430c35ab5a0c92fe0cf1bc17b9c643911d589",
+    "BlockEntitySkull": "60130bb4dc2113a1fd94dcf0577199d1b78ef56e",
+    "BlockEntityFlowerPot": "b752bb3c43620fc5b24d5e8092601c9419fb47e3",
+    "BlockEntityBrewingStand": "6b24e78fb48adc7f388df605d42e1edc54dd09be",
+    "BlockEntityItemFrame": "d1b104d910534ffe7ecfa8b1f6f2f3c1ca6df94f",
+    "BlockEntityCauldron": "40a5b2e080840ee2ef0844ddcb25dd0243f3d3f9",
+    "BlockEntityEnderChest": "8ba291f8b6777408ba72f84d8914daa676e6ce74",
+    "BlockEntityBeacon": "b4d427e2f26517f92c45f5f209cc5fa54b9e0b3e",
+    "BlockEntityPistonArm": "46ef75b82c8fe304cd1c4b9c097c51c471eff3f3",
+    "BlockEntityPotentSulfurBlock": "df43fca516331b228d3dcabc3304fffaa73253c0",
+    "BlockEntityComparator": "444c5947b4453b9e1da3f734d114bdb6f491f98e",
+    "BlockEntityHopper": "9e718baf62698d0c40744a3f3c9dbbc4a322d867",
+    "BlockEntityBed": "fd166e55c0ac9c32221d9ebad2b8d6f76e4d5e04",
+    "BlockEntityJukebox": "fd1fa73e18cd1ebc6c3aa2e6f0685cf1622535fc",
+    "BlockEntityShulkerBox": "5b1999e1e7e7f57e9ed3bf805089c648f4d45107",
+    "BlockEntityBanner": "c2fc5fab084fe2988a8edb18a50eef884ca61b9e",
+    "BlockEntityMusic": "74db99b6cba880fe2847fe7e1986f0c1ff72df58",
+    "BlockEntityMobSpawner": "10bccd376292c733924f53280e4ba99d599e3340",
+    "BlockEntityCreakingHeart": "0c1a74e2b20be5dee5692f1fa9d9f26d47981805",
+    "BlockEntityLectern": "d7133acabc5e54349d27e9edef70856cece09b42",
+    "BlockEntityBlastFurnace": "55cc6be8ea569d167f43877467e40b608bcdeaed",
+    "BlockEntitySmoker": "05772766193b29801cd7884129ba0254e41f1a75",
+    "BlockEntityBeehive": "3b22523c562a7a155e25b9c270feaa00024519f8",
+    "BlockEntityConduit": "b1fb9639dfa774200dbc717d8ace609effbfee0a",
+    "BlockEntityBarrel": "bd3e8ad3815a38b0d91fff7605627ad64ff8223e",
+    "BlockEntityCampfire": "bebfe14df913a3737c596d2761964bcbfdfd1d46",
+    "BlockEntityBell": "8f1505a9f9e2d84cb66207ce22e9391987a910d3",
+    "BlockEntityDaylightDetector": "8bd35683ad8635c6a31ba3b9f4b2e5121511154c",
+    "BlockEntityDispenser": "e9fc2d18ad35425d0e2608b6c4b92df7295e9914",
+    "BlockEntityDropper": "57e3d37c8a4ca4c6395c8940f0e03d2fe7e8e88f",
+    "BlockEntityMovingBlock": "2337018f38918f86942eae3ee00b08d0dc844ec0",
+    "BlockEntityLodestone": "7503f2fc2654b0a3f41a3bc1b6c4d6c53994dd04",
+    "BlockEntityEndPortal": "5e92d150ad8e40a8d221c758af3d113c01c167d0",
+    "BlockEntityEndGateway": "e0e506ab00ecd960e5b46aff7b0e5fdfc254cc60",
+    "BlockEntityCommandBlock": "2faea3c8dececa4eb5aecf7f837b03e435f73922",
+    "BlockEntitySculkSensor": "3b6e5b7fc31e76b150659ef1a9dc4edb406acbeb",
+    "BlockEntityCalibratedSculkSensor": "6f85d571b42ab948bc79a060b4953f0982fb2de2",
+    "BlockEntitySculkCatalyst": "57e6f65317c490df2078ae856a6c98e4fd4fcc5a",
+    "BlockEntitySculkShrieker": "342030ad856b1a4faedd89b73459ff5e8de64cfa",
+    "BlockEntitySporeBlossom": "f548c0c56f22def26dd71d61841ab73f22b4135d",
+    "BlockEntityStructureBlock": "85935619922512642379d619dc0aefcb923da97e",
+    "BlockEntityGlowItemFrame": "2e6bda270abfb27d28293d13c695a22af29f0a61",
+    "BlockEntityHangingSign": "d1fd840d97aea4c5c2c42378eb6195cedfedc3bf",
+    "BlockEntityChiseledBookshelf": "4c1600efa3a0e891e0d2b29ce6e49abcfe81594e",
+    "BlockEntityDecoratedPot": "69d6a2da5cab77b0ee3787fad10d515e0fb6831f",
+    "BlockEntityCrafter": "714b630b8936e88558f489adbcbfbaf694c3be04",
+    "BlockEntityCopperGolemStatue": "842cfb9903c3f045a20cc0448a41751beb6244af",
+    "BlockEntityShelf": "b7bad3dfd44a342bfdb0d811683beef0f72e3c89",
+    "BlockEntityTrialSpawner": "85fcf83cb28cc36d7f9a1b2779cc6cd7b3a2904c",
+    "BlockEntityVault": "1afb056a3fcff1ca97ead7f63344dd0641571d08",
+    "BlockEntityBrushable": "e06f2fe0fc3351e977f72a40b8ac809a78728b5e"
+  },
+  "sourceCompoundTagBlob": "e7ea30db19a635ac6311a75c943e9adef5894bbb",
+  "sourceBlockEndGatewayBlob": "824da447a0da4feee745b0e396bc9d3518f7df45",
+  "artifact": {
+    "id": 18424709368,
+    "outerSHA256": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+    "kitSHA256": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+    "coreSHA256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "adapterSHA256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0"
+  },
+  "classes": {
+    "org/powernukkitx/blockentity/BlockEntityEndGateway.class": {
+      "sha256": "4b4b104f242693d7f5ef33a2a6b4cc688a455b3da73fe5b6986cf98d29e3a72d",
+      "methods": [
+        {
+          "name": "loadNBT",
+          "desc": "()V",
+          "sha256": "bfa6d85e28d1e1fa00265c396989eea4dfd18799b4eb24bf37e594a3bf2cd77a"
+        }
+      ]
+    },
+    "org/powernukkitx/block/BlockEndGateway.class": {
+      "sha256": "99ff20e4bc089063b0101296410b7a10e6eae7bc300aebd528be808bd3996607",
+      "methods": [
+        {
+          "name": "createBlockEntity",
+          "desc": "(Lorg/powernukkitx/nbt/tag/CompoundTag;[Ljava/lang/Object;)Lorg/powernukkitx/blockentity/BlockEntityEndGateway;",
+          "sha256": "649875d517d5b36ee016ec719da50c19328b5c4b96133e05d0e641daad4ec9f2"
+        },
+        {
+          "name": "createBlockEntity",
+          "desc": "(Lorg/powernukkitx/nbt/tag/CompoundTag;[Ljava/lang/Object;)Lorg/powernukkitx/blockentity/BlockEntity;",
+          "sha256": "6f4f5150b302218e3449ab6730f0fcd81bbdd1306528cb9028e9216add252e42"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntitySculkSensor.class": {
+      "sha256": "db63a6959ef92d2b5e7290b43214281e09a498989ef15041bdea9b939ab9a91a",
+      "methods": [
+        {
+          "name": "initBlockEntity",
+          "desc": "()V",
+          "sha256": "56543bc2d8513bab2288b5fcc4dcede34b00e6dc6dc970db03394f21f0acd5af"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntityCalibratedSculkSensor.class": {
+      "sha256": "24b68cddc1407efe7689823645c7fa08e8ec0d68fb3ebf1adb6db548c74d6108",
+      "methods": [
+        {
+          "name": "initBlockEntity",
+          "desc": "()V",
+          "sha256": "7af99fcd480458743bd82b66281100ac8a5ebc07fd0d956438463e1aaf4bca04"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntitySculkShrieker.class": {
+      "sha256": "a6e3334c612e5a53be499338bc05abc7104496e1521a8f99d8c0992becda99fa",
+      "methods": [
+        {
+          "name": "initBlockEntity",
+          "desc": "()V",
+          "sha256": "d35258a3c3977726af0065c675ecae3b80985ad0063f0039e98da40294df1d07"
+        }
+      ]
+    },
+    "org/powernukkitx/block/BlockSculkSensor.class": {
+      "sha256": "7d6c37d4145c293f0e048b69188dbf2fda2b26c861916f861136629bceb5b015",
+      "methods": [
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntitySculkSensor;",
+          "sha256": "e6afef7fe3a1cd68783c1938d0bb609497968cde664400df4ec4c181635c06d1"
+        },
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntity;",
+          "sha256": "f3b575e9a32300e128aa9ceccf5d12e582e2a9b03e5b7b82fc631654628299f3"
+        }
+      ]
+    },
+    "org/powernukkitx/block/BlockCalibratedSculkSensor.class": {
+      "sha256": "4f7d1d7f771d55d6e42449cc8e6b0dd79681878ac5dc1db7874deb18a3ce6a6c",
+      "methods": [
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntityCalibratedSculkSensor;",
+          "sha256": "60e7ce79f98a86f4b6b92dfcfdd606b4e3be60606364228cc938a7655b9cf388"
+        },
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntity;",
+          "sha256": "fc183053201c2fca967a4b9c3418c8f3750afc13efc49f804185ba9acbc462e1"
+        }
+      ]
+    },
+    "org/powernukkitx/block/BlockSculkShrieker.class": {
+      "sha256": "ef2c97b5ded6ff3d479503cfc03fed51f96dd5369a9704dc23a046547589aaf7",
+      "methods": [
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntitySculkShrieker;",
+          "sha256": "6a776211c4fb57238b7340000d4272550a94f2048725f5062cb6bd07becc2cca"
+        },
+        {
+          "name": "createBlockEntity",
+          "desc": "()Lorg/powernukkitx/blockentity/BlockEntity;",
+          "sha256": "1b128b1d2e7890357cec081f05d137fe332502e29bc80790b73113f359c2a602"
+        }
+      ]
+    },
+    "org/powernukkitx/level/vibration/VibrationListenerStorage.class": {
+      "sha256": "37cfcd895797a14d11e40ebb4c54092565b8d2e9e92cce0e964097bf68dc0555",
+      "methods": [
+        {
+          "name": "createInitialData",
+          "desc": "()Lorg/powernukkitx/nbt/tag/CompoundTag;",
+          "sha256": "abf29ec2806268cff9e87a73f31726a17bf786b2a18d868dd4d456a77a4ed498"
+        },
+        {
+          "name": "createIdle",
+          "desc": "()Lorg/powernukkitx/nbt/tag/CompoundTag;",
+          "sha256": "b1df5d2bd367eac10256b82337f8bcc53d9f97113e5474b419b64a03bd374b1a"
+        },
+        {
+          "name": "getListener",
+          "desc": "(Lorg/powernukkitx/nbt/tag/CompoundTag;)Lorg/powernukkitx/nbt/tag/CompoundTag;",
+          "sha256": "1fa1c11b6e06fb36ec046914316039738764e72ba939a56564215097631e0016"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntityTrialSpawner.class": {
+      "sha256": "39c991c506b91a35fae3860eb7b1ceeb3aefebdce2e2b675fb75e668b98ce736",
+      "methods": [
+        {
+          "name": "loadNBT",
+          "desc": "()V",
+          "sha256": "2f1f0e07051acb1183d963ac1e9323e40218d11d62b6c6b46a8ed1d9a4c06e72"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntityVault.class": {
+      "sha256": "8a0df7c095f3c1b633324d4c94b1e32326d8dc57413ad1b831f19b9f62561472",
+      "methods": [
+        {
+          "name": "loadNBT",
+          "desc": "()V",
+          "sha256": "06c09c0c8e15ad3e5b8bbbc03cda8d6e706ceaef128e725bc5a297051b83f623"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntityBrushable.class": {
+      "sha256": "f4bafaf49f25a8ad51243c5029c963f1dbf79e0a599086d4007acab5915839d2",
+      "methods": [
+        {
+          "name": "loadNBT",
+          "desc": "()V",
+          "sha256": "8fc9fcbbc2f572cb5f5aa1b35c56428a4b839bb1b4a99c3dd440f9a2713cb0ad"
+        }
+      ]
+    },
+    "org/powernukkitx/blockentity/BlockEntityDecoratedPot.class": {
+      "sha256": "edbaa4b93569a8e12d8fee924e3f74b3d76f5304629ea6c95972aed40d659bee",
+      "methods": [
+        {
+          "name": "loadNBT",
+          "desc": "()V",
+          "sha256": "7928b2c0e9c95d78073a24ef0f07d27d9662d6c74734e22b63644d50a62fceec"
+        },
+        {
+          "name": "getSpawnCompound",
+          "desc": "()Lorg/powernukkitx/nbt/tag/CompoundTag;",
+          "sha256": "0840917fbcd0898038d9753f49ea012644026aba43565588db7b22e5bf1b48ef"
+        }
+      ]
+    },
+    "org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityIntentApplier.class": {
+      "sha256": "5686ee2ea6135761b24382b485af5f6f0e41449262975a0b5c01906eba58e9b7",
+      "methods": [
+        {
+          "name": "apply",
+          "desc": "(Lorg/powernukkitx/level/format/IChunk;Ljava/util/NavigableMap;)Lorg/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityIntentApplier$Batch;",
+          "sha256": "0f604b6903aadaf726b998156a59cbfb60a034d27764eca6dab9261a7e04acb5"
+        }
+      ]
+    },
+    "org/powernukkitx/terra/crosschunk/journal/pnx/PnxBlockEntityNbtCodec.class": {
+      "sha256": "fcdf57d0f4035e715ba949ed190a4033efd25c34808129070ce1db3a26b182b7",
+      "methods": [
+        {
+          "name": "decode",
+          "desc": "([B)Lorg/powernukkitx/nbt/tag/CompoundTag;",
+          "sha256": "1ec885fffd887bfd95fa9d41a06a2d1317fe809a3a2362f91c9fa27f9508c8e4"
+        },
+        {
+          "name": "toIntent",
+          "desc": "(IIILjava/lang/String;Lorg/powernukkitx/nbt/tag/CompoundTag;)Lorg/powernukkitx/terra/crosschunk/journal/BlockEntityIntent;",
+          "sha256": "034f5fc6bc7237158073e7ec5acb40c73c914d90ee27ebaf9326dae6dbe9192c"
+        }
+      ]
+    },
+    "org/powernukkitx/terra/delegate/PNXServerWorld.class": {
+      "sha256": "72d2dd58fa110bdc113c79365889af05d99c81001f3ee7d48ba93ef2206a4732",
+      "methods": [
+        {
+          "name": "captureDefaultBlockEntityIntents",
+          "desc": "(Lorg/powernukkitx/terra/delegate/PNXServerWorld$PlacementTransaction;Ljava/util/List;)V",
+          "sha256": "c85ad25ae3a90dc1cc07556bdf19944396036b104cebf5971515f9ed5c5e35ca"
+        }
+      ]
+    }
+  },
+  "moreActualClasses": {
+    "BlockEntityMovingBlock": {
+      "sha256": "deed0d900027942289e04c04a1be47412b7672bd344c6874ada8a577bd3dc8ba",
+      "loadNBT": "b751d8a6aa4acf658f8ce32299dc6773cdffa938c80fc320a71ef67fe1e7164a"
+    },
+    "BlockEntity": {
+      "sha256": "f76161efc3595aa23d598c578a571fbc0ebadd56ef4d563aff01605701b80a0c",
+      "ctor": "4d8f38947547564eee143f638b640b890d26ce604b90f16c3ed376f1327490c3"
+    },
+    "CompoundTag": {
+      "sha256": "f29e7cd3f9750ec74d8d12df63537eb8d7e3d402a993f46e92291cb2ab70d770",
+      "getCompoundDefault": "bcf8c25273fcef60f6f79c3dfb9ea885fbdabbca506ef5b7bad39b174c9ec553",
+      "getCompoundWithDefault": "4bb7bccd45613f2fae80ed28880ceeac94cf42c1e0b7092643812b33230966ff"
+    },
+    "BlockEntityBrushable": {
+      "sha256": "f4bafaf49f25a8ad51243c5029c963f1dbf79e0a599086d4007acab5915839d2",
+      "loadNBT": "8fc9fcbbc2f572cb5f5aa1b35c56428a4b839bb1b4a99c3dd440f9a2713cb0ad"
+    },
+    "BlockEntitySpawnable": {
+      "sha256": "20ad3d58d858fe69125b6bcd3f4acfa0c0338a650c2bacd643496885124d9aa2",
+      "initBlockEntity": "298f1bec46a9c4e40e70b11e8c972e4925515ba5005aba383e5c46d8e812f727"
+    }
+  },
+  "pack": {
+    "filesBySuffix": {
+      "yml": 1250,
+      "tesf": 607,
+      "schem": 25,
+      "md": 9,
+      "txt": 1,
+      "none": 1
+    },
+    "gzipSchem": 25,
+    "zeroLiteral": [
+      "end_gateway",
+      "calibrated_sculk_sensor",
+      "moving_block"
+    ],
+    "sculkFloraSHA256": "3acd8dede50d158d2bb0b206b0b1b7f494c142debbbf5a74705d343b3d94bc20",
+    "dragonOathSHA256": "f5ce8de61f9b4db740aaa88165f594db485a4bcc2da707fb218df862c1fdad0b",
+    "suspiciousSandSHA256": "311fb884a245d28fa7620435133a6f1091607fdcfe6de68cee505fc3114a36b3",
+    "actualMatches": [
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/biomes/cave/ancient_caves.yml {('suspicious_sand', 'suspicious_sand'): 1, ('suspicious_gravel', 'suspicious_gravel'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/biomes/cave/fantasy/fantasy_deepslate_abyss.yml {('suspicious_sand', 'suspicious_sand'): 1, ('suspicious_gravel', 'suspicious_gravel'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/features/geological/deposits/deposits/suspicious/suspicious_gravel.yml {('suspicious_gravel', 'suspicious_gravel'): 2, ('minecraft:suspicious_gravel', 'suspicious_gravel'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/features/geological/deposits/deposits/suspicious/suspicious_sand.yml {('suspicious_sand', 'suspicious_sand'): 2, ('minecraft:suspicious_sand', 'suspicious_sand'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/features/misc/trial_ruin_remnants.yml {('minecraft:suspicious_sand', 'suspicious_sand'): 1, ('minecraft:suspicious_gravel', 'suspicious_gravel'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/features/vegetation/sculk/sculk_flora.yml {('minecraft:sculk_shrieker', 'sculk_shrieker'): 1, ('minecraft:sculk_catalyst', 'sculk_catalyst'): 1, ('minecraft:sculk_sensor', 'sculk_sensor'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_pearl_vault.tesf {('vault', 'vault'): 2}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_amethyst_rootshaft_mining_city.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_astral_sky_citadel.tesf {('minecraft:trial_spawner', 'trial_spawner'): 1, ('minecraft:vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_aureate_reliquary.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_blueglass_icehouse.tesf {('vault', 'vault'): 8}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_boreal_crown.tesf {('minecraft:vault', 'vault'): 4, ('minecraft:trial_spawner', 'trial_spawner'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_dawnwater_capital.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_dragon_oath.tesf {('minecraft:vault', 'vault'): 4, ('minecraft:trial_spawner', 'trial_spawner'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_fivefold_hand_sanctuary.tesf {('vault', 'vault'): 20}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_gilded_heron_viaduct.tesf {('vault', 'vault'): 8}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_golden_phoenix_ascension_citadel.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_hollow_star_abyss.tesf {('minecraft:vault', 'vault'): 4, ('minecraft:trial_spawner', 'trial_spawner'): 1, ('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_hourglass_gardens.tesf {('minecraft:vault', 'vault'): 4, ('minecraft:trial_spawner', 'trial_spawner'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_jade_lotus_water_sanctuary.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_jade_rain_pyramid_city.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_leviathan_cage.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_obsidian_scorpion_bastion.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_opaline_shell_court.tesf {('vault', 'vault'): 20}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_orichalcum_orrery.tesf {('vault', 'vault'): 8}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_prism_colossus.tesf {('minecraft:vault', 'vault'): 4, ('minecraft:trial_spawner', 'trial_spawner'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_saffron_sandglass_works.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_savanna_sundial_caravan_court.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_siltreed_canal_gateworks.tesf {('vault', 'vault'): 16}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_stormglass_observatory.tesf {('vault', 'vault'): 4}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_r16_author_tidebreak_harbour.tesf {('vault', 'vault'): 20}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/fantasy/fantasy_wraithbone_ossuary.tesf {('vault', 'vault'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/geological/deposits/suspicious/suspicious_gravel.tesf {('minecraft:suspicious_gravel', 'suspicious_gravel'): 3}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/geological/deposits/suspicious/suspicious_gravel_deposit.yml {('minecraft:suspicious_gravel', 'suspicious_gravel'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/geological/deposits/suspicious/suspicious_sand.tesf {('minecraft:suspicious_sand', 'suspicious_sand'): 3}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/geological/deposits/suspicious/suspicious_sand_deposit.yml {('minecraft:suspicious_sand', 'suspicious_sand'): 1}",
+      "PACKMATCH plugins/PNX-Terra/packs/OVERWORLD/structures/misc/desert_well/desert_well.tesf {('minecraft:suspicious_sand', 'suspicious_sand'): 2}"
+    ],
+    "scannedFiles": 1893,
+    "gzipDecodedFiles": 25,
+    "gzipFailurePolicy": "uncaught exception aborts audit",
+    "actualExitCode": 0,
+    "tokenTotals": {
+      "brushable": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "calibrated_sculk_sensor": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "decorated_pot": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "end_gateway": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "moving_block": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "piston_arm": {
+        "literalOccurrences": 0,
+        "matchingFiles": 0
+      },
+      "sculk_catalyst": {
+        "literalOccurrences": 1,
+        "matchingFiles": 1
+      },
+      "sculk_sensor": {
+        "literalOccurrences": 1,
+        "matchingFiles": 1
+      },
+      "sculk_shrieker": {
+        "literalOccurrences": 1,
+        "matchingFiles": 1
+      },
+      "suspicious_gravel": {
+        "literalOccurrences": 10,
+        "matchingFiles": 6
+      },
+      "suspicious_sand": {
+        "literalOccurrences": 12,
+        "matchingFiles": 7
+      },
+      "trial_spawner": {
+        "literalOccurrences": 6,
+        "matchingFiles": 6
+      },
+      "vault": {
+        "literalOccurrences": 175,
+        "matchingFiles": 26
+      }
+    },
+    "literalTotals": {
+      "minecraft:sculk_catalyst": 1,
+      "minecraft:sculk_sensor": 1,
+      "minecraft:sculk_shrieker": 1,
+      "minecraft:suspicious_gravel": 6,
+      "minecraft:suspicious_sand": 8,
+      "minecraft:trial_spawner": 6,
+      "minecraft:vault": 24,
+      "suspicious_gravel": 4,
+      "suspicious_sand": 4,
+      "vault": 151
+    }
+  }
+}
