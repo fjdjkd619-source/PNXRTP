@@ -1,0 +1,1618 @@
+{
+  "scope": "independent exact Stage744 native hosted synthetic Bedrock fixture evidence; bounded diagnostic only; not Nexuz, phone, speed, selection or production acceptance",
+  "run": 53237820942,
+  "head": "7a3bc8442d676b037adfcb908774aba8bb085f94",
+  "productionAcceptance": false,
+  "selected": false,
+  "seeds": {
+    "999": {
+      "artifactId": 18441451891,
+      "archiveSha256": "ebef873130abafc136adbe42ae8f75e52b863ab4d7a8b58c1035f9283e0dad25",
+      "nativeAdapterSha256": "4aa47659ada86d16c307e7f9fcef953194e65c78a2d11166855142efe9a3a344",
+      "nativeAdapterEntryDigest": "003f236181007ccc52cf96c0cefe86249cb98495b4bfc3aef1f4d009c3d5736f",
+      "addonSha256": "112e1e4b569ba473a673739c5e01aff893047398741d5eddc8c5944eebf18eec",
+      "nativeAddonEntryDigest": "66e211b28bbcfc0241b8bee8f8b12d11d68962356b269bbc2cc0dc94b94d7980",
+      "addonTree": "7fc896884cd7245282ee4aa64e32bf6f965e8d9cf1fe99bde29c474a36afdea2",
+      "addonDelta": {
+        "changed": [
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class"
+        ],
+        "added": [
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$Sample.class",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$State.class",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744.class"
+        ],
+        "removed": [],
+        "classPins": {
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class": "dda50e2c646c3dcdf1c32b869255798015cf79750e134d7d4c8f51a72f2ab5db",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744.class": "c2a68439f3ed27ccd432ab0e1e45511ea4acd3fec84098bc2e60607893d5c503",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$State.class": "592d857fc42d49282530d216c267024063243a03f754524d61dd0f1ac0e294fe",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$Sample.class": "128ec067c339b60b349e7e26dcbbecd8d18e6cc31e0949eae3b033358318b7d7"
+        }
+      },
+      "adapterDelta": {
+        "changed": [
+          "org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.class",
+          "org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class"
+        ],
+        "added": [
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class",
+          "org/powernukkitx/terra/crosschunk/bounds/Stage724bAddonIdentity.class"
+        ],
+        "removed": [],
+        "classPins": {
+          "org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.class": "0701570af6523702f03fc464a7b662e1fa6fa3e022e6c954af1ed1bc9d422518",
+          "org/powernukkitx/terra/crosschunk/bounds/Stage724bAddonIdentity.class": "d4ee0045285ca5439561ba5e8a10b301dc37fabb10449ed5f81d66b8557380d2",
+          "org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class": "181e10b7c5f3990fe1783d37e9fbacf2e3497b3a0779dab948b230c43f9881ce",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class": "bb3a80abd886a7e90a5ad50bfc94e9cf7aa5654151c1388d9bdf146b89091fc1",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class": "59fc8cedc7b3d7f8b322fce9259a9ce9d3778af7c55d1c807cb1117056215ee3"
+        }
+      },
+      "actualCertOldNewOnly": true,
+      "originalStrictExit": 1,
+      "originalStrictMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: actual co-travel gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "strictNonMotionIssues": [],
+      "positiveNaturalCloseWitnessEitherArm": false,
+      "freshRawAckCommonExact": 107,
+      "rawDifferences": 0,
+      "ackDifferences": 0,
+      "cold": {
+        "off": {
+          "priorAckRetainedAndEqual": 159,
+          "newAck": 139,
+          "commonNativeRawObserved": 0,
+          "stoppedStateEntries": 9683,
+          "stoppedStateSha256": "3fd0073172707452c811042b0afd7e5ea5756a9ed3e14b69934e99a4539970e8",
+          "physicalRawReplayProven": false
+        },
+        "on": {
+          "priorAckRetainedAndEqual": 130,
+          "newAck": 103,
+          "commonNativeRawObserved": 0,
+          "stoppedStateEntries": 9523,
+          "stoppedStateSha256": "7166086408d9dc48586e19b314ace65296da162798cb33a3e4e1165e953c7f13",
+          "physicalRawReplayProven": false
+        }
+      },
+      "arms": {
+        "off": {
+          "all": {
+            "samples": 246,
+            "outsideSame": 128,
+            "observedRatio": 0.5203252032520326,
+            "active": 118,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 230,
+            "outsideSame": 118,
+            "observedRatio": 0.5130434782608696,
+            "active": 112,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 115,
+              "firstMovingOrdinal": 91013121,
+              "lastMovingOrdinal": 177909761,
+              "movingSpanMs": 74420,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 115,
+              "firstMovingOrdinal": 93741057,
+              "lastMovingOrdinal": 159395841,
+              "movingSpanMs": 74319,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 97,
+              "outsideSame": 49,
+              "observedRatio": 0.5051546391752577,
+              "active": 48,
+              "yMin": -64,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.78125,
+                  "rollingBelow1": 3,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 100.05360515243815,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.0
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.875,
+                  "rollingBelow1": 3,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 100.71742649611338,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.0
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 94,
+              "outsideSame": 56,
+              "observedRatio": 0.5957446808510638,
+              "active": 38,
+              "yMin": -64,
+              "yMax": 308,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 0.53125,
+                  "rollingBelow1": 20,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 81.51631044153066,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.98
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 0.53125,
+                  "rollingBelow1": 20,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 82.13403679352427,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.98
+                }
+              }
+            }
+          },
+          "raw": 159,
+          "ack": 159,
+          "walFrames": 128399,
+          "startupSeconds": 15.519,
+          "spawnSeconds": {
+            "R16FixtureA": 97.176,
+            "R16FixtureB": 97.176
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "on": {
+          "all": {
+            "samples": 235,
+            "outsideSame": 117,
+            "observedRatio": 0.4978723404255319,
+            "active": 118,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 219,
+            "outsideSame": 107,
+            "observedRatio": 0.4885844748858447,
+            "active": 112,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 117,
+              "firstMovingOrdinal": 86380545,
+              "lastMovingOrdinal": 129495041,
+              "movingSpanMs": 75641,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 102,
+              "firstMovingOrdinal": 91947009,
+              "lastMovingOrdinal": 133509121,
+              "movingSpanMs": 75559,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 96,
+              "outsideSame": 48,
+              "observedRatio": 0.5,
+              "active": 48,
+              "yMin": -64,
+              "yMax": 316,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.03125,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 96.432,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.28
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.03125,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 93.08598175880189,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.28
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 85,
+              "outsideSame": 41,
+              "observedRatio": 0.4823529411764706,
+              "active": 44,
+              "yMin": -60,
+              "yMax": 308,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 0.90625,
+                  "rollingBelow1": 17,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 52.36100289337476,
+                  "nearReadyMin": 4,
+                  "nearUsedMin": 4,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.4
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 0.90625,
+                  "rollingBelow1": 17,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 50.99019513592785,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.4
+                }
+              }
+            }
+          },
+          "raw": 130,
+          "ack": 130,
+          "walFrames": 128644,
+          "startupSeconds": 15.52,
+          "spawnSeconds": {
+            "R16FixtureA": 92.663,
+            "R16FixtureB": 92.664
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "off-cold": {
+          "all": {
+            "samples": 242,
+            "outsideSame": 134,
+            "observedRatio": 0.5537190082644629,
+            "active": 108,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 226,
+            "outsideSame": 124,
+            "observedRatio": 0.5486725663716814,
+            "active": 102,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 114,
+              "firstMovingOrdinal": 46714881,
+              "lastMovingOrdinal": 115372033,
+              "movingSpanMs": 75856,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 112,
+              "firstMovingOrdinal": 44982273,
+              "lastMovingOrdinal": 108957697,
+              "movingSpanMs": 76270,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 94,
+              "outsideSame": 50,
+              "observedRatio": 0.5319148936170213,
+              "active": 44,
+              "yMin": -64,
+              "yMax": 292,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.3125,
+                  "rollingBelow1": 10,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 93.39718515030312,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.87
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.3125,
+                  "rollingBelow1": 10,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 94.37160589923221,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.87
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 97,
+              "outsideSame": 56,
+              "observedRatio": 0.5773195876288659,
+              "active": 41,
+              "yMin": -60,
+              "yMax": 316,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.71875,
+                  "rollingBelow1": 5,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 9.847988728669423,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.7
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.90625,
+                  "rollingBelow1": 2,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 11.0,
+                  "nearReadyMin": 7,
+                  "nearUsedMin": 7,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.7
+                }
+              }
+            }
+          },
+          "raw": 139,
+          "ack": 298,
+          "walFrames": 203366,
+          "startupSeconds": 14.519,
+          "spawnSeconds": {
+            "R16FixtureA": 61.071,
+            "R16FixtureB": 61.071
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "on-cold": {
+          "all": {
+            "samples": 237,
+            "outsideSame": 132,
+            "observedRatio": 0.5569620253164557,
+            "active": 105,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 221,
+            "outsideSame": 122,
+            "observedRatio": 0.5520361990950227,
+            "active": 99,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 113,
+              "firstMovingOrdinal": 26681345,
+              "lastMovingOrdinal": 92213249,
+              "movingSpanMs": 75560,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 108,
+              "firstMovingOrdinal": 25214977,
+              "lastMovingOrdinal": 90456065,
+              "movingSpanMs": 74848,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 97,
+              "outsideSame": 47,
+              "observedRatio": 0.4845360824742268,
+              "active": 50,
+              "yMin": -56,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.34375,
+                  "rollingBelow1": 10,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 75.85172916947907,
+                  "nearReadyMin": 8,
+                  "nearUsedMin": 8,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.36
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.34375,
+                  "rollingBelow1": 10,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 73.00684899377592,
+                  "nearReadyMin": 8,
+                  "nearUsedMin": 8,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.36
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 91,
+              "outsideSame": 55,
+              "observedRatio": 0.6043956043956044,
+              "active": 36,
+              "yMin": -64,
+              "yMax": 316,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.34375,
+                  "rollingBelow1": 7,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 49.55850559692049,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 15.82
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.34375,
+                  "rollingBelow1": 7,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 47.853944456021594,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 15.82
+                }
+              }
+            }
+          },
+          "raw": 103,
+          "ack": 233,
+          "walFrames": 180469,
+          "startupSeconds": 14.017,
+          "spawnSeconds": {
+            "R16FixtureA": 34.549,
+            "R16FixtureB": 34.549
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        }
+      },
+      "aggregate": {
+        "all": {
+          "samples": 960,
+          "outsideSame": 511,
+          "observedRatio": 0.5322916666666667
+        },
+        "startup": {
+          "samples": 64,
+          "outsideSame": 40,
+          "observedRatio": 0.625
+        },
+        "moving": {
+          "samples": 896,
+          "outsideSame": 471,
+          "observedRatio": 0.5256696428571429
+        },
+        "survival-walk": {
+          "samples": 384,
+          "outsideSame": 194,
+          "observedRatio": 0.5052083333333334
+        },
+        "survival-sprint": {
+          "samples": 367,
+          "outsideSame": 208,
+          "observedRatio": 0.5667574931880109
+        }
+      }
+    },
+    "20261228": {
+      "artifactId": 18441856078,
+      "archiveSha256": "13a44246950d3697ca41f177367cadadff91951ba643837d37fada412308d9ee",
+      "nativeAdapterSha256": "78012a1161471a655c543c47077c91d0007b8dc1e6a5a880ced40dbf95e46abe",
+      "nativeAdapterEntryDigest": "003f236181007ccc52cf96c0cefe86249cb98495b4bfc3aef1f4d009c3d5736f",
+      "addonSha256": "112e1e4b569ba473a673739c5e01aff893047398741d5eddc8c5944eebf18eec",
+      "nativeAddonEntryDigest": "66e211b28bbcfc0241b8bee8f8b12d11d68962356b269bbc2cc0dc94b94d7980",
+      "addonTree": "7fc896884cd7245282ee4aa64e32bf6f965e8d9cf1fe99bde29c474a36afdea2",
+      "addonDelta": {
+        "changed": [
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class"
+        ],
+        "added": [
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$Sample.class",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$State.class",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744.class"
+        ],
+        "removed": [],
+        "classPins": {
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class": "dda50e2c646c3dcdf1c32b869255798015cf79750e134d7d4c8f51a72f2ab5db",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744.class": "c2a68439f3ed27ccd432ab0e1e45511ea4acd3fec84098bc2e60607893d5c503",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$State.class": "592d857fc42d49282530d216c267024063243a03f754524d61dd0f1ac0e294fe",
+          "com/dfsek/terra/addons/biome/extrusion/RangeEnvelope744$Sample.class": "128ec067c339b60b349e7e26dcbbecd8d18e6cc31e0949eae3b033358318b7d7"
+        }
+      },
+      "adapterDelta": {
+        "changed": [
+          "org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.class",
+          "org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class"
+        ],
+        "added": [
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class",
+          "org/powernukkitx/terra/crosschunk/bounds/Stage724bAddonIdentity.class"
+        ],
+        "removed": [],
+        "classPins": {
+          "org/powernukkitx/terra/crosschunk/bounds/P121ReachCertificate.class": "0701570af6523702f03fc464a7b662e1fa6fa3e022e6c954af1ed1bc9d422518",
+          "org/powernukkitx/terra/crosschunk/bounds/Stage724bAddonIdentity.class": "d4ee0045285ca5439561ba5e8a10b301dc37fabb10449ed5f81d66b8557380d2",
+          "org/powernukkitx/terra/crosschunk/bounds/P121SparseReach.class": "181e10b7c5f3990fe1783d37e9fbacf2e3497b3a0779dab948b230c43f9881ce",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712.class": "bb3a80abd886a7e90a5ad50bfc94e9cf7aa5654151c1388d9bdf146b89091fc1",
+          "org/powernukkitx/terra/crosschunk/bounds/SparseVerifyMirror712$Entry.class": "59fc8cedc7b3d7f8b322fce9259a9ce9d3778af7c55d1c807cb1117056215ee3"
+        }
+      },
+      "actualCertOldNewOnly": true,
+      "originalStrictExit": 1,
+      "originalStrictMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off: actual co-travel overlap/separation/direction gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: actual co-travel overlap/separation/direction gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: actual co-travel gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on-cold: actual co-travel gate red"
+      ],
+      "strictNonMotionIssues": [],
+      "positiveNaturalCloseWitnessEitherArm": false,
+      "freshRawAckCommonExact": 140,
+      "rawDifferences": 0,
+      "ackDifferences": 0,
+      "cold": {
+        "off": {
+          "priorAckRetainedAndEqual": 142,
+          "newAck": 72,
+          "commonNativeRawObserved": 0,
+          "stoppedStateEntries": 9571,
+          "stoppedStateSha256": "3ca2abf301f916b16fe6e125b267318ffb6f42d3e2567072d21e628fc7d5521d",
+          "physicalRawReplayProven": false
+        },
+        "on": {
+          "priorAckRetainedAndEqual": 186,
+          "newAck": 51,
+          "commonNativeRawObserved": 0,
+          "stoppedStateEntries": 9890,
+          "stoppedStateSha256": "985becaab72c042406da035e48dc0d5f097e619d85263ef07f8089ffa820fc1f",
+          "physicalRawReplayProven": false
+        }
+      },
+      "arms": {
+        "off": {
+          "all": {
+            "samples": 255,
+            "outsideSame": 143,
+            "observedRatio": 0.5607843137254902,
+            "active": 112,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 239,
+            "outsideSame": 133,
+            "observedRatio": 0.5564853556485355,
+            "active": 106,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 118,
+              "firstMovingOrdinal": 98742273,
+              "lastMovingOrdinal": 149180417,
+              "movingSpanMs": 75097,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 121,
+              "firstMovingOrdinal": 74932225,
+              "lastMovingOrdinal": 131198977,
+              "movingSpanMs": 75060,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 104,
+              "outsideSame": 55,
+              "observedRatio": 0.5288461538461539,
+              "active": 49,
+              "yMin": -64,
+              "yMax": 300,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 0.96875,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 90.71723453677366,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.16
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 0.9375,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 81.53018228852429,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.16
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 97,
+              "outsideSame": 57,
+              "observedRatio": 0.5876288659793815,
+              "active": 40,
+              "yMin": -64,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.15625,
+                  "rollingBelow1": 12,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 28.104950115593514,
+                  "nearReadyMin": 5,
+                  "nearUsedMin": 5,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.31
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.15625,
+                  "rollingBelow1": 13,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 33.74580443551465,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.31
+                }
+              }
+            }
+          },
+          "raw": 142,
+          "ack": 142,
+          "walFrames": 113962,
+          "startupSeconds": 18.018,
+          "spawnSeconds": {
+            "R16FixtureB": 98.209,
+            "R16FixtureA": 98.71
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "on": {
+          "all": {
+            "samples": 255,
+            "outsideSame": 140,
+            "observedRatio": 0.5490196078431373,
+            "active": 115,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 239,
+            "outsideSame": 130,
+            "observedRatio": 0.5439330543933054,
+            "active": 109,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 118,
+              "firstMovingOrdinal": 99196929,
+              "lastMovingOrdinal": 151355393,
+              "movingSpanMs": 76402,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 121,
+              "firstMovingOrdinal": 97730561,
+              "lastMovingOrdinal": 151883777,
+              "movingSpanMs": 75223,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 104,
+              "outsideSame": 58,
+              "observedRatio": 0.5576923076923077,
+              "active": 46,
+              "yMin": -63,
+              "yMax": 316,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.5311064587694903,
+                  "rollingBelow1": 14,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 95.80187889597991,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 13.0,
+                  "minGlobalTPS": 16.63
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.6875,
+                  "rollingBelow1": 12,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 92.89486944390417,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 16.5,
+                  "minGlobalTPS": 16.63
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 95,
+              "outsideSame": 53,
+              "observedRatio": 0.5578947368421052,
+              "active": 42,
+              "yMin": -64,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.5625,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 18.49683659440176,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 9.0,
+                  "minGlobalTPS": 16.76
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.5625,
+                  "rollingBelow1": 11,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 18.301658531400914,
+                  "nearReadyMin": 6,
+                  "nearUsedMin": 6,
+                  "minHealth": 15.5,
+                  "minGlobalTPS": 16.76
+                }
+              }
+            }
+          },
+          "raw": 186,
+          "ack": 186,
+          "walFrames": 127223,
+          "startupSeconds": 18.018,
+          "spawnSeconds": {
+            "R16FixtureA": 124.763,
+            "R16FixtureB": 125.418
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "off-cold": {
+          "all": {
+            "samples": 227,
+            "outsideSame": 114,
+            "observedRatio": 0.5022026431718062,
+            "active": 113,
+            "yMin": -64,
+            "yMax": 316
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 211,
+            "outsideSame": 104,
+            "observedRatio": 0.4928909952606635,
+            "active": 107,
+            "yMin": -63,
+            "yMax": 316
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 110,
+              "firstMovingOrdinal": 16142337,
+              "lastMovingOrdinal": 91529217,
+              "movingSpanMs": 65946,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 101,
+              "firstMovingOrdinal": 15593473,
+              "lastMovingOrdinal": 74096641,
+              "movingSpanMs": 66512,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 98,
+              "outsideSame": 53,
+              "observedRatio": 0.5408163265306123,
+              "active": 45,
+              "yMin": -63,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 0.90625,
+                  "rollingBelow1": 15,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 5.587218359792286,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.24
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 0.90625,
+                  "rollingBelow1": 15,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 4.324760918247391,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.24
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 102,
+              "outsideSame": 45,
+              "observedRatio": 0.4411764705882353,
+              "active": 57,
+              "yMin": -63,
+              "yMax": 316,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 1.71875,
+                  "rollingBelow1": 14,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 6.529206383627336,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.78
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 1.71875,
+                  "rollingBelow1": 14,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 7.280109889280518,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.78
+                }
+              }
+            }
+          },
+          "raw": 72,
+          "ack": 214,
+          "walFrames": 146624,
+          "startupSeconds": 17.522,
+          "spawnSeconds": {
+            "R16FixtureA": 37.048,
+            "R16FixtureB": 37.048
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        },
+        "on-cold": {
+          "all": {
+            "samples": 184,
+            "outsideSame": 98,
+            "observedRatio": 0.532608695652174,
+            "active": 86,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "startup": {
+            "samples": 16,
+            "outsideSame": 10,
+            "observedRatio": 0.625,
+            "active": 6,
+            "yMin": -64,
+            "yMax": 308
+          },
+          "moving": {
+            "samples": 168,
+            "outsideSame": 88,
+            "observedRatio": 0.5238095238095238,
+            "active": 80,
+            "yMin": -64,
+            "yMax": 312
+          },
+          "byworker": {
+            "ComputeThreadPool-thread-0": {
+              "startup": 8,
+              "moving": 85,
+              "firstMovingOrdinal": 10928129,
+              "lastMovingOrdinal": 71340033,
+              "movingSpanMs": 51627,
+              "minMovingWallDeltaMs": 500
+            },
+            "ComputeThreadPool-thread-1": {
+              "startup": 8,
+              "moving": 83,
+              "firstMovingOrdinal": 16330753,
+              "lastMovingOrdinal": 75046913,
+              "movingSpanMs": 51481,
+              "minMovingWallDeltaMs": 500
+            }
+          },
+          "orderedBounds": [
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -7,
+              49
+            ],
+            [
+              -64,
+              62
+            ],
+            [
+              -64,
+              7
+            ],
+            [
+              -64,
+              7
+            ]
+          ],
+          "refusals": 0,
+          "phaseOverlap": {
+            "survival-walk": {
+              "samples": 102,
+              "outsideSame": 51,
+              "observedRatio": 0.5,
+              "active": 51,
+              "yMin": -63,
+              "yMax": 312,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 2.90625,
+                  "rollingBelow1": 0,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 3.8765474329614493,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 9.0,
+                  "minGlobalTPS": 17.17
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 2.90625,
+                  "rollingBelow1": 0,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 7.848885271170675,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 17.17
+                }
+              }
+            },
+            "survival-sprint": {
+              "samples": 63,
+              "outsideSame": 37,
+              "observedRatio": 0.5873015873015873,
+              "active": 26,
+              "yMin": -64,
+              "yMax": 304,
+              "scope": "strict real native co-travel phase wall overlap with 100ms margin",
+              "clientMotion": {
+                "R16FixtureA": {
+                  "receivedPerSecond": 0.625,
+                  "rollingBelow1": 23,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 14.620580631425005,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 9.0,
+                  "minGlobalTPS": 16.75
+                },
+                "R16FixtureB": {
+                  "receivedPerSecond": 0.625,
+                  "rollingBelow1": 24,
+                  "rolling6sWindows": 27,
+                  "radialBlocks": 18.099600216579372,
+                  "nearReadyMin": 9,
+                  "nearUsedMin": 9,
+                  "minHealth": 20.0,
+                  "minGlobalTPS": 16.75
+                }
+              }
+            }
+          },
+          "raw": 51,
+          "ack": 237,
+          "walFrames": 151458,
+          "startupSeconds": 18.019,
+          "spawnSeconds": {
+            "R16FixtureA": 36.543,
+            "R16FixtureB": 36.543
+          },
+          "serverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "oomKill": 0
+        }
+      },
+      "aggregate": {
+        "all": {
+          "samples": 921,
+          "outsideSame": 495,
+          "observedRatio": 0.5374592833876222
+        },
+        "startup": {
+          "samples": 64,
+          "outsideSame": 40,
+          "observedRatio": 0.625
+        },
+        "moving": {
+          "samples": 857,
+          "outsideSame": 455,
+          "observedRatio": 0.5309218203033839
+        },
+        "survival-walk": {
+          "samples": 408,
+          "outsideSame": 217,
+          "observedRatio": 0.5318627450980392
+        },
+        "survival-sprint": {
+          "samples": 357,
+          "outsideSame": 192,
+          "observedRatio": 0.5378151260504201
+        }
+      }
+    }
+  },
+  "crossSeedExactAllEntryBytes": true,
+  "aggregate": {
+    "all": {
+      "samples": 1881,
+      "outsideSame": 1006,
+      "observedRatio": 0.5348219032429559
+    },
+    "startup": {
+      "samples": 128,
+      "outsideSame": 80,
+      "observedRatio": 0.625
+    },
+    "moving": {
+      "samples": 1753,
+      "outsideSame": 926,
+      "observedRatio": 0.5282373074729035
+    },
+    "survival-walk": {
+      "samples": 792,
+      "outsideSame": 411,
+      "observedRatio": 0.5189393939393939
+    },
+    "survival-sprint": {
+      "samples": 724,
+      "outsideSame": 400,
+      "observedRatio": 0.5524861878453039
+    },
+    "bothMotionPhases": {
+      "samples": 1516,
+      "outsideSame": 811,
+      "observedRatio": 0.5349604221635884
+    },
+    "refusals": 0
+  }
+}

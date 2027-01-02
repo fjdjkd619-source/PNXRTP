@@ -1,0 +1,176 @@
+{
+  "scope": "exact constant pool direct references only; generic receiver provenance, reflective aliases and registration order NOT proven",
+  "jars": 42,
+  "classes": 51151,
+  "rangeMutatorReferenceClasses": [],
+  "configRegistryMutationReferenceClasses": [
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-language-yaml-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/tectonic/api/loader/ConfigLoader.class",
+      "sha": "5501d0c60ba802f1e7c876df5eeeb626504863be40bcf4cb00b0e805dc0952b6",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-language-yaml-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/tectonic/api/loader/AbstractConfigLoader.class",
+      "sha": "d655fa674ade982903005f233a3453430e2c0dba71410a23b97d9e5283d20624",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerPreprocessor",
+          "(Ljava/lang/Class;Lcom/dfsek/tectonic/api/preprocessor/ValuePreprocessor;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/bootstrap/Terra-manifest-addon-loader-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/manifest/impl/ManifestAddonLoader.class",
+      "sha": "3aff2a4733dd7fecc43f11f0172f05cec3a4e3e83dd8ffeb9ae30b787f86a0d9",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/bootstrap/Terra-manifest-addon-loader-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/tectonic/api/loader/ConfigLoader.class",
+      "sha": "5501d0c60ba802f1e7c876df5eeeb626504863be40bcf4cb00b0e805dc0952b6",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/bootstrap/Terra-manifest-addon-loader-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/tectonic/api/loader/AbstractConfigLoader.class",
+      "sha": "d655fa674ade982903005f233a3453430e2c0dba71410a23b97d9e5283d20624",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerPreprocessor",
+          "(Ljava/lang/Class;Lcom/dfsek/tectonic/api/preprocessor/ValuePreprocessor;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra-1.0.0.jar",
+      "class": "com/dfsek/terra/config/pack/ConfigPackImpl$2.class",
+      "sha": "3543cdc8a9121e8a1e08a4fdf23da46324c2306cc1fba8881fe5bd85a9c29664",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra-1.0.0.jar",
+      "class": "com/dfsek/terra/config/pack/ConfigPackImpl.class",
+      "sha": "a0dfac3b976873e9b22afb21a3dd40dc18e429a07470c120cb62948c83443271",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerPreprocessor",
+          "(Ljava/lang/Class;Lcom/dfsek/tectonic/api/preprocessor/ValuePreprocessor;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra-1.0.0.jar",
+      "class": "com/dfsek/tectonic/api/loader/ConfigLoader.class",
+      "sha": "316c6dee6e44a0627b647d2475751fadec8ecd72bb841920689c109d2364e197",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra-1.0.0.jar",
+      "class": "com/dfsek/tectonic/api/loader/AbstractConfigLoader.class",
+      "sha": "7a5f9d1b4d38d0f75aae8e2cbfb8e16b1893dc6b66753e8f3ae02c89f601b8cb",
+      "registryMutationReferences": [
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Lcom/dfsek/tectonic/api/loader/type/TypeLoader;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerLoader",
+          "(Ljava/lang/reflect/Type;Ljava/util/function/Supplier;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ],
+        [
+          "com/dfsek/tectonic/api/loader/ConfigLoader",
+          "registerPreprocessor",
+          "(Ljava/lang/Class;Lcom/dfsek/tectonic/api/preprocessor/ValuePreprocessor;)Lcom/dfsek/tectonic/api/loader/ConfigLoader;"
+        ]
+      ]
+    }
+  ]
+}
