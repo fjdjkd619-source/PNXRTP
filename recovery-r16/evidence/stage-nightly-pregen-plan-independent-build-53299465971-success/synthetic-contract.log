@@ -1,0 +1,18 @@
+test_bad_arguments_no_plan (test_nightly_plan.PlanTests.test_bad_arguments_no_plan) ... ok
+test_deadline_and_clock (test_nightly_plan.PlanTests.test_deadline_and_clock) ... ok
+test_lock (test_nightly_plan.PlanTests.test_lock) ... ok
+test_permissions_fail_closed (test_nightly_plan.PlanTests.test_permissions_fail_closed) ... ok
+test_plan_corrupt_and_wrong_schema (test_nightly_plan.PlanTests.test_plan_corrupt_and_wrong_schema) ... ok
+test_plan_symlink (test_nightly_plan.PlanTests.test_plan_symlink) ... ok
+test_protected_path (test_nightly_plan.PlanTests.test_protected_path) ... ok
+test_replaced_world_object (test_nightly_plan.PlanTests.test_replaced_world_object) ... ok
+test_roundtrip_stop_resume (test_nightly_plan.PlanTests.test_roundtrip_stop_resume) ... ok
+test_status_missing_does_not_create (test_nightly_plan.PlanTests.test_status_missing_does_not_create) ... ok
+test_symlink_world (test_nightly_plan.PlanTests.test_symlink_world) ... ok
+test_wrong_marker (test_nightly_plan.PlanTests.test_wrong_marker) ... ok
+test_wrong_native_identity (test_nightly_plan.PlanTests.test_wrong_native_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.075s
+
+OK
