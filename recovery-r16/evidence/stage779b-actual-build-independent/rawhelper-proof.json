@@ -1,0 +1,23 @@
+{
+  "sameMethods": [
+    "<clinit>()V",
+    "<init>()V",
+    "ack()V",
+    "ackReturned()V",
+    "begin(Z)Lorg/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample;",
+    "blockEntity()V",
+    "coordinatorEntry()V",
+    "entity()V",
+    "finish(Lorg/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample;Z)V",
+    "physics()V",
+    "returnAck()V",
+    "returnEarly()V",
+    "save()V",
+    "switchTo(II)V"
+  ],
+  "changed": [
+    "scheduled(Lorg/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime;Lorg/powernukkitx/level/Level;Lorg/powernukkitx/level/format/IChunk;)V"
+  ],
+  "nestedByteExact": true,
+  "nativeRun": false
+}
