@@ -1,0 +1,49 @@
+name: Stage778A heartbeat diagnostic BUILD ONLY
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths:
+      - '.github/workflows/stage778a-heartbeat-build-only.yml'
+      - 'recovery-r16/evidence/stage778a-heartbeat-scheduler-build-only/**'
+      - 'recovery-r16/evidence/stage778-heartbeat-scheduler-attribution-design/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Java25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch and hash exact Stage703 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stage778a-input"
+          gh api --method GET "/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" > "$RUNNER_TEMP/stage778a-input/stage703.zip"
+          printf '%s  %s\n' 5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722 "$RUNNER_TEMP/stage778a-input/stage703.zip" | sha256sum --check
+      - name: Build, bytecode guards and synthetic contract only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/evidence/stage778a-heartbeat-scheduler-build-only/build.py "$RUNNER_TEMP/stage778a-input/stage703.zip" "$RUNNER_TEMP/stage778a-output"
+      - name: Upload proof and four candidate class payloads only
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage778a-build-only-proof-and-class-payloads-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage778a-output/build-proof.json
+            ${{ runner.temp }}/stage778a-output/candidate-classes
+          if-no-files-found: error
+          retention-days: 14
