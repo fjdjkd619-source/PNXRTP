@@ -1,0 +1,190 @@
+{
+  "allOldFreshLogicalRecordKeysExactExceptTargetAck": true,
+  "artifactBytes": 6135921,
+  "artifactId": 18482932840,
+  "artifactSHA": "2a8e10d0f84fbdee6ef55d8f4cf4a808faafa2c707e29f6a8c5fe64c6a9c7b7c",
+  "candidateColdFreshSnapshotVerified": true,
+  "changedRecordOtherBytesExactExceptSequenceAndNbt": true,
+  "exactCommonOldFreshRawAck": 1,
+  "freshColdPolicyExact": true,
+  "freshColdWholePhysicalWALExact": true,
+  "gateSHA": "4de550c7a90aa0589eb56ead1423e8ab55874c2914e55e16a0f8650c46b44187",
+  "knownOldNaturalFailureAndCandidateNativeFreshCold": true,
+  "nativeRun": 53341137171,
+  "oldFreshAddedLogicalRecordBodies": 1,
+  "oldFreshChangedLogicalRecordBodies": 1,
+  "oldFreshDirectByteComparison": true,
+  "oldFreshUnchangedLogicalRecordBodies": 27701,
+  "phases": {
+    "cold": {
+      "allAckCount": 2,
+      "allRawCount": 0,
+      "cgroupPeakBytes": 2076114944,
+      "frames": 27703,
+      "kinds": {
+        "1": 27449,
+        "2": 126,
+        "3": 126,
+        "4": 2
+      },
+      "logicalSHA": "c1e5954e064b22fd33819e804eff9c0c988e4fceafff0efb9b8bd257b3d10872",
+      "memoryEvents": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "monitorSeconds": 23.016,
+      "policySHA": "6ed92d23c12c9e5fea4dad2f12cc2879ad96ac0163c22aa034f8c7d2013d73d5",
+      "startupSeconds": 23.028,
+      "stoppedSnapshotSHA": "2a7b7ac000461d6025d5d4c4f003c99f5710b3790c39cd1470003494c313783e",
+      "targetAck": "3af6545c7e611b98c50c7eebd5c9a63344ccac324effbc3d99c9d9ad022ab8b6",
+      "targetRaw": null,
+      "targetWitnessBytes": 166,
+      "targetWitnessHash": "4f10ee06f99cd36d1601f64d71268064b5910e7f9388d04707ed7881e1041620",
+      "targetWitnessSHA": "19823464558e3c728b2f6586ea02991877964b1e232751b7e2c59fdf4eb2d5f5",
+      "walBytes": 10578653,
+      "walSHA": "48027920a942434f1a88e3d947fb62fde4c441e1dfa8169a2dcbc0a7cc3cac8f",
+      "witnessMetadata": {
+        "anchor": [
+          -1,
+          -30
+        ],
+        "feature": "SCULK_FLORA",
+        "ordinal": 502,
+        "origin": [
+          -13,
+          -26,
+          -478
+        ],
+        "pos": [
+          -13,
+          -26,
+          -478
+        ],
+        "rotation": 0,
+        "seq": 604,
+        "structure": "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+        "type": "SculkSensor"
+      }
+    },
+    "fresh": {
+      "allAckCount": 2,
+      "allRawCount": 2,
+      "cgroupPeakBytes": 2332532736,
+      "frames": 27703,
+      "kinds": {
+        "1": 27449,
+        "2": 126,
+        "3": 126,
+        "4": 2
+      },
+      "logicalSHA": "c1e5954e064b22fd33819e804eff9c0c988e4fceafff0efb9b8bd257b3d10872",
+      "memoryEvents": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "monitorSeconds": 55.05,
+      "policySHA": "6ed92d23c12c9e5fea4dad2f12cc2879ad96ac0163c22aa034f8c7d2013d73d5",
+      "startupSeconds": 23.53,
+      "stoppedSnapshotSHA": "5c72d1e11e1d2438717739959bf9a32cff52af4a662da57ccd0398c9412047dc",
+      "targetAck": "3af6545c7e611b98c50c7eebd5c9a63344ccac324effbc3d99c9d9ad022ab8b6",
+      "targetRaw": [
+        1589,
+        "ed834fb78f8a1f0bac9fc67499189aa4ae6a50a7e06072176df83720afc0bc38"
+      ],
+      "targetWitnessBytes": 166,
+      "targetWitnessHash": "4f10ee06f99cd36d1601f64d71268064b5910e7f9388d04707ed7881e1041620",
+      "targetWitnessSHA": "19823464558e3c728b2f6586ea02991877964b1e232751b7e2c59fdf4eb2d5f5",
+      "walBytes": 10578653,
+      "walSHA": "48027920a942434f1a88e3d947fb62fde4c441e1dfa8169a2dcbc0a7cc3cac8f",
+      "witnessMetadata": {
+        "anchor": [
+          -1,
+          -30
+        ],
+        "feature": "SCULK_FLORA",
+        "ordinal": 502,
+        "origin": [
+          -13,
+          -26,
+          -478
+        ],
+        "pos": [
+          -13,
+          -26,
+          -478
+        ],
+        "rotation": 0,
+        "seq": 604,
+        "structure": "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+        "type": "SculkSensor"
+      }
+    },
+    "old": {
+      "allAckCount": 1,
+      "allRawCount": 1,
+      "cgroupPeakBytes": 2141573120,
+      "frames": 27702,
+      "kinds": {
+        "1": 27449,
+        "2": 126,
+        "3": 126,
+        "4": 1
+      },
+      "logicalSHA": "4fda05efdd5fcd5a8f4ab294788f20810600861deb6d2a1926b2642325dc60e7",
+      "memoryEvents": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "monitorSeconds": 55.046,
+      "policySHA": "b7574844d0f4df244e179266f94d13297a193c817f63a7d0ea9dca4c2530cf5c",
+      "startupSeconds": 23.025,
+      "stoppedSnapshotSHA": "ef8e0df08aa40fd412b36adde26c589dac7b95ea2db9e125191fe2fcab76597c",
+      "targetAck": null,
+      "targetRaw": null,
+      "targetWitnessBytes": 133,
+      "targetWitnessHash": "ecf4c84513eb49b747f11a5616fd9ce05719a2e8d65a85549795221e763148e0",
+      "targetWitnessSHA": "6e62002b87b895ef224c6ce096668bfc79184b4ff4e74428c38ec682a7c17581",
+      "walBytes": 10578497,
+      "walSHA": "735ecfac7357fc51869f527d401bc761316ee1ea856cb5f5492b1247f6c6464c",
+      "witnessMetadata": {
+        "anchor": [
+          -1,
+          -30
+        ],
+        "feature": "SCULK_FLORA",
+        "ordinal": 502,
+        "origin": [
+          -13,
+          -26,
+          -478
+        ],
+        "pos": [
+          -13,
+          -26,
+          -478
+        ],
+        "rotation": 0,
+        "seq": 604,
+        "structure": "com.dfsek.terra.addons.palette.shortcut.block.SingletonStructure",
+        "type": "SculkSensor"
+      }
+    }
+  },
+  "productionAcceptance": false,
+  "zipMembers": 169
+}
