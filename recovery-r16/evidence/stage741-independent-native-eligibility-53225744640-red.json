@@ -1,0 +1,1805 @@
+{
+  "scope": "Stage741 actual native cloud-only independent retained archive replay. Original strict red both seeds; six positive eligibility witnesses not proof of speed, no selection, no Nexuz, no release. Direct raw log maps exact; stopped WAL bytes absent, reported ACK maps checked, no independent physical WAL CRC replay.",
+  "run": 53225744640,
+  "jobs": {
+    "999": 164826822191,
+    "20261228": 164826821902
+  },
+  "artifactIds": {
+    "999": 18436231737,
+    "20261228": 18435004624
+  },
+  "sourceHead": "a23c326d428af3a2f5822b29f2fdc7d6630fe3b5",
+  "auditConclusions": [
+    "20261228 all four observed actual native Level instances have positive pre-motion bypass, no entry attempt, and seven exact bounded owner endpoints monotonic marker false through post-motion.",
+    "999 off fresh+cold equivalent positive evidence, on fresh two actual clients begin walk but R16FixtureB was slain by Husk; both native co-travel client exits1 due to dead/not ordinary survival. On actual server exit0 and reported durable/raw/WAL clean. On-cold no result after prior native client failure, original driver exit1. No ACK loss inferred.",
+    "20261228 all four native motion sessions complete; OFF fresh driver has actual interleaved P121_TICK_SAMPLE intervalMs=Jan... caused cache/close witness parser red (not an eligibility red). Strict motion red both seeds; all 4 actual eligibility and original strict analyzer success prerequisite remains unmet; no comparator or repeated run."
+  ],
+  "selected": false,
+  "productionAcceptance": false,
+  "results": {
+    "999": {
+      "zipSha256": "a4daeb2f2ea74c2d340ff32147890cb72533c98d3598703ed300c80afe8cf2bb",
+      "bytes": 1505623,
+      "entries": 52,
+      "entryHashes": {
+        "build705/exact-input.log": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73",
+        "build705/exact-fixture-identity.log": "8130a799e3e402f56bd5da8c1bfb64571fc8b2a3ea56a070b6d4ea94a85c06e9",
+        "build705/exact-sparse-mirror.log": "d4eaa46e7cc891179d35e8686764117816cb6e6a3e9231df8eb19ff1528c4dfb",
+        "build705/712-adapter-sha.txt": "4e473362170e8574326aa9a8981f3bf9c82984a5eaa03a065a254b2c41de2273",
+        "build705/exact-private-access.log": "3bd1d1fa4785999cafef29b2b9db9ce6678c9e3dcf29cf60d64b6814391c95b7",
+        "build705/741-engine-sha.txt": "d6611c9666351b3ec80125d5ef0fc2e558fd8b95226cf775762ed4b4573bc0d5",
+        "build705/741-parser-contract.log": "56d0aacd23395f915a6b6562d470e481620d9a534e5f83a36d5a92c74e08f9bb",
+        "pair-evidence/off/R16FixtureA.log": "ff3e573f9afdcc74ef0d7ff302e788e0f7701d8a826a6ccbb37535139b66b70e",
+        "pair-evidence/off/R16FixtureB.log": "0173025d03894cb7ea5448d296b28dd7ce20ba099d4f47c29b879c894a9024ab",
+        "pair-evidence/off/cgroup-cpu-stat.txt": "bdfbe53d6524a17d3dd7e88a528c0c8cf0ec6a43956880527fabe81705037e05",
+        "pair-evidence/off/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/off/cgroup-memory-peak.txt": "e1e24d6b3f6f6c87cc39957e890853d4b8c7d86c128aa66557b36a1e7817714d",
+        "pair-evidence/off/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/off/preboot-pnx.yml": "0719ce67a32e9630391aa67f8eed5276ea88f608109c8f82c94496af428ea836",
+        "pair-evidence/off/result.json": "05c2195063ce286570bc24c2ce5cef3e4587fc19db507923f5729c3139b69ad2",
+        "pair-evidence/off/server.log": "8d5c277a67787a441dd1013ee3f90b43d07e82ba319cf088731b8e74c93b3a2d",
+        "pair-evidence/off/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/off/stage741-requests.txt": "988f9cab216c5952715b7736f8c95feb52e6e1609844def09876ee2acc864553",
+        "pair-evidence/off/stopped-world-inputs.json": "d9b88e7d7ad7d9a766f51021502028c71ebd9ed5c6818fa732e6fe848c784b07",
+        "pair-evidence/off-cold/R16FixtureA.log": "22f3ba79582191f882eaca4c970c8afdee5656339a97319107271e6b43ee5365",
+        "pair-evidence/off-cold/R16FixtureB.log": "11448bcf7c7cb84f9eab01c2b9e50e8554b6464d1d9e5b9a4c382202164400f2",
+        "pair-evidence/off-cold/cgroup-cpu-stat.txt": "88a578c4e68bcb340f5d1e89b630aa648463167b557113518aaaa3e17f710734",
+        "pair-evidence/off-cold/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/off-cold/cgroup-memory-peak.txt": "da91cbde66c7db60844d8a4cba2e7196033f86e304e20fcadca351a9a4bd64a6",
+        "pair-evidence/off-cold/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/off-cold/preboot-pnx.yml": "0719ce67a32e9630391aa67f8eed5276ea88f608109c8f82c94496af428ea836",
+        "pair-evidence/off-cold/result.json": "16627121b0bd344e520d67fd9c16ade5ce6f8d30972a2c3e47d418ae67fa8f31",
+        "pair-evidence/off-cold/server.log": "c9230ac3d8f51212166c024290eee6fdbd26d9f9d4317aab58a1b62f3c5db280",
+        "pair-evidence/off-cold/stage720-ground-R16FixtureA.txt": "d650d2c23adc4bb98ec2624b618fc350823dcd4d524c0b180027450028ac5b4e",
+        "pair-evidence/off-cold/stage720-ground-R16FixtureB.txt": "d085f8cdaaf33f273f5e27dbfad2e3793f1caec0885f30bd9728d47f1ba5f05d",
+        "pair-evidence/off-cold/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/off-cold/stage741-requests.txt": "96e03459fac0b4c16bee12703d33a6e8e665cd409f05570ac9e2b7bc0f94f888",
+        "pair-evidence/off-cold/stopped-world-inputs.json": "87869e407731fce513d7f1eb3dc3a7872816c8a6de948084e859c8a40cf03adc",
+        "pair-evidence/on/R16FixtureA.log": "3897836811650f6bb1c3e1848e918f28aa4d868baa18c96c4fb8559d1231158d",
+        "pair-evidence/on/R16FixtureB.log": "dd820a943d003fb2250ad6f74667119bcf93347f878a5a00001490d3c226ccd2",
+        "pair-evidence/on/cgroup-cpu-stat.txt": "3a286bab9275be337d719ac8effd8b29af11cc054e0f2ac0e2d925225db38f26",
+        "pair-evidence/on/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/on/cgroup-memory-peak.txt": "7209b43b9b074c2f83b0f4dd7a7156f8bc300f43e77b3289923373a4cec57046",
+        "pair-evidence/on/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/on/preboot-pnx.yml": "0aba15b54f3535efad35df2bae4b565bbef5e2df8b6e89629516ab66cde4aad0",
+        "pair-evidence/on/server.log": "b0dab73b93858ed2b04498f6e528f2354ff5720f0259060b72c1afb41a10e902",
+        "pair-evidence/on/result.json": "c3040256509a2ef71831f04a9db3cf6d6c72183e09574cd49216137a17305fad",
+        "pair-evidence/on/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/on/stage741-requests.txt": "be0f26044a7654c5452c871391be718f2d854c4240237e2c180ed631d9552d71",
+        "pair-evidence/on/stopped-world-inputs.json": "3a53cf4ab03eb6af4f45ad3f0438dd6f3fe6297feafcea2e9ca74ff1d69e826d",
+        "pair-evidence/on-cold/cgroup-cpu-stat.txt": "70f6cc4cbb2db4109561fafffd68e172e77f4ac4fc55e6577c7b1f0f3a9b2748",
+        "pair-evidence/on-cold/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/on-cold/cgroup-memory-peak.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/on-cold/driver-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "pair-evidence/original-stage735-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "pair-evidence/paired-stage735.json": "b690905ad519909e7ff7c0f66f64941121e7811de39f59540cc3a4b1779bce2a",
+        "pair-evidence/stage741-eligibility.json": "cc4ba9d65ec4aea3fb67f8cc4ff12b08e3b5cbfe939fd1af5a584b237e0f02d4"
+      },
+      "runs": {
+        "off": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "policyAfter": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "ec3a6711982257910fec723e939d878b085de102fc2e6d4cbd9d1fe4a7c8cce8",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              86,
+              {
+                "levelIdentity": "1593814799",
+                "entry": "false",
+                "atMs": "1798851455398",
+                "tid": "3"
+              }
+            ],
+            [
+              90,
+              {
+                "levelIdentity": "384735803",
+                "entry": "false",
+                "atMs": "1798851455439",
+                "tid": "3"
+              }
+            ],
+            [
+              93,
+              {
+                "levelIdentity": "1680801610",
+                "entry": "false",
+                "atMs": "1798851455454",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              108,
+              {
+                "phase": "fresh",
+                "label": "startup",
+                "requestMs": "1798851432198",
+                "boundaryMs": "0",
+                "atMs": "1798851455961",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              5026,
+              {
+                "phase": "fresh",
+                "label": "before-motion",
+                "requestMs": "1798851565483",
+                "boundaryMs": "0",
+                "atMs": "1798851565954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              5153,
+              {
+                "phase": "fresh",
+                "label": "walk-start",
+                "requestMs": "1798851567994",
+                "boundaryMs": "1798851567526",
+                "atMs": "1798851568954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6637,
+              {
+                "phase": "fresh",
+                "label": "walk-end",
+                "requestMs": "1798851599671",
+                "boundaryMs": "1798851599504",
+                "atMs": "1798851599954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6638,
+              {
+                "phase": "fresh",
+                "label": "sprint-start",
+                "requestMs": "1798851599671",
+                "boundaryMs": "1798851599531",
+                "atMs": "1798851599954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              8045,
+              {
+                "phase": "fresh",
+                "label": "sprint-end",
+                "requestMs": "1798851631914",
+                "boundaryMs": "1798851631511",
+                "atMs": "1798851631954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              8507,
+              {
+                "phase": "fresh",
+                "label": "post-motion",
+                "requestMs": "1798851641996",
+                "boundaryMs": "1798851631511",
+                "atMs": "1798851642954",
+                "levelIdentity": "1593814799",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851432198 0",
+            "before-motion 1798851565483 0",
+            "walk-start 1798851567994 1798851567526",
+            "walk-end 1798851599671 1798851599504",
+            "sprint-start 1798851599671 1798851599531",
+            "sprint-end 1798851631914 1798851631511",
+            "post-motion 1798851641996 1798851631511"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851567526,
+                "wallEndMs": 1798851599526,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851599531,
+                "wallEndMs": 1798851631532,
+                "minHealth": 20
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851567504,
+                "wallEndMs": 1798851599504,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851599511,
+                "wallEndMs": 1798851631511,
+                "minHealth": 20
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        },
+        "off-cold": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "policyAfter": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "ec3a6711982257910fec723e939d878b085de102fc2e6d4cbd9d1fe4a7c8cce8",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              85,
+              {
+                "levelIdentity": "1147398060",
+                "entry": "false",
+                "atMs": "1798851674885",
+                "tid": "3"
+              }
+            ],
+            [
+              88,
+              {
+                "levelIdentity": "1555933469",
+                "entry": "false",
+                "atMs": "1798851674981",
+                "tid": "3"
+              }
+            ],
+            [
+              91,
+              {
+                "levelIdentity": "1956446486",
+                "entry": "false",
+                "atMs": "1798851674986",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              105,
+              {
+                "phase": "cold",
+                "label": "startup",
+                "requestMs": "1798851651950",
+                "boundaryMs": "0",
+                "atMs": "1798851675545",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              1409,
+              {
+                "phase": "cold",
+                "label": "before-motion",
+                "requestMs": "1798851732067",
+                "boundaryMs": "0",
+                "atMs": "1798851732536",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              1528,
+              {
+                "phase": "cold",
+                "label": "walk-start",
+                "requestMs": "1798851735078",
+                "boundaryMs": "1798851734581",
+                "atMs": "1798851735774",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2856,
+              {
+                "phase": "cold",
+                "label": "walk-end",
+                "requestMs": "1798851766680",
+                "boundaryMs": "1798851766553",
+                "atMs": "1798851767536",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2857,
+              {
+                "phase": "cold",
+                "label": "sprint-start",
+                "requestMs": "1798851766680",
+                "boundaryMs": "1798851766585",
+                "atMs": "1798851767536",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4351,
+              {
+                "phase": "cold",
+                "label": "sprint-end",
+                "requestMs": "1798851798807",
+                "boundaryMs": "1798851798562",
+                "atMs": "1798851799536",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4892,
+              {
+                "phase": "cold",
+                "label": "post-motion",
+                "requestMs": "1798851809356",
+                "boundaryMs": "1798851798562",
+                "atMs": "1798851809536",
+                "levelIdentity": "1147398060",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851651950 0",
+            "before-motion 1798851732067 0",
+            "walk-start 1798851735078 1798851734581",
+            "walk-end 1798851766680 1798851766553",
+            "sprint-start 1798851766680 1798851766585",
+            "sprint-end 1798851798807 1798851798562",
+            "post-motion 1798851809356 1798851798562"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851734552,
+                "wallEndMs": 1798851766553,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851766562,
+                "wallEndMs": 1798851798562,
+                "minHealth": 20
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851734581,
+                "wallEndMs": 1798851766581,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851766585,
+                "wallEndMs": 1798851798585,
+                "minHealth": 20
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        },
+        "on": {
+          "driverExit": 0,
+          "state": "CLIENT_FAILED",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 1,
+            "R16FixtureB": 1
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "policyAfter": "c935703504de35447bff68136a422c25dd651fc6f2e8c77d1431df5b8174b96d",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "ec3a6711982257910fec723e939d878b085de102fc2e6d4cbd9d1fe4a7c8cce8",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              86,
+              {
+                "levelIdentity": "308171413",
+                "entry": "false",
+                "atMs": "1798851310796",
+                "tid": "3"
+              }
+            ],
+            [
+              90,
+              {
+                "levelIdentity": "682028389",
+                "entry": "false",
+                "atMs": "1798851310833",
+                "tid": "3"
+              }
+            ],
+            [
+              93,
+              {
+                "levelIdentity": "294493451",
+                "entry": "false",
+                "atMs": "1798851310842",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              108,
+              {
+                "phase": "fresh",
+                "label": "startup",
+                "requestMs": "1798851287253",
+                "boundaryMs": "0",
+                "atMs": "1798851311722",
+                "levelIdentity": "308171413",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              5079,
+              {
+                "phase": "fresh",
+                "label": "before-motion",
+                "requestMs": "1798851419033",
+                "boundaryMs": "0",
+                "atMs": "1798851419716",
+                "levelIdentity": "308171413",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851287253 0",
+            "before-motion 1798851419033 0",
+            "walk-start 1798851421545 1798851421086"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "mobDeaths": [
+            "00:56:59 [main] [INFO] R16FixtureB was slain by Husk"
+          ],
+          "clientExceptions": {
+            "R16FixtureA": [
+              "Exception in thread \"main\" java.lang.IllegalStateException: native co-travel player dead or not ordinary survival"
+            ],
+            "R16FixtureB": [
+              "Exception in thread \"main\" java.lang.IllegalStateException: native co-travel player dead or not ordinary survival"
+            ]
+          },
+          "independentEligibilityCrosscheck": false
+        },
+        "on-cold": {
+          "driverExit": 1,
+          "missingResult": true
+        }
+      },
+      "seed": 999,
+      "engineOverlayRows": [
+        "P121_STAGE741_EXACT_ENGINE_OVERLAY root=89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02 previousLocal=ec0967aa9dc0e9c72cb2c1653de792f743a6b273fcbdf65ae4a87fd368cab335 candidateLocal=ec3a6711982257910fec723e939d878b085de102fc2e6d4cbd9d1fe4a7c8cce8 retained=44353",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level$ColdGenerationReservation",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level$ColdNativeEnvelopeReservation",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Stage740PrivateAccessFlag"
+      ],
+      "parserContracts": [
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS no-native-bypass",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS entry-before-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS entry-during-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS missing-post",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS foreign-level",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS late-pre-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS wrong-core",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS wrong-boundary",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS native-durable-red",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS duplicated-native-trace",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS malformed-native-trace",
+        "P121_STAGE741_SYNTHETIC_CONTRACT_PASS not actual native eligibility"
+      ],
+      "replays": {
+        "735": {
+          "exit": 1,
+          "error": "['on: actual native complete motion or clean close absent', 'on: actual verify-only sparse moving compute bypass proof absent or malformed', 'on: exact cold reconnect / prior ACK preservation red']",
+          "byteIdentical": true
+        },
+        "741": {
+          "exit": 1,
+          "error": "strict actual per-Level eligibility diagnostic remains red",
+          "byteIdentical": true
+        }
+      },
+      "strictOriginal": {
+        "issues": [
+          "on: actual native complete motion or clean close absent",
+          "on: actual verify-only sparse moving compute bypass proof absent or malformed",
+          "on: exact cold reconnect / prior ACK preservation red"
+        ],
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on: two native grounded designated phase records absent",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on: actual co-travel overlap/separation/direction gate red",
+          "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: actual co-travel gate red",
+          "paired actual route spawn starts not comparable"
+        ],
+        "rawAckCommon": 72,
+        "rawCommon": 72,
+        "ackCommon": 72,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "productionAcceptance": false,
+        "allNativeDurableClean": true
+      },
+      "eligibilityOriginal": {
+        "originalStrictStage735Exit": 1,
+        "originalStrictPass": false,
+        "eligibilityIssues": [
+          "on: native clients/close did not finish",
+          "on-cold: original native driver exit red"
+        ],
+        "allActualEligibilityProven": false,
+        "mayProceedToTraceOffComparator": false,
+        "selected": false,
+        "productionAcceptance": false
+      },
+      "directNativeRawAndReportedAck": {
+        "off": {
+          "raw": 166,
+          "acks": 166,
+          "walFrames": 125415,
+          "directDuplicateRawRows": 0
+        },
+        "off-cold": {
+          "raw": 113,
+          "acks": 279,
+          "walFrames": 192107,
+          "directDuplicateRawRows": 0,
+          "retainedPriorAcks": 166
+        },
+        "on": {
+          "raw": 74,
+          "acks": 74,
+          "walFrames": 78881,
+          "directDuplicateRawRows": 0
+        },
+        "freshCommonRawAck": 72,
+        "freshCommonProjectedCells": 53203
+      }
+    },
+    "20261228": {
+      "zipSha256": "9c1a960da6829d27298270c35e844243571674c7bc326547339b75f3dfabc16d",
+      "bytes": 2103470,
+      "entries": 62,
+      "entryHashes": {
+        "build705/exact-sparse-mirror.log": "ae5183396e8ffabf819035a0e456f711fd9f5981595da6b69c1d6e830cb945c4",
+        "build705/exact-input.log": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73",
+        "build705/712-adapter-sha.txt": "b111f4f06b3da2807bd1f44a4d24bd06e3fac161d051613491c02f2f2f30b029",
+        "build705/exact-fixture-identity.log": "32970aa9e6ac774f315fef267901d19ab8b6a50c329f66aeaa1b49d5b2c338cd",
+        "build705/exact-private-access.log": "a475d80c791b921b816116a28990f9217b24cb93e661ffa2c28a5fcaf52b5112",
+        "build705/741-engine-sha.txt": "10c3ecc3cc970cd1db47e49ecb6bcadd94465fa3869156df4abec0c0f6105f9c",
+        "build705/741-parser-contract.log": "56d0aacd23395f915a6b6562d470e481620d9a534e5f83a36d5a92c74e08f9bb",
+        "pair-evidence/off/R16FixtureA.log": "c41e56f8b6af8161b56f61a9fcacd3a55f865e788abae11fab1f0f97558f7bd7",
+        "pair-evidence/off/R16FixtureB.log": "7a620eb2b74d9b98ffd2fd0ca813228250f5f13ccdff1518d004c4755f391fbc",
+        "pair-evidence/off/cgroup-cpu-stat.txt": "ad9867e51fc2baed6bcb41d1669ebcdeb5501046c6cf00b4b0b8b7ce3e4110a0",
+        "pair-evidence/off/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/off/cgroup-memory-peak.txt": "81153191d9c0daae87066a1a7baa4a45d67c0628979ce1719f1721242c3cdeab",
+        "pair-evidence/off/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/off/preboot-pnx.yml": "0fe7ecf8e141ab4b11a76b36993e57ea6009acebaa9314efc53f1423d355bc53",
+        "pair-evidence/off/result.json": "5e0d1b2e4f653735ba6154eee508fb466295bc2d8e7148fa7ec23cebefb91e49",
+        "pair-evidence/off/server.log": "09b8aee61b38b4593dabd593282053fa138aba802bed8c6ee25448329714aa43",
+        "pair-evidence/off/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/off/stage741-requests.txt": "e9defe02921bfc1725a5fac9025d3f61df3a27ecbc8ac84b5db5615df8e5aa66",
+        "pair-evidence/off/stopped-world-inputs.json": "54f5010f93fc19a539f58d967b837a0c93781cb19b31881b33ee1850fb1f16d9",
+        "pair-evidence/off-cold/R16FixtureA.log": "20b7fcb67690a26d6cccd8e51098f8ca75c457a7a930b56c826b6c3ec29b6d6f",
+        "pair-evidence/off-cold/R16FixtureB.log": "d423940c834baf61c56efce0e4b1e7bded8d0bcae984236375bc0bd6dd8eda6e",
+        "pair-evidence/off-cold/cgroup-cpu-stat.txt": "a7c029152c2c2a11bf0001f481e61ee98bc8733e2579bff3e195eba4d378f51b",
+        "pair-evidence/off-cold/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/off-cold/cgroup-memory-peak.txt": "31ea7e0d6103e18cdb21013ae29bf56e881b32e3dec73cc10cfa1b470c6f7d2c",
+        "pair-evidence/off-cold/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/off-cold/preboot-pnx.yml": "0fe7ecf8e141ab4b11a76b36993e57ea6009acebaa9314efc53f1423d355bc53",
+        "pair-evidence/off-cold/result.json": "7e18d87a2f2ea4a845bfe3b6221c7c4b498c429b6c907b63ba4a1c7844abb2b8",
+        "pair-evidence/off-cold/server.log": "a1c24c62177794e34f297072ebfd10c04b83120962df0c53cabb6abbd9b935e3",
+        "pair-evidence/off-cold/stage720-ground-R16FixtureB.txt": "744deb82310aa8c66101b78db110c7903d531fd4c8aa66be1e92e047d1132bf5",
+        "pair-evidence/off-cold/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/off-cold/stage720-ground-R16FixtureA.txt": "594d332df7c256ad3f0bd72e277236b7ac5d67dcee492d9025b9ad9e6f3660a5",
+        "pair-evidence/off-cold/stage741-requests.txt": "2fec58e66add387d887df15636ac242375804f3f2d247be398625444f923ce53",
+        "pair-evidence/off-cold/stopped-world-inputs.json": "ff782a9159c46f24d4143b316eeb4bf3bf66b4f8ed1ecce30f8548633f64f00f",
+        "pair-evidence/on/R16FixtureB.log": "ed40236b832e300a1797cd3fc6b7ba6d7af714bd412918870fb3d94165e986bc",
+        "pair-evidence/on/R16FixtureA.log": "cea906b36a2ffa43d584847e23646cbb76d6208177831b5367508c9218091449",
+        "pair-evidence/on/cgroup-cpu-stat.txt": "ea24ee600285dc07c6b5abf316ef2df3b53347011f5abe8352ca09e96571ecdb",
+        "pair-evidence/on/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/on/cgroup-memory-peak.txt": "e88bd1966da687777aea98df921f133e757caaeda58e316634ca41d9501ad87a",
+        "pair-evidence/on/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/on/preboot-pnx.yml": "d7956fd8a57f47c45eb1cb47b842a3b4290029f140435999817a21f832e876ba",
+        "pair-evidence/on/result.json": "e2d69ddf880b8e37a53c1b719372b4e9a8d3e067b27e872ea9270721109c3282",
+        "pair-evidence/on/server.log": "fc4b24a588760266614565053ad7d62fa53fd1cb952089f65cfdd4af9766440e",
+        "pair-evidence/on/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/on/stage741-requests.txt": "13c26fb02bb2f49402e6297484ca87b0b2ed48a7825214ac4a5ae3a26c281b63",
+        "pair-evidence/on/stopped-world-inputs.json": "615661ac91e302ee79ac967e983974a169ae1ee9a2f2e19f3c658d59e908619c",
+        "pair-evidence/on-cold/R16FixtureB.log": "3f416ee57baed699c81095714ae9166a86769a6d8b48454dfdd1ea0e28e390a7",
+        "pair-evidence/on-cold/R16FixtureA.log": "a44013498d6b1f3c3d4162159862ee9c0194c87bda73c39f27e123e859afc39f",
+        "pair-evidence/on-cold/cgroup-cpu-stat.txt": "5f6432a66cfa50c2a9b6198bcb70c075301207e2340cd56825149032b07c4f5b",
+        "pair-evidence/on-cold/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+        "pair-evidence/on-cold/cgroup-memory-peak.txt": "31fb2bf69c54a86f7c66bf0feb59ad1ca0152773ae492a2d2245b40d1b5f672a",
+        "pair-evidence/on-cold/driver-exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "pair-evidence/on-cold/result.json": "2d2abc0d196017cddedf3758a6516a1984ff83484dceed80608dce6a03e0e33c",
+        "pair-evidence/on-cold/preboot-pnx.yml": "d7956fd8a57f47c45eb1cb47b842a3b4290029f140435999817a21f832e876ba",
+        "pair-evidence/on-cold/server.log": "4ae41ad263f812408b086cae7805d0a5cc900a61e6b5a4601e0bafc938536fb3",
+        "pair-evidence/on-cold/stage720-ground-R16FixtureA.txt": "15dbaaad431457d9d017556ad5b255bd582c462d9e99d98b64f1b3f50e4a9f1d",
+        "pair-evidence/on-cold/stage720-ground-R16FixtureB.txt": "d0f39be3ad7f511aa52b87b04adb327bdd299535d7f29cc85e32b050bcb561bf",
+        "pair-evidence/on-cold/stage741-requests.txt": "d520cdf6e78f6ae366110625946deb5516c633cd2422160bc0f3c6f4a01a752b",
+        "pair-evidence/on-cold/stage741-request-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "pair-evidence/on-cold/stopped-world-inputs.json": "5b90c7a90f19cd55ce0a8f635049c0811b7ed7a4971646854129f4b77442bab7",
+        "pair-evidence/original-stage735-exit.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "pair-evidence/paired-stage735.json": "afb49b46f9649f6cb71c1253a08a7be18bb8e936a6079c030ce0ef6c175fe54c",
+        "pair-evidence/stage741-eligibility.json": "9318b986aa8563bd7527fa02266997ca55f7ef897fd98575ea300ffac639e840"
+      },
+      "runs": {
+        "off": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": "AssertionError: P121_TICK_SAMPLE intervalMs=Jan 02, 2027 12:56:24 AM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors",
+          "policyBefore": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "policyAfter": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "523b65b4a0c73fdec7fa9d00b7b8583efeb012f0fe7292dc366d8347f0358903",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              86,
+              {
+                "levelIdentity": "1429777663",
+                "entry": "false",
+                "atMs": "1798851268383",
+                "tid": "3"
+              }
+            ],
+            [
+              90,
+              {
+                "levelIdentity": "317752494",
+                "entry": "false",
+                "atMs": "1798851268406",
+                "tid": "3"
+              }
+            ],
+            [
+              93,
+              {
+                "levelIdentity": "56777196",
+                "entry": "false",
+                "atMs": "1798851268421",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              108,
+              {
+                "phase": "fresh",
+                "label": "startup",
+                "requestMs": "1798851253974",
+                "boundaryMs": "0",
+                "atMs": "1798851268753",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4395,
+              {
+                "phase": "fresh",
+                "label": "before-motion",
+                "requestMs": "1798851359162",
+                "boundaryMs": "0",
+                "atMs": "1798851359748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4484,
+              {
+                "phase": "fresh",
+                "label": "walk-start",
+                "requestMs": "1798851361670",
+                "boundaryMs": "1798851361226",
+                "atMs": "1798851361748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6106,
+              {
+                "phase": "fresh",
+                "label": "walk-end",
+                "requestMs": "1798851393290",
+                "boundaryMs": "1798851393177",
+                "atMs": "1798851393748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6107,
+              {
+                "phase": "fresh",
+                "label": "sprint-start",
+                "requestMs": "1798851393291",
+                "boundaryMs": "1798851393230",
+                "atMs": "1798851393748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              7696,
+              {
+                "phase": "fresh",
+                "label": "sprint-end",
+                "requestMs": "1798851425438",
+                "boundaryMs": "1798851425180",
+                "atMs": "1798851425748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              8101,
+              {
+                "phase": "fresh",
+                "label": "post-motion",
+                "requestMs": "1798851435995",
+                "boundaryMs": "1798851425180",
+                "atMs": "1798851436748",
+                "levelIdentity": "1429777663",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851253974 0",
+            "before-motion 1798851359162 0",
+            "walk-start 1798851361670 1798851361226",
+            "walk-end 1798851393290 1798851393177",
+            "sprint-start 1798851393291 1798851393230",
+            "sprint-end 1798851425438 1798851425180",
+            "post-motion 1798851435995 1798851425180"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851361226,
+                "wallEndMs": 1798851393226,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851393230,
+                "wallEndMs": 1798851425230,
+                "minHealth": 20
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851361177,
+                "wallEndMs": 1798851393177,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851393180,
+                "wallEndMs": 1798851425180,
+                "minHealth": 20
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        },
+        "off-cold": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "policyAfter": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "523b65b4a0c73fdec7fa9d00b7b8583efeb012f0fe7292dc366d8347f0358903",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              85,
+              {
+                "levelIdentity": "2124461484",
+                "entry": "false",
+                "atMs": "1798851458478",
+                "tid": "3"
+              }
+            ],
+            [
+              88,
+              {
+                "levelIdentity": "1636204664",
+                "entry": "false",
+                "atMs": "1798851458547",
+                "tid": "3"
+              }
+            ],
+            [
+              91,
+              {
+                "levelIdentity": "884369139",
+                "entry": "false",
+                "atMs": "1798851458554",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              105,
+              {
+                "phase": "cold",
+                "label": "startup",
+                "requestMs": "1798851444285",
+                "boundaryMs": "0",
+                "atMs": "1798851458897",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              490,
+              {
+                "phase": "cold",
+                "label": "before-motion",
+                "requestMs": "1798851489837",
+                "boundaryMs": "0",
+                "atMs": "1798851489888",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              619,
+              {
+                "phase": "cold",
+                "label": "walk-start",
+                "requestMs": "1798851492345",
+                "boundaryMs": "1798851491993",
+                "atMs": "1798851493091",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              1728,
+              {
+                "phase": "cold",
+                "label": "walk-end",
+                "requestMs": "1798851524416",
+                "boundaryMs": "1798851523949",
+                "atMs": "1798851524888",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              1729,
+              {
+                "phase": "cold",
+                "label": "sprint-start",
+                "requestMs": "1798851524417",
+                "boundaryMs": "1798851524002",
+                "atMs": "1798851524888",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2560,
+              {
+                "phase": "cold",
+                "label": "sprint-end",
+                "requestMs": "1798851556491",
+                "boundaryMs": "1798851555958",
+                "atMs": "1798851556888",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2699,
+              {
+                "phase": "cold",
+                "label": "post-motion",
+                "requestMs": "1798851566512",
+                "boundaryMs": "1798851555958",
+                "atMs": "1798851566888",
+                "levelIdentity": "2124461484",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851444285 0",
+            "before-motion 1798851489837 0",
+            "walk-start 1798851492345 1798851491993",
+            "walk-end 1798851524416 1798851523949",
+            "sprint-start 1798851524417 1798851524002",
+            "sprint-end 1798851556491 1798851555958",
+            "post-motion 1798851566512 1798851555958"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851491948,
+                "wallEndMs": 1798851523949,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851523958,
+                "wallEndMs": 1798851555958,
+                "minHealth": 20
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851491993,
+                "wallEndMs": 1798851523993,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851524002,
+                "wallEndMs": 1798851556002,
+                "minHealth": 20
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        },
+        "on": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "policyAfter": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "523b65b4a0c73fdec7fa9d00b7b8583efeb012f0fe7292dc366d8347f0358903",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              86,
+              {
+                "levelIdentity": "458519460",
+                "entry": "false",
+                "atMs": "1798851590958",
+                "tid": "3"
+              }
+            ],
+            [
+              90,
+              {
+                "levelIdentity": "1526807674",
+                "entry": "false",
+                "atMs": "1798851590987",
+                "tid": "3"
+              }
+            ],
+            [
+              93,
+              {
+                "levelIdentity": "2044503806",
+                "entry": "false",
+                "atMs": "1798851590996",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              108,
+              {
+                "phase": "fresh",
+                "label": "startup",
+                "requestMs": "1798851575679",
+                "boundaryMs": "0",
+                "atMs": "1798851591430",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4457,
+              {
+                "phase": "fresh",
+                "label": "before-motion",
+                "requestMs": "1798851681898",
+                "boundaryMs": "0",
+                "atMs": "1798851682426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4570,
+              {
+                "phase": "fresh",
+                "label": "walk-start",
+                "requestMs": "1798851684407",
+                "boundaryMs": "1798851683953",
+                "atMs": "1798851684426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6240,
+              {
+                "phase": "fresh",
+                "label": "walk-end",
+                "requestMs": "1798851716027",
+                "boundaryMs": "1798851715914",
+                "atMs": "1798851716426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              6241,
+              {
+                "phase": "fresh",
+                "label": "sprint-start",
+                "requestMs": "1798851716028",
+                "boundaryMs": "1798851715957",
+                "atMs": "1798851716426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              7826,
+              {
+                "phase": "fresh",
+                "label": "sprint-end",
+                "requestMs": "1798851748176",
+                "boundaryMs": "1798851747917",
+                "atMs": "1798851748426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              8354,
+              {
+                "phase": "fresh",
+                "label": "post-motion",
+                "requestMs": "1798851758735",
+                "boundaryMs": "1798851747917",
+                "atMs": "1798851759426",
+                "levelIdentity": "458519460",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851575679 0",
+            "before-motion 1798851681898 0",
+            "walk-start 1798851684407 1798851683953",
+            "walk-end 1798851716027 1798851715914",
+            "sprint-start 1798851716028 1798851715957",
+            "sprint-end 1798851748176 1798851747917",
+            "post-motion 1798851758735 1798851747917"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851683913,
+                "wallEndMs": 1798851715914,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851715917,
+                "wallEndMs": 1798851747917,
+                "minHealth": 20
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851683953,
+                "wallEndMs": 1798851715953,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851715957,
+                "wallEndMs": 1798851747957,
+                "minHealth": 20
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        },
+        "on-cold": {
+          "driverExit": 0,
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "armed": true,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "durableError": false,
+          "rawError": null,
+          "walError": null,
+          "rleError": null,
+          "policyBefore": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "policyAfter": "99c6407120641be02e3151cf20cbb9aba120f83d1d98a27a99059657f138b444",
+          "frozenCoreSha": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+          "localFixtureCoreSha": "523b65b4a0c73fdec7fa9d00b7b8583efeb012f0fe7292dc366d8347f0358903",
+          "coreWitness": [
+            "P121_STAGE741_ACTUAL_CORE classSHA=b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559 enabled=true trace=true world=world"
+          ],
+          "traces": [
+            [
+              85,
+              {
+                "levelIdentity": "1024731062",
+                "entry": "false",
+                "atMs": "1798851783254",
+                "tid": "3"
+              }
+            ],
+            [
+              88,
+              {
+                "levelIdentity": "658726354",
+                "entry": "false",
+                "atMs": "1798851783356",
+                "tid": "3"
+              }
+            ],
+            [
+              91,
+              {
+                "levelIdentity": "149062221",
+                "entry": "false",
+                "atMs": "1798851783366",
+                "tid": "3"
+              }
+            ]
+          ],
+          "endpoints": [
+            [
+              105,
+              {
+                "phase": "cold",
+                "label": "startup",
+                "requestMs": "1798851767468",
+                "boundaryMs": "0",
+                "atMs": "1798851783730",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              841,
+              {
+                "phase": "cold",
+                "label": "before-motion",
+                "requestMs": "1798851821540",
+                "boundaryMs": "0",
+                "atMs": "1798851821735",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              955,
+              {
+                "phase": "cold",
+                "label": "walk-start",
+                "requestMs": "1798851824049",
+                "boundaryMs": "1798851823764",
+                "atMs": "1798851824725",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2474,
+              {
+                "phase": "cold",
+                "label": "walk-end",
+                "requestMs": "1798851856119",
+                "boundaryMs": "1798851855745",
+                "atMs": "1798851856725",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              2475,
+              {
+                "phase": "cold",
+                "label": "sprint-start",
+                "requestMs": "1798851856120",
+                "boundaryMs": "1798851855775",
+                "atMs": "1798851856725",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              3823,
+              {
+                "phase": "cold",
+                "label": "sprint-end",
+                "requestMs": "1798851888196",
+                "boundaryMs": "1798851887752",
+                "atMs": "1798851888725",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "2",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ],
+            [
+              4226,
+              {
+                "phase": "cold",
+                "label": "post-motion",
+                "requestMs": "1798851898224",
+                "boundaryMs": "1798851887752",
+                "atMs": "1798851898991",
+                "levelIdentity": "1024731062",
+                "initialized": "true",
+                "marked": "false",
+                "bypass": "true",
+                "entry": "false",
+                "connected": "0",
+                "wrongLevels": "0",
+                "owner": "true"
+              }
+            ]
+          ],
+          "requestLines": [
+            "startup 1798851767468 0",
+            "before-motion 1798851821540 0",
+            "walk-start 1798851824049 1798851823764",
+            "walk-end 1798851856119 1798851855745",
+            "sprint-start 1798851856120 1798851855775",
+            "sprint-end 1798851888196 1798851887752",
+            "post-motion 1798851898224 1798851887752"
+          ],
+          "requestErrors": [],
+          "phaseHealth": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851823745,
+                "wallEndMs": 1798851855745,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851855752,
+                "wallEndMs": 1798851887752,
+                "minHealth": 12
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "wallStartMs": 1798851823764,
+                "wallEndMs": 1798851855764,
+                "minHealth": 20
+              },
+              {
+                "mode": "survival-sprint",
+                "wallStartMs": 1798851855775,
+                "wallEndMs": 1798851887775,
+                "minHealth": 8.5
+              }
+            ]
+          },
+          "mobDeaths": [],
+          "clientExceptions": {
+            "R16FixtureA": [],
+            "R16FixtureB": []
+          },
+          "independentEligibilityCrosscheck": true
+        }
+      },
+      "seed": 20261228,
+      "engineOverlayRows": [
+        "P121_STAGE741_EXACT_ENGINE_OVERLAY root=89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02 previousLocal=a99fdaf537cc10a3ce2d72b97c42b75c5239a58ff3e461767ab5ba89d8f13568 candidateLocal=523b65b4a0c73fdec7fa9d00b7b8583efeb012f0fe7292dc366d8347f0358903 retained=44353",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level$ColdGenerationReservation",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Level$ColdNativeEnvelopeReservation",
+        "P121_STAGE679_LINK_VERIFIED org.powernukkitx.level.Stage740PrivateAccessFlag"
+      ],
+      "parserContracts": [
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS no-native-bypass",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS entry-before-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS entry-during-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS missing-post",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS foreign-level",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS late-pre-motion",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS wrong-core",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS wrong-boundary",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS native-durable-red",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS duplicated-native-trace",
+        "P121_STAGE741_SYNTHETIC_NEGATIVE_PASS malformed-native-trace",
+        "P121_STAGE741_SYNTHETIC_CONTRACT_PASS not actual native eligibility"
+      ],
+      "replays": {
+        "735": {
+          "exit": 1,
+          "error": "['off: native cache/header/close owner flag/shadow/other candidate scope failed', 'off: actual positive detached cache reuse absent', 'off: exact close clear witness absent']",
+          "byteIdentical": true
+        },
+        "741": {
+          "exit": 1,
+          "error": "original strict native Stage735 gates remain red; no selection",
+          "byteIdentical": true
+        }
+      },
+      "strictOriginal": {
+        "issues": [
+          "off: native cache/header/close owner flag/shadow/other candidate scope failed",
+          "off: actual positive detached cache reuse absent",
+          "off: exact close clear witness absent"
+        ],
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: actual co-travel gate red",
+          "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+        ],
+        "rawAckCommon": 123,
+        "rawCommon": 123,
+        "ackCommon": 123,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "productionAcceptance": false,
+        "allNativeDurableClean": true
+      },
+      "eligibilityOriginal": {
+        "originalStrictStage735Exit": 1,
+        "originalStrictPass": false,
+        "eligibilityIssues": [],
+        "allActualEligibilityProven": true,
+        "mayProceedToTraceOffComparator": false,
+        "selected": false,
+        "productionAcceptance": false
+      },
+      "directNativeRawAndReportedAck": {
+        "off": {
+          "raw": 181,
+          "acks": 181,
+          "walFrames": 125171,
+          "directDuplicateRawRows": 0
+        },
+        "off-cold": {
+          "raw": 62,
+          "acks": 243,
+          "walFrames": 153518,
+          "directDuplicateRawRows": 0,
+          "retainedPriorAcks": 181
+        },
+        "on": {
+          "raw": 168,
+          "acks": 168,
+          "walFrames": 126125,
+          "directDuplicateRawRows": 0
+        },
+        "on-cold": {
+          "raw": 101,
+          "acks": 269,
+          "walFrames": 185026,
+          "directDuplicateRawRows": 0,
+          "retainedPriorAcks": 168
+        },
+        "freshCommonRawAck": 123,
+        "freshCommonProjectedCells": 142139
+      }
+    }
+  }
+}
