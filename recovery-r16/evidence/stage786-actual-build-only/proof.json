@@ -1,0 +1,220 @@
+{
+  "archive": {
+    "bytes": 66305,
+    "members": {
+      "stage762-output/candidate.sha256": {
+        "bytes": 105,
+        "sha256": "f5343f47743c5eef36b985cfcaf2a68fbda261aedbbaf95cf82ab1588e77baa1"
+      },
+      "stage762-output/contract-run.log": {
+        "bytes": 617,
+        "sha256": "ba722669c18264d31e39efa740463c235842004cf110ff1d844ffbf24c1175ff"
+      },
+      "stage762-output/exact-source.log": {
+        "bytes": 94,
+        "sha256": "bfb28ae73ed9d72006cc2752fda1723fef595d83ce3bf6c28544822e4cf59d2c"
+      },
+      "stage786-output/PNXRTP-Stage786-NIGHTLY-UNACCEPTED.jar": {
+        "bytes": 61200,
+        "sha256": "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0"
+      },
+      "stage786-output/candidate.sha256": {
+        "bytes": 105,
+        "sha256": "8c813e37fb6dd3fa3f699f03477237a5db8451ebb8af17b53109958be310439d"
+      },
+      "stage786-output/contract-run.log": {
+        "bytes": 744,
+        "sha256": "411ba563e3d0413bdd86051e210c1cb6d69ad969d28d77a4cb2ef8561ef10803"
+      },
+      "stage786-output/exact-source.log": {
+        "bytes": 88,
+        "sha256": "2cf944d9987739ebcee3491a803e7a5ccd5cc7a7922d628813ae76574aa8d726"
+      },
+      "stage786-output/jar-delta.json": {
+        "bytes": 1152,
+        "sha256": "c3813eb3b706860c096831712bdcd7ebf6bdc9c0d0503aeaa67d3454608c1039"
+      },
+      "stage786-output/rebuild.log": {
+        "bytes": 744,
+        "sha256": "411ba563e3d0413bdd86051e210c1cb6d69ad969d28d77a4cb2ef8561ef10803"
+      }
+    },
+    "sha256": "ab91c2b8e59624e57178476bc5b0d493151d28465125934a8b369fc27bc280f8"
+  },
+  "artifact": 18465898504,
+  "contracts": [
+    "P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true",
+    "P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true",
+    "P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true",
+    "P121_STAGE762_CONTRACTS_PASS cases=896000 eligible=2 negatives=172 nativeIdleCases=64 nativeIdlePass=1 fullPersistedOnly=true",
+    "P121_STAGE786_CONTRACTS_PASS secureNoFollow=true boundary=true stale=true epochReset=true ownerRecheckModel=true noNative=true",
+    "PREFETCH_CONTRACTS_PASS geometryCases=2021 plus fairness, idle, border, exact coverage, LevelDB finalized/hold metadata",
+    "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0  target-p121/PNXRTP-1.2.0-P121.jar"
+  ],
+  "delta": {
+    "added": {
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Config.class": "cf76294424348b52ef3a772c990f5b01791f007571d69eb9bdff4e76eb56619c",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Pending.class": "c43d971b8c453cc35d0cb8c1ebccf0f16ba4c20a3e82cb81a360b720cb786ccb",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Sample.class": "ccd6c6d09c05685531e62d9d052e928e533ca0da2653e58865af453abd9625d9",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Scan.class": "4e807d9107d7a053ced48e0c5a59ca88d5502f5505f60e461655344d14f98789",
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786.class": "bd7b20728e42ae18c6b5a4a71c9a03ad99a636054f3695bf63535e5cd3a5046e"
+    },
+    "changed": {
+      "ru/leshaxarisha/pnxrtp/PNXRTP$1.class": "3d702055ea67cf8f77a9863f598d68dc13111de4b38aa812aabc11a57f764af3",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$SavedPoint.class": "9b772feca3b6def818bc1836fb249bb821d2d2d6271e8d77ed67b41ea3c7a3f4",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$WorldIndex.class": "5b5c9a9b9c04d2fa85b07345d08f6bfd5aa033982f0f8601bacfae337f373150",
+      "ru/leshaxarisha/pnxrtp/PNXRTP.class": "78f5c756341cc81fe624a01b67e19f29ca08ec6006fcc721f60b024b61b0cd2c"
+    },
+    "nativeRun": false,
+    "productionAcceptance": false,
+    "unchanged": 24
+  },
+  "head": "8e2d682cc413d8e63b9c009ad6837734fdfd1d8b",
+  "jar": {
+    "bytes": 61200,
+    "members": {
+      "META-INF/": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "META-INF/MANIFEST.MF": {
+        "bytes": 66,
+        "sha256": "b2cf9a7f2c47c219e6e1214f70b16349884be0541aa6c3d088ee24fed76a5b0f"
+      },
+      "plugin.yml": {
+        "bytes": 668,
+        "sha256": "6141624d799b902708a09bf947c24ecc4c915aac114a4aa9d567e1edbb1ce405"
+      },
+      "ru/": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ru/leshaxarisha/": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ru/leshaxarisha/pnxrtp/": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ru/leshaxarisha/pnxrtp/FailureCircuit.class": {
+        "bytes": 466,
+        "sha256": "d875557e8334086b7e85b755e9ac5183ccd626610e546ef15ebe4ef7622df385"
+      },
+      "ru/leshaxarisha/pnxrtp/ForegroundTravelGate.class": {
+        "bytes": 1011,
+        "sha256": "fd484e1516f2920c7d8ba0c216d4a5aefa5903803a5ab69535a4bdc30635b41c"
+      },
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Config.class": {
+        "bytes": 2949,
+        "sha256": "cf76294424348b52ef3a772c990f5b01791f007571d69eb9bdff4e76eb56619c"
+      },
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Pending.class": {
+        "bytes": 1941,
+        "sha256": "c43d971b8c453cc35d0cb8c1ebccf0f16ba4c20a3e82cb81a360b720cb786ccb"
+      },
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Sample.class": {
+        "bytes": 1757,
+        "sha256": "ccd6c6d09c05685531e62d9d052e928e533ca0da2653e58865af453abd9625d9"
+      },
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786$Scan.class": {
+        "bytes": 843,
+        "sha256": "4e807d9107d7a053ced48e0c5a59ca88d5502f5505f60e461655344d14f98789"
+      },
+      "ru/leshaxarisha/pnxrtp/NightlyGuard786.class": {
+        "bytes": 10285,
+        "sha256": "bd7b20728e42ae18c6b5a4a71c9a03ad99a636054f3695bf63535e5cd3a5046e"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$1.class": {
+        "bytes": 971,
+        "sha256": "3d702055ea67cf8f77a9863f598d68dc13111de4b38aa812aabc11a57f764af3"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$Flight.class": {
+        "bytes": 2027,
+        "sha256": "5d669264cdc890ee1578ccb6c41f8a411652e1c406769d851e01f42a0671ffa4"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$Mode.class": {
+        "bytes": 1115,
+        "sha256": "8dfff42d4dd9aba2c38eace82ddbcf558865b9cb95dbefc9b8057bd8c56d5873"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$Motion.class": {
+        "bytes": 1527,
+        "sha256": "dc8970877c10a48f4cf632b780be1c2b2d64f4cd21fe6297a35e40a42a6e5337"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$Probe.class": {
+        "bytes": 2251,
+        "sha256": "421ca8bfed4888d224235d3dca3142f921eb1bf474d04e06cda1e9c5773952ab"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$SavedPoint.class": {
+        "bytes": 384,
+        "sha256": "9b772feca3b6def818bc1836fb249bb821d2d2d6271e8d77ed67b41ea3c7a3f4"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$Target.class": {
+        "bytes": 1701,
+        "sha256": "4968ab4b6704c07b77ef6af18731380b8325f5a3ff248ca25f9eff64be48a01a"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP$WorldIndex.class": {
+        "bytes": 538,
+        "sha256": "5b5c9a9b9c04d2fa85b07345d08f6bfd5aa033982f0f8601bacfae337f373150"
+      },
+      "ru/leshaxarisha/pnxrtp/PNXRTP.class": {
+        "bytes": 61052,
+        "sha256": "78f5c756341cc81fe624a01b67e19f29ca08ec6006fcc721f60b024b61b0cd2c"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchAdmission$Decision.class": {
+        "bytes": 1666,
+        "sha256": "e5de706555887d19969db51441e5f437eb2124589a9959ad670c9ff9f4538ac0"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchAdmission$Ticket.class": {
+        "bytes": 2853,
+        "sha256": "325e9cd29d97df045ff266a48ce16cbbec3fce655128840b781b479bf2963963"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchAdmission$Tickets.class": {
+        "bytes": 1315,
+        "sha256": "bf0731a97419f51d2b432d394a124168af4b9dca8d63ad51fd234821b00a0285"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchAdmission.class": {
+        "bytes": 2991,
+        "sha256": "57d1c53c546541d62acc57cfc5740d6dbb154fa98911961b8e2f068907927e59"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchPlanner$Coord.class": {
+        "bytes": 1467,
+        "sha256": "7bbfbe89e8b77bce3cebddc965c653c51d31f9d26732924529d5cc1b656ddd73"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchPlanner$SpawnCursor.class": {
+        "bytes": 1588,
+        "sha256": "cb35482f485a38dbb37a25de33b018c9ae167b7e0d4ce88287c78ee919cda7aa"
+      },
+      "ru/leshaxarisha/pnxrtp/PrefetchPlanner.class": {
+        "bytes": 3803,
+        "sha256": "d831efbf77fff3e629b965ec98923fc7c32f7224b3116b5d58cf5a4e454890c6"
+      },
+      "ru/leshaxarisha/pnxrtp/Stage738ProbePipeline.class": {
+        "bytes": 381,
+        "sha256": "08264eaa97615f709d350288099881ab7e1ee014e57db7a6428a502fb832c3c7"
+      },
+      "ru/leshaxarisha/pnxrtp/Stage762BatchPipeline.class": {
+        "bytes": 1551,
+        "sha256": "88e665b7542654f380641cec5cf89de0af787f3cc7bfa35d7f1981008721a2bf"
+      },
+      "ru/leshaxarisha/pnxrtp/StoredChunkCheck$Result.class": {
+        "bytes": 1369,
+        "sha256": "1b3f6806b1328084fc71fc6bae03760ed11cd6c2221c1a4d948a32a8efcc6151"
+      },
+      "ru/leshaxarisha/pnxrtp/StoredChunkCheck.class": {
+        "bytes": 3795,
+        "sha256": "95b95d06d23ae1e589d3f4c92db6e5aef9aaef549dcdb361d09c289fabfbaf80"
+      }
+    },
+    "sha256": "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0"
+  },
+  "job": 165062319104,
+  "nativeRun": false,
+  "prior": {
+    "archiveSHA": "8df7ca52b60e7bbffee0952d6f8b0155db3c18864a5e427f7180ce2d40c351e0",
+    "artifact": 18453490714,
+    "jarBytes": 51235,
+    "jarSHA": "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941"
+  },
+  "run": 53299631377
+}
