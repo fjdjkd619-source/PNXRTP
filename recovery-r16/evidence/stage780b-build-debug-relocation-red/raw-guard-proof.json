@@ -1,0 +1,384 @@
+{
+  "added": [
+    "expectedAdapter()Ljava/lang/String;",
+    "prepare(Lorg/powernukkitx/Server;Lorg/powernukkitx/plugin/Plugin;)Z"
+  ],
+  "changed": [
+    "exactLayout(Ljava/nio/file/Path;Ljava/lang/Class;)Z",
+    "markerText(Ljava/nio/file/Path;)Ljava/lang/String;",
+    "permit(Lorg/powernukkitx/level/Level;)Z"
+  ],
+  "debug": [
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "<clinit>()V",
+      "newCodeSHA": "f47638128358c80a1e4e7b3b5d3de183fac430c3713eb57f2d1e0f3e880b8079",
+      "newLineEntries": [
+        [
+          0,
+          29
+        ]
+      ],
+      "oldCodeSHA": "a8d79ef425aeb11ec274b092a64d1ede9d00f92172f0305005ec0a26f8e3958d",
+      "oldLineEntries": [
+        [
+          0,
+          25
+        ]
+      ],
+      "semanticSHA": "170097723d6b23c9a8158b835f5cb4cd61ea24ac770ffdd3a36b7a12ab2b3a02",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 0
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "<init>()V",
+      "newCodeSHA": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24",
+      "newLineEntries": [
+        [
+          0,
+          18
+        ]
+      ],
+      "oldCodeSHA": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24",
+      "oldLineEntries": [
+        [
+          0,
+          17
+        ]
+      ],
+      "semanticSHA": "40a86092dd7c381b1d2a7560d464abc8d6e067e22e94f5b5754c2e342f3bdced",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 0
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 3,
+      "method": "eligible(Lorg/powernukkitx/Player;Ljava/util/UUID;Lorg/powernukkitx/level/Level;)Z",
+      "newCodeSHA": "8e9081590fa010feec202e31f5a0d8ec25ecd8a9bd5a5bd563d356779083652d",
+      "newLineEntries": [
+        [
+          0,
+          74
+        ],
+        [
+          21,
+          75
+        ],
+        [
+          31,
+          74
+        ]
+      ],
+      "oldCodeSHA": "aafc8e4accae248a40285a5e6ef08e6f09f5bd37a7f8cb2adf4d19de5e69109a",
+      "oldLineEntries": [
+        [
+          0,
+          67
+        ],
+        [
+          21,
+          68
+        ],
+        [
+          31,
+          67
+        ]
+      ],
+      "semanticSHA": "57edc9f57fb212b52ee607b98fbb7b28ac04b7418eb926067f00672db23e982a",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 2
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 7,
+      "method": "fixtures(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+      "newCodeSHA": "117a38aed2e3be7ae40feadb0d8272f419ff8005fc84fe3b48deaf275c52af85",
+      "newLineEntries": [
+        [
+          0,
+          78
+        ],
+        [
+          9,
+          79
+        ],
+        [
+          13,
+          80
+        ],
+        [
+          24,
+          81
+        ],
+        [
+          31,
+          82
+        ],
+        [
+          38,
+          83
+        ],
+        [
+          39,
+          84
+        ]
+      ],
+      "oldCodeSHA": "c9679badfc3ab58eed461300efa288a98518b2d130f84e31fa72f64e2aadfa99",
+      "oldLineEntries": [
+        [
+          0,
+          71
+        ],
+        [
+          9,
+          72
+        ],
+        [
+          13,
+          73
+        ],
+        [
+          24,
+          74
+        ],
+        [
+          31,
+          75
+        ],
+        [
+          38,
+          76
+        ],
+        [
+          39,
+          77
+        ]
+      ],
+      "semanticSHA": "4ff47e4ff85e1065ae3729811c4895d625c2c478eb2f93bdeea8cccf240426c6",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 7
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "marker(Ljava/nio/file/Path;Ljava/lang/String;)Z",
+      "newCodeSHA": "612d9b295098209d9dc7682bbddd65e6f8155388698deb899586c3cadf8547df",
+      "newLineEntries": [
+        [
+          0,
+          38
+        ]
+      ],
+      "oldCodeSHA": "1d73b62d603c1634b5c4ba51a02f2ef5a2ea36757fcaa033b21496518bcb5d97",
+      "oldLineEntries": [
+        [
+          0,
+          33
+        ]
+      ],
+      "semanticSHA": "aa5ec5df1b28a0023377607755bc12f44e6bdf3fce191aaa6cbe714a897e2e96",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 2
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "origin(Ljava/lang/Class;Ljava/nio/file/Path;Ljava/lang/String;)Z",
+      "newCodeSHA": "a67b7d1ff4f35cb3a257999e83bfe3f9814dc54fb6faac75417f94c4f887bdf7",
+      "newLineEntries": [
+        [
+          0,
+          45
+        ]
+      ],
+      "oldCodeSHA": "df0308e16c88f8e9b281341353bd0cdf89afea954a0c6c77ad5695a4590e2ad3",
+      "oldLineEntries": [
+        [
+          0,
+          40
+        ]
+      ],
+      "semanticSHA": "0180b33d9992ed864dd97b4fd0d5bb0c11bb2a19486c046d7efe4d8be70f212a",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 2
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 2,
+      "method": "refuse(Ljava/lang/String;)Z",
+      "newCodeSHA": "6bf8ce5b7574edd294abb29f880c9fb55bf02b933b7236c334f8ab18d04c5bf2",
+      "newLineEntries": [
+        [
+          0,
+          87
+        ],
+        [
+          10,
+          88
+        ]
+      ],
+      "oldCodeSHA": "642aa4a450e0041753cbd1d3b947a69b3978d60be0727f61ff459e3c0cd40f04",
+      "oldLineEntries": [
+        [
+          0,
+          80
+        ],
+        [
+          10,
+          81
+        ]
+      ],
+      "semanticSHA": "e6ae80d12fd2cc4070d86fa174d410263abdf9223f27bdc5bc5bb3643d9d3b0f",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 1
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "regular(Ljava/nio/file/Path;)Z",
+      "newCodeSHA": "db5d5356433e5ca8751b13755f94b65a812d605c60424014adc71e3c1aecaf5f",
+      "newLineEntries": [
+        [
+          0,
+          35
+        ]
+      ],
+      "oldCodeSHA": "db5d5356433e5ca8751b13755f94b65a812d605c60424014adc71e3c1aecaf5f",
+      "oldLineEntries": [
+        [
+          0,
+          31
+        ]
+      ],
+      "semanticSHA": "c4bd1e9941a5ac6b20469791eb9b94dd1dad55d4d1e44f1929e69dc5505d13c8",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 2
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 5,
+      "method": "sameOwner(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+      "newCodeSHA": "72169c8092f47c3e31eeb364d794a9e9f140be7c4eacbc653a55028b0a4a92a9",
+      "newLineEntries": [
+        [
+          0,
+          68
+        ],
+        [
+          16,
+          69
+        ],
+        [
+          28,
+          70
+        ],
+        [
+          34,
+          71
+        ],
+        [
+          43,
+          68
+        ]
+      ],
+      "oldCodeSHA": "434154593195f47bfa03b91d64eec3e4f3d31d04c8a5b1ac34b708917613be63",
+      "oldLineEntries": [
+        [
+          0,
+          61
+        ],
+        [
+          16,
+          62
+        ],
+        [
+          28,
+          63
+        ],
+        [
+          34,
+          64
+        ],
+        [
+          43,
+          61
+        ]
+      ],
+      "semanticSHA": "ee0afca540ccad06fd66c6472ef725243d0ec232ae65724319c7b012bc01d703",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 2
+    },
+    {
+      "handlerCount": 2,
+      "lineEntries": 2,
+      "method": "sha(Ljava/io/InputStream;)Ljava/lang/String;",
+      "newCodeSHA": "20e6325c638a0b65c1aba4aadb196c60f848fc74b808b14d7f5ed3e888bcf310",
+      "newLineEntries": [
+        [
+          0,
+          40
+        ],
+        [
+          7,
+          41
+        ]
+      ],
+      "oldCodeSHA": "4d68bec91aaad025ddc2eb41bbcab3e3a129244b0b07002edb32757a590a5ee3",
+      "oldLineEntries": [
+        [
+          0,
+          35
+        ],
+        [
+          7,
+          36
+        ]
+      ],
+      "semanticSHA": "a3b3d186adaa182fd37728fd18bad19f16e055e15eb9a6da3311036abb229ae2",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 7
+    },
+    {
+      "handlerCount": 0,
+      "lineEntries": 1,
+      "method": "source(Ljava/lang/Class;)Ljava/nio/file/Path;",
+      "newCodeSHA": "6e2a0419edb03b6a195fc66bf6b30f5e423a96910bcf380d35567357ef7903b5",
+      "newLineEntries": [
+        [
+          0,
+          43
+        ]
+      ],
+      "oldCodeSHA": "1a92132240146ca0b42dd5d42689d21a69559a281bb8e4e7bf7e6a1fbba31fd6",
+      "oldLineEntries": [
+        [
+          0,
+          38
+        ]
+      ],
+      "semanticSHA": "f2482799ef8b55887e9c90c6807e264dcfe5c5556557a9ad86b7f0adba1f9c74",
+      "sourceLineAndInstructionOrdinalExact": true,
+      "stackMapFrames": 0
+    }
+  ],
+  "existingBootstrapReferencesExact": true,
+  "nativeRun": false,
+  "same": [
+    "<clinit>()V",
+    "<init>()V",
+    "eligible(Lorg/powernukkitx/Player;Ljava/util/UUID;Lorg/powernukkitx/level/Level;)Z",
+    "fixtures(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+    "marker(Ljava/nio/file/Path;Ljava/lang/String;)Z",
+    "origin(Ljava/lang/Class;Ljava/nio/file/Path;Ljava/lang/String;)Z",
+    "refuse(Ljava/lang/String;)Z",
+    "regular(Ljava/nio/file/Path;)Z",
+    "sameOwner(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+    "sha(Ljava/io/InputStream;)Ljava/lang/String;",
+    "source(Ljava/lang/Class;)Ljava/nio/file/Path;"
+  ],
+  "sourceFileAndInnerClassesExact": true,
+  "sourceLineRelocationExact": true
+}

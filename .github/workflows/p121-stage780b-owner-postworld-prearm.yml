@@ -283,7 +283,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p build780b/{bridge,guard,tools,contracts,proof,source}
+          mkdir -p build780b/{bridge,guard,original-guard,tools,contracts,proof,source}
           S=recovery-r16/candidates/stage780b-owner-postworld-prearm
           O=recovery-r16/candidates/stage779b-exact-owner-activation
           X=recovery-r16/candidates/stage679-integrated-nexuz-test/ExactClassComposition.java
@@ -297,11 +297,19 @@ jobs:
           B=org/powernukkitx/terra/probe/Stage780bPersistPrepareBridge.class
           test "$(find build780b/bridge -type f | wc -l)" = 1
           python3 "$S/metrics.py" build776/NetworkReadinessProbe.jar "build780b/bridge/$B" build780b/NetworkReadinessProbe.jar build780b/proof/metrics.json | tee build780b/proof/metrics.log
+          echo '25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8  build780b/NetworkReadinessProbe.jar' | sha256sum -c
+          echo "8c54f1494410491df79f514f4e349a112f2e59b65d0d44288415851508457109  build780b/bridge/$B" | sha256sum -c
           python3 "$S/derive.py" "$O/OwnerPersistenceGuard779b.java" build780b/proof/metrics.json build780b/source/OwnerPersistenceGuard779b.java | tee build780b/proof/guard-source.log
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build705/production-core.jar -d build780b/tools "$X" "$S/Prove780bGuard.java"
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "build780/guarded779b.jar:build771/fixture-trace.jar" -d build780b/guard build780b/source/OwnerPersistenceGuard779b.java
           G=org/powernukkitx/terra/crosschunk/finalize/OwnerPersistenceGuard779b.class
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "build780/guarded779b.jar:build771/fixture-trace.jar" -d build780b/original-guard "$O/OwnerPersistenceGuard779b.java"
+          test "$(find build780b/original-guard -type f | wc -l)" = 1
+          cmp "build780/classes/$G" "build780b/original-guard/$G"
+          echo "fba0435a2128984c9b4c8452bb5b134074cfdf962fa4b1fe9ba297d66c8c7bd2  build780b/original-guard/$G" | sha256sum -c
           test "$(find build780b/guard -type f | wc -l)" = 1
+          echo "ff843e4045eadb5c90c98fb487a557325ec420b75210753f5f4ff51dffe94f94  build780b/guard/$G" | sha256sum -c
+          python3 "$S/guardraw.py" "build780b/original-guard/$G" "build780b/guard/$G" "$O/OwnerPersistenceGuard779b.java" build780b/source/OwnerPersistenceGuard779b.java | tee build780b/proof/guard-raw.log
           java -cp build780b/tools:build705/production-core.jar Prove780bGuard "build780/classes/$G" "build780b/guard/$G" | tee build780b/proof/guard-method.log
           python3 "$S/adapter.py" build780/guarded779b.jar "build780b/guard/$G" build780b/adapter.jar | tee build780b/proof/adapter.log
       - name: Exact actual split plugin loader and marker contracts only, no Server or Level startup
@@ -331,7 +339,7 @@ jobs:
           java -Xverify:all -Dpnxterra.stage779.ownerPersistProfile=true -cp "build780b/contracts:$CP" org.powernukkitx.terra.crosschunk.finalize.OwnerPersistenceContract779 | tee build780b/proof/on.log
           python3 "$O/contract.py" build780b/proof/off.log build780b/proof/on.log | tee build780b/proof/phase-contract.log
           test ! -e "$root/worlds/world/db" && test ! -e "$root/plugins/PNX-Terra/journal"
-          (cd build780b && find bridge guard proof -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum NetworkReadinessProbe.jar >> SHA256SUMS)
+          (cd build780b && find bridge guard original-guard proof -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum NetworkReadinessProbe.jar >> SHA256SUMS)
       - name: Build-only exact guarded images and proof
         if: always()
         uses: actions/upload-artifact@v4
@@ -340,6 +348,7 @@ jobs:
           path: |
             build780b/bridge
             build780b/guard
+            build780b/original-guard
             build780b/proof
             build780b/NetworkReadinessProbe.jar
             build780b/SHA256SUMS

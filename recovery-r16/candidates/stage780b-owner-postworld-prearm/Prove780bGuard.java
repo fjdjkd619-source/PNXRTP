@@ -11,7 +11,9 @@ public final class Prove780bGuard implements Opcodes {
  public static void main(String[] args)throws Exception{
   byte[] a=Files.readAllBytes(Path.of(args[0])),b=Files.readAllBytes(Path.of(args[1]));
   req(ExactClassComposition.sha(a).equals("fba0435a2128984c9b4c8452bb5b134074cfdf962fa4b1fe9ba297d66c8c7bd2"),"actual Stage779b guard");
-  var x=ExactClassComposition.images(a);var y=ExactClassComposition.images(b);
+  // Independent guardraw.py proves raw semantic equality AND every relocated debug line first.
+  var x=ExactClassComposition.images(ExactClassComposition.canonical(a,Set.of(),ClassReader.SKIP_DEBUG));
+  var y=ExactClassComposition.images(ExactClassComposition.canonical(b,Set.of(),ClassReader.SKIP_DEBUG));
   var added=new TreeSet<>(y.keySet());added.removeAll(x.keySet());req(y.keySet().containsAll(x.keySet()),"removed method");
   req(added.equals(Set.of("expectedAdapter()Ljava/lang/String;","prepare(Lorg/powernukkitx/Server;Lorg/powernukkitx/plugin/Plugin;)Z")),"added methods "+added);
   var changed=new TreeSet<String>();

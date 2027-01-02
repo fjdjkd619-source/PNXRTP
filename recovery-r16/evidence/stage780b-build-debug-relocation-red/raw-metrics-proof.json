@@ -1,0 +1,41 @@
+{
+  "splice": {
+    "oldSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+    "newSHA": "25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8",
+    "changed": [
+      "org/powernukkitx/terra/probe/R16NetworkReadinessProbe.class"
+    ],
+    "newBridgeSHA": "8c54f1494410491df79f514f4e349a112f2e59b65d0d44288415851508457109",
+    "rawUnchanged": [
+      "META-INF/",
+      "META-INF/MANIFEST.MF",
+      "org/",
+      "org/powernukkitx/",
+      "org/powernukkitx/terra/",
+      "org/powernukkitx/terra/probe/",
+      "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class",
+      "plugin.yml"
+    ],
+    "mainSHA": "06894bf5eae457759e9886bdbe426d073b3f2ff4bd4b5d9e3d2bd1c12f56524d",
+    "originalHelperSHA": "24985e0bafef4c4424402528848861b9bc69952db7bddc62f999dcf1c15da105",
+    "allUnrelatedCentralMetadataExactExceptOffset": true
+  },
+  "methods": {
+    "unchangedRawMethods": [
+      "<init>()V",
+      "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;",
+      "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;",
+      "onDisable()V",
+      "login(Lorg/powernukkitx/event/player/PlayerLoginEvent;)V",
+      "sample()V",
+      "sampleCacheMode(Lorg/powernukkitx/level/Level;)V",
+      "sampleLevelCadence(Lorg/powernukkitx/level/Level;)V",
+      "samplePlayer(Lorg/powernukkitx/Player;)V",
+      "sampleGround(Lorg/powernukkitx/Player;)V"
+    ],
+    "oldCodeSHA": "154ece2533abbb8430b422295f4430e67768b1a5ae1239c77af6f22cd35adcb1",
+    "newCodeSHA": "0d4d403d81b39ab524cc8b49e5a674636c055abf0d87fafc5c7154221bf5e1f9",
+    "exactFiveInstructionInverse": true,
+    "nativeRun": false
+  }
+}

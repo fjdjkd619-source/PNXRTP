@@ -1,0 +1,26 @@
+bridge/org/powernukkitx/terra/probe/Stage780bPersistPrepareBridge.class 4394 8c54f1494410491df79f514f4e349a112f2e59b65d0d44288415851508457109
+guard/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistenceGuard779b.class 13388 ff843e4045eadb5c90c98fb487a557325ec420b75210753f5f4ff51dffe94f94
+proof/getters.log 108 dbe50ab2498aad1e65ad9f14b0accbb5b70f4316700f182a08b97f8e24f1ab15
+P121_STAGE780B_GETTERS_EXACT frozen and traced default Level/generator field-only; no acquisition or attach
+
+proof/guard-method.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+proof/guard-source.log 125 f39372b5a85694ac85db4513e4c0befa688b4458f1240a8f715b4baa1caef582
+P121_STAGE780B_GUARD_SOURCE_INVERSE exact changes=10 newSHA=bc931a2bbe711b77963d425db32dad72de57fedd279842d9fba4909a250ef08a
+
+proof/metrics.json 442 351f8f3d49efc13e9b6cf5ade2c9521a35ed6cb8dc7046519b8c696b3b56dc15
+{
+  "BRIDGE_SHA": "8c54f1494410491df79f514f4e349a112f2e59b65d0d44288415851508457109",
+  "MAIN_SHA": "06894bf5eae457759e9886bdbe426d073b3f2ff4bd4b5d9e3d2bd1c12f56524d",
+  "METRICS_SHA": "25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8",
+  "actualOldMetricsSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+  "nativeRun": false,
+  "originalStage775bHelperExact": true,
+  "unchangedRawLocalRecords": 8
+}
+
+proof/metrics.log 571 e04fbc51fb9fba69558f2c46501202f4f39232eefa17f102dad5187a65148621
+P121_STAGE780B_METRICS_INVERSE exact onEnable only, original266 inserted5 unchangedMethods=10 frames/handlers exact
+P121_STAGE780B_METRICS_EXACT {"BRIDGE_SHA": "8c54f1494410491df79f514f4e349a112f2e59b65d0d44288415851508457109", "MAIN_SHA": "06894bf5eae457759e9886bdbe426d073b3f2ff4bd4b5d9e3d2bd1c12f56524d", "METRICS_SHA": "25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8", "actualOldMetricsSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a", "nativeRun": false, "originalStage775bHelperExact": true, "unchangedRawLocalRecords": 8}
+
+NetworkReadinessProbe.jar 25345 25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8
