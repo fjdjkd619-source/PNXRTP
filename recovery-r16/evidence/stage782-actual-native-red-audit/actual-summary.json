@@ -1,0 +1,424 @@
+{
+  "archiveEntries": 169,
+  "archiveSHA": "1966831506480bfd26d28b9e060d271b24244a1e6b8cf2e51de8cabf8d2285e1",
+  "arms": {
+    "off": {
+      "ackCount": 177,
+      "actualPhaseMetrics": {
+        "R16FixtureA": [
+          {
+            "maxReceiveGapSeconds": 9.749959342,
+            "minGlobalTPS": 16.67,
+            "minHealth": 20,
+            "minLevelTPS": 3.333,
+            "mode": "survival-walk",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 91.10786258056984,
+            "receivedPerSecond": 1.5624511734008313,
+            "rollingBelow1": 8,
+            "rollingZero": 5,
+            "seconds": 32.001
+          },
+          {
+            "maxReceiveGapSeconds": 5.847066722,
+            "minGlobalTPS": 17.28,
+            "minHealth": 20,
+            "minLevelTPS": 2.222,
+            "mode": "survival-sprint",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 41.871369550087564,
+            "receivedPerSecond": 1.34375,
+            "rollingBelow1": 4,
+            "rollingZero": 0,
+            "seconds": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "maxReceiveGapSeconds": 9.772755043,
+            "minGlobalTPS": 16.67,
+            "minHealth": 20,
+            "minLevelTPS": 3.333,
+            "mode": "survival-walk",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 96.67042278794482,
+            "receivedPerSecond": 1.5623535293566229,
+            "rollingBelow1": 8,
+            "rollingZero": 5,
+            "seconds": 32.003
+          },
+          {
+            "maxReceiveGapSeconds": 6.674579285,
+            "minGlobalTPS": 17.28,
+            "minHealth": 20,
+            "minLevelTPS": 2.222,
+            "mode": "survival-sprint",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 34.04027969920342,
+            "receivedPerSecond": 1.4375,
+            "rollingBelow1": 4,
+            "rollingZero": 0,
+            "seconds": 32
+          }
+        ]
+      },
+      "clientExit": {
+        "R16FixtureA": 0,
+        "R16FixtureB": 0
+      },
+      "driverExit": 0,
+      "durableError": false,
+      "heartbeatRows": 0,
+      "independentPhysicalWAL": {
+        "ackCount": 177,
+        "ackMapSHA": "114898e2a0beac5e5cd0578e83541b68420ff4d8d0a916212486faeb8ef72627",
+        "frames": 124883,
+        "gzipSHA": "387110501d343d3d0bc96e9b3f1e7b595f474254b56641ea78dd55cb388dd7ca",
+        "rawBytes": 55783857,
+        "rawSHA": "5eb30182065b113de33b3255bbba5dcb40fe781ee19357ca0a7f1a3b81df9f60",
+        "singleWorld": true,
+        "softwareCRC32CExact": true,
+        "types": {
+          "1": 123502,
+          "2": 602,
+          "3": 602,
+          "4": 177
+        }
+      },
+      "profileHeartbeatMaxNs": 456868119,
+      "profileOwnerSamples": 1044,
+      "profileRefuse": [
+        "P121_STAGE763_PROFILE_REFUSE guard=owner-or-player-ended"
+      ],
+      "profileWindows": 73,
+      "rawCount": 177,
+      "rawError": null,
+      "resource": {
+        "averageCpuCores": 2.141004276909874,
+        "cgroupSampleCount": 422,
+        "cgroupSampledSeconds": 212.069,
+        "computeModes": [
+          2
+        ],
+        "cpuUsec": 454040636,
+        "heapMaxBytes": 2684354560,
+        "maxIntervalMs": 1627.7,
+        "minGlobalTPS": 16.67,
+        "minLevelTPS": 2.222,
+        "peakHeapUsedBytes": 1454745392,
+        "peakResidentSampleBytes": 2294800384,
+        "throttledUsec": 4455,
+        "tickSamples": 184
+      },
+      "rleError": null,
+      "serverExit": 0,
+      "spawnSeconds": {
+        "R16FixtureA": 107.262,
+        "R16FixtureB": 100.74
+      },
+      "state": "CLIENT_MOTION_COMPLETE",
+      "tracePredicates": {
+        "intendedStage782FlagPredicate": true,
+        "motionCleanIdentity": true,
+        "offlineCorrectedTraceOpinion": true,
+        "oldStage776FlagPredicate": false,
+        "positive_R16FixtureA": true,
+        "positive_R16FixtureB": true,
+        "server22Both": true
+      },
+      "walError": null
+    },
+    "off-cold": {
+      "ackCount": 256,
+      "actualPhaseMetrics": {
+        "R16FixtureA": [
+          {
+            "maxReceiveGapSeconds": 6.805902919,
+            "minGlobalTPS": 17.76,
+            "minHealth": 20,
+            "minLevelTPS": 6.146,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 56.53642708909009,
+            "receivedPerSecond": 2.78125,
+            "rollingBelow1": 3,
+            "rollingZero": 1,
+            "seconds": 32
+          },
+          {
+            "maxReceiveGapSeconds": 8.17645732,
+            "minGlobalTPS": 16.45,
+            "minHealth": 20,
+            "minLevelTPS": 5.213,
+            "mode": "survival-sprint",
+            "nearReadyMin": 8,
+            "nearUsedMin": 8,
+            "radialBlocks": 86.85475692787357,
+            "receivedPerSecond": 0.8125,
+            "rollingBelow1": 17,
+            "rollingZero": 2,
+            "seconds": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "maxReceiveGapSeconds": 5.145637211,
+            "minGlobalTPS": 17.76,
+            "minHealth": 20,
+            "minLevelTPS": 6.146,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 48.6834945541094,
+            "receivedPerSecond": 2.78125,
+            "rollingBelow1": 3,
+            "rollingZero": 0,
+            "seconds": 32
+          },
+          {
+            "maxReceiveGapSeconds": 7.51668203,
+            "minGlobalTPS": 16.45,
+            "minHealth": 20,
+            "minLevelTPS": 5.213,
+            "mode": "survival-sprint",
+            "nearReadyMin": 8,
+            "nearUsedMin": 8,
+            "radialBlocks": 86.70291933378022,
+            "receivedPerSecond": 0.8125,
+            "rollingBelow1": 17,
+            "rollingZero": 1,
+            "seconds": 32
+          }
+        ]
+      },
+      "clientExit": {
+        "R16FixtureA": 0,
+        "R16FixtureB": 0
+      },
+      "driverExit": 0,
+      "durableError": false,
+      "heartbeatRows": 0,
+      "independentPhysicalWAL": {
+        "ackCount": 256,
+        "ackMapSHA": "96ac6b71fb21eb52df29647647d33a6ea4e0f9dcc992b9136a4ef79f62f945f3",
+        "frames": 161278,
+        "gzipSHA": "66cb2bc4a272622e8a2e1af568d90d8fd02e2452211da27c6c1be39dcfd5cf27",
+        "rawBytes": 69681575,
+        "rawSHA": "6b6c2005ff8ccbc93c63378b3d54ab0d432903ff964b80c42953c3971988b9c3",
+        "singleWorld": true,
+        "softwareCRC32CExact": true,
+        "types": {
+          "1": 159546,
+          "2": 738,
+          "3": 738,
+          "4": 256
+        }
+      },
+      "profileHeartbeatMaxNs": 557280203,
+      "profileOwnerSamples": 1313,
+      "profileRefuse": [
+        "P121_STAGE763_PROFILE_REFUSE guard=owner-or-player-ended"
+      ],
+      "profileWindows": 73,
+      "rawCount": 79,
+      "rawError": null,
+      "resource": {
+        "averageCpuCores": 2.216659967735168,
+        "cgroupSampleCount": 278,
+        "cgroupSampledSeconds": 138.231,
+        "computeModes": [
+          2
+        ],
+        "cpuUsec": 306411124,
+        "heapMaxBytes": 2684354560,
+        "maxIntervalMs": 1644.9,
+        "minGlobalTPS": 16.45,
+        "minLevelTPS": 5.213,
+        "peakHeapUsedBytes": 1474474824,
+        "peakResidentSampleBytes": 2088136704,
+        "throttledUsec": 25432,
+        "tickSamples": 112
+      },
+      "rleError": null,
+      "serverExit": 0,
+      "spawnSeconds": {
+        "R16FixtureA": 35.556,
+        "R16FixtureB": 35.556
+      },
+      "state": "CLIENT_MOTION_COMPLETE",
+      "tracePredicates": {
+        "intendedStage782FlagPredicate": true,
+        "motionCleanIdentity": true,
+        "offlineCorrectedTraceOpinion": true,
+        "oldStage776FlagPredicate": false,
+        "positive_R16FixtureA": true,
+        "positive_R16FixtureB": true,
+        "server22Both": true
+      },
+      "walError": null
+    },
+    "on": {
+      "ackCount": 153,
+      "actualPhaseMetrics": {
+        "R16FixtureA": [
+          {
+            "maxReceiveGapSeconds": 8.249960851,
+            "minGlobalTPS": null,
+            "minHealth": 20,
+            "minLevelTPS": null,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 0,
+            "receivedPerSecond": 2.28125,
+            "rollingBelow1": 6,
+            "rollingZero": 2,
+            "seconds": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "maxReceiveGapSeconds": 11.830660969,
+            "minGlobalTPS": null,
+            "minHealth": 20,
+            "minLevelTPS": null,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 6.082762530298219,
+            "receivedPerSecond": 2.25,
+            "rollingBelow1": 9,
+            "rollingZero": 6,
+            "seconds": 32
+          }
+        ]
+      },
+      "clientExit": {
+        "R16FixtureA": 1,
+        "R16FixtureB": -9
+      },
+      "driverExit": 0,
+      "durableError": false,
+      "heartbeatRows": 0,
+      "independentPhysicalWAL": {
+        "ackCount": 153,
+        "ackMapSHA": "0e34e72906bb5e2041101ed182aa69f9b93e53a2fe798d05dd41f142ca047dc0",
+        "frames": 102878,
+        "gzipSHA": "f28382fdf34a3c8519c6bee6b59d996386a39de2a94c714b5cc6f6d269a24a54",
+        "rawBytes": 46819693,
+        "rawSHA": "cc1f7ee9a9e0f1dc2d72e9a1aa5ff2748b158eda309b20279b4052852d2cb052",
+        "singleWorld": true,
+        "softwareCRC32CExact": true,
+        "types": {
+          "1": 101675,
+          "2": 525,
+          "3": 525,
+          "4": 153
+        }
+      },
+      "profileHeartbeatMaxNs": null,
+      "profileOwnerSamples": 0,
+      "profileRefuse": [
+        "P121_STAGE763_PROFILE_REFUSE guard=heartbeat-arm"
+      ],
+      "profileWindows": 0,
+      "rawCount": 153,
+      "rawError": null,
+      "resource": {
+        "averageCpuCores": 2.132972240466379,
+        "cgroupSampleCount": 324,
+        "cgroupSampledSeconds": 172.049,
+        "computeModes": [
+          2
+        ],
+        "cpuUsec": 366975741,
+        "heapMaxBytes": 2684354560,
+        "maxIntervalMs": 1604.79,
+        "minGlobalTPS": 18.52,
+        "minLevelTPS": 13.193,
+        "peakHeapUsedBytes": 1394081728,
+        "peakResidentSampleBytes": 2150146048,
+        "throttledUsec": 15111,
+        "tickSamples": 63
+      },
+      "rleError": "AssertionError: P121_TICK_SAMPLE intervalMs=999.00 tps=Jan 02, 2027 11:19:00 AM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors",
+      "serverExit": 0,
+      "spawnSeconds": {
+        "R16FixtureA": 101.736,
+        "R16FixtureB": 101.736
+      },
+      "state": "CLIENT_FAILED",
+      "tracePredicates": {
+        "intendedStage782FlagPredicate": true,
+        "motionCleanIdentity": false,
+        "offlineCorrectedTraceOpinion": false,
+        "oldStage776FlagPredicate": true,
+        "positive_R16FixtureA": false,
+        "positive_R16FixtureB": false,
+        "server22Both": true
+      },
+      "walError": null
+    },
+    "on-cold": {
+      "driverExit": 1,
+      "noNativeEvidence": true,
+      "resultAbsent": true
+    }
+  },
+  "coldCrossArmAvailable": false,
+  "freshCrossArm": {
+    "ackCommon": 131,
+    "ackDiff": [],
+    "rawAckCommon": 131,
+    "rawCommon": 131,
+    "rawDiff": []
+  },
+  "nativeRunInAudit": false,
+  "offFreshCold": {
+    "ackCommon": 177,
+    "ackDiff": [],
+    "rawAckCommon": 0,
+    "rawCommon": 0,
+    "rawDiff": []
+  },
+  "originalHeartbeatIssues": [
+    "existing owner diagnostic issues; preserve original gate",
+    "off: AssertionError: positive actual Stage771 successful prearm trace",
+    "off-cold: AssertionError: positive actual Stage771 successful prearm trace",
+    "on: AssertionError: positive actual Stage771 successful prearm trace",
+    "on-cold: AssertionError: positive actual Stage771 successful prearm trace"
+  ],
+  "originalOwnerIssues": [
+    "off: AssertionError: both actual Stage771 sessions must be positively traced on each arm",
+    "off-cold: AssertionError: both actual Stage771 sessions must be positively traced on each arm",
+    "on: AssertionError: both actual Stage771 sessions must be positively traced on each arm",
+    "on-cold: FileNotFoundError: [Errno 2] No such file or directory: 'pair-evidence/on-cold/result.json'",
+    "cold cross-arm raw/ACK: FileNotFoundError: [Errno 2] No such file or directory: 'pair-evidence/on-cold/result.json'"
+  ],
+  "originalStrictPass": false,
+  "originalTraceAllPositive": false,
+  "selected": false,
+  "strictAckDiff": [],
+  "strictIssues": [
+    "on: actual native complete motion or clean close absent",
+    "on: native cache/header/close owner flag/shadow/other candidate scope failed",
+    "on: exact cold reconnect / prior ACK preservation red",
+    "on: actual positive detached cache reuse absent",
+    "on: exact close clear witness absent"
+  ],
+  "strictMotionIssues": [
+    "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on: two native grounded designated phase records absent",
+    "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "on: actual co-travel overlap/separation/direction gate red",
+    "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+    "paired actual route spawn starts not comparable"
+  ],
+  "strictRawAckCommon": 131,
+  "strictRawDiff": []
+}

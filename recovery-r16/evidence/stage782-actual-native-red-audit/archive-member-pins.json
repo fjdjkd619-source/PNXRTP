@@ -1,0 +1,678 @@
+{
+  "build705/712-adapter-sha.txt": {
+    "bytes": 65,
+    "sha256": "0fb42d8781a6b96635b34e4719e0ad79da2fd5c3cc203228875bbe1584a00018"
+  },
+  "build705/767-fixture-core-sha.txt": {
+    "bytes": 65,
+    "sha256": "1c5d6bd5f4dcf31f113c611635826e6ab8205f619ae518fc16e4efb8e545bcd4"
+  },
+  "build705/767-metrics-proof.json": {
+    "bytes": 2281,
+    "sha256": "136b4f3417b3090b15bd19ebd0e367482a55cb3364f3d9d7034a30019e7bbfd7"
+  },
+  "build705/767-metrics-proof.log": {
+    "bytes": 2620,
+    "sha256": "5f20fc1d5cb5c2907a6052b3922bf80464f3ef6a9d10a4fe013630fae391b19c"
+  },
+  "build705/767-metrics-sha.txt": {
+    "bytes": 65,
+    "sha256": "f40b6147d900fd1ceea60f944e31bc02038bc5132471f8f37f2db8a8a0f3d0bc"
+  },
+  "build705/767-parser-contract.log": {
+    "bytes": 102,
+    "sha256": "cf0ffbe82417ea37e2a50972f85baddc2b78faf011be3b6dc9e1f3f7192e1e6c"
+  },
+  "build705/exact-fixture-identity.log": {
+    "bytes": 1327,
+    "sha256": "8130a799e3e402f56bd5da8c1bfb64571fc8b2a3ea56a070b6d4ea94a85c06e9"
+  },
+  "build705/exact-input.log": {
+    "bytes": 151,
+    "sha256": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73"
+  },
+  "build705/exact-sparse-mirror.log": {
+    "bytes": 1363,
+    "sha256": "69f4b1f94f8bb2eb711649b7e89a5155e5a64d84cfd00aa2452baeca1854bf94"
+  },
+  "build771/proof/archive.log": {
+    "bytes": 3439,
+    "sha256": "e23055b5bfd99c65b4aefda4738fccec5403e38a9eb8ac4e3afd7b91435f55c7"
+  },
+  "build771/proof/capture.log": {
+    "bytes": 118,
+    "sha256": "c423910786c0538e61727a067bd29fcd677350ff70260ff38e2a404bf133fcca"
+  },
+  "build771/proof/derive.log": {
+    "bytes": 257,
+    "sha256": "93d22894e5e92950b52319ca061af46dedcf67e14d0a86c4d710ffac637f9745"
+  },
+  "build771/proof/overlay.json": {
+    "bytes": 1357,
+    "sha256": "02d22968ae4b84e2b15b456e63334d2f3a9bf54bb6ca48f748174657fb0ca053"
+  },
+  "build771/proof/overlay.log": {
+    "bytes": 1325,
+    "sha256": "d92f79ac1739f9911befbf5dbd5b7f37e0f0ddc036aebd3bcca7ac2e339d01b0"
+  },
+  "build771/proof/parser-contract.log": {
+    "bytes": 49,
+    "sha256": "35cace71467991912b5f79499524f8747c4d9c42cef142ef21d939a0e8069387"
+  },
+  "build771/proof/raw-capture.zip": {
+    "bytes": 480220,
+    "sha256": "563b2262fbea4a063d3ea8cd43122df69225ac1264b35dd0ce26556c2c6ee676"
+  },
+  "build771/proof/raw-capture/capture.json": {
+    "bytes": 12147,
+    "sha256": "0e1133c04fb6d05351cf024a93f15b5889240c1febb441b3ea9102e5d5f93581"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$1$1.class": {
+    "bytes": 1164,
+    "sha256": "9064c2770482e7611e0176e92697c8bf8dde4dd11ff8b59f7e948706bb2fc6fc"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$1$2.class": {
+    "bytes": 1945,
+    "sha256": "ced56457172adf62748f81367471cea4fd10ab28b673fccc61df82eb7c4a7309"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$1$3.class": {
+    "bytes": 11025,
+    "sha256": "f6f216d4b0f45d20d7525a986a3812b96e5b6bcbf797c799d5469de0b63fc4f7"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$1.class": {
+    "bytes": 7944,
+    "sha256": "069b3c658f3c967f682520bce7aaba7fbc4b458b3bdd5045fe786bde59069163"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$Cell.class": {
+    "bytes": 1730,
+    "sha256": "7e0d73ef878f1b15e2737181406f5fef4a4878be3316d562e84bd2c38a0286fb"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$Column.class": {
+    "bytes": 1354,
+    "sha256": "5b9b7d3dcff0337ac4a77eb44927e5cd35aa54fed37728f3757f5354cf8cbe2b"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$CooperativeGuide.class": {
+    "bytes": 3328,
+    "sha256": "98581a69ab6a88c4944b80614509e774f0166e85b32b4ec47277ac8dd07f729f"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$EdgeMotion.class": {
+    "bytes": 2730,
+    "sha256": "13f23b87aae69a3c8d23fbfb1cf68e4ab5aada1357061c58fba150c0163d3dd0"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$GroundSnapshot.class": {
+    "bytes": 5993,
+    "sha256": "6567fbb7b961423f0d9e127c0bc5e4b91ec72212dc44656243139d533643d27d"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$PeerSample.class": {
+    "bytes": 3276,
+    "sha256": "e63df2e97ce927018820c1ab138bd7491ffe67c1a595383cc278dfdb5410bafe"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$PrearmTrace771.class": {
+    "bytes": 5108,
+    "sha256": "e3aae1e21792d66c0d88609936bc2ef4571a692c3d00ac8ceda6576fbd892abc"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$Node.class": {
+    "bytes": 1752,
+    "sha256": "316a795a10b2ce8097dd4e6e24d7ac0c4f931c41214069a805b35d62ea1850d8"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailCell.class": {
+    "bytes": 1815,
+    "sha256": "b4901e9ab22daab96afd57c9de39bd7990fbfa736dc4efac02f85a81f2f81f46"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailEdge.class": {
+    "bytes": 2144,
+    "sha256": "b8fd88602177db9af059cdf46bee0f17de5daba07b208f4f2ce4995d2f95901f"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$RoutePlanner.class": {
+    "bytes": 12408,
+    "sha256": "5bf0460379838295c23d79fe326a97066678159873928ccaca6acee61a17b225"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe$Step.class": {
+    "bytes": 1760,
+    "sha256": "1d5d21cd60f0fdb76082d01988cc95a79f169028a1bd9edef13d4845379c69cc"
+  },
+  "build771/proof/raw-capture/new/classes/NativeTerraOfflineSpawnProbe.class": {
+    "bytes": 39206,
+    "sha256": "6249bffcf6b940f65d652e1d18671a4631a441e7125fcf0ebf67bd6dee644698"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class": {
+    "bytes": 2834,
+    "sha256": "2efd99f6411b38188bba7ec7685a1503fee24932573f4eb59336f07771416a3f"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class": {
+    "bytes": 2547,
+    "sha256": "1d001ef3c624ba3aadd01eef98048d62f974c7316b467949a1e6a75e7a464aaa"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class": {
+    "bytes": 2172,
+    "sha256": "45982029508ee05c406e4343999ca2fe4404e2e3574d3484007a0179d32aab6e"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler$Credentials.class": {
+    "bytes": 2328,
+    "sha256": "d884201991323dbe6272d754d752ddca7e2b6fb7f843899effe610545469acd5"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class": {
+    "bytes": 529,
+    "sha256": "ba6d5ad3de237d7e9cf5525f1c1001aa94ee82cb10684d6a8e82f0bf299fb056"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/LoginHandler.class": {
+    "bytes": 23030,
+    "sha256": "04d9c82899ae8f154f4d38490c0d08fe46bbf67463f9b299125dc11bb220bb57"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/Stage771PrearmTrace$TraceCounter.class": {
+    "bytes": 1061,
+    "sha256": "521f50133baedd5105027beacc82cb752e93762d17974b111433cbf51e7a85b9"
+  },
+  "build771/proof/raw-capture/new/classes/org/powernukkitx/network/process/handler/Stage771PrearmTrace.class": {
+    "bytes": 6311,
+    "sha256": "1b41d36c0c75032d2a363ce00d8d4998d4188ca511ac5231af4450db9924392f"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$1$1.class.txt": {
+    "bytes": 6168,
+    "sha256": "2b66488d7eba925af764a234133ca534297d4b7e42d34ec949962aafb797bd47"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$1$2.class.txt": {
+    "bytes": 11896,
+    "sha256": "6508b8375470ac97ba48ca7bc9f7c9ae56decb2ed15a95102f561bbd28cb4dec"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$1$3.class.txt": {
+    "bytes": 87363,
+    "sha256": "db4845517fab9fbd4153d302ec5d01b2b5a13710e5fc071b6f5b33d15df53586"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$1.class.txt": {
+    "bytes": 51198,
+    "sha256": "9468e973c29e0b43c938f1fb86bbe953328760dbf1bc50e192004fc13843f173"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$Cell.class.txt": {
+    "bytes": 11204,
+    "sha256": "b9a86133e5e09b04bf3d18a2b362708a8b1d7b3586cd8438d1c577fc391e9765"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$Column.class.txt": {
+    "bytes": 8237,
+    "sha256": "962fe7548f413e880941537be0982914ef68c363a401215b6b5f460cc58938cc"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$CooperativeGuide.class.txt": {
+    "bytes": 31021,
+    "sha256": "828c25801980e9f4ace3e1e69a2620cb0bf70430588ac67a473535cc694dac37"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$EdgeMotion.class.txt": {
+    "bytes": 28491,
+    "sha256": "b47725c9039e256f23207b3de66f224a5b124440d2572c12b437028ac4be8b13"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$GroundSnapshot.class.txt": {
+    "bytes": 46767,
+    "sha256": "d140d2e1cf88398fa4016a290cd21fa6bbfa8b098f03b3eed07ed06731a3b6e9"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$PeerSample.class.txt": {
+    "bytes": 26221,
+    "sha256": "d11dae6c4726bf500c1080701d362aca6c681585c629e91a146d5d5e574abce1"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$PrearmTrace771.class.txt": {
+    "bytes": 39028,
+    "sha256": "fa41019958fc5b0343e7abcbc315c6a9149a36f9fd115a778dc9e18408db24ae"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$Node.class.txt": {
+    "bytes": 10863,
+    "sha256": "b82bf9cc3f8e8eec3aea0d0de9de4400045b005b9f32db406c52ea50da6b9674"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailCell.class.txt": {
+    "bytes": 11630,
+    "sha256": "21ec6ef6e319f90a16f89cffdb9b8886628fe9694aa15ab3c3cca8588092f52a"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailEdge.class.txt": {
+    "bytes": 13580,
+    "sha256": "7c86503bcf44c6aa603aa23d50f9bfbf16088e30d3e61612238d387b33c93a9f"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$RoutePlanner.class.txt": {
+    "bytes": 130442,
+    "sha256": "78072007a66b877dfb582c96ee2492b43b4680a95f5050f9e99e0957a0fdc1d4"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe$Step.class.txt": {
+    "bytes": 11910,
+    "sha256": "71b79e68ccc1364ca8bc9eeac204506b8e5cd9235c765707b2f46c27d319fbf0"
+  },
+  "build771/proof/raw-capture/new/javap/NativeTerraOfflineSpawnProbe.class.txt": {
+    "bytes": 438529,
+    "sha256": "7a62ae5d706cf753d5f295a0a1a397f97d42b40b9043275331e67f3e86450130"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class.txt": {
+    "bytes": 17431,
+    "sha256": "4fd7af5b2179cf2cbfa1ca7bb83be89cfa3c0b8430d55b8504d0e5bdaa9deb1c"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class.txt": {
+    "bytes": 20235,
+    "sha256": "da1f6a4ea97100689507f86d1eebb9c3175b854aa3ff57e0363fe16abb228269"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class.txt": {
+    "bytes": 12870,
+    "sha256": "69a354644bf7cda22d35e55e9ec957f2a0e2037df9a2ff246a368445b692c5af"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler$Credentials.class.txt": {
+    "bytes": 14247,
+    "sha256": "45495eba6f9004bbb1a64599210efa3e9c7f87477946dd30ee098243094e6415"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class.txt": {
+    "bytes": 2661,
+    "sha256": "66d0c313faab3f0523f015e6238556fac504bf0822e206a97ea028feeaf18314"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/LoginHandler.class.txt": {
+    "bytes": 180288,
+    "sha256": "e3baef3df1a6acb190c029e859c391c5987da341c877d99ace70f6298fc3df78"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/Stage771PrearmTrace$TraceCounter.class.txt": {
+    "bytes": 7929,
+    "sha256": "1ab7951a6899240e82ec8acd46759ca3e798e5c2b720eb3828cfdc36c3bc59f3"
+  },
+  "build771/proof/raw-capture/new/javap/org/powernukkitx/network/process/handler/Stage771PrearmTrace.class.txt": {
+    "bytes": 48231,
+    "sha256": "2e8caead2591f4e2045ab3fb91ece4910d507668318b57cc0645d31121527762"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$1$1.class": {
+    "bytes": 1164,
+    "sha256": "9fb7d3559256153211a046da0d76dfe45c4cb53d82d8151a6064383220911a7d"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$1$2.class": {
+    "bytes": 1403,
+    "sha256": "b0e6ad92b5467e9b84b29679333c7e0a378c4e2f54b9a401abddce4e1742909e"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$1$3.class": {
+    "bytes": 10333,
+    "sha256": "b3b1a2927b88031802e19f3953ba051a07a4f2eca078efc9b0ec8142d81ce1ac"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$1.class": {
+    "bytes": 7508,
+    "sha256": "5151b060777bf1d3018dde8cea61d3ffa1e4fb7c94560078a4a0eeaa908b4abd"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$Cell.class": {
+    "bytes": 1730,
+    "sha256": "0d9acd33dabbd0f1992586539523d22ea49bbf0ad371205c6939ec83252a778d"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$Column.class": {
+    "bytes": 1354,
+    "sha256": "27e67d4731ebb11fab623abd447911d3cc4b422088309feebb1aa32dd591cc4c"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$CooperativeGuide.class": {
+    "bytes": 3328,
+    "sha256": "6e4a51ff87ae738a3595c0b115bb0fb1aaabf0a1ed80f50a74b9dda1a674da88"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$EdgeMotion.class": {
+    "bytes": 2730,
+    "sha256": "f2a0be4b3a81b4f8bed51bb267a106df0e873c05336447017a911b957010f4cb"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$GroundSnapshot.class": {
+    "bytes": 5993,
+    "sha256": "a00391cd023627ad653c243420d826c17b923604690b30ecd62aa111b8c494b0"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$PeerSample.class": {
+    "bytes": 3276,
+    "sha256": "8bb1419bfb74942e59f43fa556c36977112577d9432d7ff04d4e7473b8a186e7"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$Node.class": {
+    "bytes": 1752,
+    "sha256": "60c51e078d69cef19e9c213ed438c910239bada7eec3977381d1d02bd823395c"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailCell.class": {
+    "bytes": 1815,
+    "sha256": "869f2c8a58ad3c4b4eb909a910fd201bc43e4f059f449f31aaa828ca14dc28ff"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailEdge.class": {
+    "bytes": 2144,
+    "sha256": "93dda6a2d7bffced4e943baae45df950259d02e6b39ab664a0496fde344c82fb"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$RoutePlanner.class": {
+    "bytes": 12408,
+    "sha256": "4fe254d851bf2d81e0ab24582cc05900ea5be644f08a17b79574e311d6ead52e"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe$Step.class": {
+    "bytes": 1760,
+    "sha256": "a806296c89e94e5c8391e884456479d14bc989f5a5575514e082d594b9f42902"
+  },
+  "build771/proof/raw-capture/old/classes/NativeTerraOfflineSpawnProbe.class": {
+    "bytes": 38291,
+    "sha256": "554616e8ed0be89af3a4f511bea3c552ff0a6fbdaab23867871b4725f119f053"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class": {
+    "bytes": 2834,
+    "sha256": "6b00b073cf4c252f9d9ee217bdb77a6b0b06fcaf4b3f4fe38e11ce7796ed9efa"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class": {
+    "bytes": 2547,
+    "sha256": "6068d2232b910532d915737686f811d5c5d64c486d1c9c93b639db999b079df3"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class": {
+    "bytes": 2172,
+    "sha256": "ad509e3929bd312e08dc3c3496609d58435c71c775ad37e7e71bf03f12a3cce3"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler$Credentials.class": {
+    "bytes": 2328,
+    "sha256": "40ff2ac122c7634a7efcc1464596ec4c5fc4a1e3da8e312169ae0a96b4edd23a"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class": {
+    "bytes": 529,
+    "sha256": "ba6d5ad3de237d7e9cf5525f1c1001aa94ee82cb10684d6a8e82f0bf299fb056"
+  },
+  "build771/proof/raw-capture/old/classes/org/powernukkitx/network/process/handler/LoginHandler.class": {
+    "bytes": 21873,
+    "sha256": "baf6ca25f47dc1b0fdad0d4591d00d9aa3c9ea54d9b3e946a014ffd36dcfc8e0"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$1$1.class.txt": {
+    "bytes": 6168,
+    "sha256": "946b37c6dabd4fc4855a1ed8aa2206ee69c3f1dfd34fce0920e531ae2772a5c3"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$1$2.class.txt": {
+    "bytes": 8064,
+    "sha256": "36863ac1b9eb81d11971303e01352c55185de502542ff33ee89a05a773085e2e"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$1$3.class.txt": {
+    "bytes": 80324,
+    "sha256": "ef72f6392ae61cf237ad123f25c5e016d1db5e069d6c4db89eb7e2e0ce684eb9"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$1.class.txt": {
+    "bytes": 48362,
+    "sha256": "5cdec0408fca1e7d91b75d711bc6a42688a73a913aacb366bc774dca50df439d"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$Cell.class.txt": {
+    "bytes": 11204,
+    "sha256": "0a12bd53dc52465ddec996e4ad48247d4a211ea0265178c5e5bc81640fea7309"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$Column.class.txt": {
+    "bytes": 8237,
+    "sha256": "2e406adbeceeaf844fc304f07f134061165dcf3d12bd272e45810c7593118631"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$CooperativeGuide.class.txt": {
+    "bytes": 31021,
+    "sha256": "3fb146d36d879594f36e02611fca0098885928f1debcea7ff453796947905df3"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$EdgeMotion.class.txt": {
+    "bytes": 28491,
+    "sha256": "aa441ab37b5fd69637579bf9c5e24800d8e56e3e3bce782e16836513cfd61d6e"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$GroundSnapshot.class.txt": {
+    "bytes": 46767,
+    "sha256": "797ca3c66477901f63b4f5e5a8453cfb2bace0a6605a2c1930936aae875668c9"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$PeerSample.class.txt": {
+    "bytes": 26221,
+    "sha256": "f850fdeebe987f38a991d769c0374f5ac26e9bf9cc5bbf150320780ebe7dffd2"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$Node.class.txt": {
+    "bytes": 10863,
+    "sha256": "46af551f5c2b67c97a1f76e45ee4d52c9cbaa6c4012a32c6da4409be553f427c"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailCell.class.txt": {
+    "bytes": 11630,
+    "sha256": "ca2ca7eca9a56a0ceefebe861052431ed5e56cb8f7a8d5b5c7699b03ea93833b"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$RoutePlanner$TrailEdge.class.txt": {
+    "bytes": 13580,
+    "sha256": "21442a0f727f83320b5c2be9e190d15872e8b6045fda9903bdc131592b9b526f"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$RoutePlanner.class.txt": {
+    "bytes": 130442,
+    "sha256": "8dc23490054dee2ce13a30b5fdecaec6aaf808aad3183262b783485e3caab318"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe$Step.class.txt": {
+    "bytes": 11910,
+    "sha256": "da2982a56e1337c9aec224d3975c84a86f215c4f2fdb4b840c29e44bedbaa842"
+  },
+  "build771/proof/raw-capture/old/javap/NativeTerraOfflineSpawnProbe.class.txt": {
+    "bytes": 426251,
+    "sha256": "9aef5dd542aa442452e83c4f24afefa3c9303af56aa8b24bff8cdebb038ff831"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class.txt": {
+    "bytes": 17430,
+    "sha256": "a8bcba85b024175b693048c42e66a4ed08f95b28e7f6d5de0cc9418b273a47e0"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class.txt": {
+    "bytes": 20234,
+    "sha256": "15dd35b044ebc0d99449c305a861053442b2363f29cd976091ecbb98faea1d8b"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class.txt": {
+    "bytes": 12869,
+    "sha256": "678a847c046379feab3809c8470cf94cd35c3db9aeac679a09998deaa1d81f03"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler$Credentials.class.txt": {
+    "bytes": 14246,
+    "sha256": "0e332d7dcb2c3cd06ec20ded39da9f9733155b35de5a590e375c3ffdd429e435"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class.txt": {
+    "bytes": 2660,
+    "sha256": "48938cb91010a4dca62173de2453ab0fbca740ca539f2d78d6a698d6c9a5cb38"
+  },
+  "build771/proof/raw-capture/old/javap/org/powernukkitx/network/process/handler/LoginHandler.class.txt": {
+    "bytes": 167474,
+    "sha256": "476d7024e3cbd48b83df36fbaaed7c116823e503943277ce5e50a3d729a1eca1"
+  },
+  "build771/proof/raw-gate.log": {
+    "bytes": 22948,
+    "sha256": "516adade68d4a603f3f6414490670883c018b4a76d511864601e0798b4a7729f"
+  },
+  "build771/proof/rawcomp-contract.log": {
+    "bytes": 38,
+    "sha256": "741d150399ef6a5db9498753ab00cd4dfe39e8d91be12fdc3dbf6143993d013a"
+  },
+  "build771/proof/rawcomp-report.json": {
+    "bytes": 22808,
+    "sha256": "66b50b5ef793ffc49aabf3118fa24d1ba6bb10adab54dd694d362ea6090e318e"
+  },
+  "build771/proof/rawcomp-stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build776/proof/derive.log": {
+    "bytes": 332,
+    "sha256": "bad851040d967db9c14c6a1fc81155f8c41caec606f0d643249dc2c864036d3d"
+  },
+  "build776/proof/exact-metrics.json": {
+    "bytes": 340,
+    "sha256": "84e7c3403031dcb3d3a4c89781235d84f7d2fa3cd97f8adcf192b1282904e7e4"
+  },
+  "build776/proof/exact-metrics.log": {
+    "bytes": 361,
+    "sha256": "f5e147e8b302f65551182166bd1002cb3730ed5311c0aed9ed7c29a238cc01af"
+  },
+  "build776/proof/owner-parser-contract.log": {
+    "bytes": 102,
+    "sha256": "cf0ffbe82417ea37e2a50972f85baddc2b78faf011be3b6dc9e1f3f7192e1e6c"
+  },
+  "build776/proof/trace-contract.log": {
+    "bytes": 65,
+    "sha256": "d8c87c1eab3169d0a02606595076da23b932fb040a2459f4076459fb807087e2"
+  },
+  "build782-archived/restore-proof.json": {
+    "bytes": 604,
+    "sha256": "83128ffe385f0e8bb52aa3ecca1fb54ee4fedb9ce9f7d5af94cba91b1547bee4"
+  },
+  "build782/compose-proof.json": {
+    "bytes": 2261,
+    "sha256": "18b7097838f8cbd1d31475e4b969ba7d8da16ca8bc4a898e05c5e523c554da42"
+  },
+  "build782/raw-guard.log": {
+    "bytes": 632,
+    "sha256": "0c29679ffac6086f8af3e4eeebcb1241022939003c363faf811103c5f1341ede"
+  },
+  "pair-evidence/heartbeat-stage782-exit.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "pair-evidence/off-cold/R16FixtureA.log": {
+    "bytes": 22323,
+    "sha256": "89ac966df41ee2aa4c6cd858ca9529dbdce5568c75013f7a1f054237dfa724db"
+  },
+  "pair-evidence/off-cold/R16FixtureB.log": {
+    "bytes": 19229,
+    "sha256": "2e9e23126c99c7f1cabb06f51170c93d5fb0eee2cda8f55974200fb0b98759e5"
+  },
+  "pair-evidence/off-cold/cgroup-cpu-stat.txt": {
+    "bytes": 181,
+    "sha256": "f56631367ad328ee3ef29afeb15d3b3b3b1fa32a6bd998b6efeefa12d62ea401"
+  },
+  "pair-evidence/off-cold/cgroup-memory-events.txt": {
+    "bytes": 70,
+    "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+  },
+  "pair-evidence/off-cold/cgroup-memory-peak.txt": {
+    "bytes": 11,
+    "sha256": "23a60554e2b8ab431a8a79f8d88f8f09f03c5199c2c8d7a6b963d2a6a6284dd9"
+  },
+  "pair-evidence/off-cold/driver-exit.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "pair-evidence/off-cold/preboot-pnx.yml": {
+    "bytes": 528,
+    "sha256": "ad9ff3f11d510eb7122321a2f909188ef63199ff3f38c94d158447104013f42b"
+  },
+  "pair-evidence/off-cold/result.json": {
+    "bytes": 90663,
+    "sha256": "f459825d3687bac73ba6a892e00d56ed189c0bfcb633ca0de4a985c07157af1f"
+  },
+  "pair-evidence/off-cold/server.log": {
+    "bytes": 480070,
+    "sha256": "7a3d98af6b71d073c2dec3ec44bbccfab8d4117ce28dc4d2dc0b6b55f30a6096"
+  },
+  "pair-evidence/off-cold/stage720-ground-R16FixtureA.txt": {
+    "bytes": 1786,
+    "sha256": "4e9496613e1d585d0301380f5cad787b81375c3c64222fc1bd74f4efa794490e"
+  },
+  "pair-evidence/off-cold/stage720-ground-R16FixtureB.txt": {
+    "bytes": 1746,
+    "sha256": "8fe8adf2eb09dac47af9a6aefc64f1a2cc578bd3d594bb4c47e8ee71af3648c5"
+  },
+  "pair-evidence/off-cold/stage743-stopped-wal.gz": {
+    "bytes": 6538387,
+    "sha256": "66cb2bc4a272622e8a2e1af568d90d8fd02e2452211da27c6c1be39dcfd5cf27"
+  },
+  "pair-evidence/off-cold/stopped-world-inputs.json": {
+    "bytes": 2578155,
+    "sha256": "cd520b6129784db1f1b4a7739eaa0691dfbf53946d2c313721b3654fade7232f"
+  },
+  "pair-evidence/off/R16FixtureA.log": {
+    "bytes": 20511,
+    "sha256": "3bcddff9a15238f5cf8652ef2ed5fd30d363c0d1a6ec5ab8492260163253b155"
+  },
+  "pair-evidence/off/R16FixtureB.log": {
+    "bytes": 15644,
+    "sha256": "f72e097c5720cc0681073a4e74bbbcdc45b43fb416f9f3801601b0f2cf1449f8"
+  },
+  "pair-evidence/off/cgroup-cpu-stat.txt": {
+    "bytes": 179,
+    "sha256": "839d910c02f75cc04a5e6ad9e351d4cf7efa6d7203ff8c538105036c99e01bd9"
+  },
+  "pair-evidence/off/cgroup-memory-events.txt": {
+    "bytes": 70,
+    "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+  },
+  "pair-evidence/off/cgroup-memory-peak.txt": {
+    "bytes": 11,
+    "sha256": "968a57beb21030ab65b50aa95b0b696eafc21a44caf0e21bba98bd6c8f25edca"
+  },
+  "pair-evidence/off/driver-exit.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "pair-evidence/off/preboot-pnx.yml": {
+    "bytes": 528,
+    "sha256": "ad9ff3f11d510eb7122321a2f909188ef63199ff3f38c94d158447104013f42b"
+  },
+  "pair-evidence/off/result.json": {
+    "bytes": 123262,
+    "sha256": "9e5bdbdae30fe71ec852fa52b186818cc98a31dc308f14f09b6ee487e686da15"
+  },
+  "pair-evidence/off/server.log": {
+    "bytes": 1130254,
+    "sha256": "6594240a2af50766bba2bc407212af99158aa4403c31f828d88dfb20e0fb2233"
+  },
+  "pair-evidence/off/stage743-stopped-wal.gz": {
+    "bytes": 5256590,
+    "sha256": "387110501d343d3d0bc96e9b3f1e7b595f474254b56641ea78dd55cb388dd7ca"
+  },
+  "pair-evidence/off/stopped-world-inputs.json": {
+    "bytes": 2361732,
+    "sha256": "63e4d1a3484d4ccd5cadfbf9de336299e13b176c56b97a1851b57f245ea05da1"
+  },
+  "pair-evidence/on-cold/cgroup-cpu-stat.txt": {
+    "bytes": 150,
+    "sha256": "70f6cc4cbb2db4109561fafffd68e172e77f4ac4fc55e6577c7b1f0f3a9b2748"
+  },
+  "pair-evidence/on-cold/cgroup-memory-events.txt": {
+    "bytes": 70,
+    "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+  },
+  "pair-evidence/on-cold/cgroup-memory-peak.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "pair-evidence/on-cold/driver-exit.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "pair-evidence/on/R16FixtureA.log": {
+    "bytes": 13742,
+    "sha256": "98f39b9631562f9e728087d21036d3400bd7807e817548002d45b1e0b72885d0"
+  },
+  "pair-evidence/on/R16FixtureB.log": {
+    "bytes": 13356,
+    "sha256": "9a57dd10c5fac7d7f01a3e55e9cfa312f2ca8f160aa12adf694ca737544ee4a4"
+  },
+  "pair-evidence/on/cgroup-cpu-stat.txt": {
+    "bytes": 181,
+    "sha256": "53c6f1fabae051ccd84795537a4cc5b95a7c484df2d03aa26bfee25f4a45ad7f"
+  },
+  "pair-evidence/on/cgroup-memory-events.txt": {
+    "bytes": 70,
+    "sha256": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+  },
+  "pair-evidence/on/cgroup-memory-peak.txt": {
+    "bytes": 11,
+    "sha256": "4c80e58f18cbcb01492c4d30da108dcce296e9bd9b5ba9f3af5c8c60809664ea"
+  },
+  "pair-evidence/on/driver-exit.txt": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "pair-evidence/on/preboot-pnx.yml": {
+    "bytes": 528,
+    "sha256": "7c409264e7eeae03f33e8f09403198df6f5f798bc0f9f46775b29b92d1479d4c"
+  },
+  "pair-evidence/on/result.json": {
+    "bytes": 91162,
+    "sha256": "40cea0539b9532b3e8fb929b1116193891dbbedb7b6da10927760c7b06bc9f4b"
+  },
+  "pair-evidence/on/server.log": {
+    "bytes": 907591,
+    "sha256": "998d837327ecb8214de24943349082ac8ac18107373acf509196a3405b107531"
+  },
+  "pair-evidence/on/stage743-stopped-wal.gz": {
+    "bytes": 4421754,
+    "sha256": "f28382fdf34a3c8519c6bee6b59d996386a39de2a94c714b5cc6f6d269a24a54"
+  },
+  "pair-evidence/on/stopped-world-inputs.json": {
+    "bytes": 2270449,
+    "sha256": "afbce3d6e05ed4a9d7a6381b66c59b29f4c25615059827adb5552420345ce69f"
+  },
+  "pair-evidence/paired-stage782-strict.json": {
+    "bytes": 120656,
+    "sha256": "f123ef4fc665320e560de91d0059ea410bfca14b8005a8d06be488e418f2cf9b"
+  },
+  "pair-evidence/stage776-prearm-trace.json": {
+    "bytes": 24801,
+    "sha256": "9dacac1fa6cb9850f4531070aa55edc08222e4287968601e95060e80f1feefeb"
+  },
+  "pair-evidence/stage782-heartbeat-witness.json": {
+    "bytes": 618,
+    "sha256": "7ab51d3e4d76a91bf0e24a45bdf7bdc39990e36b52603dc7e09e75f8234303c8"
+  },
+  "pair-evidence/stage782-owner-phase-witness.json": {
+    "bytes": 1649,
+    "sha256": "511a70067010e3d9f09c7728e67e18abed848c11880f11271e467855e200c2cf"
+  },
+  "pair-evidence/strict-stage782-exit.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "pair-evidence/trace-stage776-exit.txt": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  }
+}
