@@ -228,7 +228,7 @@ public final class EarlyBarrierEvent760 {
             int size=envelopeSize.getInt(envelope),complete=barrierCount.getInt(b);
             if(size<1||size>128||sparse.size()!=size||complete<0||complete>size||size-complete>64)return false;
             BitSet bits=(BitSet)barrierCompleted.get(b);
-            if(bits.cardinality()!=complete||bits.length()>size)return false;
+            if(bits.length()>size||bits.cardinality()!=complete)return false;
             int i=sparse.indexOf(a);if(i<0||bits.get(i))return false;
             if(!((Set<?>)requested.get(s)).contains(a)||((Map<?,?>)sessions.get(s)).containsKey(a))return false;
             Map<?,?> in=(Map<?,?>)submitting.get(s);
@@ -282,16 +282,18 @@ public final class EarlyBarrierEvent760 {
             if(!lock.isHeldByCurrentThread())return;
             long now=System.nanoTime();
             if(mode==1){
-                if(EVENT.get()!=null)return;
+                if(EVENT.get()!=null||(OWNERS.get(0)==null&&OWNERS.get(1)==null))return;
                 Pending previous=PENDING.get();
                 if(previous!=null){
                     if(now-previous.started<=EVENT_TTL)return;
                     PENDING.compareAndSet(previous,null);
                 }
-                if(!a.exact(s,b,anchor,token,true))return;
-                long target=a.coordinate(a.barrierTarget.get(b)),ak=a.coordinate(anchor);
-                OwnerRoot r=root(a.level.get(),target,now);
-                if(r==null||a.level.get()==null)return;
+                if(b==null||b.getClass()!=a.barrier)return;
+                Level l=a.level.get();if(l==null)return;
+                long target=a.coordinate(a.barrierTarget.get(b));
+                OwnerRoot r=root(l,target,now);
+                if(r==null||!a.exact(s,b,anchor,token,true))return;
+                long ak=a.coordinate(anchor);
                 PENDING.compareAndSet(null,new Pending(a,new WeakReference<>(b),new WeakReference<>(anchor),
                         new WeakReference<>(token),r,target,ak,now));
             }else if(mode==2){
@@ -312,8 +314,8 @@ public final class EarlyBarrierEvent760 {
         Player p=w.player.get();Native a=n;
         if(p==null||p.level!=l||!a.connected(p)||!a.loggedIn.getBoolean(p)||p.spawned!=w.spawned||a.gamemode.getInt(p)!=0
                 ||p.getChunkX()!=w.cx||p.getChunkZ()!=w.cz||!w.has(root))return false;
-        int connected=0;
-        for(Player q:l.getPlayers().values())if(q.isConnected()&&++connected>2)return false;
+        int seen=0;
+        for(Player q:l.getPlayers().values())if(++seen>2)return false;
         return l.isChunkViewRetained(root)&&l.getChunkViewProgressCeiling(root)==COMPLETE;
     }
     public static void begin(){
@@ -363,6 +365,7 @@ public final class EarlyBarrierEvent760 {
             if(!exact||!e.a.identity(l,s)||l.isClosing()||((CompletableFuture<?>)e.a.barrierReady.get(b)).isDone())
                 return "ACCEPTED_EVENT_RACED";
             long observed=System.nanoTime();
+            if(observed-e.nano>EVENT_TTL)return "EXPIRED_DURING_OBSERVE";
             if(currentOwner(e.owner,e.root,observed)!=w||!ownerLive(l,w,e.root)||physical(l,e.root)!=root||physical(l,e.target)!=target
                     ||target.getGenerationState().getNativeId()!=5||physical(l,e.anchorKey)!=ch||ch.getGenerationState().getNativeId()!=state)
                 return "OWNER_OR_PHYSICAL_RACED";
