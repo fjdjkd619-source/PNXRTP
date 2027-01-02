@@ -1,4 +1,4 @@
-name: P121 Stage770 missing cgroup root native component screen only (cloud)
+name: P121 Stage770b missing cgroup root native component screen only (cloud)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -96,6 +96,7 @@ jobs:
             | tee "$B/native-component.log"
           grep -qx 'P121_STAGE770_PROVIDER_PASS feature=25 defaultUnix=true exactRootAscii=true realConstants=true frozenJna=true' "$B/native-component.log"
           grep -qx 'P121_STAGE770_CGROUP_PASS actualJavaMembership=true cpu=3 memory=6442450944 swap=0' "$B/native-component.log"
+          grep -qx 'P121_STAGE770_ENOTDIR_REFERENCE rawErrno=20 fastMissing=false referenceMissing=true candidateMissing=true mappedNoSuchFileException=true' "$B/native-component.log"
           grep -q '^P121_STAGE770_NATIVE_CONTRACT_PASS ' "$B/native-component.log"
           grep -q '^P121_STAGE770_SCREEN_RESULT .* selected=false nativeServer=false$' "$B/native-component.log"
           test "$(grep -c '^P121_STAGE770_SCREEN_RESULT ' "$B/native-component.log")" = 1

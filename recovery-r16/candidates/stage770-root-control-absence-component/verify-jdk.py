@@ -36,6 +36,10 @@ contains(ca,'UnixPath.toUnixPath:','arraylength','iconst_0','UnixNativeDispatche
 # Empty options must be examined before native access; full native CFG retained.
 need(ca.index('arraylength')<ca.index('UnixNativeDispatcher.access:'),'option check before access')
 need(ca.count('UnixNativeDispatcher.access:')==1,'one Unix native access site')
+# Actual Temurin25 checkAccess explicitly remaps ENOTDIR(20) to ENOENT(2)
+# before throwing. Do not expand the fast native ENOENT-only predicate.
+m20=re.search(r'^\s*\d+:\s+iload\s+(\d+)\s*\n\s*\d+:\s+bipush\s+20\s*\n\s*\d+:\s+if_icmpne\s+(\d+)\s*\n\s*\d+:\s+iconst_2\s*\n\s*\d+:\s+istore\s+\1\s*\n\s*\2:\s+new\s+#\d+\s+// class sun/nio/fs/UnixException',ca,re.M)
+need(m20,'exact Java25 ENOTDIR-to-ENOENT reference remap')
 access=method('UnixNativeDispatcher.javap','int access(sun.nio.fs.UnixPath, int)')
 contains(access,'copyToNativeBuffer:','NativeBuffer.address:','access0:','NativeBuffer.close:')
 need(access.count('access0:')==1,'one dispatcher native site')

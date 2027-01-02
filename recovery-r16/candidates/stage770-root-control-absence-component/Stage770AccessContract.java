@@ -138,8 +138,23 @@ public final class Stage770AccessContract {
         try(Memory p=NativeAccess.ascii(path)){
             must(Arrays.equals(pathBytes(path),path.toString().getBytes(StandardCharsets.US_ASCII)),"test path bytes");
             Ret r=n.raw(p);boolean old=Files.notExists(path,NO_OPTIONS);
+            boolean expectedFast=expectRc==-1&&expectErrno==ENOENT;
+            boolean candidate=n.missingOrOriginal(path,p);
             must(r.result==expectRc&&(expectRc==0||r.errno==expectErrno)&&old==expected
-                &&r.missing()==expected&&n.missingOrOriginal(path,p)==old,"native/JDK predicate mismatch "+path.getFileName()+" "+r+" "+old);
+                &&r.missing()==expectedFast&&candidate==old,"native/JDK predicate mismatch "+path.getFileName()+" "+r+" "+old);
+            if(expectErrno==ENOTDIR){
+                // Actual Java25 UnixFileSystemProvider.checkAccess remaps errno20 to
+                // errno2 before translating to NoSuchFileException. The native fast
+                // true guard must remain false for errno20; original fallback returns true.
+                try{
+                    path.getFileSystem().provider().checkAccess(path,new java.nio.file.AccessMode[0]);
+                    throw new IllegalStateException("ENOTDIR failed to raise reference exception");
+                }catch(java.nio.file.NoSuchFileException mapped){
+                    must(mapped.getClass()==java.nio.file.NoSuchFileException.class,"exact reference ENOTDIR remap");
+                }
+                must(!r.missing()&&old&&candidate,"ENOTDIR reference fallback only");
+                System.out.println("P121_STAGE770_ENOTDIR_REFERENCE rawErrno=20 fastMissing=false referenceMissing=true candidateMissing=true mappedNoSuchFileException=true");
+            }
         }
     }
     private static void functional(NativeAccess n,Path scratch)throws Exception{
@@ -148,7 +163,7 @@ public final class Stage770AccessContract {
         try{
             compare(n,file,-1,ENOENT,true);
             Files.writeString(file,"existing");
-            compare(n,file,0,0,false);compare(n,file.resolve("child"),-1,ENOTDIR,false);
+            compare(n,file,0,0,false);compare(n,file.resolve("child"),-1,ENOTDIR,true);
             Files.delete(file);compare(n,file,-1,ENOENT,true);
             Files.createSymbolicLink(link,file.getFileName());compare(n,link,-1,ENOENT,true);
             must(!Files.notExists(link,LinkOption.NOFOLLOW_LINKS)&&!n.candidate(link,LinkOption.NOFOLLOW_LINKS),"no-follow fallback");
@@ -185,7 +200,7 @@ public final class Stage770AccessContract {
                 for(var future:pool.invokeAll(fs))must(future.get(),"cross-thread errno contamination");
             }
             Files.delete(exist);
-            System.out.println("P121_STAGE770_NATIVE_CONTRACT_PASS dynamicTransitions=6 followSymlink=true noFollowFallback=true permissionError=true notDirError=true crossThreadTriples=40000 narrowRootOnly=true nonAsciiFallback=true providerFallback=true noCachedAbsence=true");
+            System.out.println("P121_STAGE770_NATIVE_CONTRACT_PASS dynamicTransitions=6 followSymlink=true noFollowFallback=true permissionError=true notDirReferenceTrue=true nativeFastFalse=true crossThreadTriples=40000 narrowRootOnly=true nonAsciiFallback=true providerFallback=true noCachedAbsence=true");
         }finally{
             try(var walk=Files.walk(scratch)){for(Path p:walk.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}
         }
