@@ -1,0 +1,271 @@
+{
+  "artifactSHA": "801032e22c88a3c4364119d0287b17cec2d0b59af278edc75e43a7ac68920563",
+  "artifactMemberPins": {
+    "build-proof.json": "7ea304e4c6d1d242e924a91872bbeec60e2c069646ec8fd45c7b60b45acc6bbc",
+    "offline-trace-replay.json": "f498fb22eff6d80c22a52eec8d28735f56cc3f6d66a43b8315b9c0a6f26f6155",
+    "candidate-classes/org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class": "86757856dea9a51354bf1bfbfc06df65758f0871e25ab2954c5d17c897d734db",
+    "candidate-classes/stage778/HeartbeatProbe$Session.class": "89ac70f747bdf21e6389e9234e4a0b4fc7724b03e7fc4428b64106362314b4ce",
+    "candidate-classes/stage778/HeartbeatProbe.class": "2935763426cb3c220be168ae8c926a099697018b915ff50f488c7b268e7db6d6"
+  },
+  "independentBaselineRawExact": true,
+  "independentCandidateRawExactInverse": true,
+  "engine": {
+    "originalSHA": "ab3623cb810a57b3f7b5b87419a876e038ec8a17b55ba39c6f83ee61a86174bf",
+    "candidateSHA": "20bda0fc198c9919a23f56830b4798924a3499253d8828267a3de8fdea2436fa",
+    "inverseSHA": "ab3623cb810a57b3f7b5b87419a876e038ec8a17b55ba39c6f83ee61a86174bf",
+    "originalEntries": 44360,
+    "changedEntries": [
+      "stage778/HeartbeatProbe$Session.class",
+      "stage778/HeartbeatProbe.class"
+    ],
+    "addedEntries": [],
+    "untouchedRawLocalRecordsExact": 44358,
+    "allOriginalMetadataExact": true,
+    "exactArchiveInverse": true,
+    "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+    "nativeRun": false
+  },
+  "metrics": {
+    "originalSHA": "4fd5a23cbbd80d51c4e184b552a41bfdd3e156f090b2b35383b3181931251345",
+    "candidateSHA": "e46c555f4e775b71bb512ebd29bee6676a96f8fb1009f00b564ce489ab44f058",
+    "inverseSHA": "4fd5a23cbbd80d51c4e184b552a41bfdd3e156f090b2b35383b3181931251345",
+    "originalEntries": 9,
+    "changedEntries": [
+      "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class"
+    ],
+    "addedEntries": [],
+    "untouchedRawLocalRecordsExact": 8,
+    "allOriginalMetadataExact": true,
+    "exactArchiveInverse": true,
+    "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+    "nativeRun": false
+  },
+  "actualLevelSchedulerByteExact": true,
+  "actualNormalizedMethodsExact": true,
+  "actualOwnerRequestFinalizeBytecode": {
+    "armVerified(Lorg/powernukkitx/Server;)Z": {
+      "sha": "9d47a1357288f45ac2d47a3eab1c8410fd93e5996afd99389f4b2971b4152082",
+      "refs": [
+        [
+          94,
+          182,
+          "org/powernukkitx/Server.getOnlinePlayers:()Ljava/util/Map;"
+        ],
+        [
+          241,
+          19,
+          "tickingThread"
+        ],
+        [
+          272,
+          182,
+          "java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        [
+          282,
+          19,
+          "tickPhaseSampleCount"
+        ],
+        [
+          313,
+          182,
+          "java/lang/reflect/Field.getLong:(Ljava/lang/Object;)J"
+        ],
+        [
+          333,
+          182,
+          "org/powernukkitx/level/Level.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+        ],
+        [
+          346,
+          182,
+          "org/powernukkitx/Server.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+        ],
+        [
+          362,
+          184,
+          "java/lang/Thread.currentThread:()Ljava/lang/Thread;"
+        ],
+        [
+          410,
+          182,
+          "org/powernukkitx/Server.getTick:()I"
+        ],
+        [
+          419,
+          181,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ]
+      ]
+    },
+    "finishPending(Lstage778/HeartbeatProbe$Session;Lorg/powernukkitx/scheduler/ServerScheduler;ILorg/powernukkitx/level/Level;Z)V": {
+      "sha": "5d94502604afab096a77ab0529f122edf7e690e1d360fcacadbcdcf2282d80f1",
+      "refs": [
+        [
+          13,
+          180,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ],
+        [
+          73,
+          184,
+          "java/lang/Thread.currentThread:()Ljava/lang/Thread;"
+        ],
+        [
+          101,
+          182,
+          "org/powernukkitx/Server.getOnlinePlayers:()Ljava/util/Map;"
+        ],
+        [
+          171,
+          182,
+          "org/powernukkitx/level/Level.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+        ],
+        [
+          186,
+          182,
+          "org/powernukkitx/Server.getScheduler:()Lorg/powernukkitx/scheduler/ServerScheduler;"
+        ],
+        [
+          337,
+          182,
+          "java/lang/reflect/Field.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        [
+          340,
+          184,
+          "java/lang/Thread.currentThread:()Ljava/lang/Thread;"
+        ],
+        [
+          371,
+          182,
+          "java/lang/reflect/Field.getLong:(Ljava/lang/Object;)J"
+        ],
+        [
+          408,
+          182,
+          "org/powernukkitx/Server.getTick:()I"
+        ],
+        [
+          411,
+          184,
+          "stage778/HeartbeatProbe.activationBoundary:(ZZZZZZJIII)Z"
+        ],
+        [
+          425,
+          180,
+          "stage778/HeartbeatProbe$Session.invocations:I"
+        ],
+        [
+          439,
+          180,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ],
+        [
+          471,
+          181,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ]
+      ]
+    },
+    "activationWitness()[J": {
+      "sha": "ad8a801d6be3650d0cf5eaa7a08bf5a9dea0ebc05966909e1544a0082679c2e4",
+      "refs": [
+        [
+          35,
+          180,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ]
+      ]
+    },
+    "ownerHeartbeat(Lorg/powernukkitx/scheduler/ServerScheduler;ILorg/powernukkitx/level/Level;)V": {
+      "sha": "9b2d484145685bbbd04fe1fe587b121f0334f506b73bacecaa0c1b574d21731f",
+      "refs": [
+        [
+          26,
+          180,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ],
+        [
+          60,
+          182,
+          "java/lang/StackWalker.walk:(Ljava/util/function/Function;)Ljava/lang/Object;"
+        ],
+        [
+          90,
+          184,
+          "stage778/HeartbeatProbe.finishPending:(Lstage778/HeartbeatProbe$Session;Lorg/powernukkitx/scheduler/ServerScheduler;ILorg/powernukkitx/level/Level;Z)V"
+        ],
+        [
+          98,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ],
+        [
+          117,
+          184,
+          "java/lang/Thread.currentThread:()Ljava/lang/Thread;"
+        ],
+        [
+          137,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ],
+        [
+          153,
+          180,
+          "stage778/HeartbeatProbe$Session.activationState:I"
+        ],
+        [
+          164,
+          184,
+          "java/lang/Thread.currentThread:()Ljava/lang/Thread;"
+        ],
+        [
+          188,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ],
+        [
+          209,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ],
+        [
+          215,
+          180,
+          "stage778/HeartbeatProbe$Session.invocations:I"
+        ],
+        [
+          221,
+          181,
+          "stage778/HeartbeatProbe$Session.invocations:I"
+        ],
+        [
+          237,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ],
+        [
+          318,
+          182,
+          "org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V"
+        ]
+      ]
+    }
+  },
+  "offlineTraceReplay": {
+    "actualOldArchiveSHA": "1966831506480bfd26d28b9e060d271b24244a1e6b8cf2e51de8cabf8d2285e1",
+    "offlineCorrectedTraceOpinion": {
+      "off": true,
+      "off-cold": true,
+      "on": false,
+      "on-cold": false
+    },
+    "allActualPrearmSuccess": false,
+    "strictPass": false,
+    "originalTraceNotOverwritten": true,
+    "nativeRun": false
+  },
+  "nativeActivationAuthorized": false
+}
