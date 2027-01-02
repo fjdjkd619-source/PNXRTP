@@ -1,0 +1,137 @@
+{
+  "stage": "764b",
+  "scope": "Actual Java25 cloud build/isolated native-class linkage and method contract only; no native world generation, no real player or Nexuz, no speed or production acceptance.",
+  "selection": "only deterministic artifact admissible for separate Stage765 native fixed12 mechanism hypothesis, not a released candidate",
+  "initial": {
+    "run": 53267076174,
+    "job": 164958880945,
+    "head": "2e5325f7d35e1272acb2c576ecda2af9850cbb82",
+    "artifact": 18452893589,
+    "artifactSHA256": "45ec9dcc4d2e425f6fca1c684bf9b695a5cb267ae2d95112237cfa6b00f455fc",
+    "bytes": 41081,
+    "entries": 13,
+    "status": "SUCCESS_HISTORICAL_ONLY_WALLCLOCK_ADDED_ZIP_METADATA"
+  },
+  "final": {
+    "run": 53267447302,
+    "job": 164960077762,
+    "head": "0abfd49bddcd09126b69e5b42755c6596865936d",
+    "artifact": 18453436676,
+    "artifactSHA256": "f14976a8437ae17f669717af21e8d6a7f54019e822ec7c31aa8744b90f564639",
+    "bytes": 43438,
+    "entries": 16,
+    "status": "SUCCESS_DETERMINISTIC_BUILD_ONLY"
+  },
+  "proof": {
+    "productionAcceptance": false,
+    "nativeRun": false,
+    "selected": false,
+    "defaultOFF": true,
+    "rankOrAuthorityChange": false,
+    "deterministicAddedZipMetadata": true,
+    "zlibRuntimeVersion": "1.3.1",
+    "core": {
+      "sourceSHA256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+      "fixtureSHA256": "fc031af29818ca5f8e73592765f7073a99c9a02abddb9922fa08f3e99e08eee4",
+      "changed": [
+        "org/powernukkitx/level/generator/object/BlockManager.class"
+      ],
+      "added": [
+        "org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class"
+      ],
+      "classSHA256": {
+        "org/powernukkitx/level/generator/object/BlockManager.class": "15f0c113a3f2b478d385cfc1299770a9d1f90aeb4dcbd2be3d7652470320d688",
+        "org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class": "a5decbff88907c9e467db435ccc83be33c0b232c097279c40bec0351c095f7ab"
+      },
+      "retained": 44352,
+      "addedMetadata": {
+        "dateTime": [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "createSystem": 3,
+        "unixMode": "100644",
+        "compression": "DEFLATED",
+        "compressionLevel": 6
+      }
+    },
+    "adapter": {
+      "sourceSHA256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+      "fixtureSHA256": "5e2cf27740396f3d9b7ef477b2fd9fcf6214153215eabe3410b5b98d610646bb",
+      "changed": [
+        "org/powernukkitx/terra/delegate/PNXServerWorld.class"
+      ],
+      "added": [
+        "org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class"
+      ],
+      "classSHA256": {
+        "org/powernukkitx/terra/delegate/PNXServerWorld.class": "524b3e4a5e3031b6d163568a12e227f44fffe4092556b11984cef78acf35907c",
+        "org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class": "95d2631daf1da5b4808d54ba9dd1d3f614cd2ebdb8eb2ba050549bf3f83ea45e"
+      },
+      "retained": 6336,
+      "addedMetadata": {
+        "dateTime": [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "createSystem": 3,
+        "unixMode": "100644",
+        "compression": "DEFLATED",
+        "compressionLevel": 6
+      }
+    }
+  },
+  "independent": {
+    "artifactCRC": "all 16 entries clean",
+    "repeatProofByteIdentical": true,
+    "initialToFinalClassSHAIdentical": true,
+    "allOriginalCoreMethodsCodeExact": 82,
+    "originalAdapterMethods": 46,
+    "changedAdapterMethods": 3,
+    "descriptorIdenticalCallsiteRenames": 4,
+    "originalStableLayerExact": true,
+    "activeCloneInstructionCount": 96,
+    "originalStableLayerInstructionCount": 97,
+    "activeCloneIndependentNormalizedBranchAndInstructionInverse": true,
+    "fullOriginalEntryCRCAndContentExact": true,
+    "nativeContract": {
+      "modes": [
+        "off",
+        "invalid-on",
+        "active"
+      ],
+      "checksPerMode": 60000,
+      "stableLayerCasesPerMode": 12,
+      "subtypeFallbackCasesPerMode": 2,
+      "activeDummyLookupRows": 2,
+      "offOrInvalidRows": 0,
+      "actualNativeGeneration": false
+    },
+    "fullJarReconstruction": {
+      "localZlibVersions": [
+        "1.4",
+        "1.3.1"
+      ],
+      "eachVersionRepeatedByteIdentical": true,
+      "equalsHostedProof": true,
+      "core": {
+        "bytes": 96943019,
+        "sha256": "fc031af29818ca5f8e73592765f7073a99c9a02abddb9922fa08f3e99e08eee4"
+      },
+      "adapter": {
+        "bytes": 12587877,
+        "sha256": "5e2cf27740396f3d9b7ef477b2fd9fcf6214153215eabe3410b5b98d610646bb"
+      }
+    }
+  },
+  "productionAcceptance": false,
+  "nativeWorldRun": false
+}
