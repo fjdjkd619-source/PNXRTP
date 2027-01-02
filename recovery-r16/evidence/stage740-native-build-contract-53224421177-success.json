@@ -1,0 +1,244 @@
+{
+  "scope": "Independent exact Stage740 Java25 build/unit artifact audit; no native world, no movement, no Nexuz, no release",
+  "run": 53224421177,
+  "job": 164822494321,
+  "artifact": 18434993128,
+  "archiveSHA256": "ce9ee38612aeba9ad3c192a6c98fc7192945e2f7b83aafbbdc42746386742b65",
+  "archiveBytes": 167144,
+  "zipCRC": true,
+  "archivedEntries": {
+    "stage740-evidence/contract-off.log": {
+      "sha256": "25cc5b37dfdd4665102db7b1bbf72b8055748174e871a5bcfa4176023eab65fb",
+      "bytes": 779
+    },
+    "stage740-evidence/contract-on-trace.log": {
+      "sha256": "3696a340f6bfbd1799dcb4c07535426caace946139a0bd9b7be9d89a42cb016c",
+      "bytes": 1143
+    },
+    "stage740-evidence/contract-frozen.log": {
+      "sha256": "44c7f320c4becd16a8b062901f68dcf665cb921d0af7298686dc89a6d14567d6",
+      "bytes": 782
+    },
+    "stage740-evidence/contract-on.log": {
+      "sha256": "aae4ba32015a6f017e40416d439beef1efa443cee5dee703286a1ec85ed40693",
+      "bytes": 778
+    },
+    "stage740-evidence/independent-audit.json": {
+      "sha256": "4db60196668494607c63d854e12f50643bd82a9d4ac6ed7d4d4ea4a6b050d6a0",
+      "bytes": 19405
+    },
+    "stage740-evidence/negative-proof.log": {
+      "sha256": "6ba7a05a66ff96953d2bc16ad5199139b8fc2b30dfc17f26748bbdb758c3c6c2",
+      "bytes": 441
+    },
+    "stage740-evidence/transform.log": {
+      "sha256": "5ba58ebc1e768a2f18a629a65672b68c4f4670ae5a826ef894ea9eb86e0f26d1",
+      "bytes": 548
+    },
+    "stage740-classes/candidate/org/powernukkitx/level/Level$ColdGenerationReservation.class": {
+      "sha256": "55fc37452725f9bb16af6ccb231f303abcc25a846b68aaa0c0f2b5e45ca3b4fd",
+      "bytes": 14222
+    },
+    "stage740-classes/candidate/org/powernukkitx/level/Level$ColdNativeEnvelopeReservation.class": {
+      "sha256": "a185fb41f65cf1554b3344e03c060f3d454cdaabeed73b6886d295dc400220b2",
+      "bytes": 42458
+    },
+    "stage740-classes/candidate/org/powernukkitx/level/Level.class": {
+      "sha256": "b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559",
+      "bytes": 323767
+    },
+    "stage740-classes/candidate/org/powernukkitx/level/Stage740PrivateAccessFlag.class": {
+      "sha256": "52830e875c00a1a882069d9998491e8f5b2d017ddc26235f784f61b6c5ed980e",
+      "bytes": 1199
+    }
+  },
+  "exactIndependentReplayByteIdentical": true,
+  "candidateCore": "4e7051e762641d414a1a9f6b76b5362509fddbadeb6a46ba04adaf30e150d29f",
+  "candidateClassHashes": {
+    "org/powernukkitx/level/Level": "b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559",
+    "org/powernukkitx/level/Level$ColdGenerationReservation": "55fc37452725f9bb16af6ccb231f303abcc25a846b68aaa0c0f2b5e45ca3b4fd",
+    "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation": "a185fb41f65cf1554b3344e03c060f3d454cdaabeed73b6886d295dc400220b2",
+    "org/powernukkitx/level/Stage740PrivateAccessFlag": "52830e875c00a1a882069d9998491e8f5b2d017ddc26235f784f61b6c5ed980e"
+  },
+  "unchangedJarEntries": 44350,
+  "unchangedMethodBodiesAndAttrs": {
+    "org/powernukkitx/level/Level": 608,
+    "org/powernukkitx/level/Level$ColdGenerationReservation": 13,
+    "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation": 63
+  },
+  "changedInverseExact": [
+    {
+      "owner": "org/powernukkitx/level/Level",
+      "method": [
+        "<init>",
+        "(Lorg/powernukkitx/Server;Ljava/lang/String;Ljava/lang/String;ILorg/powernukkitx/level/format/LevelProviderFactory;Lorg/powernukkitx/level/format/LevelConfig$GeneratorConfig;)V"
+      ],
+      "originalCodeSHA": "2fe49d45d82d9370b73c7127ac83145b435feabc98dae6c57dd6eba07a7bb2fa",
+      "newCodeSHA": "4c49bbc867b207c2143c4d3b2412f1c81ad20a1fd5b21d11be45566f799a1119",
+      "removedInstructions": 3
+    },
+    {
+      "owner": "org/powernukkitx/level/Level",
+      "method": [
+        "hasPrivateColdAccess",
+        "()Z"
+      ],
+      "originalCodeSHA": "4f5aaa6cd43a6778b6724e45562fbb17011739290c1dab07c0f9b8f204238070",
+      "newCodeSHA": "0cc24c77de2b6ad9d08328c8c3648075402ea13aecd831721912fe89c35b2825",
+      "removedInstructions": 18
+    },
+    {
+      "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+      "method": [
+        "inPrivateRuntime",
+        "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+      ],
+      "originalCodeSHA": "92f043d7a3ae9aa9992dfe68ae24217a2e87eb89a249e82b8288003cbf251065",
+      "newCodeSHA": "c8b5e849c7e322f15b5097a4601ac117e418548666c51b8a2eca6bbfd36c63a4",
+      "removedInstructions": 5
+    },
+    {
+      "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+      "method": [
+        "commitSettledInternal",
+        "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+      ],
+      "originalCodeSHA": "5cdb33cafdd66f9b8baaa2dd4cb58a501605dd749427506d73c4c77a891797db",
+      "newCodeSHA": "e7c40b6d44a9c39fd1dd8589fcb12af82e2748171dd42a9e3e118a76c5f6d971",
+      "removedInstructions": 5
+    },
+    {
+      "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+      "method": [
+        "releaseVerifiedHeldSettlement",
+        "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+      ],
+      "originalCodeSHA": "aafbcbfaf2fa577dd3e3ecf75ac164f092b9e7c599021e9eb9f045e34195f825",
+      "newCodeSHA": "c96289b077935c0a11b7fe50860a88e04fd890031067ff6effed8a0c92c44d3a",
+      "removedInstructions": 5
+    },
+    {
+      "owner": "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+      "method": [
+        "inDispatchRuntime",
+        "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+      ],
+      "originalCodeSHA": "c34d0baa0571848feee4c5c8a88d078e495c5d9d9c9a86612c10a8f027b9454f",
+      "newCodeSHA": "1c92a37e1c9a4d412fd535af622b8cc723a90427751402411f929bc357821fc3",
+      "removedInstructions": 5
+    },
+    {
+      "owner": "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+      "method": [
+        "settleEffectsDurable",
+        "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+      ],
+      "originalCodeSHA": "366311fee2c080a5f03487a19198d29428a6853c4cf47e734517fcb806a3e5ee",
+      "newCodeSHA": "746c1761f9efd7806352233479eab5eda9b4fa4ab9e4430d393c3e5458c2bbef",
+      "removedInstructions": 5
+    }
+  ],
+  "jarCount": 42,
+  "classCount": 51151,
+  "fieldUseCount": 36,
+  "actualNativeContracts": {
+    "frozen": [
+      "CONTRACT uninitialized-preserves-original-reject=NullPointerException",
+      "CONTRACT before-initialized-falls-back=false",
+      "CONTRACT ordinary-empty=false",
+      "CONTRACT ordinary-repeat=false",
+      "CONTRACT other-level-empty=false",
+      "CONTRACT entry-attempt-before-native-set=false",
+      "CONTRACT entered-cold-owner-short-circuit=true",
+      "CONTRACT entered-cold-owner-skips-second-failure=true",
+      "CONTRACT entered-envelope-owner=true",
+      "CONTRACT after-remove-never-fast-again=false",
+      "CONTRACT second-attempt-no-reset=false",
+      "CONTRACT entered-preserves-native-get-failure=IllegalStateException",
+      "CONTRACT other-thread-no-authority=false",
+      "CONTRACT other-thread-own-envelope=true",
+      "CONTRACT other-level-unaffected=false",
+      "CONTRACT PASS",
+      "P121_STAGE740_GUARD_CONTRACT mode=frozen checks=15 surrogate=false otherColdGets=2 otherEnvelopeGets=2"
+    ],
+    "off": [
+      "CONTRACT uninitialized-preserves-original-reject=NullPointerException",
+      "CONTRACT before-initialized-falls-back=false",
+      "CONTRACT ordinary-empty=false",
+      "CONTRACT ordinary-repeat=false",
+      "CONTRACT other-level-empty=false",
+      "CONTRACT entry-attempt-before-native-set=false",
+      "CONTRACT entered-cold-owner-short-circuit=true",
+      "CONTRACT entered-cold-owner-skips-second-failure=true",
+      "CONTRACT entered-envelope-owner=true",
+      "CONTRACT after-remove-never-fast-again=false",
+      "CONTRACT second-attempt-no-reset=false",
+      "CONTRACT entered-preserves-native-get-failure=IllegalStateException",
+      "CONTRACT other-thread-no-authority=false",
+      "CONTRACT other-thread-own-envelope=true",
+      "CONTRACT other-level-unaffected=false",
+      "CONTRACT PASS",
+      "P121_STAGE740_GUARD_CONTRACT mode=off checks=15 surrogate=false otherColdGets=2 otherEnvelopeGets=2"
+    ],
+    "on": [
+      "CONTRACT uninitialized-preserves-original-reject=NullPointerException",
+      "CONTRACT before-initialized-falls-back=false",
+      "CONTRACT ordinary-empty=false",
+      "CONTRACT ordinary-repeat=false",
+      "CONTRACT other-level-empty=false",
+      "CONTRACT entry-attempt-before-native-set=false",
+      "CONTRACT entered-cold-owner-short-circuit=true",
+      "CONTRACT entered-cold-owner-skips-second-failure=true",
+      "CONTRACT entered-envelope-owner=true",
+      "CONTRACT after-remove-never-fast-again=false",
+      "CONTRACT second-attempt-no-reset=false",
+      "CONTRACT entered-preserves-native-get-failure=IllegalStateException",
+      "CONTRACT other-thread-no-authority=false",
+      "CONTRACT other-thread-own-envelope=true",
+      "CONTRACT other-level-unaffected=false",
+      "CONTRACT PASS",
+      "P121_STAGE740_GUARD_CONTRACT mode=on checks=15 surrogate=false otherColdGets=0 otherEnvelopeGets=0"
+    ],
+    "on-trace": [
+      "CONTRACT uninitialized-preserves-original-reject=NullPointerException",
+      "CONTRACT before-initialized-falls-back=false",
+      "CONTRACT ordinary-empty=false",
+      "CONTRACT ordinary-repeat=false",
+      "CONTRACT other-level-empty=false",
+      "CONTRACT entry-attempt-before-native-set=false",
+      "CONTRACT entered-cold-owner-short-circuit=true",
+      "CONTRACT entered-cold-owner-skips-second-failure=true",
+      "CONTRACT entered-envelope-owner=true",
+      "CONTRACT after-remove-never-fast-again=false",
+      "CONTRACT second-attempt-no-reset=false",
+      "CONTRACT entered-preserves-native-get-failure=IllegalStateException",
+      "CONTRACT other-thread-no-authority=false",
+      "CONTRACT other-thread-own-envelope=true",
+      "CONTRACT other-level-unaffected=false",
+      "CONTRACT PASS",
+      "P121_STAGE740_GUARD_CONTRACT mode=on-trace checks=15 surrogate=false otherColdGets=0 otherEnvelopeGets=0"
+    ]
+  },
+  "traceRows": 4,
+  "tracePerDummyLevel": [
+    [
+      "false"
+    ],
+    [
+      "false"
+    ],
+    [
+      "false",
+      "true"
+    ]
+  ],
+  "negativeControls": [
+    "P121_STAGE740_NEGATIVE_PASS changed-kit",
+    "P121_STAGE740_NEGATIVE_PASS changed-core",
+    "P121_STAGE740_NEGATIVE_PASS changed-class org/powernukkitx/level/Level",
+    "P121_STAGE740_NEGATIVE_PASS changed-class org/powernukkitx/level/Level$ColdGenerationReservation",
+    "P121_STAGE740_NEGATIVE_PASS changed-class org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+    "P121_STAGE740_NEGATIVE_PASS changed-class org/powernukkitx/level/Stage740PrivateAccessFlag"
+  ],
+  "nativeWorldEligibility": "UNTESTED; only actual native Level dummy class contract, no world; next Stage741 trace"
+}
