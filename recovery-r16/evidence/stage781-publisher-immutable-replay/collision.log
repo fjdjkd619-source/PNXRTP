@@ -1,0 +1,5 @@
+399: P121_TICK_SAMPLE intervalMs=999.96 tps=20.00 compute=2 active=2 queued=6 atMs=1798887885920 heapUsed=526623648 heapMax=2684354560
+400: P121_LOCAL_DUAL connected=2 distinct=2 online=2
+401: P121_ACTUAL_LEVEL_CADENCE auto=true threaded=false base=1 limit=20 serverTick=241 schedulerTick=240 rate=1 counter=0 lastMs=0.159Jan 02, 2027 11:04:45 AM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors
+402: INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=1] expected=38 completed=10 acceptedInFlight=27 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]
+403:  levelTps=20.000 atMs=1798887885921

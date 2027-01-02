@@ -1,0 +1,297 @@
+{
+  "artifact": 18461393990,
+  "run": 53287624154,
+  "job": 165024586699,
+  "outerSha": "866bcc9fdfc7fdf496e2d77fbe361aeefebb06221fc855a65cc95d0eb691fac0",
+  "size": 26234552,
+  "crc": "PASS",
+  "members": {
+    "pair-evidence/off/R16FixtureB.log": {
+      "size": 15628,
+      "sha": "719389a3eb04dc1ea7c9f9f055af0108fc5e6f204e2b4be11b91d394a6666949"
+    },
+    "pair-evidence/off/cgroup-cpu-stat.txt": {
+      "size": 180,
+      "sha": "c3c789ec0d7ccd0d3910509bba33baec6268cfff6358007917b8341aba748b7d"
+    },
+    "pair-evidence/off/R16FixtureA.log": {
+      "size": 20699,
+      "sha": "b68d124833a904876c197d0604ec66b609c7a05ef53c5263eb23e339f44773cb"
+    },
+    "pair-evidence/off/cgroup-memory-events.txt": {
+      "size": 70,
+      "sha": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+    },
+    "pair-evidence/off/cgroup-memory-peak.txt": {
+      "size": 11,
+      "sha": "f08df4b70d0c3656a9b6a0b5f993d56fdef8c29ed00d98e10060f21c36324806"
+    },
+    "pair-evidence/off/driver-exit.txt": {
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "pair-evidence/off/preboot-pnx.yml": {
+      "size": 528,
+      "sha": "240aaafe59633adff5928ee5f90528d342a42f58951db62747e361f85484f779"
+    },
+    "pair-evidence/off/result.json": {
+      "size": 115168,
+      "sha": "4d8397dc6a01188bf8bbb2cbcb42cb60cb864ee7d48c4035b90d98d1fd43283e"
+    },
+    "pair-evidence/off/server.log": {
+      "size": 1080957,
+      "sha": "4962ed94ae9189b766d3b4fa319146fa5a9ace64f007d2121d46cfd025d81083"
+    },
+    "pair-evidence/off/stage743-stopped-wal.gz": {
+      "size": 5277895,
+      "sha": "bfec83f7790b97be1cc0b6ebb73136b9155cbf5d5efdae3190da4c39ecf3cb20"
+    },
+    "pair-evidence/off/stopped-world-inputs.json": {
+      "size": 2357375,
+      "sha": "e5e297a787191ccec766bfde253433bc7482d8007c57309118a67fa24b22dad6"
+    },
+    "pair-evidence/off-cold/R16FixtureA.log": {
+      "size": 24601,
+      "sha": "ce2ce0218ecfe15f29237bc387b8dd1bea660d8c025101daec67cab365121ab0"
+    },
+    "pair-evidence/off-cold/R16FixtureB.log": {
+      "size": 17768,
+      "sha": "3a585ae7212ef09a50f2c8006a496f203859c0ba873643172f23b5a8b57cd5d2"
+    },
+    "pair-evidence/off-cold/cgroup-cpu-stat.txt": {
+      "size": 180,
+      "sha": "4999befe500fb242f773210520509b8c45254526b77b0586b78a639731a30eb8"
+    },
+    "pair-evidence/off-cold/cgroup-memory-events.txt": {
+      "size": 70,
+      "sha": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+    },
+    "pair-evidence/off-cold/cgroup-memory-peak.txt": {
+      "size": 11,
+      "sha": "98a2e06ff53bd1e44032ca6854d2b8a026434b955f61eb585864b5609ea1af73"
+    },
+    "pair-evidence/off-cold/driver-exit.txt": {
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "pair-evidence/off-cold/preboot-pnx.yml": {
+      "size": 528,
+      "sha": "240aaafe59633adff5928ee5f90528d342a42f58951db62747e361f85484f779"
+    },
+    "pair-evidence/off-cold/result.json": {
+      "size": 92205,
+      "sha": "d7390a7ced6ac969abcdf9bcfc7e3c96b9657d426ca2db067d49e6b9fc689938"
+    },
+    "pair-evidence/off-cold/server.log": {
+      "size": 551486,
+      "sha": "efdc2b4c79f779bd04f004220590d4cc63045315b7e08889204227d50b72ca53"
+    },
+    "pair-evidence/off-cold/stage720-ground-R16FixtureA.txt": {
+      "size": 1276,
+      "sha": "89a498b04981f4da5696ac190c78c88a162c20df35e1968614c76fcaa90ee017"
+    },
+    "pair-evidence/off-cold/stage720-ground-R16FixtureB.txt": {
+      "size": 1172,
+      "sha": "c282758eae8a9c5d6e909d80121874e2d412ede20c138d1db46e740063cfa608"
+    },
+    "pair-evidence/off-cold/stage743-stopped-wal.gz": {
+      "size": 7094538,
+      "sha": "e20ff5b26bab3529ee8c85e9efc6af4a6ae9f7f8d7cf7a720279d722fe37726d"
+    },
+    "pair-evidence/off-cold/stopped-world-inputs.json": {
+      "size": 2624267,
+      "sha": "c73312613e2921632959d03874699621aefec2129616bac1ac56cb3ee843ea4c"
+    },
+    "pair-evidence/on/R16FixtureA.log": {
+      "size": 21275,
+      "sha": "08630d1c727572e9ce76b6cc6de1f13294f36e13c8b4b1d91492427637c4299e"
+    },
+    "pair-evidence/on/R16FixtureB.log": {
+      "size": 14359,
+      "sha": "36239260e7d833d2c4a6bb9a4bd3a2d3d8b54c7e57a3b211a52cef39d9d750d5"
+    },
+    "pair-evidence/on/cgroup-cpu-stat.txt": {
+      "size": 179,
+      "sha": "8b19847928f589300c4184e6bbbe7252d6a212c4022e30c70f4124f86c9de002"
+    },
+    "pair-evidence/on/cgroup-memory-events.txt": {
+      "size": 70,
+      "sha": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+    },
+    "pair-evidence/on/cgroup-memory-peak.txt": {
+      "size": 11,
+      "sha": "83a9dbff2342b46250cf7352b5e20814d62358a43fa355dff2c8a9e4bf8bc78e"
+    },
+    "pair-evidence/on/driver-exit.txt": {
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "pair-evidence/on/preboot-pnx.yml": {
+      "size": 528,
+      "sha": "7a15e6eb43f46d6463372c3c6d103461331770af7d23bc20b403063f6696a980"
+    },
+    "pair-evidence/on/result.json": {
+      "size": 106246,
+      "sha": "0ed1132480a3cfbaf9dc848d56105330aad04ae049f93209d40252b3c9f585ce"
+    },
+    "pair-evidence/on/server.log": {
+      "size": 1086171,
+      "sha": "d948c1906d9ca2bffdfb9e2405cf499903d11f39610b05bd9fcb761b6dd81a48"
+    },
+    "pair-evidence/on/stage743-stopped-wal.gz": {
+      "size": 5211319,
+      "sha": "51daaca44e002ff3e41803febff469d0ff352fbc425ad272c99caf1a14bb8df5"
+    },
+    "pair-evidence/on/stopped-world-inputs.json": {
+      "size": 2351530,
+      "sha": "b0f6f9b95cea8401216da7c5349193568785d255a9022ee0747522c0a226804f"
+    },
+    "pair-evidence/on-cold/R16FixtureA.log": {
+      "size": 23754,
+      "sha": "af4a6818455c7e434342b8929756098671fbc66fc249dc76dfa43ba83c6e734e"
+    },
+    "pair-evidence/on-cold/R16FixtureB.log": {
+      "size": 20546,
+      "sha": "1f6e87f88c72c9740e40fbfb0c39b32a7309e9d4cc9fa6f64f70cdf0cd62dbe7"
+    },
+    "pair-evidence/on-cold/cgroup-cpu-stat.txt": {
+      "size": 179,
+      "sha": "0cb286622571b991a3ee1f8559831228b1e663cb6c072a460ace7ce399d1c564"
+    },
+    "pair-evidence/on-cold/cgroup-memory-peak.txt": {
+      "size": 11,
+      "sha": "d942d7101662ee0c6b6a6f376430cbdd3e68a3d8e139f7b2d44dc04a201b1aef"
+    },
+    "pair-evidence/on-cold/driver-exit.txt": {
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "pair-evidence/on-cold/preboot-pnx.yml": {
+      "size": 528,
+      "sha": "7a15e6eb43f46d6463372c3c6d103461331770af7d23bc20b403063f6696a980"
+    },
+    "pair-evidence/on-cold/cgroup-memory-events.txt": {
+      "size": 70,
+      "sha": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380"
+    },
+    "pair-evidence/on-cold/result.json": {
+      "size": 87254,
+      "sha": "6e4ed255c6ddf377bfdb2395ff65d64def7a187682b39a5da39e1a0044b0794a"
+    },
+    "pair-evidence/on-cold/server.log": {
+      "size": 502658,
+      "sha": "3a478dcd74bb79fc77f0d720430c0c96a9392b0bd85b75646706a9d5c27f0083"
+    },
+    "pair-evidence/on-cold/stage720-ground-R16FixtureA.txt": {
+      "size": 1773,
+      "sha": "a01ceac65f8f9bb3b15837216be3782e2cc691cc732bedccf252f93745bb3849"
+    },
+    "pair-evidence/on-cold/stage720-ground-R16FixtureB.txt": {
+      "size": 1775,
+      "sha": "29ea398b4aea55a7c666761179fc8aa102f192dc4d02359b4e030f0efb468c09"
+    },
+    "pair-evidence/on-cold/stage743-stopped-wal.gz": {
+      "size": 6866301,
+      "sha": "ccbcd03276026c55676acdc346b07e3add6cad8504b505df95179e291c21e707"
+    },
+    "pair-evidence/on-cold/stopped-world-inputs.json": {
+      "size": 2603940,
+      "sha": "d840bab2b65bbcb7384f4980e7c0cec132448c544cce263a57c9d381ed804662"
+    },
+    "pair-evidence/paired-stage781-strict.json": {
+      "size": 152513,
+      "sha": "99f5aa3ffead7b9f009d045f152c4b199fee94132f6ac9fc428565338e8e0678"
+    },
+    "pair-evidence/publisher-stage781-exit.txt": {
+      "size": 2,
+      "sha": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "pair-evidence/stage781-prearm-trace.json": {
+      "size": 33408,
+      "sha": "15aedf8068c350ba43e5515403bf6bcfbf806ea78d1d54bfeb98a17ea35d2091"
+    },
+    "pair-evidence/stage781-publisher-witness.json": {
+      "size": 173808,
+      "sha": "59c35056682218b9af2a10cf16bcf03a1d9ae899c37d62905e37453acf8053fe"
+    },
+    "pair-evidence/strict-stage781-exit.txt": {
+      "size": 2,
+      "sha": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "pair-evidence/trace-stage781-exit.txt": {
+      "size": 2,
+      "sha": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build705/exact-fixture-identity.log": {
+      "size": 1327,
+      "sha": "32970aa9e6ac774f315fef267901d19ab8b6a50c329f66aeaa1b49d5b2c338cd"
+    },
+    "build705/exact-sparse-mirror.log": {
+      "size": 1363,
+      "sha": "ef2f15e9ac92295e7d6297b5e44dddb9f679b4e7c7388fcc2c2ca237474503ca"
+    },
+    "build705/exact-input.log": {
+      "size": 151,
+      "sha": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73"
+    },
+    "build705/767-metrics-proof.log": {
+      "size": 2620,
+      "sha": "5f20fc1d5cb5c2907a6052b3922bf80464f3ef6a9d10a4fe013630fae391b19c"
+    },
+    "build705/767-fixture-core-sha.txt": {
+      "size": 65,
+      "sha": "fb92a0ab80218912184933395a94311e20a59c60c4d9a1f20dbf28b88d51d02d"
+    },
+    "build705/767-metrics-proof.json": {
+      "size": 2281,
+      "sha": "136b4f3417b3090b15bd19ebd0e367482a55cb3364f3d9d7034a30019e7bbfd7"
+    },
+    "build705/712-adapter-sha.txt": {
+      "size": 65,
+      "sha": "d85e10bd362f90238b51623d4e919624bafa2c35cacff178313d0aaf050a4989"
+    },
+    "build705/767-metrics-sha.txt": {
+      "size": 65,
+      "sha": "e6c84a7a42bbfa78c10d5507f82727a310175ce62c30b084e7b8998acdf20dec"
+    },
+    "build771/proof/rawcomp-report.json": {
+      "size": 22808,
+      "sha": "5bc46156e34e39f04411ebf4da51b1e5b39f29f9312b17181f08dcda6999e6a6"
+    },
+    "build771/proof/raw-gate.log": {
+      "size": 22948,
+      "sha": "978299836366ef13c6a19f8abf493210c5660330916775d1d92efa7dcd14c149"
+    },
+    "build781/composition-proof.json": {
+      "size": 1455,
+      "sha": "ea2430568731692c68eda4ff23110e6a8558a4b3581748f7bb512acedcb18384"
+    },
+    "build781/composition.log": {
+      "size": 1447,
+      "sha": "7dd6210315b072e170af9b3aa069563af4928e0e746c93630cb216860e21e9c8"
+    },
+    "build781/link.log": {
+      "size": 305,
+      "sha": "fb0b377de127c0855bb5c50ba90583b494ee847e691a57b5c6908ac135f27668"
+    },
+    "build781/derive.log": {
+      "size": 350,
+      "sha": "4dd5633e1f30b1a1e87446f309895b04d7390be0b3539fa5d59f08de88e84bcd"
+    },
+    "build781/trace-contract.log": {
+      "size": 65,
+      "sha": "50c74e2b185af5ed2f56e38d56590c0f0d5a2d3ea87b8a54675e4facd58b8436"
+    },
+    "build781/publisher-contract.log": {
+      "size": 92,
+      "sha": "a249157295961e6596d7a77f8b06b04aa18f2808106b99758f92ed883dd26c54"
+    }
+  },
+  "collisionLines": {
+    "399": "P121_TICK_SAMPLE intervalMs=999.96 tps=20.00 compute=2 active=2 queued=6 atMs=1798887885920 heapUsed=526623648 heapMax=2684354560",
+    "400": "P121_LOCAL_DUAL connected=2 distinct=2 online=2",
+    "401": "P121_ACTUAL_LEVEL_CADENCE auto=true threaded=false base=1 limit=20 serverTick=241 schedulerTick=240 rate=1 counter=0 lastMs=0.159Jan 02, 2027 11:04:45 AM org.powernukkitx.terra.crosschunk.scheduler.CrossChunkDependencyScheduler retryMissingAnchors",
+    "402": "INFO: [PNX-Terra] Cross-chunk barrier pending target=ChunkPos[x=1, z=1] expected=38 completed=10 acceptedInFlight=27 retryableMissing=0 activeSessions=1 firstMissing=[] inFlightSamples=[]",
+    "403": " levelTps=20.000 atMs=1798887885921"
+  }
+}
