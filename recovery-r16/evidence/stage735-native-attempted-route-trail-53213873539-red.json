@@ -1,0 +1,1002 @@
+{
+  "run": 53213873539,
+  "testedHead": "cb1fb367af24951284aa1bdb3c04c95384a32ae1",
+  "scope": "Independent exact cloud artifact audit, not Nexuz/mobile/release. Original strict red preserved. Raw and ACK maps were read directly from the archived native driver result. WAL bytes not archived: no independently replayed CRC claim; ZIP CRC verified.",
+  "productionAcceptance": false,
+  "seeds": {
+    "999": {
+      "artifactId": 18431791406,
+      "sha256": "ba91d21ede812755473ad5fde11bbc09891223869873bb3d2480f4838ca00679",
+      "bytes": 2000582,
+      "zipCrcPass": true,
+      "strictIssues": [
+        "on: exact cold reconnect / prior ACK preservation red"
+      ],
+      "strictMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: actual co-travel gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on-cold: actual co-travel gate red"
+      ],
+      "freshCommonRawAck": 94,
+      "freshRawAckMismatch": 0,
+      "phases": {
+        "off": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 113859,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 121,
+          "ackCount": 121,
+          "rawResultSha256": "55e900433fae9a576e767e58b9f4f1fc71ad14a61d0edcb73ca9e94e5693b19b",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.798,
+              "maxHorizontalSeparation": 8.215999999999994,
+              "maxVerticalSeparation": 2.0010000000000048,
+              "netDirectionCosine": 0.999870591712965,
+              "matchedRadialBlocks": [
+                90.673678926136,
+                93.15865289386703
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 31,
+              "matchedSeconds": 30.965,
+              "maxHorizontalSeparation": 7,
+              "maxVerticalSeparation": 1,
+              "netDirectionCosine": 0.9999922264270906,
+              "matchedRadialBlocks": [
+                65.02335706498089,
+                67.61296266989046
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 112,
+                "distinctEdges": 112,
+                "distinctTargets": 111,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 218,
+                "distinctEdges": 218,
+                "distinctTargets": 216,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.8125,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 10.221679985,
+                "radialBlocks": 94.00606543197094,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.13
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.90625,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 11.525921999,
+                "radialBlocks": 69.03155056204373,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 16.9
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.90625,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 10.220264792,
+                "radialBlocks": 95.70788891204319,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.13
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.90625,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 11.524168201,
+                "radialBlocks": 68,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 16.9
+              }
+            ]
+          }
+        },
+        "on": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 108914,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 106,
+          "ackCount": 106,
+          "rawResultSha256": "66d433671b483774e9c57784e8526c617a4ed83f2fb4532a903097e1337901e6",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 31,
+              "matchedSeconds": 31.014,
+              "maxHorizontalSeparation": 8.06225774829855,
+              "maxVerticalSeparation": 2,
+              "netDirectionCosine": 0.9992820713368906,
+              "matchedRadialBlocks": [
+                84.07736181041838,
+                82.49242389456137
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.945,
+              "maxHorizontalSeparation": 7.561000000000007,
+              "maxVerticalSeparation": 2,
+              "netDirectionCosine": 0.9903901160441126,
+              "matchedRadialBlocks": [
+                68.6810378780053,
+                70.31105861811497
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 94,
+                "distinctEdges": 94,
+                "distinctTargets": 94,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 198,
+                "distinctEdges": 198,
+                "distinctTargets": 198,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.014
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.65625,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 7.298992643,
+                "radialBlocks": 87.63763246459823,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.37
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.53125,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 12.539400991,
+                "radialBlocks": 67.95912798145662,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 17.57
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.65625,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 7.261305833,
+                "radialBlocks": 86.11956748614104,
+                "nearUsedMin": 8,
+                "minHealth": 20,
+                "minGlobalTPS": 17.37
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.53125,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 12.575744674,
+                "radialBlocks": 72.33006148206982,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 17.57
+              }
+            ]
+          }
+        },
+        "off-cold": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 170478,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 95,
+          "ackCount": 216,
+          "rawResultSha256": "364b5024fe5572022108938b182b5fb9413c98211a118a84b5e492a8ad348bb7",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 7.8629999999999995,
+              "maxVerticalSeparation": 2,
+              "netDirectionCosine": 0.9984409658598599,
+              "matchedRadialBlocks": [
+                91.31441594841418,
+                92.51387105726363
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31.14,
+              "maxHorizontalSeparation": 6.841999999999999,
+              "maxVerticalSeparation": 1.1770000000000067,
+              "netDirectionCosine": 0.980884962616937,
+              "matchedRadialBlocks": [
+                13.038404810405298,
+                19.313207915827967
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 107,
+                "distinctEdges": 107,
+                "distinctTargets": 107,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 216,
+                "distinctEdges": 216,
+                "distinctTargets": 207,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.016
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.014
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.9375,
+                "rollingBelow1": 12,
+                "maxReceiveGapSeconds": 8.584059576,
+                "radialBlocks": 94.14911306008145,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "minGlobalTPS": 16.6
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.40625,
+                "rollingBelow1": 21,
+                "maxReceiveGapSeconds": 12.675456187,
+                "radialBlocks": 14.19087414502715,
+                "nearUsedMin": 7,
+                "minHealth": 20,
+                "minGlobalTPS": 16.92
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.9375,
+                "rollingBelow1": 12,
+                "maxReceiveGapSeconds": 8.582697706,
+                "radialBlocks": 93.90420650854784,
+                "nearUsedMin": 9,
+                "minHealth": 20,
+                "minGlobalTPS": 16.6
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.53125,
+                "rollingBelow1": 19,
+                "maxReceiveGapSeconds": 12.659556968,
+                "radialBlocks": 20.8806130178211,
+                "nearUsedMin": 7,
+                "minHealth": 20,
+                "minGlobalTPS": 16.92
+              }
+            ]
+          },
+          "priorAckRetainedExact": 121,
+          "priorRawCommonObserved": 0
+        },
+        "on-cold": {
+          "state": "CLIENT_FAILED",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 1,
+            "R16FixtureB": 1
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 146731,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 58,
+          "ackCount": 164,
+          "rawResultSha256": "2bbc7d4f88d2f433b996adc94e64192baa119e8bdd631f7192a9315628a9ecd4",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31.002,
+              "maxHorizontalSeparation": 6.431000000000012,
+              "maxVerticalSeparation": 2.165999999999997,
+              "netDirectionCosine": 0.9998461420100134,
+              "matchedRadialBlocks": [
+                76.48529270389176,
+                73.79024325749306
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 31,
+              "matchedSeconds": 29.984,
+              "maxHorizontalSeparation": 8.06225774829855,
+              "maxVerticalSeparation": 3,
+              "netDirectionCosine": 0.99621450441834,
+              "matchedRadialBlocks": [
+                60.894671039426754,
+                64.23775341650735
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 117,
+                "distinctEdges": 117,
+                "distinctTargets": 117,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 226,
+                "distinctEdges": 226,
+                "distinctTargets": 226,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 0,
+              "minHealth": -1,
+              "durationSeconds": 0
+            },
+            "R16FixtureB": {
+              "samples": 0,
+              "minHealth": -1,
+              "durationSeconds": 0
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.78125,
+                "rollingBelow1": 18,
+                "maxReceiveGapSeconds": 13.192821773,
+                "radialBlocks": 79.6479761199241,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "minGlobalTPS": 17.01
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.375,
+                "rollingBelow1": 27,
+                "maxReceiveGapSeconds": 9.229836978,
+                "radialBlocks": 62.80971342077592,
+                "nearUsedMin": 3,
+                "minHealth": 20,
+                "minGlobalTPS": 17.96
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 0.78125,
+                "rollingBelow1": 18,
+                "maxReceiveGapSeconds": 13.180387076,
+                "radialBlocks": 70.94759430734773,
+                "nearUsedMin": 5,
+                "minHealth": 20,
+                "minGlobalTPS": 17.01
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.375,
+                "rollingBelow1": 27,
+                "maxReceiveGapSeconds": 9.229405442,
+                "radialBlocks": 67.20863039818622,
+                "nearUsedMin": 3,
+                "minHealth": 20,
+                "minGlobalTPS": 17.96
+              }
+            ]
+          },
+          "priorAckRetainedExact": 106,
+          "priorRawCommonObserved": 0
+        }
+      },
+      "coldOnFailure": "Actual server death: R16FixtureB slain by Husk after measured sprint; both clients fail survival check; exact 106 prior ACK retained, not an ACK mismatch. No death waiver.",
+      "sourceDiagnosis": "Stage735 firstStep resets heading to primary when novel local offset≥4, including cells not beyond global primary frontier. In cold OFF traces repeated lateral reversal occurs despite zero repeated directed edges. This is a plausible fixture-only limit; not proof that real generator speed is adequate."
+    },
+    "20261228": {
+      "artifactId": 18431827449,
+      "sha256": "741a1140e74c074ad75c7eac9a66d4f0b80c36da610229f07a7d5617746d035d",
+      "bytes": 2090147,
+      "zipCrcPass": true,
+      "strictIssues": [],
+      "strictMotionIssues": [
+        "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+        "off-cold: actual co-travel gate red",
+        "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+      ],
+      "freshCommonRawAck": 106,
+      "freshRawAckMismatch": 0,
+      "phases": {
+        "off": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 117805,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 166,
+          "ackCount": 166,
+          "rawResultSha256": "bd17d50591a0e36d55a5a254c89e8d59db74e27b88abd770c198d741c8e477b1",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.999,
+              "maxHorizontalSeparation": 6.395303276624179,
+              "maxVerticalSeparation": 2,
+              "netDirectionCosine": 0.9999164317321633,
+              "matchedRadialBlocks": [
+                82.8081557335991,
+                80.91863054328094
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31.005,
+              "maxHorizontalSeparation": 7.561,
+              "maxVerticalSeparation": 1.4200000000000017,
+              "netDirectionCosine": 0.9999700502028854,
+              "matchedRadialBlocks": [
+                68.43000044571095,
+                67.92984710714428
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 112,
+                "distinctEdges": 112,
+                "distinctTargets": 112,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 212,
+                "distinctEdges": 212,
+                "distinctTargets": 212,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.016
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.65625,
+                "rollingBelow1": 11,
+                "maxReceiveGapSeconds": 8.449501134,
+                "radialBlocks": 86.47174988399391,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 16.35
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.71875,
+                "rollingBelow1": 16,
+                "maxReceiveGapSeconds": 15.128028641,
+                "radialBlocks": 71.47718186946098,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 17.21
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.65625,
+                "rollingBelow1": 11,
+                "maxReceiveGapSeconds": 8.436664781,
+                "radialBlocks": 82.05485969764375,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 16.35
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.71875,
+                "rollingBelow1": 16,
+                "maxReceiveGapSeconds": 15.13800208,
+                "radialBlocks": 71.61828649863106,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.21
+              }
+            ]
+          }
+        },
+        "on": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 115266,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 135,
+          "ackCount": 135,
+          "rawResultSha256": "9215d0f62dc5f149b5468795e77c2b207a0fd95c030c603f00da2c8edeb0e383",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31,
+              "maxHorizontalSeparation": 8.181489412081397,
+              "maxVerticalSeparation": 2.5360000000000014,
+              "netDirectionCosine": 0.9870567152079999,
+              "matchedRadialBlocks": [
+                73.9894850907884,
+                74.82715261855151
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.996,
+              "maxHorizontalSeparation": 6.9146918947990725,
+              "maxVerticalSeparation": 1,
+              "netDirectionCosine": 0.9976727884668889,
+              "matchedRadialBlocks": [
+                66.84309986827361,
+                69.34782528673844
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 109,
+                "distinctEdges": 109,
+                "distinctTargets": 109,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 218,
+                "distinctEdges": 218,
+                "distinctTargets": 211,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.014
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.5,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 13.52481329,
+                "radialBlocks": 75.70201202081752,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 16.67
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.71875,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 14.386954277,
+                "radialBlocks": 71.36516735775234,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 18.2
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.53125,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 13.526536833,
+                "radialBlocks": 76.95847431569834,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 16.67
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.71875,
+                "rollingBelow1": 17,
+                "maxReceiveGapSeconds": 14.388708509,
+                "radialBlocks": 71.95960511981706,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 18.2
+              }
+            ]
+          }
+        },
+        "off-cold": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 187421,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 97,
+          "ackCount": 263,
+          "rawResultSha256": "e370c93971f6743889a48e041b27d7105939b7c36034ebc9011f997abcb68b65",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.998,
+              "maxHorizontalSeparation": 6.722789897059103,
+              "maxVerticalSeparation": 1.024000000000001,
+              "netDirectionCosine": 0.9999419400446025,
+              "matchedRadialBlocks": [
+                97.67578451182258,
+                99.32270636667126
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 31,
+              "matchedSeconds": 30.076,
+              "maxHorizontalSeparation": 6.686741508388072,
+              "maxVerticalSeparation": 1.1770000000000067,
+              "netDirectionCosine": 0.91273079711877,
+              "matchedRadialBlocks": [
+                5.858492980280845,
+                5.819976632255487
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 104,
+                "distinctEdges": 104,
+                "distinctTargets": 104,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 235,
+                "distinctEdges": 235,
+                "distinctTargets": 219,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 11,
+              "minHealth": 20,
+              "durationSeconds": 10.014
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.013
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.59375,
+                "rollingBelow1": 8,
+                "maxReceiveGapSeconds": 7.298149644,
+                "radialBlocks": 101.40019723846694,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": null
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.90625,
+                "rollingBelow1": 13,
+                "maxReceiveGapSeconds": 8.411994616,
+                "radialBlocks": 12.479905849003828,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": null
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.59375,
+                "rollingBelow1": 8,
+                "maxReceiveGapSeconds": 7.319049269,
+                "radialBlocks": 102.24844363118687,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": null
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 1.0625,
+                "rollingBelow1": 13,
+                "maxReceiveGapSeconds": 8.409902427,
+                "radialBlocks": 12.845631163940508,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": null
+              }
+            ]
+          },
+          "priorAckRetainedExact": 166,
+          "priorRawCommonObserved": 0
+        },
+        "on-cold": {
+          "state": "CLIENT_MOTION_COMPLETE",
+          "error": null,
+          "serverExit": 0,
+          "clientExit": {
+            "R16FixtureA": 0,
+            "R16FixtureB": 0
+          },
+          "driverExit": 0,
+          "durableError": false,
+          "walFrames": 171300,
+          "walError": null,
+          "rawError": null,
+          "rawCount": 89,
+          "ackCount": 224,
+          "rawResultSha256": "74d5406175d7ba2565792334920e34ef2c314e0d973ced6a3f85f0e02beea2ff",
+          "coTravel": {
+            "survival-walk": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 31.002,
+              "maxHorizontalSeparation": 6.647999999999996,
+              "maxVerticalSeparation": 2,
+              "netDirectionCosine": 0.9984597356115669,
+              "matchedRadialBlocks": [
+                72.98374845128195,
+                74.33311445109777
+              ]
+            },
+            "survival-sprint": {
+              "matchedNativeSamples": 32,
+              "matchedSeconds": 30.997,
+              "maxHorizontalSeparation": 8,
+              "maxVerticalSeparation": 4.024000000000001,
+              "netDirectionCosine": 0.9959648702445146,
+              "matchedRadialBlocks": [
+                52.77896483448684,
+                58.249463516842795
+              ]
+            }
+          },
+          "attemptedTrailWitness": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "edgeAttempts": 99,
+                "distinctEdges": 99,
+                "distinctTargets": 99,
+                "repeatedAttempts": 0
+              },
+              {
+                "mode": "survival-sprint",
+                "edgeAttempts": 207,
+                "distinctEdges": 207,
+                "distinctTargets": 203,
+                "repeatedAttempts": 0
+              }
+            ],
+            "R16FixtureB": []
+          },
+          "finalDrainHealth": {
+            "R16FixtureA": {
+              "samples": 10,
+              "minHealth": 20,
+              "durationSeconds": 10.015
+            },
+            "R16FixtureB": {
+              "samples": 10,
+              "minHealth": 10.5,
+              "durationSeconds": 10.014
+            }
+          },
+          "motion": {
+            "R16FixtureA": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.09375,
+                "rollingBelow1": 13,
+                "maxReceiveGapSeconds": 14.011216254,
+                "radialBlocks": 76.34343188513338,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.22
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.96875,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 6.512415519,
+                "radialBlocks": 55.159158088208706,
+                "nearUsedMin": 4,
+                "minHealth": 20,
+                "minGlobalTPS": 17.04
+              }
+            ],
+            "R16FixtureB": [
+              {
+                "mode": "survival-walk",
+                "receivedPerSecond": 1.09375,
+                "rollingBelow1": 13,
+                "maxReceiveGapSeconds": 14.026884998,
+                "radialBlocks": 77.07788269017254,
+                "nearUsedMin": 6,
+                "minHealth": 20,
+                "minGlobalTPS": 17.22
+              },
+              {
+                "mode": "survival-sprint",
+                "receivedPerSecond": 0.96875,
+                "rollingBelow1": 15,
+                "maxReceiveGapSeconds": 6.5126197,
+                "radialBlocks": 60.60528029800704,
+                "nearUsedMin": 4,
+                "minHealth": 9.5,
+                "minGlobalTPS": 17.04
+              }
+            ]
+          },
+          "priorAckRetainedExact": 135,
+          "priorRawCommonObserved": 0
+        }
+      },
+      "sourceDiagnosis": "Stage735 firstStep resets heading to primary when novel local offset≥4, including cells not beyond global primary frontier. In cold OFF traces repeated lateral reversal occurs despite zero repeated directed edges. This is a plausible fixture-only limit; not proof that real generator speed is adequate."
+    }
+  }
+}
