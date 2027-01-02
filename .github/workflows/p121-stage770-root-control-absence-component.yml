@@ -1,0 +1,121 @@
+name: P121 Stage770 missing cgroup root native component screen only (cloud)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage770-root-control-absence-component/**','.github/workflows/p121-stage770-root-control-absence-component.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-component-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Exact archived Stage703 immutable JNA/core and native JournalHeapBudget preimage
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir archived770 build770
+          curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o archived770/outer.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  archived770/outer.zip' | sha256sum -c
+          python3 - <<'PY' | tee build770/exact-input.log
+          import zipfile,io,hashlib
+          from pathlib import Path
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile('archived770/outer.zip') as z:
+              members=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip']
+              assert len(members)==1 and z.testzip() is None
+              kit=z.read(members[0]);assert H(kit)=='2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8'
+          with zipfile.ZipFile(io.BytesIO(kit)) as z:
+              assert z.testzip() is None
+              core=z.read('powernukkitx.jar');adapter=z.read('plugins/PNX-Terra-1.0.0.jar')
+          assert H(core)=='89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02'
+          assert H(adapter)=='6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0'
+          with zipfile.ZipFile(io.BytesIO(adapter)) as z:
+              assert z.testzip() is None and H(z.read('org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.class'))=='d6f1f56c17a42551f2c23c565c342d11325301232f2f04ecf566e1a0374af925'
+          with zipfile.ZipFile(io.BytesIO(core)) as z:
+              assert z.testzip() is None and H(z.read('com/sun/jna/Native.class'))=='a448b50186a15f6c15b850cde04996fa18ab544acae14d65b8835c58ad43c3af'
+          Path('archived770/core.jar').write_bytes(core)
+          print('P121_STAGE770_EXACT_INPUT coreAndAdapter=true originalHeapBudget=true frozenJna=true nativeOverlay=false')
+          PY
+      - name: Actual Java25 default provider bytecode and native libc access route (no server)
+        shell: bash
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage770-root-control-absence-component
+          test "$(git hash-object PNX-Terra-stages1-36-unified-candidate/source/org/powernukkitx/terra/crosschunk/journal/JournalHeapBudget.java)" = e009b5298dd00f7d2ca2d10c1733d09bdaee7c7c
+          java -version > build770/java-version.txt 2>&1
+          grep -q 'version "25' build770/java-version.txt
+          for pair in 'java.nio.file.Files Files' 'sun.nio.fs.LinuxFileSystemProvider LinuxFileSystemProvider' 'sun.nio.fs.UnixFileSystemProvider UnixFileSystemProvider' 'sun.nio.fs.UnixNativeDispatcher UnixNativeDispatcher' 'sun.nio.fs.UnixException UnixException' 'sun.nio.fs.UnixPath UnixPath' 'sun.nio.fs.UnixConstants UnixConstants'; do
+            read -r class name <<< "$pair"
+            LC_ALL=C javap -p -c -constants "$class" > "build770/$name.javap"
+          done
+          sha256sum "$JAVA_HOME/lib/libnio.so" > build770/libnio.sha256
+          LC_ALL=C objdump -d --disassemble=Java_sun_nio_fs_UnixNativeDispatcher_access0 "$JAVA_HOME/lib/libnio.so" > build770/libnio-access0.objdump
+          LC_ALL=C ldd "$JAVA_HOME/lib/libnio.so" > build770/libnio-ldd.txt
+          python3 "$S/verify-jdk.py" build770 | tee build770/jdk-surface.log
+          mkdir build770/classes build770/jna
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp archived770/core.jar -d build770/classes "$S/Stage770AccessContract.java"
+          # Exact original bytes intentionally not modified, no plugin/engine assembly.
+      - name: Actual default Linux cgroup membership and native access/error contracts and component allocation measurement
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          test -z "${LD_PRELOAD:-}" && test -z "${LD_AUDIT:-}"
+          test "$(id -u)" -ne 0
+          B=$(realpath build770); C=$(realpath archived770/core.jar); J=$(realpath "$(command -v java)")
+          cg="/sys/fs/cgroup/pnx-stage770-${GITHUB_RUN_ID}-$RANDOM"
+          test ! -e "$cg"
+          sudo mkdir "$cg"
+          cleanup() {
+            if test -d "$cg"; then
+              cat "$cg/memory.events" > "$B/memory.events"
+              cat "$cg/memory.peak" > "$B/memory.peak"
+              cat "$cg/cpu.stat" > "$B/cpu.stat"
+              if grep -qx 'populated 0' "$cg/cgroup.events"; then sudo rmdir "$cg"; else echo 'unexpected active isolated component group' >&2; return 1; fi
+            fi
+          }
+          trap cleanup EXIT
+          echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+          echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+          echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+          CPUS=$(python3 -c 'import os; a=sorted(os.sched_getaffinity(0)); assert len(a)>=3; print(",".join(map(str,a[:3])))')
+          bash -c 'set -euo pipefail; printf "%s\n" "$$" | sudo tee "$1/cgroup.procs" >/dev/null; shift; exec "$@"' stage770 "$cg" \
+            taskset -c "$CPUS" env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS -u JDK_JAVA_OPTIONS \
+            "$J" -Xms128m -Xmx512m -XX:ActiveProcessorCount=3 -Xverify:all --add-opens java.base/sun.nio.fs=ALL-UNNAMED \
+            "-Djna.tmpdir=$B/jna" -cp "$B/classes:$C" org.powernukkitx.terra.probe.Stage770AccessContract "$C" "$cg" "$B/new-ascii-contract" \
+            | tee "$B/native-component.log"
+          grep -qx 'P121_STAGE770_PROVIDER_PASS feature=25 defaultUnix=true exactRootAscii=true realConstants=true frozenJna=true' "$B/native-component.log"
+          grep -qx 'P121_STAGE770_CGROUP_PASS actualJavaMembership=true cpu=3 memory=6442450944 swap=0' "$B/native-component.log"
+          grep -q '^P121_STAGE770_NATIVE_CONTRACT_PASS ' "$B/native-component.log"
+          grep -q '^P121_STAGE770_SCREEN_RESULT .* selected=false nativeServer=false$' "$B/native-component.log"
+          test "$(grep -c '^P121_STAGE770_SCREEN_RESULT ' "$B/native-component.log")" = 1
+          cleanup; trap - EXIT
+          grep -qx 'oom 0' "$B/memory.events" && grep -qx 'oom_kill 0' "$B/memory.events"
+          echo 'Stage770 is native component-only, no generation/server, no selection, no Nexuz'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage770-root-control-absence-component-only
+          path: |
+            build770/exact-input.log
+            build770/java-version.txt
+            build770/*.javap
+            build770/libnio.sha256
+            build770/libnio-access0.objdump
+            build770/libnio-ldd.txt
+            build770/jdk-surface.log
+            build770/native-component.log
+            build770/memory.events
+            build770/memory.peak
+            build770/cpu.stat
+          if-no-files-found: warn

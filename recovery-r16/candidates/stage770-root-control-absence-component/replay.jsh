@@ -1,0 +1,10 @@
+import jdk.jfr.consumer.*;
+import java.nio.file.*;
+import java.util.*;
+import java.time.*;
+Map<String,Long> totals=new TreeMap<>(),counts=new TreeMap<>(),allcounts=new TreeMap<>(),allweights=new TreeMap<>();
+long[] edges=new long[]{PHASES};
+String[] names={"startup","login","walk","sprint"};
+try(RecordingFile rf=new RecordingFile(Path.of("JPATH"))) {while(rf.hasMoreEvents()){RecordedEvent e=rf.readEvent(); if(!e.getEventType().getName().equals("jdk.ObjectAllocationSample")||e.getStackTrace()==null)continue;long t=e.getStartTime().toEpochMilli();String phase="other";for(int i=0;i<4;i++){if(t>=edges[i*2]&&t<edges[i*2+1])phase=names[i];}String thread=e.getThread().getJavaName();String role=thread.equals("main")?"owner":thread.startsWith("ComputeThreadPool-thread-")?"compute":"other";String all=phase+" "+role;allcounts.merge(all,1L,Long::sum);allweights.merge(all,e.getLong("weight"),Long::sum);List<String>s=e.getStackTrace().getFrames().stream().map(f->f.getMethod().getType().getName()+"."+f.getMethod().getName()).toList();if(s.stream().noneMatch(x->x.contains("NoSuchFileException.<init>"))||s.stream().noneMatch(x->x.equals("java.nio.file.Files.notExists"))||s.stream().noneMatch(x->x.endsWith("JournalHeapBudget.v2AvailableBytes")))continue;String kind=s.stream().anyMatch(x->x.endsWith("ChunkFinalizationCoordinator.prepare")||x.contains("ChunkFinalizationCoordinator.lambda$prepare"))?"target-prepare":s.stream().anyMatch(x->x.endsWith("ChunkFinalizationCoordinator.persist")||x.contains("ChunkFinalizationCoordinator.lambda$persist"))?"target-persist":s.stream().anyMatch(x->x.contains("DiagnosticAnchorPlacementBuffer.stage"))?"anchor-stage":s.stream().anyMatch(x->x.contains("PlacementJournal"))?"journal-other":"other";String k=all+" "+kind;totals.merge(k,e.getLong("weight"),Long::sum);counts.merge(k,1L,Long::sum);}}
+totals.entrySet().forEach(e->System.out.println("MISS|"+e.getKey()+"|"+counts.get(e.getKey())+"|"+e.getValue()));allweights.entrySet().forEach(e->System.out.println("ALL|"+e.getKey()+"|"+allcounts.get(e.getKey())+"|"+e.getValue()));
+/exit

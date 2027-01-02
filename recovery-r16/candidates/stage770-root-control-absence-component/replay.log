@@ -1,0 +1,68 @@
+ART 999 2853932 b2dd832fcff4563ec14729e007e44011ca9a762169b23b75e8f43049a5924e11 27
+exit 0
+MISS|login compute anchor-stage|111|1116996032
+MISS|login compute journal-other|23|285518208
+MISS|login compute target-prepare|12|189326624
+MISS|login owner target-persist|63|299777512
+MISS|other compute anchor-stage|22|167499344
+MISS|other compute journal-other|12|261261120
+MISS|other compute target-prepare|8|50533344
+MISS|other owner target-persist|21|254687480
+MISS|sprint compute anchor-stage|71|589250840
+MISS|sprint compute journal-other|22|337085280
+MISS|sprint compute target-prepare|12|73185584
+MISS|sprint owner target-persist|50|451263872
+MISS|walk compute anchor-stage|46|735913184
+MISS|walk compute journal-other|28|264072224
+MISS|walk compute target-prepare|15|282788376
+MISS|walk owner target-persist|61|494240672
+ALL|login compute|5781|59903978920
+ALL|login other|2303|9287542864
+ALL|login owner|507|1393767256
+ALL|other compute|1221|12369829048
+ALL|other other|479|20328288
+ALL|other owner|155|1600543040
+ALL|sprint compute|2919|30146301336
+ALL|sprint other|1361|88450664
+ALL|sprint owner|321|2540064320
+ALL|startup compute|541|3180487808
+ALL|startup other|875|10285410360
+ALL|startup owner|703|5562049640
+ALL|walk compute|2769|31920523984
+ALL|walk other|1562|141656440
+ALL|walk owner|337|2921709864
+
+ART 20261228 3339886 dc60f89a2dfc1f7a4e4107b02445d8a2eca2c08c97a4bd4994280893371582b4 27
+exit 0
+MISS|login compute anchor-stage|149|1212365112
+MISS|login compute journal-other|33|396724288
+MISS|login compute target-prepare|18|190481712
+MISS|login owner target-persist|61|179246920
+MISS|other compute anchor-stage|13|41651424
+MISS|other compute journal-other|8|68623480
+MISS|other compute target-prepare|2|2095808
+MISS|other owner target-persist|6|39999120
+MISS|sprint compute anchor-stage|38|514238232
+MISS|sprint compute journal-other|12|85244344
+MISS|sprint compute target-prepare|25|104923824
+MISS|sprint owner target-persist|40|363276184
+MISS|walk compute anchor-stage|42|547763304
+MISS|walk compute journal-other|8|117872224
+MISS|walk compute target-prepare|13|90333648
+MISS|walk owner target-persist|27|186596448
+ALL|login compute|8052|55158954144
+ALL|login other|4983|9345861392
+ALL|login owner|799|2006840000
+ALL|other compute|1026|7044655400
+ALL|other other|586|251689432
+ALL|other owner|133|933202000
+ALL|sprint compute|2369|17318736064
+ALL|sprint other|1733|661262800
+ALL|sprint owner|511|3014060400
+ALL|startup compute|619|3082067440
+ALL|startup other|1149|10424513184
+ALL|startup owner|974|5477643848
+ALL|walk compute|2338|17126501464
+ALL|walk other|1682|400495216
+ALL|walk owner|294|2002625432
+
