@@ -1,0 +1,162 @@
+{
+  "actualArtifactSHA": "649441a3fdc410a86470c122841fa3877fc5fdfff55ff7e50bfeb39744b9835e",
+  "explicitRefusals": 14,
+  "guardNegative": 16,
+  "guardPositive": 3,
+  "memberPins": {
+    "build705/767-metrics-proof.json": "136b4f3417b3090b15bd19ebd0e367482a55cb3364f3d9d7034a30019e7bbfd7",
+    "build771/proof/overlay.json": "96224da3c9fb0ebeabd1b4047f4c13720d074af0a7b995a09cc89b4a75a14796",
+    "build771/proof/raw-gate.log": "6968882e1be280797e043dec69f1ba6e298a535d5221ebe54241c1ea93250afa",
+    "build771/proof/rawcomp-report.json": "d742fac3178149c376d26f6a21111f755e49f4960b1acdb17665986676a97964",
+    "build775/NetworkReadinessProbe.jar": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+    "build775/helper/org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class": "24985e0bafef4c4424402528848861b9bc69952db7bddc62f999dcf1c15da105",
+    "build775/proof/guard.log": "56da257c89b673c35ff9361f340dc14bc53ac84b6f74ac9629cceed3818245a2",
+    "build775/proof/method-proof.json": "ca27e8c8fc274a0178245dabb84a68baa82158de1d828e111eadc1fd548e8fcd",
+    "build775/proof/method-proof.log": "9e783cd277276c7b57fb3afd20ed6376c740b40ff8cde3bece7b09df4ec7c0b7",
+    "build775/proof/output-sha.txt": "9eaea449b4cd779138c2b79261c6a4af4803d680503a231e12baa5ecb9f18bc0",
+    "build775/proof/overlay.json": "ff6abf6702529a4551ea5579cf08965ea143cfff63a812ed1f9da9849ea1d41d",
+    "build775/proof/overlay.log": "29928fcf3f86ea660b41b3ee44d093d6fd71be76ebdf3c59a5153596da342fe4",
+    "build775/proof/source-inverse.log": "5b1e55a2932bf71236e03d5ac80f7b03aa6fb7c08f8411b66a0ce6189484ca67",
+    "build775/proof/split-loader.log": "e8a99df1d777691690eec8d5379bade3584b866ccab96cf331f5c2c98dec80ce"
+  },
+  "nativeRun": false,
+  "priorFixtureRawMethodProof": {
+    "allowed": 13,
+    "classes": 17,
+    "same": 142,
+    "unallowed": 0
+  },
+  "rawMethodProof": {
+    "actualWrongOwnerRuntimeTested": false,
+    "guardChangedMethods": [
+      "create()Lorg/powernukkitx/terra/probe/Stage763OwnerPhaseProbe;",
+      "validLayout(Ljava/nio/file/Path;Ljava/nio/file/Path;)Z",
+      "validTraceImage(Ljava/nio/file/Path;)Z"
+    ],
+    "nativeRun": false,
+    "sameMethods": [
+      "<clinit>()V",
+      "<init>(Ljava/nio/file/Path;Ljava/lang/reflect/Field;)V",
+      "arm(Lorg/powernukkitx/level/Level;IJJ)V",
+      "availableForContract()Z",
+      "close()V",
+      "csv([J)Ljava/lang/String;",
+      "digest(Ljava/io/InputStream;)Ljava/lang/String;",
+      "eligible(Lorg/powernukkitx/Player;Ljava/util/UUID;)Z",
+      "lambda$zeros$0(J)Z",
+      "marker(Ljava/nio/file/Path;Ljava/lang/String;)Z",
+      "observe(Lorg/powernukkitx/Server;Ljava/util/Map;)V",
+      "refuse(Ljava/lang/String;)V",
+      "regular(Ljava/nio/file/Path;)Z",
+      "sameOwner(Lorg/powernukkitx/Server;Lorg/powernukkitx/level/Level;)Z",
+      "validWindow(IIJJ[J[J)Z",
+      "zeros([J)Z"
+    ],
+    "unchangedOwnerObservationAndWindowSemantics": true
+  },
+  "rawOverlay": {
+    "allMemberMetadataExact": true,
+    "candidate": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+    "candidateSize": 20768,
+    "centralMetadataExactExceptRequiredOffsetsAndHelperCRCSizes": true,
+    "changed": [
+      "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class"
+    ],
+    "coreOrAdapterOverlay": false,
+    "delta": 1213,
+    "deterministicRepeat": true,
+    "donorDeflateSHA": "96c86ef361b687fb87c2924a1744e8c54b6ba06f7cace2a3bcb53d23d46f0fd5",
+    "donorFailedJar": "3b48f4d1e6dcbbbe3bbd5ae858a0a8be29144e42b8830d767d40fe3053e3a817",
+    "eocdOnlyDirectoryOffsetChanged": true,
+    "helperSHA": "24985e0bafef4c4424402528848861b9bc69952db7bddc62f999dcf1c15da105",
+    "memberProof": {
+      "META-INF/": {
+        "bodySHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "centralRecordSHA": "ae33c70c3073b315dfc60425404fb4abe3ce6d7dcdea67d5c4577233227724c1",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "50ba5427520012857e2d2578942b37deeb1c783ef60cfd93d569c2ced9c27092",
+        "newOffset": 0,
+        "oldOffset": 0,
+        "rawLocalUnchanged": true
+      },
+      "META-INF/MANIFEST.MF": {
+        "bodySHA": "b2cf9a7f2c47c219e6e1214f70b16349884be0541aa6c3d088ee24fed76a5b0f",
+        "centralRecordSHA": "4d88e07eb8000a3487f64bdd8ffc04fd5b9b330ca6a9459dca4f2fa241dded93",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "748fb3c6313ea10bbe57d72c031eeae513dc6ca1c934b827f2f1f935217e5cae",
+        "newOffset": 43,
+        "oldOffset": 43,
+        "rawLocalUnchanged": true
+      },
+      "org/": {
+        "bodySHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "centralRecordSHA": "81f7c923933ab0e0970c507418ebc1e925dae924f1bb22ae872093db95e4cad7",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "f68c18bceff7b62bdceb7cc85e3870c086d10ce73f269ce4062e8989c134152e",
+        "newOffset": 177,
+        "oldOffset": 177,
+        "rawLocalUnchanged": true
+      },
+      "org/powernukkitx/": {
+        "bodySHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "centralRecordSHA": "2b4b1834509dd35495f9c71be26e336db02a23a2c5b6c1570198e40eb8cb564d",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "fe6b31996fba22123fea502de5e0dc8d065f713578c5cce0b191d6ff40558398",
+        "newOffset": 211,
+        "oldOffset": 211,
+        "rawLocalUnchanged": true
+      },
+      "org/powernukkitx/terra/": {
+        "bodySHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "centralRecordSHA": "e1543c4773f9986a52cbc68c9f448215704fed2185f82a447f69c892dd911781",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "da12d77ee718edf36f1244de1aa61fc316b3c22bbe8c8e365616f69d7f3982e7",
+        "newOffset": 258,
+        "oldOffset": 258,
+        "rawLocalUnchanged": true
+      },
+      "org/powernukkitx/terra/probe/": {
+        "bodySHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "centralRecordSHA": "cb2ae46cf0bfd532a44821c0af92fb51d3facfdc82337a56a5babbfe9e4fde16",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "d455d3be800a1a29395e25ddea8dbc5e99dc505523eac9f9dabad6e6e15beab1",
+        "newOffset": 311,
+        "oldOffset": 311,
+        "rawLocalUnchanged": true
+      },
+      "org/powernukkitx/terra/probe/R16NetworkReadinessProbe.class": {
+        "bodySHA": "761289d76898985128b2c4caf19d1de3a0d1747f05f6b751098bcc0129c33b21",
+        "centralRecordSHA": "9865a4bf2b52deac8faf8c2a83026317d5dd8a22ba9183970365851f954e9857",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "4275191f7c2bbde1ea5c52ad885be117e8f7eb2ef4bba3b1e7fc294095f3dcab",
+        "newOffset": 370,
+        "oldOffset": 370,
+        "rawLocalUnchanged": true
+      },
+      "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class": {
+        "bodySHA": "24985e0bafef4c4424402528848861b9bc69952db7bddc62f999dcf1c15da105",
+        "centralRecordSHA": "2923886f44b4a2853cbc5d95bfc957f310304e3936a1b767d5aaa4a901079d1d",
+        "changedOnlyHelperPayloadAndDescriptor": true,
+        "localRecordSHA": "4523e6d943a3970d3169efb3cb54119ed3065baaba23d6333183df256dee3f49",
+        "newOffset": 11582,
+        "oldOffset": 11582,
+        "rawLocalUnchanged": false
+      },
+      "plugin.yml": {
+        "bodySHA": "6ce2d47db683a16aaa0c21a157a418c4945cb9947a5b814310e86a5e23f5b9d6",
+        "centralRecordSHA": "fd87d1d6702100c164d68e7f2d7e98789404ded9eaea1bd0389346bbe2f270da",
+        "changedOnlyHelperPayloadAndDescriptor": false,
+        "localRecordSHA": "43aa46f0f2ef9fa32b2ae0b0f150b63e8eaa3dd668330b2214435bfc0401daec",
+        "newOffset": 19931,
+        "oldOffset": 18718,
+        "rawLocalUnchanged": true
+      }
+    },
+    "nativeRun": false,
+    "original": "d3f1652ae33afd14b91f96b93480fdfe3c07552186480684e4b6fe4729424521",
+    "unchanged": 8,
+    "unrelatedRawLocalRecordsExact": true
+  },
+  "ready": 3,
+  "splitLoaderRefused": true
+}
