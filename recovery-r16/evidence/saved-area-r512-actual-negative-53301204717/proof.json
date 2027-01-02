@@ -1,0 +1,122 @@
+{
+  "ackMapSha256": "1cd406f20e3635ee39fc06bcedb1d108a55df89ff1a60f9b8eff1a023bb18567",
+  "actualClientMetrics": false,
+  "actualFirstAdmission": "java.io.IOException: Process-wide journal heap admission denied (requested=1111490560, available=1053198667)",
+  "actualFirstPopulationError": "13:44:27 [ComputeThreadPool-thread-0] [ERROR] [PNX-Terra] Terra population failed for chunk (22, 20) anchor=ChunkPos[x=22, z=20]",
+  "actualLastPopulationError": "15:31:30 [ComputeThreadPool-thread-0] [ERROR] [PNX-Terra] Terra population failed for chunk (22, 20) anchor=ChunkPos[x=22, z=20]",
+  "actualLevelDBReread": false,
+  "actualSavedAreaGate": false,
+  "actualWorldDbBytesArchived": false,
+  "admissionDenialMentions": 49221,
+  "allResources": {
+    "averageCpuCores": 2.206707259045237,
+    "cgroupSampleCount": 628,
+    "cgroupSampledSeconds": 8728.765,
+    "computeModes": [
+      2
+    ],
+    "cpuUsec": 19261829088,
+    "heapMaxBytes": 2684354560,
+    "maxIntervalMs": 2245.68,
+    "minGlobalTPS": 17.33,
+    "minLevelTPS": null,
+    "peakHeapUsedBytes": 1479454016,
+    "peakResidentSampleBytes": 2649628672,
+    "throttledUsec": 2818195,
+    "tickSamples": 8697
+  },
+  "archiveBytes": 27562878,
+  "archiveSHA": "28769c1a30a08f4e00b2464571ff82961b16f487c25c484f55e5bfcd5953a3e7",
+  "classPins": {
+    "JournalHeapBudget": "d6f1f56c17a42551f2c23c565c342d11325301232f2f04ecf566e1a0374af925",
+    "JournalMaintenanceGate": "0afcd7d1e2ee24dc663eb4c0b16f6021cc091e27a8c5cb85762eebce7b758ced",
+    "PlacementJournal": "7556b5afdff483f70377e986d035c34cf8fd9078533f9ad56b395120dd912731"
+  },
+  "compactionInterval": 450000,
+  "driverExit": 1,
+  "duplicateLogicalIdentities": 0,
+  "durableTargetsPerSecondWhileProgressing": 0.6272321428571429,
+  "firstPersisted": "13:07:06 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=0, z=0]",
+  "fixedMaintenanceDiskReservationBytes": 1610612736,
+  "fixedMaintenanceHeapReservationBytes": 1111490560,
+  "frozenStatusSamples": 427,
+  "lastPersisted": "13:44:26 [main] [INFO] [PNX-Terra] Cross-chunk target persisted chunk=ChunkPos[x=19, z=16]",
+  "lastStatus": [
+    "15:31:12",
+    [
+      1411,
+      1406,
+      5,
+      1404,
+      0,
+      1405,
+      0,
+      2,
+      2
+    ]
+  ],
+  "maxPayloadBytesIncludingVersionTypeSequence": {
+    "1": 243902,
+    "2": 43,
+    "3": 43,
+    "4": 111
+  },
+  "maxPayloadSequence": {
+    "1": 81294,
+    "2": 327,
+    "3": 1,
+    "4": 21981
+  },
+  "memoryEvents": {
+    "high": 0,
+    "low": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_group_kill": 0,
+    "oom_kill": 0,
+    "sock_throttled": 0
+  },
+  "peakCgroupMemoryBytes": 2650767360,
+  "persistingWindowSeconds": 2240,
+  "phaseBLaunched": false,
+  "policySHA": "fe12bb22923b896d2d2bc6bb66d42d81068fef17570cbc16e0be9112ef9369bf",
+  "populationErrorLines": 5056,
+  "productionAcceptance": false,
+  "rawMapSha256": "63baa9ee63793161c6adb935e0cc3415067084019bded53750623781600ae9c9",
+  "rawProjectedCells": 1492231,
+  "requiredDiskTargets": 3209,
+  "serverExit": 0,
+  "stage703KitSHA": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+  "stalledSeconds": 6423,
+  "statusFields": [
+    "wrappers",
+    "nativeEntries",
+    "deferredBeforeEntry",
+    "completeLighting",
+    "pluginErrorsCancels",
+    "persistedObservations",
+    "readyInMemory",
+    "pending",
+    "cap"
+  ],
+  "statusSamples": 578,
+  "stoppedInventoryEntries": 14283,
+  "stoppedInventorySHA": "6119a32c0103b97f1621072934f92892d284a929e01105a8b545424a14408437",
+  "uniqueDiskTargets": 1405,
+  "uniqueLogicalIdentities": {
+    "1": 444669,
+    "2": 1973,
+    "3": 1974,
+    "4": 1405
+  },
+  "walBytes": 186107690,
+  "walFrames": 450021,
+  "walSHA": "b04bc1c0bb92d9f1f8c250b13c543560cafcde27c7fda1b6b34baf76666a1968",
+  "walTypes": {
+    "1": 444669,
+    "2": 1973,
+    "3": 1974,
+    "4": 1405
+  },
+  "zipMembers": 131
+}
