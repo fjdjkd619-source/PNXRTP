@@ -1,0 +1,966 @@
+{
+  "stage": "731b independent replay / 731c parser delta only",
+  "sourceCommit": "6baafd79af6539164492dbe7ba592bb842b4037a",
+  "originalRun": 53213554911,
+  "originalCIConclusion": "failure both seeds retained",
+  "productionAcceptance": false,
+  "selected": false,
+  "scope": "Cloud-only fixed12 native quiet owner paired test. No gameplay, movement, Nexuz, mobile, new native run, or production performance acceptance.",
+  "rootCause": "Pinned Stage706 run.py emits exact 4-space nested PNX YAML network keys. Stage731 analyze.py incorrectly asserted 2 spaces under broad cgroup/exit try; all other proof remained green. No normalization or weakening; corrected assertion exactly to pinned Stage706 source, including fixed archived and fixture config hashes. Original red reports reproduced byte-for-byte; only functionalPaired/issues, per-arm errors and peak memory changed.",
+  "walLimitation": "Native driver reports stopped WAL CRC-derived ACKs; direct WAL bytes not archived so independent CRC replay of WAL impossible. Independent raw log and driver parser replay preserved stopped CRC witness comparison, not a new WAL bytes audit.",
+  "sources": {
+    "stage731Analyzer": "61df6300c3dbf7ec18c07eaf38f1d1464151dfd9",
+    "stage685Analyzer": "67e16ca0b01cf8b0ac27e2dd116ea5815df53536",
+    "stage706Fixture": "a97209a7716c073d907522a73ca43414b799df2d"
+  },
+  "contracts": "Both downloaded artifact adapter JAR CRC exact, same SHA, sole changed class SHA exact. All 142 non-trace frozen/OFF/ON lines byte-identical after excluding precisely trace marker lines. Both OFF/ON each have eight marker rows. Archive itself CRC exact.",
+  "conclusion": "Allocation benefit consistent but CPU medians mixed (seed999 fresh/cold 25.46%/14.659% faster, seed20261228 -1.21%/-0.223%); no release or candidate selection on this observation. Do not retry merely to erase original CI red.",
+  "seeds": {
+    "999": {
+      "job": 164787723981,
+      "artifactId": 18430253298,
+      "archiveBytes": 11692657,
+      "archiveSHA256": "1db3e24d20c7fcfe75e089964cf9e46bd6dcf2dd05055aed3c453362d929baf7",
+      "changedFields": [
+        [
+          "functionalPaired",
+          false,
+          true
+        ],
+        [
+          "issues",
+          [
+            "off: actual cgroup/exit proof failed",
+            "on: actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "off",
+          "errors",
+          [
+            "actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "off",
+          "peakMemoryBytes",
+          null,
+          2277048320
+        ],
+        [
+          "on",
+          "errors",
+          [
+            "actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "on",
+          "peakMemoryBytes",
+          null,
+          2355699712
+        ]
+      ],
+      "correctedReplayPass": true,
+      "crc": null,
+      "fixedEquivalence": {
+        "fixedCold_off": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCold_on": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCrossArm_cold": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCrossArm_fresh": {
+          "common": 12,
+          "mismatches": []
+        },
+        "nativePrephysicsCrossArm": {
+          "common": 12,
+          "mismatches": []
+        }
+      },
+      "negativeControls": {
+        "exit_nonzero": "rejected",
+        "old_wrong_indent": "rejected",
+        "oom": "rejected",
+        "oom_kill": "rejected",
+        "peak_oversize": "rejected",
+        "wrong_affinity_count": "rejected",
+        "wrong_config_sha": "rejected",
+        "wrong_quota": "rejected"
+      },
+      "originalReplayExact": true,
+      "phaseDetails": {
+        "off": {
+          "cold": {
+            "checkedIdCompleteRecordsLowerBound": 4096,
+            "checkedIdReuseLowerBound": 0,
+            "nativePersistedCount": 0,
+            "nativePreparedCount": 0,
+            "nativeRawCount": 0,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          },
+          "driver": {
+            "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+            "arm": "off",
+            "cgroup": {
+              "cpu.max": "300000 100000",
+              "memory.max": "6442450944",
+              "memory.swap.max": "0"
+            },
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "failed": false,
+            "phases": [
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "off",
+                "phase": "fresh",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe",
+                    "4,12": "57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79",
+                    "4,13": "5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded",
+                    "5,11": "15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9",
+                    "5,12": "30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92",
+                    "5,13": "540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866",
+                    "6,11": "d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf",
+                    "6,12": "a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5",
+                    "6,13": "fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b",
+                    "7,11": "d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e",
+                    "7,12": "6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281",
+                    "7,13": "21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742"
+                  },
+                  "frames": 40217,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 95.218
+              },
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "off",
+                "phase": "cold",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe",
+                    "4,12": "57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79",
+                    "4,13": "5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded",
+                    "5,11": "15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9",
+                    "5,12": "30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92",
+                    "5,13": "540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866",
+                    "6,11": "d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf",
+                    "6,12": "a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5",
+                    "6,13": "fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b",
+                    "7,11": "d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e",
+                    "7,12": "6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281",
+                    "7,13": "21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742"
+                  },
+                  "frames": 40217,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 41.633
+              }
+            ],
+            "policy": {
+              "cold": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191",
+              "fresh": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191",
+              "preparation": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191"
+            },
+            "scope": "cloud-only Stage731 native headless fixed12 real owner read workload; no movement or Nexuz",
+            "seed": 999
+          },
+          "fresh": {
+            "checkedIdCompleteRecordsLowerBound": 8192,
+            "checkedIdReuseLowerBound": 0,
+            "nativePersistedCount": 12,
+            "nativePreparedCount": 12,
+            "nativeRawCount": 12,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          }
+        },
+        "on": {
+          "cold": {
+            "checkedIdCompleteRecordsLowerBound": 4096,
+            "checkedIdReuseLowerBound": 4096,
+            "nativePersistedCount": 0,
+            "nativePreparedCount": 0,
+            "nativeRawCount": 0,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          },
+          "driver": {
+            "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+            "arm": "on",
+            "cgroup": {
+              "cpu.max": "300000 100000",
+              "memory.max": "6442450944",
+              "memory.swap.max": "0"
+            },
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "failed": false,
+            "phases": [
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "on",
+                "phase": "fresh",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe",
+                    "4,12": "57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79",
+                    "4,13": "5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded",
+                    "5,11": "15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9",
+                    "5,12": "30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92",
+                    "5,13": "540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866",
+                    "6,11": "d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf",
+                    "6,12": "a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5",
+                    "6,13": "fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b",
+                    "7,11": "d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e",
+                    "7,12": "6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281",
+                    "7,13": "21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742"
+                  },
+                  "frames": 40217,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 71.599
+              },
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "on",
+                "phase": "cold",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "c3bfd4294d87ea91276049b031dbd9e772ff2d939c23784063de7ab469d99afe",
+                    "4,12": "57f71e263fb04bfe8138dd17d09d946615b14b11f80782516b0f9462abe68e79",
+                    "4,13": "5270385aefcbc000f934676b7dba786dd654aafe336dc4b500dd7cacd2444ded",
+                    "5,11": "15160c94cdc50c2deec235bff5f217e1b676c3ffc1549a2b5e4a462bf40689f9",
+                    "5,12": "30a4d06e72c22f2c281baae6363738463419ed2ea5897c3bc6a822170c7eec92",
+                    "5,13": "540d20e56bc945990b3ee8f2e2c3d829a6c543401966055fff2ca9d27f499866",
+                    "6,11": "d07500fcd38e5b761a051992fb172e916c0f79118a1bd7056b37eda62aa12ccf",
+                    "6,12": "a88914fc1a690a526f9d0736421c07a1de84065409697bd5246df98ff64f28a5",
+                    "6,13": "fa47c1afb798ce297f3e59993bb9385d80e533a4bd0cc2fc8d63b2f15e95914b",
+                    "7,11": "d765c7981baac44983bdfa42cb5599216979145bf4fae9f17ad0de837bfd514e",
+                    "7,12": "6112d6d4bc79bb5ea402fe1e3803d09d7b1ccf31ecba069171061d2c2c608281",
+                    "7,13": "21bdf7389af2de3cbacf8e299db174bc2b1b6801ae359dd08bc383017e1cf742"
+                  },
+                  "frames": 40217,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 36.132
+              }
+            ],
+            "policy": {
+              "cold": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191",
+              "fresh": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191",
+              "preparation": "2b92c0a91359a97946bd26f38eee56e2461c68f65374337ddb3c5483861a1191"
+            },
+            "scope": "cloud-only Stage731 native headless fixed12 real owner read workload; no movement or Nexuz",
+            "seed": 999
+          },
+          "fresh": {
+            "checkedIdCompleteRecordsLowerBound": 8192,
+            "checkedIdReuseLowerBound": 8192,
+            "nativePersistedCount": 12,
+            "nativePreparedCount": 12,
+            "nativeRawCount": 12,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          }
+        }
+      },
+      "statistics": {
+        "cold": {
+          "allocBytes": {
+            "medianReductionPct": 4.608,
+            "offMedian": 6492572,
+            "offTotal": 252588744,
+            "onMedian": 6193396,
+            "onTotal": 240247440,
+            "totalReductionPct": 4.886
+          },
+          "checkedIdReuseLowerBounds": {
+            "off": {
+              "records": 4096,
+              "reuse": 0
+            },
+            "on": {
+              "records": 4096,
+              "reuse": 4096
+            }
+          },
+          "cpuNs": {
+            "medianReductionPct": 14.659,
+            "offMedian": 20740782,
+            "offTotal": 819131783,
+            "onMedian": 17700429,
+            "onTotal": 700173989,
+            "totalReductionPct": 14.522
+          },
+          "generationInclusive": {
+            "off": {
+              "minLevelTps": "14.834205627441406",
+              "ownerAllocBytes": "1831304",
+              "ownerCpuNs": "85251973",
+              "peakFlight": "12",
+              "peakPending": "21",
+              "peakSuspended": "3",
+              "phase": "cold",
+              "processCpuNs": "35520000000",
+              "targets": "12",
+              "wallNs": "19648442571"
+            },
+            "on": {
+              "minLevelTps": "15.384614944458008",
+              "ownerAllocBytes": "1678128",
+              "ownerCpuNs": "65178762",
+              "peakFlight": "12",
+              "peakPending": "20",
+              "peakSuspended": "3",
+              "phase": "cold",
+              "processCpuNs": "29530000000",
+              "targets": "12",
+              "wallNs": "16298415442"
+            }
+          },
+          "quietComparable": true,
+          "samplesOff": 36,
+          "samplesOn": 36,
+          "wallNs": {
+            "medianReductionPct": 14.649,
+            "offMedian": 20734947,
+            "offTotal": 819057284,
+            "onMedian": 17697432.5,
+            "onTotal": 700128659,
+            "totalReductionPct": 14.52
+          }
+        },
+        "fresh": {
+          "allocBytes": {
+            "medianReductionPct": 1.424,
+            "offMedian": 6216164,
+            "offTotal": 243064904,
+            "onMedian": 6127628,
+            "onTotal": 239227640,
+            "totalReductionPct": 1.579
+          },
+          "checkedIdReuseLowerBounds": {
+            "off": {
+              "records": 8192,
+              "reuse": 0
+            },
+            "on": {
+              "records": 8192,
+              "reuse": 8192
+            }
+          },
+          "cpuNs": {
+            "medianReductionPct": 25.46,
+            "offMedian": 23591435,
+            "offTotal": 926408813,
+            "onMedian": 17585036.5,
+            "onTotal": 696626434,
+            "totalReductionPct": 24.804
+          },
+          "generationInclusive": {
+            "off": {
+              "minLevelTps": "14.131338119506836",
+              "ownerAllocBytes": "202131232",
+              "ownerCpuNs": "1037546560",
+              "peakFlight": "12",
+              "peakPending": "81",
+              "peakSuspended": "18",
+              "phase": "fresh",
+              "processCpuNs": "131770000000",
+              "targets": "12",
+              "wallNs": "70245817823"
+            },
+            "on": {
+              "minLevelTps": "14.991181373596191",
+              "ownerAllocBytes": "198880656",
+              "ownerCpuNs": "815884079",
+              "peakFlight": "12",
+              "peakPending": "121",
+              "peakSuspended": "18",
+              "phase": "fresh",
+              "processCpuNs": "96230000000",
+              "targets": "12",
+              "wallNs": "52098384846"
+            }
+          },
+          "quietComparable": true,
+          "samplesOff": 36,
+          "samplesOn": 36,
+          "wallNs": {
+            "medianReductionPct": 26.019,
+            "offMedian": 23759039.5,
+            "offTotal": 935521580,
+            "onMedian": 17577174.5,
+            "onTotal": 696368157,
+            "totalReductionPct": 25.564
+          }
+        }
+      },
+      "artifactAudit": {
+        "classes": {
+          "org/powernukkitx/terra/crosschunk/journal/PlacementDigest.class": "2ee116054d0c80c474974c1885820ebd063cf628c922db73eddbd66d457f7066"
+        },
+        "contractExact": false,
+        "contractLines": [
+          142,
+          150,
+          150
+        ],
+        "contractSHAs": [
+          "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb",
+          "961468baa1de89b5a95cc1dd92dbca51bf2da7af5aa64e97df32c41129108e22",
+          "e2f1b2b08bc01141127fc0e1a7a77aba3061480bc4cfb0dce41c483268c743f1"
+        ],
+        "coreProof": {
+          "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+          "changedEntry": "org/powernukkitx/terra/crosschunk/journal/PlacementDigest.class",
+          "newClassSHA": "2ee116054d0c80c474974c1885820ebd063cf628c922db73eddbd66d457f7066",
+          "oldAdapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+          "oldClassSHA": "4f21ad2d8f08af80f02275ef7eab3bb8fc59e51754918a687fb1d54ff6c6fe73",
+          "productionAcceptance": false,
+          "unchangedEntries": 6336
+        },
+        "entrySHA": {
+          "pair-evidence/contract-frozen.log": "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb",
+          "pair-evidence/contract-off.log": "961468baa1de89b5a95cc1dd92dbca51bf2da7af5aa64e97df32c41129108e22",
+          "pair-evidence/contract-on.log": "e2f1b2b08bc01141127fc0e1a7a77aba3061480bc4cfb0dce41c483268c743f1",
+          "pair-evidence/core-proof.json": "94e3a5845009c746fe7da4e9432e3104673c25edc99a6be92dc7ef9ccab9f72d",
+          "pair-evidence/off/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+          "pair-evidence/off/cgroup-memory-peak.txt": "683957920413e33d2390e505a97184c6d88176ef804ca29a201336eae7501df1",
+          "pair-evidence/off/cold-server.log": "f639fb82c8c5ad8be962ce845dd85fac2b4149605181010f3a7bc924336c92f7",
+          "pair-evidence/off/driver.json": "10b81dc01f4552f3a7fc39a7e1ca9d2c476539e028f3acc5b7e1f1150ce97fea",
+          "pair-evidence/off/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "pair-evidence/off/fresh-server.log": "8047616c913aceebde5c95e3683916e1f0867a99a354bdd0d1387eb6aea97b81",
+          "pair-evidence/off/network-preboot.json": "760bb9a820d9c0377a7220de6af8e7c004d3a763d83e3199de92481617418f48",
+          "pair-evidence/off/policy-prepare.log": "845695612deb913d4bb6fc3908987635ba3f9079072a3e705a0f16f087405c34",
+          "pair-evidence/on/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+          "pair-evidence/on/cgroup-memory-peak.txt": "b35e4ef380734e28b2f9d180966cc51d083307ef9c6ad0d6852bb5da7975b2a6",
+          "pair-evidence/on/cold-server.log": "de62558789edb7fe2f4ebb14c78cdc5dc32e8fc28b70961242b799082b8c2f19",
+          "pair-evidence/on/driver.json": "1aaaee416636eee23ab677a2a080bfe7bd476f4c72bdf698b98be8743a59738c",
+          "pair-evidence/on/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "pair-evidence/on/fresh-server.log": "6f21ca895c66aa3e36e5288c292aeeb6ff10d98af938b2774a7bb2bef2370c23",
+          "pair-evidence/on/network-preboot.json": "760bb9a820d9c0377a7220de6af8e7c004d3a763d83e3199de92481617418f48",
+          "pair-evidence/on/policy-prepare.log": "845695612deb913d4bb6fc3908987635ba3f9079072a3e705a0f16f087405c34",
+          "pair-evidence/stage731-paired-proof.json": "4293d0d0ca7ca6a5b427c106714b89e933c8937bf92d7b98758bc2e8528b9bd5",
+          "stage731-output/PNX-Terra-Stage731-TEST.jar": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+          "stage731-output/compiled-proof.log": "31bba36f04907b5f84d8b7eaba1e756cf9cc84aab0d583163b5f5f70bc09af88",
+          "stage731-output/core-proof.json": "94e3a5845009c746fe7da4e9432e3104673c25edc99a6be92dc7ef9ccab9f72d",
+          "stage731-output/link-proof.log": "703ddce59769c02372df5b180abcd901d1edbf8986bb6bc7d5b0fc534299da0f"
+        },
+        "jarCRC": null,
+        "jarSHA": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+        "contractExactAfterTraceOnlyExclusion": true,
+        "normalizedExactContractLines": 142,
+        "normalizedContractSHA256": "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb"
+      }
+    },
+    "20261228": {
+      "job": 164787724352,
+      "artifactId": 18430763331,
+      "archiveBytes": 11692604,
+      "archiveSHA256": "ecd1e214d06bfecec4690d6ee819c1b9d3848a26bcdf832e372786576f20dfb0",
+      "changedFields": [
+        [
+          "functionalPaired",
+          false,
+          true
+        ],
+        [
+          "issues",
+          [
+            "off: actual cgroup/exit proof failed",
+            "on: actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "off",
+          "errors",
+          [
+            "actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "off",
+          "peakMemoryBytes",
+          null,
+          2342871040
+        ],
+        [
+          "on",
+          "errors",
+          [
+            "actual cgroup/exit proof failed"
+          ],
+          []
+        ],
+        [
+          "on",
+          "peakMemoryBytes",
+          null,
+          2271453184
+        ]
+      ],
+      "correctedReplayPass": true,
+      "crc": null,
+      "fixedEquivalence": {
+        "fixedCold_off": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCold_on": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCrossArm_cold": {
+          "common": 12,
+          "mismatches": []
+        },
+        "fixedCrossArm_fresh": {
+          "common": 12,
+          "mismatches": []
+        },
+        "nativePrephysicsCrossArm": {
+          "common": 12,
+          "mismatches": []
+        }
+      },
+      "negativeControls": {
+        "exit_nonzero": "rejected",
+        "old_wrong_indent": "rejected",
+        "oom": "rejected",
+        "oom_kill": "rejected",
+        "peak_oversize": "rejected",
+        "wrong_affinity_count": "rejected",
+        "wrong_config_sha": "rejected",
+        "wrong_quota": "rejected"
+      },
+      "originalReplayExact": true,
+      "phaseDetails": {
+        "off": {
+          "cold": {
+            "checkedIdCompleteRecordsLowerBound": 12288,
+            "checkedIdReuseLowerBound": 0,
+            "nativePersistedCount": 0,
+            "nativePreparedCount": 0,
+            "nativeRawCount": 0,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          },
+          "driver": {
+            "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+            "arm": "off",
+            "cgroup": {
+              "cpu.max": "300000 100000",
+              "memory.max": "6442450944",
+              "memory.swap.max": "0"
+            },
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "failed": false,
+            "phases": [
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "off",
+                "phase": "fresh",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8",
+                    "4,12": "f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669",
+                    "4,13": "240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f",
+                    "5,11": "501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318",
+                    "5,12": "6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009",
+                    "5,13": "cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2",
+                    "6,11": "d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250",
+                    "6,12": "e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9",
+                    "6,13": "4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef",
+                    "7,11": "9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d",
+                    "7,12": "c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c",
+                    "7,13": "015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717"
+                  },
+                  "frames": 42187,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 102.567
+              },
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "off",
+                "phase": "cold",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8",
+                    "4,12": "f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669",
+                    "4,13": "240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f",
+                    "5,11": "501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318",
+                    "5,12": "6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009",
+                    "5,13": "cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2",
+                    "6,11": "d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250",
+                    "6,12": "e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9",
+                    "6,13": "4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef",
+                    "7,11": "9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d",
+                    "7,12": "c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c",
+                    "7,13": "015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717"
+                  },
+                  "frames": 42187,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 45.586
+              }
+            ],
+            "policy": {
+              "cold": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4",
+              "fresh": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4",
+              "preparation": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4"
+            },
+            "scope": "cloud-only Stage731 native headless fixed12 real owner read workload; no movement or Nexuz",
+            "seed": 20261228
+          },
+          "fresh": {
+            "checkedIdCompleteRecordsLowerBound": 20480,
+            "checkedIdReuseLowerBound": 0,
+            "nativePersistedCount": 12,
+            "nativePreparedCount": 12,
+            "nativeRawCount": 12,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          }
+        },
+        "on": {
+          "cold": {
+            "checkedIdCompleteRecordsLowerBound": 12288,
+            "checkedIdReuseLowerBound": 12288,
+            "nativePersistedCount": 0,
+            "nativePreparedCount": 0,
+            "nativeRawCount": 0,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          },
+          "driver": {
+            "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+            "arm": "on",
+            "cgroup": {
+              "cpu.max": "300000 100000",
+              "memory.max": "6442450944",
+              "memory.swap.max": "0"
+            },
+            "core": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+            "cpuAffinity": [
+              0,
+              1,
+              2
+            ],
+            "failed": false,
+            "phases": [
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "on",
+                "phase": "fresh",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8",
+                    "4,12": "f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669",
+                    "4,13": "240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f",
+                    "5,11": "501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318",
+                    "5,12": "6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009",
+                    "5,13": "cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2",
+                    "6,11": "d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250",
+                    "6,12": "e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9",
+                    "6,13": "4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef",
+                    "7,11": "9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d",
+                    "7,12": "c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c",
+                    "7,13": "015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717"
+                  },
+                  "frames": 42187,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 104.606
+              },
+              {
+                "error": null,
+                "exit": 0,
+                "graceful": true,
+                "mode": "on",
+                "phase": "cold",
+                "stoppedWal": {
+                  "fixedAcks": {
+                    "4,11": "ae8cc8b2b23a6de50eb4998ff5a379e75be12baf7b3c0782f37b9f0dd163d9f8",
+                    "4,12": "f1ad492bfd83a5c0e45a385313f93c7668cfbf7d762a97e19e7ae7043ba37669",
+                    "4,13": "240a7bcc0ecac6e5d7ee58f7fd67b2c6f91d3bee8cd58fc8d73d244915ce478f",
+                    "5,11": "501e5b1fb7178e816eb974b667f2ae237d64dbeef9e2829a7a010a8031e1b318",
+                    "5,12": "6506b52e8bcca830db455719afb714eaa3967a18371ae538233c2ef5308df009",
+                    "5,13": "cc24d848feb93cf76b8f53dfe965c568fc32da5884416140f75034dc897fe7f2",
+                    "6,11": "d81cd2ebf133086abedbcf45b1f839b6fe8c0c35e999b8261f634a4e27f0c250",
+                    "6,12": "e6624be909ac03ad674ca0f974051109ac6244482bb9f2390f414cf33d4315a9",
+                    "6,13": "4136e7517ac30ff6b1bec88a0e364cc2889d053f0e7ccefb0f6f12e83e4375ef",
+                    "7,11": "9f5bacc390dba3e32f881c638c03146c6bc398865cf0316ac273d105290ae38d",
+                    "7,12": "c27818d38f4ef51e30336f08c9717b311e588c4be194078dc850afc49662f12c",
+                    "7,13": "015142a57bd631e4263f8a0612f942ebcf384337943e1ad39f73e9e278582717"
+                  },
+                  "frames": 42187,
+                  "totalAcks": 13
+                },
+                "success": true,
+                "wallSeconds": 45.587
+              }
+            ],
+            "policy": {
+              "cold": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4",
+              "fresh": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4",
+              "preparation": "6f52d55c15f7831ed0388f09684357de8a410d80ba802c5c2b44739f17430cc4"
+            },
+            "scope": "cloud-only Stage731 native headless fixed12 real owner read workload; no movement or Nexuz",
+            "seed": 20261228
+          },
+          "fresh": {
+            "checkedIdCompleteRecordsLowerBound": 20480,
+            "checkedIdReuseLowerBound": 20480,
+            "nativePersistedCount": 12,
+            "nativePreparedCount": 12,
+            "nativeRawCount": 12,
+            "quietMeasurement": true,
+            "sampleCount": 36
+          }
+        }
+      },
+      "statistics": {
+        "cold": {
+          "allocBytes": {
+            "medianReductionPct": 2.65,
+            "offMedian": 10446216,
+            "offTotal": 450436552,
+            "onMedian": 10169364,
+            "onTotal": 438448072,
+            "totalReductionPct": 2.662
+          },
+          "checkedIdReuseLowerBounds": {
+            "off": {
+              "records": 12288,
+              "reuse": 0
+            },
+            "on": {
+              "records": 12288,
+              "reuse": 12288
+            }
+          },
+          "cpuNs": {
+            "medianReductionPct": -0.223,
+            "offMedian": 22905793,
+            "offTotal": 1067293749,
+            "onMedian": 22956960.5,
+            "onTotal": 1038336133,
+            "totalReductionPct": 2.713
+          },
+          "generationInclusive": {
+            "off": {
+              "minLevelTps": "14.24979019165039",
+              "ownerAllocBytes": "1798512",
+              "ownerCpuNs": "104013226",
+              "peakFlight": "12",
+              "peakPending": "20",
+              "peakSuspended": "3",
+              "phase": "cold",
+              "processCpuNs": "37350000000",
+              "targets": "12",
+              "wallNs": "18498180088"
+            },
+            "on": {
+              "minLevelTps": "13.821138381958008",
+              "ownerAllocBytes": "1795504",
+              "ownerCpuNs": "111858288",
+              "peakFlight": "12",
+              "peakPending": "20",
+              "peakSuspended": "2",
+              "phase": "cold",
+              "processCpuNs": "37720000000",
+              "targets": "12",
+              "wallNs": "18698077146"
+            }
+          },
+          "quietComparable": true,
+          "samplesOff": 36,
+          "samplesOn": 36,
+          "wallNs": {
+            "medianReductionPct": -0.085,
+            "offMedian": 22993234.5,
+            "offTotal": 1094538575,
+            "onMedian": 23012795,
+            "onTotal": 1049877962,
+            "totalReductionPct": 4.08
+          }
+        },
+        "fresh": {
+          "allocBytes": {
+            "medianReductionPct": 0.984,
+            "offMedian": 10474696,
+            "offTotal": 453349776,
+            "onMedian": 10371648,
+            "onTotal": 448700784,
+            "totalReductionPct": 1.025
+          },
+          "checkedIdReuseLowerBounds": {
+            "off": {
+              "records": 20480,
+              "reuse": 0
+            },
+            "on": {
+              "records": 20480,
+              "reuse": 20480
+            }
+          },
+          "cpuNs": {
+            "medianReductionPct": -1.21,
+            "offMedian": 22421381,
+            "offTotal": 980719771,
+            "onMedian": 22692732.5,
+            "onTotal": 975857597,
+            "totalReductionPct": 0.496
+          },
+          "generationInclusive": {
+            "off": {
+              "minLevelTps": "13.945857048034668",
+              "ownerAllocBytes": "336265384",
+              "ownerCpuNs": "1108971330",
+              "peakFlight": "12",
+              "peakPending": "79",
+              "peakSuspended": "18",
+              "phase": "fresh",
+              "processCpuNs": "135000000000",
+              "targets": "12",
+              "wallNs": "76648133788"
+            },
+            "on": {
+              "minLevelTps": "13.0",
+              "ownerAllocBytes": "332760952",
+              "ownerCpuNs": "1118758433",
+              "peakFlight": "12",
+              "peakPending": "123",
+              "peakSuspended": "16",
+              "phase": "fresh",
+              "processCpuNs": "136820000000",
+              "targets": "12",
+              "wallNs": "76691840567"
+            }
+          },
+          "quietComparable": true,
+          "samplesOff": 36,
+          "samplesOn": 36,
+          "wallNs": {
+            "medianReductionPct": -1.168,
+            "offMedian": 22414859,
+            "offTotal": 980514130,
+            "onMedian": 22676753,
+            "onTotal": 975145265,
+            "totalReductionPct": 0.548
+          }
+        }
+      },
+      "artifactAudit": {
+        "classes": {
+          "org/powernukkitx/terra/crosschunk/journal/PlacementDigest.class": "2ee116054d0c80c474974c1885820ebd063cf628c922db73eddbd66d457f7066"
+        },
+        "contractExact": false,
+        "contractLines": [
+          142,
+          150,
+          150
+        ],
+        "contractSHAs": [
+          "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb",
+          "961468baa1de89b5a95cc1dd92dbca51bf2da7af5aa64e97df32c41129108e22",
+          "e2f1b2b08bc01141127fc0e1a7a77aba3061480bc4cfb0dce41c483268c743f1"
+        ],
+        "coreProof": {
+          "adapter": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+          "changedEntry": "org/powernukkitx/terra/crosschunk/journal/PlacementDigest.class",
+          "newClassSHA": "2ee116054d0c80c474974c1885820ebd063cf628c922db73eddbd66d457f7066",
+          "oldAdapter": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+          "oldClassSHA": "4f21ad2d8f08af80f02275ef7eab3bb8fc59e51754918a687fb1d54ff6c6fe73",
+          "productionAcceptance": false,
+          "unchangedEntries": 6336
+        },
+        "entrySHA": {
+          "pair-evidence/contract-frozen.log": "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb",
+          "pair-evidence/contract-off.log": "961468baa1de89b5a95cc1dd92dbca51bf2da7af5aa64e97df32c41129108e22",
+          "pair-evidence/contract-on.log": "e2f1b2b08bc01141127fc0e1a7a77aba3061480bc4cfb0dce41c483268c743f1",
+          "pair-evidence/core-proof.json": "94e3a5845009c746fe7da4e9432e3104673c25edc99a6be92dc7ef9ccab9f72d",
+          "pair-evidence/off/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+          "pair-evidence/off/cgroup-memory-peak.txt": "79365883d2f877b3d522e70e37202ebff5f00bec9f4b8ebedf58483b77095e2c",
+          "pair-evidence/off/cold-server.log": "2dc5cacdc532f8121ee3c7bb67dfa5ddb44040a0e379786b094554c12698a676",
+          "pair-evidence/off/driver.json": "b93dc49cc8aa71005b57e2349ece92cafdd4c48f6019a9db5bd4ee83ab55a29c",
+          "pair-evidence/off/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "pair-evidence/off/fresh-server.log": "81de9d845cb45b12be5c8c491cfd4e9a360bcc54e8578c315aff08b1d3a841c4",
+          "pair-evidence/off/network-preboot.json": "760bb9a820d9c0377a7220de6af8e7c004d3a763d83e3199de92481617418f48",
+          "pair-evidence/off/policy-prepare.log": "e4152716ed06f50bb89555f88e915060669235d7eb6369463c336c5ce28e5723",
+          "pair-evidence/on/cgroup-memory-events.txt": "0a2d4e7982066cc7dc914627e7b195ccba88b82a5a996201809e529142d2f380",
+          "pair-evidence/on/cgroup-memory-peak.txt": "b3046661e4732b0a0309043793540707de2d9de18a6a628f816e5905c5db1816",
+          "pair-evidence/on/cold-server.log": "d21a1825d1e372634598260f7fc0728d8f6f6654a0a063a63cf04bfa892443a0",
+          "pair-evidence/on/driver.json": "5a69c13a3b4e48ccf8af41ccd2f74a711622e3e868b365fd1bb3d3c6bb13a957",
+          "pair-evidence/on/exit.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "pair-evidence/on/fresh-server.log": "c9e676c71841bf43ac54c16ffc56f2ba6e6c5470be7e6b1bdec775e53f430274",
+          "pair-evidence/on/network-preboot.json": "760bb9a820d9c0377a7220de6af8e7c004d3a763d83e3199de92481617418f48",
+          "pair-evidence/on/policy-prepare.log": "e4152716ed06f50bb89555f88e915060669235d7eb6369463c336c5ce28e5723",
+          "pair-evidence/stage731-paired-proof.json": "10e6086ac754b1ae2c54840dd65ca88dc9f5d6ab121d6435484cfb9ea6ff3ea8",
+          "stage731-output/PNX-Terra-Stage731-TEST.jar": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+          "stage731-output/compiled-proof.log": "31bba36f04907b5f84d8b7eaba1e756cf9cc84aab0d583163b5f5f70bc09af88",
+          "stage731-output/core-proof.json": "94e3a5845009c746fe7da4e9432e3104673c25edc99a6be92dc7ef9ccab9f72d",
+          "stage731-output/link-proof.log": "703ddce59769c02372df5b180abcd901d1edbf8986bb6bc7d5b0fc534299da0f"
+        },
+        "jarCRC": null,
+        "jarSHA": "f0827b12da442384a0a2c532eb8e383864c673bd623d9fc3062b68b4e84160fc",
+        "contractExactAfterTraceOnlyExclusion": true,
+        "normalizedExactContractLines": 142,
+        "normalizedContractSHA256": "f2fef5a8d7cfa965c04bc150f5dd1c6f632c118819eba1733cbf86371f601aeb"
+      }
+    }
+  }
+}
