@@ -1,0 +1,53 @@
+{
+  "artifact": 18459739278,
+  "run": 53285131824,
+  "job": 165016636935,
+  "outerSha": "ddcbf69d286cf2c2931e7f2a18a384a5c8ce67ca32496a41ecce06f9d12de349",
+  "size": 22575,
+  "crc": "PASS",
+  "members": {
+    "inputs.log": {
+      "size": 32,
+      "sha": "358a96128a57edd9a1412a858e4f477885d74e8932c1ba60114d9aae1703f206"
+    },
+    "raw-inverse.log": {
+      "size": 209,
+      "sha": "fb0bc369187b02fcd5a7ba5ed57a3bfc8283ba08d0bb23014915b64489c0302e"
+    },
+    "overlay.log": {
+      "size": 33,
+      "sha": "f0e24bcc6fc4f1b258c7735e923072a9b76ad2e958b7fc2cf23f439e525d51e5"
+    },
+    "overlay-proof.json": {
+      "size": 762,
+      "sha": "320db567878c733e5bc765678aaa53659c12d3429673c3c4ca9a0c67c38b77d8"
+    },
+    "contract.log": {
+      "size": 182,
+      "sha": "6d663633999120de01e8082c7744575cb41428ffe37a199efddb0771e2736193"
+    },
+    "classes/org/powernukkitx/level/PlayerChunkManager.class": {
+      "size": 24594,
+      "sha": "102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872"
+    },
+    "classes/org/powernukkitx/level/Stage777PublisherProbe$Row.class": {
+      "size": 1614,
+      "sha": "687fc42bfe4faf39e6fbdb19d4414c277130cf03756321a421079a56d0eaebec"
+    },
+    "classes/org/powernukkitx/level/Stage777PublisherProbe$State.class": {
+      "size": 1013,
+      "sha": "42d343f10d15fbff0036fce56ae831e802891f6c19e5e69812f8b35fce2cec22"
+    },
+    "classes/org/powernukkitx/level/Stage777PublisherProbe.class": {
+      "size": 14490,
+      "sha": "24f1e486f3c1f92a0368d5ec923e6330fe73d9495493c3db328807b758ae8c57"
+    }
+  },
+  "exactTextMembers": {
+    "inputs.log": "P121_STAGE777_EXACT_INPUTS_PASS\n",
+    "raw-inverse.log": "P121_STAGE777_RAW_INVERSE_PASS originalMethods=38 tick=1 cloneOriginalInstructions=173 hooks=16 handlers=2 classMetadata=true\nPCM_CANDIDATE_SHA=102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872\n",
+    "overlay.log": "P121_STAGE777_EXACT_OVERLAY_PASS\n",
+    "overlay-proof.json": "{\n  \"oldCore\": \"89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02\",\n  \"candidateCore\": \"36d4739ca648ce1e98bd269e754d763f3d48bdf1f4a322ef7d4126617187b9a4\",\n  \"changes\": {\n    \"org/powernukkitx/level/Stage777PublisherProbe$Row.class\": \"687fc42bfe4faf39e6fbdb19d4414c277130cf03756321a421079a56d0eaebec\",\n    \"org/powernukkitx/level/Stage777PublisherProbe$State.class\": \"42d343f10d15fbff0036fce56ae831e802891f6c19e5e69812f8b35fce2cec22\",\n    \"org/powernukkitx/level/PlayerChunkManager.class\": \"102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872\",\n    \"org/powernukkitx/level/Stage777PublisherProbe.class\": \"24f1e486f3c1f92a0368d5ec923e6330fe73d9495493c3db328807b758ae8c57\"\n  },\n  \"nativeRun\": false,\n  \"nonTargetMembersByteExact\": true\n}",
+    "contract.log": "P121_STAGE777_DEFAULT_OFF_PASS\nP121_STAGE777_BUILD_CONTRACT_PASS rawClone=true actualCandidateLoader=true layoutPositive=2 layoutNegative=5 rowPositive=5 rowNegative=4 noNative=true\n"
+  }
+}

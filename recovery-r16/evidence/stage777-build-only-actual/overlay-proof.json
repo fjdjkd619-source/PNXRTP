@@ -1,0 +1,12 @@
+{
+  "oldCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+  "candidateCore": "36d4739ca648ce1e98bd269e754d763f3d48bdf1f4a322ef7d4126617187b9a4",
+  "changes": {
+    "org/powernukkitx/level/Stage777PublisherProbe$Row.class": "687fc42bfe4faf39e6fbdb19d4414c277130cf03756321a421079a56d0eaebec",
+    "org/powernukkitx/level/Stage777PublisherProbe$State.class": "42d343f10d15fbff0036fce56ae831e802891f6c19e5e69812f8b35fce2cec22",
+    "org/powernukkitx/level/PlayerChunkManager.class": "102ddd3668e3ddf69cd5bca333fd6399282a3a043784fc08de244da3a2b93872",
+    "org/powernukkitx/level/Stage777PublisherProbe.class": "24f1e486f3c1f92a0368d5ec923e6330fe73d9495493c3db328807b758ae8c57"
+  },
+  "nativeRun": false,
+  "nonTargetMembersByteExact": true
+}

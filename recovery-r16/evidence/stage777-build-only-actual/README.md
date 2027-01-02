@@ -1,0 +1,1 @@
+Exact successful Java25 Stage777 build-only run53285131824 job165016636935 artifact18459739278. Independent download validated archive CRC, all nine actual member hashes, archived Stage703 frozen PCM versus actual output full raw inverse and independent rebuild byte-identical. No native run; prearm not wired. No production authorization or performance acceptance.
