@@ -1,0 +1,53 @@
+on
+28 P121_STAGE763_PROFILE_READY nativeLevelSHA=1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01 noCoreOverlay=true
+31 11:04:15 [main] [INFO] Enabling PNX-Terra v1.0.0
+87 11:04:28 [main] [INFO] Preparing level "world"
+88 11:04:28 [main] [INFO] Loading is complete for level "world"
+89 11:04:28 [ComputeThreadPool-thread-0] [INFO] [PNX-Terra] TerraGenerator successfully attached to world! world=world dimension=0 seed=20261228 pack=overworld firstChunk=(0, 0)
+90 11:04:28 [main] [INFO] Preparing level "world"
+91 11:04:28 [main] [INFO] Loading is complete for level "world"
+92 11:04:28 [main] [INFO] Preparing level "world"
+93 11:04:28 [main] [INFO] Loading is complete for level "world"
+96 11:04:28 [main] [INFO] Enabling R16NetworkReadinessProbe v0.1.0
+98 P121_COMPUTE_BUDGET original=2 selected=2 processors=3
+105 11:04:29 [main] [INFO] Done (17.179s)! For help, type "help" or "?"
+1417 P121_STAGE779B_READY atMs=1798887898011 serverTick=575 exact775b=true levelOwner=true
+4398 P121_STAGE779B_ARM atMs=1798887934729 serverTick=1311 sameLevel=true sameOwner=true actualProfiler=true
+on-cold
+27 P121_STAGE763_PROFILE_READY nativeLevelSHA=1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01 noCoreOverlay=true
+30 11:07:07 [main] [INFO] Enabling PNX-Terra v1.0.0
+86 11:07:19 [main] [INFO] Preparing level "world"
+87 11:07:19 [main] [INFO] Loading is complete for level "world"
+88 11:07:19 [main] [INFO] Preparing level "world"
+89 11:07:19 [main] [INFO] Loading is complete for level "world"
+90 11:07:19 [main] [INFO] Preparing level "world"
+91 11:07:19 [main] [INFO] Loading is complete for level "world"
+94 11:07:19 [main] [INFO] Enabling R16NetworkReadinessProbe v0.1.0
+96 P121_COMPUTE_BUDGET original=2 selected=2 processors=3
+102 11:07:20 [main] [INFO] Done (16.184s)! For help, type "help" or "?"
+136 11:07:24 [ComputeThreadPool-thread-1] [INFO] [PNX-Terra] TerraGenerator successfully attached to world! world=world dimension=0 seed=20261228 pack=overworld firstChunk=(-6, -3)
+623 P121_STAGE779B_REFUSE guard=late-prearm
+
+name: PNX-Terra
+version: "1.0.0"
+main: org.powernukkitx.terra.TerraPlugin
+api: 3.0.0
+load: STARTUP
+author: PowerNukkitX
+description: "Terra world generator for PowerNukkitX"
+
+org/powernukkitx/level/Level.class 1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01
+getGenerator ()Lorg/powernukkitx/level/generator/Generator; Code 5 e79d57eb8d6dc0dfbb026dbbe6342e08dc4c772b2aafad9e2abe28af457cd333 2ab4003ab0
+field org/powernukkitx/level/Level.generatorLorg/powernukkitx/level/generator/Generator;
+org/powernukkitx/Server.class 8fe96ae9141c2b6139c0a417d5b3af79aa4c6ab387c80b8462f000fec01efc3b
+getDefaultLevel ()Lorg/powernukkitx/level/Level; Code 5 2483286f66f3cccf8d00a622e131b1672c64ab6afea0a3a95a9097a002351178 2ab40088b0
+field org/powernukkitx/Server.defaultLevelLorg/powernukkitx/level/Level;
+getLevelByName (Ljava/lang/String;)Lorg/powernukkitx/level/Level; Code 46 60667535d091e37bee03c6da770d9d5653c1275fd994a4b94718d14772c702de 2ab4023d4d2cbe3e03360415041da2001e2c1504323a051905b607a02bb603f39900061905b0840401a7ffe201b0
+
+actual metrics main 761289d76898985128b2c4caf19d1de3a0d1747f05f6b751098bcc0129c33b21
+onEnable ()V Code 623 154ece2533abbb8430b422295f4430e67768b1a5ae1239c77af6f22cd35adcb1
+tail 081907b60125b80116b6011cba012e0000b6010b2ab6003eb601312a2ab601352ab6003eb6013b2a2aba013f00001014b6014357b1
+anchors b6010b 2ab6003eb601312a2ab601352ab6003eb6013b2a2aba01
+
+P121_STAGE780B_METRICS_INVERSE exact onEnable only, original266 inserted5 unchangedMethods=10 frames/handlers exact
+RAW_METRICS_TRANSFORM_AND_SPLICE_PASS synthetic bridge payload only 37069 db7d0a60aeef58cccec6c70d11f978250ce9b8b69184ba5d82a25fe8c03af3fe
