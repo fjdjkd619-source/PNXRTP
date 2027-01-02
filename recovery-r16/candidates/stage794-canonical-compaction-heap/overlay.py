@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage794 exact independent JAR overlay, no production deployment."""
-import hashlib,io,json,pathlib,sys,zipfile,stat
+import copy,hashlib,io,json,pathlib,sys,zipfile,stat
 sha=lambda b:hashlib.sha256(b).hexdigest()
 src,classes,out=map(pathlib.Path,sys.argv[1:])
 assert sha(src.read_bytes())=="6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0"
@@ -20,7 +20,7 @@ with zipfile.ZipFile(src) as z:
         buf=io.BytesIO()
         with zipfile.ZipFile(buf,"w") as w:
             for n,i in entries.items():
-                w.writestr(i,replacement[n] if n in changed else z.read(n))
+                w.writestr(copy.copy(i),replacement[n] if n in changed else z.read(n))
             for n in sorted(added):
                 i=zipfile.ZipInfo(n,date_time=(2027,1,2,0,0,0));i.create_system=3
                 i.external_attr=(stat.S_IFREG|0o644)<<16;i.compress_type=zipfile.ZIP_DEFLATED
