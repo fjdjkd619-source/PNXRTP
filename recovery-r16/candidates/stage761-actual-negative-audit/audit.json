@@ -1,0 +1,647 @@
+{
+  "arms": {
+    "off": {
+      "anchorDurable": 665,
+      "armedDriver": true,
+      "diagnosticActions": {
+        "DEFER": 8
+      },
+      "diagnosticMarkerArmed": {
+        "false": 8
+      },
+      "diagnosticOwners": {
+        "PRESPAWN_VIEW": 8
+      },
+      "diagnosticPools": {
+        "PRE_MOTION": 8
+      },
+      "durableError": false,
+      "eventTimes": [
+        1798869993755,
+        1798869999315
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "firstMotionWindows": {
+        "survival-sprint": [
+          1798870078135,
+          1798870110110
+        ],
+        "survival-walk": [
+          1798870046132,
+          1798870078106
+        ]
+      },
+      "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "memoryPeak": 2373124096,
+      "metrics": {
+        "R16FixtureA": [
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1058.26,
+            "maxReceiveGapSeconds": 5.659077634,
+            "minHealth": 20,
+            "minLevelTPS": 6.979,
+            "minTPS": 17.79,
+            "mode": "survival-walk",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 115.648,
+            "receivedPerSecond": 2.375,
+            "rollingBelow1": 11,
+            "rollingZero": 0,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 29,
+            "maxIntervalMs": 1173.94,
+            "maxReceiveGapSeconds": 5.778524501,
+            "minHealth": 20,
+            "minLevelTPS": 4.766,
+            "minTPS": 16.79,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 82.26372032068572,
+            "receivedPerSecond": 1.9375,
+            "rollingBelow1": 6,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "groundedSamples": 30,
+            "maxIntervalMs": 1058.26,
+            "maxReceiveGapSeconds": 5.65931614,
+            "minHealth": 20,
+            "minLevelTPS": 6.979,
+            "minTPS": 17.79,
+            "mode": "survival-walk",
+            "nearReadyMin": 7,
+            "nearUsedMin": 7,
+            "radialBlocks": 111.863,
+            "receivedPerSecond": 2.375,
+            "rollingBelow1": 11,
+            "rollingZero": 0,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 29,
+            "maxIntervalMs": 1173.94,
+            "maxReceiveGapSeconds": 5.981400814,
+            "minHealth": 20,
+            "minLevelTPS": 4.766,
+            "minTPS": 16.79,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 67.92927770115034,
+            "receivedPerSecond": 1.96875,
+            "rollingBelow1": 8,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ]
+      },
+      "nearCounts": {
+        "(6, 6)": 3,
+        "(7, 7)": 11,
+        "(8, 8)": 1,
+        "(9, 9)": 113
+      },
+      "rawCount": 208,
+      "resultState": "CLIENT_MOTION_COMPLETE",
+      "serverLogLines": 8571,
+      "serverLogSHA": "3b45c61892fc4a7880803d2781e64febaadf21f08c0769bd619f21f643567368",
+      "spawn": {
+        "R16FixtureA": 58.101,
+        "R16FixtureB": 58.101
+      },
+      "startup": 17.017,
+      "totalReady": 349,
+      "totalWaiting": 349
+    },
+    "off-cold": {
+      "anchorDurable": 185,
+      "armedDriver": true,
+      "diagnosticActions": {},
+      "diagnosticMarkerArmed": {},
+      "diagnosticOwners": {},
+      "diagnosticPools": {},
+      "durableError": false,
+      "eventTimes": [],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "firstMotionWindows": {
+        "survival-sprint": [
+          1798870203804,
+          1798870235779
+        ],
+        "survival-walk": [
+          1798870171795,
+          1798870203772
+        ]
+      },
+      "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "memoryPeak": 2302361600,
+      "metrics": {
+        "R16FixtureA": [
+          {
+            "groundedSamples": 31,
+            "maxIntervalMs": 1057.5,
+            "maxReceiveGapSeconds": 8.638525199,
+            "minHealth": 20,
+            "minLevelTPS": 10.476,
+            "minTPS": 17.64,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 79.11345666193584,
+            "receivedPerSecond": 4.656104496734478,
+            "rollingBelow1": 3,
+            "rollingZero": 3,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1000.12,
+            "maxReceiveGapSeconds": 6.199332006,
+            "minHealth": 20,
+            "minLevelTPS": 9.091,
+            "minTPS": 17.89,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 89.65096015102125,
+            "receivedPerSecond": 2.40625,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "groundedSamples": 31,
+            "maxIntervalMs": 1057.5,
+            "maxReceiveGapSeconds": 8.988444959,
+            "minHealth": 20,
+            "minLevelTPS": 10.476,
+            "minTPS": 17.64,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 72.49205904097359,
+            "receivedPerSecond": 4.59375,
+            "rollingBelow1": 4,
+            "rollingZero": 3,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1000.12,
+            "maxReceiveGapSeconds": 7.199470304,
+            "minHealth": 20,
+            "minLevelTPS": 9.091,
+            "minTPS": 17.89,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 85.83910997325171,
+            "receivedPerSecond": 2,
+            "rollingBelow1": 2,
+            "rollingZero": 2,
+            "samples": 32
+          }
+        ]
+      },
+      "nearCounts": {
+        "(9, 9)": 128
+      },
+      "rawCount": 133,
+      "resultState": "CLIENT_MOTION_COMPLETE",
+      "serverLogLines": 3681,
+      "serverLogSHA": "072a09532899e72394f383ae48a5a3a6f7a7c357bf8fd05e7c0b6d1e753e70d7",
+      "spawn": {
+        "R16FixtureA": 17.527,
+        "R16FixtureB": 17.527
+      },
+      "startup": 16.018,
+      "totalReady": 202,
+      "totalWaiting": 202
+    },
+    "on": {
+      "anchorDurable": 669,
+      "armedDriver": true,
+      "diagnosticActions": {
+        "DEFER": 5,
+        "EXPIRED": 1,
+        "NO_MATCHING_VIABLE_CANDIDATE": 1,
+        "ONLY_OLD_REQUEST": 1
+      },
+      "diagnosticMarkerArmed": {
+        "false": 8
+      },
+      "diagnosticOwners": {
+        "PRESPAWN_VIEW": 8
+      },
+      "diagnosticPools": {
+        "PRE_MOTION": 8
+      },
+      "durableError": false,
+      "eventTimes": [
+        1798870292462,
+        1798870302914
+      ],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "firstMotionWindows": {
+        "survival-sprint": [
+          1798870377698,
+          1798870409648
+        ],
+        "survival-walk": [
+          1798870345695,
+          1798870377640
+        ]
+      },
+      "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "memoryPeak": 2194108416,
+      "metrics": {
+        "R16FixtureA": [
+          {
+            "groundedSamples": 30,
+            "maxIntervalMs": 1084.33,
+            "maxReceiveGapSeconds": 5.283572699,
+            "minHealth": 20,
+            "minLevelTPS": 7.619,
+            "minTPS": 18.16,
+            "mode": "survival-walk",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 106.00471687618433,
+            "receivedPerSecond": 2.03125,
+            "rollingBelow1": 5,
+            "rollingZero": 0,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 30,
+            "maxIntervalMs": 1028.74,
+            "maxReceiveGapSeconds": 4.799944045,
+            "minHealth": 20,
+            "minLevelTPS": 5.714,
+            "minTPS": 16.98,
+            "mode": "survival-sprint",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 66.18912297349165,
+            "receivedPerSecond": 2.3125,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1084.33,
+            "maxReceiveGapSeconds": 5.284701094,
+            "minHealth": 20,
+            "minLevelTPS": 7.619,
+            "minTPS": 18.16,
+            "mode": "survival-walk",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 104.45114946232043,
+            "receivedPerSecond": 2.0625,
+            "rollingBelow1": 5,
+            "rollingZero": 0,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 31,
+            "maxIntervalMs": 1028.74,
+            "maxReceiveGapSeconds": 4.421507936,
+            "minHealth": 20,
+            "minLevelTPS": 5.714,
+            "minTPS": 16.98,
+            "mode": "survival-sprint",
+            "nearReadyMin": 6,
+            "nearUsedMin": 6,
+            "radialBlocks": 55.43672112417905,
+            "receivedPerSecond": 2.3125,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ]
+      },
+      "nearCounts": {
+        "(6, 6)": 8,
+        "(7, 7)": 4,
+        "(9, 9)": 116
+      },
+      "rawCount": 203,
+      "resultState": "CLIENT_MOTION_COMPLETE",
+      "serverLogLines": 8635,
+      "serverLogSHA": "f9566f8342271836a2f176c67756782155fe4414e3b354c21198cc3207389e36",
+      "spawn": {
+        "R16FixtureA": 59.601,
+        "R16FixtureB": 59.601
+      },
+      "startup": 17.517,
+      "totalReady": 352,
+      "totalWaiting": 352
+    },
+    "on-cold": {
+      "anchorDurable": 172,
+      "armedDriver": true,
+      "diagnosticActions": {},
+      "diagnosticMarkerArmed": {},
+      "diagnosticOwners": {},
+      "diagnosticPools": {},
+      "durableError": false,
+      "eventTimes": [],
+      "exits": [
+        0,
+        0,
+        0
+      ],
+      "firstMotionWindows": {
+        "survival-sprint": [
+          1798870504834,
+          1798870536809
+        ],
+        "survival-walk": [
+          1798870472830,
+          1798870504805
+        ]
+      },
+      "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "memoryPeak": 2173554688,
+      "metrics": {
+        "R16FixtureA": [
+          {
+            "groundedSamples": 31,
+            "maxIntervalMs": 1190.59,
+            "maxReceiveGapSeconds": 10.271681972,
+            "minHealth": 20,
+            "minLevelTPS": 5.31,
+            "minTPS": 16.98,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 66.66144240863679,
+            "receivedPerSecond": 3.375,
+            "rollingBelow1": 6,
+            "rollingZero": 5,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1053.67,
+            "maxReceiveGapSeconds": 6.197868772,
+            "minHealth": 20,
+            "minLevelTPS": 5,
+            "minTPS": 17.72,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 88.55549618177294,
+            "receivedPerSecond": 2.03125,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ],
+        "R16FixtureB": [
+          {
+            "groundedSamples": 30,
+            "maxIntervalMs": 1190.59,
+            "maxReceiveGapSeconds": 8.37619987,
+            "minHealth": 20,
+            "minLevelTPS": 5.31,
+            "minTPS": 16.98,
+            "mode": "survival-walk",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 61.42078411254614,
+            "receivedPerSecond": 3,
+            "rollingBelow1": 3,
+            "rollingZero": 3,
+            "samples": 32
+          },
+          {
+            "groundedSamples": 32,
+            "maxIntervalMs": 1053.67,
+            "maxReceiveGapSeconds": 6.196127122,
+            "minHealth": 20,
+            "minLevelTPS": 5,
+            "minTPS": 17.72,
+            "mode": "survival-sprint",
+            "nearReadyMin": 9,
+            "nearUsedMin": 9,
+            "radialBlocks": 91.35097153287424,
+            "receivedPerSecond": 2.40625,
+            "rollingBelow1": 0,
+            "rollingZero": 0,
+            "samples": 32
+          }
+        ]
+      },
+      "nearCounts": {
+        "(9, 9)": 128
+      },
+      "rawCount": 127,
+      "resultState": "CLIENT_MOTION_COMPLETE",
+      "serverLogLines": 3558,
+      "serverLogSHA": "d0b5c0868843fbdb15cdc37d97a4106766e722b2c93c95d1f3e2534c75705df8",
+      "spawn": {
+        "R16FixtureA": 18.53,
+        "R16FixtureB": 18.53
+      },
+      "startup": 16.018,
+      "totalReady": 191,
+      "totalWaiting": 191
+    }
+  },
+  "artifact": {
+    "bytes": 28866345,
+    "entries": 60,
+    "sha": "5098c863c944d44d88495df8a06b4370eae3ea700ef1ec5a8dda61250f1ed5a2"
+  },
+  "compare": {
+    "off-cold__on-cold": {
+      "ackCommon": 329,
+      "ackDiff": [],
+      "oldAckCount": 341,
+      "oldAckMissing": 12,
+      "rawAckCommon": 126,
+      "rawCommon": 126,
+      "rawDiff": []
+    },
+    "off__off-cold": {
+      "ackCommon": 208,
+      "ackDiff": [],
+      "oldAckCount": 208,
+      "oldAckMissing": 0,
+      "rawAckCommon": 0,
+      "rawCommon": 0,
+      "rawDiff": []
+    },
+    "off__on": {
+      "ackCommon": 196,
+      "ackDiff": [],
+      "oldAckCount": 208,
+      "oldAckMissing": 12,
+      "rawAckCommon": 196,
+      "rawCommon": 196,
+      "rawDiff": []
+    },
+    "on__on-cold": {
+      "ackCommon": 203,
+      "ackDiff": [],
+      "oldAckCount": 203,
+      "oldAckMissing": 0,
+      "rawAckCommon": 0,
+      "rawCommon": 0,
+      "rawDiff": []
+    }
+  },
+  "physicalWAL": {
+    "off": {
+      "ackCount": 208,
+      "ackDigest": "dcd8ba998f50dffc6561d5f8ac712191b2a8129ad74bfa98dd8e6a57b656f51e",
+      "counts": {
+        "1": 138646,
+        "2": 665,
+        "3": 665,
+        "4": 208
+      },
+      "frames": 140184,
+      "gzipSHA": "5ae8a00dd0de99b704ea37a32f1ab1451a2710bf305cef34bef3a9ef8bf5dbde",
+      "rawBytes": 62022426,
+      "rawSHA": "be08f22a591912b506de9a218c0b806b784502d1a4fb2b515ee9983666f6b404"
+    },
+    "off-cold": {
+      "ackCount": 341,
+      "ackDigest": "88f5fae5518e22b77f9ddbdb7cc014fd99d6fe7c2749f48816e8856cf8aa1ffa",
+      "counts": {
+        "1": 191208,
+        "2": 850,
+        "3": 850,
+        "4": 341
+      },
+      "frames": 193249,
+      "gzipSHA": "0ad694860a158dee29a753568d1bacdf20e89e0387c119752dce68e805078979",
+      "rawBytes": 82412943,
+      "rawSHA": "b4e75bcac1260b996839ee39692cac4231682da4e4b1a0db64a8ddd80aed1a1c"
+    },
+    "on": {
+      "ackCount": 203,
+      "ackDigest": "7958666da8b3a11062a2deb163adb0e8fe514d3bc9b942a072abd4ba6b5a33f6",
+      "counts": {
+        "1": 141228,
+        "2": 669,
+        "3": 669,
+        "4": 203
+      },
+      "frames": 142769,
+      "gzipSHA": "fd8d5045e15fc09a050a15daa080539e0c4a33c6ab81dcbdaac412e3975a0705",
+      "rawBytes": 62744172,
+      "rawSHA": "9fc367b940924a489c88643d294a40f8504865596c873b2bc45469bc7f14dbd8"
+    },
+    "on-cold": {
+      "ackCount": 330,
+      "ackDigest": "5824b3671ea3ba013899a3f04d269ec3c8e5d84a972a048ee5554364c78d9359",
+      "counts": {
+        "1": 189899,
+        "2": 841,
+        "3": 841,
+        "4": 330
+      },
+      "frames": 191911,
+      "gzipSHA": "9422d2df9d20a26bbf61fe4216c35edeb1d215a0b841cdfa5a5c8c4b335e405b",
+      "rawBytes": 81820476,
+      "rawSHA": "8e3cc32605fa580d3d0e41d2a2171b82dea18e9543f00ba18e58d7e1f9245765"
+    }
+  },
+  "projectionAndMotionHoleRows": {
+    "off": {
+      "firstWaitNative5Required8": 15,
+      "holeRows": 32,
+      "motionUnionHoleStates": {
+        "COMPLETE": 1,
+        "LIGHTING": 7,
+        "NEEDS_COMPLETION": 3,
+        "NEEDS_LIGHTING": 21
+      },
+      "motionUnionNearMissingRows": 15,
+      "motionUnionSurvivalRows": 128,
+      "rawLogProjectionRows": 208,
+      "rawMatchesResult": true,
+      "rootRole11": 32
+    },
+    "off-cold": {
+      "firstWaitNative5Required8": 0,
+      "holeRows": 0,
+      "motionUnionHoleStates": {},
+      "motionUnionNearMissingRows": 0,
+      "motionUnionSurvivalRows": 128,
+      "rawLogProjectionRows": 133,
+      "rawMatchesResult": true,
+      "rootRole11": 0
+    },
+    "on": {
+      "firstWaitNative5Required8": 14,
+      "holeRows": 32,
+      "motionUnionHoleStates": {
+        "LIGHTING": 10,
+        "NEEDS_COMPLETION": 6,
+        "NEEDS_LIGHTING": 16
+      },
+      "motionUnionNearMissingRows": 12,
+      "motionUnionSurvivalRows": 128,
+      "rawLogProjectionRows": 203,
+      "rawMatchesResult": true,
+      "rootRole11": 32
+    },
+    "on-cold": {
+      "firstWaitNative5Required8": 0,
+      "holeRows": 0,
+      "motionUnionHoleStates": {},
+      "motionUnionNearMissingRows": 0,
+      "motionUnionSurvivalRows": 128,
+      "rawLogProjectionRows": 127,
+      "rawMatchesResult": true,
+      "rootRole11": 0
+    }
+  },
+  "strict": {
+    "ackCommon": 196,
+    "ackDifferences": [],
+    "allNativeDurableClean": true,
+    "issues": [],
+    "motionIssues": [
+      "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+      "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red"
+    ],
+    "productionAcceptance": false,
+    "rawAckCommon": 196,
+    "rawCommon": 196,
+    "rawDifferences": [],
+    "routeStartComparable": true
+  }
+}
