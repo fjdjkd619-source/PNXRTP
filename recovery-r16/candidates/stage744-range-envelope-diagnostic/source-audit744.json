@@ -1,0 +1,307 @@
+{
+  "scope": "exact archived direct-reference census only; no dynamic mutation or reflection proof; pack literals not runtime",
+  "jars": 42,
+  "classes": 51151,
+  "references": [
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/BaseBiomeColumn.class",
+      "sha": "f3c26db1a3c0dcc0983a27b9016bb79d505df5e549772a1d6f8ec9a206a8d62f",
+      "memberRefs": [
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "extrude",
+          "(Lcom/dfsek/terra/api/world/biome/Biome;IIIJ)Lcom/dfsek/terra/api/world/biome/Biome;"
+        ]
+      ],
+      "utfRefs": [
+        "Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;",
+        "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+        "(Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;Lcom/dfsek/terra/api/world/biome/Biome;IIIIJ)V"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate.class",
+      "sha": "aea183051ed8746ff5c6075faeb045fa23ee75ecf7c15622207a21d38875b91a",
+      "memberRefs": [],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate",
+        "Lcom/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate;"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate.class",
+      "sha": "df4e29bb0e1c7e8eafa850e8ee770663a176fe5bf9e278cf6b5bf90b21c52d94",
+      "memberRefs": [
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate",
+          "<init>",
+          "()V"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "sampler",
+          "Lcom/dfsek/terra/api/noise/NoiseSampler;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "range",
+          "Lcom/dfsek/terra/api/util/Range;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "biomes",
+          "Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "fromTag",
+          "Ljava/lang/String;"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+          "<init>",
+          "(Lcom/dfsek/terra/api/noise/NoiseSampler;Lcom/dfsek/terra/api/util/Range;Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;Ljava/lang/String;)V"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "get",
+          "()Lcom/dfsek/terra/addons/biome/extrusion/api/Extrusion;"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate",
+        "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+        "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+        "Lcom/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate;"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SetExtrusionTemplate.class",
+      "sha": "acf86c2e7d27f0bf0644d33c7334a04e225fab6e533dc395cd7ad887f4930fe2",
+      "memberRefs": [
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate",
+          "<init>",
+          "()V"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/config/extrusions/SamplerExtrusionTemplate"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate.class",
+      "sha": "23aad8cfb57dc1107a7c738584e5fbae877bb3dacbde23af9a2bcd8893361e0b",
+      "memberRefs": [
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+          "resolution",
+          "I"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+          "provider",
+          "Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+          "extrusions",
+          "Ljava/util/List;"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "<init>",
+          "(Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;Ljava/util/List;I)V"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+          "get",
+          "()Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+        "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+        "Lcom/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate;"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion.class",
+      "sha": "3c639f18b11053d3ea7ad4486a829e7f773495e2ff6955aea11c94f3d2c2dd07",
+      "memberRefs": [
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+          "sampler",
+          "Lcom/dfsek/terra/api/noise/NoiseSampler;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+          "range",
+          "Lcom/dfsek/terra/api/util/Range;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+          "biomes",
+          "Lcom/dfsek/terra/api/util/collection/ProbabilityCollection;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+          "hasTag",
+          "Ljava/util/function/Predicate;"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion",
+        "Lcom/dfsek/terra/addons/biome/extrusion/extrusions/ReplaceExtrusion;"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider.class",
+      "sha": "45f2750e55746a2407264d26d900447a5d934c6f5bf6cf37a48034cfb64e2b63",
+      "memberRefs": [
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "delegate",
+          "Lcom/dfsek/terra/api/world/biome/generation/BiomeProvider;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "biomes",
+          "Ljava/util/Set;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "extrusions",
+          "Ljava/util/List;"
+        ],
+        [
+          9,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "resolution",
+          "I"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "extrude",
+          "(Lcom/dfsek/terra/api/world/biome/Biome;IIIJ)Lcom/dfsek/terra/api/world/biome/Biome;"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "lambda$new$0",
+          "(Lcom/dfsek/terra/addons/biome/extrusion/api/Extrusion;)V"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "lambda$getColumn$1",
+          "(IIIIJLcom/dfsek/terra/api/world/biome/Biome;)Lcom/dfsek/terra/api/util/Column;"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+          "lambda$getColumn$2",
+          "(IIJII)Lcom/dfsek/terra/api/util/Column;"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider",
+        "(Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;)Ljava/util/function/Consumer;",
+        "(Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;IIIIJ)Ljava/util/function/Function;",
+        "(Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;IIJII)Ljava/util/function/Supplier;",
+        "(Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;Lcom/dfsek/terra/api/world/biome/Biome;IIIIJ)V",
+        "Lcom/dfsek/terra/addons/biome/extrusion/BiomeExtrusionProvider;"
+      ]
+    },
+    {
+      "jar": "plugins/PNX-Terra/addons/Terra-biome-provider-extrusion-1.0.0-BETA+016961c19-all.jar",
+      "class": "com/dfsek/terra/addons/biome/extrusion/BiomeExtrusionAddon.class",
+      "sha": "2440968c5d6fee5006cc96b480b292628b522d22e62e5d209e03d8dd5f4fdc2f",
+      "memberRefs": [
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+          "<init>",
+          "()V"
+        ],
+        [
+          10,
+          "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate",
+          "<init>",
+          "()V"
+        ]
+      ],
+      "utfRefs": [
+        "com/dfsek/terra/addons/biome/extrusion/config/extrusions/ReplaceExtrusionTemplate",
+        "com/dfsek/terra/addons/biome/extrusion/config/BiomeExtrusionTemplate"
+      ]
+    }
+  ],
+  "extrusionFiles": [
+    {
+      "path": "plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_cave_biomes.yml",
+      "sha": "b9e4bff60eb0152cd9cfb657b01883bf1eef5c45f8bcebbaae52fa02bec54646",
+      "types": [
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE",
+        "REPLACE"
+      ]
+    },
+    {
+      "path": "plugins/PNX-Terra/packs/OVERWORLD/biome-distribution/extrusions/add_deep_dark.yml",
+      "sha": "2611b09e12656fd93414c32e48223ab07c21ccfadbe6abf345c3fe6a5b3f01cc",
+      "types": [
+        "REPLACE",
+        "REPLACE"
+      ]
+    }
+  ],
+  "meta": {
+    "top-y": 319,
+    "bottom-y": -64,
+    "ocean-level": 62,
+    "deepslate-bottom": -7,
+    "deepslate-top": 7
+  },
+  "nominalUnion": [
+    -64,
+    62
+  ],
+  "productionAcceptance": false
+}
