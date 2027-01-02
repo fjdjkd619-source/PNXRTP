@@ -1,0 +1,454 @@
+{
+  "archive": {
+    "bytes": 55585,
+    "memberCount": 16,
+    "members": {
+      "classes/org/powernukkitx/terra/crosschunk/finalize/JournalPhases783$Acc.class": {
+        "bytes": 1250,
+        "sha256": "99587bd9b8680b0feb7eb3ad173449eedbce78b99d7f2aaef9820921a925c1da"
+      },
+      "classes/org/powernukkitx/terra/crosschunk/finalize/JournalPhases783.class": {
+        "bytes": 10211,
+        "sha256": "3ce4312d0773b4791b8b0c80417c077cdf37b8bfbdcfab24c6d3811462e1ebdf"
+      },
+      "classes/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779.class": {
+        "bytes": 5294,
+        "sha256": "330fd2de02c85a33d9b1794ec278001cc924539b47ecd27b1ef4bc7af5bb3130"
+      },
+      "classes/org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class": {
+        "bytes": 89446,
+        "sha256": "9593e960329eabb6c021d88b224f422d9bf1e5db28a8395403ef1136992e0a3c"
+      },
+      "proof/actual779b.log": {
+        "bytes": 196,
+        "sha256": "ef919908d0c3b38cda5440e2ee23835859381eb6ea08872649808dd345fd2350"
+      },
+      "proof/canonical-inverse.log": {
+        "bytes": 1721,
+        "sha256": "63719653bc8ab4ce03f8c91efa2cd3b1635e7f7f2fc505a96679918d9316c7fe"
+      },
+      "proof/contract.log": {
+        "bytes": 138,
+        "sha256": "9028dedd0d963bc0643f396489153798904715ad56f9feb74e449705f239783f"
+      },
+      "proof/exact-composition.log": {
+        "bytes": 1050,
+        "sha256": "70f9f909f2accefe17551b14f1f55cf80eb241a2ba00dbec2f1fe128ef44036c"
+      },
+      "proof/java-version.txt": {
+        "bytes": 200,
+        "sha256": "692cd26e92a137d42ec26c016a09f0eafbfee5fef3644b86917fbc2155722842"
+      },
+      "proof/link.log": {
+        "bytes": 363,
+        "sha256": "c2411d395dfd8e6b12acedba4ef7f99c263f3fdaba111648c524a18af8462328"
+      },
+      "proof/off.log": {
+        "bytes": 160,
+        "sha256": "c586ca2674ace815d3d65e960e38d695e80a0d22cc774e4de8631fe812506dde"
+      },
+      "proof/on.log": {
+        "bytes": 2177,
+        "sha256": "9e0a1ba7ecc52ef8efd0e5737c63a80f32bb2f2b2c923c7480262771f981f8b3"
+      },
+      "proof/overlay.json": {
+        "bytes": 838,
+        "sha256": "f15cd1782c335237d2a7f0ea448897f29b5f9f96d63b428b0a99a48207702448"
+      },
+      "proof/raw-before.json": {
+        "bytes": 8149,
+        "sha256": "de9e91843542580294e6e8922c06e5cdb42e0fa5f011ef0c4d9533702aae8fb6"
+      },
+      "proof/raw-inverse.json": {
+        "bytes": 10647,
+        "sha256": "b580585ad51b5b50727a53fa3154f8b2ec169de0a62339a2c889aa122e198393"
+      },
+      "proof/unarmed.log": {
+        "bytes": 164,
+        "sha256": "bd5ba00a24f36d76588f1be2b7b1676b37a0002f73bc5fa43f6203648626e150"
+      }
+    },
+    "sha256": "30aa20b779e9cbe1d2a351cdbea4b6f57f4ca14589345c5240cb46d6c617691f"
+  },
+  "artifact": 18464714934,
+  "clockProbe": {
+    "off": 83495199,
+    "on": 82291475,
+    "pairs": 100000,
+    "unarmed": 77938140
+  },
+  "head": "554aee9cb476a64fe3da4a8ef63ec9fb9683587b",
+  "job": 165057575754,
+  "nativeRun": false,
+  "rawInverse": {
+    "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779": {
+      "methods": {
+        "finish(Lorg/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample;Z)V": {
+          "anchors": [
+            [
+              214,
+              177,
+              null,
+              "flush",
+              null
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 218,
+          "newCodeSHA": "680fe6fc871ceb244c89ffa8e63cd0e6c50221bf0f55fdce5d6d964896b814db",
+          "newInstructionCount": 106,
+          "oldCodeLength": 215,
+          "oldCodeSHA": "3d1c8fdfea48761eec12eec7f98376adff471e5f0a013ead83761b20b1231791",
+          "oldHandlers": [
+            [
+              89,
+              209,
+              212,
+              101
+            ]
+          ],
+          "oldInstructionCount": 105,
+          "originalInstructionInverse": true
+        }
+      },
+      "newClassSHA": "330fd2de02c85a33d9b1794ec278001cc924539b47ecd27b1ef4bc7af5bb3130",
+      "oldClassSHA": "aadeb6c7365a174432a315484b204fd410743a48cf5ade547a14dae054b4328f",
+      "rawCPAppendCount": 5,
+      "unchangedRawMethods": 14
+    },
+    "org/powernukkitx/terra/crosschunk/journal/PlacementJournal": {
+      "methods": {
+        "appendChunkApplied(Ljava/lang/String;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/lang/String;)J": {
+          "anchors": [
+            [
+              51,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.lock:()V",
+              "ackLock",
+              "ackLocked"
+            ],
+            [
+              65,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.placementDigestForUnsafe:(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Ljava/lang/String;",
+              "ackDigest",
+              "ackDigestEnd"
+            ],
+            [
+              110,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.readAppliedChunkState:(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId;)Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState;",
+              "ackApplied",
+              "ackAppliedEnd"
+            ],
+            [
+              143,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "ackUnlock",
+              "ackUnlocked"
+            ],
+            [
+              148,
+              173,
+              null,
+              "ackExisting",
+              null
+            ],
+            [
+              262,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/JournalShardedIndex.preflightBatch:(Ljava/util/List;)V",
+              "ackIndex",
+              "ackIndexEnd"
+            ],
+            [
+              285,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.appendFrame:([B)V",
+              "ackAppend",
+              "ackAppendEnd"
+            ],
+            [
+              291,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.appendEncodedToHistory:([B)V",
+              "ackHistory",
+              "ackHistoryEnd"
+            ],
+            [
+              317,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.writeAppliedChunkState:(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId;Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState;)V",
+              "ackWrite",
+              "ackWriteEnd"
+            ],
+            [
+              383,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "ackUnlock",
+              "ackUnlocked"
+            ],
+            [
+              388,
+              173,
+              null,
+              "ackNew",
+              null
+            ],
+            [
+              395,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "ackUnlock",
+              "ackUnlocked"
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 467,
+          "newCodeSHA": "e5867a7216feb3184580a8a13ff7b8839d80b29581b8df3ecd1b3e342e4745a0",
+          "newInstructionCount": 214,
+          "oldCodeLength": 401,
+          "oldCodeSHA": "a13a1d7dde1496ce4d0ffc9af4bdb5de519904467b0909a7c030a79d97e67979",
+          "oldHandlers": [
+            [
+              304,
+              335,
+              338,
+              58
+            ],
+            [
+              304,
+              335,
+              338,
+              387
+            ],
+            [
+              304,
+              335,
+              338,
+              389
+            ],
+            [
+              54,
+              139,
+              389,
+              0
+            ],
+            [
+              149,
+              379,
+              389,
+              0
+            ],
+            [
+              389,
+              391,
+              389,
+              0
+            ]
+          ],
+          "oldInstructionCount": 192,
+          "originalInstructionInverse": true
+        },
+        "isChunkApplied(Ljava/lang/String;Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Ljava/lang/String;)Z": {
+          "anchors": [
+            [
+              4,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.lock:()V",
+              "readLock",
+              "readLocked"
+            ],
+            [
+              21,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.readAppliedChunkState:(Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$ChunkId;)Lorg/powernukkitx/terra/crosschunk/journal/PlacementJournal$AppliedChunkState;",
+              "readApplied",
+              "readAppliedEnd"
+            ],
+            [
+              54,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "readUnlock",
+              "readUnlocked"
+            ],
+            [
+              59,
+              172,
+              null,
+              "readReturn",
+              null
+            ],
+            [
+              81,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "readUnlock",
+              "readUnlocked"
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 114,
+          "newCodeSHA": "bf7aa71ff34875be0686903241628c93361b9a2cf8249b459cbf211f7565bec8",
+          "newInstructionCount": 51,
+          "oldCodeLength": 87,
+          "oldCodeSHA": "02e77c4ca1af34b35771ed33d02d24ed466173258ab4e57ade06098d591b262c",
+          "oldHandlers": [
+            [
+              7,
+              50,
+              60,
+              58
+            ],
+            [
+              7,
+              50,
+              75,
+              0
+            ],
+            [
+              60,
+              77,
+              75,
+              0
+            ]
+          ],
+          "oldInstructionCount": 42,
+          "originalInstructionInverse": true
+        },
+        "lambda$placementDigestForUnsafe$0(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/terra/crosschunk/journal/PlacementDigest$RecordConsumer;)V": {
+          "anchors": [
+            [
+              12,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/JournalTargetIndex.forEach:(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;Lorg/powernukkitx/terra/crosschunk/journal/JournalTargetIndex$IdConsumer;)V",
+              "digestIterate",
+              "digestIterateEnd"
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 22,
+          "newCodeSHA": "346cea423edf4f1d76de8462ce37cb4634c13a4f87190ef02213a4a5083416bb",
+          "newInstructionCount": 10,
+          "oldCodeLength": 16,
+          "oldCodeSHA": "34be6a78ed3d87d1e5d7435f6cc7b1d044fafe1579c066cc5b1d4066279d0569",
+          "oldHandlers": [],
+          "oldInstructionCount": 8,
+          "originalInstructionInverse": true
+        },
+        "placementDigestFor(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Ljava/lang/String;": {
+          "anchors": [
+            [
+              4,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.lock:()V",
+              "preLock",
+              "preLocked"
+            ],
+            [
+              13,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.placementDigestForUnsafe:(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Ljava/lang/String;",
+              "preDigest",
+              "preDigestEnd"
+            ],
+            [
+              21,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "preUnlock",
+              "preUnlocked"
+            ],
+            [
+              25,
+              176,
+              null,
+              "preReturn",
+              null
+            ],
+            [
+              31,
+              182,
+              "java/util/concurrent/locks/ReentrantLock.unlock:()V",
+              "preUnlock",
+              "preUnlocked"
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 63,
+          "newCodeSHA": "c8c89a2d9c942244d1eba6cba24efe65781e3674d01bddcbbcb7b3925feadf85",
+          "newInstructionCount": 29,
+          "oldCodeLength": 36,
+          "oldCodeSHA": "939b11231413e839bd512f254228b4ba21438db0a4b64aa9000458fb97ebfb2a",
+          "oldHandlers": [
+            [
+              7,
+              17,
+              26,
+              0
+            ]
+          ],
+          "oldInstructionCount": 20,
+          "originalInstructionInverse": true
+        },
+        "placementDigestForUnsafe(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)Ljava/lang/String;": {
+          "anchors": [
+            [
+              6,
+              182,
+              "org/powernukkitx/terra/crosschunk/journal/JournalTargetIndex.count:(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;)I",
+              "digestCount",
+              "digestCountEnd"
+            ],
+            [
+              16,
+              184,
+              "org/powernukkitx/terra/crosschunk/journal/PlacementDigest.computeStreaming:(Lorg/powernukkitx/terra/crosschunk/journal/ChunkPos;ILorg/powernukkitx/terra/crosschunk/journal/PlacementDigest$RecordSource;)Ljava/lang/String;",
+              "digestCompute",
+              "digestComputeEnd"
+            ]
+          ],
+          "handlerInverse": true,
+          "newCodeLength": 32,
+          "newCodeSHA": "5f69a1ed941d79a7ae98c7e186a8920857b82076ee751a57d4fc96d9bf8da430",
+          "newInstructionCount": 14,
+          "oldCodeLength": 20,
+          "oldCodeSHA": "f556647bc948b20a5f7a051283629155071811f9d2a655d8d1faf6d809c9d98b",
+          "oldHandlers": [],
+          "oldInstructionCount": 10,
+          "originalInstructionInverse": true
+        }
+      },
+      "newClassSHA": "9593e960329eabb6c021d88b224f422d9bf1e5db28a8395403ef1136992e0a3c",
+      "oldClassSHA": "7556b5afdff483f70377e986d035c34cf8fd9078533f9ad56b395120dd912731",
+      "rawCPAppendCount": 116,
+      "unchangedRawMethods": 124
+    }
+  },
+  "run": 53298126557,
+  "syntheticRows": [
+    [
+      "1",
+      "true"
+    ],
+    [
+      "5",
+      "true"
+    ],
+    [
+      "9",
+      "true"
+    ],
+    [
+      "13",
+      "false"
+    ],
+    [
+      "17",
+      "false"
+    ]
+  ]
+}
