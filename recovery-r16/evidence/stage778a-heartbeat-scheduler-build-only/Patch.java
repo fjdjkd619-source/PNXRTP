@@ -1,12 +1,21 @@
 package stage778;
 import java.nio.file.*;
-import jdk.internal.org.objectweb.asm.*;
+import org.objectweb.asm.*;
 
 /** Replaces exactly one original invocation in each pinned method; stack-equivalent except extra receiver identity. */
 public final class Patch {
     private static final String P="org/powernukkitx/", S=P+"scheduler/ServerScheduler", H=P+"scheduler/TaskHandler", A=P+"scheduler/AsyncTask", L=P+"level/Level";
     private static final String HELPER="stage778/HeartbeatProbe";
     public static void main(String[] args)throws Exception {
+        if(args.length!=3)throw new IllegalArgumentException("expected original class, output class, pinned frozen core path");
+        Path pinnedCore=Path.of(args[2]).toRealPath();
+        for(Class<?> c:new Class<?>[]{ClassReader.class,ClassWriter.class,Opcodes.class,ClassVisitor.class,MethodVisitor.class}) {
+            var codeSource=c.getProtectionDomain().getCodeSource();
+            if(codeSource==null || !Path.of(codeSource.getLocation().toURI()).toRealPath().equals(pinnedCore))
+                throw new IllegalStateException("ASM origin mismatch: "+c.getName());
+        }
+        if(Opcodes.V25!=69 || Opcodes.ASM8!=(8<<16))throw new IllegalStateException("unexpected ASM API constants");
+        System.out.println("PASS: frozen core ASM code-source, ASM8 visitor and V25 class-file constants");
         byte[] raw=Files.readAllBytes(Path.of(args[0]));
         ClassReader cr=new ClassReader(raw); String type=cr.getClassName();
         if(!type.equals(L)&&!type.equals(S))throw new IllegalArgumentException(type);

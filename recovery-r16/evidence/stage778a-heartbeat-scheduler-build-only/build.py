@@ -22,6 +22,20 @@ with zipfile.ZipFile(outer) as z, zipfile.ZipFile(io.BytesIO(z.read('stage703-bu
 assert sha(adapter)=='6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0'
 target={'org/powernukkitx/level/Level.class':{'doTick(I)V':('org/powernukkitx/scheduler/ServerScheduler.mainThreadHeartbeat:(I)V','stage778/HeartbeatProbe.ownerHeartbeat:(Lorg/powernukkitx/scheduler/ServerScheduler;ILorg/powernukkitx/level/Level;)V')},
 'org/powernukkitx/scheduler/ServerScheduler.class':{'mainThreadHeartbeat(I)V':('org/powernukkitx/scheduler/AsyncTask.collectTask:()V','stage778/HeartbeatProbe.collect:(Lorg/powernukkitx/scheduler/ServerScheduler;)V'),'runTasks(I)V':('org/powernukkitx/scheduler/TaskHandler.run:(I)V','stage778/HeartbeatProbe.sync:(Lorg/powernukkitx/scheduler/TaskHandler;ILorg/powernukkitx/scheduler/ServerScheduler;)V')}}
+asm_pins={
+    "ClassReader": "efca034cbe7e2cd8e114815f3dcc2bcc7773b3277c68d53f4c226ca1f14321d2",
+    "ClassWriter": "2c32998ed4cee90ebe8c89262572f549380e285115f6a2e034550ea40624ac07",
+    "Opcodes": "2b6ca4102c0932a7514e1c63775a8f851bf55cd1afad96db738292598459eb8e",
+    "ClassVisitor": "e70c222065f1ff3134e25b1739e2559bf9b5e32b6f280580bd3e05e5e9169ba6",
+    "MethodVisitor": "d1cc1391b1983d24920876171811f167ecae9eb9fe4071c3ecf1ef89cffac573"
+}
+asm_proof={}
+with zipfile.ZipFile(io.BytesIO(raw)) as asm_archive:
+    for name,pin in asm_pins.items():
+        entry='org/objectweb/asm/'+name+'.class'
+        data=asm_archive.read(entry)
+        assert sha(data)==pin and data[:4]==b'\xca\xfe\xba\xbe' and int.from_bytes(data[6:8],'big')==49,name
+        asm_proof[entry]={'sha256':pin,'major':49}
 def verify_class(original,patched,methods):
     a,b=parser(original).parse(),parser(patched).parse()
     assert a.name==b.name and a.super==b.super and a.fields==b.fields and a.methods.keys()==b.methods.keys()
@@ -58,14 +72,14 @@ with tempfile.TemporaryDirectory() as d:
     d=P(d);core=d/'core.jar';core.write_bytes(raw)
     classes=d/'classes';classes.mkdir();patcher=d/'patcher';patcher.mkdir()
     run('javac','--release','25','-cp',core,'-d',classes,here/'HeartbeatProbe.java')
-    run('javac','-source','25','-target','25','--add-exports','java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED','-d',patcher,here/'Patch.java')
+    run('javac','--release','25','-cp',core,'-d',patcher,here/'Patch.java')
     with zipfile.ZipFile(core) as src:
         names=src.namelist();assert len(names)==len(set(names)); assert src.testzip() is None
         assert not any(re.match(r'META-INF/[^/]+\.(SF|RSA|DSA|EC)$',n,re.I) for n in names),'signed archive not supported'
         originals={n:src.read(n) for n in target};changed={}
         for i,(n,b) in enumerate(originals.items()):
             a=d/('old'+str(i));o=d/('new'+str(i));a.write_bytes(b)
-            run('java','--add-exports','java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED','-cp',patcher,'stage778.Patch',a,o)
+            run('java','-cp',str(patcher)+os.pathsep+str(core),'stage778.Patch',a,o,core)
             changed[n]=o.read_bytes();verify_class(b,changed[n],target[n])
         additions={str(p.relative_to(classes)):p.read_bytes() for p in classes.rglob('*.class')}
         assert set(additions)=={'stage778/HeartbeatProbe.class','stage778/HeartbeatProbe$Session.class'}
@@ -101,7 +115,7 @@ with tempfile.TemporaryDirectory() as d:
     for enabled in ['false','true']:
         run('java','-Xverify:all','-Dpnx.stage778.heartbeatProbe='+enabled,'-cp',contract,'stage778.Contract',enabled)
     report={'scope':'build only, no server initialization/native run','originalCoreSHA256':sha(raw),'patchedCoreSHA256':sha(patched.read_bytes()),
-            'originalAdapterSHA256':sha(adapter),'patchedClassSHA256':{n:sha(b) for n,b in changed.items()},
+            'originalAdapterSHA256':sha(adapter),'asmOrigin':'exact frozen core, org.objectweb.asm','asmClassPins':asm_proof,'asmVisitorAPI':'ASM8','asmV25ClassFileMajor':69,'asmVersionReleaseMetadata':'not present in frozen archive','asmRuntimeOriginGuardPassed':True,'patchedClassSHA256':{n:sha(b) for n,b in changed.items()},
             'addedClasses':{n:sha(b) for n,b in additions.items()},'rawEntryInverseExact':True,
             'inverseArchiveReencodedSHA256':sha(inverse.read_bytes()),'originalArchiveByteExactRollbackSHA256':sha(raw),
             'untouchedEntryPayloadsExact':True,'exactJarMetadataProven':False,'nativeActivationAuthorized':False,'actualBytecodeAnchorAndHandlerProof':True,'actualClassVerification':True,'syntheticContracts':True,
