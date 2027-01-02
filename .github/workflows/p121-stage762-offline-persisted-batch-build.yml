@@ -1,0 +1,157 @@
+name: P121 Stage762 isolated offline persisted-batch overlap build-only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage762-offline-persisted-batch-build.yml','recovery-r16/candidates/stage762-offline-persisted-batch-overlap/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-rebuild-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Retrieve both exact pinned archives, no server access
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage757-input stage686-frozen
+          for pair in '18418112975 base.zip' '18435775970 candidate.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage757-input/$file"
+          done
+          echo 'b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0  stage757-input/base.zip' | sha256sum -c
+          echo 'e134f57160f9cbc5faed7e517059994253745bb0a1b2d264e298b4525f36c6fe  stage757-input/candidate.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('stage757-input/base.zip') as z:
+              assert z.testzip() is None
+              n='PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip'
+              (Path('stage686-frozen')/n).write_bytes(z.read(n))
+          PY
+      - name: Pin exact frozen production-shaped input and rebuild old source independent of candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage686-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          with zipfile.ZipFile('stage686-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip') as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for n in ('powernukkitx.jar','plugins/PNX-Terra-1.0.0.jar','plugins/PNXRTP-1.2.0-P121.jar'):
+                  dest=Path('stage686-input')/n;dest.parent.mkdir(parents=True,exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          PY
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage686-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage686-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          echo '51eb621df7ec3ea634f00ac01467a135f390d5e9030db16ec09aa8dc4fc9b8e7  stage686-input/plugins/PNXRTP-1.2.0-P121.jar' | sha256sum -c
+          git fetch --depth 1 origin c22604b86bbbb1a5924f780e0f82717cd3c24f8d
+          test "$(git rev-parse FETCH_HEAD)" = c22604b86bbbb1a5924f780e0f82717cd3c24f8d
+          mkdir stage686-source stage686-output
+          git archive FETCH_HEAD PNXRTP/src PNXRTP/build-p121.sh | tar -xf - -C stage686-source
+          P=stage686-source/PNXRTP
+          test "$(git hash-object "$P/build-p121.sh")" = 7961c46a686913cdd917bd83adb853038fa065be
+          test "$(git hash-object "$P/src/main/java/ru/leshaxarisha/pnxrtp/PNXRTP.java")" = b690725f202c2f4c64b4955d7920ad48cc0a1fd8
+          test "$(git hash-object "$P/src/main/java/ru/leshaxarisha/pnxrtp/PrefetchPlanner.java")" = e16e8edc2c4be8180784e88e90ff20f16b74ac11
+          test "$(git hash-object "$P/src/test/java/ru/leshaxarisha/pnxrtp/PrefetchContracts.java")" = b51a3faa5e111d2b7466762f7df53a2975125bd2
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/original-source-contracts.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage686-output/original-source-rebuild.jar
+      - name: Exact Stage352 then Stage613 overlay and strict travel candidate contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=stage686-source/PNXRTP
+          Q=recovery-r16/candidates/stage352-real-forward-corridor
+          R=recovery-r16/candidates/stage613-pregen-admission
+          test "$(git hash-object "$Q/PNXRTP.java")" = 3cccbbacbf6a7acf2c07048205c74ca744bc0a78
+          test "$(git hash-object "$Q/PrefetchPlanner.java")" = 7d885724e4530114e5c5a7e0107fdcf05ebae841
+          test "$(git hash-object "$Q/PrefetchContracts.java")" = d287e772714020e02432f4c02ea7aeef641ceac6
+          test "$(git hash-object "$R/apply.py")" = af9c4d8756b72a75740f8416404632fa27691032
+          cp "$Q/PNXRTP.java" "$Q/PrefetchPlanner.java" "$P/src/main/java/ru/leshaxarisha/pnxrtp/"
+          cp "$Q/PrefetchContracts.java" "$P/src/test/java/ru/leshaxarisha/pnxrtp/"
+          test "$(git hash-object recovery-r16/candidates/stage613-pregen-admission/PNXRTP.java)" = 4a017c5aa0b5f6880e51cf1fbfea505571e8ed5a
+          test "$(git hash-object recovery-r16/candidates/stage613-pregen-admission/PrefetchAdmission.java)" = 8bad594ae85af9042ee96703bb032491432846de
+          test "$(git hash-object recovery-r16/candidates/stage613-pregen-admission/PrefetchContracts.java)" = b3a5c99cc989e84d5e28c7b21e476f7462935fe3
+          test "$(git hash-object recovery-r16/candidates/stage613-pregen-admission/PrefetchAdmissionContracts.java)" = 4667e8d42ccc6932960d81b9b789117024c67158
+          test "$(git hash-object recovery-r16/candidates/stage686-real-prefetch/transform.py)" = 8db88a91ec2fc6d67b6d014b51f29e52fc02d650
+          test "$(git hash-object recovery-r16/candidates/stage686-real-prefetch/ForegroundTravelGate.java)" = eb4e3dfbea0ce2c435473a931d3643ee61b1aace
+          test "$(git hash-object recovery-r16/candidates/stage686-real-prefetch/Stage686Contracts.java)" = dab6c895b59fbd353253e77b838fa0f87ad6c78c
+          test "$(git hash-object recovery-r16/candidates/stage738-offline-probe-overlap/transform.py)" = 3ac4ab94223bb26877ba52762be0bac0d2dd1147
+          test "$(git hash-object recovery-r16/candidates/stage738-offline-probe-overlap/Stage738ProbePipeline.java)" = 460a6fcba9606318df0fdb32ff019c51e003742c
+          test "$(git hash-object recovery-r16/candidates/stage738-offline-probe-overlap/Stage738Contracts.java)" = fca21133e44a9f9ba3c920feb24e881b3832f1ab
+          python3 "$R/apply.py" "$P"
+          python3 recovery-r16/candidates/stage686-real-prefetch/transform.py "$P"
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/candidate-contracts.log
+          grep -q '^P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true$' stage686-output/candidate-contracts.log
+          grep -q '^P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true$' stage686-output/candidate-contracts.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar
+          (cd "$P" && bash build-p121.sh "$C") | tee stage686-output/candidate-rebuild.log
+          cmp stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar "$P/target-p121/PNXRTP-1.2.0-P121.jar"
+          sha256sum stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar > stage686-output/plugin-candidate.sha256
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage686-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage686-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+      - name: Exact Stage686 source rebuild must match tested artifact before Stage738
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '4993acad0b620a573e8d2705af435df8d825d67101f5d5735ef26bdc770289f9  stage686-output/PNXRTP-Stage686-FOREGROUND-TEST.jar' | sha256sum -c
+          python3 recovery-r16/candidates/stage738-offline-probe-overlap/transform.py stage686-source/PNXRTP
+          mkdir stage738-output
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          P=stage686-source/PNXRTP
+          (cd "$P" && bash build-p121.sh "$C") | tee stage738-output/candidate-contracts.log
+          grep -q '^P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true$' stage738-output/candidate-contracts.log
+          grep -q '^P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true$' stage738-output/candidate-contracts.log
+          grep -q '^P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true$' stage738-output/candidate-contracts.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar
+          (cd "$P" && bash build-p121.sh "$C") | tee stage738-output/candidate-rebuild.log
+          cmp stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar "$P/target-p121/PNXRTP-1.2.0-P121.jar"
+          sha256sum stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar > stage738-output/plugin-candidate.sha256
+      - name: Exact selected Stage738 JAR before a new default-OFF source delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14  stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar' | sha256sum -c
+          D=recovery-r16/candidates/stage762-offline-persisted-batch-overlap
+          test "$(git hash-object "$D/transform.py")" = 3dead54c765e525e377ccc409b512c4000ead78b
+          test "$(git hash-object "$D/Stage762BatchPipeline.java")" = 1a0d9f8606272048993e8fb08e9723545ed097c4
+          test "$(git hash-object "$D/Stage762Contracts.java")" = a19797edcb0b5ffdcb4b6146a3777d7c48c6606f
+          P=stage686-source/PNXRTP
+          mkdir stage762-output
+          python3 "$D/transform.py" "$P" | tee stage762-output/exact-source.log
+          grep -q '^P121_STAGE762_EXACT_SOURCE pinned Stage738 delta only after all persisted batch, inverse=true$' stage762-output/exact-source.log
+          C="$(realpath stage686-input/powernukkitx.jar)"
+          (cd "$P" && bash build-p121.sh "$C") | tee stage762-output/contract-run.log
+          grep -q '^P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true$' stage762-output/contract-run.log
+          grep -q '^P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true$' stage762-output/contract-run.log
+          grep -q '^P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true$' stage762-output/contract-run.log
+          grep -q '^P121_STAGE762_CONTRACTS_PASS cases=896000 eligible=2 negatives=172 nativeIdleCases=64 nativeIdlePass=1 fullPersistedOnly=true$' stage762-output/contract-run.log
+          cp "$P/target-p121/PNXRTP-1.2.0-P121.jar" stage762-output/PNXRTP-Stage762-OFFLINE-UNACCEPTED.jar
+          (cd "$P" && bash build-p121.sh "$C") | tee stage762-output/rebuild.log
+          cmp stage762-output/PNXRTP-Stage762-OFFLINE-UNACCEPTED.jar "$P/target-p121/PNXRTP-1.2.0-P121.jar"
+          (cd stage762-output && sha256sum PNXRTP-Stage762-OFFLINE-UNACCEPTED.jar > candidate.sha256)
+          echo '4470e280f88e5ccd0c93fa908aad5192fe6c87423faabda8dd9b2ced3c17e569  stage686-input/powernukkitx.jar' | sha256sum -c
+          echo '0acba9210ef38084026b4785369de4c37e9425fb1cf6e75b9421dc4bc27ada74  stage686-input/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-stage762-offline-persisted-batch-build-only-unaccepted
+          path: |
+            stage762-output/
+            stage738-output/candidate-contracts.log
+            stage738-output/candidate-rebuild.log
+            stage738-output/plugin-candidate.sha256
+            stage686-output/candidate-contracts.log
+          if-no-files-found: error
+          compression-level: 0
