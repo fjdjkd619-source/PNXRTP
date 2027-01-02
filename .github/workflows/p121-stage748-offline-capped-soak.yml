@@ -1,0 +1,79 @@
+name: P121 Stage748 actual capped radius192 circle441 offline soak seed999
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage748-offline-capped-soak.yml','recovery-r16/candidates/stage748-offline-capped-soak/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-native-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [999]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST
+          run-id: 53180361225
+          github-token: ${{ github.token }}
+          path: stage748-frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-stage738-native-offline-overlap-unaccepted
+          run-id: 53222951339
+          github-token: ${{ github.token }}
+          path: stage748-plugin
+      - uses: actions/download-artifact@v4
+        with:
+          name: p121-stage747-native-offline-capped-999-unaccepted
+          run-id: 53235891597
+          github-token: ${{ github.token }}
+          path: stage748-prior
+      - name: Gate exact successful Stage738 artifact and exact frozen Stage680 kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage748-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip' | sha256sum -c
+          Q=stage748-plugin/stage738-output
+          echo '058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14  '"$Q"'/PNXRTP-Stage738-OFFLINE-TEST.jar' | sha256sum -c
+          grep -qx 'P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true' "$Q/candidate-contracts.log"
+          grep -qx 'P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true' "$Q/candidate-contracts.log"
+          grep -qx 'P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true' "$Q/candidate-contracts.log"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('stage748-plugin/stage738-output/paired-stage738.json').read_text())
+          assert p['exactFreshRawAckCommon']==113 and p['onPipelineReadCount']==89 and p['productionAcceptance'] is False
+          assert p['arms']['off']['fresh']['candidatePluginSha256']==p['arms']['on']['fresh']['candidatePluginSha256']=='058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14'
+          assert all(a['resume']['requests']==0 and a['newColdAckCount']==0 for a in p['arms'].values())
+          PY
+          test "$(git hash-object recovery-r16/candidates/stage742-offline-overlap-repeat/offline-native.py)" = a40ec376639a38748747a1cd8cec300b1b152415
+          test "$(git hash-object recovery-r16/candidates/stage747-offline-capped-repeat/offline-native.py)" = b5dd5dfc5ec3d31381a7d6d74e9d29a637227195
+          echo '228377b40e8d042ba70a88c5bc180500e47cf3818332bd4902bd6e5d0d0cea1d  stage748-prior/paired-stage747.json' | sha256sum -c
+          echo '89bfe206785e0c83cb8642a226f71e4c633625f9547137e05d94b8b0b084bd95  recovery-r16/candidates/stage748-offline-capped-soak/offline-native.py' | sha256sum -c
+          python3 -m py_compile recovery-r16/candidates/stage748-offline-capped-soak/offline-native.py
+          python3 recovery-r16/candidates/stage747-offline-capped-repeat/contract.py
+          python3 recovery-r16/candidates/stage748-offline-capped-soak/contract.py
+          test -f /sys/fs/cgroup/cgroup.controllers
+          sudo -n true
+      - name: Actual capped same-runner 441 target offline pair, reverse Stage747 seed999 order
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/candidates/stage748-offline-capped-soak/offline-native.py stage748-frozen/PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip stage748-plugin/stage738-output/PNXRTP-Stage738-OFFLINE-TEST.jar stage748-runtime stage748-output ${{ matrix.seed }} stage748-prior/paired-stage747.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage748-native-offline-capped-soak-${{ matrix.seed }}-unaccepted
+          path: stage748-output/
+          if-no-files-found: warn
