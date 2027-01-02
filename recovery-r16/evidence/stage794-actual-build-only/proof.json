@@ -1,0 +1,143 @@
+{
+  "scope": "build-only actual donor contract, no native or production acceptance",
+  "firstRed": {
+    "run": 53320357785,
+    "job": 165127459749,
+    "source": "c84d11d890acda26d5b9b85b7b4267d057b939c3",
+    "artifact": 18475246520,
+    "bytes": 548,
+    "sha256": "5c8a2ff217a28813b9528bd434911e6ff26edf692b4191dab9529405f40cc689",
+    "reason": "Python ZipInfo donor metadata mutation on second serialization; Bad magic number for file header",
+    "actualInversePassed": [
+      "PlacementJournal",
+      "JournalEventSpool",
+      "JournalMaintenanceGate"
+    ],
+    "linkOrContractsRan": false
+  },
+  "corrected": {
+    "run": 53320522377,
+    "job": 165127988411,
+    "source": "7f1340eb8729f7af2c574ed8125186fb88a155d2",
+    "artifact": 18474394326,
+    "bytes": 11616640,
+    "sha256": "5b12072c488a7188de2f5e4c8468d2e596308d30df5c1fcbd6f4a72b3c8ab18d",
+    "members": {
+      "stage794-output/contracts-false.log": [
+        908,
+        "0f2a3b465f011ae3f9e70cff499e5382ac919e0d13d3f56a3a6c4cc519652647"
+      ],
+      "stage794-output/PNX-Terra-Stage794-UNACCEPTED.jar": [
+        12588850,
+        "af2809137300b6816103136608f7ac96821d09d92da522465c4c6cbffc50348e"
+      ],
+      "stage794-output/exact-inverse.log": [
+        682,
+        "9de35df7377edbc6ecf268196b63f9440b73292cd17443f2204ae90b680c767a"
+      ],
+      "stage794-output/contracts-true.log": [
+        1675,
+        "2d7983aac9da9f366059021867506722cee6012cb924a94c420bca6983c93fee"
+      ],
+      "stage794-output/link.log": [
+        370,
+        "879b3ad8ee7e4f53903ca72412103d2b1e66b0f188dfb40ec74daee8a2961eeb"
+      ],
+      "stage794-output/overlay-proof.json": [
+        1397,
+        "24d0e5783b29b2d0373340771c6647950855dde706650685733d25e0b0beed84"
+      ],
+      "stage794-output/paired.log": [
+        113,
+        "684270dfb26f0aee9043a816d8670f82524ac4fa8c4cffed9906e765144b21a4"
+      ],
+      "stage794-build/exact-inverse.log": [
+        682,
+        "9de35df7377edbc6ecf268196b63f9440b73292cd17443f2204ae90b680c767a"
+      ]
+    },
+    "jar": {
+      "added": {
+        "org/powernukkitx/terra/crosschunk/journal/CanonicalCompactionAdmission794$PreAdmissionRefused.class": "45c1271e3e4b4903c751694023538ec08c9ab6b4ae757cd70377ac08644ce29b",
+        "org/powernukkitx/terra/crosschunk/journal/CanonicalCompactionAdmission794.class": "c79704716e8dcd0fd1a9ad74c0c28901d136a3c14593a95ed6f1112438c5b26e"
+      },
+      "candidateBytes": 12588850,
+      "candidateSha": "af2809137300b6816103136608f7ac96821d09d92da522465c4c6cbffc50348e",
+      "changed": {
+        "org/powernukkitx/terra/crosschunk/journal/JournalEventSpool.class": [
+          "ce3ae895d3a3474a2ec5d089b1991127b78bf92fcc818395ba2d117ab565e910",
+          "76775c8be29a400e8191d575eacf9dbe29bf6d99f8ee4f0379b7a4ce2a9e7739"
+        ],
+        "org/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate.class": [
+          "0afcd7d1e2ee24dc663eb4c0b16f6021cc091e27a8c5cb85762eebce7b758ced",
+          "a20455091a8a84dea8416b5f22a8e7138489e602848e9ca96b12a378f924ef6a"
+        ],
+        "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class": [
+          "7556b5afdff483f70377e986d035c34cf8fd9078533f9ad56b395120dd912731",
+          "bc69b0c584845babaeced8834fa8d6bd8510a848e6f02672e795dd999324f165"
+        ]
+      },
+      "unchanged": 6334
+    },
+    "rawExistingMethods": {
+      "JournalEventSpool": {
+        "addedFields": [
+          "stage794MaxFrameBytesI"
+        ],
+        "addedMethods": [
+          "stage794MaxFrameBytes()I"
+        ],
+        "changedCodeAttributeSha": {
+          "appendEncoded([BII)V": "68eb5208fa22895cf45dea06dfddcefdc39313b25a57ec5c44994cad2d8896c1",
+          "forEachLocated(Lorg/powernukkitx/terra/crosschunk/journal/JournalCheckpoint$EventConsumer;Lorg/powernukkitx/terra/crosschunk/journal/JournalEventSpool$LocationConsumer;)V": "815577f50707808622b313ae1894323eecd47c6702a81ba861ef432c22d2262a"
+        },
+        "originalFields": 13,
+        "originalMethods": 29,
+        "rawExistingMethodsExact": 27
+      },
+      "JournalMaintenanceGate": {
+        "addedFields": [],
+        "addedMethods": [
+          "stage794TryAcquireLockOnly(Ljava/nio/file/Path;)Lorg/powernukkitx/terra/crosschunk/journal/JournalMaintenanceGate$Lease;"
+        ],
+        "changedCodeAttributeSha": {},
+        "originalFields": 5,
+        "originalMethods": 10,
+        "rawExistingMethodsExact": 10
+      },
+      "PlacementJournal": {
+        "addedFields": [],
+        "addedMethods": [],
+        "changedCodeAttributeSha": {
+          "compact(Z)V": "ed044dbcb19685abd5d5074f55c890bf3200589bc914726cb28374ae7b8a5e55"
+        },
+        "originalFields": 53,
+        "originalMethods": 129,
+        "rawExistingMethodsExact": 128
+      }
+    },
+    "deterministicTwice": true,
+    "link4": true,
+    "syntheticObservedCanonicalEvents": 8,
+    "syntheticObservedMaximumFrameBytes": 240369,
+    "syntheticObservedHeapReservationBytes": 82492480,
+    "syntheticLegacyHeapReservationBytes": 1111490560,
+    "syntheticCorruptFrameEvents": 4,
+    "syntheticCorruptFrameMax": 332,
+    "syntheticCorruptFrameAdmissionBytes": 67130112,
+    "syntheticCheckpointSHA": "832db5fbf9220f20fdef84a9356354a9d2a6ee895bf7bab8147fc84187030198",
+    "offOnExactCheckpoint": true,
+    "pressureTestTargetBytes": 268435456,
+    "pressureAssertionsPassed": true,
+    "actualPressureValueNotLogged": true,
+    "severePressureTargetBytes": 25165824,
+    "preIoNonLatching": true,
+    "realFailureLatched": true,
+    "dedicatedLockOnly": true,
+    "coldExact": true,
+    "legacyFallback": true
+  },
+  "actualFullWalReplay": false,
+  "nativeRun": false,
+  "productionAcceptance": false
+}
