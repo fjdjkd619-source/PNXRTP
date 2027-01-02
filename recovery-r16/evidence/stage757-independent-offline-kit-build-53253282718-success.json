@@ -1,0 +1,86 @@
+{
+  "stage": 757,
+  "runId": 53253282718,
+  "jobId": 164915273414,
+  "head": "452b1774b9a607bb3d948eb34fdfd5348baa8cbe",
+  "status": "BUILD_ONLY_STRUCTURAL_VALIDATION_NOT_ACCEPTED",
+  "artifact": {
+    "id": 18446374344,
+    "name": "p121-stage757-isolated-offline-bench-build-only-unaccepted",
+    "outer": {
+      "bytes": 122467375,
+      "sha256": "aeef2bea5704859e33e3d558d211b767147b1ee429f48bc517038d1933177fd3"
+    },
+    "inner": {
+      "name": "stage757-output/PNXRTP-STAGE757-OFFLINE-BENCHMARK-ONLY.zip",
+      "bytes": 122460623,
+      "sha256": "ab790a2ee602877c0da5045cca849f6945a3fc67899b595e0d8f92b53dba809c"
+    },
+    "candidateJar": {
+      "bytes": 49271,
+      "sha256": "058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14"
+    }
+  },
+  "sourceChain": {
+    "baseSource": "c22604b86bbbb1a5924f780e0f82717cd3c24f8d",
+    "pinnedOverlays": [
+      352,
+      613,
+      686,
+      738
+    ],
+    "rebuildsByteExact": true,
+    "stage686Sha256": "4993acad0b620a573e8d2705af435df8d825d67101f5d5735ef26bdc770289f9",
+    "stage738Sha256": "058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14",
+    "stage613Contract": "P121_PREFETCH_ADMISSION_CONTRACTS_PASS combinations=86400 atomicTickets=true capRace=true cgroupV2=true",
+    "stage686Contract": "P121_STAGE686_CONTRACTS_PASS cases=16279 nativeViewLink=true manualSpawnUnchanged=true",
+    "stage738Contract": "P121_STAGE738_CONTRACTS_PASS cases=28800 eligible=2 nativeCadenceUnchanged=true",
+    "observedTwice": true
+  },
+  "wrapperContract": "STAGE757_WRAPPER_CONTRACT_PASS explicitOptIn=true noInheritedOverrides=true noJava=true",
+  "independentArchiveComparison": {
+    "downloadedActualArtifact": true,
+    "outerCrc": true,
+    "innerCrc": true,
+    "candidateJarCrc": true,
+    "baseCrc": true,
+    "oldInnerSha256": "b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72",
+    "localPriorStructuralDryRunInnerSha256": "ab790a2ee602877c0da5045cca849f6945a3fc67899b595e0d8f92b53dba809c",
+    "exactMatchPriorDryRun": true,
+    "baseEntries": 1988,
+    "resultEntries": 1990,
+    "unchangedOriginalFileBodies": 1981,
+    "changed": [
+      "ENGINE_SHA256SUMS",
+      "MANIFEST.json",
+      "SHA256SUMS",
+      "plugins/PNXRTP-1.2.0-P121.jar"
+    ],
+    "added": [
+      "STAGE757-OFFLINE-BENCHMARK-RU.md",
+      "start-offline-prewarm-bench.sh"
+    ],
+    "removed": [],
+    "allOldModeBitsEqual": true,
+    "immutableEngineHashRows": 1935,
+    "completeArchiveHashRows": 1986,
+    "allHashesIndependentlyRechecked": true,
+    "seedConfigUnchanged": true,
+    "networkAndAuthConfigUnchanged": true,
+    "originalLaunchersUnchanged": true,
+    "coreAdapterPackAddonsAndTexturesUnchanged": true,
+    "basePhysicalGateStillRed": true
+  },
+  "scope": {
+    "offlineOnly": true,
+    "defaultEnabled": false,
+    "explicitManualSpawnNoPlayers": true,
+    "foregroundEquivalenceToStage680": false,
+    "release": false,
+    "realHostVerified": false,
+    "hostAccessed": false,
+    "serverExecuted": false,
+    "deploymentAuthorized": false,
+    "actualBenchmarkRequiresFurtherPermission": true
+  }
+}
