@@ -1,0 +1,55 @@
+name: P121 Stage782B actual owner boundary correction BUILD ONLY
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths:
+      - '.github/workflows/p121-stage782b-owner-boundary-build-only.yml'
+      - 'recovery-r16/evidence/stage782b-owner-boundary-build-only/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact actual archived inputs, verify immutable SHA
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage782b-input
+          fetch() {
+            local id="$1" file="$2" sha="$3"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" -o "stage782b-input/$file"
+            printf '%s  %s\n' "$sha" "stage782b-input/$file" | sha256sum -c
+          }
+          fetch 18461787962 raw-build.zip 553e9287e55a13be97d7f715256d2c37c21a7deb43fbe41b5308a85b1afbe559
+          fetch 18460994042 stage778b.zip 34eff0186766a12ccbeef35cc1b084d15461fbf836050e35c26db6d37d97d2ed
+          fetch 18457217207 stage775b.zip 649441a3fdc410a86470c122841fa3877fc5fdfff55ff7e50bfeb39744b9835e
+          fetch 18463051340 actual-native-red.zip 1966831506480bfd26d28b9e060d271b24244a1e6b8cf2e51de8cabf8d2285e1
+          fetch 18424709368 frozen703.zip 5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722
+      - name: Exact source and raw inverse, Java25 setup and synthetic owner boundary contracts only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 recovery-r16/evidence/stage782b-owner-boundary-build-only/build.py stage782b-input/raw-build.zip stage782b-input/stage778b.zip stage782b-input/stage775b.zip stage782b-input/actual-native-red.zip stage782b-input/frozen703.zip stage782b-output
+      - name: Upload build proof, revised class payloads and offline trace opinion only
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage782b-owner-boundary-build-only-${{ github.sha }}
+          path: |
+            stage782b-output/build-proof.json
+            stage782b-output/offline-trace-replay.json
+            stage782b-output/candidate-classes
+          if-no-files-found: error
+          retention-days: 7

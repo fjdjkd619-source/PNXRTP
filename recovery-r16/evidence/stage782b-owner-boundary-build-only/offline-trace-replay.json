@@ -1,0 +1,13 @@
+{
+  "actualOldArchiveSHA": "1966831506480bfd26d28b9e060d271b24244a1e6b8cf2e51de8cabf8d2285e1",
+  "offlineCorrectedTraceOpinion": {
+    "off": true,
+    "off-cold": true,
+    "on": false,
+    "on-cold": false
+  },
+  "allActualPrearmSuccess": false,
+  "strictPass": false,
+  "nativeRun": false,
+  "originalTraceNotOverwritten": true
+}
