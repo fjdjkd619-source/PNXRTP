@@ -1,0 +1,66 @@
+{
+  "actualAcceptedDrainBoundaryProven": false,
+  "actualJoinTested": false,
+  "actualWrapperContract": [
+    "STAGE789_STUB mode=fresh options=-Dpnxrtp.stage686.autoTravel=false -Dpnxrtp.stage738.offlineProbePipeline=true -Dpnxrtp.stage762.offlinePersistedBatchPipeline=false -Dpnxrtp.nightly.enabled=true -Dpnxrtp.nightly.root=/tmp/stage789-wrapper-hT6T9R8l/container -Dpnxrtp.nightly.softBytes=20000000000 -Dpnxrtp.nightly.reserveBytes=2000000000",
+    "STAGE789_STUB mode=resume options=-Dpnxrtp.stage686.autoTravel=false -Dpnxrtp.stage738.offlineProbePipeline=true -Dpnxrtp.stage762.offlinePersistedBatchPipeline=false -Dpnxrtp.nightly.enabled=true -Dpnxrtp.nightly.root=/tmp/stage789-wrapper-hT6T9R8l/container -Dpnxrtp.nightly.softBytes=20000000000 -Dpnxrtp.nightly.reserveBytes=2000000000",
+    "STAGE789_WRAPPER_CONTRACT_PASS positives=2 negatives=13 isolatedCanonicalRoot=true explicitNightly=true defaultOff=true noJava=true"
+  ],
+  "added": {
+    "STAGE789-NIGHTLY-BENCHMARK-RU.md": "3718a14985458922b0c785415701b2b43fd810e92be6909e8140acb61d0d4cd6",
+    "start-nightly-prewarm.sh": "320e9aee1b36aaec0147832962b6c7e54d952c6db2cef23b6e23251c99a5a53f"
+  },
+  "archiveHashRows": 1989,
+  "changed": {
+    "ENGINE_SHA256SUMS": [
+      "d4e8e850005bfb6ba2f151276a3575dc89739006b25cbc73a73f83158104ac49",
+      "a35e6c86d73d37642813766e3559a94bed9976a49640f855bf60bc63b3a81e2a"
+    ],
+    "MANIFEST.json": [
+      "e7a56c39e9b688ea50bd76f85c289a6af0df197fcc5fc601232ea0a258ac96a5",
+      "2d805a409fc32081d97a28ac6e20293b4cc1041f06c8556a511bab58f059a898"
+    ],
+    "SHA256SUMS": [
+      "8649d17135e2f1d0fbdcdae83fd14250cb515f0a650cc5706de9f34960ac049b",
+      "a9e51626111b1264b6762cc56dc99427610c5e432121747ab4f5c79591c76c92"
+    ],
+    "plugins/PNXRTP-1.2.0-P121.jar": [
+      "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941",
+      "fd6caa5666e362789b8be3d861c16ff8023eda0a5c0ebae93ccd3af023cfa2b0"
+    ]
+  },
+  "engineHashRows": 1935,
+  "innerBytes": 122479672,
+  "innerSHA": "4d97c54f922acef2217a98a1a07b714b44c0d3d1872578a506dbbe2ca5aa978f",
+  "normalLauncherExact": true,
+  "outerBytes": 122486428,
+  "outerMembers": {
+    "PNXRTP-STAGE789-NIGHTLY-BENCHMARK-ONLY.zip": {
+      "bytes": 122479672,
+      "sha256": "4d97c54f922acef2217a98a1a07b714b44c0d3d1872578a506dbbe2ca5aa978f"
+    },
+    "PNXRTP-STAGE789-NIGHTLY-BENCHMARK-ONLY.zip.sha256": {
+      "bytes": 109,
+      "sha256": "d56ebda4009a648a93cb04a0654df80255a994a39b3994af4f845bbadfe56263"
+    },
+    "independent-overlay-proof.json": {
+      "bytes": 1429,
+      "sha256": "65528f9e4b8404edb982507d5ef4d67ffd8e404c58273dc89b8bcb7c3432fdc1"
+    },
+    "verification.json": {
+      "bytes": 3609,
+      "sha256": "585739782f5555a63a65ed8c60f68ad8da57e2c36fc24635f6beb9beaef46334"
+    },
+    "wrapper-contract.log": {
+      "bytes": 811,
+      "sha256": "7595411b1b080b90cd1335e62a91165e3194d94121fa02e50499ecc4ba1dee66"
+    }
+  },
+  "outerSHA": "e73654230a2e3aab510bb7d66b89b1b93b6898d050a8cb324320bd19eac68bc9",
+  "priorWrapperExact": true,
+  "productionAcceptance": false,
+  "realHostAccessed": false,
+  "runtimeExecuted": false,
+  "unchangedFiles": 1984,
+  "wrapperMode": "0o755"
+}
