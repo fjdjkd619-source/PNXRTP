@@ -1,0 +1,7 @@
+proof/actual779.json 5537 845b065fa90326b95238e60de83b279d77d0d2aa03778ad7e3232e62f71e7704
+proof/exact779.log 904 30dbd11bd9dc276eed45dd33edeac7c143590bcd47dcd5deb367e937f0ccef73
+P121_STAGE779B_ADAPTER_EXACT {"baselineEntryCount": 6339, "changedOrAdded": {"org/powernukkitx/terra/crosschunk/finalize/ChunkFinalizationCoordinator.class": "343d8bb53572f4f8ec74726617eb6fe6028178747b5fa6709a0fd310d3374bac", "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$Sample.class": "7ec536f76f9901dbdc2294c2af4d47ccdca4657c0b52134a840529c162baafeb", "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779$State.class": "0bdbe152e9b317e4174e2c5e85a975a33c0845e5ede1ac5747ff3ae85d53cdea", "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779.class": "237ea9ec0e9a01141c88b77f3a74cf4d0b0cff6fe48d31ac0192efbf7248e7a5", "org/powernukkitx/terra/crosschunk/finalize/PnxCrossChunkFinalizer.class": "ecd0ed4964ec8fdacdbbda6cd07de7a706c5c11573080c8cae3ee9bc3d7d2ca5"}, "nativeRun": false, "outputSHA": "f7c3508bec2f784fd5228aa357e4068b335be1e9f7e575ac30377b3f7c940f8c"}
+
+proof/source-inverse.log 58 5aece83e72e290949aa2b67c417758fd6ad944372d061234f8224f291451177f
+P121_STAGE779B_SOURCE_INVERSE scheduled guard only, exact
+
