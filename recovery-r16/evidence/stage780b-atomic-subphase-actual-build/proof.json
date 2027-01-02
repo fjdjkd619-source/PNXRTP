@@ -1,0 +1,449 @@
+{
+  "artifactSHA": "9d8d83439de681460d857dd48c06eb5ee48aeaa5e944d02a193eca5a17a83e71",
+  "size": 48090,
+  "members": {
+    "atomic-only-guard.log": {
+      "sha": "4ead63189539fbcd038e20b5155e1acd818cf71b9dd4a7121133304a74923e44",
+      "bytes": 197
+    },
+    "candidate-classes/org/powernukkitx/terra/probe/AtomicMetricLine.class": {
+      "sha": "80f4e05098ce1910f2efcd98bac2ce21716f4765c13a10b3f13da53a1403716e",
+      "bytes": 1123
+    },
+    "candidate-classes/org/powernukkitx/terra/crosschunk/finalize/OwnerPersistenceGuard779b.class": {
+      "sha": "eca8f28cfab2d0f18b373a94f17b867065181b08cf5f6ddd7058fb88967cfeb0",
+      "bytes": 13388
+    },
+    "atomic-unarmed-subphase-guard.log": {
+      "sha": "4ead63189539fbcd038e20b5155e1acd818cf71b9dd4a7121133304a74923e44",
+      "bytes": 197
+    },
+    "candidate-classes/org/powernukkitx/terra/probe/R16NetworkReadinessProbe.class": {
+      "sha": "5af9dc44b824fbc2522cdfb01513267c98d5c4e07877509370d1aa90b89d7edb",
+      "bytes": 24364
+    },
+    "composed-metrics.jar": {
+      "sha": "661976503b2456191b28cdf1f088f3a35d53cdb1a4dbc67c6af051a1486d40b6",
+      "bytes": 26122
+    },
+    "journal-link.log": {
+      "sha": "c2411d395dfd8e6b12acedba4ef7f99c263f3fdaba111648c524a18af8462328",
+      "bytes": 363
+    },
+    "link.log": {
+      "sha": "3c09234d6222edb2465cd984f1bda867f5d0f4ff6af8e89e3a76925a8f69cdfc",
+      "bytes": 43
+    },
+    "proof.json": {
+      "sha": "50b356da51ec4036b14af7217bd483f973e137506b2990a4b02c7851b450f281",
+      "bytes": 13114
+    },
+    "synthetic-proof/contract.log": {
+      "sha": "9028dedd0d963bc0643f396489153798904715ad56f9feb74e449705f239783f",
+      "bytes": 138
+    },
+    "synthetic-proof/off.log": {
+      "sha": "ea1ddc8109b1323bd157a96a31c60abc87fe9cd93535321936593139762fad84",
+      "bytes": 160
+    },
+    "synthetic-proof/on.log": {
+      "sha": "986cd84b5236eaeb00732de66caa8a6a605907deb8dc73ca5b881d5a18b13cd6",
+      "bytes": 2166
+    },
+    "synthetic-proof/unarmed.log": {
+      "sha": "17d6066239a2eddaf0cf30d90df8f45a07b61cc4162ff9c6df7b536782ebf579",
+      "bytes": 164
+    }
+  },
+  "run": 53299829116,
+  "job": 165062936546,
+  "head": "85dc4efae0819e39d31d7a5f475bd51bcbaabb32",
+  "artifact": 18466662374,
+  "guardLocalProofExact": true,
+  "syntheticIndependentJSReplay": {
+    "off": {
+      "rows": 0,
+      "clockPairs": 100000,
+      "wallNs": 28259507,
+      "cpuNs": 27696743
+    },
+    "unarmed": {
+      "rows": 0,
+      "clockPairs": 100000,
+      "wallNs": 27425438,
+      "cpuNs": 27394145
+    },
+    "on": {
+      "rows": 5,
+      "clockPairs": 100000,
+      "wallNs": 27947600,
+      "cpuNs": 27916432
+    }
+  },
+  "syntheticRows": [
+    [
+      1,
+      true
+    ],
+    [
+      5,
+      true
+    ],
+    [
+      9,
+      true
+    ],
+    [
+      13,
+      false
+    ],
+    [
+      17,
+      false
+    ]
+  ],
+  "actualCIProof": {
+    "actualLink": true,
+    "class": {
+      "calls": [
+        {
+          "descriptor": "(Lorg/powernukkitx/event/player/PlayerLoginEvent;)V",
+          "explicitLocale": false,
+          "fmtPC": 44,
+          "format": "P121_LOCAL_IDENTITY name=%s uuid=%s%n",
+          "method": "login",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 65
+        },
+        {
+          "descriptor": "()V",
+          "explicitLocale": true,
+          "fmtPC": 36,
+          "format": "P121_TICK_SAMPLE intervalMs=%.2f tps=%.2f compute=%d active=%d queued=%d atMs=%d heapUsed=%d heapMax=%d%n",
+          "method": "sample",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 151
+        },
+        {
+          "descriptor": "()V",
+          "explicitLocale": false,
+          "fmtPC": 254,
+          "format": "P121_LOCAL_DUAL connected=%d distinct=%d online=%d%n",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 294
+        },
+        {
+          "descriptor": "()V",
+          "explicitLocale": false,
+          "fmtPC": 422,
+          "format": "P121_LOCAL_NAME_INDEX name=%s uuid=%s matched=%s%n",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 467
+        },
+        {
+          "descriptor": "()V",
+          "explicitLocale": false,
+          "fmtPC": 493,
+          "format": "P121_LOCAL_INVENTORY name=%s id=%s count=%d%n",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 527
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/level/Level;)V",
+          "explicitLocale": false,
+          "fmtPC": 338,
+          "format": "P121_STAGE705_CACHE_MODE enabled=%s shadow=%s header=%s closeOwner=%s%n",
+          "method": "sampleCacheMode",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 377
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/level/Level;)V",
+          "explicitLocale": true,
+          "fmtPC": 41,
+          "format": "P121_ACTUAL_LEVEL_CADENCE auto=%s threaded=%s base=%d limit=%d serverTick=%d schedulerTick=%d rate=%d counter=%d lastMs=%.3f levelTps=%.3f atMs=%d%n",
+          "method": "sampleLevelCadence",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 169
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/Player;)V",
+          "explicitLocale": true,
+          "fmtPC": 6,
+          "format": "R16_MOTION_POS name=%s x=%.3f y=%.3f z=%.3f flying=%s%n",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 66
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/Player;)V",
+          "explicitLocale": true,
+          "fmtPC": 554,
+          "format": "P121_SURVIVAL_STATE name=%s x=%.3f y=%.3f z=%.3f survival=%s flying=%s grounded=%s sprint=%s nearReady=%d nearUsed=%d atMs=%d health=%.3f%n",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 687
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/Player;)V",
+          "explicitLocale": true,
+          "fmtPC": 697,
+          "format": "P121_NEAR_SAMPLE center=%d,%d ready=%d sent=%d demand=%d holes=%s%n",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 750
+        },
+        {
+          "descriptor": "(Lorg/powernukkitx/Player;)V",
+          "explicitLocale": false,
+          "fmtPC": 1239,
+          "format": "R16_NETWORK_READINESS center=%d,%d view=%d visible=%d physical=%d states=%s physicalStates=%s complete=%d light=%d available=%d publicationPending=%d ready=%d sendQueue=%d readyQueue=%d loading=%d inFlight=%d sentSet=%d sent=%d threshold=%s chunkLoadCount=%s respawnReady=%s spawned=%s%n",
+          "method": "samplePlayer",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 1466
+        }
+      ],
+      "constantPoolPrefixExact": true,
+      "exactWholeClassInverse": true,
+      "newSHA": "5af9dc44b824fbc2522cdfb01513267c98d5c4e07877509370d1aa90b89d7edb",
+      "oldSHA": "06894bf5eae457759e9886bdbe426d073b3f2ff4bd4b5d9e3d2bd1c12f56524d",
+      "unaffectedMethods": [
+        "<init>()V",
+        "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;",
+        "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;",
+        "onEnable()V",
+        "onDisable()V",
+        "sampleGround(Lorg/powernukkitx/Player;)V"
+      ]
+    },
+    "guard": {
+      "cpChanged": [
+        [
+          275,
+          [
+            1,
+            "30363839346266356561653435373735396539383836626462653432366430373362336632666634626434623564396533643262643163313266353635323464"
+          ],
+          [
+            1,
+            "35616639646334346238323466626332353232636466623031353133323637633938643563346530373837373530393337306431616139306238396437656462"
+          ]
+        ],
+        [
+          277,
+          [
+            1,
+            "32356234313366363832376338653030393061646537383033376163386136333165383863393534373233643133326565613834383438333730346265306138"
+          ],
+          [
+            1,
+            "36363139373635303362323435363139316232386364663166303838663361333564353363646231613464626336376336616630353161313438366434306236"
+          ]
+        ],
+        [
+          632,
+          [
+            1,
+            "504e585254502d5354414745373830422d4f574e45522d504552534953542d76310a010a343264333265636138323464633238323763613738333636303438313532346263646431343237306165663762303766303062343531643364356462393933650a633731393834343935663466333432353364316263666232383538633136336261343938383036376364346164386266363631326537656237323531336634380a323562343133663638323763386530303930616465373830333761633861363331653838633935343732336431333265656138343834383337303462653061380a010a"
+          ],
+          [
+            1,
+            "504e585254502d5354414745373830422d4f574e45522d504552534953542d76310a010a343264333265636138323464633238323763613738333636303438313532346263646431343237306165663762303766303062343531643364356462393933650a633731393834343935663466333432353364316263666232383538633136336261343938383036376364346164386266363631326537656237323531336634380a363631393736353033623234353631393162323863646631663038386633613335643533636462316134646263363763366166303531613134383664343062360a010a"
+          ]
+        ]
+      ],
+      "exactInverse": true,
+      "exactMethodAttributes": 16,
+      "newGuardSHA": "eca8f28cfab2d0f18b373a94f17b867065181b08cf5f6ddd7058fb88967cfeb0",
+      "oldGuardSHA": "ff843e4045eadb5c90c98fb487a557325ec420b75210753f5f4ff51dffe94f94"
+    },
+    "guardOriginalOverlay": {
+      "addedEntries": [],
+      "allOriginalMetadataExact": true,
+      "candidateSHA": "88aa13870f1356b91ac6db399a4545f44b358c1b4a64ed4504f94d355d2a835c",
+      "changedEntries": [
+        "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistenceGuard779b.class"
+      ],
+      "exactArchiveInverse": true,
+      "inverseSHA": "cced419b486417e327247bbe5bbc5f70c498ce7c6cb478519b3a98a1f06fc23e",
+      "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+      "nativeRun": false,
+      "originalEntries": 6343,
+      "originalSHA": "cced419b486417e327247bbe5bbc5f70c498ce7c6cb478519b3a98a1f06fc23e",
+      "untouchedRawLocalRecordsExact": 6342
+    },
+    "guardRebindOverlay": {
+      "addedEntries": [],
+      "allOriginalMetadataExact": true,
+      "candidateSHA": "f78cfc3bae061e595adf93a94c6df08296fcd2021e24dccc4e2b67537ffb6c30",
+      "changedEntries": [
+        "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistenceGuard779b.class"
+      ],
+      "exactArchiveInverse": true,
+      "inverseSHA": "88aa13870f1356b91ac6db399a4545f44b358c1b4a64ed4504f94d355d2a835c",
+      "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+      "nativeRun": false,
+      "originalEntries": 6343,
+      "originalSHA": "88aa13870f1356b91ac6db399a4545f44b358c1b4a64ed4504f94d355d2a835c",
+      "untouchedRawLocalRecordsExact": 6342
+    },
+    "independentClass": {
+      "changedInstructions": [
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "login",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 65
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 151
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 294
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 467
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 527
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sampleCacheMode",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 377
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sampleLevelCadence",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 169
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 66
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 687
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b8046e",
+          "old": "b601a8",
+          "pc": 750
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b8046b",
+          "old": "b60169",
+          "pc": 1466
+        }
+      ],
+      "exactWholeClassInverse": true,
+      "newClassSHA": "5af9dc44b824fbc2522cdfb01513267c98d5c4e07877509370d1aa90b89d7edb",
+      "oldClassSHA": "06894bf5eae457759e9886bdbe426d073b3f2ff4bd4b5d9e3d2bd1c12f56524d",
+      "unchangedMethods": [
+        "<init>()V",
+        "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;",
+        "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;",
+        "onEnable()V",
+        "onDisable()V",
+        "sampleGround(Lorg/powernukkitx/Player;)V"
+      ]
+    },
+    "metrics": {
+      "addedEntries": [
+        "org/powernukkitx/terra/probe/AtomicMetricLine.class"
+      ],
+      "allOriginalMetadataExact": true,
+      "candidateSHA": "661976503b2456191b28cdf1f088f3a35d53cdb1a4dbc67c6af051a1486d40b6",
+      "changedEntries": [
+        "org/powernukkitx/terra/probe/R16NetworkReadinessProbe.class"
+      ],
+      "exactArchiveInverse": true,
+      "inverseSHA": "25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8",
+      "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+      "nativeRun": false,
+      "originalEntries": 10,
+      "originalSHA": "25b413f6827c8e0090ade78037ac8a631e88c954723d132eea848483704be0a8",
+      "untouchedRawLocalRecordsExact": 9
+    },
+    "nativeActivationAuthorized": false,
+    "nativeArmPath": false,
+    "nativeRun": false,
+    "setupContracts": {
+      "atomic-only": {
+        "adapterSHA": "f78cfc3bae061e595adf93a94c6df08296fcd2021e24dccc4e2b67537ffb6c30",
+        "logSHA": "4ead63189539fbcd038e20b5155e1acd818cf71b9dd4a7121133304a74923e44"
+      },
+      "atomic-unarmed-subphase": {
+        "adapterSHA": "f22edbcb66366af35d7fa59433af8c9ffb1753fcb5666fe9ec82b368925ec8cf",
+        "logSHA": "4ead63189539fbcd038e20b5155e1acd818cf71b9dd4a7121133304a74923e44"
+      }
+    },
+    "subphaseOverlay": {
+      "addedEntries": [
+        "org/powernukkitx/terra/crosschunk/finalize/JournalPhases783$Acc.class",
+        "org/powernukkitx/terra/crosschunk/finalize/JournalPhases783.class"
+      ],
+      "allOriginalMetadataExact": true,
+      "candidateSHA": "f22edbcb66366af35d7fa59433af8c9ffb1753fcb5666fe9ec82b368925ec8cf",
+      "changedEntries": [
+        "org/powernukkitx/terra/crosschunk/finalize/OwnerPersistence779.class",
+        "org/powernukkitx/terra/crosschunk/journal/PlacementJournal.class"
+      ],
+      "exactArchiveInverse": true,
+      "inverseSHA": "f78cfc3bae061e595adf93a94c6df08296fcd2021e24dccc4e2b67537ffb6c30",
+      "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+      "nativeRun": false,
+      "originalEntries": 6343,
+      "originalSHA": "f78cfc3bae061e595adf93a94c6df08296fcd2021e24dccc4e2b67537ffb6c30",
+      "untouchedRawLocalRecordsExact": 6341
+    }
+  },
+  "adapterFullBytesIndependentlyAvailable": false,
+  "nativeRun": false,
+  "nativeActivationAuthorized": false
+}
