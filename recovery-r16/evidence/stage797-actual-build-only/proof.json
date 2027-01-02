@@ -1,0 +1,210 @@
+{
+  "cpAdded": 3,
+  "directOrigUnchangedMembers": 6332,
+  "directStage794ExactMembers": 5,
+  "fixtureProbeMembers": {
+    "META-INF/": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "META-INF/MANIFEST.MF": {
+      "sha256": "b2cf9a7f2c47c219e6e1214f70b16349884be0541aa6c3d088ee24fed76a5b0f",
+      "size": 66
+    },
+    "org/": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "org/powernukkitx/": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "org/powernukkitx/terra/": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "org/powernukkitx/terra/probe/": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "org/powernukkitx/terra/probe/Stage797TargetProbe.class": {
+      "sha256": "a40a40b10e0c73f5a2facded9f35fe0d9177fb0cd1f13ae63a1007a731a8bf5a",
+      "size": 7881
+    },
+    "plugin.yml": {
+      "sha256": "174dd6ffdd3ac177fd2dda6af4eae382766c5faf547790669e6292b4ca07c04b",
+      "size": 135
+    }
+  },
+  "historicalStage796WholeSHAFromActualCI": "079b54e6a621eba19896df845ecde2bb245c002d08564990abaf3e6b0f89a6f4",
+  "members": {
+    "build705/exact-input.log": {
+      "sha256": "c3826626f8d5b617b4bcc696e66bfee513fb112113d8797a95aefdc46a8e1b73",
+      "size": 151
+    },
+    "build705/exact-sparse-mirror.log": {
+      "sha256": "8bb807e0f955f6d2135d381893cd7c8dc22dab18aea4c068432f735ed581295a",
+      "size": 1363
+    },
+    "stage797-output/712-historical-proof.json": {
+      "sha256": "477511834ff3be0e94733b813120b8b7573fbc0ea06f1ae0b46d95e8f1c4d4bc",
+      "size": 513
+    },
+    "stage797-output/796-exact-composition.json": {
+      "sha256": "6a8453e8c48c9f259620bcf033c3dea9a96ceadd947350ffc142547cfe9b99a0",
+      "size": 2154
+    },
+    "stage797-output/796-link.log": {
+      "sha256": "cd40d593ca22552802c9dc014316de21531afb45a4c34c40e8b2d7829713e71a",
+      "size": 546
+    },
+    "stage797-output/797-contracts.log": {
+      "sha256": "2b69553568d9b82dfad9791b762e14e02466230406e29bff7a3f4888524ed44f",
+      "size": 242
+    },
+    "stage797-output/797-link.log": {
+      "sha256": "df383d0765e097f8564e403702bbfea36b6826dd576c774d10825ef565ff7fb9",
+      "size": 276
+    },
+    "stage797-output/797-proof.json": {
+      "sha256": "c0575c56285a34ce18178c8d53c642f50046da0f6731c9681cd60fc350c8a50d",
+      "size": 2260
+    },
+    "stage797-output/PNX-Terra-Stage797-UNACCEPTED.jar": {
+      "sha256": "ed32a1002503622bc33ae261e8ad918de6a690547df64b6fa1156affbed680ac",
+      "size": 12593774
+    },
+    "stage797-output/SHA256SUMS": {
+      "sha256": "f5d61af10e922691930e41582967752685d1e025b567e47a397f294f967ff6c4",
+      "size": 232
+    },
+    "stage797-output/Stage797TargetProbe-TEST-ONLY.jar": {
+      "sha256": "7e5fc49fdc5f6d2f4f3eda8c257c2273cdc58d011f1e75169aa803205deeee2a",
+      "size": 5048
+    }
+  },
+  "nativeRun": false,
+  "outerBytes": 11627584,
+  "outerSHA": "375d238eda8c19c2de9e8afb1ef1ff84224f22131f4e4d6c88b55965ae34247c",
+  "pinnedStage712ClassMembers": 3,
+  "productionAcceptance": false,
+  "rawInverse": true,
+  "stage797AdapterMembers": 6342,
+  "unchangedFullMethods": 45,
+  "run": 53340218300,
+  "job": 165190741510,
+  "artifact": 18483036750,
+  "buildCommit": "61f77e9a9147c873510c6c0a553d3317a11b0c3b",
+  "positiveJobSteps": [
+    {
+      "number": 1,
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "conclusion": "success"
+    },
+    {
+      "number": 15,
+      "conclusion": "success"
+    },
+    {
+      "number": 16,
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "conclusion": "success"
+    }
+  ],
+  "candidateSha": "ed32a1002503622bc33ae261e8ad918de6a690547df64b6fa1156affbed680ac",
+  "probeSha": "7e5fc49fdc5f6d2f4f3eda8c257c2273cdc58d011f1e75169aa803205deeee2a",
+  "contractWitnessHash": "4f10ee06f99cd36d1601f64d71268064b5910e7f9388d04707ed7881e1041620",
+  "sourceInputArtifacts": [
+    18424709368,
+    18474394326
+  ],
+  "oldRed": {
+    "run": 53339940434,
+    "job": 165189855776,
+    "artifact": 18483175368,
+    "archiveSize": 1597,
+    "archiveSha": "ab9c2fe84acfca2bc59f3021ee37919c6bbeed7dabd0bbfac2f1779c561830a2",
+    "archiveMembers": [
+      "stage797-output/712-historical-proof.json",
+      "build705/exact-input.log",
+      "build705/exact-sparse-mirror.log"
+    ],
+    "error": "ValueError: not enough values to unpack (expected 5, got 4)",
+    "jobSteps": [
+      {
+        "number": 1,
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "conclusion": "failure"
+      },
+      {
+        "number": 7,
+        "conclusion": "skipped"
+      },
+      {
+        "number": 8,
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "conclusion": "success"
+      }
+    ]
+  }
+}
