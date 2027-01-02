@@ -1,0 +1,1 @@
+P121_STAGE782_HEARTBEAT_PARSER_CONTRACT valid=3 negative=7 syntheticOnly=true

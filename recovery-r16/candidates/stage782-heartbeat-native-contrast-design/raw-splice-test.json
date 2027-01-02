@@ -1,0 +1,36 @@
+[
+  {
+    "originalSHA": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "candidateSHA": "810fd9435e8cc0b3451792ea8e1e8318e2c2a7d8b079fde71eabeef3d689df90",
+    "inverseSHA": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "originalEntries": 44353,
+    "changedEntries": [
+      "org/powernukkitx/level/Level.class",
+      "org/powernukkitx/scheduler/ServerScheduler.class"
+    ],
+    "addedEntries": [
+      "stage778/HeartbeatProbe$Session.class",
+      "stage778/HeartbeatProbe.class"
+    ],
+    "untouchedRawLocalRecordsExact": 44351,
+    "allOriginalMetadataExact": true,
+    "exactArchiveInverse": true,
+    "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+    "nativeRun": false
+  },
+  {
+    "originalSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+    "candidateSHA": "4fd5a23cbbd80d51c4e184b552a41bfdd3e156f090b2b35383b3181931251345",
+    "inverseSHA": "2ef92b29a53b820031132bd81862258ba1c6cf88a29e8707ae535fe94329ce6a",
+    "originalEntries": 9,
+    "changedEntries": [
+      "org/powernukkitx/terra/probe/Stage763OwnerPhaseProbe.class"
+    ],
+    "addedEntries": [],
+    "untouchedRawLocalRecordsExact": 8,
+    "allOriginalMetadataExact": true,
+    "exactArchiveInverse": true,
+    "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+    "nativeRun": false
+  }
+]
