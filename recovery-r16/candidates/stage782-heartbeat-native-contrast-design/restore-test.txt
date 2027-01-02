@@ -1,0 +1,12 @@
+{
+  "archiveSHA": "553e9287e55a13be97d7f715256d2c37c21a7deb43fbe41b5308a85b1afbe559",
+  "archivedOriginalFixtureSHA": "fdd46dfde84fd3be21274f6acae20e81a91aa448bfc7afcbbde402d773e8614f",
+  "freshFixtureSHA": "02e0d1c1201577555045583ac4fcd9247fae713b321d9ca9ac70214b5c1a3ec5",
+  "freshFixtureEntryPayloadsExact": true,
+  "freshFixtureEntryCount": 44358,
+  "expectedRawEngineSHA": "ab3623cb810a57b3f7b5b87419a876e038ec8a17b55ba39c6f83ee61a86174bf",
+  "expectedRawMetricsSHA": "4fd5a23cbbd80d51c4e184b552a41bfdd3e156f090b2b35383b3181931251345",
+  "actualSetupGuardPinsVerified": true,
+  "nativeRun": false
+}
+PASS archived restore exact pins, payload-identical metadata variant accepted, wrong fixture rejected; no native
