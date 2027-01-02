@@ -1,0 +1,50 @@
+name: P121 Stage782b actual atomic metrics composition BUILD ONLY
+on:
+  push:
+    branches:
+      - work/r16-p121-login-perf-20261230
+    paths:
+      - 'recovery-r16/candidates/stage782b-atomic-metrics-composition/**'
+      - '.github/workflows/p121-stage782b-atomic-metrics-composition-build-only.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-only:
+    if: github.ref == 'refs/heads/work/r16-p121-login-perf-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download exact six actual archived build donors
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build782bAtomicInputs
+          for id in 18461787962 18460994042 18457217207 18465118349 18465189904 18424709368; do
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" -o "build782bAtomicInputs/$id.zip"
+          done
+      - name: Exact actual donor composition, inverse and Java25 guard linkage
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          python3 recovery-r16/candidates/stage782b-atomic-metrics-composition/compose.py build782bAtomicInputs build782bAtomic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage782b-actual-atomic-metrics-composition-build-only
+          path: |
+            build782bAtomic/composed-metrics.jar
+            build782bAtomic/proof.json
+            build782bAtomic/guard.log
+            build782bAtomic/link.log
+          if-no-files-found: warn
+          retention-days: 14

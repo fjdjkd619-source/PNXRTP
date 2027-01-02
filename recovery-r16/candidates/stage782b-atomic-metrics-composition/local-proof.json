@@ -1,0 +1,236 @@
+{
+  "actualOwnerEngineSHA": "20bda0fc198c9919a23f56830b4798924a3499253d8828267a3de8fdea2436fa",
+  "actualOwnerHelperSHA": "86757856dea9a51354bf1bfbfc06df65758f0871e25ab2954c5d17c897d734db",
+  "actualOwnerMetricsSHA": "e46c555f4e775b71bb512ebd29bee6676a96f8fb1009f00b564ce489ab44f058",
+  "atomicHelperSHA": "80f4e05098ce1910f2efcd98bac2ce21716f4765c13a10b3f13da53a1403716e",
+  "composedMetricsSHA": "d5b904b0f076645508124c901b61314285cd252519c82cff8684a73670d44576",
+  "helperProof": {
+    "<init>()V": {
+      "codeSHA": "d6f7264189858f154b120ac2e9b76f4b4dae9ddb629e4ec627af7810207e1a24",
+      "refs": [
+        [
+          1,
+          [
+            "java/lang/Object",
+            "<init>",
+            "()V"
+          ]
+        ]
+      ]
+    },
+    "printf(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;": {
+      "codeSHA": "262a227614a004e66a9eb40f52f9b1c70986258e87730d23f029c1fb4ae7ae12",
+      "refs": [
+        [
+          1,
+          [
+            "java/util/Objects",
+            "requireNonNull",
+            "(Ljava/lang/Object;)Ljava/lang/Object;"
+          ]
+        ],
+        [
+          8,
+          [
+            "java/lang/String",
+            "format",
+            "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+          ]
+        ],
+        [
+          11,
+          [
+            "org/powernukkitx/terra/probe/AtomicMetricLine",
+            "write",
+            "(Ljava/io/PrintStream;Ljava/lang/String;)Ljava/io/PrintStream;"
+          ]
+        ]
+      ]
+    },
+    "printf(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;": {
+      "codeSHA": "2c76feddedfc66c6b86d314637a6a86b9444033e2b7e74c55f8d478bbf659ac8",
+      "refs": [
+        [
+          1,
+          [
+            "java/util/Objects",
+            "requireNonNull",
+            "(Ljava/lang/Object;)Ljava/lang/Object;"
+          ]
+        ],
+        [
+          9,
+          [
+            "java/lang/String",
+            "format",
+            "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+          ]
+        ],
+        [
+          12,
+          [
+            "org/powernukkitx/terra/probe/AtomicMetricLine",
+            "write",
+            "(Ljava/io/PrintStream;Ljava/lang/String;)Ljava/io/PrintStream;"
+          ]
+        ]
+      ]
+    },
+    "write(Ljava/io/PrintStream;Ljava/lang/String;)Ljava/io/PrintStream;": {
+      "codeSHA": "2ea42ff52ae70a9cc25e3b0db576bf1d29c5dd2e07b1f8fc293a84a4471d6258",
+      "refs": [
+        [
+          2,
+          [
+            "java/io/PrintStream",
+            "charset",
+            "()Ljava/nio/charset/Charset;"
+          ]
+        ],
+        [
+          5,
+          [
+            "java/lang/String",
+            "getBytes",
+            "(Ljava/nio/charset/Charset;)[B"
+          ]
+        ],
+        [
+          14,
+          [
+            "java/io/PrintStream",
+            "write",
+            "([BII)V"
+          ]
+        ]
+      ]
+    }
+  },
+  "independent": {
+    "class": {
+      "changedInstructions": [
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "login",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 65
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b80468",
+          "old": "b601a8",
+          "pc": 151
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 294
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 467
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sample",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 527
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sampleCacheMode",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 377
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "sampleLevelCadence",
+          "new": "b80468",
+          "old": "b601a8",
+          "pc": 169
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b80468",
+          "old": "b601a8",
+          "pc": 66
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b80468",
+          "old": "b601a8",
+          "pc": 687
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b80468",
+          "old": "b601a8",
+          "pc": 750
+        },
+        {
+          "descriptor": "(Ljava/io/PrintStream;Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintStream;",
+          "method": "samplePlayer",
+          "new": "b80465",
+          "old": "b60169",
+          "pc": 1466
+        }
+      ],
+      "exactWholeClassInverse": true,
+      "newClassSHA": "e0db2de8835ee42cc7505446ac8003875ab312c2a3e839f9e39830af99b15ae8",
+      "oldClassSHA": "761289d76898985128b2c4caf19d1de3a0d1747f05f6b751098bcc0129c33b21",
+      "unchangedMethods": [
+        "<init>()V",
+        "f(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;",
+        "value(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;",
+        "onEnable()V",
+        "onDisable()V",
+        "sampleGround(Lorg/powernukkitx/Player;)V"
+      ]
+    },
+    "newJARSHA": "d5b904b0f076645508124c901b61314285cd252519c82cff8684a73670d44576",
+    "oldEntries": 9,
+    "oldJARSHA": "e46c555f4e775b71bb512ebd29bee6676a96f8fb1009f00b564ce489ab44f058",
+    "unchangedRawLocalRecords": 8,
+    "wholeArchiveInverse": true
+  },
+  "inputs": {
+    "18424709368": "5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722",
+    "18457217207": "649441a3fdc410a86470c122841fa3877fc5fdfff55ff7e50bfeb39744b9835e",
+    "18460994042": "34eff0186766a12ccbeef35cc1b084d15461fbf836050e35c26db6d37d97d2ed",
+    "18461787962": "553e9287e55a13be97d7f715256d2c37c21a7deb43fbe41b5308a85b1afbe559",
+    "18465118349": "801032e22c88a3c4364119d0287b17cec2d0b59af278edc75e43a7ac68920563",
+    "18465189904": "b857712a6cc4ee5fcf12068d2d83ca4daf0c507e374f940435026dd07ad1815b"
+  },
+  "nativeActivationAuthorized": false,
+  "nativeRun": false,
+  "rawSplice": {
+    "addedEntries": [
+      "org/powernukkitx/terra/probe/AtomicMetricLine.class"
+    ],
+    "allOriginalMetadataExact": true,
+    "candidateSHA": "d5b904b0f076645508124c901b61314285cd252519c82cff8684a73670d44576",
+    "changedEntries": [
+      "org/powernukkitx/terra/probe/R16NetworkReadinessProbe.class"
+    ],
+    "exactArchiveInverse": true,
+    "inverseSHA": "e46c555f4e775b71bb512ebd29bee6676a96f8fb1009f00b564ce489ab44f058",
+    "metadataException": "required changed CRC/sizes and central offsets; fixed added member metadata",
+    "nativeRun": false,
+    "originalEntries": 9,
+    "originalSHA": "e46c555f4e775b71bb512ebd29bee6676a96f8fb1009f00b564ce489ab44f058",
+    "untouchedRawLocalRecordsExact": 8
+  },
+  "scope": "build only; capture only; no native"
+}
