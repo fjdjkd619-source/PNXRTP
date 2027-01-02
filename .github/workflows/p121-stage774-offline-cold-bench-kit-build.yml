@@ -1,0 +1,61 @@
+name: P121 Stage774 optional isolated offline cold-resume benchmark kit build-only
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage774-offline-cold-bench-kit-build.yml','recovery-r16/candidates/stage774-offline-cold-bench-kit-build/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-archive-overlay-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact Stage757 optional kit and successful Stage762b build artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage774-input
+          for pair in '18446374344 base.zip' '18453490714 candidate.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage774-input/$file"
+          done
+          echo 'aeef2bea5704859e33e3d558d211b767147b1ee429f48bc517038d1933177fd3  stage774-input/base.zip' | sha256sum -c
+          echo '8df7ca52b60e7bbffee0952d6f8b0155db3c18864a5e427f7180ce2d40c351e0  stage774-input/candidate.zip' | sha256sum -c
+          test "$(stat -c %s stage774-input/base.zip)" = 122467375
+          test "$(stat -c %s stage774-input/candidate.zip)" = 55688
+      - name: Exact source and full isolated wrapper negative/positive stub tests (no Java)
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage774-offline-cold-bench-kit-build
+          test "$(git hash-object "$D/build.py")" = adf3201aef551751ebb7b2abd73a877463dcb000
+          test "$(git hash-object "$D/verify.py")" = 36e81ad6907c855cb7db3e1e13f2d40d4ee72c33
+          test "$(git hash-object "$D/start-offline-prewarm-bench.sh")" = b4551c6d7f18ec74d2520f11b0cfc2f4ff1157fa
+          test "$(git hash-object "$D/test-launcher.sh")" = 74c5102b06d6629f408188d408490678e716a68b
+          test "$(git hash-object "$D/STAGE774-OFFLINE-COLD-BENCHMARK-RU.md")" = 32536abd15ee18f45a757330643284b66880fb35
+          test "$(git hash-object "$D/local-build-proof.json")" = 407a85db71f7d5090fa7201eb2021b55e79554bd
+          bash -n "$D/start-offline-prewarm-bench.sh"
+          bash -n "$D/test-launcher.sh"
+          bash "$D/test-launcher.sh" | tee stage774-input/wrapper-contract.log
+          grep -qx 'STAGE774_WRAPPER_CONTRACT_PASS freshColdOnRejected=true resumeExplicitOnly=true baseOverlapBoth=true inheritedOverridesRejected=true isolatedPath=true noJava=true' stage774-input/wrapper-contract.log
+          python3 -m py_compile "$D/build.py" "$D/verify.py"
+      - name: Build-only deterministic overlay and independent exhaustive exact member verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage774-offline-cold-bench-kit-build
+          python3 "$D/build.py" stage774-input/base.zip stage774-input/candidate.zip stage774-output
+          (cd stage774-output && sha256sum -c PNXRTP-STAGE774-OFFLINE-COLD-BENCHMARK-ONLY.zip.sha256)
+          python3 "$D/verify.py" stage774-input/base.zip stage774-output/PNXRTP-STAGE774-OFFLINE-COLD-BENCHMARK-ONLY.zip "$D/local-build-proof.json" stage774-output/verification.json | tee stage774-output/independent-overlay-proof.json
+          cp stage774-input/wrapper-contract.log stage774-output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p121-stage774-isolated-offline-cold-bench-build-only-unaccepted
+          path: stage774-output/
+          if-no-files-found: error
+          compression-level: 0

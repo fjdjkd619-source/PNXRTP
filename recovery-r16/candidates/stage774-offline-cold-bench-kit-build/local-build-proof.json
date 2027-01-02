@@ -1,0 +1,79 @@
+{
+  "added": [
+    "STAGE774-OFFLINE-COLD-BENCHMARK-RU.md"
+  ],
+  "addedSha256": {
+    "STAGE774-OFFLINE-COLD-BENCHMARK-RU.md": "fc4de6c13742925d5ed9e2e3c6f71b82345f40e7037f13d42a9db0092b4d338c"
+  },
+  "allExistingCreateSystemPreserved": true,
+  "allExistingModeBitsPreserved": true,
+  "archiveBytes": 122465438,
+  "archiveHashRows": 1987,
+  "archiveSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+  "baseArtifact": 18446374344,
+  "baseEntries": 1990,
+  "baseInnerSha256": "ab790a2ee602877c0da5045cca849f6945a3fc67899b595e0d8f92b53dba809c",
+  "baseOuterSha256": "aeef2bea5704859e33e3d558d211b767147b1ee429f48bc517038d1933177fd3",
+  "candidateArtifact": 18453490714,
+  "candidateJarSha256": "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941",
+  "candidateOuterSha256": "8df7ca52b60e7bbffee0952d6f8b0155db3c18864a5e427f7180ce2d40c351e0",
+  "changed": [
+    "ENGINE_SHA256SUMS",
+    "MANIFEST.json",
+    "SHA256SUMS",
+    "plugins/PNXRTP-1.2.0-P121.jar",
+    "start-offline-prewarm-bench.sh"
+  ],
+  "changedOldNewSha256": {
+    "ENGINE_SHA256SUMS": [
+      "6becaf1ff2fa97c0d2aae2bbe92c43ccfac1b3c1cb94e4dfcf3dd6c73ba5a46e",
+      "d4e8e850005bfb6ba2f151276a3575dc89739006b25cbc73a73f83158104ac49"
+    ],
+    "MANIFEST.json": [
+      "60d616020ed001a7f8357c76c5e4a7ceabdcd67c4b2abf1b88a46fa791b94410",
+      "e7a56c39e9b688ea50bd76f85c289a6af0df197fcc5fc601232ea0a258ac96a5"
+    ],
+    "SHA256SUMS": [
+      "60823606f6d331f539291e266e862ccb3e027a3540b2551b73b267995689e64e",
+      "8649d17135e2f1d0fbdcdae83fd14250cb515f0a650cc5706de9f34960ac049b"
+    ],
+    "plugins/PNXRTP-1.2.0-P121.jar": [
+      "058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14",
+      "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941"
+    ],
+    "start-offline-prewarm-bench.sh": [
+      "abe52187bdad701d5826afa393e8d84f87bcc11d0bcce4406a23b1cf6e269bc9",
+      "a369b8db78bcce36930780ff9c86cb42d6856dd72835f0e253d9c4627f182367"
+    ]
+  },
+  "completeHashTablesVerified": true,
+  "currentSourceRebuilt": false,
+  "duplicateOrUnsafeEntries": 0,
+  "engineHashRows": 1935,
+  "foregroundEquivalenceClaim": false,
+  "historicalStage757DocumentationPreserved": true,
+  "networkAndAuthBytesUnchanged": true,
+  "normalLauncherBytesUnchanged": true,
+  "pluginJarClassDelta": {
+    "added": [
+      "ru/leshaxarisha/pnxrtp/Stage762BatchPipeline.class"
+    ],
+    "changed": [
+      "ru/leshaxarisha/pnxrtp/PNXRTP$1.class",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$SavedPoint.class",
+      "ru/leshaxarisha/pnxrtp/PNXRTP$WorldIndex.class",
+      "ru/leshaxarisha/pnxrtp/PNXRTP.class"
+    ],
+    "removed": []
+  },
+  "previousCandidateSourceRebuildExact": true,
+  "productionAcceptance": false,
+  "realHostAccessed": false,
+  "resultEntries": 1991,
+  "runtimeExecuted": false,
+  "seedConfigBytesUnchanged": true,
+  "status": "BUILD_ONLY_STRUCTURAL_VALIDATION_NOT_ACCEPTED",
+  "twoIndependentSerializationsEqual": true,
+  "unchangedFiles": 1982,
+  "zipCrcPass": true
+}

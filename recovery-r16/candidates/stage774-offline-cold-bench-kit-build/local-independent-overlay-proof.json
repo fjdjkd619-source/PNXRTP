@@ -1,0 +1,41 @@
+{
+  "addedSha256": {
+    "STAGE774-OFFLINE-COLD-BENCHMARK-RU.md": "fc4de6c13742925d5ed9e2e3c6f71b82345f40e7037f13d42a9db0092b4d338c"
+  },
+  "allBodyDeltasExactAgainstLocal": true,
+  "allExistingModesAndCreateSystemExact": true,
+  "archiveBytes": 122465438,
+  "archiveHashRows": 1987,
+  "archiveSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+  "baseSha256": "ab790a2ee602877c0da5045cca849f6945a3fc67899b595e0d8f92b53dba809c",
+  "changedOldNewSha256": {
+    "ENGINE_SHA256SUMS": [
+      "6becaf1ff2fa97c0d2aae2bbe92c43ccfac1b3c1cb94e4dfcf3dd6c73ba5a46e",
+      "d4e8e850005bfb6ba2f151276a3575dc89739006b25cbc73a73f83158104ac49"
+    ],
+    "MANIFEST.json": [
+      "60d616020ed001a7f8357c76c5e4a7ceabdcd67c4b2abf1b88a46fa791b94410",
+      "e7a56c39e9b688ea50bd76f85c289a6af0df197fcc5fc601232ea0a258ac96a5"
+    ],
+    "SHA256SUMS": [
+      "60823606f6d331f539291e266e862ccb3e027a3540b2551b73b267995689e64e",
+      "8649d17135e2f1d0fbdcdae83fd14250cb515f0a650cc5706de9f34960ac049b"
+    ],
+    "plugins/PNXRTP-1.2.0-P121.jar": [
+      "058eefcd837c17d57c656e9e15e0634566c61f9a4a2348dad625b3dc3eab3e14",
+      "2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941"
+    ],
+    "start-offline-prewarm-bench.sh": [
+      "abe52187bdad701d5826afa393e8d84f87bcc11d0bcce4406a23b1cf6e269bc9",
+      "a369b8db78bcce36930780ff9c86cb42d6856dd72835f0e253d9c4627f182367"
+    ]
+  },
+  "engineHashRows": 1935,
+  "localArchiveSha256": "9e2d65b5eabb565d1078ca093d3c8a45199afbc372ef527be4f95a7dc06aa46d",
+  "newEntries": 1991,
+  "oldEntries": 1990,
+  "productionAcceptance": false,
+  "sameLocalFullZip": true,
+  "scope": "Separate optional Stage774 build-only audit, no runtime or deployment",
+  "unchangedFiles": 1982
+}
