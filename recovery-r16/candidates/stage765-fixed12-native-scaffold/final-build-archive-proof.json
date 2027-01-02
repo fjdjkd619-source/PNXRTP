@@ -1,0 +1,43 @@
+{
+  "artifactName": "stage764-primitive-coordinate-build-only",
+  "artifactSize": 43438,
+  "classSHA256": {
+    "adapter": {
+      "org/powernukkitx/terra/delegate/PNXServerWorld.class": "524b3e4a5e3031b6d163568a12e227f44fffe4092556b11984cef78acf35907c",
+      "org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class": "95d2631daf1da5b4808d54ba9dd1d3f614cd2ebdb8eb2ba050549bf3f83ea45e"
+    },
+    "core": {
+      "org/powernukkitx/level/generator/object/BlockManager.class": "15f0c113a3f2b478d385cfc1299770a9d1f90aeb4dcbd2be3d7652470320d688",
+      "org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class": "a5decbff88907c9e467db435ccc83be33c0b232c097279c40bec0351c095f7ab"
+    }
+  },
+  "determinismWitnessEntry": "deterministic-overlay.log",
+  "determinismWitnessLine": "P121_STAGE764_DETERMINISTIC_OVERLAY_PASS two complete jars byte-identical; exact prior four class pins unchanged",
+  "entrySHA256": {
+    "active-contract.log": "f4d0cf5a304905d10be2ac6b8e64d85c64e8bfc33005fb5c1fac8df003f3384a",
+    "adapter-classes/org/powernukkitx/terra/delegate/PNXServerWorld.class": "524b3e4a5e3031b6d163568a12e227f44fffe4092556b11984cef78acf35907c",
+    "adapter-classes/org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class": "95d2631daf1da5b4808d54ba9dd1d3f614cd2ebdb8eb2ba050549bf3f83ea45e",
+    "core-classes/org/powernukkitx/level/generator/object/BlockManager.class": "15f0c113a3f2b478d385cfc1299770a9d1f90aeb4dcbd2be3d7652470320d688",
+    "core-classes/org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class": "a5decbff88907c9e467db435ccc83be33c0b232c097279c40bec0351c095f7ab",
+    "core-link.log": "a8f9a93d115b0fb0ba4265914a4f3bd9368dc511ff3b3e19b20319c41e7c3b75",
+    "deterministic-overlay.log": "93d4f5f44915d64e0583cad9dce7c5a9ef6f9427760b46b9bcb5b39d47f52689",
+    "exact-input.log": "911b52da8e36d3f3fe5ea2be1cb19fbe8b6d5157f882fb6327d3fca9ce6d5f69",
+    "invalid-on-contract.log": "b0f42b8b2f3af932555429b9d8605135950ca560a6e17c467043a4ec4993d22f",
+    "off-contract.log": "b0f42b8b2f3af932555429b9d8605135950ca560a6e17c467043a4ec4993d22f",
+    "overlay-proof.json": "ee54948ed7f7ed03dd4368b36bd876d8fcb6888730c316746e57d1562db593ea",
+    "overlay-repeat-proof.json": "ee54948ed7f7ed03dd4368b36bd876d8fcb6888730c316746e57d1562db593ea",
+    "overlay-repeat.log": "65cdee56d759cbd0e23e7215d7a251560eb2e3004606fa1a1f9feff63e4999e9",
+    "overlay.log": "65cdee56d759cbd0e23e7215d7a251560eb2e3004606fa1a1f9feff63e4999e9",
+    "source-proof.log": "2afd839c8982fcd3ef4ec4013fc889ef13448b5e572f72db75aa3d740e232ce3",
+    "transform.log": "64db9c1fcb5a581dc2023f02bb5705a40431afb820fa3709d978d1035b8ada1c"
+  },
+  "overlaySourceGitBlob": "df0f387bd5445810360c1037e3cc80c419faf4c8",
+  "pins": {
+    "adapterSHA256": "5e2cf27740396f3d9b7ef477b2fd9fcf6214153215eabe3410b5b98d610646bb",
+    "artifactId": 18453436676,
+    "artifactSHA256": "f14976a8437ae17f669717af21e8d6a7f54019e822ec7c31aa8744b90f564639",
+    "buildHead": "0abfd49bddcd09126b69e5b42755c6596865936d",
+    "buildRun": 53267447302,
+    "coreSHA256": "fc031af29818ca5f8e73592765f7073a99c9a02abddb9922fa08f3e99e08eee4"
+  }
+}

@@ -1,0 +1,160 @@
+name: P121 Stage765 exact fixed12 native mechanism screen (cloud only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage765-fixed12-native-mechanism.yml','recovery-r16/candidates/stage765-fixed12-native-scaffold/final-artifact-pins.json','recovery-r16/candidates/stage765-fixed12-native-scaffold/final-build-archive-proof.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixed12-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '999', order: 'off on'}
+          - {seed: '20261228', order: 'on off'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify completed exact Stage764 final build and independently pin every artifact member
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage765-fixed12-native-scaffold
+          S=recovery-r16/candidates/stage764-primitive-coordinate-membership
+          test -f "$P/final-artifact-pins.json" && test -f "$P/final-build-archive-proof.json"
+          mkdir archived765 build765-proof pair-evidence
+          read -r RUN ART OVERLAY < <(python3 - "$P" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);a=json.loads((p/'final-artifact-pins.json').read_text());q=json.loads((p/'final-build-archive-proof.json').read_text())
+          assert a==q['pins'] and type(a['buildRun']) is int and a['buildRun']>0 and type(a['artifactId']) is int and a['artifactId']>0
+          print(a['buildRun'],a['artifactId'],q['overlaySourceGitBlob'])
+          PY
+          )
+          test "$(git hash-object "$S/overlay.py")" = "$OVERLAY"
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/$RUN" -o archived765/final-run.json
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$ART" -o archived765/final-artifact.json
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$ART/zip" -o archived765/final-stage764.zip
+          python3 "$P/guard764.py" extract archived765/final-stage764.zip archived765/final-run.json archived765/final-artifact.json build765-proof/stage764-build | tee build765-proof/final-build-verified.log
+          cp "$P/final-artifact-pins.json" "$P/final-build-archive-proof.json" build765-proof/
+      - name: Exact archived Stage703 cloud-only immutable base; no real saved world
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o archived765/stage703-outer.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  archived765/stage703-outer.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,shutil
+          with zipfile.ZipFile('archived765/stage703-outer.zip') as z:
+              members=[n for n in z.namelist() if n.rsplit('/',1)[-1]=='PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip']
+              assert len(members)==1 and z.testzip() is None
+              with z.open(members[0]) as src,open('archived765/kit.zip','xb') as dst:shutil.copyfileobj(src,dst)
+          PY
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  archived765/kit.zip' | sha256sum -c
+          mkdir stage703
+          unzip -tq archived765/kit.zip
+          unzip -q archived765/kit.zip -d stage703
+          (cd stage703 && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage703/powernukkitx.jar' | sha256sum -c
+          echo '6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  stage703/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          python3 - <<'PY' | tee build765-proof/exact-input.log
+          import json,hashlib,zipfile
+          from pathlib import Path
+          p=Path('stage703')
+          m=json.loads((p/'MANIFEST.json').read_text())
+          v=json.loads((p/'STAGE695-COMPOSITION-PROOF.json').read_text())
+          q=json.loads((p/'STAGE703-COMPOSITION-PROOF.json').read_text())
+          assert not q['productionAcceptance'] and not q['combinedRuntimeTested'] and not q['liveDeploy']
+          assert q['newFlagDefault']=={'pnxterra.stage696.closeScheduled':False} and q['nativeCloseEvidence']['positive']['specificPositive'] is True and not q['nativeCloseEvidence']['inconclusive']['specificPositive']
+          assert set(q['adapter']['changed'])=={'org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class'} and not q['adapter']['added']
+          assert q['adapter']['newSHA256']==m['adapter'] and q['retainedCoreSHA256']==m['core']
+          assert (p/'.pnxterra-nexuz-bench').read_bytes()==b'PNXRTP-NEXUZ-BENCH-v1\n' and not (p/'.pnxterra-nexuz-bench').is_symlink()
+          assert m['status']=='cloud-test-only' and not m['productionAcceptance'] and not m['liveDeploymentAuthorized']
+          assert m['stage695']['actorViewerCleanupAlwaysOn'] and m['stage695']['excludedStage684PlayerHook'] and m['stage695']['explicitPathBoundCloudMarkerRequired']
+          assert not v['productionAcceptance'] and not v['combinedRuntimeAcceptance'] and not v['liveDeploy']
+          assert v['actorComponent']['passSpecificViewerLifetime'] and v['cacheDonorEntryEquality']['identical']
+          assert not (p/'start.sh').exists() and not (p/'.pnxterra-stage695-cloud-test').exists()
+          assert not (p/'engine').exists() and not (p/'plugins/PNX-Terra/journal').exists()
+          assert {q.relative_to(p).as_posix() for q in (p/'worlds').rglob('*') if q.is_file()}=={'worlds/world/config.json'}
+          with zipfile.ZipFile(p/'powernukkitx.jar') as z:
+              assert 'org/powernukkitx/network/process/auth/OfflineSelfSignedChain.class' not in z.namelist()
+              assert hashlib.sha256(z.read('org/powernukkitx/Player.class')).hexdigest()==v['retainedStage680PlayerSHA']
+          with zipfile.ZipFile(p/'plugins/PNX-Terra-1.0.0.jar') as z:
+              assert hashlib.sha256(z.read('org/powernukkitx/terra/crosschunk/runtime/PnxGenerationJournalRuntime.class')).hexdigest()=='b00e63edfae06e3437b807639e68540a04c614557bfd3d3da7b658abed3e0d94'
+          print('P121_STAGE765_EXACT_STAGE703_INPUT identical native baseline, no release')
+          PY
+      - name: Reconstruct final deterministic Stage764 full JARs and independently replay all unchanged entries
+        shell: bash
+        run: |
+          set -euo pipefail
+          S=recovery-r16/candidates/stage764-primitive-coordinate-membership
+          P=recovery-r16/candidates/stage765-fixed12-native-scaffold
+          mkdir stage765-jars
+          python3 "$S/overlay.py" stage703/powernukkitx.jar stage703/plugins/PNX-Terra-1.0.0.jar build765-proof/stage764-build/core-classes build765-proof/stage764-build/adapter-classes stage765-jars/core.jar stage765-jars/adapter.jar build765-proof/overlay-rebuilt.json | tee build765-proof/overlay-rebuilt.log
+          python3 "$P/guard764.py" recheck stage703 build765-proof/stage764-build stage765-jars/core.jar stage765-jars/adapter.jar build765-proof/overlay-rebuilt.json | tee build765-proof/overlay-independent.log
+      - name: Exact source-derived probe, physical verifier contracts and Java25 compile BEFORE native test
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage765-fixed12-native-scaffold
+          python3 "$P/derive.py" | tee build765-proof/derivation.log
+          python3 -B "$P/contracts.py" | tee build765-proof/physical-verifier-contracts.log
+          mkdir stage765-classes
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp stage703/powernukkitx.jar -d stage765-classes build765-derived/Stage765FixedBench.java
+          cp build765-derived/plugin.yml stage765-classes/
+          jar --create --file Stage765FixedBench.jar -C stage765-classes .
+          sha256sum Stage765FixedBench.jar | tee build765-proof/probe.sha
+      - name: Actual traced fixed12 native COMPLETE work and cold restart, same JARs flags except primitive switch
+        env:
+          PNX_SEED: ${{ matrix.seed }}
+          PAIR_ORDER: ${{ matrix.order }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -fc %T /sys/fs/cgroup)" = cgroup2fs
+          mkdir cloud-stage765
+          for mode in $PAIR_ORDER; do
+            test "$mode" = off || test "$mode" = on
+            cg="/sys/fs/cgroup/pnx-stage765-${GITHUB_RUN_ID}-$RANDOM-$mode"
+            sudo mkdir "$cg"
+            echo 6442450944 | sudo tee "$cg/memory.max" >/dev/null
+            echo 0 | sudo tee "$cg/memory.swap.max" >/dev/null
+            echo '300000 100000' | sudo tee "$cg/cpu.max" >/dev/null
+            result=0
+            python3 -u build765-derived/run.py --template stage703 --core stage765-jars/core.jar --adapter stage765-jars/adapter.jar --plugin Stage765FixedBench.jar --seed "$PNX_SEED" --arm "$mode" --trace true --cgroup "$cg" --evidence "pair-evidence/$mode" || result=$?
+            test -d "pair-evidence/$mode" || mkdir "pair-evidence/$mode"
+            echo "$result" > "pair-evidence/$mode/exit.txt"
+            cat "$cg/memory.events" > "pair-evidence/$mode/cgroup-memory-events.txt"
+            cat "$cg/memory.peak" > "pair-evidence/$mode/cgroup-memory-peak.txt"
+            cat "$cg/cpu.stat" > "pair-evidence/$mode/cgroup-cpu-stat.txt"
+            grep -qx "populated 0" "$cg/cgroup.events"
+            sudo rmdir "$cg"
+            # Do not delete test roots: runner is disposable; preserve already-copied physical evidence.
+          done
+      - name: Exact native parity, physical data replay and actual worker mechanism scope (not performance or release)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f build765-derived/analyze.py
+          python3 -B build765-derived/analyze.py pair-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage765-fixed12-mechanism-${{ matrix.seed }}
+          path: |
+            build765-proof/
+            pair-evidence/
+          if-no-files-found: warn
