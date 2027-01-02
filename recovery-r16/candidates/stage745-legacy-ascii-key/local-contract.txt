@@ -1,0 +1,17 @@
+P121_STAGE745_EXACT_FROZEN_METHOD_OVERLAY old=680f03e2e32e1b4eb371ac4c2018031258427eb07038df99f611d27fe0f11357 new=7011a7159d0d96ef2f36dbd727aecc44827b5b4be4b0b4fd3f690607d65c380e kept=44 target=decodeKey
+P121_STAGE745_LOCAL_ARM frozen
+CONTRACT decoder-exact cases=71964 all-single-and-two-byte=true full-ascii=true strict-high-bit=true immutable=true
+P121_STAGE745_LOCAL_ARM off
+P121_STAGE745_KEY_DECODE path=legacy enabled=false tid=1
+CONTRACT decoder-exact cases=71964 all-single-and-two-byte=true full-ascii=true strict-high-bit=true immutable=true
+P121_STAGE745_LOCAL_ARM on
+P121_STAGE745_KEY_DECODE path=ascii enabled=true tid=1
+P121_STAGE745_KEY_DECODE path=legacy enabled=true tid=1
+CONTRACT decoder-exact cases=71964 all-single-and-two-byte=true full-ascii=true strict-high-bit=true immutable=true
+Independent exact inverse: all fields and class attrs by name unchanged, original constant-pool prefix intact, 44 unchanged method_info raw bytes, original decoder code SHA50c000e9ed439040012b125da7e0fb5c248c26fcec9c31566bdd2ede7537fe4f, exception offsets original0000001c001d032c new0010002c0030032c
+Helper SHA d30aa3311f3adaa99b0c265fe3864228d9c5433ccd6a4881366ec6270fcc5645 length2104
+Generated fixture sources SHA2da0a1e422bea9abc94632a20e6947d3d0ef8db1757b00ec5dc4be184279baca /75a4ac3b445f2ab0d2fda7e19b160fbe7bee0039d161ac871e20a609c60038d9
+Stage745 analyzer syntax + exact Stage706 nested network expectation PASS
+Stage745 YAML, Bash syntax and Python AST all PASS
+Stage745 physical actual byte parser synthetic valid+CRC corrupted controls PASS
+Scope: actual Java21 native adapter classes, in-memory decoder-only contract. No native world/owner timing or physical native shard writes locally. Java25 CI required.
