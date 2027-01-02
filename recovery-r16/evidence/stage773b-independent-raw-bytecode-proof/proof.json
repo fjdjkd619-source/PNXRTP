@@ -1,0 +1,140 @@
+{
+  "allowedChangedMethods": 13,
+  "artifactSHA": "f8c2c6c10b7b1029409bc6518b2a6275ed6d4bb5b3fbe3ebd766d905a43997c3",
+  "classCounts": {
+    "NativeTerraOfflineSpawnProbe$Cell.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 9
+    },
+    "NativeTerraOfflineSpawnProbe$Column.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 6
+    },
+    "NativeTerraOfflineSpawnProbe$CooperativeGuide.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 3
+    },
+    "NativeTerraOfflineSpawnProbe$EdgeMotion.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 3
+    },
+    "NativeTerraOfflineSpawnProbe$GroundSnapshot.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 18
+    },
+    "NativeTerraOfflineSpawnProbe$PeerSample.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 15
+    },
+    "NativeTerraOfflineSpawnProbe$RoutePlanner$Node.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 7
+    },
+    "NativeTerraOfflineSpawnProbe$RoutePlanner$TrailCell.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 8
+    },
+    "NativeTerraOfflineSpawnProbe$RoutePlanner$TrailEdge.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 7
+    },
+    "NativeTerraOfflineSpawnProbe$RoutePlanner.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 12
+    },
+    "NativeTerraOfflineSpawnProbe$Step.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 10
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler$ChainOutcome.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 8
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler$ClientJwtValidationResult.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 8
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler$ClientOutcome.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 6
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler$Credentials.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 8
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier.class": {
+      "allowedChanged": [],
+      "changed": 0,
+      "relocated": 0,
+      "same": 1
+    },
+    "org/powernukkitx/network/process/handler/LoginHandler.class": {
+      "allowedChanged": [
+        "applyChain(Lorg/powernukkitx/network/process/handler/LoginHandler$ChainOutcome;Lorg/powernukkitx/network/process/handler/LoginHandler$Credentials;Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;)V",
+        "completeLogin(Lorg/powernukkitx/network/process/handler/LoginHandler$ClientOutcome;Lorg/cloudburstmc/protocol/bedrock/util/ChainValidationResult$IdentityClaims;ZLorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;)V",
+        "failLogin(Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;Lorg/cloudburstmc/protocol/bedrock/data/DisconnectFailReason;Ljava/lang/String;)V",
+        "handle(Lorg/cloudburstmc/protocol/bedrock/packet/LoginPacket;Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;)V",
+        "lambda$offLoop$0(Lorg/powernukkitx/network/process/PlayerSessionHolder;Ljava/lang/String;Lorg/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier;Lio/netty/channel/EventLoop;Lorg/powernukkitx/Server;Ljava/util/function/Consumer;)V",
+        "lambda$offLoop$0(Lorg/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier;Lio/netty/channel/EventLoop;Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;Ljava/util/function/Consumer;)V",
+        "lambda$offLoop$1(Lorg/powernukkitx/network/process/PlayerSessionHolder;Ljava/lang/String;Lorg/powernukkitx/Server;)V",
+        "lambda$offLoop$1(Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;)V",
+        "lambda$offLoop$2(Lorg/powernukkitx/network/process/PlayerSessionHolder;Ljava/lang/String;Ljava/util/function/Consumer;Ljava/lang/Object;)V",
+        "lambda$offLoop$2(Lorg/powernukkitx/network/process/PlayerSessionHolder;Ljava/util/function/Consumer;Ljava/lang/Object;)V",
+        "offLoop(Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;Ljava/lang/String;Lorg/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier;Ljava/util/function/Consumer;)V",
+        "offLoop(Lorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;Lorg/powernukkitx/network/process/handler/LoginHandler$ThrowingSupplier;Ljava/util/function/Consumer;)V",
+        "validate(Lorg/powernukkitx/network/process/handler/LoginHandler$Credentials;ZLorg/powernukkitx/network/process/PlayerSessionHolder;Lorg/powernukkitx/Server;)V"
+      ],
+      "changed": 13,
+      "relocated": 11,
+      "same": 13
+    }
+  },
+  "nativeRun": false,
+  "sameMethods": 142,
+  "selected": false,
+  "selectedClasses": 17,
+  "unallowed": {},
+  "validateChainExact": true,
+  "validateChainRelocation": {
+    "handlerCount": 0,
+    "instructionCount": 78,
+    "newCodeBytes": 173,
+    "newCodeSHA": "0c0bcef1a013cbdf26605ddf30c7c864ea6ce84b5140dca7c0d99ab3184429d9",
+    "oldCodeBytes": 173,
+    "oldCodeSHA": "b810fc78914df68a58e8002f1a1cd59f2bb0f733a635a0893cb455867a4ba949",
+    "relocatedInstructionCount": 0,
+    "semanticSHA": "2580d968d93bdf0159042f41fdf60d2920b0bc87d7d637f7121ca276c2828c5f",
+    "stackMapFrames": 7,
+    "widthOpcodeChanges": []
+  }
+}
