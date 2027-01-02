@@ -1,0 +1,536 @@
+{
+  "scope": "Cloud-only build/bytecode contract, not native motion or release",
+  "originalCore": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+  "kit": "2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8",
+  "candidateCore": "4e7051e762641d414a1a9f6b76b5362509fddbadeb6a46ba04adaf30e150d29f",
+  "originalClassHashes": {
+    "org/powernukkitx/level/Level": "1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01",
+    "org/powernukkitx/level/Level$ColdGenerationReservation": "a43191fc8147b5af611e0a76a32552879fa192e057808dff19ccc07547d56e10",
+    "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation": "f6fb234f2fadba77ca8026c524f6f614793ca581b57ee6102ff0052ed4870b47"
+  },
+  "candidateClassHashes": {
+    "org/powernukkitx/level/Level": "b2be4048fb7bf2ef39494ce82cfbed426dd12ec8567b3652c6993cc5bb3f9559",
+    "org/powernukkitx/level/Level$ColdGenerationReservation": "55fc37452725f9bb16af6ccb231f303abcc25a846b68aaa0c0f2b5e45ca3b4fd",
+    "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation": "a185fb41f65cf1554b3344e03c060f3d454cdaabeed73b6886d295dc400220b2",
+    "org/powernukkitx/level/Stage740PrivateAccessFlag": "52830e875c00a1a882069d9998491e8f5b2d017ddc26235f784f61b6c5ed980e"
+  },
+  "inventory": {
+    "jarCount": 42,
+    "classCount": 51151,
+    "fieldNameHits": [
+      [
+        "powernukkitx.jar",
+        "org/powernukkitx/level/Level$ColdGenerationReservation.class",
+        "a43191fc8147b5af611e0a76a32552879fa192e057808dff19ccc07547d56e10"
+      ],
+      [
+        "powernukkitx.jar",
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation.class",
+        "f6fb234f2fadba77ca8026c524f6f614793ca581b57ee6102ff0052ed4870b47"
+      ],
+      [
+        "powernukkitx.jar",
+        "org/powernukkitx/level/Level.class",
+        "1a552e66df4e575de9afbd294399ea0e493179138ecf2295a830045e582d3e01"
+      ]
+    ],
+    "uses": [
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "<init>",
+          "(Lorg/powernukkitx/Server;Ljava/lang/String;Ljava/lang/String;ILorg/powernukkitx/level/format/LevelProviderFactory;Lorg/powernukkitx/level/format/LevelConfig$GeneratorConfig;)V"
+        ],
+        "coldGenerationAccess",
+        "init",
+        626
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "<init>",
+          "(Lorg/powernukkitx/Server;Ljava/lang/String;Ljava/lang/String;ILorg/powernukkitx/level/format/LevelProviderFactory;Lorg/powernukkitx/level/format/LevelConfig$GeneratorConfig;)V"
+        ],
+        "nativeEnvelopeAccess",
+        "init",
+        637
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "enqueueOwnedNormalUpdates",
+          "(Ljava/util/List;Ljava/util/Map;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;Lorg/powernukkitx/level/Level$WarmGenerationEffects;)Lorg/powernukkitx/level/OwnedNormalUpdateBatch;"
+        ],
+        "coldGenerationAccess",
+        "get",
+        26
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "enqueueOwnedNormalUpdates",
+          "(Ljava/util/List;Ljava/util/Map;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;Lorg/powernukkitx/level/Level$WarmGenerationEffects;)Lorg/powernukkitx/level/OwnedNormalUpdateBatch;"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        38
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "isScopedColdGenerationOwner",
+          "(Lorg/powernukkitx/level/format/IChunk;)Z"
+        ],
+        "coldGenerationAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "isScopedColdGenerationOwner",
+          "(Lorg/powernukkitx/level/format/IChunk;)Z"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        41
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "isColdSettlementScope",
+          "(Lorg/powernukkitx/level/format/Chunk;)Z"
+        ],
+        "coldGenerationAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "hasPrivateColdAccess",
+          "()Z"
+        ],
+        "coldGenerationAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "hasPrivateColdAccess",
+          "()Z"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        14
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "allowsNativeEnvelopeEffectWrite",
+          "(Lorg/powernukkitx/level/format/Chunk;Lorg/powernukkitx/block/BlockState;I)Z"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "scopedColdChunk",
+          "(IIZ)Lorg/powernukkitx/level/format/Chunk;"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "scopedColdChunk",
+          "(IIZ)Lorg/powernukkitx/level/format/Chunk;"
+        ],
+        "coldGenerationAccess",
+        "get",
+        79
+      ],
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "scheduleUpdate",
+          "(Lorg/powernukkitx/block/Block;Lorg/powernukkitx/math/Vector3;IIZZ)V"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        4
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "coldGenerationAccess",
+        "get",
+        11
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "coldGenerationAccess",
+        "set",
+        35
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        58
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        72
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "get",
+        25
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "set",
+        98
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        258
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        278
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "get",
+        39
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "set",
+        110
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        236
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "coldGenerationAccess",
+        "remove",
+        256
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        18
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "coldGenerationAccess",
+        "get",
+        31
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "nativeEnvelopeAccess",
+        "set",
+        56
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "nativeEnvelopeAccess",
+        "remove",
+        79
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "nativeEnvelopeAccess",
+        "remove",
+        93
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        65
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "coldGenerationAccess",
+        "get",
+        78
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "nativeEnvelopeAccess",
+        "set",
+        169
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "nativeEnvelopeAccess",
+        "remove",
+        230
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "nativeEnvelopeAccess",
+        "remove",
+        250
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "requireSettlementAdmission",
+          "()V"
+        ],
+        "nativeEnvelopeAccess",
+        "get",
+        39
+      ]
+    ]
+  },
+  "proof": {
+    "unchangedMethodBodiesAndAttrs": {
+      "org/powernukkitx/level/Level": 608,
+      "org/powernukkitx/level/Level$ColdGenerationReservation": 13,
+      "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation": 63
+    },
+    "changedInverseExact": [
+      {
+        "owner": "org/powernukkitx/level/Level",
+        "method": [
+          "<init>",
+          "(Lorg/powernukkitx/Server;Ljava/lang/String;Ljava/lang/String;ILorg/powernukkitx/level/format/LevelProviderFactory;Lorg/powernukkitx/level/format/LevelConfig$GeneratorConfig;)V"
+        ],
+        "originalCodeSHA": "2fe49d45d82d9370b73c7127ac83145b435feabc98dae6c57dd6eba07a7bb2fa",
+        "newCodeSHA": "4c49bbc867b207c2143c4d3b2412f1c81ad20a1fd5b21d11be45566f799a1119",
+        "removedInstructions": 3
+      },
+      {
+        "owner": "org/powernukkitx/level/Level",
+        "method": [
+          "hasPrivateColdAccess",
+          "()Z"
+        ],
+        "originalCodeSHA": "4f5aaa6cd43a6778b6724e45562fbb17011739290c1dab07c0f9b8f204238070",
+        "newCodeSHA": "0cc24c77de2b6ad9d08328c8c3648075402ea13aecd831721912fe89c35b2825",
+        "removedInstructions": 18
+      },
+      {
+        "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+        "method": [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "originalCodeSHA": "92f043d7a3ae9aa9992dfe68ae24217a2e87eb89a249e82b8288003cbf251065",
+        "newCodeSHA": "c8b5e849c7e322f15b5097a4601ac117e418548666c51b8a2eca6bbfd36c63a4",
+        "removedInstructions": 5
+      },
+      {
+        "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+        "method": [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "originalCodeSHA": "5cdb33cafdd66f9b8baaa2dd4cb58a501605dd749427506d73c4c77a891797db",
+        "newCodeSHA": "e7c40b6d44a9c39fd1dd8589fcb12af82e2748171dd42a9e3e118a76c5f6d971",
+        "removedInstructions": 5
+      },
+      {
+        "owner": "org/powernukkitx/level/Level$ColdGenerationReservation",
+        "method": [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "originalCodeSHA": "aafbcbfaf2fa577dd3e3ecf75ac164f092b9e7c599021e9eb9f045e34195f825",
+        "newCodeSHA": "c96289b077935c0a11b7fe50860a88e04fd890031067ff6effed8a0c92c44d3a",
+        "removedInstructions": 5
+      },
+      {
+        "owner": "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        "method": [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "originalCodeSHA": "c34d0baa0571848feee4c5c8a88d078e495c5d9d9c9a86612c10a8f027b9454f",
+        "newCodeSHA": "1c92a37e1c9a4d412fd535af622b8cc723a90427751402411f929bc357821fc3",
+        "removedInstructions": 5
+      },
+      {
+        "owner": "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        "method": [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "originalCodeSHA": "366311fee2c080a5f03487a19198d29428a6853c4cf47e734517fcb806a3e5ee",
+        "newCodeSHA": "746c1761f9efd7806352233479eab5eda9b4fa4ab9e4430d393c3e5458c2bbef",
+        "removedInstructions": 5
+      }
+    ],
+    "writes": [
+      [
+        "org/powernukkitx/level/Level",
+        [
+          "<init>",
+          "(Lorg/powernukkitx/Server;Ljava/lang/String;Ljava/lang/String;ILorg/powernukkitx/level/format/LevelProviderFactory;Lorg/powernukkitx/level/format/LevelConfig$GeneratorConfig;)V"
+        ],
+        "stage740PrivateAccessInitialized"
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "inPrivateRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "stage740EverEnteredPrivateColdScope"
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "commitSettledInternal",
+          "(Lorg/powernukkitx/level/OwnedNormalUpdateBatch;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "stage740EverEnteredPrivateColdScope"
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdGenerationReservation",
+        [
+          "releaseVerifiedHeldSettlement",
+          "(Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;Lorg/powernukkitx/level/Level$ColdGenerationReservation$SettlementCheckpoint;)V"
+        ],
+        "stage740EverEnteredPrivateColdScope"
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "inDispatchRuntime",
+          "(Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+        ],
+        "stage740EverEnteredPrivateColdScope"
+      ],
+      [
+        "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation",
+        [
+          "settleEffectsDurable",
+          "(Ljava/lang/String;Lorg/powernukkitx/level/OwnedNormalUpdateBatch$BeforeFirstEffect;)Lorg/powernukkitx/level/format/GenerationEnvelopePhaseReceipt;"
+        ],
+        "stage740EverEnteredPrivateColdScope"
+      ]
+    ]
+  },
+  "unchangedJarEntries": 44350,
+  "changedEntries": [
+    "org/powernukkitx/level/Level$ColdGenerationReservation.class",
+    "org/powernukkitx/level/Level$ColdNativeEnvelopeReservation.class",
+    "org/powernukkitx/level/Level.class"
+  ],
+  "addedEntry": "org/powernukkitx/level/Stage740PrivateAccessFlag.class"
+}

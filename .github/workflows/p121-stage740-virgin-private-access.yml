@@ -1,0 +1,121 @@
+name: P121 Stage740 exact virgin private-access guard build contract (cloud only)
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['recovery-r16/candidates/stage740-virgin-private-access/**','.github/workflows/p121-stage740-virgin-private-access.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-build-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download exact archived Stage703b kit, not a deployed server
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage740-download stage740-base stage740-output stage740-evidence
+          curl -fsSL --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/18424709368/zip" -o stage740-download/outer.zip
+          echo '5eceb5bcf148fb154b2679de2968b67741809a9b9d0a75611b34bd4017ead722  stage740-download/outer.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('stage740-download/outer.zip') as z:
+              assert z.testzip() is None
+              member='stage703-built/PNXRTP-STAGE703-CLOUD-TEST-ONLY.zip'
+              assert member in z.namelist()
+              with open('stage740-download/kit.zip','xb') as f:f.write(z.read(member))
+          PY
+          echo '2787f991ba6740e6cce087d635704dca04ae7e84f043ed9ac2da381417e630a8  stage740-download/kit.zip' | sha256sum -c
+          unzip -tq stage740-download/kit.zip
+          unzip -q stage740-download/kit.zip -d stage740-base
+          (cd stage740-base && sha256sum -c SHA256SUMS --quiet && sha256sum -c ENGINE_SHA256SUMS --quiet)
+          echo '89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02  stage740-base/powernukkitx.jar' | sha256sum -c
+          echo '6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0  stage740-base/plugins/PNX-Terra-1.0.0.jar' | sha256sum -c
+          test "$(git hash-object src/main/java/org/powernukkitx/level/Level.java)" = 22cc152d6cf79edda366f2273e81d165e3587266
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('stage740-base')
+          m=json.loads((p/'MANIFEST.json').read_text())
+          assert m['status']=='cloud-test-only' and not m['productionAcceptance'] and not m['liveDeploymentAuthorized']
+          assert not (p/'worlds/world/db').exists() and not (p/'plugins/PNX-Terra/journal').exists()
+          PY
+      - name: Exact source and frozen bytecode transformation; independent inverse and ZIP proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage740-virgin-private-access
+          C=stage740-base/powernukkitx.jar
+          mkdir -p stage740-classes/{tools,candidate,contracts}
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -cp "$C" -d stage740-classes/tools "$P/Transform740.java"
+          java -Xverify:all -cp "stage740-classes/tools:$C" Transform740 "$C" stage740-classes/candidate | tee stage740-evidence/transform.log
+          python3 "$P/audit.py" stage740-download/kit.zip "$C" stage740-classes/candidate stage740-output/core-TEST-ONLY.jar | tee stage740-evidence/independent-audit.json
+          python3 - <<'PY' | tee stage740-evidence/negative-proof.log
+          import importlib.util,pathlib,zipfile
+          p=pathlib.Path('recovery-r16/candidates/stage740-virgin-private-access/audit.py')
+          spec=importlib.util.spec_from_file_location('audit740',p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          kit=pathlib.Path('stage740-download/kit.zip').read_bytes();core=pathlib.Path('stage740-base/powernukkitx.jar').read_bytes()
+          def reject(fn,label):
+              try:fn()
+              except AssertionError:print('P121_STAGE740_NEGATIVE_PASS',label)
+              else:raise AssertionError('unexpected acceptance '+label)
+          reject(lambda:m.audit_original(kit+b'?',core),'changed-kit')
+          reject(lambda:m.audit_original(kit,core+b'?'),'changed-core')
+          with zipfile.ZipFile('stage740-base/powernukkitx.jar') as z:
+              classes={o:m.Klass(z.read(o+'.class')) for o in m.BEFORE}
+          replacements={o:(pathlib.Path('stage740-classes/candidate')/(o+'.class')).read_bytes() for o in m.AFTER}
+          for owner in m.AFTER:
+              changed=dict(replacements);changed[owner]=changed[owner]+b'?'
+              reject(lambda:m.audit_patch(classes,changed),'changed-class '+owner)
+          PY
+          test "$(grep -c '^P121_STAGE740_NEGATIVE_PASS ' stage740-evidence/negative-proof.log)" = 6
+      - name: Actual native class contract on Java25 (frozen/OFF/ON/trace)
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=recovery-r16/candidates/stage740-virgin-private-access
+          javac --release 25 -proc:none -implicit:none -sourcepath '' -d stage740-classes/contracts "$P/GuardContracts740.java"
+          T=stage740-classes/contracts
+          for mode in frozen off on on-trace; do
+            C=stage740-output/core-TEST-ONLY.jar; f=false; t=false
+            if test "$mode" = frozen; then C=stage740-base/powernukkitx.jar; fi
+            if test "$mode" = on || test "$mode" = on-trace; then f=true; fi
+            if test "$mode" = on-trace; then t=true; fi
+            java -Xmx1024m -Xverify:all -Dpnxterra.fixture.stage740.privateAccessFastReject="$f" -Dpnxterra.fixture.stage740.privateAccessTrace="$t" -cp "$T:$C" GuardContracts740 "$mode" | tee "stage740-evidence/contract-$mode.log"
+            grep -qx 'CONTRACT PASS' "stage740-evidence/contract-$mode.log"
+            if test "$f" = true; then gets=0; else gets=2; fi
+            grep -qx "P121_STAGE740_GUARD_CONTRACT mode=$mode checks=15 surrogate=false otherColdGets=$gets otherEnvelopeGets=$gets" "stage740-evidence/contract-$mode.log"
+          done
+          for mode in off on on-trace; do
+            diff -u <(grep '^CONTRACT ' stage740-evidence/contract-frozen.log) <(grep '^CONTRACT ' "stage740-evidence/contract-$mode.log")
+          done
+          for mode in frozen off on; do
+            test "$(grep -c '^P121_STAGE740_PRIVATE_ACCESS ' "stage740-evidence/contract-$mode.log" || true)" = 0
+          done
+          python3 - <<'PY'
+          import collections,re,pathlib
+          rows=[re.fullmatch(r'P121_STAGE740_PRIVATE_ACCESS levelIdentity=(-?\d+) entry=(true|false) atMs=(\d+) tid=(\d+)',x)
+                for x in pathlib.Path('stage740-evidence/contract-on-trace.log').read_text().splitlines() if x.startswith('P121_STAGE740_PRIVATE_ACCESS ')]
+          assert len(rows)==4 and all(rows)
+          by=collections.defaultdict(list)
+          for m in rows:by[m[1]].append(m[2])
+          assert sorted(sorted(x) for x in by.values())==[['false'],['false'],['false','true']]
+          PY
+          echo 'P121_STAGE740_BUILD_CONTRACT_PASS no native world, no movement, no release'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage740-build-contract-TEST-ONLY
+          path: |
+            stage740-evidence/
+            stage740-classes/candidate/
+          if-no-files-found: warn
+          compression-level: 6
