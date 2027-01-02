@@ -1,0 +1,3109 @@
+{
+  "scope": "Stage743 forensic archive. Actual hosted cloud loopback; no Nexuz, no release, no production mutation.",
+  "run": 53237234915,
+  "runHead": "d015ffadf8f3cdf8150427a10b44060f3ee340c6",
+  "sourceExact": {
+    "kitArtifact": 18424709368,
+    "coreJarSha256": "89883c31b95fc61b302645da2eeb3c78d424b4638ec075389eb85512ca335a02",
+    "adapterJarSha256": "6d4fd312a0982e4abeb0408814c5301f65b3c7fcaac2d81ac182582d60abcce0",
+    "requestAge": "GenerationRequest constructor stores final createdNanos from System.nanoTime. getDiagnostic subtracts from current nanoTime; per-native-state registered object age, not broad demand age or continuous queue residency.",
+    "deferrals": "refill: polls all pending; pollPending clears queued. Removes mismatched/dependency/physical-blocked requests before Candidate. Sorts viable Candidates (view/region and scoped readiness), launches until available highWater slots exhausted, increments deferrals only remaining still registered Candidates and re-enqueues same object. Therefore observed old ready state0 request with 119/125 deferrals lost selection to other ready candidates that many times; not evidence of exactly continuous wait or CPU starvation.",
+    "fairness": "readiness focus score state0=32+Chebyshev distance and state2=2+distance within conservative reach+1; state4+ root-neighbor scores0/1; when scoped live snapshot nonempty, 1 per 8 interleave opportunities oldest createdNanos while remaining use rank. Base comparator view/region score alone. Opportunity counted before launch outcomes; exact prior rank and actual winning candidates not logged."
+  },
+  "method": "Downloaded both artifact bytes, SHA matched metadata, ZIP CRC/all unique 56 entries. Re-executed exact Stage743 analyzer in memory against original raw files using independent Abseil hardware CRC32C (123456789 vector e3069283), all arms exactly matched stored diagnostic JSON. Physical gzip/hash/CRC every frame, version/sequence and ACK maps matched. Stage735b strict output independently inspected; no red waived.",
+  "seeds": {
+    "999": {
+      "artifactId": 18441167528,
+      "artifactSha256": "3aa0512ce12a3931682239dbdabadf9f483637c7642735a96ede7b67b598f3b3",
+      "entries": 56,
+      "originalExit": "1",
+      "arms": {
+        "off": {
+          "independentStoppedWAL": {
+            "rawSha256": "4828412e21b9ec9846a700ab4ed246cfc52e637dc31d99df347d0c445c6b4794",
+            "gzipSha256": "08b33336f55745d157d52b7acad888c9165aa26051570ec12d81d4ad808aecfb",
+            "rawBytes": 45054495,
+            "frames": 109442,
+            "types": {
+              "1": 108350,
+              "2": 484,
+              "3": 484,
+              "4": 124
+            },
+            "ackCount": 124,
+            "ackMapSha256": "95cce25810306d90b044ccf497bd7d9645118bc0a67aa74eeb0f281824718f2a",
+            "ackWorlds": [
+              "world|999|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            888834333
+          ],
+          "attempts": 13,
+          "statuses": {
+            "snapshot": 13
+          },
+          "positiveSharedMotionSnapshots": 12,
+          "positiveDistinctBlockers": 4,
+          "allIncompleteObservations": {
+            "stable_unregistered_dependency_observed_blocked": 21,
+            "registered_queued_dependency_observed_ready": 10,
+            "stable_unregistered_other_snapshot": 2,
+            "active_or_suspended_native_phase": 3
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "stable_unregistered_dependency_observed_blocked": 21,
+            "registered_queued_dependency_observed_ready": 10,
+            "stable_unregistered_other_snapshot": 2,
+            "active_or_suspended_native_phase": 2
+          },
+          "acceptedReadyQueuedAgeMillis": [
+            154904,
+            156885,
+            158955,
+            160958,
+            1902,
+            1902,
+            163884,
+            165884,
+            1640,
+            10201
+          ],
+          "maxAcceptedReadyQueuedAgeMillis": 165884,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-6@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6347,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-6@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6381,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6374,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 154904,
+              "deferrals": 114,
+              "atMs": 1798858422990,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6440,
+                "02:53:51"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-2@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6339,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858422990,
+              "done": [
+                6306,
+                "02:53:49"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-6@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6347,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-6@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6381,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6374,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 156885,
+              "deferrals": 114,
+              "atMs": 1798858424971,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6440,
+                "02:53:51"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-2@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6339,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858424971,
+              "done": [
+                6306,
+                "02:53:49"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6347,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6381,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6374,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 158955,
+              "deferrals": 115,
+              "atMs": 1798858427041,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6440,
+                "02:53:51"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-2",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6339,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,0",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858427041,
+              "done": [
+                6306,
+                "02:53:49"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6347,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6381,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6374,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 160958,
+              "deferrals": 115,
+              "atMs": 1798858429044,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6440,
+                "02:53:51"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-2",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "NEEDS_STRUCTURE_PP",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": true,
+              "age": 1902,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6339,
+                "02:53:50"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,0",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "NEEDS_STRUCTURE_PP",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": true,
+              "age": 1902,
+              "deferrals": 0,
+              "atMs": 1798858429044,
+              "done": [
+                6306,
+                "02:53:49"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 163884,
+              "deferrals": 118,
+              "atMs": 1798858431969,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 6,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 165884,
+              "deferrals": 119,
+              "atMs": 1798858433970,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6909,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 7,
+              "target": [
+                5,
+                -4
+              ],
+              "anchor": "9,-8",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-9@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858435970,
+              "done": [
+                6803,
+                "02:54:00"
+              ],
+              "barrierNext": [
+                6809,
+                "ready",
+                "02:54:00"
+              ]
+            },
+            {
+              "row": 8,
+              "target": [
+                5,
+                -4
+              ],
+              "anchor": "9,-8",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "NEEDS_STRUCTURE_PP",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": true,
+              "age": 1640,
+              "deferrals": 0,
+              "atMs": 1798858438970,
+              "done": [
+                6803,
+                "02:54:00"
+              ],
+              "barrierNext": [
+                6809,
+                "ready",
+                "02:54:00"
+              ]
+            },
+            {
+              "row": 9,
+              "target": [
+                7,
+                -4
+              ],
+              "anchor": "11,-7",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858440970,
+              "done": [
+                6907,
+                "02:54:03"
+              ],
+              "barrierNext": [
+                6910,
+                "ready",
+                "02:54:03"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                7,
+                -5
+              ],
+              "anchor": "11,-9",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "NEEDS_STRUCTURE_PP",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": true,
+              "age": 10201,
+              "deferrals": 13,
+              "atMs": 1798858453970,
+              "done": [
+                7597,
+                "02:54:21"
+              ],
+              "barrierNext": [
+                7601,
+                "ready",
+                "02:54:21"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                7,
+                -5
+              ],
+              "anchor": "11,-9",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858456969,
+              "done": [
+                7597,
+                "02:54:21"
+              ],
+              "barrierNext": [
+                7601,
+                "ready",
+                "02:54:21"
+              ]
+            }
+          ]
+        },
+        "off-cold": {
+          "independentStoppedWAL": {
+            "rawSha256": "dece3bcd298b9d76c1e59f3ad0c331b6cbcb02f737924bbefe4c70fd17ad328e",
+            "gzipSha256": "3355e88c4ead02fa1a6a211f4258cfc6aee5a6fec8c3e08768a8aa7eb2a8db78",
+            "rawBytes": 64665658,
+            "frames": 160017,
+            "types": {
+              "1": 158437,
+              "2": 677,
+              "3": 677,
+              "4": 226
+            },
+            "ackCount": 226,
+            "ackMapSha256": "786400c0289b09ecae24ecc65ed2ab24cc492a890af2b727d11e08c9eaf5df86",
+            "ackWorlds": [
+              "world|999|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            1500763336
+          ],
+          "attempts": 16,
+          "statuses": {
+            "snapshot": 15,
+            "barrier-raced": 1
+          },
+          "positiveSharedMotionSnapshots": 14,
+          "positiveDistinctBlockers": 5,
+          "allIncompleteObservations": {
+            "registered_queued_dependency_observed_ready": 1,
+            "stable_unregistered_other_snapshot": 2,
+            "active_or_suspended_native_phase": 5,
+            "stable_unregistered_dependency_observed_blocked": 12
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "registered_queued_dependency_observed_ready": 1,
+            "stable_unregistered_other_snapshot": 2,
+            "stable_unregistered_dependency_observed_blocked": 12,
+            "active_or_suspended_native_phase": 3
+          },
+          "acceptedReadyQueuedAgeMillis": [
+            76145
+          ],
+          "maxAcceptedReadyQueuedAgeMillis": 76145,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                9,
+                -1
+              ],
+              "anchor": "13,3",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 76145,
+              "deferrals": 65,
+              "atMs": 1798858590402,
+              "done": [
+                1911,
+                "02:56:34"
+              ],
+              "barrierNext": [
+                1916,
+                "ready",
+                "02:56:34"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                9,
+                -1
+              ],
+              "anchor": "13,3",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858592392,
+              "done": [
+                1911,
+                "02:56:34"
+              ],
+              "barrierNext": [
+                1916,
+                "ready",
+                "02:56:34"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                9,
+                0
+              ],
+              "anchor": "13,4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858601393,
+              "done": [
+                2372,
+                "02:56:47"
+              ],
+              "barrierNext": [
+                2380,
+                "ready",
+                "02:56:47"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                9,
+                0
+              ],
+              "anchor": "13,4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858604391,
+              "done": [
+                2372,
+                "02:56:47"
+              ],
+              "barrierNext": [
+                2380,
+                "ready",
+                "02:56:47"
+              ]
+            },
+            {
+              "row": 6,
+              "target": [
+                9,
+                0
+              ],
+              "anchor": "13,4",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858606392,
+              "done": [
+                2372,
+                "02:56:47"
+              ],
+              "barrierNext": [
+                2380,
+                "ready",
+                "02:56:47"
+              ]
+            },
+            {
+              "row": 7,
+              "target": [
+                12,
+                -2
+              ],
+              "anchor": "16,2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "16,3@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858609392,
+              "done": [
+                2769,
+                "02:56:54"
+              ],
+              "barrierNext": [
+                2771,
+                "ready",
+                "02:56:54"
+              ]
+            },
+            {
+              "row": 8,
+              "target": [
+                12,
+                -2
+              ],
+              "anchor": "16,2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "16,3@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858611394,
+              "done": [
+                2769,
+                "02:56:54"
+              ],
+              "barrierNext": [
+                2771,
+                "ready",
+                "02:56:54"
+              ]
+            },
+            {
+              "row": 9,
+              "target": [
+                12,
+                -2
+              ],
+              "anchor": "16,2",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858613399,
+              "done": [
+                2769,
+                "02:56:54"
+              ],
+              "barrierNext": [
+                2771,
+                "ready",
+                "02:56:54"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858625391,
+              "done": [
+                3322,
+                "02:57:10"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858625391,
+              "done": [
+                3291,
+                "02:57:10"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-3@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858625391,
+              "done": [
+                3345,
+                "02:57:11"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-8@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858627395,
+              "done": [
+                3322,
+                "02:57:10"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-5@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858627395,
+              "done": [
+                3291,
+                "02:57:10"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858627395,
+              "done": [
+                3345,
+                "02:57:11"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 12,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-7",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858629534,
+              "done": [
+                3322,
+                "02:57:10"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 12,
+              "target": [
+                14,
+                -5
+              ],
+              "anchor": "18,-2",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858629534,
+              "done": [
+                3345,
+                "02:57:11"
+              ],
+              "barrierNext": [
+                3362,
+                "ready",
+                "02:57:11"
+              ]
+            },
+            {
+              "row": 14,
+              "target": [
+                14,
+                1
+              ],
+              "anchor": "18,4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "17,5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858646391,
+              "done": [
+                4125,
+                "02:57:32"
+              ],
+              "barrierNext": [
+                4141,
+                "ready",
+                "02:57:32"
+              ]
+            },
+            {
+              "row": 15,
+              "target": [
+                14,
+                1
+              ],
+              "anchor": "18,4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "17,5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858649391,
+              "done": [
+                4125,
+                "02:57:32"
+              ],
+              "barrierNext": [
+                4141,
+                "ready",
+                "02:57:32"
+              ]
+            }
+          ]
+        },
+        "on": {
+          "independentStoppedWAL": {
+            "rawSha256": "7f3de7238d52119bc02c42422f4ce0c56a65306253c9acf5d2f79019637c158f",
+            "gzipSha256": "39755fabb340765002aceb71fd3aa66f17f095e47f8eb4b278991fcdcaf360e1",
+            "rawBytes": 50488536,
+            "frames": 120800,
+            "types": {
+              "1": 119615,
+              "2": 525,
+              "3": 525,
+              "4": 135
+            },
+            "ackCount": 135,
+            "ackMapSha256": "a2cb6c3e4d0f7d06317a86787cf97fd26a247d06f7300b85caf847b78565e775",
+            "ackWorlds": [
+              "world|999|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            152038515
+          ],
+          "attempts": 16,
+          "statuses": {
+            "snapshot": 16
+          },
+          "positiveSharedMotionSnapshots": 12,
+          "positiveDistinctBlockers": 5,
+          "allIncompleteObservations": {
+            "stable_unregistered_dependency_observed_blocked": 6,
+            "registered_queued_dependency_observed_ready": 1,
+            "active_or_suspended_native_phase": 2,
+            "stable_unregistered_other_snapshot": 3
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "stable_unregistered_dependency_observed_blocked": 6,
+            "registered_queued_dependency_observed_ready": 1,
+            "active_or_suspended_native_phase": 2,
+            "stable_unregistered_other_snapshot": 3
+          },
+          "acceptedReadyQueuedAgeMillis": [
+            3211
+          ],
+          "maxAcceptedReadyQueuedAgeMillis": 3211,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "11,-8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857951157,
+              "done": [
+                8189,
+                "02:46:30"
+              ],
+              "barrierNext": [
+                8190,
+                "ready",
+                "02:46:30"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "11,-8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857953145,
+              "done": [
+                8189,
+                "02:46:30"
+              ],
+              "barrierNext": [
+                8190,
+                "ready",
+                "02:46:30"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "11,-8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857956143,
+              "done": [
+                8189,
+                "02:46:30"
+              ],
+              "barrierNext": [
+                8190,
+                "ready",
+                "02:46:30"
+              ]
+            },
+            {
+              "row": 4,
+              "target": [
+                9,
+                -1
+              ],
+              "anchor": "13,3",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "NEEDS_STRUCTURE_PP",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": true,
+              "age": 3211,
+              "deferrals": 3,
+              "atMs": 1798857965145,
+              "done": [
+                7372,
+                "02:46:11"
+              ],
+              "barrierNext": [
+                7375,
+                "ready",
+                "02:46:11"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                9,
+                -1
+              ],
+              "anchor": "13,3",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857968141,
+              "done": [
+                7372,
+                "02:46:11"
+              ],
+              "barrierNext": [
+                7375,
+                "ready",
+                "02:46:11"
+              ]
+            },
+            {
+              "row": 6,
+              "target": [
+                9,
+                -1
+              ],
+              "anchor": "13,3",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857970142,
+              "done": [
+                7372,
+                "02:46:11"
+              ],
+              "barrierNext": [
+                7375,
+                "ready",
+                "02:46:11"
+              ]
+            },
+            {
+              "row": 7,
+              "target": [
+                9,
+                0
+              ],
+              "anchor": "13,4",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857972146,
+              "done": [
+                7501,
+                "02:46:14"
+              ],
+              "barrierNext": [
+                7502,
+                "ready",
+                "02:46:14"
+              ]
+            },
+            {
+              "row": 8,
+              "target": [
+                9,
+                3
+              ],
+              "anchor": "13,7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857975141,
+              "done": [
+                7708,
+                "02:46:19"
+              ],
+              "barrierNext": [
+                7710,
+                "ready",
+                "02:46:20"
+              ]
+            },
+            {
+              "row": 9,
+              "target": [
+                9,
+                3
+              ],
+              "anchor": "13,7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857977144,
+              "done": [
+                7708,
+                "02:46:19"
+              ],
+              "barrierNext": [
+                7710,
+                "ready",
+                "02:46:20"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                9,
+                3
+              ],
+              "anchor": "13,7",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857979146,
+              "done": [
+                7708,
+                "02:46:19"
+              ],
+              "barrierNext": [
+                7710,
+                "ready",
+                "02:46:20"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                11,
+                2
+              ],
+              "anchor": "15,4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "16,4@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857988141,
+              "done": [
+                8301,
+                "02:46:33"
+              ],
+              "barrierNext": [
+                8302,
+                "ready",
+                "02:46:33"
+              ]
+            },
+            {
+              "row": 12,
+              "target": [
+                11,
+                2
+              ],
+              "anchor": "15,4",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857990142,
+              "done": [
+                8301,
+                "02:46:33"
+              ],
+              "barrierNext": [
+                8302,
+                "ready",
+                "02:46:33"
+              ]
+            }
+          ]
+        },
+        "on-cold": {
+          "independentStoppedWAL": {
+            "rawSha256": "32de3a4c3bc467f8b581a9745f1c4f95b1fddaf5a1b75ab47de4ca3ff8c484e1",
+            "gzipSha256": "601ce152439535fc26b1cddc5afcb2898ad7f7d31cf09748277a7ccf941b2219",
+            "rawBytes": 75964367,
+            "frames": 180691,
+            "types": {
+              "1": 178876,
+              "2": 788,
+              "3": 788,
+              "4": 239
+            },
+            "ackCount": 239,
+            "ackMapSha256": "95bacde6b4868773dcdc3ae66d9ba5af1681c309c8930bafb885b1f676f632ea",
+            "ackWorlds": [
+              "world|999|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            885399661
+          ],
+          "attempts": 3,
+          "statuses": {
+            "snapshot": 3
+          },
+          "positiveSharedMotionSnapshots": 3,
+          "positiveDistinctBlockers": 2,
+          "allIncompleteObservations": {
+            "active_or_suspended_native_phase": 1,
+            "stable_unregistered_dependency_observed_blocked": 2
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "active_or_suspended_native_phase": 1,
+            "stable_unregistered_dependency_observed_blocked": 2
+          },
+          "acceptedReadyQueuedAgeMillis": [],
+          "maxAcceptedReadyQueuedAgeMillis": null,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                16,
+                7
+              ],
+              "anchor": "20,11",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858168640,
+              "done": [
+                3491,
+                "02:49:29"
+              ],
+              "barrierNext": [
+                3494,
+                "ready",
+                "02:49:29"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                18,
+                4
+              ],
+              "anchor": "22,2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "23,1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858175580,
+              "done": [
+                4041,
+                "02:49:41"
+              ],
+              "barrierNext": [
+                4070,
+                "ready",
+                "02:49:42"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                18,
+                4
+              ],
+              "anchor": "22,2",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "23,1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858177581,
+              "done": [
+                4041,
+                "02:49:41"
+              ],
+              "barrierNext": [
+                4070,
+                "ready",
+                "02:49:42"
+              ]
+            }
+          ]
+        }
+      },
+      "strictTop": {
+        "scope": "actual native hosted loopback synthetic clients, Stage703b adapter plus exact verify-only sparse mirror; identical adapter both arms, local auth+identity only; no phone/Nexuz or release",
+        "issues": [],
+        "productionAcceptance": false
+      },
+      "strict": {
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off: actual co-travel overlap/separation/direction gate red",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: actual co-travel gate red",
+          "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on-cold: actual co-travel gate red"
+        ],
+        "specificSparseVerifyProofPass": true,
+        "allNativeDurableClean": true,
+        "positiveNaturalCloseWitnessEitherArm": false,
+        "rawAckCommon": 91,
+        "rawCommon": 91,
+        "ackCommon": 91,
+        "rawNonemptyCommon": 91,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "routeStartComparable": true,
+        "productionAcceptance": false,
+        "actorLifetimeVerifiedSeparatelyStage684b": true,
+        "combinedFlags": "Only sparse verify mirror differs; RLE/header/close/full-inline ON both; both use exact adapter overlay"
+      }
+    },
+    "20261228": {
+      "artifactId": 18440594156,
+      "artifactSha256": "1c6637bf634216e8b8e3261c1997e920ec0bc327007eac889b9a73c925d2f3dd",
+      "entries": 56,
+      "originalExit": "1",
+      "arms": {
+        "off": {
+          "independentStoppedWAL": {
+            "rawSha256": "c5c626c95b3bc0df6e17bde0a986e08575be47743602a3968d7c3255f34e9505",
+            "gzipSha256": "aee4d66878296f688655cdcc8dacf5b2cab48880d04619951beec0f303b7dade",
+            "rawBytes": 54605700,
+            "frames": 123397,
+            "types": {
+              "1": 122071,
+              "2": 579,
+              "3": 579,
+              "4": 168
+            },
+            "ackCount": 168,
+            "ackMapSha256": "e1d40dab92d5bda337fc2fb07ef8b409daf5168659f78a79a842875fa613d904",
+            "ackWorlds": [
+              "world|20261228|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            503840432
+          ],
+          "attempts": 11,
+          "statuses": {
+            "snapshot": 10,
+            "barrier-raced": 1
+          },
+          "positiveSharedMotionSnapshots": 10,
+          "positiveDistinctBlockers": 5,
+          "allIncompleteObservations": {
+            "stable_unregistered_other_snapshot": 2,
+            "stable_unregistered_dependency_observed_blocked": 15,
+            "registered_queued_dependency_observed_ready": 2,
+            "active_or_suspended_native_phase": 1
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "stable_unregistered_other_snapshot": 2,
+            "stable_unregistered_dependency_observed_blocked": 15,
+            "registered_queued_dependency_observed_ready": 2,
+            "active_or_suspended_native_phase": 1
+          },
+          "acceptedReadyQueuedAgeMillis": [
+            108698,
+            110697
+          ],
+          "maxAcceptedReadyQueuedAgeMillis": 110697,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                4,
+                -3
+              ],
+              "anchor": "7,-3",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857832982,
+              "done": [
+                4620,
+                "02:43:54"
+              ],
+              "barrierNext": [
+                4625,
+                "ready",
+                "02:43:54"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857841952,
+              "done": [
+                5303,
+                "02:44:06"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,-3",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-4@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857841952,
+              "done": [
+                5309,
+                "02:44:06"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857841952,
+              "done": [
+                5221,
+                "02:44:04"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,3",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,3@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857841953,
+              "done": [
+                5276,
+                "02:44:05"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,-4",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-5@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857843986,
+              "done": [
+                5303,
+                "02:44:06"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,-3",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-4@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857843986,
+              "done": [
+                5309,
+                "02:44:06"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,-1@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857843986,
+              "done": [
+                5221,
+                "02:44:04"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                5,
+                -1
+              ],
+              "anchor": "9,3",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "10,3@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857843986,
+              "done": [
+                5276,
+                "02:44:05"
+              ],
+              "barrierNext": [
+                5336,
+                "ready",
+                "02:44:07"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "10,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "11,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857855949,
+              "done": [
+                5945,
+                "02:44:19"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "11,-5",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 108698,
+              "deferrals": 125,
+              "atMs": 1798857855949,
+              "done": [
+                6114,
+                "02:44:23"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 6,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "10,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "11,-5@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857857949,
+              "done": [
+                5945,
+                "02:44:19"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 6,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "11,-5",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 110697,
+              "deferrals": 125,
+              "atMs": 1798857857949,
+              "done": [
+                6114,
+                "02:44:23"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 7,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "11,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-6@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857859949,
+              "done": [
+                6114,
+                "02:44:23"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 8,
+              "target": [
+                7,
+                -2
+              ],
+              "anchor": "11,-5",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857861950,
+              "done": [
+                6114,
+                "02:44:23"
+              ],
+              "barrierNext": [
+                6117,
+                "ready",
+                "02:44:23"
+              ]
+            },
+            {
+              "row": 9,
+              "target": [
+                7,
+                -3
+              ],
+              "anchor": "11,-7",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "12,-8@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857864959,
+              "done": [
+                6336,
+                "02:44:27"
+              ],
+              "barrierNext": [
+                6344,
+                "ready",
+                "02:44:27"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "14,-7@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857872948,
+              "done": [
+                7249,
+                "02:44:44"
+              ],
+              "barrierNext": [
+                7250,
+                "ready",
+                "02:44:44"
+              ]
+            },
+            {
+              "row": 10,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "14,-6@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857872948,
+              "done": [
+                6963,
+                "02:44:38"
+              ],
+              "barrierNext": [
+                7250,
+                "ready",
+                "02:44:44"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-6",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "14,-7@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857874955,
+              "done": [
+                7249,
+                "02:44:44"
+              ],
+              "barrierNext": [
+                7250,
+                "ready",
+                "02:44:44"
+              ]
+            },
+            {
+              "row": 11,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-5",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798857874955,
+              "done": [
+                6963,
+                "02:44:38"
+              ],
+              "barrierNext": [
+                7250,
+                "ready",
+                "02:44:44"
+              ]
+            }
+          ]
+        },
+        "off-cold": {
+          "independentStoppedWAL": {
+            "rawSha256": "e909519d57a856ca8f9875c07862316828498d471d700a872efbbdbbfe7ad66b",
+            "gzipSha256": "c102a12ccbc9a1ce38607440e0a9103395fc5a7434d984f48caa6047d8e8fd82",
+            "rawBytes": 74354575,
+            "frames": 173283,
+            "types": {
+              "1": 171472,
+              "2": 774,
+              "3": 774,
+              "4": 263
+            },
+            "ackCount": 263,
+            "ackMapSha256": "483ed7275af43b902c6dd7958d12442ba9715dcaae49408dff4cee1c8b0c567c",
+            "ackWorlds": [
+              "world|20261228|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [],
+          "attempts": 0,
+          "statuses": {},
+          "positiveSharedMotionSnapshots": 0,
+          "positiveDistinctBlockers": 0,
+          "allIncompleteObservations": {},
+          "acceptedNotSubmittingNotSessionObservations": {},
+          "acceptedReadyQueuedAgeMillis": [],
+          "maxAcceptedReadyQueuedAgeMillis": null,
+          "issues": [
+            "no non-raced active blocker snapshot during actual shared designated motion (inconclusive)"
+          ],
+          "acceptedRows": []
+        },
+        "on": {
+          "independentStoppedWAL": {
+            "rawSha256": "3d4d308dc384310765ec1560ba4f1d6c2f1771c6c11db95453c7fbbb32454291",
+            "gzipSha256": "0fc6f67689b1da4f8973507f5d43e55b4bc0efde768725265d4790b5e8ef916f",
+            "rawBytes": 57355530,
+            "frames": 130990,
+            "types": {
+              "1": 129615,
+              "2": 602,
+              "3": 602,
+              "4": 171
+            },
+            "ackCount": 171,
+            "ackMapSha256": "391fc9369940ff003bc6c12c3b468e634d3274668028b45997c1080426c97242",
+            "ackWorlds": [
+              "world|20261228|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            818622640
+          ],
+          "attempts": 3,
+          "statuses": {
+            "snapshot": 3
+          },
+          "positiveSharedMotionSnapshots": 3,
+          "positiveDistinctBlockers": 2,
+          "allIncompleteObservations": {
+            "registered_queued_dependency_observed_ready": 2,
+            "stable_unregistered_dependency_observed_blocked": 3,
+            "stable_unregistered_other_snapshot": 2,
+            "active_or_suspended_native_phase": 2
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "registered_queued_dependency_observed_ready": 2,
+            "stable_unregistered_dependency_observed_blocked": 3,
+            "stable_unregistered_other_snapshot": 2,
+            "active_or_suspended_native_phase": 2
+          },
+          "acceptedReadyQueuedAgeMillis": [
+            30465,
+            33453
+          ],
+          "maxAcceptedReadyQueuedAgeMillis": 33453,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,-6",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 30465,
+              "deferrals": 33,
+              "atMs": 1798858193676,
+              "done": [
+                6964,
+                "02:50:03"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,-6@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858193676,
+              "done": [
+                6771,
+                "02:50:00"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,-2",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858193676,
+              "done": [
+                6599,
+                "02:49:56"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 1,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,0",
+              "class": "stable_unregistered_other_snapshot",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "ready",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858193676,
+              "done": [
+                6573,
+                "02:49:55"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-6",
+              "class": "registered_queued_dependency_observed_ready",
+              "state": "NEEDS_GENERATION",
+              "req": "NEEDS_GENERATION",
+              "demand": "NEEDS_POPULATION",
+              "dep": "none",
+              "queued": true,
+              "age": 33453,
+              "deferrals": 36,
+              "atMs": 1798858196664,
+              "done": [
+                6964,
+                "02:50:03"
+              ],
+              "barrierNext": [
+                6989,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,-6@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858196664,
+              "done": [
+                6771,
+                "02:50:00"
+              ],
+              "barrierNext": [
+                6989,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                9,
+                -2
+              ],
+              "anchor": "13,2",
+              "class": "active_or_suspended_native_phase",
+              "state": "STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858196664,
+              "done": [
+                6704,
+                "02:49:59"
+              ],
+              "barrierNext": [
+                6989,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,-6",
+              "class": "active_or_suspended_native_phase",
+              "state": "GENERATING",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "executing",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858199664,
+              "done": [
+                6964,
+                "02:50:03"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                9,
+                -3
+              ],
+              "anchor": "13,-5",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "13,-6@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858199664,
+              "done": [
+                6771,
+                "02:50:00"
+              ],
+              "barrierNext": [
+                6987,
+                "ready",
+                "02:50:03"
+              ]
+            }
+          ]
+        },
+        "on-cold": {
+          "independentStoppedWAL": {
+            "rawSha256": "8a086a856f10b77b1b936199bb4af9f885e22a658ba6bb8fa69510fa3263f654",
+            "gzipSha256": "f1df711c0fe1967a3fa34685eb97a15a7251fa6ec522e2ec41541c4608f9b94d",
+            "rawBytes": 80306474,
+            "frames": 191031,
+            "types": {
+              "1": 189188,
+              "2": 791,
+              "3": 791,
+              "4": 261
+            },
+            "ackCount": 261,
+            "ackMapSha256": "e59b75db7a811bdba08b0501f8000bba67947200bff18730337224165cf2aaa1",
+            "ackWorlds": [
+              "world|20261228|dimension=0"
+            ]
+          },
+          "nativeDiagnosticOnly": true,
+          "nativeState": "CLIENT_MOTION_COMPLETE",
+          "nativeExit": 0,
+          "durableError": false,
+          "binding": [
+            1038590505
+          ],
+          "attempts": 5,
+          "statuses": {
+            "snapshot": 4,
+            "lock-busy": 1
+          },
+          "positiveSharedMotionSnapshots": 4,
+          "positiveDistinctBlockers": 2,
+          "allIncompleteObservations": {
+            "stable_unregistered_dependency_observed_blocked": 4
+          },
+          "acceptedNotSubmittingNotSessionObservations": {
+            "stable_unregistered_dependency_observed_blocked": 4
+          },
+          "acceptedReadyQueuedAgeMillis": [],
+          "maxAcceptedReadyQueuedAgeMillis": null,
+          "issues": [],
+          "acceptedRows": [
+            {
+              "row": 1,
+              "target": [
+                14,
+                -7
+              ],
+              "anchor": "18,-11",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-12@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858324427,
+              "done": [
+                2165,
+                "02:52:08"
+              ],
+              "barrierNext": [
+                2170,
+                "ready",
+                "02:52:08"
+              ]
+            },
+            {
+              "row": 2,
+              "target": [
+                14,
+                -7
+              ],
+              "anchor": "18,-11",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,-12@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858327419,
+              "done": [
+                2165,
+                "02:52:08"
+              ],
+              "barrierNext": [
+                2170,
+                "ready",
+                "02:52:08"
+              ]
+            },
+            {
+              "row": 3,
+              "target": [
+                15,
+                -4
+              ],
+              "anchor": "19,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,1@0~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858330783,
+              "done": [
+                2390,
+                "02:52:16"
+              ],
+              "barrierNext": [
+                2392,
+                "ready",
+                "02:52:16"
+              ]
+            },
+            {
+              "row": 5,
+              "target": [
+                15,
+                -4
+              ],
+              "anchor": "19,0",
+              "class": "stable_unregistered_dependency_observed_blocked",
+              "state": "NEEDS_STRUCTURE_PP",
+              "req": "null",
+              "demand": "NEEDS_POPULATION",
+              "dep": "19,1@1~2",
+              "queued": false,
+              "age": 0,
+              "deferrals": 0,
+              "atMs": 1798858335492,
+              "done": [
+                2390,
+                "02:52:16"
+              ],
+              "barrierNext": [
+                2392,
+                "ready",
+                "02:52:16"
+              ]
+            }
+          ]
+        }
+      },
+      "strictTop": {
+        "scope": "actual native hosted loopback synthetic clients, Stage703b adapter plus exact verify-only sparse mirror; identical adapter both arms, local auth+identity only; no phone/Nexuz or release",
+        "issues": [],
+        "productionAcceptance": false
+      },
+      "strict": {
+        "motionIssues": [
+          "off: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off: actual co-travel overlap/separation/direction gate red",
+          "on: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "off-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on-cold: strict normal motion receipt/near9/gait/TPS/health gate red",
+          "on-cold: actual co-travel gate red"
+        ],
+        "specificSparseVerifyProofPass": true,
+        "allNativeDurableClean": true,
+        "positiveNaturalCloseWitnessEitherArm": true,
+        "rawAckCommon": 140,
+        "rawCommon": 140,
+        "ackCommon": 140,
+        "rawNonemptyCommon": 140,
+        "rawDifferences": [],
+        "ackDifferences": [],
+        "routeStartComparable": true,
+        "productionAcceptance": false,
+        "actorLifetimeVerifiedSeparatelyStage684b": true,
+        "combinedFlags": "Only sparse verify mirror differs; RLE/header/close/full-inline ON both; both use exact adapter overlay"
+      }
+    }
+  },
+  "next": "Only consider bounded exact sparse accepted anchor hint in existing rank, replacing one non-fairness opportunity without new wake/registration/slot or dependency/barrier bypass; lifecycle/lock proof and actual native witness necessary. No claim that prioritization fixes user lag."
+}
