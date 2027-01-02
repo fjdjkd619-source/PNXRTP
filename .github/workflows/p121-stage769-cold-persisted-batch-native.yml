@@ -1,0 +1,89 @@
+name: P121 Stage769 actual capped cold-only persisted batch and mixed control
+on:
+  push:
+    branches: [work/r16-p121-login-perf-20261230]
+    paths: ['.github/workflows/p121-stage769-cold-persisted-batch-native.yml','recovery-r16/candidates/stage769-cold-persisted-batch-native/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-native-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Fetch exact frozen kit, successful Stage762b build and Stage747 seed20261228 prior proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir stage769-input
+          for pair in '18418112975 base.zip' '18453490714 candidate.zip' '18440487976 prior.zip'; do
+            read -r artifact file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" -o "stage769-input/$file"
+          done
+          echo 'b03ae20b138e819a5f92b81c27d0a6f0a8e7cb245d9e7466a45b954fa5a7aab0  stage769-input/base.zip' | sha256sum -c
+          echo '8df7ca52b60e7bbffee0952d6f8b0155db3c18864a5e427f7180ce2d40c351e0  stage769-input/candidate.zip' | sha256sum -c
+          echo 'b96e63f50f3f38038855a10eed835915733838d96d7b6db866b95338eb5b46e5  stage769-input/prior.zip' | sha256sum -c
+          test "$(stat -c %s stage769-input/candidate.zip)" = 55688
+          test "$(stat -c %s stage769-input/prior.zip)" = 13303205
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('stage769-input')
+          for archive,entries in (
+              ('base.zip',{'PNXRTP-NEXUZ-STAGE680-HARDWARE-TEST.zip':'frozen.zip'}),
+              ('candidate.zip',{'stage762-output/PNXRTP-Stage762-OFFLINE-UNACCEPTED.jar':'candidate.jar',
+                                'stage762-output/contract-run.log':'contract-run.log','stage762-output/rebuild.log':'rebuild.log',
+                                'stage762-output/exact-source.log':'exact-source.log','stage738-output/plugin-candidate.sha256':'stage738.sha256'}),
+              ('prior.zip',{'paired-stage747.json':'paired-stage747.json'})):
+              with zipfile.ZipFile(root/archive) as z:
+                  assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+                  for src,dst in entries.items():(root/dst).write_bytes(z.read(src))
+          with zipfile.ZipFile(root/'candidate.jar') as z:
+              assert len(z.namelist())==28 and z.testzip() is None
+          PY
+          echo 'b7eae2f52df5f183d3d6bc16b9eeceead913d95bca960e61f088b74a17010b72  stage769-input/frozen.zip' | sha256sum -c
+          echo '2a909b52574b8e081b274a26e3bd602a2f74ea71d455c4d1a7cbd65280851941  stage769-input/candidate.jar' | sha256sum -c
+          test "$(stat -c %s stage769-input/candidate.jar)" = 51235
+          echo '7e591c2099c314bf010bf88afe93846245b84da7ba969a12b87758fff394073b  stage769-input/paired-stage747.json' | sha256sum -c
+          test "$(stat -c %s stage769-input/paired-stage747.json)" = 130982
+          echo 'ba722669c18264d31e39efa740463c235842004cf110ff1d844ffbf24c1175ff  stage769-input/contract-run.log' | sha256sum -c
+          cmp stage769-input/contract-run.log stage769-input/rebuild.log
+          echo 'bfb28ae73ed9d72006cc2752fda1723fef595d83ce3bf6c28544822e4cf59d2c  stage769-input/exact-source.log' | sha256sum -c
+          echo '63f9813529c462179a6d994fc9df7215b321b104450720b98f9d664a19ac9e8b  stage769-input/stage738.sha256' | sha256sum -c
+          grep -qx 'P121_STAGE762_CONTRACTS_PASS cases=896000 eligible=2 negatives=172 nativeIdleCases=64 nativeIdlePass=1 fullPersistedOnly=true' stage769-input/contract-run.log
+      - name: Verify exact fixture-only delta and quota/parser contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage769-cold-persisted-batch-native
+          test "$(git hash-object "$D/offline-native.py")" = bd5917b0644dc3342f21f00977c1f6f934fd5c23
+          test "$(git hash-object "$D/contract.py")" = 826eb7fbb8fd3fb3d6f2130ddbb654950dfb6244
+          test "$(git hash-object recovery-r16/candidates/stage748-offline-capped-soak/offline-native.py)" = f060cca66d9f4fa40f7b50507299df46c1c4f63b
+          test "$(git hash-object "$D/audit.py")" = d407b67d94e9ccc8da50da39c1f9753705308a64
+          python3 -m py_compile "$D/offline-native.py" "$D/audit.py"
+          python3 recovery-r16/candidates/stage747-offline-capped-repeat/contract.py
+          python3 recovery-r16/candidates/stage748-offline-capped-soak/contract.py
+          python3 recovery-r16/candidates/stage766-cold-persisted-batch-native/contract.py
+          python3 "$D/contract.py"
+          test -f /sys/fs/cgroup/cgroup.controllers
+          sudo -n true
+      - name: Actual capped regenerated radius96 cold and radius112 mixed/cold same-runner pair
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=recovery-r16/candidates/stage769-cold-persisted-batch-native
+          python3 "$D/offline-native.py" stage769-input/frozen.zip stage769-input/candidate.jar stage769-runtime stage769-output 20261228 stage769-input/paired-stage747.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p121-stage769-native-capped-cold-mixed-20261228-unaccepted
+          path: stage769-output/
+          if-no-files-found: warn
