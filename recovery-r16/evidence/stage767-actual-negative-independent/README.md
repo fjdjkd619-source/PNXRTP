@@ -1,6 +1,6 @@
 # Stage767 actual negative — independent archive replay
 
-Job 164960167483 (run 53267478039, original HEAD 76d11ce...) failed. The downloaded artifact 18453324014 is exactly 13,346,301 bytes, SHA256 b62cab1072e4e4efd4c58afd4dae6e0850dfbda9eb9404b4964a1cf366f757c2; 48 members and all ZIP CRCs valid. Independent local libabsl CRC32C positional ABI verified against 123456789, full stopped gzip/raw SHA and version/monotonic sequence/ACK comparison across all three existing arms. No physical LevelDB files included (raw projection map from fixture result only).
+Job 164960167483 (run 53267478039, original HEAD 76d11ce...) failed. The downloaded artifact 18453324014 is exactly 13,346,301 bytes, SHA256 b62cab1072e4e4efd4c58afd4dae6e0850dfbda9eb9404b4964a1cf366f757c2; 51 members and all ZIP CRCs valid. Independent local libabsl CRC32C positional ABI verified against 123456789, full stopped gzip/raw SHA and version/monotonic sequence/ACK comparison across all three existing arms. No physical LevelDB files included (raw projection map from fixture result only).
 
 | arm | physical bytes | frames | ACK | raw maps | native state |
 |---|---:|---:|---:|---:|---|
