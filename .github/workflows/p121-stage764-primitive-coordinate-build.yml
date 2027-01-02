@@ -1,4 +1,4 @@
-name: P121 Stage764 exact coordinate membership build only (cloud)
+name: P121 Stage764b deterministic coordinate membership build only (cloud)
 on:
   push:
     branches: [work/r16-p121-login-perf-20261230]
@@ -82,7 +82,18 @@ jobs:
           java -Xverify:all -cp build764/tools:build764/production-core.jar Transform764 build764/production-core.jar build764/production-adapter.jar build764/core-classes build764/adapter-classes | tee build764/transform.log
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build764/production-core.jar -d build764/core-classes "$S/Stage764CoordinateTrace.java"
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build764/production-core.jar:build764/production-adapter.jar -d build764/adapter-classes "$S/Stage764CoordinatePermit.java"
+          sha256sum -c <<'PINS'
+          15f0c113a3f2b478d385cfc1299770a9d1f90aeb4dcbd2be3d7652470320d688  build764/core-classes/org/powernukkitx/level/generator/object/BlockManager.class
+          a5decbff88907c9e467db435ccc83be33c0b232c097279c40bec0351c095f7ab  build764/core-classes/org/powernukkitx/level/generator/object/Stage764CoordinateTrace.class
+          524b3e4a5e3031b6d163568a12e227f44fffe4092556b11984cef78acf35907c  build764/adapter-classes/org/powernukkitx/terra/delegate/PNXServerWorld.class
+          95d2631daf1da5b4808d54ba9dd1d3f614cd2ebdb8eb2ba050549bf3f83ea45e  build764/adapter-classes/org/powernukkitx/terra/delegate/Stage764CoordinatePermit.class
+          PINS
           python3 "$S/overlay.py" build764/production-core.jar build764/production-adapter.jar build764/core-classes build764/adapter-classes build764/fixture-core.jar build764/fixture-adapter.jar build764/overlay-proof.json | tee build764/overlay.log
+          python3 "$S/overlay.py" build764/production-core.jar build764/production-adapter.jar build764/core-classes build764/adapter-classes build764/fixture-core-repeat.jar build764/fixture-adapter-repeat.jar build764/overlay-repeat-proof.json | tee build764/overlay-repeat.log
+          cmp build764/fixture-core.jar build764/fixture-core-repeat.jar
+          cmp build764/fixture-adapter.jar build764/fixture-adapter-repeat.jar
+          cmp build764/overlay-proof.json build764/overlay-repeat-proof.json
+          echo 'P121_STAGE764_DETERMINISTIC_OVERLAY_PASS two complete jars byte-identical; exact prior four class pins unchanged' | tee build764/deterministic-overlay.log
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build764/fixture-core.jar:build764/fixture-adapter.jar -d build764/contract-world "$S/ContractWorld764.java"
           javac --release 25 -proc:none -implicit:none -sourcepath '' -cp build764/fixture-core.jar -d build764/contracts "$S/LinkContract764.java"
           java -Xverify:all -cp build764/tools:build764/fixture-core.jar ExactClassComposition verify org.powernukkitx.level.generator.object.BlockManager org.powernukkitx.level.generator.object.Stage764CoordinateTrace | tee build764/core-link.log
@@ -131,6 +142,9 @@ jobs:
             build764/transform.log
             build764/overlay.log
             build764/overlay-proof.json
+            build764/overlay-repeat.log
+            build764/overlay-repeat-proof.json
+            build764/deterministic-overlay.log
             build764/core-link.log
             build764/off-contract.log
             build764/invalid-on-contract.log
